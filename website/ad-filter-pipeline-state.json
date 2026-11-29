@@ -1,8 +1,20 @@
 {
-  "updatedAt": "2026-11-27T07:31:46.201Z",
+  "updatedAt": "2026-11-28T06:59:53.940Z",
   "dedupWindowDays": 30,
-  "totalTrackedDomains": 34160,
+  "totalTrackedDomains": 35160,
   "recentRuns": [
+    {
+      "run_id": "adpipe-2026-11-28-hiqi4",
+      "started_at": "2026-11-28T06:59:01.246Z",
+      "completed_at": "2026-11-28T06:59:53.940Z",
+      "sites_sampled": 1000,
+      "sites_scanned": 1000,
+      "leaks_detected": 0,
+      "rules_auto_patched": 0,
+      "manual_review_count": 0,
+      "commit_hash": "3ece9231",
+      "crm_synced": 1
+    },
     {
       "run_id": "adpipe-2026-11-27-7j4gd",
       "started_at": "2026-11-27T07:30:36.416Z",
@@ -240227,6 +240239,7006 @@
     "bingebeat.it": {
       "category": "entertainment",
       "lastScannedAt": 1795764703341,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spiceglobe.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenadaily.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenawiki.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chronicleexpress.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsbeat.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldmagazine.net": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelspot.es": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakutribune.org": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questvoice.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devportal.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldnation.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devonline.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenpulse.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "lootstream.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popplanet.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelledger.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunecentral.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrytribune.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codenetwork.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelfocus.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiestream.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitmirror.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiezone.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemavoice.me": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletmagazine.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelplanet.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcaderadar.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observernation.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelreview.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kerneltimes.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemapress.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "dispatchdigest.tv": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnjournal.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroworld.de": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelnetwork.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackmagazine.nl": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunezone.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codemedia.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitindex.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidhub.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebzone.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberzone.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadespot.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantryindex.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorydaily.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakestream.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamreview.co.uk": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclebeat.au": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberstandard.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixeldigest.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudwatch.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadeindex.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingenetwork.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootbulletin.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenazone.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "questradar.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebpress.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamvoice.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiebulletin.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackpress.es": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidtimes.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzindex.co": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzglobe.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytetimes.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questspot.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzztimes.au": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrospot.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodietimes.news": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrotribune.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizmirror.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postledger.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "cinemamedia.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metroscoop.us": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizhub.co.uk": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettewiki.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popzone.co": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "otakuscoop.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettepulse.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "esportsjournal.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizjournal.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animewiki.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldwatch.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossreport.ca": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossguide.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popmedia.nl": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderjournal.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "cravenation.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "craveguide.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skillethub.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popnation.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantryvoice.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizpress.org": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animevoice.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spiceonline.com": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "questwatch.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackcentral.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettehub.news": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnbulletin.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingemedia.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "heraldplanet.au": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerdaily.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzjournal.co.uk": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "devworld.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "siliconspot.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dispatchguide.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenamagazine.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzplanet.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunedaily.au": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questbeat.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixeltoday.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenreport.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observernetwork.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidpress.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletwatch.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "silicontribune.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animestandard.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossnation.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistropress.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnexpress.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizjournal.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakebeat.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelledger.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemamedia.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelnetwork.net": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackvoice.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcademedia.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixeltribune.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devmedia.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetworld.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "cloudhub.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "bytewire.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemamedia.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderstream.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebcentral.info": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "bistrovoice.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popglobe.nl": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudwiki.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popbeat.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodieonline.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistropulse.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devreview.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconstream.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animeindex.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animepress.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunewatch.io": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryscoop.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insideronline.info": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postjournal.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclereport.ca": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "craveexpress.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animeplanet.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexuswiki.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazetteguide.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravemedia.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebvoice.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamnation.au": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroglobe.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidexpress.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenbulletin.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantryglobe.de": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidnation.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudmagazine.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunetimes.jp": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadepress.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stacktoday.de": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postguide.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metropress.us": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "craveplanet.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devdigest.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrodaily.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldledger.io": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackpulse.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrowiki.io": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiecentral.com": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "observertimes.tv": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytereview.net": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsmirror.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "byteglobe.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldonline.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakezone.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusvoice.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spicejournal.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingemagazine.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuittoday.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenreport.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossscoop.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiemirror.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsplanet.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streammirror.me": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizguide.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudexpress.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodieglobe.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconbeat.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spicetimes.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberradar.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusreview.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questradar.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiedaily.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipefocus.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postnation.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadewire.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunehub.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenastandard.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailypress.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "poptoday.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudnetwork.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroindex.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossdigest.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metronation.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "streamzone.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popdigest.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailydaily.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenstream.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidwire.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelonline.de": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "reciperadar.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animeindex.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postglobe.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgettimes.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observermedia.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsportal.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakutimes.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "craveexpress.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletexpress.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questcentral.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questreview.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questpulse.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codemedia.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadeonline.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenanation.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsledger.news": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenwiki.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "showbizstream.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelstandard.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconbulletin.de": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantryfocus.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzstream.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravescoop.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heralddaily.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenatribune.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberexpress.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootglobe.ca": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenwire.au": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenabeat.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metroindex.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "codeindex.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitzone.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclebulletin.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakuwire.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantryguide.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossplanet.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravedigest.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animenetwork.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidcentral.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenaglobe.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemaglobe.co": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrobeacon.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusonline.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconmirror.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrytimes.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postonline.us": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "tribunereview.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailypulse.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "cravepress.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderportal.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiepulse.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingeworld.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spicewire.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrovoice.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemanetwork.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitledger.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexushub.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "popwatch.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "postonline.ca": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "codewatch.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailywiki.co": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenawire.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailystandard.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spiceplanet.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrynetwork.news": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldwatch.net": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "silicondaily.nl": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakumedia.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenaonline.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "poststandard.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantryonline.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipenation.com": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "skilletstandard.com": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorywire.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzwatch.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postmirror.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "metrostream.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrywire.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclehub.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettewiki.au": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitstandard.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsreview.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconmirror.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixeldaily.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "craveglobe.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipeglobe.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailydaily.info": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipebulletin.news": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorywiki.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudjournal.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettewire.au": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dispatchtimes.us": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelguide.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animejournal.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizreport.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemaradar.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconjournal.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadereview.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetpress.de": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletmedia.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrymedia.news": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popnetwork.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizpress.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzznation.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorymedia.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakuglobe.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootstandard.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenabulletin.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclehub.net": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animereview.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "spiceradar.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questdigest.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemafocus.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravevoice.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusdigest.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailyreview.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenradar.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzwire.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questglobe.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossmedia.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakeledger.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakustandard.es": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnmagazine.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettefocus.net": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroglobe.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenpulse.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devexpress.net": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudportal.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "heraldnetwork.jp": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrofocus.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebstream.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryglobe.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postglobe.ca": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossdaily.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgettribune.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootguide.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelreview.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitwire.com": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "nexusindex.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "bytestandard.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistromedia.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrostream.tv": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popglobe.info": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytezone.es": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettereview.net": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawndaily.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popwiki.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemanation.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebjournal.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamspot.nl": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "silicontoday.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzjournal.org": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrotimes.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgettribune.de": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenabeacon.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popcentral.au": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsreport.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunemirror.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclenetwork.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questexpress.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberindex.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizpulse.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconvoice.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsreport.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelplanet.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devstream.nl": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitreport.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devguide.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnplanet.news": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinematoday.org": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytetribune.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroindex.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenvoice.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "craveindex.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemastream.info": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelscoop.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codewire.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chronicledigest.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistromirror.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclebeacon.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytefocus.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenascoop.jp": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipetribune.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportszone.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrymedia.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettezone.us": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakupress.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codejournal.net": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidwiki.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderexpress.news": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codecentral.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudfocus.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootreview.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsbeat.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytenation.es": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettenetwork.co": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootstream.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbiztoday.info": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossledger.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetpulse.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerhub.ca": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streammagazine.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipewire.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questjournal.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questtribune.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorynation.au": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codemagazine.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spiceworld.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenspot.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animepress.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunenation.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberdigest.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletbeacon.jp": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitportal.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "craveexpress.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipeplanet.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devhub.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakeonline.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailyradar.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "poststandard.jp": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorystandard.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconradar.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrojournal.us": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravenation.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingeworld.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryzone.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemareview.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingetribune.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemascoop.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "coderadar.nl": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconindex.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletbeacon.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailypress.ca": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizspot.me": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletportal.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunejournal.io": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dispatchonline.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenpulse.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudjournal.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackpress.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "pantryledger.news": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelmagazine.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitwatch.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusportal.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebledger.info": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitonline.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailystandard.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "byteguide.es": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codevoice.de": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "metrostandard.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidwatch.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelglobe.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrybulletin.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animeonline.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "byteglobe.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclezone.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexustoday.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "questwatch.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletworld.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettereview.info": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postcentral.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldbeacon.us": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipetoday.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberscoop.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelplanet.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metropulse.ca": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsmirror.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemaportal.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunepress.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrobulletin.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenaportal.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codenetwork.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipewatch.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootdigest.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devvoice.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenbulletin.com": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dispatchguide.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codenation.de": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberfocus.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusbulletin.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderspot.au": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravenation.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerstream.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenplanet.co.uk": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animeworld.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bosswiki.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackglobe.com": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderwatch.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadecentral.news": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelwire.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codewatch.net": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrystandard.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorydaily.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bosspulse.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakewatch.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletstream.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadewiki.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossvoice.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexuswire.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailyradar.co": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakuexpress.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamstandard.es": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldvoice.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codefocus.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questworld.jp": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldbeacon.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazetteguide.net": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "clouddigest.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzztimes.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldpulse.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytebeacon.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spicenetwork.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingecentral.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemanetwork.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudscoop.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamjournal.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "buzzwire.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorystream.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailyworld.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "bakeglobe.de": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingemagazine.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrozone.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribuneledger.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenwatch.co.uk": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observermagazine.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizmirror.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakucentral.co": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popmirror.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclespot.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chronicleindex.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codemagazine.nl": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "postvoice.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chronicleindex.tv": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemabulletin.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animenation.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrobulletin.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "poponline.es": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootcentral.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrostandard.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusportal.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devbeacon.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudstandard.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelhub.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakumagazine.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunetimes.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconstandard.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenastandard.es": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberspot.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipepulse.news": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootpress.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzznetwork.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorydaily.jp": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackledger.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodieworld.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questwire.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popradar.me": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spiceonline.de": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insidervoice.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelwiki.ca": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamexpress.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitreview.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusmedia.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnworld.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrowiki.news": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettemagazine.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenworld.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "poptimes.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitexpress.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribuneguide.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebwire.es": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidnetwork.news": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingestream.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenglobe.me": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devstandard.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cybertoday.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenaplanet.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animeonline.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingewire.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelportal.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spicewiki.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingeexpress.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytebulletin.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questexpress.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerpulse.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamdigest.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakebulletin.de": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenaguide.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codebeat.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelonline.net": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinematoday.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytevoice.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetexpress.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitindex.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenworld.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingenetwork.co": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakewatch.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravehub.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingescoop.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popplanet.es": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravewire.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadeplanet.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgethub.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootreport.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questscoop.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclewire.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconnetwork.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questdaily.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadedigest.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailyreport.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelportal.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metropress.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenapress.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderpress.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devradar.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryjournal.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberreview.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberfocus.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chronicleplanet.info": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codetimes.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzztribune.co": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailyzone.io": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudmedia.net": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "chroniclepulse.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelspot.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebjournal.au": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnwatch.me": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletnetwork.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelbulletin.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizmedia.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipescoop.au": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spicespot.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codetimes.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzztribune.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebwiki.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberpress.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackmedia.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metromedia.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenpress.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytestream.nl": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenavoice.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackplanet.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dispatchguide.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelnation.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravehub.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbizledger.me": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heralddigest.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screentoday.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animetoday.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazetteradar.tv": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebportal.co": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenatimes.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenabeat.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzwatch.es": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipeplanet.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "showbiztoday.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrocentral.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootexpress.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devbeat.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakeonline.jp": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitbeacon.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderstream.jp": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderfocus.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerreview.ca": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metroplanet.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidworld.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakemedia.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportshub.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postwiki.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "kitchenworld.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "devreview.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootdaily.jp": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemapress.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakuvoice.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnmagazine.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakeledger.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelcentral.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questwiki.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawntoday.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codetimes.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenazone.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kerneltribune.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunenetwork.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenmedia.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "byteexpress.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kerneldigest.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenpulse.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrovoice.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenguide.co": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootvoice.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletbeat.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devjournal.nl": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconpress.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelindex.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devtribune.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelfocus.gg": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackplanet.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroradar.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelnation.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunefocus.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenwatch.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletbeacon.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetindex.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenradar.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakunetwork.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettebeat.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorydaily.de": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnstream.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexuszone.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudreview.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelglobe.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletplanet.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popstream.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelstream.es": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemapress.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebstandard.es": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusstandard.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribuneradar.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitnation.net": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrynation.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spiceledger.jp": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossonline.news": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldbeacon.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebwire.co.uk": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberplanet.es": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animemedia.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunestandard.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postradar.news": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsindex.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackfocus.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "skilletwiki.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screentribune.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postguide.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerworld.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantryguide.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossstream.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelledger.nl": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrofocus.com": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazetteexpress.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "heraldtribune.info": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytebeacon.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailywatch.ca": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiespot.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerledger.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackbeat.de": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animenation.net": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipepress.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossonline.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletzone.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenreport.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelspot.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "posthub.nl": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelreview.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudreview.es": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunebulletin.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devpress.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnzone.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakeledger.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrodaily.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnwiki.us": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytecentral.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytehub.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "stackonline.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebfocus.co.uk": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenportal.nl": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "animespot.info": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderzone.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunemedia.co": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetguide.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrydaily.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerstandard.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heralddaily.co": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzztribune.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawntimes.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipezone.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryvoice.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravemirror.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelportal.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootmagazine.ca": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnpulse.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidhub.co": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemanetwork.es": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravescoop.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytetribune.es": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipetimes.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadefocus.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenplanet.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorynetwork.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetdaily.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclemagazine.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spicewiki.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenastandard.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observertimes.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletmedia.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "skilletstandard.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryzone.co.uk": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexustribune.ca": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackhub.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconexpress.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "observerhub.net": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettestream.co": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemaglobe.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitwiki.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questworld.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "gadgetexpress.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postreport.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderreport.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelvoice.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pophub.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrocentral.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorypulse.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusguide.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakewire.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelnetwork.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savorydigest.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingepress.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamindex.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantryexpress.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconpress.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootdaily.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postdigest.com": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "otakuhub.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchendigest.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetpress.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytedigest.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakuvoice.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenbeat.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "buzzworld.de": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailyhub.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "kitchenindex.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytezone.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postpress.jp": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "buzzonline.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunepress.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrovoice.news": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossreport.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebwatch.us": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bingeledger.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bosspress.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenamedia.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dispatchscoop.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "baketribune.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spiceledger.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "baketimes.com": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "siliconportal.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "byteplanet.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroglobe.me": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelzone.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebfocus.tv": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytestandard.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenradar.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemareview.co.uk": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderexpress.de": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metrobeacon.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailypulse.info": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "bistrocentral.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidtribune.es": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakureview.au": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cloudnation.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchentoday.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gazettewire.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codeworld.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusreview.es": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackwiki.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunemagazine.tv": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrymagazine.org": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bossmirror.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelfocus.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screentoday.news": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kerneltoday.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "spiceledger.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixelpress.io": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexustimes.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytepress.org": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadezone.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "streamreview.info": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipemedia.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popcentral.nl": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelindex.info": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsradar.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrypress.fr": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "codehub.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryworld.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunespot.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusreport.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kitchenpress.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberplanet.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "showbizzone.fr": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailyjournal.co": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "codejournal.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadeguide.info": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemafocus.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "lootcentral.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixeldigest.it": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiedaily.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodievoice.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devnation.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bakeindex.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popdaily.au": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootpress.ca": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arcadedigest.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnonline.de": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexusradar.org": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devcentral.co": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinematoday.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pantrydaily.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroradar.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackstream.news": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunetribune.info": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidtimes.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "circuitzone.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "celebplanet.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questbeacon.news": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dispatchdaily.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelzone.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "esportsledger.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodieplanet.co": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questbeacon.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postonline.es": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryglobe.gg": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidwire.co.uk": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenanation.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "craveledger.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakuspot.io": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnplanet.jp": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dispatchradar.fr": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenaexpress.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderscoop.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "insiderledger.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexustimes.com": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackdigest.au": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cybermagazine.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldwire.me": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "respawnwiki.net": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipefocus.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberguide.jp": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistrocentral.tv": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popreview.au": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakudigest.au": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raiddaily.jp": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questmagazine.ca": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemaglobe.jp": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakudaily.me": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenportal.it": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cravemedia.nl": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "popfocus.org": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "arenabulletin.jp": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroindex.us": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "heraldbulletin.co.uk": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "pixeltimes.tv": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "kernelbulletin.com": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cybermagazine.ca": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidguide.gg": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "dailystandard.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribuneworld.net": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "metroradar.it": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devmedia.io": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "celebplanet.com": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "recipebeat.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bistroscoop.ca": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "nexuswatch.nl": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryradar.es": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "questfocus.au": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cybercentral.fr": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "stackbeacon.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "savoryportal.it": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "bytemedia.co.uk": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postradar.gg": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiezone.io": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "postledger.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribunetimes.au": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodiepress.net": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "gadgetportal.me": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cyberpress.tv": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "screenscoop.ca": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "devnetwork.it": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "otakubulletin.org": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "tribuneledger.news": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "lootwiki.news": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclevoice.jp": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "raidexpress.fr": {
+      "category": "gaming",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cinemadigest.gg": {
+      "category": "entertainment",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "chroniclestandard.org": {
+      "category": "news",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "cybermedia.us": {
+      "category": "blogs",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "clean",
+      "leaksFound": 0
+    },
+    "recipeledger.info": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
+      "scanCount": 1,
+      "lastStatus": "unreachable",
+      "leaksFound": 0
+    },
+    "foodietimes.au": {
+      "category": "recipes",
+      "lastScannedAt": 1795849191414,
       "scanCount": 1,
       "lastStatus": "unreachable",
       "leaksFound": 0
