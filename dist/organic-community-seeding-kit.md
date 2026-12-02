@@ -1,5 +1,5 @@
 # SWEEPR Deepblock v1.4.0 — Organic Community Seeding & Launch Kit
-Generated: 2026-11-30T19:35:14.075Z | Zero Automated Emails (`zeroEmail: true`)
+Generated: 2026-12-02T03:13:47.325Z | Zero Automated Emails (`zeroEmail: true`)
 
 ## Reddit — r/browsers & r/privacy
 **Title:** We benchmarked Manifest V3 ad blockers on YouTube, TCF v2.2 cookie scroll locks, and multi-tab RAM
