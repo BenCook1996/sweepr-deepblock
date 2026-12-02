@@ -180,6 +180,13 @@ function resolveStripeSecretKey() {
 
 const STRIPE_SECRET_KEY = resolveStripeSecretKey();
 const IS_LIVE_STRIPE = /^([sr]k_live_)/.test(STRIPE_SECRET_KEY);
+const STRIPE_API_BASE = (() => {
+  const raw = String(process.env.STRIPE_API_BASE || '').trim().replace(/\/+$/, '');
+  if (!IS_PRODUCTION_ENV && raw && /^http:\/\/(?:127\.0\.0\.1|localhost)(?::\d+)?(?:\/v1)?$/i.test(raw)) {
+    return raw.endsWith('/v1') ? raw : `${raw}/v1`;
+  }
+  return 'https://api.stripe.com/v1';
+})();
 
 function resolveStripeWebhookSecret() {
   const envWh = (process.env.STRIPE_WEBHOOK_SECRET || process.env.DEEPBLOCK_STRIPE_WEBHOOK_SECRET || '').trim();
@@ -242,10 +249,14 @@ function formatAmount(amountMinor, cfg) {
   return cfg.symbolPosition === 'suffix' ? `${numStr}${cfg.symbol}` : `${cfg.symbol}${numStr}`;
 }
 
+function ownProp(obj, key) {
+  return obj && typeof obj === 'object' && Object.hasOwn(obj, key) ? obj[key] : undefined;
+}
+
 function buildLocalizedPricing(countryCode = 'GB', overrideCurrency) {
   const cc = (countryCode || 'GB').toUpperCase();
-  const currKey = (overrideCurrency || COUNTRY_TO_CURRENCY[cc] || 'gbp').toLowerCase();
-  const cfg = PRICING_BY_CURRENCY[currKey] || PRICING_BY_CURRENCY.gbp;
+  const currKey = (overrideCurrency || ownProp(COUNTRY_TO_CURRENCY, cc) || 'gbp').toLowerCase();
+  const cfg = ownProp(PRICING_BY_CURRENCY, currKey) || PRICING_BY_CURRENCY.gbp;
 
   const divisor = cfg.zeroDecimal ? 1 : 100;
   const annualMonthlyEq = Math.round(cfg.annualAmount / 12);
@@ -281,7 +292,7 @@ function buildLocalizedPricing(countryCode = 'GB', overrideCurrency) {
   return {
     country: cc,
     countryFlag: countryToFlag(cc),
-    language: COUNTRY_TO_LANG[cc] || 'en',
+    language: ownProp(COUNTRY_TO_LANG, cc) || 'en',
     currency: cfg.currency,
     currencyCode: cfg.currency.toUpperCase(),
     symbol: cfg.symbol,
@@ -372,7 +383,7 @@ async function stripeRequest(method, endpoint, params, options = {}) {
     throw new Error('Stripe is not configured on this server.');
   }
   const cleanEndpoint = endpoint.replace(/^\/+/, '');
-  let url = `https://api.stripe.com/v1/${cleanEndpoint}`;
+  let url = `${STRIPE_API_BASE}/${cleanEndpoint}`;
   const headers = {
     Authorization: `Bearer ${STRIPE_SECRET_KEY}`,
     'Stripe-Version': '2024-06-20',
@@ -739,6 +750,7 @@ async function reportBillingEventWithDlq(payload) {
 
 const DATA_DIR = process.env.DATA_DIR ? path.resolve(process.env.DATA_DIR) : path.join(__dirname, 'data');
 const WEBHOOK_DEDUPE_STORE_PATH = path.join(DATA_DIR, 'processed-webhooks.json');
+const CONSUMED_UPGRADE_SESSIONS_PATH = path.join(DATA_DIR, 'consumed-upgrade-sessions.json');
 const licenses = new Map();
 const negativeLicenseCache = new Map();
 const accountsById = new Map();
@@ -746,6 +758,8 @@ const accountsByEmail = new Map();
 const accountsBySubscriptionId = new Map();
 const usedIntroDiscountEmails = new Set();
 const processedWebhookEventIds = new Set();
+const consumedUpgradeSessionIds = new Set();
+const inFlightUpgradeSessionIds = new Set();
 try {
   if (fs.existsSync(WEBHOOK_DEDUPE_STORE_PATH)) {
     const savedIds = JSON.parse(fs.readFileSync(WEBHOOK_DEDUPE_STORE_PATH, 'utf8'));
@@ -756,6 +770,31 @@ try {
     }
   }
 } catch {}
+try {
+  if (fs.existsSync(CONSUMED_UPGRADE_SESSIONS_PATH)) {
+    const savedSessions = JSON.parse(fs.readFileSync(CONSUMED_UPGRADE_SESSIONS_PATH, 'utf8'));
+    if (Array.isArray(savedSessions)) {
+      for (const sid of savedSessions.slice(-5000)) {
+        if (typeof sid === 'string' && sid) consumedUpgradeSessionIds.add(sid);
+      }
+    }
+  }
+} catch {}
+
+function markUpgradeSessionConsumed(sessionId) {
+  if (!sessionId) return;
+  if (consumedUpgradeSessionIds.size >= 5000) {
+    const oldest = consumedUpgradeSessionIds.values().next().value;
+    if (oldest) consumedUpgradeSessionIds.delete(oldest);
+  }
+  consumedUpgradeSessionIds.add(sessionId);
+  try {
+    fs.mkdirSync(DATA_DIR, { recursive: true });
+    const tmpPath = `${CONSUMED_UPGRADE_SESSIONS_PATH}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(Array.from(consumedUpgradeSessionIds)), 'utf8');
+    fs.renameSync(tmpPath, CONSUMED_UPGRADE_SESSIONS_PATH);
+  } catch {}
+}
 
 function markWebhookEventProcessed(eventId) {
   if (!eventId) return;
@@ -773,7 +812,8 @@ function markWebhookEventProcessed(eventId) {
 }
 
 const MAX_DEVICES_PER_LICENSE = 5; // 1 primary device + 4 additional devices per paid subscription
-const HIGH_ENTROPY_LICENSE_KEY_RE = /^SWEEPR-[A-Z0-9]{2,8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
+const MAX_REFERRAL_BONUS_DAYS = 180; // Cap referral bonus Pro days per code / license (6 x 30 days)
+const HIGH_ENTROPY_LICENSE_KEY_RE = /^SWEEPR-(?!TRIAL-)[A-Z0-9]{2,8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
 const REFERRALS_FILE = path.join(DATA_DIR, 'referrals.json');
 const TRIALS_FILE = path.join(DATA_DIR, 'trials.json');
 const SUPPORT_DLQ_FILE = path.join(DATA_DIR, 'support-dlq.json');
@@ -843,17 +883,37 @@ function hashTrialIdentity(kind, raw) {
   return crypto.createHash('sha256').update(`sweepr_trial:${kind}:${val}`).digest('hex').slice(0, 32);
 }
 
+function getCappedReferralBonusDaysForKey(licenseKey, refStore = null) {
+  const upperKey = String(licenseKey || '').trim().toUpperCase();
+  if (!upperKey) return 0;
+  const store = refStore || loadReferralsStore();
+  const bonus = ownProp(store.licenseBonuses, upperKey);
+  return Math.min(MAX_REFERRAL_BONUS_DAYS, Math.max(0, Number(bonus?.bonusDays || 0)));
+}
+
+function getEffectiveTrialExpiresMs(trialRec, refStore = null) {
+  if (!trialRec || typeof trialRec !== 'object') return NaN;
+  const baseMs = Number(trialRec.trialExpiresAt || Date.parse(trialRec.expiresAt || ''));
+  if (!Number.isFinite(baseMs) || baseMs <= 0) return baseMs;
+  const bonusDays = getCappedReferralBonusDaysForKey(trialRec.trialKey || trialRec.licenseKey || '', refStore);
+  return baseMs + bonusDays * 86400000;
+}
+
 function applyReferralBonusToVerifyPayload(licenseKey, payload, alreadyAppliedDays = 0) {
   const upperKey = String(licenseKey || '').trim().toUpperCase();
   if (!upperKey || !payload || typeof payload !== 'object') return payload;
   const store = loadReferralsStore();
-  const bonus = store.licenseBonuses && store.licenseBonuses[upperKey];
-  const bonusDays = Math.max(0, Number(bonus?.bonusDays || 0));
+  const bonus = ownProp(store.licenseBonuses, upperKey);
+  const bonusDays = Math.min(MAX_REFERRAL_BONUS_DAYS, Math.max(0, Number(bonus?.bonusDays || 0)));
   if (bonusDays <= 0) return payload;
   const unappliedDays = Math.max(0, bonusDays - Math.max(0, Number(alreadyAppliedDays || 0)));
   const baseMs =
     payload.expiresAt && !Number.isNaN(Date.parse(payload.expiresAt))
       ? Date.parse(payload.expiresAt)
+      : bonus?.anchorAt && !Number.isNaN(Date.parse(bonus.anchorAt))
+      ? Date.parse(bonus.anchorAt)
+      : bonus?.updatedAt && !Number.isNaN(Date.parse(bonus.updatedAt))
+      ? Date.parse(bonus.updatedAt)
       : Date.now();
   return {
     ...payload,
@@ -1208,14 +1268,24 @@ function listAccountDevices(acc) {
 }
 
 function syncTrialAccountDevicesToStore(acc) {
-  if (!acc || (!acc.isTrial7d && acc.plan !== 'trial_7d')) return;
+  if (!acc) return;
   const upperKey = String(acc.licenseKey || '').trim().toUpperCase();
   if (!upperKey) return;
-  const store = loadTrialsStore();
-  const rec = store.trials && store.trials[upperKey];
-  if (!rec) return;
-  rec.devices = acc.devices instanceof Set ? Array.from(acc.devices) : [];
-  saveTrialsStore(store);
+  if (acc.isTrial7d || acc.plan === 'trial_7d') {
+    const store = loadTrialsStore();
+    const rec = ownProp(store.trials, upperKey);
+    if (!rec) return;
+    rec.devices = acc.devices instanceof Set ? Array.from(acc.devices) : [];
+    saveTrialsStore(store);
+    return;
+  }
+  if (acc.isReferralTrial || acc.plan === 'referral_trial_14d') {
+    const refStore = loadReferralsStore();
+    const rec = ownProp(refStore.trials, upperKey);
+    if (!rec) return;
+    rec.devices = acc.devices instanceof Set ? Array.from(acc.devices) : [];
+    saveReferralsStore(refStore);
+  }
 }
 
 function evictExpiredTrialAccountIfNeeded(accOrKey) {
@@ -1228,23 +1298,46 @@ function evictExpiredTrialAccountIfNeeded(accOrKey) {
       licenses.get(rawStr.toUpperCase()) ||
       accountsById.get(rawStr) ||
       accountsById.get(`trial_${rawStr.toUpperCase()}`) ||
+      accountsById.get(`reftrial_${rawStr.toUpperCase()}`) ||
       null;
   }
-  if (!acc || !acc.isTrial7d) return false;
+  if (!acc || (!acc.isTrial7d && !acc.isReferralTrial)) return false;
 
   const upperKey = String(acc.licenseKey || '').trim().toUpperCase();
-  const accExpMs = Number(acc.trialExpiresAt || Date.parse(acc.expiresAt || ''));
+  const refStore = loadReferralsStore();
+  const bonusDays = upperKey ? getCappedReferralBonusDaysForKey(upperKey, refStore) : 0;
+  const accBaseMs = Number(acc.trialExpiresAt || 0);
+  const accExpMs =
+    Number.isFinite(accBaseMs) && accBaseMs > 0
+      ? accBaseMs + bonusDays * 86400000
+      : (() => {
+          const parsedExp = Date.parse(acc.expiresAt || '');
+          const unapplied = Math.max(0, bonusDays - Number(acc.referralBonusDaysApplied || 0));
+          return Number.isFinite(parsedExp) && parsedExp > 0 ? parsedExp + unapplied * 86400000 : parsedExp;
+        })();
   let diskExpired = false;
   let diskMissing = false;
   if (upperKey) {
-    const store = loadTrialsStore();
-    const rec = store.trials && store.trials[upperKey];
-    if (!rec) {
-      diskMissing = true;
+    if (acc.isReferralTrial) {
+      const rec = ownProp(refStore.trials, upperKey);
+      if (!rec) {
+        diskMissing = true;
+      } else {
+        const recExpMs = getEffectiveTrialExpiresMs(rec, refStore);
+        if (!Number.isFinite(recExpMs) || recExpMs <= 0 || Date.now() >= recExpMs) {
+          diskExpired = true;
+        }
+      }
     } else {
-      const recExpMs = Number(rec.trialExpiresAt || Date.parse(rec.expiresAt || ''));
-      if (!Number.isFinite(recExpMs) || recExpMs <= 0 || Date.now() >= recExpMs) {
-        diskExpired = true;
+      const store = loadTrialsStore();
+      const rec = ownProp(store.trials, upperKey);
+      if (!rec) {
+        diskMissing = true;
+      } else {
+        const recExpMs = getEffectiveTrialExpiresMs(rec, refStore);
+        if (!Number.isFinite(recExpMs) || recExpMs <= 0 || Date.now() >= recExpMs) {
+          diskExpired = true;
+        }
       }
     }
   }
@@ -1262,6 +1355,7 @@ function evictExpiredTrialAccountIfNeeded(accOrKey) {
   if (upperKey) {
     licenses.delete(upperKey);
     accountsById.delete(`trial_${upperKey}`);
+    accountsById.delete(`reftrial_${upperKey}`);
   }
   return true;
 }
@@ -1270,24 +1364,37 @@ function findOrHydrateTrialAccount(candidateKey) {
   const upperKey = String(candidateKey || '').trim().toUpperCase();
   if (!upperKey || !HIGH_ENTROPY_LICENSE_KEY_RE.test(upperKey)) return null;
   const store = loadTrialsStore();
-  const rec = store.trials && store.trials[upperKey];
-  if (!rec) {
+  const trialRec = ownProp(store.trials, upperKey);
+  const refStore = loadReferralsStore();
+  const refTrialRec = !trialRec ? ownProp(refStore.trials, upperKey) : null;
+  const isReferral = Boolean(!trialRec && refTrialRec);
+  const rec = trialRec || refTrialRec;
+  if (!rec || (isReferral && rec.status !== 'trialing' && rec.status !== 'active')) {
     evictExpiredTrialAccountIfNeeded(upperKey);
     return null;
   }
-  const expMs = Number(rec.trialExpiresAt || Date.parse(rec.expiresAt || ''));
+  const bonusDays = getCappedReferralBonusDaysForKey(upperKey, refStore);
+  const baseExpMs = Number(rec.trialExpiresAt || Date.parse(rec.expiresAt || ''));
+  const expMs = getEffectiveTrialExpiresMs(rec, refStore);
   if (!Number.isFinite(expMs) || expMs <= 0 || expMs <= Date.now()) {
     evictExpiredTrialAccountIfNeeded(upperKey);
     return null;
   }
   const existing = licenses.get(upperKey);
-  if (existing && existing.isTrial7d) {
+  if (existing && (isReferral ? existing.isReferralTrial : existing.isTrial7d)) {
     if (evictExpiredTrialAccountIfNeeded(existing)) {
       return null;
     }
+    if (Number.isFinite(baseExpMs) && baseExpMs > 0) {
+      existing.trialExpiresAt = baseExpMs;
+    }
+    existing.expiresAt = new Date(expMs).toISOString();
+    existing.bonusProDaysEarned = bonusDays;
+    existing.referralBonusDaysApplied = bonusDays;
     if (!(existing.devices instanceof Set)) existing.devices = new Set();
     if (!(existing.deviceMeta instanceof Map)) existing.deviceMeta = new Map();
-    for (const devId of Array.isArray(rec.devices) ? rec.devices : []) {
+    for (const devRaw of Array.isArray(rec.devices) ? rec.devices : []) {
+      const devId = typeof devRaw === 'string' ? devRaw : devRaw?.id;
       if (devId && !existing.devices.has(devId)) {
         existing.devices.add(devId);
         if (!existing.deviceMeta.has(devId)) {
@@ -1303,7 +1410,11 @@ function findOrHydrateTrialAccount(candidateKey) {
     }
     return existing;
   }
-  const devicesSet = new Set(Array.isArray(rec.devices) ? rec.devices.filter(Boolean) : []);
+  const devicesSet = new Set(
+    (Array.isArray(rec.devices) ? rec.devices : [])
+      .map((d) => (typeof d === 'string' ? d : d?.id))
+      .filter(Boolean)
+  );
   const deviceMeta = new Map();
   const createdIso = rec.createdAt || new Date().toISOString();
   for (const devId of devicesSet) {
@@ -1315,25 +1426,39 @@ function findOrHydrateTrialAccount(candidateKey) {
       last_seen: createdIso
     });
   }
+  const startedMs = Number(rec.trialStartedAt) || (rec.createdAt ? Date.parse(rec.createdAt) : 0) || undefined;
   const acc = {
-    id: `trial_${upperKey}`,
+    id: `${isReferral ? 'reftrial' : 'trial'}_${upperKey}`,
     email: 'trial@sweeprdeepblock.com',
-    plan: rec.plan || 'trial_7d',
+    plan: rec.plan || (isReferral ? 'referral_trial_14d' : 'trial_7d'),
     status: 'trialing',
     licenseKey: upperKey,
     ramTamerAddon: true,
     entitlements: buildDeepblockEntitlements(true, false),
-    trialStartedAt: rec.trialStartedAt,
-    trialExpiresAt: expMs,
-    expiresAt: rec.expiresAt || new Date(expMs).toISOString(),
+    ...(startedMs && Number.isFinite(startedMs) ? { trialStartedAt: startedMs } : {}),
+    trialExpiresAt: baseExpMs,
+    expiresAt: new Date(expMs).toISOString(),
+    bonusProDaysEarned: bonusDays,
+    referralBonusDaysApplied: bonusDays,
     createdAt: createdIso,
     devices: devicesSet,
     deviceMeta,
-    isTrial7d: true
+    isTrial7d: !isReferral,
+    ...(isReferral ? { isReferralTrial: true } : {})
   };
   accountsById.set(acc.id, acc);
   licenses.set(upperKey, acc);
   return acc;
+}
+
+function resolveLocalAccountForKey(candidateKey) {
+  const upperKey = String(candidateKey || '').trim().toUpperCase();
+  if (!upperKey) return null;
+  const existing = licenses.get(candidateKey) || licenses.get(upperKey) || null;
+  if (existing && !existing.isTrial7d && !existing.isReferralTrial) {
+    return existing;
+  }
+  return findOrHydrateTrialAccount(upperKey);
 }
 
 function registerLocalDeviceForAccount(acc, deviceId, meta = {}) {
@@ -3094,7 +3219,13 @@ const server = http.createServer(async (req, res) => {
       return sendJson(res, 429, { error: 'rate_limit_exceeded' });
     }
     const body = await readBody(req);
-    const code = String(body?.code || body?.ref || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
+    if (body && body.__tooLarge) {
+      return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
+    const code = String(body.code || body.ref || '').trim().replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 64);
     if (!code) return sendJson(res, 400, { ok: false, error: 'missing_code' });
     crm.reportAffiliateClick({
       code,
@@ -3400,7 +3531,7 @@ function getCachedDynamicDelta() {
     const keys = Object.keys(PAYWALL_BANDIT_VARIANTS);
 
     let chosenKey = 'control_value_stack';
-    if (PAYWALL_BANDIT_VARIANTS[forceVariant]) {
+    if (Object.hasOwn(PAYWALL_BANDIT_VARIANTS, forceVariant)) {
       chosenKey = forceVariant;
     } else if (forceVariant === 'variant_a_breadth') {
       chosenKey = 'control_value_stack';
@@ -3453,24 +3584,38 @@ function getCachedDynamicDelta() {
   }
 
   if (req.method === 'POST' && pathname === '/api/ab/convert') {
-    const body = (await readBody(req)) || {};
+    if (!isSameOriginWriteRequest(req)) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'ab_convert', 20, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) {
+      return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    }
+    const safeBody = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
     const state = loadAbBanditState();
-    const rawVar = String(body.variant || body.banditVariant || state.leaderVariantId || 'control_value_stack').trim();
-    const chosenKey = PAYWALL_BANDIT_VARIANTS[rawVar]
+    const rawVar = String(safeBody.variant || safeBody.banditVariant || state.leaderVariantId || 'control_value_stack').trim();
+    const chosenKey = Object.hasOwn(PAYWALL_BANDIT_VARIANTS, rawVar)
       ? rawVar
       : rawVar === 'variant_b_risk_free_14d'
       ? 'renewal_transparency'
       : 'control_value_stack';
-    const plan = String(body.plan || 'annual').toLowerCase();
-    const amountGbp = Number(
-      body.amountGbp ||
-        (plan === 'suite_annual' ? 89.99 : plan === 'six_month' ? 19.99 : plan === 'monthly' ? 1.99 : 29.99)
-    );
+    const AB_PLAN_CANONICAL_GBP = {
+      suite_annual: 89.99,
+      annual: 29.99,
+      six_month: 19.99,
+      monthly: 1.99
+    };
+    const rawPlan = String(safeBody.plan || 'annual').trim().toLowerCase();
+    const plan = Object.hasOwn(AB_PLAN_CANONICAL_GBP, rawPlan) ? rawPlan : 'annual';
+    const amountGbp = AB_PLAN_CANONICAL_GBP[plan];
     state.stats[chosenKey].conversions = (state.stats[chosenKey].conversions || 0) + 1;
     state.stats[chosenKey].totalRevenueGbp = +(
       (state.stats[chosenKey].totalRevenueGbp || 0) + amountGbp
     ).toFixed(2);
-    if (plan === 'suite_annual' || body.includesSuite) {
+    if (plan === 'suite_annual' || safeBody.includesSuite === true) {
       state.stats[chosenKey].suiteAttachCount = (state.stats[chosenKey].suiteAttachCount || 0) + 1;
     }
     const updated = recomputeAndSaveAbBanditState(state);
@@ -3599,16 +3744,77 @@ function getCachedDynamicDelta() {
   // ============================================================================
   // API -0d: Zero-Email Viral Test Lab Share-Card & Give-1-Get-1 Referral Loop
   // ============================================================================
+  function isValidActiveOwnerLicenseForReferral(candidateKey, refStore) {
+    const upperKey = String(candidateKey || '').trim().toUpperCase();
+    if (!upperKey || !HIGH_ENTROPY_LICENSE_KEY_RE.test(upperKey)) return '';
+    const nowMs = Date.now();
+    let acc = resolveLocalAccountForKey(upperKey);
+    if (acc && evictExpiredTrialAccountIfNeeded(acc)) {
+      acc = null;
+    }
+    if (acc && (acc.status === 'active' || acc.status === 'trialing')) {
+      if (acc.isTrial7d || acc.isReferralTrial) {
+        const effectiveExpMs = getEffectiveTrialExpiresMs(acc, refStore);
+        if (Number.isFinite(effectiveExpMs) && effectiveExpMs > nowMs) {
+          return upperKey;
+        }
+      } else {
+        const expMs = acc.expiresAt ? Date.parse(acc.expiresAt) : NaN;
+        if (!acc.expiresAt || (Number.isFinite(expMs) && expMs > nowMs)) {
+          return upperKey;
+        }
+      }
+    }
+    const refTrial = refStore ? ownProp(refStore.trials, upperKey) : null;
+    if (refTrial && (refTrial.status === 'trialing' || refTrial.status === 'active')) {
+      const expMs = getEffectiveTrialExpiresMs(refTrial, refStore);
+      if (Number.isFinite(expMs) && expMs > nowMs) {
+        return upperKey;
+      }
+    }
+    return '';
+  }
+
   if (req.method === 'POST' && pathname === '/api/referral/create') {
-    const body = (await readBody(req)) || {};
+    if (!isSameOriginWriteRequest(req)) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'referral_create', 20, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) {
+      return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
+    const store = loadReferralsStore();
     const rawLicenseKey = String(body.licenseKey || body.license_key || '').trim().toUpperCase();
-    const validOwnerLicense = HIGH_ENTROPY_LICENSE_KEY_RE.test(rawLicenseKey) ? rawLicenseKey : '';
-    const ownerKey = String(validOwnerLicense || body.deviceId || body.accountId || getClientIp(req)).trim();
+    let validOwnerLicense = isValidActiveOwnerLicenseForReferral(rawLicenseKey, store);
+    if (!validOwnerLicense && rawLicenseKey && HIGH_ENTROPY_LICENSE_KEY_RE.test(rawLicenseKey)) {
+      try {
+        const crmVerify = await crm.verifyKey(rawLicenseKey, '', getClientIp(req));
+        const crmStatus = String(crmVerify?.data?.status || '').toLowerCase();
+        if (crmVerify?.ok && crmVerify.data?.valid && (crmStatus === 'active' || crmStatus === 'trialing')) {
+          upsertLocalAccount({
+            email: crmVerify.data.email || '',
+            plan: crmVerify.data.plan || 'annual',
+            ramTamerAddon: true,
+            status: crmStatus,
+            licenseKey: crmVerify.data.licenseKey || crmVerify.data.license_key || rawLicenseKey
+          });
+          validOwnerLicense = isValidActiveOwnerLicenseForReferral(rawLicenseKey, store);
+        }
+      } catch {}
+    }
+    const cleanDeviceId = typeof body.deviceId === 'string' ? body.deviceId.trim().slice(0, 128) : '';
+    const cleanAccountId = typeof body.accountId === 'string' ? body.accountId.trim().slice(0, 128) : '';
+    const ownerKey = String(validOwnerLicense || cleanDeviceId || cleanAccountId || getClientIp(req)).trim();
     const hmac = crypto.createHash('sha256').update(`sweepr_ref:${ownerKey}`).digest('hex').slice(0, 8);
     const code = `u_${hmac}`;
     const ownerHash = crypto.createHash('sha256').update(ownerKey).digest('hex').slice(0, 16);
-    const store = loadReferralsStore();
-    if (!store.codes[code]) {
+    if (!Object.hasOwn(store.codes, code)) {
       store.codes[code] = {
         code,
         ownerHash,
@@ -3651,7 +3857,7 @@ function getCachedDynamicDelta() {
   if (req.method === 'GET' && pathname === '/api/referral/status') {
     const code = String(parsedUrl.searchParams.get('code') || '').trim();
     const store = loadReferralsStore();
-    const rec = store.codes[code];
+    const rec = ownProp(store.codes, code);
     if (!rec) {
       return sendJson(res, 404, { ok: false, error: 'referral_code_not_found' }, {}, req);
     }
@@ -3675,12 +3881,25 @@ function getCachedDynamicDelta() {
   }
 
   if (req.method === 'POST' && pathname === '/api/referral/redeem') {
-    const body = (await readBody(req)) || {};
+    if (!isSameOriginWriteRequest(req, { allowExtension: true })) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'referral_redeem', 20, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) {
+      return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
     const code = String(body.code || body.ref || '').trim();
     const friendLicenseKey = String(body.licenseKey || body.license_key || '').trim().toUpperCase();
-    const friendDeviceId = String(body.deviceId || getClientIp(req)).trim();
+    const cleanFriendDeviceId = typeof body.deviceId === 'string' ? body.deviceId.trim().slice(0, 128) : '';
+    const friendDeviceId = String(cleanFriendDeviceId || getClientIp(req)).trim();
     const store = loadReferralsStore();
-    const rec = store.codes[code];
+    const rec = ownProp(store.codes, code);
     if (!rec) {
       return sendJson(res, 404, { ok: false, error: 'invalid_referral_code' }, {}, req);
     }
@@ -3718,9 +3937,30 @@ function getCachedDynamicDelta() {
       );
     }
 
+    const currentCodeBonusDays = Math.max(0, Number(rec.bonusProDaysEarned || 0));
+    const existingOwnerBonus = rec.ownerLicenseKey ? ownProp(store.licenseBonuses, rec.ownerLicenseKey) : null;
+    const currentLicenseBonusDays = Math.max(0, Number(existingOwnerBonus?.bonusDays || 0));
+    if (
+      currentCodeBonusDays >= MAX_REFERRAL_BONUS_DAYS ||
+      currentLicenseBonusDays >= MAX_REFERRAL_BONUS_DAYS
+    ) {
+      return sendJson(
+        res,
+        429,
+        {
+          ok: false,
+          error: 'referral_limit_reached',
+          maxBonusDays: MAX_REFERRAL_BONUS_DAYS,
+          message: `Maximum referral bonus limit (${MAX_REFERRAL_BONUS_DAYS} days) reached.`
+        },
+        {},
+        req
+      );
+    }
+
     const genSeg = () => crypto.randomBytes(2).toString('hex').toUpperCase();
     let trialKey = `SWEEPR-DB-${genSeg()}-${genSeg()}-${genSeg()}`;
-    while (store.trials[trialKey]) {
+    while (Object.hasOwn(store.trials, trialKey)) {
       trialKey = `SWEEPR-DB-${genSeg()}-${genSeg()}-${genSeg()}`;
     }
     const nowMs = Date.now();
@@ -3747,29 +3987,47 @@ function getCachedDynamicDelta() {
       trialKey,
       redeemedAt: nowIso
     });
+    const remainingCodeCap = Math.max(0, MAX_REFERRAL_BONUS_DAYS - currentCodeBonusDays);
+    const remainingLicenseCap = rec.ownerLicenseKey
+      ? Math.max(0, MAX_REFERRAL_BONUS_DAYS - currentLicenseBonusDays)
+      : MAX_REFERRAL_BONUS_DAYS;
+    const addedBonusDays = Math.min(30, remainingCodeCap, remainingLicenseCap);
+
     rec.referralsCompleted = (rec.referralsCompleted || 0) + 1;
-    rec.bonusProDaysEarned = (rec.bonusProDaysEarned || 0) + 30;
+    rec.bonusProDaysEarned = currentCodeBonusDays + addedBonusDays;
 
     if (rec.ownerLicenseKey) {
-      const existingBonus = store.licenseBonuses[rec.ownerLicenseKey] || { bonusDays: 0 };
-      store.licenseBonuses[rec.ownerLicenseKey] = {
-        bonusDays: Number(existingBonus.bonusDays || 0) + 30,
-        updatedAt: nowIso
-      };
-      try {
-        const ownerAccount =
-          licenses.get(rec.ownerLicenseKey) ||
-          licenses.get(String(rec.ownerLicenseKey).toUpperCase());
-        if (ownerAccount) {
-          const baseExp =
-            ownerAccount.expiresAt && !Number.isNaN(Date.parse(ownerAccount.expiresAt))
-              ? Date.parse(ownerAccount.expiresAt)
-              : nowMs;
-          ownerAccount.expiresAt = new Date(baseExp + 30 * 86400000).toISOString();
-          ownerAccount.bonusProDaysEarned = store.licenseBonuses[rec.ownerLicenseKey].bonusDays;
-          ownerAccount.referralBonusDaysApplied = Number(ownerAccount.referralBonusDaysApplied || 0) + 30;
-        }
-      } catch {}
+      const verifiedOwnerKey = isValidActiveOwnerLicenseForReferral(rec.ownerLicenseKey, store);
+      if (verifiedOwnerKey && addedBonusDays > 0) {
+        const newLicenseBonusDays = Math.min(MAX_REFERRAL_BONUS_DAYS, currentLicenseBonusDays + addedBonusDays);
+        store.licenseBonuses[verifiedOwnerKey] = {
+          bonusDays: newLicenseBonusDays,
+          anchorAt: existingOwnerBonus?.anchorAt || nowIso,
+          updatedAt: nowIso
+        };
+        try {
+          const ownerAccount =
+            licenses.get(verifiedOwnerKey) ||
+            licenses.get(String(verifiedOwnerKey).toUpperCase());
+          if (ownerAccount) {
+            if (ownerAccount.isTrial7d || ownerAccount.isReferralTrial) {
+              const baseTrialMs = Number(ownerAccount.trialExpiresAt || Date.parse(ownerAccount.expiresAt || ''));
+              if (Number.isFinite(baseTrialMs) && baseTrialMs > 0) {
+                ownerAccount.expiresAt = new Date(baseTrialMs + newLicenseBonusDays * 86400000).toISOString();
+                ownerAccount.referralBonusDaysApplied = newLicenseBonusDays;
+              }
+            } else if (ownerAccount.expiresAt && !Number.isNaN(Date.parse(ownerAccount.expiresAt))) {
+              const baseExp = Date.parse(ownerAccount.expiresAt);
+              ownerAccount.expiresAt = new Date(baseExp + addedBonusDays * 86400000).toISOString();
+              ownerAccount.referralBonusDaysApplied = Math.min(
+                MAX_REFERRAL_BONUS_DAYS,
+                Number(ownerAccount.referralBonusDaysApplied || 0) + addedBonusDays
+              );
+            }
+            ownerAccount.bonusProDaysEarned = newLicenseBonusDays;
+          }
+        } catch {}
+      }
     }
 
     saveReferralsStore(store);
@@ -3864,18 +4122,18 @@ function getCachedDynamicDelta() {
     const fpHash = deviceFingerprint ? hashTrialIdentity('fp', deviceFingerprint) : '';
     const store = loadTrialsStore();
     const existingKey =
-      (installHash && store.byIdentityHash[installHash]) ||
-      (fpHash && store.byIdentityHash[fpHash]) ||
+      (installHash && ownProp(store.byIdentityHash, installHash)) ||
+      (fpHash && ownProp(store.byIdentityHash, fpHash)) ||
       '';
-    const existing = existingKey ? store.trials[existingKey] : null;
+    const existing = existingKey ? ownProp(store.trials, existingKey) : null;
 
     if (existing) {
       let mutated = false;
-      if (installHash && store.byIdentityHash[installHash] !== existing.trialKey) {
+      if (installHash && ownProp(store.byIdentityHash, installHash) !== existing.trialKey) {
         store.byIdentityHash[installHash] = existing.trialKey;
         mutated = true;
       }
-      if (fpHash && store.byIdentityHash[fpHash] !== existing.trialKey) {
+      if (fpHash && ownProp(store.byIdentityHash, fpHash) !== existing.trialKey) {
         store.byIdentityHash[fpHash] = existing.trialKey;
         mutated = true;
       }
@@ -3889,8 +4147,12 @@ function getCachedDynamicDelta() {
       }
       if (mutated) saveTrialsStore(store);
 
-      const expMs = Number(existing.trialExpiresAt || Date.parse(existing.expiresAt || ''));
+      const refStoreForExisting = loadReferralsStore();
+      const bonusDaysForExisting = getCappedReferralBonusDaysForKey(existing.trialKey, refStoreForExisting);
+      const expMs = getEffectiveTrialExpiresMs(existing, refStoreForExisting);
       const expired = Number.isFinite(expMs) && expMs > 0 && Date.now() >= expMs;
+      const effectiveExpiresIso =
+        Number.isFinite(expMs) && expMs > 0 ? new Date(expMs).toISOString() : existing.expiresAt;
       return sendJson(
         res,
         200,
@@ -3903,8 +4165,9 @@ function getCachedDynamicDelta() {
           status: expired ? 'trial_expired' : 'trialing',
           plan: existing.plan || 'trial_7d',
           trialStartedAt: existing.trialStartedAt,
-          trialExpiresAt: existing.trialExpiresAt,
-          expiresAt: existing.expiresAt,
+          trialExpiresAt: expMs,
+          expiresAt: effectiveExpiresIso,
+          ...(bonusDaysForExisting > 0 ? { bonusProDaysEarned: bonusDaysForExisting } : {}),
           maxDevices: MAX_DEVICES_PER_LICENSE,
           devicesUsed: existing.devices.length
         },
@@ -3914,7 +4177,7 @@ function getCachedDynamicDelta() {
     }
 
     let trialKey = generateHighEntropyLicenseKey();
-    while (store.trials[trialKey] || licenses.has(trialKey)) {
+    while (Object.hasOwn(store.trials, trialKey) || licenses.has(trialKey)) {
       trialKey = generateHighEntropyLicenseKey();
     }
     const nowMs = Date.now();
@@ -4044,8 +4307,26 @@ function getCachedDynamicDelta() {
   }
 
   if (req.method === 'POST' && pathname === '/api/automations/run') {
-    const body = (await readBody(req)) || {};
-    const targetId = String(body.id || body.jobId || 'all').trim();
+    if (!checkRateLimit(req, 'automations_run', 10, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    if (!isAdminAuthConfigured()) {
+      return sendJson(res, 503, { ok: false, error: 'admin_not_configured', message: 'Administrative secret is not configured.' }, {}, req);
+    }
+    if (!hasBlockedSitesAdminAuth(req)) {
+      return sendJson(res, 401, { ok: false, error: 'unauthorized', message: 'Administrative authentication required.' }, {}, req);
+    }
+    if (req.headers.origin || req.headers['sec-fetch-site'] === 'cross-site' || req.headers.referer) {
+      if (!isSameOriginWriteRequest(req)) {
+        return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+      }
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) {
+      return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    }
+    const safeBody = body && typeof body === 'object' && !Array.isArray(body) ? body : {};
+    const targetId = String(safeBody.id || safeBody.jobId || 'all').trim();
     if (typeof global.__enqueueCmoAutomation === 'function') {
       const queued = global.__enqueueCmoAutomation(targetId);
       return sendJson(res, 202, { ok: true, status: 'queued', queuedJobs: queued }, {}, req);
@@ -4162,7 +4443,10 @@ function getCachedDynamicDelta() {
       return sendJson(res, 429, { error: 'rate_limit_exceeded' });
     }
     const body = await readBody(req);
-    if (body && body.__tooLarge) return sendJson(res, 413, { error: 'payload_too_large' });
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
     const email = (body?.email || '').trim().toLowerCase();
     if (!isValidEmail(email)) {
       return sendJson(res, 400, { error: 'invalid_email' });
@@ -4198,7 +4482,10 @@ function getCachedDynamicDelta() {
       return sendJson(res, 429, { error: 'Too many checkout attempts. Please wait a moment and try again.' });
     }
     const body = await readBody(req);
-    if (body && body.__tooLarge) return sendJson(res, 413, { error: 'payload_too_large' });
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
     if (!body) return sendJson(res, 400, { error: 'Invalid request body.' });
     if (
       body.cardNumber ||
@@ -4589,7 +4876,10 @@ function getCachedDynamicDelta() {
       return sendJson(res, 429, { error: 'rate_limit_exceeded' });
     }
     const body = await readBody(req);
-    if (body && body.__tooLarge) return sendJson(res, 413, { error: 'payload_too_large' });
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
     const subscriptionId = typeof body?.subscriptionId === 'string' ? body.subscriptionId.trim() : '';
     const accountId = typeof body?.accountId === 'string' ? body.accountId.trim() : '';
     const checkOnly = Boolean(body?.checkOnly);
@@ -4750,7 +5040,10 @@ function getCachedDynamicDelta() {
       return sendJson(res, 429, { error: 'rate_limit_exceeded' });
     }
     const body = await readBody(req);
-    if (body && body.__tooLarge) return sendJson(res, 413, { error: 'payload_too_large' });
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
     const eventName = String(body?.event_name || 'Purchase').slice(0, 64);
     const eventId = String(body?.event_id || `ord_${Date.now()}`).slice(0, 128);
     const value = Number(body?.value) > 0 ? Number(Number(body.value).toFixed(2)) : 59.99;
@@ -5268,15 +5561,18 @@ function getCachedDynamicDelta() {
     }
     if (verifiedHighKey) {
       const trialsStoreForActivate = loadTrialsStore();
-      const localTrialRec = trialsStoreForActivate.trials?.[verifiedHighKey];
+      const localTrialRec = ownProp(trialsStoreForActivate.trials, verifiedHighKey);
       if (localTrialRec) {
-        const expMs = Number(localTrialRec.trialExpiresAt || Date.parse(localTrialRec.expiresAt || ''));
+        const refStoreForActivate = loadReferralsStore();
+        const bonusDays = getCappedReferralBonusDaysForKey(verifiedHighKey, refStoreForActivate);
+        const expMs = getEffectiveTrialExpiresMs(localTrialRec, refStoreForActivate);
         if (Number.isFinite(expMs) && expMs > 0 && Date.now() >= expMs) {
           return sendJson(res, 403, {
             ok: false,
             valid: false,
             status: 'trial_expired',
             error: 'trial_expired',
+            ...(bonusDays > 0 ? { bonusProDaysEarned: bonusDays } : {}),
             message: 'Your 7-day Pro trial has expired.'
           });
         }
@@ -5296,22 +5592,81 @@ function getCachedDynamicDelta() {
           localTrialRec.devices.push(actDeviceId);
           saveTrialsStore(trialsStoreForActivate);
         }
-        return sendJson(res, 200, {
-          ok: true,
-          valid: true,
-          project_id: 'deepblock',
-          licenseKey: localTrialRec.trialKey,
-          plan: localTrialRec.plan || 'trial_7d',
-          status: 'trialing',
-          ramTamerAddon: true,
-          entitlements: buildDeepblockEntitlements(true, false),
-          trialStartedAt: localTrialRec.trialStartedAt,
-          trialExpiresAt: localTrialRec.trialExpiresAt,
-          expiresAt: localTrialRec.expiresAt,
-          devices_used: localTrialRec.devices.length,
-          devices_max: MAX_DEVICES_PER_LICENSE,
-          maxDevices: MAX_DEVICES_PER_LICENSE
-        });
+        return sendJson(
+          res,
+          200,
+          applyReferralBonusToVerifyPayload(localTrialRec.trialKey, {
+            ok: true,
+            valid: true,
+            project_id: 'deepblock',
+            licenseKey: localTrialRec.trialKey,
+            plan: localTrialRec.plan || 'trial_7d',
+            status: 'trialing',
+            ramTamerAddon: true,
+            entitlements: buildDeepblockEntitlements(true, false),
+            trialStartedAt: localTrialRec.trialStartedAt,
+            trialExpiresAt: expMs,
+            expiresAt: localTrialRec.expiresAt,
+            devices_used: localTrialRec.devices.length,
+            devices_max: MAX_DEVICES_PER_LICENSE,
+            maxDevices: MAX_DEVICES_PER_LICENSE
+          })
+        );
+      }
+      const refStoreForActivate = loadReferralsStore();
+      const refTrialRec = ownProp(refStoreForActivate.trials, verifiedHighKey);
+      if (refTrialRec && (refTrialRec.status === 'trialing' || refTrialRec.status === 'active')) {
+        const bonusDays = getCappedReferralBonusDaysForKey(verifiedHighKey, refStoreForActivate);
+        const expMs = getEffectiveTrialExpiresMs(refTrialRec, refStoreForActivate);
+        if (Number.isFinite(expMs) && expMs > 0 && Date.now() >= expMs) {
+          evictExpiredTrialAccountIfNeeded(verifiedHighKey);
+          return sendJson(res, 403, {
+            ok: false,
+            valid: false,
+            status: 'trial_expired',
+            error: 'trial_expired',
+            ...(bonusDays > 0 ? { bonusProDaysEarned: bonusDays } : {}),
+            message: 'Your 14-day referral Pro trial has expired.'
+          });
+        }
+        const actDeviceId = String(body?.device_id || '').trim().slice(0, 128);
+        if (!Array.isArray(refTrialRec.devices)) refTrialRec.devices = [];
+        if (actDeviceId && !refTrialRec.devices.some((d) => (typeof d === 'string' ? d : d?.id) === actDeviceId)) {
+          if (refTrialRec.devices.length >= MAX_DEVICES_PER_LICENSE) {
+            return sendJson(res, 403, {
+              ok: false,
+              valid: false,
+              error: 'device_limit_reached',
+              message: `Device limit reached (${MAX_DEVICES_PER_LICENSE} devices max).`,
+              devices_used: refTrialRec.devices.length,
+              devices_max: MAX_DEVICES_PER_LICENSE
+            });
+          }
+          refTrialRec.devices.push(actDeviceId);
+          saveReferralsStore(refStoreForActivate);
+        }
+        const refStartedAt = refTrialRec.createdAt ? Date.parse(refTrialRec.createdAt) : NaN;
+        return sendJson(
+          res,
+          200,
+          applyReferralBonusToVerifyPayload(refTrialRec.trialKey, {
+            ok: true,
+            valid: true,
+            project_id: 'deepblock',
+            licenseKey: refTrialRec.trialKey,
+            plan: refTrialRec.plan || 'referral_trial_14d',
+            isReferralTrial: true,
+            status: 'trialing',
+            ramTamerAddon: true,
+            entitlements: buildDeepblockEntitlements(true, false),
+            ...(Number.isFinite(refStartedAt) && refStartedAt > 0 ? { trialStartedAt: refStartedAt } : {}),
+            ...(Number.isFinite(expMs) && expMs > 0 ? { trialExpiresAt: expMs } : {}),
+            expiresAt: refTrialRec.expiresAt,
+            devices_used: refTrialRec.devices.length,
+            devices_max: MAX_DEVICES_PER_LICENSE,
+            maxDevices: MAX_DEVICES_PER_LICENSE
+          })
+        );
       }
     }
     return sendJson(res, crmRes.status || 401, crmRes.data);
@@ -5360,6 +5715,150 @@ function getCachedDynamicDelta() {
             entitlements: buildDeepblockEntitlements(true, planName === 'suite_annual'),
             status: offline.claims.status || 'active'
           })
+        );
+      }
+    }
+
+    let record = licenses.get(key) || licenses.get(key.toUpperCase());
+    let expiredHydratedTrial = null;
+    if (record && evictExpiredTrialAccountIfNeeded(record)) {
+      expiredHydratedTrial = record;
+      record = null;
+    }
+    const isNonTrialLocalRecord = Boolean(record && !record.isTrial7d && !record.isReferralTrial);
+    const refStoreForVerify = isHighEntropyKey ? loadReferralsStore() : { trials: {} };
+    const referralTrialRec = isHighEntropyKey ? ownProp(refStoreForVerify.trials, key.toUpperCase()) : null;
+    const trialsStoreForVerify = isHighEntropyKey ? loadTrialsStore() : { trials: {} };
+    const trialRec = isHighEntropyKey ? ownProp(trialsStoreForVerify.trials, key.toUpperCase()) : null;
+
+    // 1b. Local trial / referral trial stores are authoritative when no non-trial paid record exists
+    if (isHighEntropyKey && !isNonTrialLocalRecord) {
+      if (referralTrialRec) {
+        const bonusDays = getCappedReferralBonusDaysForKey(referralTrialRec.trialKey, refStoreForVerify);
+        const expMs = getEffectiveTrialExpiresMs(referralTrialRec, refStoreForVerify);
+        const effectiveExpiresIso =
+          Number.isFinite(expMs) && expMs > 0 ? new Date(expMs).toISOString() : referralTrialRec.expiresAt;
+        const refStartedAt = referralTrialRec.createdAt ? Date.parse(referralTrialRec.createdAt) : NaN;
+        if (Number.isFinite(expMs) && expMs > 0 && Date.now() >= expMs) {
+          evictExpiredTrialAccountIfNeeded(key);
+          return sendJson(res, 403, {
+            valid: false,
+            status: 'trial_expired',
+            error: 'trial_expired',
+            plan: referralTrialRec.plan || 'referral_trial_14d',
+            ...(Number.isFinite(refStartedAt) && refStartedAt > 0 ? { trialStartedAt: refStartedAt } : {}),
+            trialExpiresAt: expMs,
+            expiresAt: effectiveExpiresIso,
+            ...(bonusDays > 0 ? { bonusProDaysEarned: bonusDays } : {}),
+            message: 'Your 14-day referral Pro trial has expired.'
+          });
+        }
+        if (!Array.isArray(referralTrialRec.devices)) referralTrialRec.devices = [];
+        if (deviceId) {
+          const alreadyRegistered = referralTrialRec.devices.some((d) => (typeof d === 'string' ? d : d?.id) === deviceId);
+          if (!alreadyRegistered) {
+            if (referralTrialRec.devices.length >= MAX_DEVICES_PER_LICENSE) {
+              return sendJson(res, 403, {
+                valid: false,
+                error: 'device_limit_reached',
+                message: `Device limit reached (${MAX_DEVICES_PER_LICENSE} devices max).`,
+                devices_used: referralTrialRec.devices.length,
+                devices_max: MAX_DEVICES_PER_LICENSE
+              });
+            }
+            referralTrialRec.devices.push(deviceId);
+            saveReferralsStore(refStoreForVerify);
+          }
+        }
+        return sendJson(
+          res,
+          200,
+          applyReferralBonusToVerifyPayload(referralTrialRec.trialKey, {
+            valid: true,
+            project_id: 'deepblock',
+            licenseKey: referralTrialRec.trialKey,
+            plan: referralTrialRec.plan || 'referral_trial_14d',
+            isReferralTrial: true,
+            ramTamerAddon: true,
+            entitlements: buildDeepblockEntitlements(true, false),
+            status: 'trialing',
+            ...(Number.isFinite(refStartedAt) && refStartedAt > 0 ? { trialStartedAt: refStartedAt } : {}),
+            ...(Number.isFinite(expMs) && expMs > 0 ? { trialExpiresAt: expMs } : {}),
+            expiresAt: referralTrialRec.expiresAt,
+            devices_used: referralTrialRec.devices.length,
+            devices_max: MAX_DEVICES_PER_LICENSE
+          })
+        );
+      }
+
+      if (trialRec) {
+        const bonusDays = getCappedReferralBonusDaysForKey(trialRec.trialKey, refStoreForVerify);
+        const expMs = getEffectiveTrialExpiresMs(trialRec, refStoreForVerify);
+        const effectiveExpiresIso =
+          Number.isFinite(expMs) && expMs > 0 ? new Date(expMs).toISOString() : trialRec.expiresAt;
+        if (Number.isFinite(expMs) && expMs > 0 && Date.now() >= expMs) {
+          evictExpiredTrialAccountIfNeeded(key);
+          return sendJson(
+            res,
+            403,
+            {
+              valid: false,
+              status: 'trial_expired',
+              error: 'trial_expired',
+              plan: trialRec.plan || 'trial_7d',
+              trialStartedAt: trialRec.trialStartedAt,
+              trialExpiresAt: expMs,
+              expiresAt: effectiveExpiresIso,
+              ...(bonusDays > 0 ? { bonusProDaysEarned: bonusDays } : {}),
+              message: 'Your 7-day Pro trial has expired.'
+            },
+            {},
+            req
+          );
+        }
+        if (!Array.isArray(trialRec.devices)) trialRec.devices = [];
+        if (deviceId) {
+          const alreadyRegistered = trialRec.devices.some((d) => (typeof d === 'string' ? d : d?.id) === deviceId);
+          if (!alreadyRegistered) {
+            if (trialRec.devices.length >= MAX_DEVICES_PER_LICENSE) {
+              return sendJson(
+                res,
+                403,
+                {
+                  valid: false,
+                  error: 'device_limit_reached',
+                  message: `Device limit reached (${MAX_DEVICES_PER_LICENSE} devices max).`,
+                  devices_used: trialRec.devices.length,
+                  devices_max: MAX_DEVICES_PER_LICENSE
+                },
+                {},
+                req
+              );
+            }
+            trialRec.devices.push(deviceId);
+            saveTrialsStore(trialsStoreForVerify);
+          }
+        }
+        return sendJson(
+          res,
+          200,
+          applyReferralBonusToVerifyPayload(trialRec.trialKey, {
+            valid: true,
+            project_id: 'deepblock',
+            licenseKey: trialRec.trialKey,
+            plan: trialRec.plan || 'trial_7d',
+            status: 'trialing',
+            ramTamerAddon: true,
+            entitlements: buildDeepblockEntitlements(true, false),
+            trialStartedAt: trialRec.trialStartedAt,
+            trialExpiresAt: expMs,
+            expiresAt: trialRec.expiresAt,
+            devices_used: trialRec.devices.length,
+            devices_max: MAX_DEVICES_PER_LICENSE,
+            maxDevices: MAX_DEVICES_PER_LICENSE
+          }),
+          {},
+          req
         );
       }
     }
@@ -5421,16 +5920,11 @@ function getCachedDynamicDelta() {
       }
     }
 
-    let record = licenses.get(key) || licenses.get(key.toUpperCase());
-    let expiredHydratedTrial = null;
+    record = licenses.get(key) || licenses.get(key.toUpperCase());
     if (record && evictExpiredTrialAccountIfNeeded(record)) {
       expiredHydratedTrial = record;
       record = null;
     }
-    const refStoreForVerify = isHighEntropyKey ? loadReferralsStore() : { trials: {} };
-    const referralTrialRec = isHighEntropyKey ? refStoreForVerify.trials?.[key.toUpperCase()] : null;
-    const trialsStoreForVerify = isHighEntropyKey ? loadTrialsStore() : { trials: {} };
-    const trialRec = isHighEntropyKey ? trialsStoreForVerify.trials?.[key.toUpperCase()] : null;
 
     const negExpiresAt = negativeLicenseCache.get(key.toUpperCase());
     if (!record && !referralTrialRec && !trialRec && negExpiresAt && Date.now() < negExpiresAt) {
@@ -5509,11 +6003,15 @@ function getCachedDynamicDelta() {
         );
       }
 
-      if (record.isReferralTrial && record.expiresAt && Date.now() > Date.parse(record.expiresAt)) {
+      if (record.isReferralTrial && evictExpiredTrialAccountIfNeeded(record)) {
         return sendJson(res, 403, {
           valid: false,
-          status: 'expired',
+          status: 'trial_expired',
           error: 'trial_expired',
+          plan: record.plan || 'referral_trial_14d',
+          ...(record.trialStartedAt ? { trialStartedAt: record.trialStartedAt } : {}),
+          ...(record.trialExpiresAt ? { trialExpiresAt: record.trialExpiresAt } : {}),
+          ...(record.expiresAt ? { expiresAt: record.expiresAt } : {}),
           message: 'Your 14-day referral Pro trial has expired.'
         });
       }
@@ -5550,117 +6048,6 @@ function getCachedDynamicDelta() {
         );
       }
       return sendJson(res, 403, { valid: false, status: record.status, error: 'subscription_inactive' });
-    }
-
-    if (referralTrialRec) {
-      if (referralTrialRec.expiresAt && Date.now() > Date.parse(referralTrialRec.expiresAt)) {
-        return sendJson(res, 403, {
-          valid: false,
-          status: 'expired',
-          error: 'trial_expired',
-          message: 'Your 14-day referral Pro trial has expired.'
-        });
-      }
-      if (!Array.isArray(referralTrialRec.devices)) referralTrialRec.devices = [];
-      if (deviceId) {
-        const alreadyRegistered = referralTrialRec.devices.some((d) => (typeof d === 'string' ? d : d?.id) === deviceId);
-        if (!alreadyRegistered) {
-          if (referralTrialRec.devices.length >= MAX_DEVICES_PER_LICENSE) {
-            return sendJson(res, 403, {
-              valid: false,
-              error: 'device_limit_reached',
-              message: `Device limit reached (${MAX_DEVICES_PER_LICENSE} devices max).`,
-              devices_used: referralTrialRec.devices.length,
-              devices_max: MAX_DEVICES_PER_LICENSE
-            });
-          }
-          referralTrialRec.devices.push(deviceId);
-          saveReferralsStore(refStoreForVerify);
-        }
-      }
-      return sendJson(
-        res,
-        200,
-        applyReferralBonusToVerifyPayload(referralTrialRec.trialKey, {
-          valid: true,
-          project_id: 'deepblock',
-          licenseKey: referralTrialRec.trialKey,
-          plan: referralTrialRec.plan || 'referral_trial_14d',
-          isReferralTrial: true,
-          ramTamerAddon: true,
-          entitlements: buildDeepblockEntitlements(true, false),
-          status: 'trialing',
-          expiresAt: referralTrialRec.expiresAt,
-          devices_used: referralTrialRec.devices.length,
-          devices_max: MAX_DEVICES_PER_LICENSE
-        })
-      );
-    }
-
-    if (trialRec) {
-      const expMs = Number(trialRec.trialExpiresAt || Date.parse(trialRec.expiresAt || ''));
-      if (Number.isFinite(expMs) && expMs > 0 && Date.now() >= expMs) {
-        return sendJson(
-          res,
-          403,
-          {
-            valid: false,
-            status: 'trial_expired',
-            error: 'trial_expired',
-            plan: trialRec.plan || 'trial_7d',
-            trialStartedAt: trialRec.trialStartedAt,
-            trialExpiresAt: trialRec.trialExpiresAt,
-            expiresAt: trialRec.expiresAt,
-            message: 'Your 7-day Pro trial has expired.'
-          },
-          {},
-          req
-        );
-      }
-      if (!Array.isArray(trialRec.devices)) trialRec.devices = [];
-      if (deviceId) {
-        const alreadyRegistered = trialRec.devices.some((d) => (typeof d === 'string' ? d : d?.id) === deviceId);
-        if (!alreadyRegistered) {
-          if (trialRec.devices.length >= MAX_DEVICES_PER_LICENSE) {
-            return sendJson(
-              res,
-              403,
-              {
-                valid: false,
-                error: 'device_limit_reached',
-                message: `Device limit reached (${MAX_DEVICES_PER_LICENSE} devices max).`,
-                devices_used: trialRec.devices.length,
-                devices_max: MAX_DEVICES_PER_LICENSE
-              },
-              {},
-              req
-            );
-          }
-          trialRec.devices.push(deviceId);
-          saveTrialsStore(trialsStoreForVerify);
-        }
-      }
-      return sendJson(
-        res,
-        200,
-        {
-          valid: true,
-          project_id: 'deepblock',
-          licenseKey: trialRec.trialKey,
-          plan: trialRec.plan || 'trial_7d',
-          status: 'trialing',
-          ramTamerAddon: true,
-          entitlements: buildDeepblockEntitlements(true, false),
-          trialStartedAt: trialRec.trialStartedAt,
-          trialExpiresAt: trialRec.trialExpiresAt,
-          expiresAt: trialRec.expiresAt,
-          devices_used: trialRec.devices.length,
-          devices_max: MAX_DEVICES_PER_LICENSE,
-          maxDevices: MAX_DEVICES_PER_LICENSE
-        },
-        {},
-        req
-      );
     }
 
     if (expiredHydratedTrial) {
@@ -6113,7 +6500,7 @@ function getCachedDynamicDelta() {
 
     let record = isEmail
       ? accountsByEmail.get(effectiveLookup.toLowerCase())
-      : licenses.get(lookupKey) || licenses.get(lookupKey.toUpperCase()) || findOrHydrateTrialAccount(lookupKey);
+      : resolveLocalAccountForKey(lookupKey);
     if (record && evictExpiredTrialAccountIfNeeded(record)) {
       record = null;
     }
@@ -6174,7 +6561,7 @@ function getCachedDynamicDelta() {
         devices_used: record.devices instanceof Set ? record.devices.size : 0,
         devices_max: MAX_DEVICES_PER_LICENSE,
         devices: listAccountDevices(record)
-      }),
+      }, record.referralBonusDaysApplied || 0),
       {
         'Set-Cookie': `sweepr_session=${sessionToken}; Path=/; HttpOnly; SameSite=Lax${isHttps ? '; Secure' : ''}; Max-Age=${86400 * 30}`
       }
@@ -6217,7 +6604,7 @@ function getCachedDynamicDelta() {
     }
     let record = isEmail
       ? accountsByEmail.get(effectiveLookup.toLowerCase())
-      : licenses.get(lookupKey) || licenses.get(lookupKey.toUpperCase()) || findOrHydrateTrialAccount(lookupKey);
+      : resolveLocalAccountForKey(lookupKey);
     if (record && evictExpiredTrialAccountIfNeeded(record)) {
       record = null;
     }
@@ -6260,21 +6647,113 @@ function getCachedDynamicDelta() {
       return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
     }
     if (!checkRateLimit(req, 'portal_switch_plan', 12, 60000)) {
-      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' });
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
     }
     const body = await readBody(req);
-    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' });
-    const winbackTier = String(body?.winback_tier || '').trim().toLowerCase();
-    const rawPlan = String(body?.plan || 'annual').trim().toLowerCase();
-    let targetPlan =
-      rawPlan === 'suite_annual' || rawPlan === 'suite' || winbackTier === 'tier_d90'
-        ? 'suite_annual'
-        : rawPlan === 'six_month' || winbackTier === 'tier_d30'
-        ? 'six_month'
-        : 'annual';
-    const acc = await resolveAccountFromSessionOrCredentials(req, body || {});
-    if (!acc || acc.isTrial7d || acc.plan === 'trial_7d' || acc.status === 'trialing') {
-      return sendJson(res, 401, { ok: false, error: 'unauthorized', message: 'Valid paid license key or active portal session required.' });
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
+    const winbackTier = String(body.winback_tier || '').trim().toLowerCase();
+    const rawPlan = String(body.plan || 'annual').trim().toLowerCase();
+    let targetPlan = null;
+    if (rawPlan === 'suite_annual' || rawPlan === 'suite' || winbackTier === 'tier_d90') {
+      targetPlan = 'suite_annual';
+    } else if (rawPlan === 'six_month' || rawPlan === '6month' || winbackTier === 'tier_d30') {
+      targetPlan = 'six_month';
+    } else if (rawPlan === 'monthly') {
+      targetPlan = 'monthly';
+    } else if (rawPlan === 'annual') {
+      targetPlan = 'annual';
+    }
+    const acc = await resolveAccountFromSessionOrCredentials(req, body);
+    if (
+      !acc ||
+      acc.isTrial7d ||
+      acc.isReferralTrial ||
+      acc.plan === 'trial_7d' ||
+      acc.plan === 'referral_trial_14d' ||
+      acc.status !== 'active'
+    ) {
+      return sendJson(
+        res,
+        401,
+        { ok: false, error: 'unauthorized', message: 'Valid paid license key or active portal session required.' },
+        {},
+        req
+      );
+    }
+    if (!targetPlan) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_plan', message: 'Unsupported target plan.' }, {}, req);
+    }
+    const PLAN_TIER_RANK = { monthly: 1, six_month: 2, annual: 3, suite_annual: 4 };
+    const currentPlan = String(acc.plan || 'annual').trim().toLowerCase();
+    const currentRank = Object.hasOwn(PLAN_TIER_RANK, currentPlan) ? PLAN_TIER_RANK[currentPlan] : 0;
+    const targetRank = PLAN_TIER_RANK[targetPlan];
+    if (targetRank > currentRank) {
+      let billingUpgradeVerified = false;
+      if (STRIPE_SECRET_KEY) {
+        const checkoutSessionId = String(body.checkoutSessionId || body.session_id || '').trim();
+        if (
+          checkoutSessionId &&
+          /^cs_(?:test|live)_[a-zA-Z0-9]+$/.test(checkoutSessionId) &&
+          !consumedUpgradeSessionIds.has(checkoutSessionId)
+        ) {
+          if (inFlightUpgradeSessionIds.has(checkoutSessionId)) {
+            return sendJson(
+              res,
+              409,
+              {
+                ok: false,
+                error: 'upgrade_in_flight',
+                currentPlan,
+                targetPlan,
+                message: 'Checkout session verification is already in progress.'
+              },
+              {},
+              req
+            );
+          }
+          inFlightUpgradeSessionIds.add(checkoutSessionId);
+          try {
+            const cs = await stripeRequest('GET', `checkout/sessions/${encodeURIComponent(checkoutSessionId)}`);
+            const csPlan = String(cs?.metadata?.plan || '').trim().toLowerCase();
+            const csKey = String(cs?.metadata?.license_key || '').trim().toUpperCase();
+            const csAccId = String(cs?.metadata?.account_id || '').trim();
+            const matchesAccount =
+              (csAccId && csAccId === acc.id) ||
+              (csKey && acc.licenseKey && csKey === String(acc.licenseKey).toUpperCase());
+            if (
+              cs &&
+              cs.status === 'complete' &&
+              cs.payment_status === 'paid' &&
+              matchesAccount &&
+              csPlan === targetPlan
+            ) {
+              billingUpgradeVerified = true;
+              markUpgradeSessionConsumed(checkoutSessionId);
+            }
+          } catch {} finally {
+            inFlightUpgradeSessionIds.delete(checkoutSessionId);
+          }
+        }
+      }
+      if (!billingUpgradeVerified) {
+        return sendJson(
+          res,
+          402,
+          {
+            ok: false,
+            error: 'billing_upgrade_required',
+            currentPlan,
+            targetPlan,
+            checkoutUrl: `/order?plan=${encodeURIComponent(targetPlan)}`,
+            message: 'Upgrading to a higher-tier plan requires verified Stripe billing checkout.'
+          },
+          {},
+          req
+        );
+      }
     }
     acc.plan = targetPlan;
     acc.status = 'active';
@@ -6288,6 +6767,10 @@ function getCachedDynamicDelta() {
     const confirmMsg =
       targetPlan === 'suite_annual'
         ? 'Upgraded to Sweepr Complete Security Suite (£89.99/yr — Deepblock Pro + Sweepr VPN + Sweepr Cleaner)'
+        : targetPlan === 'six_month'
+        ? 'Switched to 6-Month Plan (£19.99/6 mo — Total Tab & RAM Tamer Included)'
+        : targetPlan === 'monthly'
+        ? 'Switched to Monthly Plan (£4.99/mo — Total Tab & RAM Tamer Included)'
         : 'Switched to Annual Plan (£29.99/yr — Total Tab & RAM Tamer Included)';
     return sendJson(res, 200, {
       ok: true,
@@ -6306,7 +6789,10 @@ function getCachedDynamicDelta() {
   // ==========================================================================
   async function resolveAccountFromSessionOrCredentials(reqObj, bodyObj = {}) {
     const reqOrigin = String(reqObj?.headers?.origin || '').trim().toLowerCase();
-    const isExtOrigin = reqOrigin.startsWith('chrome-extension://') || reqOrigin.startsWith('moz-extension://');
+    const isExtOrigin =
+      reqOrigin.startsWith('chrome-extension://') ||
+      reqOrigin.startsWith('moz-extension://') ||
+      reqOrigin.startsWith('safari-web-extension://');
     const clientIp = getClientIp(reqObj);
     const sess = isExtOrigin ? null : verifySessionCookie(reqObj);
     if (sess && sess.sub) {
@@ -6369,7 +6855,7 @@ function getCachedDynamicDelta() {
     }
     const candidateKey = keyOrCode || rawLookup;
     if (candidateKey && HIGH_ENTROPY_LICENSE_KEY_RE.test(candidateKey)) {
-      let acc = licenses.get(candidateKey) || licenses.get(candidateKey.toUpperCase()) || findOrHydrateTrialAccount(candidateKey);
+      let acc = resolveLocalAccountForKey(candidateKey);
       if (acc && evictExpiredTrialAccountIfNeeded(acc)) {
         acc = null;
       }
@@ -6578,10 +7064,13 @@ function getCachedDynamicDelta() {
       return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
     }
     if (!checkRateLimit(req, 'qr_challenge', 20, 60000)) {
-      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' });
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
     }
     const body = await readBody(req);
-    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' });
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
     const deviceId = String(body?.device_id || `ext_db_${crypto.randomBytes(6).toString('hex')}`).trim().slice(0, 128);
     const deviceName = String(body?.device_name || 'SWEEPR Deepblock Extension').trim().slice(0, 80);
     const platform = String(body?.platform || 'browser_extension').trim().slice(0, 32);
@@ -7183,11 +7672,12 @@ function getCachedDynamicDelta() {
     try {
       const refStore = loadReferralsStore();
       const rawLicKey = String(data.license_key || data.licenseKey || safeProps.licenseKey || '').trim().toUpperCase();
-      if (rawLicKey && refStore.licenseBonuses && refStore.licenseBonuses[rawLicKey]) {
-        referralBonusDays = Math.max(0, Number(refStore.licenseBonuses[rawLicKey].bonusDays || 0));
+      const licBonus = rawLicKey ? ownProp(refStore.licenseBonuses, rawLicKey) : null;
+      if (licBonus) {
+        referralBonusDays = Math.max(0, Number(licBonus.bonusDays || 0));
       } else if (typeof data.device_id === 'string' && data.device_id.trim()) {
         const devHmac = crypto.createHash('sha256').update(`sweepr_ref:${data.device_id.trim()}`).digest('hex').slice(0, 8);
-        const rec = refStore.codes && refStore.codes[`u_${devHmac}`];
+        const rec = ownProp(refStore.codes, `u_${devHmac}`);
         if (rec) referralBonusDays = Math.max(0, Number(rec.bonusProDaysEarned || 0));
       }
     } catch {}
@@ -7621,7 +8111,12 @@ function getCachedDynamicDelta() {
       return sendJson(res, 429, { ok: false });
     }
     const body = await readBody(req, 16 * 1024);
-    if (!body || body.__tooLarge) return sendJson(res, 400, { ok: false });
+    if (body && body.__tooLarge) {
+      return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    }
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false }, {}, req);
+    }
     const eventName = String(body.event || '').replace(/[^a-zA-Z0-9_]/g, '').slice(0, 40);
     if (!eventName) return sendJson(res, 400, { ok: false });
     const params = body.params && typeof body.params === 'object' ? body.params : {};

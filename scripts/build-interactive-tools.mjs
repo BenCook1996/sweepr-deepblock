@@ -4,7 +4,7 @@
  *
  * Holographic Pearl Light Shell + M1 Decision Compliant:
  *  - `/tools` (`KEEP_REWRITE`): showcases active kept tools & diagnostics (`/tools/browser-ram-calculator`, `/test-lab`, `/benchmarks`, `/guides/strip-utm-fbclid-gclid-tracking-links`)
- *  - `/tools/browser-ram-calculator` (`KEEP_REWRITE`): interactive Chromium RAM calculator + honest v1.3.1 methodology
+ *  - `/tools/browser-ram-calculator` (`KEEP_REWRITE`): interactive Chromium RAM calculator + honest v1.4.0 methodology
  *  - `/tools/is-my-adblocker-working` (`CONSOLIDATE_301` -> `/test-lab`): `noindex, follow` + `/test-lab` canonical
  *  - 3 pruned tools (`NOINDEX_PRUNE`): `noindex, nofollow` + self-canonical
  */
@@ -59,7 +59,7 @@ const TOOLS = [
       },
       {
         q: 'How can I fix failed checks in the Live Anti-Detection Test Lab?',
-        a: `Installing the SWEEPR Deepblock browser extension (v${VERSION}) enables ${STATIC_RULES} static Manifest V3 declarativeNetRequest rulesets for ads, trackers, cryptominers, and 20 URL tracking parameters alongside automatic GDPR cookie banner rejection.`
+        a: `Installing the SWEEPR Deepblock browser extension (v${VERSION}) enables ${STATIC_RULES} static Manifest V3 declarativeNetRequest rulesets for ads, trackers, cryptominers, and ${PRODUCT_FACTS.trackerParamsStripped} URL tracking parameters alongside automatic GDPR cookie banner rejection.`
       },
       {
         q: 'Does running a diagnostic test log my IP address or browsing history?',
@@ -98,7 +98,7 @@ const TOOLS = [
         <a href="/guides/strip-utm-fbclid-gclid-tracking-links" class="glass-card bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl p-6 shadow-sm no-underline flex flex-col justify-between gap-4 transition-all">
           <div class="space-y-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-slate-100 text-slate-700">URL Hygiene</span>
-            <h2 class="text-xl font-extrabold text-gray-900">URL Tracking Parameter Stripping (20 Tokens)</h2>
+            <h2 class="text-xl font-extrabold text-gray-900">URL Tracking Parameter Stripping (${PRODUCT_FACTS.trackerParamsStripped} Tokens)</h2>
             <p class="text-sm text-gray-600 leading-relaxed">Learn how SWEEPR Deepblock automatically strips fbclid, gclid, msclkid, ttclid, and utm_* click identifiers before outbound requests leave your browser.</p>
           </div>
           <span class="text-sm font-bold text-emerald-700">Read Parameter Stripping Guide &rarr;</span>
@@ -168,17 +168,17 @@ const TOOLS = [
 
         ${renderCallout({
           tone: 'slate',
-          title: 'Estimation Methodology & v1.3.1 Tab Tamer Mechanics',
+          title: `Estimation Methodology & v${VERSION} Tab Tamer Mechanics`,
           bodyHtml: `Estimates model Chromium’s multi-process per-site-instance memory overhead (baseline 125–210 MB per active tab depending on Prebid/OpenRTB iframe density). Actual savings vary by OS, active web apps, and media playback. In <strong>SWEEPR Deepblock v${escapeHtml(VERSION)}</strong>, ${STATIC_RULES} static DNR rules prevent ad-auction iframes from spawning, while <code>autoRamTamer</code> calls native <code>chrome.tabs.discard</code> after <strong>10 minutes</strong> of inactivity—automatically protecting active, pinned, audible, and <code>neverSnoozeSites</code> tabs (manual trigger: <code>Alt+Shift+Z</code>).`
         })}
 
-        <div class="bg-[#071712] text-white border border-emerald-700/40 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-          <div class="space-y-1 max-w-xl">
-            <div class="text-xs font-bold uppercase tracking-wider text-emerald-300">Sweepr Complete Security Suite (£89.99/yr)</div>
-            <div class="text-base font-extrabold text-white">Deepblock Pro (Total Tab &amp; RAM Tamer Included) + Sweepr Cleaner + Sweepr VPN</div>
-            <p class="text-xs text-emerald-100 leading-relaxed m-0">Block ad-tech bloat, discard idle background tabs automatically, and protect up to 5 devices.</p>
+        <div class="bg-emerald-50/70 border border-emerald-200 text-gray-900 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="space-y-1.5 max-w-xl">
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">SWEEPR Deepblock Pro Annual (&pound;29.99/yr &middot; &pound;2.50/mo eq.)</div>
+            <div class="text-base font-extrabold text-gray-900">Total Tab &amp; RAM Tamer Included FREE with Pro</div>
+            <p class="text-xs text-gray-700 leading-relaxed m-0">Start with a no-card 7-day full Pro trial, then keep automated tab hibernation, ${STATIC_RULES.toLocaleString('en-US')} static DNR rules, and ${PRODUCT_FACTS.cmpFrameworks}-CMP cookie rejection across ${PRODUCT_FACTS.devicesIncluded} devices. Covered by our <a href="/refund" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">14-day refund policy</a> &middot; <a href="/privacy" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">Privacy Policy</a> (zero browsing history logged). Also see the <a href="/pricing" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">Complete Security Suite</a>.</p>
           </div>
-          <a href="/order?plan=suite_annual&amp;src=ram_calculator" rel="nofollow" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm no-underline shrink-0">Get Complete Suite (£89.99/yr) &rarr;</a>
+          <a href="/order?plan=annual&amp;src=ram_calculator" rel="nofollow" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm no-underline shrink-0">Get Deepblock Pro (&pound;29.99/yr) &rarr;</a>
         </div>
       </section>
       <script>
@@ -307,7 +307,7 @@ const TOOLS = [
     faqs: [
       {
         q: 'What tracking parameters does SWEEPR Deepblock strip automatically?',
-        a: 'SWEEPR Deepblock strips 20 tracking parameters via tracker_params.json including gclid, gclsrc, fbclid, msclkid, twclid, ttclid, utm_source, utm_medium, utm_campaign, utm_term, utm_content, mc_eid, oly_enc_id, oly_anon_id, _hsenc, _hsmi, vero_id, igshid, yclid, and rb_clickid.'
+        a: `SWEEPR Deepblock strips ${PRODUCT_FACTS.trackerParamsStripped} tracking parameters via tracker_params.json including gclid, gclsrc, fbclid, msclkid, twclid, ttclid, utm_source, utm_medium, utm_campaign, utm_term, utm_content, mc_eid, oly_enc_id, oly_anon_id, _hsenc, _hsmi, vero_id, igshid, yclid, and rb_clickid.`
       },
       {
         q: 'Does SWEEPR Deepblock include a VPN or DoH DNS proxy?',
@@ -362,7 +362,7 @@ const TOOLS = [
       },
       {
         q: 'How does SWEEPR Deepblock help limit cross-site tracking?',
-        a: `SWEEPR Deepblock v${VERSION} blocks known third-party analytics and tracking scripts at the MV3 declarativeNetRequest network layer before they execute and strips 20 cross-site URL click IDs.`
+        a: `SWEEPR Deepblock v${VERSION} blocks known third-party analytics and tracking scripts at the MV3 declarativeNetRequest network layer before they execute and strips ${PRODUCT_FACTS.trackerParamsStripped} cross-site URL click IDs.`
       }
     ],
     renderToolInteractive: () => `
@@ -525,9 +525,11 @@ for (const tool of TOOLS) {
         softwareVersion: VERSION,
         isAccessibleForFree: true,
         publisher: {
-          '@type': 'Organization',
-          '@id': `${SITE_ORIGIN}/#organization`,
-          name: 'SWEEPR Global Limited',
+          '@type': 'Person',
+          '@id': `${SITE_ORIGIN}/#person`,
+          name: 'Benjamin Cook',
+          alternateName: 'SWEEPR Deepblock',
+          email: 'support@sweeprdeepblock.com',
           url: `${SITE_ORIGIN}/`
         },
         description: tool.description,
@@ -571,7 +573,7 @@ for (const tool of TOOLS) {
     ${renderCtaBanner({
       badge: `${PRODUCT_FACTS.name} v${VERSION}`,
       heading: 'Block Ads, Trackers & Idle Tab Bloat Automatically',
-      subtext: `${STATIC_RULES} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, 20-parameter URL stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
+      subtext: `${STATIC_RULES} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
       primaryLabel: 'Install Free Extension',
       primaryHref: '/download?install=1',
       secondaryLabel: 'Compare Pro Plans',

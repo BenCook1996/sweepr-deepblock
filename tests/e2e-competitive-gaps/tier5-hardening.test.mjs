@@ -1060,4 +1060,616 @@ describe('Tier 5 Hardening — Backend Trial, Licensing, Website Spec Sync & Gen
     assert.equal(postRedeemAfter.status, 403, 'Expired hydrated trial_7d must return 403 on /api/device-link/redeem');
     assert.equal((await postRedeemAfter.json()).error, 'subscription_inactive');
   });
+
+  test('T5H-14 (M5-P2): verifyLicenseWithServer propagates 403 device_limit_reached cleanly without secondary endpoint overwrite', async () => {
+    const startMs = Date.UTC(2026, 10, 28, 12, 0, 0);
+    const fetchedUrls = [];
+    const h = createBackgroundVmHarness({
+      nowMs: startMs,
+      fetchHandler: async (url) => {
+        fetchedUrls.push(url);
+        if (url.startsWith('https://sweeprdeepblock.com/api/license-verify')) {
+          return {
+            ok: false,
+            status: 403,
+            json: async () => ({
+              valid: false,
+              error: 'device_limit_reached',
+              message: 'Device limit reached (5 devices max).',
+              devices_used: 5,
+              devices_max: 5
+            })
+          };
+        }
+        return {
+          ok: false,
+          status: 404,
+          json: async () => ({ valid: false, error: 'license_not_found' })
+        };
+      }
+    });
+    try {
+      await h.triggerInstall('install');
+      const before = await h.sendPrivilegedMessage({ type: 'GET_DASHBOARD_STATE' });
+      assert.equal(before.proActive, true);
+      fetchedUrls.length = 0;
+
+      const actRes = await h.sendPrivilegedMessage({
+        type: 'ACTIVATE_LICENSE',
+        licenseKey: 'SWEEPR-DB-MAXD-2026-5555'
+      });
+      assert.equal(actRes.ok, false);
+      assert.equal(actRes.valid, false);
+      assert.equal(actRes.status, 'device_limit_reached');
+      assert.match(actRes.error, /Device limit reached/i);
+      assert.doesNotMatch(actRes.error, /not recognized/i);
+      assert.equal(
+        fetchedUrls.filter((u) => u.includes('sweepr-crm-production.up.railway.app')).length,
+        0,
+        'Secondary endpoint must not be queried after 403 device_limit_reached'
+      );
+      const afterAct = await h.sendPrivilegedMessage({ type: 'GET_DASHBOARD_STATE' });
+      assert.equal(afterAct.proActive, true, 'Active 7-day trial must remain intact when entering maxed-out key');
+
+      // With revokeOnInvalid: true, device_limit_reached revokes local Pro with status device_limit_reached
+      const revokeRes = await h.ctx.verifyLicenseWithServer('SWEEPR-DB-MAXD-2026-5555', { revokeOnInvalid: true });
+      assert.equal(revokeRes.ok, false);
+      assert.equal(revokeRes.valid, false);
+      assert.equal(revokeRes.status, 'device_limit_reached');
+      assert.match(revokeRes.error, /Device limit reached/i);
+      assert.equal(h.localStore.proActive, false);
+      assert.equal(h.localStore.subscriptionStatus, 'device_limit_reached');
+    } finally {
+      h.cleanup();
+    }
+  });
+
+  test('T5H-15 (M5-P2 R4): trial_7d & referral_trial_14d with bonusProDaysEarned survive enforceStoredSubscriptionIntegrity & preserveOfflineGraceSession in Extension & Safari while local tamper fails closed', async () => {
+    const nowMs = Date.UTC(2026, 10, 29, 12, 0, 0);
+
+    const runTargetRegression = async (label, bgCodeOverride = null) => {
+      // Create VM harness using extension/background.js or Safari Resources/background.js
+      const makeHarness = (opts = {}) => {
+        if (!bgCodeOverride) return createBackgroundVmHarness(opts);
+        // Reuse createBackgroundVmHarness sandbox shape with Safari background.js
+        const extH = createBackgroundVmHarness({ ...opts, initialLocal: {} });
+        extH.cleanup();
+        const localStore = structuredClone(opts.initialLocal || {});
+        const syncStore = structuredClone(opts.initialSync || {});
+        const sessionStore = {};
+        const storageListeners = [];
+        const enabledRulesets = new Set([
+          'ads_and_trackers',
+          'regional_eu_filters',
+          'easyprivacy_trackers',
+          'tracker_param_stripping',
+          'cryptominers_and_heavy_scripts'
+        ]);
+        const pendingTimers = new Set();
+        const RealDate = Date;
+        let currentNow = opts.nowMs || nowMs;
+        class MockDate extends RealDate {
+          constructor(...a) { super(...(a.length === 0 ? [currentNow] : a)); }
+          static now() { return currentNow; }
+          static parse(s) { return RealDate.parse(s); }
+          static UTC(...a) { return RealDate.UTC(...a); }
+        }
+        const makeArea = (areaName, store) => ({
+          get: (keys, cb) => {
+            const out = {};
+            const list = Array.isArray(keys) ? keys : keys && typeof keys === 'object' ? Object.keys(keys) : keys ? [String(keys)] : Object.keys(store);
+            for (const k of list) {
+              if (Object.hasOwn(store, k)) out[k] = structuredClone(store[k]);
+              else if (keys && typeof keys === 'object' && !Array.isArray(keys) && Object.hasOwn(keys, k)) out[k] = structuredClone(keys[k]);
+            }
+            if (typeof cb === 'function') { cb(out); return undefined; }
+            return Promise.resolve(out);
+          },
+          set: (obj, cb) => {
+            const changes = {};
+            for (const [k, v] of Object.entries(obj || {})) {
+              const oldValue = Object.hasOwn(store, k) ? structuredClone(store[k]) : undefined;
+              store[k] = structuredClone(v);
+              changes[k] = { oldValue, newValue: structuredClone(v) };
+            }
+            for (const fn of storageListeners) { try { fn(changes, areaName); } catch {} }
+            if (typeof cb === 'function') { cb(); return undefined; }
+            return Promise.resolve();
+          },
+          remove: (keys, cb) => {
+            for (const k of Array.isArray(keys) ? keys : [keys]) delete store[k];
+            if (typeof cb === 'function') { cb(); return undefined; }
+            return Promise.resolve();
+          }
+        });
+        const extId = 'safari-ext-sweepr';
+        const ctx = {
+          Date: MockDate,
+          chrome: {
+            runtime: {
+              id: extId,
+              getManifest: () => ({ version: '1.4.0' }),
+              getURL: (p = '') => `safari-web-extension://${extId}/${String(p).replace(/^\/+/, '')}`,
+              onInstalled: { addListener() {} },
+              onStartup: { addListener() {} },
+              onMessage: { addListener() {} }
+            },
+            storage: {
+              local: makeArea('local', localStore),
+              sync: makeArea('sync', syncStore),
+              session: makeArea('session', sessionStore),
+              onChanged: { addListener: (fn) => storageListeners.push(fn) }
+            },
+            declarativeNetRequest: {
+              updateEnabledRulesets: async ({ enableRulesetIds = [], disableRulesetIds = [] } = {}) => {
+                for (const id of disableRulesetIds) enabledRulesets.delete(id);
+                for (const id of enableRulesetIds) enabledRulesets.add(id);
+              },
+              getEnabledRulesets: async () => [...enabledRulesets],
+              updateDynamicRules: async () => {},
+              getDynamicRules: async () => []
+            },
+            permissions: { contains: async () => true },
+            scripting: { unregisterContentScripts: async () => {}, registerContentScripts: async () => {} },
+            tabs: { query: async () => [], sendMessage: async () => {}, onCreated: { addListener() {} }, onActivated: { addListener() {} }, onUpdated: { addListener() {} }, onRemoved: { addListener() {} } },
+            alarms: { create() {}, clear: async () => true, onAlarm: { addListener() {} } },
+            action: { setBadgeText() {}, setBadgeBackgroundColor() {} }
+          },
+          navigator: { userAgent: 'Mozilla/5.0 (Macintosh) Version/17.5 Safari/605.1.15', language: 'en-GB' },
+          fetch: async (url, init) => {
+            if (opts.offline || typeof opts.fetchHandler !== 'function') throw new TypeError('offline');
+            return opts.fetchHandler(String(url), init);
+          },
+          setTimeout: (fn, delay = 0) => {
+            if (delay === 2500) return 0;
+            const t = setTimeout(() => { pendingTimers.delete(t); fn(); }, Math.min(Number(delay) || 0, 50));
+            if (typeof t.unref === 'function') t.unref();
+            pendingTimers.add(t);
+            return t;
+          },
+          clearTimeout: (t) => { pendingTimers.delete(t); clearTimeout(t); },
+          AbortSignal, URL, URLSearchParams, Intl, crypto: globalThis.crypto, TextEncoder, TextDecoder, console
+        };
+        ctx.self = ctx;
+        ctx.globalThis = ctx;
+        vm.createContext(ctx);
+        vm.runInContext(bgCodeOverride, ctx, { filename: 'safari/Resources/background.js' });
+        return {
+          ctx,
+          localStore,
+          getEnabledRulesets: () => [...enabledRulesets],
+          cleanup: () => { for (const t of pendingTimers) clearTimeout(t); pendingTimers.clear(); }
+        };
+      };
+
+      // 1. Server-verified trial_7d with +30d referral bonus survives enforceStoredSubscriptionIntegrity({ force: true }) & preserveOfflineGraceSession()
+      const h7 = makeHarness({ nowMs, offline: true });
+      try {
+        const exp7Ms = nowMs + 35 * DAY_MS;
+        await h7.ctx.applyVerifiedLicenseActivation(
+          {
+            valid: true,
+            status: 'trialing',
+            plan: 'trial_7d',
+            licenseKey: 'SWEEPR-DB-BON7-2026-1111',
+            trialStartedAt: nowMs - 2 * DAY_MS,
+            trialExpiresAt: exp7Ms,
+            expiresAt: new Date(exp7Ms).toISOString(),
+            bonusProDaysEarned: 30
+          },
+          'SWEEPR-DB-BON7-2026-1111'
+        );
+        const intRes = await h7.ctx.enforceStoredSubscriptionIntegrity({ force: true });
+        assert.equal(intRes.proActive, true, `${label}: bonused trial_7d must stay proActive on wakeup`);
+        assert.equal(h7.localStore.licenseKey, 'SWEEPR-DB-BON7-2026-1111', `${label}: licenseKey must be preserved`);
+        assert.equal(h7.localStore.bonusProDaysEarned, 30);
+        assert.equal(h7.getEnabledRulesets().length, 5);
+
+        const graceRes = await h7.ctx.preserveOfflineGraceSession();
+        assert.ok(graceRes && graceRes.valid === true && graceRes.offlineGrace === true, `${label}: preserveOfflineGraceSession must preserve bonused trial_7d`);
+        assert.equal(graceRes.bonusProDaysEarned, 30);
+      } finally {
+        h7.cleanup();
+      }
+
+      // 2. Server-verified referral_trial_14d with +30d referral bonus survives enforceStoredSubscriptionIntegrity({ force: true }) & preserveOfflineGraceSession()
+      const exp14Ms = nowMs + 29 * DAY_MS;
+      const h14 = makeHarness({
+        nowMs,
+        fetchHandler: async (url) => {
+          if (url.includes('/api/license-verify')) {
+            return {
+              ok: true,
+              status: 200,
+              json: async () => ({
+                valid: true,
+                status: 'trialing',
+                plan: 'referral_trial_14d',
+                isReferralTrial: true,
+                licenseKey: 'SWEEPR-DB-RF14-2026-2222',
+                trialStartedAt: nowMs - 15 * DAY_MS,
+                trialExpiresAt: exp14Ms,
+                expiresAt: new Date(exp14Ms).toISOString(),
+                bonusProDaysEarned: 30
+              })
+            };
+          }
+          return { ok: false, status: 404, json: async () => ({ valid: false }) };
+        }
+      });
+      try {
+        await h14.ctx.applyVerifiedLicenseActivation(
+          {
+            valid: true,
+            status: 'trialing',
+            plan: 'referral_trial_14d',
+            licenseKey: 'SWEEPR-DB-RF14-2026-2222',
+            trialStartedAt: nowMs - 15 * DAY_MS,
+            trialExpiresAt: exp14Ms,
+            expiresAt: new Date(exp14Ms).toISOString(),
+            bonusProDaysEarned: 30
+          },
+          'SWEEPR-DB-RF14-2026-2222'
+        );
+        const int14 = await h14.ctx.enforceStoredSubscriptionIntegrity({ force: true });
+        assert.equal(int14.proActive, true, `${label}: bonused referral_trial_14d must survive wakeup`);
+        assert.equal(h14.localStore.licenseKey, 'SWEEPR-DB-RF14-2026-2222');
+        assert.equal(h14.localStore.bonusProDaysEarned, 30);
+        assert.equal(h14.getEnabledRulesets().length, 5);
+
+        const grace14 = await h14.ctx.preserveOfflineGraceSession();
+        assert.ok(grace14 && grace14.valid === true, `${label}: preserveOfflineGraceSession must preserve bonused referral_trial_14d`);
+      } finally {
+        h14.cleanup();
+      }
+
+      // 3. Anti-tamper preserved: SWEEPR-TRIAL-* local key with bonusProDaysEarned or >7d window fails closed; bonusProDaysEarned > 180 fails closed
+      for (const badStore of [
+        {
+          label: 'local SWEEPR-TRIAL-* with bonusProDaysEarned=30',
+          proActive: true,
+          ramTamerActive: true,
+          subscriptionStatus: 'trialing',
+          plan: 'trial_7d',
+          licenseKey: 'SWEEPR-TRIAL-AAAA-BBBB-CCCC',
+          trialStartedAt: nowMs,
+          trialExpiresAt: nowMs + 37 * DAY_MS,
+          licenseExpiresAt: nowMs + 37 * DAY_MS,
+          bonusProDaysEarned: 30,
+          licenseVerifiedAt: nowMs
+        },
+        {
+          label: 'SWEEPR-DB-* exceeding 180-day bonus cap',
+          proActive: true,
+          ramTamerActive: true,
+          subscriptionStatus: 'trialing',
+          plan: 'trial_7d',
+          licenseKey: 'SWEEPR-DB-TAMP-2026-3333',
+          trialStartedAt: nowMs,
+          trialExpiresAt: nowMs + 250 * DAY_MS,
+          licenseExpiresAt: nowMs + 250 * DAY_MS,
+          bonusProDaysEarned: 243,
+          licenseVerifiedAt: nowMs
+        }
+      ]) {
+        const hBad = makeHarness({ nowMs, offline: true, initialLocal: badStore });
+        try {
+          const res = await hBad.ctx.enforceStoredSubscriptionIntegrity({ force: true });
+          assert.equal(res.proActive, false, `${label} (${badStore.label}): must fail closed`);
+          assert.equal(hBad.localStore.proActive, false);
+          assert.equal(hBad.localStore.licenseKey, '');
+          assert.deepEqual(hBad.getEnabledRulesets(), []);
+        } finally {
+          hBad.cleanup();
+        }
+      }
+
+      // 4. storage.onChanged mutation of bonusProDaysEarned/trialExpiresAt on SWEEPR-DB-* triggers server re-verification & revokes on 403
+      const hMut = makeHarness({
+        nowMs,
+        initialLocal: {
+          proActive: true,
+          ramTamerActive: true,
+          subscriptionStatus: 'trialing',
+          plan: 'trial_7d',
+          licenseKey: 'SWEEPR-DB-MUT7-2026-4444',
+          trialStartedAt: nowMs - DAY_MS,
+          trialExpiresAt: nowMs + 6 * DAY_MS,
+          licenseExpiresAt: nowMs + 6 * DAY_MS,
+          bonusProDaysEarned: 0,
+          licenseVerifiedAt: nowMs - 10000
+        },
+        fetchHandler: async () => ({
+          ok: false,
+          status: 403,
+          json: async () => ({ valid: false, status: 'trial_expired', error: 'trial_expired' })
+        })
+      });
+      try {
+        await hMut.ctx.chrome.storage.local.set({
+          bonusProDaysEarned: 180,
+          trialExpiresAt: nowMs + 186 * DAY_MS,
+          licenseExpiresAt: nowMs + 186 * DAY_MS
+        });
+        await new Promise((r) => setTimeout(r, 60));
+        assert.equal(hMut.localStore.proActive, false, `${label}: local bonus mutation must trigger server verification and revoke on 403`);
+        assert.deepEqual(hMut.getEnabledRulesets(), []);
+      } finally {
+        hMut.cleanup();
+      }
+    };
+
+    await runTargetRegression('Extension');
+    const safariBg = fs.readFileSync(
+      path.join(SAFARI_DIR, 'SWEEPR DeepBlock/Shared (Extension)/Resources/background.js'),
+      'utf8'
+    );
+    await runTargetRegression('Safari', safariBg);
+  });
+
+  test('T5H-16 (M5-P2 R5): server-issued SWEEPR-DB-* trial_7d enforces verifyLicenseWithServer, 7d OFFLINE_GRACE_MS, and rejects boolean bonusProDaysEarned in Extension & Safari', async () => {
+    const nowMs = Date.UTC(2026, 11, 1, 12, 0, 0);
+
+    const runTargetT5h16 = async (label, bgCodeOverride = null) => {
+      const makeHarness = (opts = {}) => {
+        if (!bgCodeOverride) return createBackgroundVmHarness(opts);
+        const extH = createBackgroundVmHarness({ ...opts, initialLocal: {} });
+        extH.cleanup();
+        const localStore = structuredClone(opts.initialLocal || {});
+        const syncStore = structuredClone(opts.initialSync || {});
+        const sessionStore = {};
+        const storageListeners = [];
+        const enabledRulesets = new Set([
+          'ads_and_trackers',
+          'regional_eu_filters',
+          'easyprivacy_trackers',
+          'tracker_param_stripping',
+          'cryptominers_and_heavy_scripts'
+        ]);
+        const pendingTimers = new Set();
+        const RealDate = Date;
+        let currentNow = opts.nowMs || nowMs;
+        class MockDate extends RealDate {
+          constructor(...a) { super(...(a.length === 0 ? [currentNow] : a)); }
+          static now() { return currentNow; }
+          static parse(s) { return RealDate.parse(s); }
+          static UTC(...a) { return RealDate.UTC(...a); }
+        }
+        const makeArea = (areaName, store) => ({
+          get: (keys, cb) => {
+            const out = {};
+            const list = Array.isArray(keys) ? keys : keys && typeof keys === 'object' ? Object.keys(keys) : keys ? [String(keys)] : Object.keys(store);
+            for (const k of list) {
+              if (Object.hasOwn(store, k)) out[k] = structuredClone(store[k]);
+              else if (keys && typeof keys === 'object' && !Array.isArray(keys) && Object.hasOwn(keys, k)) out[k] = structuredClone(keys[k]);
+            }
+            if (typeof cb === 'function') { cb(out); return undefined; }
+            return Promise.resolve(out);
+          },
+          set: (obj, cb) => {
+            const changes = {};
+            for (const [k, v] of Object.entries(obj || {})) {
+              const oldValue = Object.hasOwn(store, k) ? structuredClone(store[k]) : undefined;
+              store[k] = structuredClone(v);
+              changes[k] = { oldValue, newValue: structuredClone(v) };
+            }
+            for (const fn of storageListeners) { try { fn(changes, areaName); } catch {} }
+            if (typeof cb === 'function') { cb(); return undefined; }
+            return Promise.resolve();
+          },
+          remove: (keys, cb) => {
+            for (const k of Array.isArray(keys) ? keys : [keys]) delete store[k];
+            if (typeof cb === 'function') { cb(); return undefined; }
+            return Promise.resolve();
+          }
+        });
+        const extId = 'safari-ext-sweepr';
+        const ctx = {
+          Date: MockDate,
+          chrome: {
+            runtime: {
+              id: extId,
+              getManifest: () => ({ version: '1.4.0' }),
+              getURL: (p = '') => `safari-web-extension://${extId}/${String(p).replace(/^\/+/, '')}`,
+              onInstalled: { addListener() {} },
+              onStartup: { addListener() {} },
+              onMessage: { addListener() {} }
+            },
+            storage: {
+              local: makeArea('local', localStore),
+              sync: makeArea('sync', syncStore),
+              session: makeArea('session', sessionStore),
+              onChanged: { addListener: (fn) => storageListeners.push(fn) }
+            },
+            declarativeNetRequest: {
+              updateEnabledRulesets: async ({ enableRulesetIds = [], disableRulesetIds = [] } = {}) => {
+                for (const id of disableRulesetIds) enabledRulesets.delete(id);
+                for (const id of enableRulesetIds) enabledRulesets.add(id);
+              },
+              getEnabledRulesets: async () => [...enabledRulesets],
+              updateDynamicRules: async () => {},
+              getDynamicRules: async () => []
+            },
+            permissions: { contains: async () => true },
+            scripting: { unregisterContentScripts: async () => {}, registerContentScripts: async () => {} },
+            tabs: { query: async () => [], sendMessage: async () => {}, onCreated: { addListener() {} }, onActivated: { addListener() {} }, onUpdated: { addListener() {} }, onRemoved: { addListener() {} } },
+            alarms: { create() {}, clear: async () => true, onAlarm: { addListener() {} } },
+            action: { setBadgeText() {}, setBadgeBackgroundColor() {} }
+          },
+          navigator: { userAgent: 'Mozilla/5.0 (Macintosh) Version/17.5 Safari/605.1.15', language: 'en-GB' },
+          fetch: async (url, init) => {
+            if (opts.offline || typeof opts.fetchHandler !== 'function') throw new TypeError('offline');
+            return opts.fetchHandler(String(url), init);
+          },
+          setTimeout: (fn, delay = 0) => {
+            if (delay === 2500) return 0;
+            const t = setTimeout(() => { pendingTimers.delete(t); fn(); }, Math.min(Number(delay) || 0, 50));
+            if (typeof t.unref === 'function') t.unref();
+            pendingTimers.add(t);
+            return t;
+          },
+          clearTimeout: (t) => { pendingTimers.delete(t); clearTimeout(t); },
+          AbortSignal, URL, URLSearchParams, Intl, crypto: globalThis.crypto, TextEncoder, TextDecoder, console
+        };
+        ctx.self = ctx;
+        ctx.globalThis = ctx;
+        vm.createContext(ctx);
+        vm.runInContext(bgCodeOverride, ctx, { filename: 'safari/Resources/background.js' });
+        return {
+          ctx,
+          localStore,
+          getEnabledRulesets: () => [...enabledRulesets],
+          cleanup: () => { for (const t of pendingTimers) clearTimeout(t); pendingTimers.clear(); }
+        };
+      };
+
+      // 1. Server-issued SWEEPR-DB-* trial_7d with licenseVerifiedAt: now - 10d, bonusProDaysEarned: 180, online 403 trial_expired -> must hit verifyLicenseWithServer (fetchCalls === 1) & revoke
+      let fetchCalls = 0;
+      const hOnline403 = makeHarness({
+        nowMs,
+        initialLocal: {
+          proActive: true,
+          ramTamerActive: true,
+          subscriptionStatus: 'trialing',
+          plan: 'trial_7d',
+          licenseKey: 'SWEEPR-DB-SRV7-2026-1001',
+          trialStartedAt: nowMs - 12 * DAY_MS,
+          trialExpiresAt: nowMs + 175 * DAY_MS,
+          licenseExpiresAt: nowMs + 175 * DAY_MS,
+          bonusProDaysEarned: 180,
+          licenseVerifiedAt: nowMs - 10 * DAY_MS,
+          trialSyncedWithServer: true
+        },
+        fetchHandler: async (url) => {
+          if (url.includes('/api/license-verify')) {
+            fetchCalls += 1;
+            return {
+              ok: false,
+              status: 403,
+              json: async () => ({ valid: false, status: 'trial_expired', error: 'trial_expired' })
+            };
+          }
+          return { ok: false, status: 404, json: async () => ({ valid: false }) };
+        }
+      });
+      try {
+        const res = await hOnline403.ctx.enforceStoredSubscriptionIntegrity({ force: true });
+        assert.equal(fetchCalls, 1, `${label}: server-issued SWEEPR-DB-* trial_7d must invoke verifyLicenseWithServer`);
+        assert.equal(res.proActive, false, `${label}: 403 trial_expired must revoke server-issued trial_7d`);
+        assert.equal(hOnline403.localStore.proActive, false);
+        assert.deepEqual(hOnline403.getEnabledRulesets(), []);
+      } finally {
+        hOnline403.cleanup();
+      }
+
+      // 2. Server-issued SWEEPR-DB-* trial_7d offline with licenseVerifiedAt: now - 8d (> OFFLINE_GRACE_MS) -> must revoke
+      const hOffline8d = makeHarness({
+        nowMs,
+        offline: true,
+        initialLocal: {
+          proActive: true,
+          ramTamerActive: true,
+          subscriptionStatus: 'trialing',
+          plan: 'trial_7d',
+          licenseKey: 'SWEEPR-DB-OFF8-2026-1002',
+          trialStartedAt: nowMs - 12 * DAY_MS,
+          trialExpiresAt: nowMs + 175 * DAY_MS,
+          licenseExpiresAt: nowMs + 175 * DAY_MS,
+          bonusProDaysEarned: 180,
+          licenseVerifiedAt: nowMs - 8 * DAY_MS,
+          trialSyncedWithServer: true
+        }
+      });
+      try {
+        const res = await hOffline8d.ctx.enforceStoredSubscriptionIntegrity({ force: true });
+        assert.equal(res.proActive, false, `${label}: offline > 7d OFFLINE_GRACE_MS must revoke server-issued trial_7d`);
+        assert.equal(hOffline8d.localStore.proActive, false);
+        assert.deepEqual(hOffline8d.getEnabledRulesets(), []);
+      } finally {
+        hOffline8d.cleanup();
+      }
+
+      // 3. Boolean coercion tamper (bonusProDaysEarned: true) must fail closed (-1)
+      const hBool = makeHarness({
+        nowMs,
+        offline: true,
+        initialLocal: {
+          proActive: true,
+          ramTamerActive: true,
+          subscriptionStatus: 'trialing',
+          plan: 'trial_7d',
+          licenseKey: 'SWEEPR-DB-BOOL-2026-1003',
+          trialStartedAt: nowMs - DAY_MS,
+          trialExpiresAt: nowMs + 7 * DAY_MS,
+          licenseExpiresAt: nowMs + 7 * DAY_MS,
+          bonusProDaysEarned: true,
+          licenseVerifiedAt: nowMs,
+          trialSyncedWithServer: true
+        }
+      });
+      try {
+        const res = await hBool.ctx.enforceStoredSubscriptionIntegrity({ force: true });
+        assert.equal(res.proActive, false, `${label}: bonusProDaysEarned: true must fail closed`);
+        assert.equal(hBool.localStore.proActive, false);
+        assert.deepEqual(hBool.getEnabledRulesets(), []);
+      } finally {
+        hBool.cleanup();
+      }
+
+      // 4. Online 12h TTL elapsed syncs updated bonusProDaysEarned/trialExpiresAt from server
+      const syncedExp = nowMs + 65 * DAY_MS;
+      const hSync = makeHarness({
+        nowMs,
+        initialLocal: {
+          proActive: true,
+          ramTamerActive: true,
+          subscriptionStatus: 'trialing',
+          plan: 'trial_7d',
+          licenseKey: 'SWEEPR-DB-SYNC-2026-1004',
+          trialStartedAt: nowMs - 2 * DAY_MS,
+          trialExpiresAt: nowMs + 5 * DAY_MS,
+          licenseExpiresAt: nowMs + 5 * DAY_MS,
+          bonusProDaysEarned: 0,
+          licenseVerifiedAt: nowMs - 13 * 3600 * 1000,
+          trialSyncedWithServer: true,
+          settings: { adBlocking: true, cookieAutoClose: true, trackerProtection: true, silentMode: true, autoRamTamer: true, cloudTabSyncEnabled: true }
+        },
+        fetchHandler: async (url) => {
+          if (url.includes('/api/license-verify')) {
+            return {
+              ok: true,
+              status: 200,
+              json: async () => ({
+                valid: true,
+                status: 'trialing',
+                plan: 'trial_7d',
+                licenseKey: 'SWEEPR-DB-SYNC-2026-1004',
+                trialStartedAt: nowMs - 2 * DAY_MS,
+                trialExpiresAt: syncedExp,
+                expiresAt: new Date(syncedExp).toISOString(),
+                bonusProDaysEarned: 60
+              })
+            };
+          }
+          return { ok: false, status: 404, json: async () => ({ valid: false }) };
+        }
+      });
+      try {
+        const res = await hSync.ctx.enforceStoredSubscriptionIntegrity({ force: false });
+        assert.equal(res.proActive, true, `${label}: valid server sync must keep trial_7d active`);
+        assert.equal(hSync.localStore.bonusProDaysEarned, 60, `${label}: bonusProDaysEarned must sync from server`);
+        assert.equal(hSync.localStore.trialExpiresAt, syncedExp);
+        assert.equal(hSync.getEnabledRulesets().length, 5);
+      } finally {
+        hSync.cleanup();
+      }
+    };
+
+    await runTargetT5h16('Extension');
+    const safariBg = fs.readFileSync(
+      path.join(SAFARI_DIR, 'SWEEPR DeepBlock/Shared (Extension)/Resources/background.js'),
+      'utf8'
+    );
+    await runTargetT5h16('Safari', safariBg);
+  });
 });

@@ -1,0 +1,32 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.6.0.schema.json
+
+PackageIdentifier: SWEEPR.Deepblock
+PackageVersion: 1.3.1
+PackageLocale: en-US
+Publisher: Benjamin Cook
+PublisherUrl: https://sweeprdeepblock.com
+PublisherSupportUrl: https://sweeprdeepblock.com/support
+PrivacyUrl: https://sweeprdeepblock.com/privacy
+Author: Benjamin Cook
+PackageName: SWEEPR Deepblock
+PackageUrl: https://sweeprdeepblock.com
+License: Proprietary / Freemium
+LicenseUrl: https://sweeprdeepblock.com/terms
+Copyright: Copyright (c) 2026 Benjamin Cook (SWEEPR Deepblock). All rights reserved.
+CopyrightUrl: https://sweeprdeepblock.com/terms
+ShortDescription: Block YouTube & banner ads, auto-reject cookie pop-ups, strip URL trackers, and hibernate idle tabs.
+Description: >-
+  SWEEPR Deepblock is a Manifest V3 ad blocker, automated cookie consent pop-up rejector,
+  standalone URL tracker cleaner, 283-rule static MV3 inspector (+ 100 OTA dynamic rules),
+  and background browser RAM tamer for Chrome, Edge, Firefox, and Opera.
+Moniker: sweepr-deepblock
+Tags:
+  - adblock
+  - adblocker
+  - browser-extension
+  - cookie-blocker
+  - privacy
+  - security
+ReleaseNotesUrl: https://github.com/BenCook1996/sweepr-deepblock/releases/tag/v1.3.1
+ManifestType: defaultLocale
+ManifestVersion: 1.6.0

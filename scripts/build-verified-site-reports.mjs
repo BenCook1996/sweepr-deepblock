@@ -832,7 +832,7 @@ const siteHubContent = `
     items: [
       { href: '/test-lab', badge: 'Live Diagnostic', label: 'Browser Anti-Detection Test Lab' },
       { href: '/tools/browser-ram-calculator', badge: 'Calculator', label: 'Browser RAM & Tab Bloat Calculator' },
-      { href: '/benchmarks', badge: 'Architecture', label: 'v1.3.1 MV3 Benchmarks' },
+      { href: '/benchmarks', badge: 'Architecture', label: `v${MANIFEST_VERSION} MV3 Benchmarks` },
       { href: '/vs/total-adblock', badge: 'Comparison', label: 'SWEEPR Deepblock vs Total Adblock' }
     ]
   })}
@@ -872,7 +872,14 @@ const campaign1JsonLd = buildJsonLd({
       name: 'The 2026 UK Website Ad-Load & Cookie Wall Profile Index',
       description: `Static heuristic index comparing ${publisherCount} UK, EU, and global websites by estimated ad-auction patterns, tracking frameworks, CMP cookie consent platforms, and tab RAM overhead.`,
       url: campaign1Canonical,
-      creator: { '@type': 'Organization', name: 'SWEEPR Global Limited', url: `${SITE_ORIGIN}/` }
+      creator: {
+        '@type': 'Person',
+        '@id': `${SITE_ORIGIN}/#person`,
+        name: 'Benjamin Cook',
+        alternateName: 'SWEEPR Deepblock',
+        email: 'support@sweeprdeepblock.com',
+        url: `${SITE_ORIGIN}/`
+      }
     }
   ]
 });

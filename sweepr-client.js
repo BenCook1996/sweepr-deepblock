@@ -4,7 +4,7 @@
  */
 const crypto = require('node:crypto');
 
-const HIGH_ENTROPY_LICENSE_KEY_RE = /^SWEEPR-[A-Z0-9]{2,8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
+const HIGH_ENTROPY_LICENSE_KEY_RE = /^SWEEPR-(?!TRIAL-)[A-Z0-9]{2,8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
 
 class SweeprCrmClient {
   constructor(opts = {}) {

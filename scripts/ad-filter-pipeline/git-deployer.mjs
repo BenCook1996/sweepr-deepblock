@@ -21,6 +21,12 @@ import { execFileSync } from 'node:child_process';
 import { ROOT_DIR } from './state-db.mjs';
 import { STATIC_RULES_PATH } from './browser-scanner.mjs';
 import { runFullCrossSiteRegressionSuite } from './regression-guard.mjs';
+import {
+  buildChromeWebStoreManifest,
+  compileWindowsInstallerExe,
+  DEFAULT_CSC_PATH,
+  sanitizeProdManifest
+} from '../lib/installer-builder.mjs';
 
 export const ABP_FILTER_LIST_PATH = path.join(ROOT_DIR, 'extension', 'rules', 'abp_filter_list.txt');
 export const DYNAMIC_DELTA_PATH = path.join(ROOT_DIR, 'extension', 'rules', 'dynamic_delta.json');
@@ -115,6 +121,7 @@ function buildZipBufferFromEntries(entries) {
 function collectExtensionFiles(dir, baseDir = dir) {
   const results = [];
   for (const item of fs.readdirSync(dir, { withFileTypes: true })) {
+    if (item.name.startsWith('.')) continue;
     const full = path.join(dir, item.name);
     if (item.isDirectory()) {
       if (item.name === '_metadata') continue;
@@ -125,7 +132,7 @@ function collectExtensionFiles(dir, baseDir = dir) {
       results.push({ name: rel, fullPath: full, data: fs.readFileSync(full) });
     }
   }
-  return results;
+  return results.sort((a, b) => a.name.localeCompare(b.name));
 }
 
 function sanitizeProdJs(code) {
@@ -181,94 +188,75 @@ export function rebuildAllBrowserAndDevicePackages() {
     localAppDataSynced: false
   };
 
-  try {
-    const rawFiles = collectExtensionFiles(extDir);
+  const rawFiles = collectExtensionFiles(extDir);
 
-    // 1. Build Chromium MV3 ZIP (Chrome, Edge, Brave, Opera, Vivaldi, Kiwi/Edge Android, macOS)
-    const chromiumEntries = rawFiles.map(({ name, data }) => {
-      if (name === 'manifest.json') {
-        try {
-          const manifestObj = JSON.parse(data.toString('utf8'));
-          delete manifestObj.browser_specific_settings;
-          if (manifestObj.background && typeof manifestObj.background === 'object') {
-            delete manifestObj.background.scripts;
-          }
-          return { name, data: Buffer.from(JSON.stringify(manifestObj, null, 2) + '\n', 'utf8') };
-        } catch {
-          return { name, data };
-        }
-      }
-      if (name.endsWith('.js')) {
-        return { name, data: Buffer.from(sanitizeProdJs(data.toString('utf8')), 'utf8') };
-      }
-      return { name, data };
-    });
-    const zipBuf = buildZipBufferFromEntries(chromiumEntries);
-    fs.mkdirSync(webDir, { recursive: true });
-    fs.writeFileSync(zipPath, zipBuf);
-    result.chromiumZipRebuilt = true;
-
-    // 2. Build Firefox Desktop & Firefox Android MV3 XPI (`gecko` + `gecko_android`)
-    const firefoxEntries = rawFiles.map(({ name, data }) => {
-      if (name === 'manifest.json') {
-        try {
-          const manifestObj = JSON.parse(data.toString('utf8'));
-          delete manifestObj.minimum_chrome_version;
-          manifestObj.background = {
-            scripts: ['background.js']
-          };
-          manifestObj.browser_specific_settings = {
-            gecko: {
-              id: 'extension@sweeprdeepblock.com',
-              strict_min_version: '128.0',
-              data_collection_permissions: {
-                required: ['none']
-              }
-            },
-            gecko_android: {
-              strict_min_version: '142.0'
-            }
-          };
-          return { name, data: Buffer.from(JSON.stringify(manifestObj, null, 2) + '\n', 'utf8') };
-        } catch {
-          return { name, data };
-        }
-      }
-      if (name.endsWith('.js')) {
-        return { name, data: Buffer.from(sanitizeFirefoxXpiJs(data.toString('utf8')), 'utf8') };
-      }
-      return { name, data };
-    });
-    const xpiBuf = buildZipBufferFromEntries(firefoxEntries);
-    fs.writeFileSync(xpiPath1, xpiBuf);
-    fs.writeFileSync(xpiPath2, xpiBuf);
-    result.firefoxXpiRebuilt = true;
-
-    // 3. Recompile Windows 1-Click Installer EXE (`SWEEPRDeepblockSetup.exe`) if `csc.exe` is available
-    const cscPath = 'C:\\Windows\\Microsoft.NET\\Framework64\\v4.0.30319\\csc.exe';
-    const manifestPath = path.join(ROOT_DIR, 'installer', 'app.manifest');
-    if (process.platform === 'win32' && fs.existsSync(cscPath) && fs.existsSync(csPath)) {
-      try {
-        execFileSync(
-          cscPath,
-          [
-            '/nologo',
-            '/target:winexe',
-            `/out:${exePath}`,
-            '/optimize+',
-            ...(fs.existsSync(manifestPath) ? [`/win32manifest:${manifestPath}`] : []),
-            '/reference:System.IO.Compression.dll',
-            '/reference:System.IO.Compression.FileSystem.dll',
-            '/reference:System.Windows.Forms.dll',
-            '/reference:System.Drawing.dll',
-            csPath
-          ],
-          { cwd: ROOT_DIR, stdio: 'pipe' }
-        );
-        result.windowsExeRebuilt = true;
-      } catch {}
+  // 1. Build Chromium MV3 ZIP (matches scripts/build-store-packages.mjs Chrome Web Store transform)
+  const chromiumEntries = rawFiles.map(({ name, data }) => {
+    if (name === 'manifest.json') {
+      const manifestObj = buildChromeWebStoreManifest(JSON.parse(data.toString('utf8')));
+      return { name, data: Buffer.from(JSON.stringify(manifestObj, null, 2) + '\n', 'utf8') };
     }
-  } catch {}
+    if (name.endsWith('.js')) {
+      return { name, data: Buffer.from(sanitizeProdJs(data.toString('utf8')), 'utf8') };
+    }
+    return { name, data };
+  });
+  const zipBuf = buildZipBufferFromEntries(chromiumEntries);
+  fs.mkdirSync(webDir, { recursive: true });
+  fs.writeFileSync(zipPath, zipBuf);
+  result.chromiumZipRebuilt = true;
+
+  // 2. Build Firefox Desktop & Firefox Android MV3 XPI (`gecko` + `gecko_android`)
+  const firefoxEntries = rawFiles.map(({ name, data }) => {
+    if (name === 'manifest.json') {
+      const manifestObj = sanitizeProdManifest(JSON.parse(data.toString('utf8')));
+      delete manifestObj.minimum_chrome_version;
+      manifestObj.default_locale = 'en';
+      manifestObj.name = '__MSG_extName__';
+      manifestObj.short_name = 'DeepBlock';
+      manifestObj.description = '__MSG_extDescription__';
+      manifestObj.background = {
+        scripts: ['background.js']
+      };
+      manifestObj.browser_specific_settings = {
+        gecko: {
+          id: 'extension@sweeprdeepblock.com',
+          strict_min_version: '128.0',
+          data_collection_permissions: {
+            required: ['none']
+          }
+        },
+        gecko_android: {
+          strict_min_version: '142.0'
+        }
+      };
+      return { name, data: Buffer.from(JSON.stringify(manifestObj, null, 2) + '\n', 'utf8') };
+    }
+    if (name.endsWith('.js')) {
+      return { name, data: Buffer.from(sanitizeFirefoxXpiJs(data.toString('utf8')), 'utf8') };
+    }
+    return { name, data };
+  });
+  const xpiBuf = buildZipBufferFromEntries(firefoxEntries);
+  fs.writeFileSync(xpiPath1, xpiBuf);
+  fs.writeFileSync(xpiPath2, xpiBuf);
+  result.firefoxXpiRebuilt = true;
+
+  // 3. Recompile Windows 1-Click Installer EXE (`SWEEPRDeepblockSetup.exe`) via shared compileWindowsInstallerExe
+  const manifestPath = path.join(ROOT_DIR, 'installer', 'app.manifest');
+  const iconPath = path.join(ROOT_DIR, 'installer', 'app.ico');
+  if (process.platform === 'win32' && fs.existsSync(DEFAULT_CSC_PATH) && fs.existsSync(csPath)) {
+    compileWindowsInstallerExe({
+      rootDir: ROOT_DIR,
+      exePath,
+      zipPath,
+      csPath,
+      iconPath,
+      manifestPath,
+      cscPath: DEFAULT_CSC_PATH
+    });
+    result.windowsExeRebuilt = true;
+  }
 
   return result;
 }
@@ -401,12 +389,11 @@ export function applyVerifiedRulesToProject(verifiedPatches = [], runSummary = {
   // 3. Update OTA `extension/rules/dynamic_delta.json` (Rule IDs 80000 - 80099 for `syncRemoteFilterDelta` in background.js)
   let deltaObj = {
     ok: true,
-    version: '1.1.0',
+    version: '1.4.0',
     updatedAt: new Date().toISOString(),
     featureFlags: {
       cookieAutoClose: true,
-      hideSearchSpam: true,
-      fakeShopAlerts: true,
+      trackerProtection: true,
       youtubeAdShield: true,
       antiAdblockStealth: true,
       autoRamTamer: true

@@ -210,14 +210,14 @@ describe('Tier 3 — Pairwise Cross-Feature Combinations (>= 9 tests)', () => {
   });
 
   test('C8 (F4 × F9): live ephemeral server /api/trial/start -> background.js state -> 5-device cap enforcement on /api/license-verify', async () => {
-    const h = createBackgroundVmHarness({ serverBaseUrl: server.baseUrl });
+    const h = createBackgroundVmHarness({ nowMs: Date.now(), serverBaseUrl: server.baseUrl });
     try {
       await h.triggerInstall('install');
       const state = await h.sendPrivilegedMessage({ type: 'GET_DASHBOARD_STATE' });
       assert.equal(state.proActive, true);
       assert.equal(state.subscriptionStatus, 'trialing');
       const trialKey = state.licenseKey;
-      assert.ok(trialKey && trialKey.startsWith('SWEEPR-'), `Expected server-issued trialKey, got "${trialKey}"`);
+      assert.ok(trialKey && /^SWEEPR-DB-/i.test(trialKey), `Expected server-issued SWEEPR-DB-* trialKey, got "${trialKey}"`);
 
       const devices = [state.deviceId || 'sync_dev_1', 'sync_dev_2', 'sync_dev_3', 'sync_dev_4', 'sync_dev_5'];
       for (let i = 0; i < devices.length; i += 1) {

@@ -198,7 +198,7 @@ document.addEventListener('DOMContentLoaded', () => {
     try {
       chrome.commands.getAll((cmds) => {
         if (!Array.isArray(cmds)) return;
-        const shieldCmd = cmds.find((c) => c.name === 'toggle-site-shield');
+        const shieldCmd = cmds.find((c) => c.name === 'toggle-site-protection');
         const snoozeCmd = cmds.find((c) => c.name === 'snooze-inactive-tabs');
         const shieldBadge = document.querySelector('#siteBarClickRow .kbd-badge');
         const snoozeBadge = document.querySelector('#reclaimRamBtn .kbd-badge');

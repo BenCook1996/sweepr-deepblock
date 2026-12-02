@@ -17,10 +17,11 @@ using Microsoft.Win32;
 
 [assembly: AssemblyTitle("SWEEPR Deepblock")]
 [assembly: AssemblyDescription("SWEEPR Deepblock Windows Privacy Suite & Offline MV3 Ad-Block Extension Deployer")]
-[assembly: AssemblyCompany("SWEEPR Global Limited")]
+[assembly: AssemblyCompany("Benjamin Cook")]
 [assembly: AssemblyProduct("SWEEPR Deepblock")]
-[assembly: AssemblyVersion("1.3.0.0")]
-[assembly: AssemblyFileVersion("1.3.0.0")]
+[assembly: AssemblyCopyright("Copyright (c) 2026 Benjamin Cook (SWEEPR Deepblock)")]
+[assembly: AssemblyVersion("1.4.0.0")]
+[assembly: AssemblyFileVersion("1.4.0.0")]
 
 namespace SWEEPRDeepblockSetup
 {
@@ -57,8 +58,8 @@ namespace SWEEPRDeepblockSetup
     internal static class Program
     {
         internal const string AppName = "SWEEPR Deepblock";
-        internal const string AppVersion = "1.3.0";
-        internal const string PublisherName = "SWEEPR Global Limited";
+        internal const string AppVersion = "1.4.0";
+        internal const string PublisherName = "Benjamin Cook";
         internal const string UninstallSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SWEEPR.Deepblock";
         internal const string EmbeddedZipResourceName = "SWEEPRDeepblock.Extension.zip";
         internal const string ChromeWebStoreUrl = "https://chromewebstore.google.com/detail/bkdfhdgmglfancgpkcbdceinfdlccmpc";
@@ -87,6 +88,15 @@ namespace SWEEPRDeepblockSetup
         {
             "clearance", "flash-sale", "outlet-deals", "deals-", "80-off", "90-off",
             "limited-offer", "discount", "giveaway", "claim-prize", "verify-account"
+        };
+
+        private static readonly string[] StaticRulesetRelPaths = new string[]
+        {
+            "rules/static_ads_and_trackers.json",
+            "rules/easyprivacy_trackers.json",
+            "rules/regional_eu_filters.json",
+            "rules/tracker_params.json",
+            "rules/cryptominers.json"
         };
 
         private static readonly HashSet<string> AllowedExternalUrls = new HashSet<string>(StringComparer.OrdinalIgnoreCase)
@@ -210,7 +220,7 @@ namespace SWEEPRDeepblockSetup
                 req.Method = "POST";
                 req.ContentType = "application/json";
                 req.Accept = "application/json";
-                req.UserAgent = "SWEEPRDeepblockSetup/1.3.1";
+                req.UserAgent = "SWEEPRDeepblockSetup/1.4.0";
                 req.Timeout = 8000;
                 req.ReadWriteTimeout = 8000;
                 req.ContentLength = bodyBytes.Length;
@@ -295,7 +305,7 @@ namespace SWEEPRDeepblockSetup
 
             ExtractEmbeddedExtensionZip(extensionDir);
 
-            List<DnrRuleSummary> rules = LoadRulesFromDisk(Path.Combine(extensionDir, "rules", "static_ads_and_trackers.json"));
+            List<DnrRuleSummary> rules = LoadAllRulesFromDisk(extensionDir);
             if (rules.Count == 0)
             {
                 rules = LoadRulesFromEmbeddedZip();
@@ -392,6 +402,22 @@ namespace SWEEPRDeepblockSetup
             }
         }
 
+        internal static List<DnrRuleSummary> LoadAllRulesFromDisk(string extensionDir)
+        {
+            var allRules = new List<DnrRuleSummary>();
+            if (string.IsNullOrEmpty(extensionDir)) return allRules;
+            foreach (string rel in StaticRulesetRelPaths)
+            {
+                string filePath = Path.Combine(extensionDir, rel.Replace('/', Path.DirectorySeparatorChar));
+                List<DnrRuleSummary> part = LoadRulesFromDisk(filePath);
+                if (part != null && part.Count > 0)
+                {
+                    allRules.AddRange(part);
+                }
+            }
+            return allRules;
+        }
+
         internal static List<DnrRuleSummary> LoadRulesFromDisk(string rulesJsonPath)
         {
             if (string.IsNullOrEmpty(rulesJsonPath) || !File.Exists(rulesJsonPath))
@@ -404,20 +430,26 @@ namespace SWEEPRDeepblockSetup
 
         internal static List<DnrRuleSummary> LoadRulesFromEmbeddedZip()
         {
+            var allRules = new List<DnrRuleSummary>();
             try
             {
+                var targetEntries = new HashSet<string>(StaticRulesetRelPaths, StringComparer.OrdinalIgnoreCase);
                 using (Stream resStream = Assembly.GetExecutingAssembly().GetManifestResourceStream(EmbeddedZipResourceName))
                 {
-                    if (resStream == null) return new List<DnrRuleSummary>();
+                    if (resStream == null) return allRules;
                     using (var archive = new ZipArchive(resStream, ZipArchiveMode.Read))
                     {
                         foreach (ZipArchiveEntry entry in archive.Entries)
                         {
-                            if (string.Equals(entry.FullName, "rules/static_ads_and_trackers.json", StringComparison.OrdinalIgnoreCase))
+                            if (targetEntries.Contains(entry.FullName))
                             {
                                 using (var reader = new StreamReader(entry.Open(), Encoding.UTF8))
                                 {
-                                    return ParseDnrRulesJson(reader.ReadToEnd());
+                                    List<DnrRuleSummary> part = ParseDnrRulesJson(reader.ReadToEnd());
+                                    if (part != null && part.Count > 0)
+                                    {
+                                        allRules.AddRange(part);
+                                    }
                                 }
                             }
                         }
@@ -425,7 +457,7 @@ namespace SWEEPRDeepblockSetup
                 }
             }
             catch { }
-            return new List<DnrRuleSummary>();
+            return allRules;
         }
 
         private static List<DnrRuleSummary> ParseDnrRulesJson(string json)
@@ -460,6 +492,18 @@ namespace SWEEPRDeepblockSetup
 
                     string pattern = "*";
                     string resTypes = "script, xmlhttprequest";
+                    if (dict.ContainsKey("action") && dict["action"] is Dictionary<string, object>)
+                    {
+                        var actForPattern = (Dictionary<string, object>)dict["action"];
+                        var redirObj = actForPattern.ContainsKey("redirect") ? actForPattern["redirect"] as Dictionary<string, object> : null;
+                        var xformObj = redirObj != null && redirObj.ContainsKey("transform") ? redirObj["transform"] as Dictionary<string, object> : null;
+                        var qxObj = xformObj != null && xformObj.ContainsKey("queryTransform") ? xformObj["queryTransform"] as Dictionary<string, object> : null;
+                        var rpArr = qxObj != null && qxObj.ContainsKey("removeParams") ? qxObj["removeParams"] as object[] : null;
+                        if (rpArr != null && rpArr.Length > 0)
+                        {
+                            pattern = "?strip=" + rpArr.Length + " tracking params";
+                        }
+                    }
                     if (dict.ContainsKey("condition") && dict["condition"] is Dictionary<string, object>)
                     {
                         var cond = (Dictionary<string, object>)dict["condition"];
@@ -594,7 +638,7 @@ namespace SWEEPRDeepblockSetup
             if (hyphenCount >= 3)
             {
                 score += 18;
-                findings.Add("[DOMAIN PATTERN] Excessive hyphenation (" + hyphenCount + " hyphens), common on cloned scam storefronts.");
+                findings.Add("[DOMAIN PATTERN] Excessive hyphenation (" + hyphenCount + " hyphens), common on high-risk promotional storefronts.");
             }
             foreach (string kw in ScamUrgencyKeywords)
             {
@@ -883,9 +927,9 @@ namespace SWEEPRDeepblockSetup
 
                 var exports = new[]
                 {
-                    new { TabIdx = 0, File = "uptodown-win-1-shield.png", Caption = "SWEEPR Deepblock v1.3.0 — Offline MV3 Extension & Local Browser Deployer" },
+                    new { TabIdx = 0, File = "uptodown-win-1-shield.png", Caption = "SWEEPR Deepblock v1.4.0 — Offline MV3 Extension & Local Browser Deployer" },
                     new { TabIdx = 1, File = "uptodown-win-2-scanner.png", Caption = "Standalone URL Tracker Stripper & 8-Point Domain Scanner" },
-                    new { TabIdx = 2, File = "uptodown-win-3-rules.png", Caption = "Searchable 253-Rule MV3 Inspector & 8/8 Local Engine Self-Test" }
+                    new { TabIdx = 2, File = "uptodown-win-3-rules.png", Caption = "Searchable 36,019-Rule MV3 Inspector & 8/8 Local Engine Self-Test" }
                 };
 
                 foreach (var item in exports)
@@ -1120,7 +1164,7 @@ namespace SWEEPRDeepblockSetup
             statusBanner.Controls.Add(new Label
             {
                 Text = extractedOk
-                    ? "Local MV3 Extension Unpacked & Ready (" + _rules.Count + " Static C++ Rules + 6 Modules)"
+                    ? "Local MV3 Extension Unpacked & Ready (" + _rules.Count + " Static MV3 Rules • 5 Rulesets)"
                     : "Embedded MV3 Engine Ready (" + _rules.Count + " Static DNR Rules)",
                 UseMnemonic = false,
                 Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
@@ -1460,8 +1504,10 @@ namespace SWEEPRDeepblockSetup
         private void PopulateRulesList(string filter)
         {
             string q = (filter ?? string.Empty).Trim().ToLowerInvariant();
+            const int maxRows = 500;
             _ruleListView.BeginUpdate();
             _ruleListView.Items.Clear();
+            int totalMatches = 0;
             int shown = 0;
             foreach (DnrRuleSummary r in _rules)
             {
@@ -1471,15 +1517,21 @@ namespace SWEEPRDeepblockSetup
                 {
                     continue;
                 }
-                var item = new ListViewItem("#" + r.Id);
-                item.SubItems.Add(r.Pattern);
-                item.SubItems.Add(r.ActionType + " (p" + r.Priority + ")");
-                item.SubItems.Add(r.ResourceTypes);
-                _ruleListView.Items.Add(item);
-                shown++;
+                totalMatches++;
+                if (shown < maxRows)
+                {
+                    var item = new ListViewItem("#" + r.Id);
+                    item.SubItems.Add(r.Pattern);
+                    item.SubItems.Add(r.ActionType + " (p" + r.Priority + ")");
+                    item.SubItems.Add(r.ResourceTypes);
+                    _ruleListView.Items.Add(item);
+                    shown++;
+                }
             }
             _ruleListView.EndUpdate();
-            _ruleCountLabel.Text = "MV3 DeclarativeNetRequest Rules (" + shown + " of " + _rules.Count + " shown)";
+            _ruleCountLabel.Text = totalMatches > maxRows
+                ? "MV3 Rules (" + shown + " of " + totalMatches + " matches / " + _rules.Count + " total)"
+                : "MV3 DeclarativeNetRequest Rules (" + totalMatches + " of " + _rules.Count + " shown)";
         }
 
         private void RunLocalSelfTest()
@@ -1540,32 +1592,32 @@ namespace SWEEPRDeepblockSetup
             var freeBanner = new Panel
             {
                 Location = new Point(22, 22),
-                Size = new Size(716, 76),
+                Size = new Size(716, 86),
                 BackColor = Color.FromArgb(6, 78, 59)
             };
             freeBanner.Controls.Add(new Label
             {
-                Text = "Core Ad Blocker, Cookie Auto-Rejector & URL Cleaner Are 100% Free Forever",
+                Text = "No-Card 7-Day Full Pro Trial (Extension) + Free Desktop Utilities",
                 UseMnemonic = false,
                 Font = new Font("Segoe UI", 10.5f, FontStyle.Bold),
                 ForeColor = Color.White,
-                Location = new Point(16, 12),
+                Location = new Point(16, 10),
                 Size = new Size(684, 24)
             });
             freeBanner.Controls.Add(new Label
             {
-                Text = "No sign-up or key required for Free Shield; Pro adds 5-device sync & Total Tab & RAM Tamer.",
+                Text = "Auto-starts 7-day Pro trial on install (36,019 rules, 160 CMPs, Zapper & RAM Tamer); browser blocking gates after day 7 unless upgraded. Desktop URL cleaner, 8-point audit & 36,019-rule inspector stay free locally.",
                 UseMnemonic = false,
-                Font = new Font("Segoe UI", 9f),
+                Font = new Font("Segoe UI", 8.75f),
                 ForeColor = Color.FromArgb(209, 250, 229),
-                Location = new Point(16, 40),
-                Size = new Size(684, 22)
+                Location = new Point(16, 36),
+                Size = new Size(684, 42)
             });
             p.Controls.Add(freeBanner);
 
             p.Controls.Add(new Label
             {
-                Text = "Optional Pro License Key (SWEEPR-DB-XXXX-XXXX-XXXX) — Syncs Up to 5 Devices + RAM Tamer",
+                Text = "Pro License Key (SWEEPR-DB-XXXX-XXXX-XXXX) — Syncs Up to 5 Devices + RAM Tamer",
                 UseMnemonic = false,
                 Font = new Font("Segoe UI", 9.5f, FontStyle.Bold),
                 ForeColor = Color.FromArgb(203, 213, 225),
@@ -1604,7 +1656,7 @@ namespace SWEEPRDeepblockSetup
                 if (string.IsNullOrWhiteSpace(raw))
                 {
                     _keyStatusLabel.ForeColor = Color.FromArgb(148, 163, 184);
-                    _keyStatusLabel.Text = "Free Shield mode active — paste a full SWEEPR-DB-XXXX-XXXX-XXXX Pro key only if upgrading.";
+                    _keyStatusLabel.Text = "7-Day Full Pro Trial auto-starts on extension install; paste a SWEEPR-DB-XXXX-XXXX-XXXX Pro key when upgrading (desktop URL cleaner & 36,019-rule inspector remain free).";
                     return;
                 }
                 string normalized = Program.NormalizeLicenseKey(raw);
@@ -1634,7 +1686,7 @@ namespace SWEEPRDeepblockSetup
 
             _keyStatusLabel = new Label
             {
-                Text = "Status: Running Free Core Suite (5-Device Pro license key + RAM Tamer optional).",
+                Text = "Status: 7-Day No-Card Pro Trial active on extension install (gates after day 7 unless upgraded; desktop URL cleaner & 36,019-rule inspector free).",
                 Font = new Font("Segoe UI", 9f),
                 ForeColor = Color.FromArgb(110, 231, 183),
                 Location = new Point(22, 252),

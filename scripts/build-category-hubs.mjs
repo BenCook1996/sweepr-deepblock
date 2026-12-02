@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SWEEPR DeepBlock — Category Directory Hubs Builder (`scripts/build-category-hubs.mjs`)
+ * SWEEPR Deepblock — Category Directory Hubs Builder (`scripts/build-category-hubs.mjs`)
  *
  * Generates lightweight, static Tailwind directory hub pages at:
  *   - `website/vs/index.html`        (Canonical: https://sweeprdeepblock.com/vs)
@@ -142,7 +142,7 @@ const HUB_DEFINITIONS = [
     cluster: 'vs',
     title: 'AdBlocker Comparisons & Renewal Switcher Hub | SWEEPR',
     description:
-      'Compare SWEEPR Deepblock v1.3.1 vs Total Adblock, uBlock Origin Lite, AdGuard, AdBlock Plus, Pie, Ghostery, and Windscribe on MV3 blocking and renewal price.',
+      `Compare SWEEPR Deepblock v${PRODUCT_FACTS.version} vs Total Adblock, uBlock Origin Lite, AdGuard, AdBlock Plus, Pie, Ghostery, and Windscribe on MV3 blocking and renewal price.`,
     badge: 'Comparisons Hub • Zero Acceptable Ads Bribes',
     h1: 'SWEEPR Deepblock Comparisons & Renewal Switcher Hub',
     lead: 'Side-by-side Manifest V3 benchmarks, automated GDPR cookie consent rejection audits, and multi-year renewal price comparisons across major adblockers and privacy extensions.',
@@ -177,7 +177,7 @@ const HUB_DEFINITIONS = [
     cluster: 'setup',
     title: 'Browser & OS Manifest V3 Setup Guides Hub | SWEEPR',
     description:
-      'Step-by-step SWEEPR Deepblock v1.3.1 installation guides for Chrome MV3, Edge, Firefox (Desktop & Android), Brave, Opera GX, Thorium, Floorp, Zen, and LibreWolf.',
+      `Step-by-step SWEEPR Deepblock v${PRODUCT_FACTS.version} installation guides for Chrome MV3, Edge, Firefox (Desktop & Android), Safari (macOS & iOS), Brave, Opera GX, Thorium, Floorp, Zen, and LibreWolf.`,
     badge: 'Setup Hub • Cross-Browser & ARM64 Optimized',
     h1: 'Browser & OS Setup Guides for SWEEPR Deepblock',
     lead: 'Choose your desktop or Android Firefox browser below for tailored installation instructions across Windows, macOS Apple Silicon, Linux, and Android Firefox.',
@@ -226,8 +226,11 @@ function renderHubHtml(hub, items) {
     url: canonicalUrl,
     inLanguage: 'en-GB',
     publisher: {
-      '@type': 'Organization',
-      name: 'SWEEPR Global Limited',
+      '@type': 'Person',
+      '@id': `${SITE_ORIGIN}/#person`,
+      name: 'Benjamin Cook',
+      alternateName: 'SWEEPR Deepblock',
+      email: 'support@sweeprdeepblock.com',
       url: `${SITE_ORIGIN}/`
     }
   };
@@ -287,7 +290,7 @@ function renderHubHtml(hub, items) {
 
     ${renderCtaBanner({
       badge: `SWEEPR Deepblock v${PRODUCT_FACTS.version}`,
-      heading: 'Zero Ads. Automated Cookie Rejection. 283 Static MV3 Rules.',
+      heading: `Zero Ads. Automated Cookie Rejection. ${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} Static MV3 Rules.`,
       subtext: 'Protect up to 5 browsers/devices with SWEEPR Deepblock Pro (£29.99/yr) or add Total Tab & RAM Tamer + VPN + Cleaner in the Complete Security Suite (£89.99/yr).',
       primaryLabel: 'Install Free Extension',
       primaryHref: '/download?install=1',

@@ -13,11 +13,17 @@ import vm from 'node:vm';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { runBuildAsoStoreListings } from './build-aso-store-listings.mjs';
+import {
+  buildChromeWebStoreManifest,
+  compileWindowsInstallerExe,
+  sanitizeProdManifest
+} from './lib/installer-builder.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
 const EXT_DIR = path.join(ROOT_DIR, 'extension');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
+const withInstaller = process.argv.includes('--with-installer');
 
 fs.mkdirSync(DIST_DIR, { recursive: true });
 
@@ -134,18 +140,6 @@ function createPosixZip(sourceDir, outZip) {
 
 runBuildAsoStoreListings();
 
-function sanitizeProdManifest(manifest) {
-  const clone = JSON.parse(JSON.stringify(manifest));
-  const isLocalPattern = (p) => /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?\//i.test(String(p || ''));
-  if (Array.isArray(clone.host_permissions)) {
-    clone.host_permissions = clone.host_permissions.filter((p) => !isLocalPattern(p));
-  }
-  if (clone.externally_connectable && Array.isArray(clone.externally_connectable.matches)) {
-    clone.externally_connectable.matches = clone.externally_connectable.matches.filter((p) => !isLocalPattern(p));
-  }
-  return clone;
-}
-
 const baseManifest = sanitizeProdManifest(
   JSON.parse(fs.readFileSync(path.join(EXT_DIR, 'manifest.json'), 'utf8'))
 );
@@ -186,27 +180,10 @@ fs.rmSync(chromeStaging, { recursive: true, force: true });
 copyDirSync(EXT_DIR, chromeStaging, true);
 
 const chromeOAuthClientId = String(process.env.GOOGLE_CHROME_EXT_CLIENT_ID || '').trim();
-const chromeManifest = {
-  ...baseManifest,
-  default_locale: 'en',
-  name: '__MSG_extName__',
-  short_name: 'DeepBlock',
-  description: '__MSG_extDescription__',
-  minimum_chrome_version: '116',
-  permissions: Array.from(new Set([...(baseManifest.permissions || []), 'identity', 'identity.email'])),
-  background: {
-    service_worker: 'background.js'
-  }
-};
-if (chromeOAuthClientId) {
-  chromeManifest.oauth2 = {
-    client_id: chromeOAuthClientId,
-    scopes: ['https://www.googleapis.com/auth/userinfo.email']
-  };
-} else {
+if (!chromeOAuthClientId) {
   console.warn('[Store Packager] WARNING: GOOGLE_CHROME_EXT_CLIENT_ID not set — chrome manifest built without oauth2 block.');
 }
-delete chromeManifest.browser_specific_settings;
+const chromeManifest = buildChromeWebStoreManifest(baseManifest, chromeOAuthClientId);
 
 if (typeof chromeManifest.short_name !== 'string' || chromeManifest.short_name.length > 12) {
   throw new Error(`[Store Packager] Chrome short_name exceeds 12 chars: ${chromeManifest.short_name}`);
@@ -520,3 +497,12 @@ fs.writeFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock-extension.zip'
 fs.writeFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock-firefox.xpi'), fs.readFileSync(ffZip));
 fs.writeFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock.xpi'), fs.readFileSync(ffZip));
 console.log(` - Synced v${baseManifest.version} packages + website/sweepr-deepblock-extension.zip, .xpi, and safari/ Resources`);
+
+if (withInstaller) {
+  const exeInfo = compileWindowsInstallerExe({
+    rootDir: ROOT_DIR,
+    exePath: path.join(ROOT_DIR, 'website', 'SWEEPRDeepblockSetup.exe'),
+    zipPath: path.join(ROOT_DIR, 'website', 'sweepr-deepblock-extension.zip')
+  });
+  console.log(' - Rebuilt Windows Setup EXE:', exeInfo.exePath, exeInfo.bytes, 'bytes');
+}

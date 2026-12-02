@@ -42,7 +42,7 @@ export const SAFARI_DIR = path.join(ROOT, 'safari');
 export const SCRIPTS_DIR = path.join(ROOT, 'scripts');
 export const CRM_DB_PATH = path.join(ROOT, 'data', 'sweepr-crm.db');
 export const EXPECTED_SETUP_EXE_SHA256 =
-  '139D0CE926EE6A2F373D496594B48A25BEA8FF5AE384F5124764CE4243CD967D';
+  '1E9DC9A8A8F41CBCB3795EA54FE8E5C6E09FBA0BC1F4DF15B17E74DF910E583E';
 
 export const SWEEPR_FIRST_PARTY_DOMAINS = [
   'sweeprdeepblock.com',
@@ -153,6 +153,155 @@ export function readManifestFromZip(zipPath) {
     manifest: JSON.parse(manifestEntry.data.toString('utf8')),
     entries
   };
+}
+
+export function extractEmbeddedZipsFromDotNetExe(exePathOrBuffer) {
+  const buf = Buffer.isBuffer(exePathOrBuffer)
+    ? exePathOrBuffer
+    : fs.readFileSync(path.isAbsolute(exePathOrBuffer) ? exePathOrBuffer : path.join(ROOT, exePathOrBuffer));
+
+  if (buf.length < 64 || buf[0] !== 0x4d || buf[1] !== 0x5a) {
+    throw new Error('Not a valid MZ executable');
+  }
+  const eLfanew = buf.readUInt32LE(60);
+  if (
+    eLfanew < 64 ||
+    eLfanew + 24 > buf.length ||
+    buf.subarray(eLfanew, eLfanew + 4).toString('ascii') !== 'PE\0\0'
+  ) {
+    throw new Error('Missing PE\\0\\0 signature');
+  }
+
+  const magic = buf.readUInt16LE(eLfanew + 24);
+  if (magic !== 0x10b && magic !== 0x20b) {
+    throw new Error(`Unsupported PE OptionalHeader magic: 0x${magic.toString(16)}`);
+  }
+  const ddOffset = eLfanew + 24 + (magic === 0x20b ? 112 : 96);
+  const cliRva = buf.readUInt32LE(ddOffset + 14 * 8);
+  const cliSize = buf.readUInt32LE(ddOffset + 14 * 8 + 4);
+  if (!cliRva || cliSize < 72) {
+    throw new Error('CLR Runtime Header (DataDirectory[14]) missing');
+  }
+
+  const numSec = buf.readUInt16LE(eLfanew + 6);
+  const optSize = buf.readUInt16LE(eLfanew + 20);
+  const secOff = eLfanew + 24 + optSize;
+  const rvaToOff = (rva) => {
+    for (let i = 0; i < numSec; i += 1) {
+      const s = secOff + i * 40;
+      const va = buf.readUInt32LE(s + 12);
+      const rsize = buf.readUInt32LE(s + 16);
+      const rptr = buf.readUInt32LE(s + 20);
+      if (rva >= va && rva < va + rsize) return rptr + (rva - va);
+    }
+    return -1;
+  };
+
+  const cliOff = rvaToOff(cliRva);
+  if (cliOff < 0 || cliOff + 32 > buf.length) {
+    throw new Error('Invalid CLR header file offset');
+  }
+
+  // ECMA-335 II.25.3.3 IMAGE_COR20_HEADER.Resources (RVA @ +24, Size @ +28)
+  const resRva = buf.readUInt32LE(cliOff + 24);
+  const resSize = buf.readUInt32LE(cliOff + 28);
+  const resBase = rvaToOff(resRva);
+  if (resBase < 0 || resSize < 4 || resBase + resSize > buf.length) {
+    throw new Error(`Invalid CLR Resources range (base=${resBase}, size=${resSize})`);
+  }
+
+  const resEnd = resBase + resSize;
+  const embeddedZips = [];
+  let cursor = resBase;
+  // ECMA-335 II.24.2.4: each managed resource is [UInt32LE length][payload]
+  while (cursor + 4 <= resEnd) {
+    const payloadLen = buf.readUInt32LE(cursor);
+    cursor += 4;
+    if (payloadLen === 0 || cursor + payloadLen > resEnd) {
+      throw new Error(`Corrupt CLR resource length ${payloadLen} at offset ${cursor - 4}`);
+    }
+    const slice = buf.subarray(cursor, cursor + payloadLen);
+    if (payloadLen >= 22 && slice.readUInt32LE(0) === 0x04034b50) {
+      embeddedZips.push(slice);
+    }
+    cursor += payloadLen;
+  }
+
+  return embeddedZips;
+}
+
+export function readZipEntryHashes(zipPathOrBuffer) {
+  const buf = Buffer.isBuffer(zipPathOrBuffer)
+    ? zipPathOrBuffer
+    : fs.readFileSync(path.isAbsolute(zipPathOrBuffer) ? zipPathOrBuffer : path.join(ROOT, zipPathOrBuffer));
+
+  if (buf.length < 22) {
+    throw new Error(`ZIP buffer too small (${buf.length} bytes)`);
+  }
+
+  let eocdOffset = -1;
+  const minOffset = Math.max(0, buf.length - 65557);
+  for (let i = buf.length - 22; i >= minOffset; i -= 1) {
+    if (buf.readUInt32LE(i) === 0x06054b50) {
+      const commentLen = buf.readUInt16LE(i + 20);
+      if (i + 22 + commentLen === buf.length) {
+        eocdOffset = i;
+        break;
+      }
+    }
+  }
+  if (eocdOffset < 0) {
+    throw new Error('ZIP EOCD signature matching exact archive end not found');
+  }
+
+  const totalEntries = buf.readUInt16LE(eocdOffset + 10);
+  const cdSize = buf.readUInt32LE(eocdOffset + 12);
+  const cdOffset = buf.readUInt32LE(eocdOffset + 16);
+  if (cdOffset + cdSize > eocdOffset) {
+    throw new Error(`ZIP central directory out of bounds (offset=${cdOffset}, size=${cdSize}, eocd=${eocdOffset})`);
+  }
+
+  const map = new Map();
+  let ptr = cdOffset;
+  for (let i = 0; i < totalEntries; i += 1) {
+    if (ptr + 46 > eocdOffset || buf.readUInt32LE(ptr) !== 0x02014b50) {
+      throw new Error(`Invalid ZIP CD header #${i} at ${ptr}`);
+    }
+    const method = buf.readUInt16LE(ptr + 10);
+    const compressedSize = buf.readUInt32LE(ptr + 20);
+    const uncompressedSize = buf.readUInt32LE(ptr + 24);
+    const nameLen = buf.readUInt16LE(ptr + 28);
+    const extraLen = buf.readUInt16LE(ptr + 30);
+    const commentLen = buf.readUInt16LE(ptr + 32);
+    const localHeaderOffset = buf.readUInt32LE(ptr + 42);
+    const name = buf.subarray(ptr + 46, ptr + 46 + nameLen).toString('utf8');
+
+    if (localHeaderOffset + 30 > cdOffset || buf.readUInt32LE(localHeaderOffset) !== 0x04034b50) {
+      throw new Error(`Invalid ZIP local header for "${name}" at ${localHeaderOffset}`);
+    }
+    const lfhNameLen = buf.readUInt16LE(localHeaderOffset + 26);
+    const lfhExtraLen = buf.readUInt16LE(localHeaderOffset + 28);
+    const dataStart = localHeaderOffset + 30 + lfhNameLen + lfhExtraLen;
+    const dataEnd = dataStart + compressedSize;
+    if (dataEnd > cdOffset) {
+      throw new Error(`ZIP entry "${name}" compressed payload out of bounds`);
+    }
+
+    const rawSlice = buf.subarray(dataStart, dataEnd);
+    let data = Buffer.alloc(0);
+    if (!name.endsWith('/')) {
+      if (method === 0) data = Buffer.from(rawSlice);
+      else if (method === 8) data = zlib.inflateRawSync(rawSlice);
+      else throw new Error(`Unsupported ZIP compression method ${method} for "${name}"`);
+    }
+    if (data.length !== uncompressedSize) {
+      throw new Error(`Decompressed size mismatch for "${name}": ${data.length} != ${uncompressedSize}`);
+    }
+    const sha256 = crypto.createHash('sha256').update(data).digest('hex');
+    map.set(name, { size: data.length, sha256, data });
+    ptr += 46 + nameLen + extraLen + commentLen;
+  }
+  return map;
 }
 
 function cleanCellHtml(raw) {

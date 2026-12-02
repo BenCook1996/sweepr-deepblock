@@ -4,7 +4,7 @@
  *
  * Holographic Pearl Light Shell + M1 Decision Compliant:
  *  - `/glossary` (`KEEP_REWRITE`, indexable): self-contained technical glossary covering shipped
- *    v1.3.1 MV3 DNR, TCF v2.2 CMP, URL parameter stripping, Header Bidding, Shadow DOM,
+ *    v1.4.0 MV3 DNR, TCF v2.2 CMP, URL parameter stripping, Header Bidding, Shadow DOM,
  *    Cryptojacking, Tab Discarding, and SSAI concepts — zero links to pruned/301 routes.
  *  - 2 `/glossary/{slug}` (`CONSOLIDATE_301`): `noindex, follow` + target canonical.
  *  - 18 `/glossary/{slug}` (`NOINDEX_PRUNE`): `noindex, nofollow` + self-canonical.
@@ -44,7 +44,7 @@ const GLOSSARY_TERMS = [
     description: `Learn how Chrome and Edge Manifest V3 declarativeNetRequest (DNR) rules block ads and trackers at the browser network stack with zero browsing history access.`,
     category: 'Browser Architecture',
     ctaHref: '/benchmarks',
-    ctaLabel: 'Explore v1.3.1 MV3 Benchmarks',
+    ctaLabel: `Explore v${VERSION} MV3 Benchmarks`,
     definition: 'Manifest V3 declarativeNetRequest (DNR) is the modern Chromium extension network-filtering API where extensions register declarative JSON rule tables evaluated natively by the browser C++ network stack rather than intercepting every URL inside a JavaScript background page.',
     mechanism: `Instead of reading every URL you visit in JavaScript (the legacy Manifest V2 webRequestBlocking model), DNR compiles static and dynamic rulesets directly into the browser engine. SWEEPR Deepblock v${VERSION} combines ${STATIC_RULES} static DNR rules with 100 dynamic OTA rules and a document_start content script to filter ads and handle anti-adblock walls locally.`
   },
@@ -164,7 +164,7 @@ const GLOSSARY_TERMS = [
     description: 'See how tracking scripts query WEBGL_debug_renderer_info to read GPU model strings, and how blocking third-party tracker scripts prevents unauthorized collection.',
     category: 'Browser Fingerprinting',
     ctaHref: '/benchmarks',
-    ctaLabel: 'Review v1.3.1 Benchmarks',
+    ctaLabel: `Review v${VERSION} Benchmarks`,
     definition: 'WebGL hardware fingerprinting queries the browser WebGLRenderingContext and the WEBGL_debug_renderer_info extension to extract unmasked GPU vendor strings, graphics card models, and shader precision.',
     mechanism: `Combined with screen resolution and hardware concurrency, WebGL renderer strings narrow down browser uniqueness. SWEEPR Deepblock v${VERSION} blocks third-party analytics and ad-tech scripts before they query WebGL context attributes.`
   },
@@ -178,7 +178,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/guides/strip-utm-fbclid-gclid-tracking-links',
     ctaLabel: 'Strip URL Tracking Links Guide',
     definition: 'URL tracking parameters such as fbclid (Meta), gclid (Google), msclkid (Microsoft), ttclid (TikTok), and utm_* tags are click identifiers appended to outbound links to tie browsing sessions back to ad profiles.',
-    mechanism: `SWEEPR Deepblock v${VERSION} uses a native Manifest V3 declarativeNetRequest redirect rule (tracker_params.json) with queryTransform.removeParams to strip 20 cross-site tracking parameters before the HTTP request leaves your browser.`
+    mechanism: `SWEEPR Deepblock v${VERSION} uses a native Manifest V3 declarativeNetRequest redirect rule (tracker_params.json) with queryTransform.removeParams to strip ${PRODUCT_FACTS.trackerParamsStripped} cross-site tracking parameters before the HTTP request leaves your browser.`
   },
   {
     slug: 'browser-tab-discarding-hibernation',
@@ -238,7 +238,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/guides/how-to-block-sponsored-ads-on-google-search-2026',
     ctaLabel: 'Block Sponsored Search Ads',
     definition: 'Programmatic search spam refers to automated content farms and scraper domains built to capture long-tail search queries and load heavy display and native ad networks.',
-    mechanism: `SWEEPR Deepblock v${VERSION} blocks sponsored search ad slots and strips downstream ad-network requests, popunders, and 20 URL tracking parameters across aggregator pages.`
+    mechanism: `SWEEPR Deepblock v${VERSION} blocks sponsored search ad slots and strips downstream ad-network requests, popunders, and ${PRODUCT_FACTS.trackerParamsStripped} URL tracking parameters across aggregator pages.`
   },
   {
     slug: 'fake-shopify-dropshipping-scam-indicators',
@@ -250,7 +250,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/guides/how-to-stop-temu-shein-scam-popups-and-tracking',
     ctaLabel: 'Stop Shopping Ad Popups & Trackers',
     definition: 'Deceptive e-commerce campaigns frequently use aggressive social-media ad targeting, click-ID tracking links, and popunder redirects to funnel users to high-urgency clearance storefronts.',
-    mechanism: `SWEEPR Deepblock v${VERSION} blocks known malvertising popunder networks and strips 20 cross-site click-ID parameters (fbclid, gclid, ttclid, utm_*). Users should independently verify merchant registration and reviews before entering payment details.`
+    mechanism: `SWEEPR Deepblock v${VERSION} blocks known malvertising popunder networks and strips ${PRODUCT_FACTS.trackerParamsStripped} cross-site click-ID parameters (fbclid, gclid, ttclid, utm_*). Users should independently verify merchant registration and reviews before entering payment details.`
   },
   {
     slug: 'header-bidding-openrtb-latency',

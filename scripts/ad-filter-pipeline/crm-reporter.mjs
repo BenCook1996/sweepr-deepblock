@@ -303,7 +303,7 @@ export class CrmPipelineReporter {
       event_name: payload.Fix_Status === 'Auto-Patched' ? 'ad_filter_leak_patched' : 'ad_filter_manual_review',
       category: 'ad_filter_pipeline',
       os: 'headless_scanner',
-      app_version: '1.2.7',
+      app_version: '1.4.0',
       properties: {
         run_id: runId,
         ...payload
@@ -344,7 +344,7 @@ export class CrmPipelineReporter {
       event_name: 'ad_filter_daily_summary',
       category: 'ad_filter_pipeline',
       os: 'headless_scanner',
-      app_version: '1.2.7',
+      app_version: '1.4.0',
       properties: summaryPayload
     };
 

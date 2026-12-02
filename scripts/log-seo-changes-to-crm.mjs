@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SWEEPR DeepBlock — CRM & Technical SEO Audit Sync Logger
+ * SWEEPR Deepblock — CRM & Technical SEO Audit Sync Logger
  *
  * Synchronizes completed Technical SEO & Google Search Quality remediation runs across:
  *  1. Local SQLite CRM (`data/sweepr-crm.db`: outreach_logs, analytics_events, activities, deepblock_blocked_sites)
@@ -118,7 +118,7 @@ function collectLiveAuditMetrics() {
       }
     } else {
       if (/"@type"\s*:\s*"(?:FAQPage|HowTo)"/i.test(html)) deprecatedSchemas++;
-      if (/SWEEPR Technologies/i.test(html)) legacyCompanyCount++;
+      if (/SWEEPR Technologies|SWEEPR Global Limited/i.test(html)) legacyCompanyCount++;
     }
     if (/cdn\.tailwindcss\.com/i.test(html)) cdnTailwindCount++;
     const proofSection = html.match(/<section[^>]*id="deepblock-live-rule-proof"[\s\S]*?<\/section>/i)?.[0];
@@ -241,10 +241,10 @@ function buildOutreachEntries(metrics) {
       website: 'sweeprdeepblock.com',
       url: `${SITE_ORIGIN}/`,
       how: 'Technical SEO Remediation — Core Showcase & Hreflang',
-      category: '[TechnicalSEO:Pillar] Static Tailwind CSS, CSS data-mock-text slider, 5-tag hreflang, SWEEPR Global Limited, 5 Devices',
+      category: '[TechnicalSEO:Pillar] Static Tailwind CSS, Verified Screenshots, 5-tag hreflang, Benjamin Cook (SWEEPR Deepblock), 5 Devices',
       status: 'verified',
       message_id: `seo-pillar-home-${metrics.version}-${metrics.today}`,
-      notes: 'Removed runtime cdn.tailwindcss.com, shifted mock ad copy into CSS attr(data-mock-text), standardized pricing/company entities and 5-tag reciprocal hreflang.'
+      notes: 'Removed runtime cdn.tailwindcss.com, Unsplash placeholders, and CSS mock player; deployed real product screenshots, UK sole-trader identity (Benjamin Cook), standardized £7.50/mo suite pricing, and 5-tag reciprocal hreflang.'
     },
     {
       project_id: 'deepblock',
@@ -474,8 +474,13 @@ function syncLocalSqliteCrm(metrics, outreachEntries, publisherRecords, tsSec) {
 
 function syncBlockedSitesJson(publisherRecords, nowIso) {
   const existing = readJsonSafe(BLOCKED_SITES_JSON_PATH, { updatedAt: nowIso, total: 0, sites: [] });
+  const existingSites = Array.isArray(existing)
+    ? existing
+    : Array.isArray(existing?.sites)
+      ? existing.sites
+      : [];
   const byDomain = new Map();
-  for (const s of existing.sites || []) {
+  for (const s of existingSites) {
     if (s && s.domain) byDomain.set(String(s.domain).toLowerCase(), s);
   }
   for (const rec of publisherRecords) {
@@ -635,7 +640,7 @@ async function syncRemoteCrms(metrics, outreachEntries, publisherRecords) {
       title: `Daily Cloud CMO, GSC/GA4 & Technical SEO Pipeline (v${metrics.version})`,
       description: `Audited ${metrics.htmlFilesAudited} HTML files (${metrics.canonicalUrlsTotal} canonical sitemap URLs, ${metrics.publisherSiteUrls} publisher reports, ${metrics.consolidatedPermutationsNoindexed} consolidated noindex permutations, ${metrics.deprecatedFaqHowToSchemas} deprecated schemas, ${metrics.adultDomainRulesLeaked} adult leaks).`,
       impact_area: 'sweeprdeepblock.com pillars, sitemaps & GEO feeds',
-      author: 'SWEEPR DeepBlock Cloud CMO Bot',
+      author: 'SWEEPR Deepblock Cloud CMO Bot',
       status: 'completed'
     };
     const changelogRes = await postJson(`${base}/api/crm/seo/changelog?project=deepblock`, adminHeaders, changelogPayload);
@@ -753,7 +758,7 @@ function prependAuditLogMarkdown(metrics, sqliteRes, remoteRes, nowIso) {
   const timeUtc = nowIso.slice(11, 16) + ' UTC';
   const railOutreachOk =
     remoteRes.outreach.find((r) => r.url.includes('railway'))?.succeeded ?? 0;
-  const railBlockedOk = remoteRes.blockedSites.filter((r) => r.ok && String(r.url).includes('railway')).length;
+  const railBlockedOk = remoteRes.blockedSites.filter((r) => (r.ok && String(r.url).includes('railway')) || (r.fallback?.ok && String(r.fallback?.url).includes('railway'))).length;
 
   const entry = `${sectionHeader} (${timeUtc})
 
@@ -762,8 +767,8 @@ function prependAuditLogMarkdown(metrics, sqliteRes, remoteRes, nowIso) {
   1. **Robots & Crawlers:** RFC 9309 hardened \`website/robots.txt\` with 25 \`Disallow:\` paths replicated across \`*\` and 17 AI crawlers, pointing to \`sitemap-index.xml\` and \`sitemap.xml\`.
   2. **Static Tailwind CSS & CWV:** Removed \`cdn.tailwindcss.com\` across all templates (\`remaining=${metrics.cdnTailwindScriptsRemaining}\`), compiled \`website/sweepr-tailwind.min.css\` (${(metrics.staticTailwindCssBytes / 1024).toFixed(1)} KB), updated CSP and HTTP \`Link\` preload header in \`server.js\`.
   3. **Internationalization (/en, /de, /fr, /es):** Launched dedicated \`website/es/index.html\` + \`/es\` Express route, replaced JS \`<button>\` switchers with semantic \`<a href hreflang>\` links, and deployed 5-tag reciprocal \`hreflang\` (\`en\`, \`de\`, \`fr\`, \`es\`, \`x-default\`).
-  4. **Homepage DOM & Anti-Pollution:** Shifted mock ad creative strings into CSS \`.mock-txt[data-mock-text]\` inside \`#heroBeforeClip\`, removed hero \`<h1>\` A/B mutation in \`nav.js\`, and static-rendered 8 cards inside \`#testGrid\` on \`test-lab.html\`.
-  5. **Schema & Entity Consistency:** Eliminated all deprecated \`FAQPage\` / \`HowTo\` JSON-LD (\`remaining=${metrics.deprecatedFaqHowToSchemas}\`), fixed \`#anchor\` breadcrumb URLs, standardized \`SWEEPR Global Limited\` (\`legacyRemaining=${metrics.legacyCompanyStringsOnIndexable}\`), \`v${metrics.version}\`, and \`5 Devices\`.
+  4. **Homepage DOM & Real Product Visuals:** Removed 5 Unsplash placeholders and CSS \`.mock-txt[data-mock-text]\` mock player from \`#heroBeforeClip\`, deployed verified local product screenshots (\`website/screenshots/*-real.png\`, \`website/store-assets/*.png\`), removed hero \`<h1>\` A/B mutation in \`nav.js\`, and static-rendered 8 cards inside \`#testGrid\` on \`test-lab.html\`.
+  5. **Schema & Entity Consistency:** Eliminated all deprecated \`FAQPage\` / \`HowTo\` JSON-LD (\`remaining=${metrics.deprecatedFaqHowToSchemas}\`), fixed \`#anchor\` breadcrumb URLs, standardized \`Benjamin Cook (trading as SWEEPR Deepblock)\` (\`legacyRemaining=${metrics.legacyCompanyStringsOnIndexable}\`), \`v${metrics.version}\`, and \`5 Devices\`.
   6. **Content Consolidation & Boilerplate Floor:** Applied \`noindex, follow\` + canonical consolidation to **${metrics.consolidatedPermutationsNoindexed}** overlapping permutations (\`${metrics.totalNoindexHtmlFiles}\` total non-indexed HTML files), rebuilt \`/setup/*\`, \`/guides/*\`, \`/solutions/*\`, \`/tools/*\`, \`/stories/*\`, \`/glossary/*\`, and \`/site/*\` reports (\`${metrics.siteReportBoilerplatePct}%\` boilerplate, **${metrics.adultDomainRulesLeaked}** adult DNR rules).
   7. **XML Sitemaps & GEO/LLM Feeds:** Clean \`sitemap-index.xml\` referencing **${metrics.canonicalUrlsTotal} canonical URLs** (\`${metrics.coreSitemapUrls}\` in \`sitemap.xml\`; ${metrics.publisherSiteUrls} noindex \`/site/*\` reports excluded from sitemap); synchronized \`llms.txt\`, \`llms-full.txt\`, \`pad.xml\`, and \`geo-benchmark-feed.json\`.
 - **CRM Synchronization Status:**
@@ -774,7 +779,7 @@ function prependAuditLogMarkdown(metrics, sqliteRes, remoteRes, nowIso) {
   if (!fs.existsSync(AUDIT_LOG_PATH)) {
     fs.writeFileSync(
       AUDIT_LOG_PATH,
-      `# SWEEPR DeepBlock — Technical SEO, Crawlability & PageSpeed Audit Log\n\n---\n\n${entry}\n`,
+      `# SWEEPR Deepblock — Technical SEO, Crawlability & PageSpeed Audit Log\n\n---\n\n${entry}\n`,
       'utf8'
     );
     return { created: true };

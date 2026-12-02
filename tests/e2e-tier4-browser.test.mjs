@@ -1,7 +1,11 @@
 import test, { after, before } from 'node:test';
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import http from 'node:http';
+import net from 'node:net';
 import path from 'node:path';
 import {
+  ROOT,
   WEBSITE_DIR,
   launchHeadlessBrowser,
   parseSitemapUrls,
@@ -367,4 +371,95 @@ test('Tier 4: Headless browser desktop (1440x900) & mobile (390x844) runtime, ov
     0,
     `${failures.length} route/viewport check(s) failed Tier 4 browser verification:\n  - ${failures.join('\n  - ')}`
   );
+});
+
+test('Tier 4 M5-P2: homepage setHeroSlider(0) clamps to 8% and content-effort-audit.html exportBtn filters false state keys + /favicon.ico 204', async () => {
+  await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  const homeAudit = await page.navigateAndAudit(`${srv.baseUrl}/`, srv.baseUrl);
+  assert.deepEqual(homeAudit.pageExceptions, []);
+  assert.deepEqual(homeAudit.consoleErrors, []);
+
+  const sliderRes = await page.evaluate(`(() => {
+    window.setHeroSlider(0);
+    const range = document.getElementById('heroCompareRange');
+    const handle = document.getElementById('heroSliderHandle');
+    const afterSet0 = { rangeVal: range ? range.value : null, handleLeft: handle ? handle.style.left : null };
+
+    window.setHeroSlider(50);
+    const stage = document.getElementById('heroSliderStage');
+    const rect = stage.getBoundingClientRect();
+    stage.dispatchEvent(new PointerEvent('pointerdown', { clientX: rect.left, clientY: rect.top + 10, bubbles: true }));
+    window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    const afterLeftEdge = { rangeVal: range ? range.value : null, handleLeft: handle ? handle.style.left : null };
+    return { afterSet0, afterLeftEdge };
+  })()`);
+  assert.equal(sliderRes.afterSet0.rangeVal, '8', 'setHeroSlider(0) must clamp to 8, not fall back to 50');
+  assert.equal(sliderRes.afterSet0.handleLeft, '8%', 'setHeroSlider(0) handle must clamp to 8%');
+  assert.equal(sliderRes.afterLeftEdge.rangeVal, '8', 'Left-edge pointerdown must clamp to 8');
+  assert.equal(sliderRes.afterLeftEdge.handleLeft, '8%', 'Left-edge pointerdown handle must clamp to 8%');
+
+  const port = await new Promise((resolve, reject) => {
+    const s = net.createServer();
+    s.unref();
+    s.on('error', reject);
+    s.listen(0, '127.0.0.1', () => {
+      const p = s.address().port;
+      s.close(() => resolve(p));
+    });
+  });
+  const auditHtmlPath = path.join(ROOT, 'content-effort-audit.html');
+  const auditSrv = http.createServer((req, res) => {
+    const u = (req.url || '/').split('?')[0];
+    if (u === '/favicon.ico') {
+      res.writeHead(204, { 'Content-Length': '0', 'Cache-Control': 'no-store' });
+      return res.end();
+    }
+    if (u === '/content-effort-audit.html' || u === '/') {
+      const buf = fs.readFileSync(auditHtmlPath);
+      res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'Content-Length': String(buf.length) });
+      return res.end(buf);
+    }
+    res.writeHead(404);
+    res.end('Not found');
+  });
+  await new Promise((resolve) => auditSrv.listen(port, '127.0.0.1', resolve));
+  try {
+    const auditOrigin = `http://127.0.0.1:${port}`;
+    const favRes = await fetch(`${auditOrigin}/favicon.ico`);
+    assert.equal(favRes.status, 204);
+
+    const netAudit = await page.navigateAndAudit(`${auditOrigin}/content-effort-audit.html`, auditOrigin);
+    assert.deepEqual(netAudit.sameOriginBadResponses, []);
+    assert.deepEqual(netAudit.logErrors, []);
+    assert.deepEqual(netAudit.pageExceptions, []);
+
+    await page.evaluate(`(() => {
+      localStorage.setItem('sweepr_content_effort_audit_v2', JSON.stringify({ 'p0-1': false, 'p0-2': true }));
+      return true;
+    })()`);
+    await page.navigateAndAudit(`${auditOrigin}/content-effort-audit.html`, auditOrigin);
+    const exportedJson = await page.evaluate(`(async () => {
+      let capturedBlob = null;
+      const origCreateObjectURL = URL.createObjectURL;
+      URL.createObjectURL = (blob) => {
+        capturedBlob = blob;
+        return 'blob:test-export';
+      };
+      const origClick = HTMLAnchorElement.prototype.click;
+      HTMLAnchorElement.prototype.click = function () {};
+      try {
+        document.getElementById('exportBtn').click();
+      } finally {
+        URL.createObjectURL = origCreateObjectURL;
+        HTMLAnchorElement.prototype.click = origClick;
+      }
+      return capturedBlob ? JSON.parse(await capturedBlob.text()) : null;
+    })()`);
+    assert.ok(exportedJson, 'exportBtn must produce JSON payload');
+    assert.equal(exportedJson.completedTaskIds.includes('p0-1'), false, 'exportBtn must filter out false-valued state keys');
+    assert.equal(exportedJson.completedTaskIds.includes('p0-2'), true, 'exportBtn must retain true-valued state keys');
+  } finally {
+    auditSrv.closeAllConnections?.();
+    await new Promise((r) => auditSrv.close(r));
+  }
 });

@@ -1215,6 +1215,31 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
           autoRamTamer: true,
           cloudTabSyncEnabled: true
         }
+      },
+      fetchHandler: async (url, _init, nowMs) => {
+        if (url.includes('/api/license-verify')) {
+          if (nowMs >= expMs) {
+            return {
+              ok: false,
+              status: 403,
+              json: async () => ({ valid: false, status: 'trial_expired', error: 'trial_expired' })
+            };
+          }
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              valid: true,
+              status: 'trialing',
+              plan: 'trial_7d',
+              licenseKey: 'SWEEPR-DB-7D07-AAAA-BBBB',
+              trialStartedAt: startMs,
+              trialExpiresAt: expMs,
+              expiresAt: new Date(expMs).toISOString()
+            })
+          };
+        }
+        return { ok: false, status: 404, json: async () => ({ ok: false }) };
       }
     });
     await h.ctx.enforceStoredSubscriptionIntegrity();

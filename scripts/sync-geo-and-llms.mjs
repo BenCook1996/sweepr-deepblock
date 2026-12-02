@@ -351,17 +351,17 @@ ${formatUrlList(guideUrls, 25)}
     <MASTER_PAD_INFO>Portable Application Description (PAD) for SWEEPR Deepblock</MASTER_PAD_INFO>
   </MASTER_PAD_VERSION_INFO>
   <Company_Info>
-    <Company_Name>SWEEPR Global Limited</Company_Name>
+    <Company_Name>Benjamin Cook (trading as SWEEPR Deepblock)</Company_Name>
     <Address_1>London</Address_1>
     <City_Town>London</City_Town>
     <Country>United Kingdom</Country>
     <Company_WebSite_URL>https://sweeprdeepblock.com</Company_WebSite_URL>
     <Contact_Info>
-      <Author_First_Name>SWEEPR</Author_First_Name>
-      <Author_Last_Name>Team</Author_Last_Name>
+      <Author_First_Name>Benjamin</Author_First_Name>
+      <Author_Last_Name>Cook</Author_Last_Name>
       <Author_Email>support@sweeprdeepblock.com</Author_Email>
-      <Contact_First_Name>SWEEPR</Contact_First_Name>
-      <Contact_Last_Name>Editorial</Contact_Last_Name>
+      <Contact_First_Name>Benjamin</Contact_First_Name>
+      <Contact_Last_Name>Cook</Contact_Last_Name>
       <Contact_Email>support@sweeprdeepblock.com</Contact_Email>
     </Contact_Info>
     <Support_Info>
@@ -443,8 +443,11 @@ Key Features:
     version,
     dateModified: new Date().toISOString(),
     creator: {
-      '@type': 'Organization',
-      name: 'SWEEPR Global Limited',
+      '@type': 'Person',
+      '@id': 'https://sweeprdeepblock.com/#person',
+      name: 'Benjamin Cook',
+      alternateName: 'SWEEPR Deepblock',
+      email: 'support@sweeprdeepblock.com',
       url: 'https://sweeprdeepblock.com'
     },
     license: 'https://sweeprdeepblock.com/terms',

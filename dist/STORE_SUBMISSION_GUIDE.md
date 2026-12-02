@@ -48,13 +48,13 @@ SWEEPR DeepBlock is strictly proprietary, closed-source commercial software. Do 
 - **Store Creatives (`dist/store-assets/`)**:
   - `dist/store-assets/cws-icon-128x128.png` (`128x128` store icon)
   - `dist/store-assets/edge-logo-300x300.png` (`300x300` Edge Add-ons logo)
-  - `dist/store-assets/cws-promo-small-440x280.png` / `.jpg` (`440x280` small promo tile)
-  - `dist/store-assets/cws-promo-marquee-1400x560.png` / `.jpg` (`1400x560` marquee promo banner)
-  - `dist/store-assets/cws-screenshot-1-popup-1280x800.png` (`1280x800`)
-  - `dist/store-assets/cws-screenshot-2-inpage-1280x800.png` (`1280x800`)
-  - `dist/store-assets/cws-screenshot-3-fakeshop-1280x800.png` (`1280x800`)
-  - `dist/store-assets/cws-screenshot-4-welcome-1280x800.png` (`1280x800`)
-  - `dist/store-assets/slide-1-hero-before-after.png` through `slide-5-ram-tamer-privacy.png`
+  - `dist/store-assets/small-promo-440x280.png` (`440x280` small promo tile)
+  - `dist/store-assets/marquee-promo-1400x560.png` (`1400x560` marquee promo banner)
+  - `dist/store-assets/slide-1-hero-before-after.png` (`1280x800`)
+  - `dist/store-assets/slide-2-video-streaming.png` (`1280x800`)
+  - `dist/store-assets/slide-3-cookie-autoreject.png` (`1280x800`)
+  - `dist/store-assets/slide-4-scam-shop-search.png` (`1280x800`)
+  - `dist/store-assets/slide-5-ram-tamer-privacy.png` (`1280x800`)
 - **Standard Store Review & Privacy Justification**:
   - **Single Purpose**: Blocks ads, trackers, cryptominers, URL tracking parameters, and GDPR/CCPA cookie consent popups while optimizing browser tab memory.
   - **Zero Remote Code**: All JavaScript executes strictly from within the signed bundle (`vm.Script` validated, no remote script tags or `eval`). Only declarative JSON filter delta updates and license/trial validation requests communicate with `https://sweeprdeepblock.com`.
@@ -69,7 +69,7 @@ SWEEPR DeepBlock is strictly proprietary, closed-source commercial software. Do 
 2. Select the **SWEEPR DeepBlock** item (or create a new item).
 3. Under **Package -> Upload new package**, upload `dist/sweepr-deepblock-v1.4.0-chrome-webstore.zip` (built with `GOOGLE_CHROME_EXT_CLIENT_ID` exported if Google Sign-In OAuth2 is enabled, or `dist/sweepr-deepblock-chrome-webstore-mv3.zip`).
 4. Under **Store listing**, copy title, summary, and detailed description from `dist/store-listings/en.md` (and additional locales `de.md`, `fr.md`, `es.md`, `it.md`, `nl.md`, `pl.md`, `pt_BR.md`, `ja.md`).
-5. Upload `dist/store-assets/cws-icon-128x128.png`, `dist/store-assets/cws-promo-small-440x280.png`, `dist/store-assets/cws-promo-marquee-1400x560.png`, and `dist/store-assets/cws-screenshot-1-popup-1280x800.png`..`4-welcome-1280x800.png`.
+5. Upload `dist/store-assets/cws-icon-128x128.png`, `dist/store-assets/small-promo-440x280.png`, `dist/store-assets/marquee-promo-1400x560.png`, and `dist/store-assets/slide-1-hero-before-after.png`, `dist/store-assets/slide-2-video-streaming.png`, `dist/store-assets/slide-3-cookie-autoreject.png`, `dist/store-assets/slide-4-scam-shop-search.png`, `dist/store-assets/slide-5-ram-tamer-privacy.png` (`1280x800`).
 6. Under **Privacy practices**, justify `declarativeNetRequest`, `declarativeNetRequestWithHostAccess`, `storage`, `alarms`, `tabs`, `contextMenus`, `scripting`, `identity`, `identity.email`, and `<all_urls>`, certify non-collection of browsing history, and click **Submit for review**.
 
 ### Automated API / CLI Upload
@@ -132,7 +132,7 @@ rm -rf dist/staging-firefox-check
 1. Sign in to Microsoft Partner Center (`https://partner.microsoft.com/dashboard/microsoftedge/`).
 2. Open the **SWEEPR DeepBlock** extension listing -> **Packages** -> **Update package**.
 3. Upload `dist/sweepr-deepblock-edge-chrome-mv3.zip` (which explicitly strips `oauth2`, `identity`, and `identity.email` per Edge Partner Center policy).
-4. Under **Store listings** / **Properties**, upload `dist/store-assets/edge-logo-300x300.png`, screenshots from `dist/store-assets/cws-screenshot-1-popup-1280x800.png`..`4-welcome-1280x800.png`, and localized copy from `dist/store-listings/{locale}.md`.
+4. Under **Store listings** / **Properties**, upload `dist/store-assets/edge-logo-300x300.png`, screenshots from `dist/store-assets/slide-1-hero-before-after.png`, `dist/store-assets/slide-2-video-streaming.png`, `dist/store-assets/slide-3-cookie-autoreject.png`, `dist/store-assets/slide-4-scam-shop-search.png`, `dist/store-assets/slide-5-ram-tamer-privacy.png` (`1280x800`), and localized copy from `dist/store-listings/{locale}.md`.
 5. Add **Notes for certification** explaining the 7-day no-card Pro trial activation flow and submit for certification.
 
 ### Automated Edge Publish API v1.1 Submission

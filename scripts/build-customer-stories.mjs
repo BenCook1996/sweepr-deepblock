@@ -114,13 +114,13 @@ const STORIES = [
   {
     slug: 'blocking-fake-clearance-shops-scam-detector',
     title: 'Stopping Deceptive Shopping Popups & Click Trackers | SWEEPR',
-    metaDesc: `Archived guide note: how SWEEPR Deepblock v${VERSION} blocks malvertising popunders and strips 20 cross-site URL click-IDs on shopping links.`,
+    metaDesc: `Archived guide note: how SWEEPR Deepblock v${VERSION} blocks malvertising popunders and strips ${PRODUCT_FACTS.trackerParamsStripped} cross-site URL click-IDs on shopping links.`,
     category: 'Archived Notice',
-    summary: 'Updated guidance on how SWEEPR Deepblock v1.3.1 blocks deceptive popunder ad networks and strips social-ad tracking parameters.',
+    summary: `Updated guidance on how SWEEPR Deepblock v${VERSION} blocks deceptive popunder ad networks and strips social-ad tracking parameters.`,
     challenge: 'Aggressive social media promotions and popunder networks use click-ID tracking parameters (fbclid, gclid, ttclid) and deceptive ad overlays to push shoppers toward unfamiliar storefronts.',
-    architecture: `SWEEPR Deepblock v${VERSION} focuses on core Manifest V3 ad, tracker, and cryptominer blocking, popunder suppression, and 20-parameter URL click-ID stripping via tracker_params.json. Dedicated in-extension e-commerce store vetting is not shipped; shoppers should verify merchant registration and independent reviews directly.`,
+    architecture: `SWEEPR Deepblock v${VERSION} focuses on core Manifest V3 ad, tracker, and cryptominer blocking, popunder suppression, and ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL click-ID stripping via tracker_params.json. Dedicated in-extension e-commerce store vetting is not shipped; shoppers should verify merchant registration and independent reviews directly.`,
     highlights: [
-      'Strips 20 cross-site URL tracking tokens (fbclid, gclid, ttclid, utm_*) at the network boundary.',
+      `Strips ${PRODUCT_FACTS.trackerParamsStripped} cross-site URL tracking tokens (fbclid, gclid, ttclid, utm_*) at the network boundary.`,
       'Blocks popunder ad networks and deceptive overlay banners on browsing portals.',
       'Updated guidance is consolidated in our shopping popup and tracker guide.'
     ],

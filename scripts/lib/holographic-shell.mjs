@@ -214,13 +214,19 @@ export function buildJsonLd({
       applicationCategory: 'SecurityApplication',
       featureList: `${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} static Manifest V3 declarativeNetRequest rules across 5 rulesets, GDPR cookie consent auto-rejection across ${PRODUCT_FACTS.cmpFrameworks} CMP frameworks, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL tracking stripping, Element Zapper, Anti-Adblock stealth, Total Tab & RAM Tamer, and no-card 7-day full Pro trial`,
       author: {
-        '@type': 'Organization',
-        name: 'SWEEPR Global Limited',
+        '@type': 'Person',
+        '@id': `${SITE_ORIGIN}/#person`,
+        name: 'Benjamin Cook',
+        alternateName: 'SWEEPR Deepblock',
+        email: 'support@sweeprdeepblock.com',
         url: `${SITE_ORIGIN}/`
       },
       publisher: {
-        '@type': 'Organization',
-        name: 'SWEEPR Global Limited',
+        '@type': 'Person',
+        '@id': `${SITE_ORIGIN}/#person`,
+        name: 'Benjamin Cook',
+        alternateName: 'SWEEPR Deepblock',
+        email: 'support@sweeprdeepblock.com',
         url: `${SITE_ORIGIN}/`
       },
       offers: {
@@ -287,13 +293,19 @@ export function buildJsonLd({
       datePublished: article.datePublished || '2026-11-22',
       dateModified: article.dateModified || new Date().toISOString().slice(0, 10),
       author: {
-        '@type': 'Organization',
-        name: 'SWEEPR Global Limited',
+        '@type': 'Person',
+        '@id': `${SITE_ORIGIN}/#person`,
+        name: 'Benjamin Cook',
+        alternateName: 'SWEEPR Deepblock',
+        email: 'support@sweeprdeepblock.com',
         url: `${SITE_ORIGIN}/`
       },
       publisher: {
-        '@type': 'Organization',
-        name: 'SWEEPR Global Limited',
+        '@type': 'Person',
+        '@id': `${SITE_ORIGIN}/#person`,
+        name: 'Benjamin Cook',
+        alternateName: 'SWEEPR Deepblock',
+        email: 'support@sweeprdeepblock.com',
         url: `${SITE_ORIGIN}/`
       }
     });
@@ -370,7 +382,7 @@ export function renderHead({
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="description" content="${safeDesc}">
   <meta name="robots" content="${safeRobots}" />
-  <meta name="author" content="SWEEPR Global Limited">
+  <meta name="author" content="Benjamin Cook (SWEEPR Deepblock)">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="${safeCanonical}" />
 ${hreflangLinks}  <meta property="og:type" content="${safeOgType}">
@@ -768,7 +780,7 @@ export function renderFooter({ currentPath = '/', lang = 'en', includeMobileStic
 
       <details class="group text-center">
         <summary class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-gray-400 hover:text-gray-600 cursor-pointer list-none select-none py-1">
-          <span>&copy; 2026 SWEEPR Global Limited. ${escapeHtml(yearLabel)}</span>
+          <span>&copy; 2026 Benjamin Cook (trading as SWEEPR Deepblock). ${escapeHtml(yearLabel)}</span>
           <span aria-hidden="true">&middot;</span>
           <span class="font-semibold text-gray-500 group-hover:text-emerald-700 inline-flex items-center gap-1 transition-colors">
             <span>All 95 Setup Guides, Comparisons &amp; Tools</span>

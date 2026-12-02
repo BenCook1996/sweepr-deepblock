@@ -12,6 +12,9 @@ const TRIAL_START_ENDPOINTS = [
   'https://sweepr-crm-production.up.railway.app/v1/trial/start?project=deepblock'
 ];
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+const REFERRAL_TRIAL_DURATION_MS = 14 * 24 * 60 * 60 * 1000;
+const MAX_REFERRAL_BONUS_DAYS = 180;
+const BONUS_DAY_MS = 24 * 60 * 60 * 1000;
 const ADS_RULESET_IDS = ['ads_and_trackers', 'regional_eu_filters'];
 const TRACKER_RULESET_IDS = ['easyprivacy_trackers', 'tracker_param_stripping', 'cryptominers_and_heavy_scripts'];
 const ALL_STATIC_RULESET_IDS = [...ADS_RULESET_IDS, ...TRACKER_RULESET_IDS];
@@ -735,15 +738,34 @@ function isLocalTrialExpired(store, now = Date.now()) {
   return false;
 }
 
+function getValidBonusProDaysForTrial(store, isLocal) {
+  if (!store || typeof store !== 'object') return -1;
+  const rawBonus = store.bonusProDaysEarned;
+  if (rawBonus === undefined || rawBonus === null) return 0;
+  if (typeof rawBonus !== 'number' || !Number.isFinite(rawBonus) || rawBonus < 0 || rawBonus > MAX_REFERRAL_BONUS_DAYS) {
+    return -1;
+  }
+  const days = Math.floor(rawBonus);
+  if (isLocal && days > 0) {
+    return -1;
+  }
+  return days;
+}
+
 function isValidStoredTrial7d(store, now = Date.now()) {
   if (!store || typeof store !== 'object') return false;
   const key = String(store.licenseKey || '').trim();
   if (!key || !isValidLicenseCredential(key)) return false;
-  if (isLocalTrialKey(key)) {
+  const isLocal = isLocalTrialKey(key);
+  if (isLocal) {
     const subStatus = String(store.subscriptionStatus || '').toLowerCase();
     const planName = String(store.plan || '').toLowerCase();
     if (subStatus !== 'trialing' || planName !== 'trial_7d') return false;
   }
+
+  const bonusDays = getValidBonusProDaysForTrial(store, isLocal);
+  if (bonusDays < 0) return false;
+  const maxAllowedDurationMs = TRIAL_DURATION_MS + (isLocal ? 0 : bonusDays * BONUS_DAY_MS);
 
   const trialStartedAt = Number(store.trialStartedAt);
   if (!Number.isFinite(trialStartedAt) || trialStartedAt <= 0 || trialStartedAt > now + 60000) {
@@ -754,7 +776,7 @@ function isValidStoredTrial7d(store, now = Date.now()) {
   if (
     !Number.isFinite(trialExpMs) ||
     trialExpMs <= trialStartedAt ||
-    trialExpMs - trialStartedAt > TRIAL_DURATION_MS + 60000 ||
+    trialExpMs - trialStartedAt > maxAllowedDurationMs + 60000 ||
     trialExpMs <= now
   ) {
     return false;
@@ -788,8 +810,10 @@ function isValidStoredReferralTrial14d(store, now = Date.now()) {
   if (!key || isLocalTrialKey(key) || !isValidLicenseCredential(key)) return false;
   const subStatus = String(store.subscriptionStatus || '').toLowerCase();
   if (subStatus === 'trial_expired' || subStatus === 'active') return false;
+  const bonusDays = getValidBonusProDaysForTrial(store, false);
+  if (bonusDays < 0) return false;
   const trialExpMs = parseTrialExpiryMs(store);
-  const max14dMs = 14 * 24 * 60 * 60 * 1000;
+  const max14dMs = REFERRAL_TRIAL_DURATION_MS + bonusDays * BONUS_DAY_MS;
   if (!Number.isFinite(trialExpMs) || trialExpMs <= now) return false;
   const startedAt = Number(store.trialStartedAt || 0);
   if (
@@ -853,66 +877,87 @@ async function registerTrialWithServer(deviceId, localStartedAt, localExpiresAt)
     const envMeta = detectExtensionEnvironment();
     const deviceFingerprint = `${deviceId}:${envMeta.browser}:${envMeta.os_platform}`;
     for (const url of TRIAL_START_ENDPOINTS) {
-      try {
-        const res = await fetch(url, {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-            Accept: 'application/json',
-            'x-sweepr-project': 'deepblock'
-          },
-          body: JSON.stringify({
-            installId: deviceId,
-            deviceId,
-            deviceFingerprint,
-            appVersion: currentVersion,
-            localStartedAt,
-            localExpiresAt
-          }),
-          signal: AbortSignal.timeout(4000)
-        });
-        if (!res.ok) continue;
-        const data = await res.json().catch(() => ({}));
-        if (!data || !data.ok) continue;
-        const cur = await chrome.storage.local.get(['subscriptionStatus', 'plan', 'proActive']);
-        const curPlan = String((cur && cur.plan) || '').toLowerCase();
-        const curStatus = String((cur && cur.subscriptionStatus) || '').toLowerCase();
-        // Do not overwrite an active paid upgrade
-        if (curStatus === 'active' && curPlan && curPlan !== 'trial_7d') {
-          return data;
-        }
-        const serverStatus = String(data.status || 'trialing').toLowerCase();
-        const serverExpMs = Number(data.trialExpiresAt || 0) || (data.expiresAt ? Date.parse(data.expiresAt) : localExpiresAt);
-        if (serverStatus === 'trial_expired' || (Number.isFinite(serverExpMs) && serverExpMs > 0 && Date.now() >= serverExpMs)) {
-          await revokeProState('trial_expired', { preserveLicenseKey: true });
-          return data;
-        }
-        const canonicalTrialKey = String(data.trialKey || data.licenseKey || '').trim();
-        if (canonicalTrialKey && isValidLicenseCredential(canonicalTrialKey)) {
-          const startedAt = Number(data.trialStartedAt || localStartedAt || Date.now());
-          verifiedSession.licenseKey = canonicalTrialKey;
-          verifiedSession.trialExpiresAt = serverExpMs;
-          verifiedSession.internalWriteInProgress = true;
-          try {
-            await chrome.storage.local.set({
-              licenseKey: canonicalTrialKey,
-              trialStartedAt: startedAt,
-              trialExpiresAt: serverExpMs,
-              licenseExpiresAt: serverExpMs,
-              trialSyncedWithServer: true
-            });
-          } finally {
-            verifiedSession.internalWriteInProgress = false;
-          }
-          scheduleTrialExpiryAlarm(serverExpMs);
-          await syncLicenseBackupToChromeSync({
-            licenseKey: canonicalTrialKey,
-            plan: 'trial_7d',
-            licenseExpiresAt: serverExpMs
+      for (let attempt = 0; attempt <= 1; attempt++) {
+        try {
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              Accept: 'application/json',
+              'x-sweepr-project': 'deepblock'
+            },
+            body: JSON.stringify({
+              installId: deviceId,
+              deviceId,
+              deviceFingerprint,
+              appVersion: currentVersion,
+              localStartedAt,
+              localExpiresAt
+            }),
+            signal: AbortSignal.timeout(10000)
           });
+          if (res.status === 429 || res.status >= 500) {
+            if (attempt === 0) {
+              const delayMs = 200 + Math.floor(Math.random() * 150);
+              await new Promise((r) => setTimeout(r, delayMs));
+              continue;
+            }
+            break;
+          }
+          if (!res.ok) break;
+          const data = await res.json().catch(() => ({}));
+          if (!data || !data.ok) break;
+          const cur = await chrome.storage.local.get(['subscriptionStatus', 'plan', 'proActive']);
+          const curPlan = String((cur && cur.plan) || '').toLowerCase();
+          const curStatus = String((cur && cur.subscriptionStatus) || '').toLowerCase();
+          // Do not overwrite an active paid upgrade
+          if (curStatus === 'active' && curPlan && curPlan !== 'trial_7d') {
+            return data;
+          }
+          const serverStatus = String(data.status || 'trialing').toLowerCase();
+          const serverExpMs = Number(data.trialExpiresAt || 0) || (data.expiresAt ? Date.parse(data.expiresAt) : localExpiresAt);
+          if (serverStatus === 'trial_expired' || (Number.isFinite(serverExpMs) && serverExpMs > 0 && Date.now() >= serverExpMs)) {
+            await revokeProState('trial_expired', { preserveLicenseKey: true });
+            return data;
+          }
+          const canonicalTrialKey = String(data.trialKey || data.licenseKey || '').trim();
+          if (canonicalTrialKey && isValidLicenseCredential(canonicalTrialKey)) {
+            const startedAt = Number(data.trialStartedAt || localStartedAt || Date.now());
+            const rawRegBonus = Number(data.bonusProDaysEarned || 0);
+            const regBonusDays =
+              !isLocalTrialKey(canonicalTrialKey) && Number.isFinite(rawRegBonus) && rawRegBonus > 0
+                ? Math.min(MAX_REFERRAL_BONUS_DAYS, Math.floor(rawRegBonus))
+                : 0;
+            verifiedSession.licenseKey = canonicalTrialKey;
+            verifiedSession.trialExpiresAt = serverExpMs;
+            verifiedSession.internalWriteInProgress = true;
+            try {
+              await chrome.storage.local.set({
+                licenseKey: canonicalTrialKey,
+                trialStartedAt: startedAt,
+                trialExpiresAt: serverExpMs,
+                licenseExpiresAt: serverExpMs,
+                bonusProDaysEarned: regBonusDays,
+                trialSyncedWithServer: true
+              });
+            } finally {
+              verifiedSession.internalWriteInProgress = false;
+            }
+            scheduleTrialExpiryAlarm(serverExpMs);
+            await syncLicenseBackupToChromeSync({
+              licenseKey: canonicalTrialKey,
+              plan: 'trial_7d',
+              licenseExpiresAt: serverExpMs
+            });
+          }
+          return data;
+        } catch (e) {
+          if (attempt === 0) {
+            const delayMs = 200 + Math.floor(Math.random() * 150);
+            await new Promise((r) => setTimeout(r, delayMs));
+          }
         }
-        return data;
-      } catch (e) {}
+      }
     }
   } catch (e) {}
   return null;
@@ -1031,8 +1076,10 @@ async function preserveOfflineGraceSession() {
     if (storedStatus !== 'trialing' || storedPlan !== 'trial_7d' || !isValidStoredTrial7d(stored)) {
       return null;
     }
-  } else if (storedPlan === 'referral_trial_14d' && !isValidStoredReferralTrial14d(stored)) {
-    return null;
+  } else if (storedPlan === 'referral_trial_14d') {
+    if (!isValidStoredReferralTrial14d(stored)) {
+      return null;
+    }
   } else if ((storedPlan === 'trial_7d' || storedStatus === 'trialing') && !isValidStoredTrial7d(stored)) {
     return null;
   }
@@ -1183,11 +1230,19 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
   verifiedSession.subscriptionStatus = subStatus;
   verifiedSession.trialExpiresAt = Number.isFinite(resolvedTrialExpMs) && resolvedTrialExpMs > 0 ? resolvedTrialExpMs : 0;
   verifiedSession.coldChecked = true;
+  const rawBonusDays = Number((data && data.bonusProDaysEarned) || 0);
+  const cappedBonusDays =
+    !isLocalTrialKey(canonicalKey) && Number.isFinite(rawBonusDays) && rawBonusDays > 0
+      ? Math.min(MAX_REFERRAL_BONUS_DAYS, Math.floor(rawBonusDays))
+      : 0;
+  const baseTrialDurMs =
+    planName === 'referral_trial_14d' ? REFERRAL_TRIAL_DURATION_MS : TRIAL_DURATION_MS;
+  const maxTrialSpanMs = baseTrialDurMs + cappedBonusDays * BONUS_DAY_MS;
   const resolvedTrialStart = isTrialPlan
     ? Number(
         (data && data.trialStartedAt) ||
-          (planName === 'trial_7d' && resolvedTrialExpMs > TRIAL_DURATION_MS
-            ? Math.min(Date.now(), resolvedTrialExpMs - TRIAL_DURATION_MS)
+          (resolvedTrialExpMs > maxTrialSpanMs
+            ? Math.min(Date.now(), resolvedTrialExpMs - maxTrialSpanMs)
             : Date.now())
       )
     : 0;
@@ -1206,7 +1261,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
       licenseExpiresAt: (data && data.expiresAt) || CHROME_AUTO_ACTIVATE_DEFAULT_EXPIRES,
       trialExpiresAt: verifiedSession.trialExpiresAt,
       trialStartedAt: isTrialPlan && resolvedTrialStart > 0 ? resolvedTrialStart : 0,
-      bonusProDaysEarned: Number((data && data.bonusProDaysEarned) || 0),
+      bonusProDaysEarned: cappedBonusDays,
       stepUpSaveEligible: Boolean(data && (data.stepUpSaveEligible || planName === 'monthly_intro')),
       previousLicenseKey: canonicalKey,
       licenseVerifiedAt: Date.now(),
@@ -1561,6 +1616,19 @@ async function verifyLicenseWithServer(rawKey, options = {}) {
           }
 
           if (res.status === 400 || res.status === 401 || res.status === 403 || res.status === 404 || data?.valid === false) {
+            if (res.status === 403 && data?.error === 'device_limit_reached') {
+              if (revokeOnInvalid) {
+                await revokeProState('device_limit_reached', { preserveLicenseKey: true });
+              }
+              return {
+                ok: false,
+                valid: false,
+                status: 'device_limit_reached',
+                devicesUsed: data.devices_used,
+                devicesMax: data.devices_max,
+                error: data.message || 'Device limit reached (max 5 devices per license).'
+              };
+            }
             const statusReason = String(data?.error || data?.status || 'inactive').toLowerCase() === 'trial_expired'
               ? 'trial_expired'
               : String(data?.status || data?.error || 'inactive').toLowerCase();
@@ -1659,7 +1727,7 @@ async function revokeProState(reason = 'inactive', options = {}) {
       churnedAt: existing?.churnedAt || Date.now(),
       licenseVerifiedAt: Date.now(),
       ...(options.resetTrialWindow
-        ? { trialStartedAt: 0, trialExpiresAt: 0, licenseExpiresAt: '', plan: '' }
+        ? { trialStartedAt: 0, trialExpiresAt: 0, licenseExpiresAt: '', plan: '', bonusProDaysEarned: 0 }
         : {}),
       entitlements: [],
       extraCmpSelectors: [],
@@ -1737,6 +1805,7 @@ if (chrome.storage && chrome.storage.onChanged) {
           'trialStartedAt',
           'trialExpiresAt',
           'licenseExpiresAt',
+          'bonusProDaysEarned',
           'settings'
         ],
         (s) => {
@@ -1804,12 +1873,23 @@ if (chrome.storage && chrome.storage.onChanged) {
       changes.trialStartedAt ||
       changes.trialExpiresAt ||
       changes.licenseExpiresAt ||
+      changes.bonusProDaysEarned ||
       changes.subscriptionStatus ||
       changes.plan ||
       changes.licenseKey
     );
     if (tamperedPro || tamperedRam || tamperedTrialField) {
-      enforceStoredSubscriptionIntegrity({ force: true }).catch(() => {});
+      enforceStoredSubscriptionIntegrity({ force: true })
+        .then(async (res) => {
+          if (res && res.proActive) {
+            const cur = await chrome.storage.local.get(['licenseKey']);
+            const curKey = String((cur && cur.licenseKey) || '').trim();
+            if (curKey && !isLocalTrialKey(curKey)) {
+              await verifyLicenseWithServer(curKey, { revokeOnInvalid: true });
+            }
+          }
+        })
+        .catch(() => {});
     }
   });
 }
@@ -1833,6 +1913,7 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
       'trialStartedAt',
       'trialExpiresAt',
       'licenseExpiresAt',
+      'bonusProDaysEarned',
       'trialSyncedWithServer',
       'entitlements'
     ]);
@@ -1873,25 +1954,27 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
         return { proActive: false, ramTamerActive: false };
       }
 
-      const trialExpMs = parseTrialExpiryMs(store);
-      verifiedSession.proActive = true;
-      verifiedSession.ramTamerActive = true;
-      verifiedSession.licenseKey = key;
-      verifiedSession.plan = store.plan || 'trial_7d';
-      verifiedSession.subscriptionStatus = 'trialing';
-      verifiedSession.trialExpiresAt = trialExpMs;
-      verifiedSession.coldChecked = true;
+      if (isLocalKey) {
+        const trialExpMs = parseTrialExpiryMs(store);
+        verifiedSession.proActive = true;
+        verifiedSession.ramTamerActive = true;
+        verifiedSession.licenseKey = key;
+        verifiedSession.plan = store.plan || 'trial_7d';
+        verifiedSession.subscriptionStatus = 'trialing';
+        verifiedSession.trialExpiresAt = trialExpMs;
+        verifiedSession.coldChecked = true;
 
-      scheduleTrialExpiryAlarm(trialExpMs);
-      const adBlockingOn = !store.settings || store.settings.adBlocking !== false;
-      const trackerOn = !store.settings || store.settings.trackerProtection !== false;
-      await syncExtensionProtectionRules(adBlockingOn, trackerOn);
+        scheduleTrialExpiryAlarm(trialExpMs);
+        const adBlockingOn = !store.settings || store.settings.adBlocking !== false;
+        const trackerOn = !store.settings || store.settings.trackerProtection !== false;
+        await syncExtensionProtectionRules(adBlockingOn, trackerOn);
 
-      if (planName === 'trial_7d' && !store.trialSyncedWithServer) {
-        const deviceId = await getOrCreateDeviceId();
-        registerTrialWithServer(deviceId, Number(store.trialStartedAt), trialExpMs).catch(() => {});
+        if (planName === 'trial_7d' && !store.trialSyncedWithServer) {
+          const deviceId = await getOrCreateDeviceId();
+          registerTrialWithServer(deviceId, Number(store.trialStartedAt), trialExpMs).catch(() => {});
+        }
+        return { proActive: true, ramTamerActive: true };
       }
-      return { proActive: true, ramTamerActive: true };
     }
 
     if (isReferralTrial && (store.proActive || store.ramTamerActive) && !isValidStoredReferralTrial14d(store)) {
@@ -1925,8 +2008,11 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
       verifiedSession.licenseKey = key;
       verifiedSession.plan = store.plan || 'annual';
       verifiedSession.subscriptionStatus = subStatus || 'active';
-      verifiedSession.trialExpiresAt = isReferralTrial ? parseTrialExpiryMs(store) : 0;
+      verifiedSession.trialExpiresAt = (isTrial7d || isReferralTrial) ? parseTrialExpiryMs(store) : 0;
       verifiedSession.coldChecked = true;
+      if ((isTrial7d || isReferralTrial) && verifiedSession.trialExpiresAt > Date.now()) {
+        scheduleTrialExpiryAlarm(verifiedSession.trialExpiresAt);
+      }
       const adBlockingOn = !store.settings || store.settings.adBlocking !== false;
       const trackerOn = !store.settings || store.settings.trackerProtection !== false;
       await syncExtensionProtectionRules(adBlockingOn, trackerOn);
@@ -1955,7 +2041,10 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
       verifiedSession.licenseKey = key;
       verifiedSession.plan = store.plan || 'annual';
       verifiedSession.subscriptionStatus = subStatus || 'active';
-      verifiedSession.trialExpiresAt = isReferralTrial ? parseTrialExpiryMs(store) : 0;
+      verifiedSession.trialExpiresAt = (isTrial7d || isReferralTrial) ? parseTrialExpiryMs(store) : 0;
+      if ((isTrial7d || isReferralTrial) && verifiedSession.trialExpiresAt > Date.now()) {
+        scheduleTrialExpiryAlarm(verifiedSession.trialExpiresAt);
+      }
       const adBlockingOn = !store.settings || store.settings.adBlocking !== false;
       const trackerOn = !store.settings || store.settings.trackerProtection !== false;
       await syncExtensionProtectionRules(adBlockingOn, trackerOn);

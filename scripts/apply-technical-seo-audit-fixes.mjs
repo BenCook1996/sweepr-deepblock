@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 /**
- * SWEEPR DeepBlock — Technical SEO & Search Quality Audit Remediation Script
+ * SWEEPR Deepblock — Technical SEO & Search Quality Audit Remediation Script
  *
  * Applies deterministic, idempotent fixes across all HTML templates in `website/`:
  *  1. Replaces runtime `cdn.tailwindcss.com` scripts with static `/sweepr-tailwind.min.css?v=20261117`.
- *  2. Removes broken `/styles.css` & `/og-image.svg` refs and standardizes v1.2.9 / SWEEPR Global Limited / 5 Devices / pricing.
+ *  2. Removes broken `/styles.css` & `/og-image.svg` refs and standardizes v1.4.0 / Benjamin Cook (SWEEPR Deepblock) / 5 Devices / pricing.
  *  3. Purges adult/explicit domains from all `#deepblock-live-rule-proof` tables, replacing with mainstream DNR rules.
  *  4. Strips all deprecated `FAQPage` and `HowTo` JSON-LD schemas, fixes broken `#anchor` breadcrumb URLs, and validates JSON-LD.
  *  5. Consolidates overlapping thin `/setup`, `/guides`, `/solutions`, and `/vs` permutations via `noindex, follow` + canonical.
@@ -49,19 +49,19 @@ const MANIFEST_VERSION = (() => {
 })();
 
 const STATIC_RULE_COUNT = (() => {
-  let total = 0;
-  for (const rel of [
-    'extension/rules/static_ads_and_trackers.json',
-    'extension/rules/cryptominers.json',
-    'extension/rules/tracker_params.json'
-  ]) {
-    try {
-      const parsed = JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
+  try {
+    const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf8'));
+    const enabled = (manifest.declarative_net_request?.rule_resources || []).filter((r) => r.enabled);
+    let total = 0;
+    for (const res of enabled) {
+      const parsed = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', res.path), 'utf8'));
       const arr = Array.isArray(parsed) ? parsed : (parsed.rules || []);
       total += arr.length;
-    } catch {}
+    }
+    return total || PRODUCT_FACTS.staticDnrRules;
+  } catch {
+    return PRODUCT_FACTS.staticDnrRules;
   }
-  return total || PRODUCT_FACTS.staticDnrRules;
 })();
 
 const BARE_AMP_RE = /&(?!(?:[a-zA-Z][a-zA-Z0-9]+|#\d+|#x[0-9a-fA-F]+);)/g;
@@ -167,7 +167,7 @@ const SETUP_PROFILES = {
     rows: [
       ['Space Renderer Overhead', 'High (active iframes in pinned tabs)', 'Reduced via pre-socket DNR ad blocking'],
       ['Little Arc Popup Windows', 'Loads full cookie banners on hover', 'Auto-rejected cleanly without scroll lock'],
-      ['MV3 Compliance & Static Rules', 'Built-in Chromium Blink stack', `${STATIC_RULE_COUNT} static DNR rules (264 + 18 + 1)`]
+      ['MV3 Compliance & Static Rules', 'Built-in Chromium Blink stack', `${STATIC_RULE_COUNT.toLocaleString('en-US')} static DNR rules across 5 enabled rulesets`]
     ],
     steps: [
       'Open arc://extensions or visit the Chrome Web Store link via sweeprdeepblock.com/download.',
@@ -181,7 +181,7 @@ const SETUP_PROFILES = {
     installPath: 'Chrome Web Store (.crx)',
     answer: `While Brave Shields blocks standard banners natively via Rust lists, adding SWEEPR Deepblock v${MANIFEST_VERSION} adds automated Didomi/Usercentrics CMP auto-rejection, URL tracker parameter stripping, cryptominer blocking, and Total Tab & RAM Tamer hibernation.`,
     sections: [
-      { h: `Coexistence Architecture: Brave Shields + DeepStealth v${MANIFEST_VERSION}`, p: 'Running two aggressive cosmetic scriptlet engines concurrently on YouTube can trigger duplicate MutationObserver callbacks. SWEEPR Deepblock detects Brave cleanly and pairs its 283 static DNR rules with CMP auto-rejection, URL tracking parameter stripping, and idle tab suspension.' },
+      { h: `Coexistence Architecture: Brave Shields + DeepStealth v${MANIFEST_VERSION}`, p: `Running two aggressive cosmetic scriptlet engines concurrently on YouTube can trigger duplicate MutationObserver callbacks. SWEEPR Deepblock detects Brave cleanly and pairs its ${STATIC_RULE_COUNT.toLocaleString('en-US')} static DNR rules with CMP auto-rejection, URL tracking parameter stripping, and idle tab suspension.` },
       { h: 'Eliminating EU Cookie Walls That Brave Lists Hide Silently', p: 'European Usercentrics and Didomi overlays frequently inject overflow:hidden on documentElement before cosmetic hiding rules apply. SWEEPR Deepblock programmatically invokes non-essential TCF v2.2 opt-out callbacks so vertical scrolling remains instantaneous.' }
     ],
     compareLabel: 'Brave Shields Alone vs. Brave + SWEEPR Deepblock',
@@ -229,7 +229,7 @@ const SETUP_PROFILES = {
     compareLabel: 'Default Linux Chromium vs. SWEEPR Protected',
     rows: [
       ['Snap/Flatpak AppArmor Friction', 'Native messaging blocked by confinement', '100% browser-sandboxed MV3 execution'],
-      ['URL Tracking & Cryptominer Shield', 'Exposed to beacons & silent miners', '283 static DNR rules (264 ads + 18 miners + 1 URL rule)'],
+      ['URL Tracking & Cryptominer Shield', 'Exposed to beacons & silent miners', `${STATIC_RULE_COUNT.toLocaleString('en-US')} static DNR rules across 5 enabled rulesets (incl. 18 miners & ${PRODUCT_FACTS.trackerParamsStripped} URL params)`],
       ['CPU Wakeups on Linux Laptops', 'Unthrottled OpenRTB iframes', 'Cuts background JavaScript heap churn']
     ],
     steps: [
@@ -263,7 +263,7 @@ const SETUP_PROFILES = {
   'google-chrome-manifest-v3': {
     engine: 'Google Chrome Blink + declarativeNetRequest (MV3)',
     installPath: 'Chrome Web Store (.crx)',
-    answer: `With Chrome enforcing Manifest V3 extensions, SWEEPR Deepblock v${MANIFEST_VERSION} delivers full-fidelity blocking built purely for MV3: ${STATIC_RULE_COUNT} static \`declarativeNetRequest\` rules (264 ads & trackers, 18 cryptominers, 1 URL parameter rule), DeepStealth anti-adblock bypasses, and automated cookie auto-rejection.`,
+    answer: `With Chrome enforcing Manifest V3 extensions, SWEEPR Deepblock v${MANIFEST_VERSION} delivers full-fidelity blocking built purely for MV3: ${STATIC_RULE_COUNT.toLocaleString('en-US')} static \`declarativeNetRequest\` rules across 5 enabled rulesets (EasyList, EasyPrivacy, Regional EU, 18 cryptominers, ${PRODUCT_FACTS.trackerParamsStripped}-param URL stripper), DeepStealth anti-adblock bypasses, and automated cookie auto-rejection.`,
     sections: [
       { h: 'Zero MV2 Deprecation Warnings — Native Browser Rule Engine', p: 'Unlike legacy blockers forced to strip dynamic filtering during Manifest V3 migration, SWEEPR Deepblock compiles static and OTA delta rulesets straight into Chrome’s native `declarativeNetRequest` network stack without spinning up sluggish persistent background pages.' },
       { h: 'Countering YouTube’s Anti-Adblock Scripts Under Chrome MV3', p: 'Chrome strict CSP and isolated execution worlds prevent sloppy DOM tampering. SWEEPR pairs surgical ad-endpoint interception with DeepStealth cosmetic scriptlets so videos start smoothly without "Turn off your ad blocker" modals.' }
@@ -272,7 +272,7 @@ const SETUP_PROFILES = {
     rows: [
       ['Chrome 2026 Store Policy Status', 'Disabled / Deprecation warning', '100% MV3 Compliant (`declarativeNetRequest`)'],
       ['YouTube Anti-Adblock Screen', 'Frequent playback block warnings', 'Verified in Live Test Lab'],
-      ['GDPR Cookie Banners (Auto-Reject)', 'CSS hide leaves scroll frozen', 'Auto-rejects 150+ CMPs without scroll lock']
+      ['GDPR Cookie Banners (Auto-Reject)', 'CSS hide leaves scroll frozen', `Auto-rejects ${PRODUCT_FACTS.cmpFrameworks} CMPs without scroll lock`],
     ],
     steps: [
       'Install SWEEPR Deepblock directly from the official Google Chrome Web Store listing.',
@@ -377,7 +377,7 @@ const SETUP_PROFILES = {
     rows: [
       ['Twitch Mid-Roll & Purple Screen', 'Frequent commercial interruptions', 'Silent stream protection without stutters'],
       ['Game Wiki Tab Overhead', 'Heavy GPU decoder + sticky player', 'Stops OpenRTB & cryptominer scripts pre-fetch'],
-      ['Cookie Consent Auto-Rejection', 'Manual banner clicks', 'Automated Reject-All on 150+ CMPs']
+      ['Cookie Consent Auto-Rejection', 'Manual banner clicks', `Automated Reject-All on ${PRODUCT_FACTS.cmpFrameworks} CMPs`]
     ],
     steps: [
       'In Opera GX Settings, toggle off "Block ads" (built-in) so SWEEPR handles all rules cleanly.',
@@ -389,10 +389,10 @@ const SETUP_PROFILES = {
   'orion-browser-macos-ios': {
     engine: 'Kagi Orion on macOS (WebKit + Chrome/Firefox Extension Bridge)',
     installPath: 'Web Store / Mozilla AMO on macOS Desktop',
-    answer: `Orion on macOS pairs native WebKit energy efficiency with support for Chrome \`.crx\` and Firefox \`.xpi\` add-ons. Installing SWEEPR Deepblock v${MANIFEST_VERSION} on Orion macOS adds automated CMP dismissal, URL tracker parameter stripping, and anti-detection rules (note: Safari/iOS App Store builds are not shipped).`,
+    answer: `Orion on macOS pairs native WebKit energy efficiency with support for Chrome \`.crx\` and Firefox \`.xpi\` add-ons. Installing SWEEPR Deepblock v${MANIFEST_VERSION} on Orion macOS adds automated CMP dismissal, URL tracker parameter stripping, and anti-detection rules alongside native Safari (macOS & iOS) builds.`,
     sections: [
       { h: 'macOS WebKit Memory Efficiency Paired with WebExtension Flexibility', p: 'Orion macOS users choose WebKit to slash MacBook Pro idle wattage. While Orion includes built-in Content Blockers, SWEEPR Deepblock adds interactive DOM scriptlets for Didomi, Usercentrics, and YouTube anti-adblock containers without Electron bloat.' },
-      { h: 'Choosing Between Chrome Web Store vs. Firefox XPI Bridges on macOS', p: 'Inside Orion Settings -> Advanced on macOS, enable third-party Chrome/Firefox extension installation. Note that iOS Safari / Apple App Store builds are not currently shipped by SWEEPR—use Orion macOS, Brave, Chrome, or Firefox for full v1.3.1 coverage.' }
+      { h: 'Choosing Between Chrome Web Store vs. Firefox XPI Bridges on macOS', p: `Inside Orion Settings -> Advanced on macOS, enable third-party Chrome/Firefox extension installation. For native Apple Safari (macOS >= 13.0 and iOS >= 16.0), SWEEPR Deepblock v${MANIFEST_VERSION} also ships as a dedicated Safari Web Extension alongside Orion macOS, Brave, Chrome, and Firefox.` }
     ],
     compareLabel: 'Orion macOS Built-In Shield vs. Orion + SWEEPR Extension',
     rows: [
@@ -440,7 +440,7 @@ const SETUP_PROFILES = {
     rows: [
       ['Extension Packaging Options', 'Web Store install button disabled', 'Clean Developer `.zip` + CRX mime prompt support'],
       ['Telemetry & Privacy Model', 'Zero Google sync/reporting', '100% on-device blocking & Zero History Logged'],
-      ['URL Trackers & Cookie Consent Shield', 'None included out of the box', 'Strips fbclid/gclid & rejects 150+ CMPs']
+      ['URL Trackers & Cookie Consent Shield', 'None included out of the box', `Strips fbclid/gclid & rejects ${PRODUCT_FACTS.cmpFrameworks} CMPs`]
     ],
     steps: [
       'Download the verified offline `sweepr-deepblock-extension.zip` archive on sweeprdeepblock.com/download.',
@@ -482,7 +482,7 @@ const SETUP_PROFILES = {
     rows: [
       ['Extension API Model', 'Full Gecko WebExtension `.xpi`', 'Zero MV3 scriptlet throttling limits'],
       ['Automated Cookie Rejection', 'Requires manual dismissal', 'Automated rejection + overflow scroll fix'],
-      ['URL Tracker & Miner Defense', 'Basic list only', '283 static rules + fbclid/gclid/utm_ stripping']
+      ['URL Tracker & Miner Defense', 'Basic list only', `${STATIC_RULE_COUNT.toLocaleString('en-US')} static rules + fbclid/gclid/utm_ stripping`]
     ],
     steps: [
       'Open Waterfox `about:addons` and search or click Install via sweeprdeepblock.com/download.',
@@ -767,7 +767,7 @@ for (const filePath of getAllHtmlFiles(WEBSITE_DIR)) {
   // 3. Global entity/version/pricing normalization across SEO, legal, and programmatic pages
   const isCheckoutOrMockup = /^(order|login|success|account|cancel|mockups|popup-mockups|ios-app)\.html$/i.test(rel) || rel.startsWith('checkout/');
   html = html
-    .replace(/SWEEPR Simple Storage Ltd\.?/g, 'SWEEPR Global Limited')
+    .replace(/SWEEPR\s+(?:Simple\s+Storage\s+Ltd\.?|Global\s+Limited)/gi, 'Benjamin Cook (trading as SWEEPR Deepblock)')
     .replace(/support@sweepr\.uk/gi, 'support@sweeprdeepblock.com')
     .replace(/v1\.2\.[2579]/g, `v${MANIFEST_VERSION}`)
     .replace(/Version 1\.2\.[2579]/g, `Version ${MANIFEST_VERSION}`);
@@ -842,7 +842,7 @@ for (const filePath of getAllHtmlFiles(WEBSITE_DIR)) {
     }
 
     if (FLAGSHIP_SETUP_SLUGS.has(slugKey) && isIndexable) {
-      // Preserve custom v1.3.1 flagship sections while converting any literal backticks and bare & in <main>
+      // Preserve custom v1.4.0 flagship sections while converting any literal backticks and bare & in <main>
       html = html.replace(/<main\b[^>]*>[\s\S]*?<\/main>/i, (mainBlock) => convertHtmlTextBackticksToCode(mainBlock));
       stats.setupDifferentiated++;
     } else if (profile && isIndexable) {
@@ -871,7 +871,7 @@ for (const filePath of getAllHtmlFiles(WEBSITE_DIR)) {
   if ((rel.startsWith('guides/') || rel.startsWith('solutions/')) && !CONSOLIDATE_MAP[rel] && !isNoIndexPrunePath(routeFromRel)) {
     const isIndexable = !/<meta\s+name=["']robots["'][^>]*noindex/i.test(html);
     if (isIndexable) {
-      // Remove duplicate lead <p> appearing immediately after <h2>How SWEEPR DeepBlock Solves This Automatically</h2>
+      // Remove duplicate lead <p> appearing immediately after <h2>How SWEEPR Deepblock Solves This Automatically</h2>
       const leadM = html.match(/<\/h1>\s*<p[^>]*>([\s\S]*?)<\/p>/i);
       if (leadM) {
         const leadNorm = leadM[1].replace(/\s+/g, ' ').trim();
@@ -905,7 +905,7 @@ for (const filePath of getAllHtmlFiles(WEBSITE_DIR)) {
         html = html.replace(/over magnet links/gi, 'over file metadata pages and navigation buttons');
         if (!html.includes('Educational Cybersecurity Notice')) {
           const disclaimer = `\n    <aside aria-label="Security Advisory Disclaimer" class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-4 my-4 text-sm text-amber-900" style="border-left-color:#f59e0b;">
-      <strong>Educational Cybersecurity Notice:</strong> SWEEPR Global Limited does not host, index, endorse, or facilitate copyright infringement or third-party file distribution. This security advisory documents how to mitigate malvertising pop-unders, fake executable download buttons, and phishing redirects when inspecting high-risk web domains.
+      <strong>Educational Cybersecurity Notice:</strong> Benjamin Cook (SWEEPR Deepblock) does not host, index, endorse, or facilitate copyright infringement or third-party file distribution. This security advisory documents how to mitigate malvertising pop-unders, fake executable download buttons, and phishing redirects when inspecting high-risk web domains.
     </aside>`;
           html = html.replace(/(<\/h1>\s*<p[^>]*>[\s\S]*?<\/p>)/i, `$1${disclaimer}`);
         }

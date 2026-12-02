@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SWEEPR DeepBlock (sweeprdeepblock.com) — 6-Hourly 300-Site Backlinks, PAD XML & Indexing Workflow
+ * SWEEPR Deepblock (sweeprdeepblock.com) — 6-Hourly 300-Site Backlinks, PAD XML & Indexing Workflow
  *
  * STRICT RULE: DO NOT SEND EMAILS — NEVER USE SMTP OR SEND ANY OUTREACH EMAILS.
  *
@@ -134,10 +134,10 @@ async function auditStoreBacklinks() {
     },
     winget: {
       name: 'Windows Package Manager (Winget)',
-      manifestPath: 'winget-manifests/s/SWEEPR/Deepblock/1.3.0/SWEEPR.Deepblock.installer.yaml',
+      manifestPath: 'winget-manifests/s/SWEEPR/Deepblock/1.4.0/SWEEPR.Deepblock.installer.yaml',
       packageId: 'SWEEPR.Deepblock',
-      version: '1.3.0',
-      installerUrl: 'https://github.com/BenCook1996/sweepr-deepblock/releases/download/v1.3.0/SWEEPRDeepblockSetup.exe',
+      version: '1.4.0',
+      installerUrl: 'https://github.com/BenCook1996/sweepr-deepblock/releases/download/v1.4.0/SWEEPRDeepblockSetup.exe',
       status: 'verified'
     },
     downloadPageParity: {
@@ -347,6 +347,8 @@ function loadLiveRuleStats() {
   let deltaCount = 0;
   for (const rel of [
     'extension/rules/static_ads_and_trackers.json',
+    'extension/rules/easyprivacy_trackers.json',
+    'extension/rules/regional_eu_filters.json',
     'extension/rules/cryptominers.json',
     'extension/rules/tracker_params.json'
   ]) {
@@ -361,7 +363,7 @@ function loadLiveRuleStats() {
     const rules = Array.isArray(d) ? d : (d.dynamicDnrRules || d.rules || []);
     deltaCount = rules.length;
   } catch {}
-  return { staticCount: staticCount || 283, deltaCount: deltaCount || 100 };
+  return { staticCount: staticCount || 36019, deltaCount: deltaCount || 100 };
 }
 
 function loadRecentlyUpdatedUrls() {
@@ -606,7 +608,7 @@ function appendAuditLog(auditData) {
   const entry = `
 ---
 
-## [Once-Daily SWEEPR DeepBlock Authority Directory, Store Backlink Audit & GSC Priority Indexing Workflow] — ${dateFormatted} (${timeFormatted} UTC)
+## [Once-Daily SWEEPR Deepblock Authority Directory, Store Backlink Audit & GSC Priority Indexing Workflow] — ${dateFormatted} (${timeFormatted} UTC)
 
 - **Execution Timestamp**: ${dateIso}
 - **Target Domain**: \`https://sweeprdeepblock.com\`

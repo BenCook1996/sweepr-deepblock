@@ -1310,14 +1310,16 @@ export async function launchHeadlessBrowser({ timeoutMs = 30000 } = {}) {
       try {
         if (winHelperExe) {
           const wasAlreadyExited = proc.exitCode !== null;
+          let helperForcedKill = false;
           if (!wasAlreadyExited) {
             try {
               proc.stdin?.write('KILL\n');
               proc.stdin?.end();
             } catch {}
-            await waitForProcExit(proc, 5000);
+            await waitForProcExit(proc, 14000);
           }
           if (proc.exitCode === null) {
+            helperForcedKill = true;
             killProcessTree(proc);
             await waitForProcExit(proc, 1500);
           }
@@ -1327,7 +1329,7 @@ export async function launchHeadlessBrowser({ timeoutMs = 30000 } = {}) {
             { encoding: 'utf8', timeout: 15000 }
           );
           sweepZeroProcesses = true;
-          if (!wasAlreadyExited && proc.exitCode !== null && proc.exitCode !== 0) {
+          if (!wasAlreadyExited && !helperForcedKill && proc.exitCode !== null && proc.exitCode !== 0) {
             throw new Error(
               `Win32 Chrome helper exited with code ${proc.exitCode}. stdout=${stdoutBuf.slice(-500)} stderr=${stderrBuf.slice(-1000)}`
             );

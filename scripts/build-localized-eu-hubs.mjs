@@ -4,7 +4,7 @@
  *
  * Holographic Pearl Light Shell + M1 Decision Compliant:
  *  - `/de`, `/fr`, `/es` (`KEEP_REWRITE`): authoritative EUR pricing (€34,99/yr, €22,99/6mo, €1,99->€5,99/mo, €99,99/yr Suite),
- *    native Usercentrics/Didomi/AEPD guidance, zero Safari/iOS, zero synthetic telemetry, 5 reciprocal hreflangs,
+ *    native Usercentrics/Didomi/AEPD guidance, zero synthetic telemetry, 5 reciprocal hreflangs,
  *    links strictly to KEPT_URLS_SET routes (+ rel="nofollow" on /order*).
  *  - `/de/usercentrics-cookie-banner-blockieren` -> `/de` (`CONSOLIDATE_301`, noindex, follow)
  *  - `/fr/bloquer-bandeau-cookie-didomi` -> `/fr` (`CONSOLIDATE_301`, noindex, follow)
@@ -39,6 +39,7 @@ fs.mkdirSync(ES_DIR, { recursive: true });
 
 const VERSION = PRODUCT_FACTS.version;
 const STATIC_RULES = PRODUCT_FACTS.staticDnrRules;
+const STATIC_RULES_FMT = STATIC_RULES.toLocaleString('en-GB');
 const TRACKER_PARAMS = PRODUCT_FACTS.trackerParamsStripped;
 
 const RECIPROCAL_HUB_HREFLANGS = [
@@ -59,7 +60,7 @@ const I18N_CHROME = {
     matrixSubtitle: 'Alle Filterregeln, Cookie-Ablehnungen und URL-Parameter-Bereinigungen laufen lokal in Ihrer nativen Browser-Engine ohne Verlaufsspeicherung.',
     matrixCols: ['Browser / Plattform', 'Mindestversion', 'Verteilung', `Funktionen in v${VERSION}`],
     matrixRows: [
-      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES.toLocaleString('de-DE')} statische C++ DNR-Regeln (5 Regelsätze: EasyList, EasyPrivacy, Regional EU, 18 Miner, 1 URL-Stripper), 100 OTA-Regeln, YouTube-Schutz, 160 CMPs, Tab & RAM Tamer`],
+      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES_FMT} statische C++ DNR-Regeln (5 Regelsätze: EasyList, EasyPrivacy, Regional EU, 18 Miner, 1 URL-Stripper), 100 OTA-Regeln, YouTube-Schutz, 160 CMPs, Tab & RAM Tamer`],
       ['Microsoft Edge', 'Edge 116+ (MV3)', 'Edge Add-ons', `Volle MV3-Parität, ${TRACKER_PARAMS}-Parameter URL-Stripper, Element-Zapper, 5-Geräte-Lizenzsync`],
       ['Mozilla Firefox (Desktop & Android)', 'Gecko 128.0+', 'Mozilla Add-ons (AMO)', 'Signiertes XPI-Paket für Desktop & Android; blockiert Video-Ads, Usercentrics/Sourcepoint & Miner'],
       ['Opera Desktop', 'Chromium 116+', 'Opera Add-ons', 'Natives MV3-Paket ohne Telemetrie, Cryptominer-Schutz & 10-Min.-Tab-Ruhezustand (chrome.tabs.discard)']
@@ -92,7 +93,7 @@ const I18N_CHROME = {
     matrixSubtitle: 'Toutes les règles réseau, refus de cookies et suppressions de traceurs URL s’exécutent localement sans jamais enregistrer votre historique.',
     matrixCols: ['Navigateur / Plateforme', 'Moteur Minimum', 'Canal Officiel', `Capacités v${VERSION}`],
     matrixRows: [
-      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES.toLocaleString('fr-FR')} règles DNR C++ statiques (5 listes : EasyList, EasyPrivacy, EU, 18 mineurs, 1 nettoyage URL), 100 règles OTA, bouclier YouTube, 160 CMPs, RAM Tamer`],
+      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES_FMT} règles DNR C++ statiques (5 listes : EasyList, EasyPrivacy, EU, 18 mineurs, 1 nettoyage URL), 100 règles OTA, bouclier YouTube, 160 CMPs, RAM Tamer`],
       ['Microsoft Edge', 'Edge 116+ (MV3)', 'Edge Add-ons', `Parité MV3 complète, suppression de ${TRACKER_PARAMS} paramètres URL, Element Zapper, synchro 5 appareils`],
       ['Mozilla Firefox (Bureau & Android)', 'Gecko 128.0+', 'Mozilla Add-ons (AMO)', 'Extension XPI signée sur bureau & Android ; bloque pubs vidéo, Didomi/Quantcast & mineurs'],
       ['Opera Desktop', 'Chromium 116+', 'Opera Add-ons', 'Package MV3 natif zéro télémétrie, blocage cryptomineurs & mise en veille à 10 min (chrome.tabs.discard)']
@@ -125,7 +126,7 @@ const I18N_CHROME = {
     matrixSubtitle: 'Todas las reglas de red, rechazos de cookies y limpieza de parámetros URL se ejecutan localmente sin registrar tu historial.',
     matrixCols: ['Navegador / Plataforma', 'Motor Mínimo', 'Canal Oficial', `Capacidades v${VERSION}`],
     matrixRows: [
-      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES.toLocaleString('es-ES')} reglas DNR C++ estáticas (5 listas: EasyList, EasyPrivacy, EU, 18 mineros, 1 limpiador URL), 100 reglas OTA, escudo YouTube, 160 CMPs, RAM Tamer`],
+      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES_FMT} reglas DNR C++ estáticas (5 listas: EasyList, EasyPrivacy, EU, 18 mineros, 1 limpiador URL), 100 reglas OTA, escudo YouTube, 160 CMPs, RAM Tamer`],
       ['Microsoft Edge', 'Edge 116+ (MV3)', 'Edge Add-ons', `Paridad MV3 completa, limpieza de ${TRACKER_PARAMS} parámetros URL, Element Zapper, 5 dispositivos`],
       ['Mozilla Firefox (Escritorio y Android)', 'Gecko 128.0+', 'Mozilla Add-ons (AMO)', 'Extensión XPI firmada para PC y Android; bloquea vídeo-anuncios, Didomi/OneTrust y mineros'],
       ['Opera Desktop', 'Chromium 116+', 'Opera Add-ons', 'Paquete MV3 nativo sin telemetría, bloqueo criptominero e hibernación a los 10 min (chrome.tabs.discard)']
@@ -164,10 +165,11 @@ function buildEuJsonLd({ lang, title, description, canonicalUrl, breadcrumbs }) 
         datePublished: '2026-10-15',
         dateModified: new Date().toISOString().slice(0, 10),
         publisher: {
-          '@type': 'Organization',
-          '@id': `${SITE_ORIGIN}/#organization`,
-          name: PRODUCT_FACTS.name,
-          legalName: 'SWEEPR Global Limited',
+          '@type': 'Person',
+          '@id': `${SITE_ORIGIN}/#person`,
+          name: 'Benjamin Cook',
+          alternateName: 'SWEEPR Deepblock',
+          email: 'support@sweeprdeepblock.com',
           url: `${SITE_ORIGIN}/`
         }
       },
@@ -308,7 +310,7 @@ function renderEuPage({
 
     ${renderGlassCard({
       title: regulatoryTitle,
-      badge: `v${VERSION} · ${STATIC_RULES} Static Rules`,
+      badge: `v${VERSION} · ${STATIC_RULES_FMT} Static Rules`,
       bodyHtml: `<div class="space-y-5">
         <p class="text-sm sm:text-base text-gray-700 leading-relaxed m-0">${regulatoryLead}</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -378,7 +380,7 @@ fs.writeFileSync(
     description: 'Blockieren Sie Werbung, Tracker und Usercentrics/Sourcepoint Cookie-Banner nach TDDDG § 25 automatisch ohne eingefrorenes Scrollen.',
     badge: `SWEEPR Deepblock v${VERSION} · Manifest V3 Engine für Deutschland & DACH`,
     h1: 'Werbung & Usercentrics Cookie-Banner automatisch ablehnen',
-    lead: `Deutsche Nachrichtenseiten und Portale laden komplexe Header-Bidding-Skripte sowie Usercentrics- oder Sourcepoint-Einwilligungsdialoge. ${PRODUCT_FACTS.name} v${VERSION} lehnt nicht-essenzielle Cookies nach TDDDG § 25 automatisch ab, blockiert ${STATIC_RULES} statische Ad-/Tracker-Muster im C++-Netzwerklayer und schützt bis zu ${PRODUCT_FACTS.devicesIncluded} Geräte.`,
+    lead: `Deutsche Nachrichtenseiten und Portale laden komplexe Header-Bidding-Skripte sowie Usercentrics- oder Sourcepoint-Einwilligungsdialoge. ${PRODUCT_FACTS.name} v${VERSION} lehnt nicht-essenzielle Cookies nach TDDDG § 25 automatisch ab, blockiert ${STATIC_RULES_FMT} statische Ad-/Tracker-Muster im C++-Netzwerklayer und schützt bis zu ${PRODUCT_FACTS.devicesIncluded} Geräte.`,
     guideLink: '/test-lab',
     guideLabel: 'Live Test Lab starten →',
     ctaInstall: 'Kostenlos installieren',
@@ -388,8 +390,8 @@ fs.writeFileSync(
     regulatoryCards: [
       {
         tag: 'C++ DNR Pipeline',
-        title: `${STATIC_RULES.toLocaleString('de-DE')} statische + 100 OTA-Regeln vor Socket-Aufbau`,
-        body: `SWEEPR Deepblock v${VERSION} blockiert ${STATIC_RULES.toLocaleString('de-DE')} statische DNR-Regeln (5 Regelsätze inkl. EasyList, EasyPrivacy, Regional EU &amp; 18 Krypto-Miner-Regeln) und bereinigt ${TRACKER_PARAMS} URL-Tracking-Parameter (<code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">fbclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">gclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">utm_*</code>) direkt in der C++-Engine von Manifest V3.`
+        title: `${STATIC_RULES_FMT} statische + 100 OTA-Regeln vor Socket-Aufbau`,
+        body: `SWEEPR Deepblock v${VERSION} blockiert ${STATIC_RULES_FMT} statische DNR-Regeln (5 Regelsätze inkl. EasyList, EasyPrivacy, Regional EU &amp; 18 Krypto-Miner-Regeln) und bereinigt ${TRACKER_PARAMS} URL-Tracking-Parameter (<code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">fbclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">gclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">utm_*</code>) direkt in der C++-Engine von Manifest V3.`
       },
       {
         tag: 'Usercentrics Shadow-DOM',
@@ -419,7 +421,7 @@ fs.writeFileSync(
       },
       {
         q: 'Funktioniert SWEEPR Deepblock mit Chrome Manifest V3 auf YouTube?',
-        a: `Ja. Die Engine kombiniert ${STATIC_RULES} statische C++ <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code>-Filter mit 100 OTA-Delta-Regeln und domänenbezogener Video-Ad-Bereinigung. Prüfen Sie Ihren Browser direkt im <a href="/test-lab" class="text-emerald-700 underline font-semibold">Live-Test-Lab</a>.`
+        a: `Ja. Die Engine kombiniert ${STATIC_RULES_FMT} statische C++ <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code>-Filter mit 100 OTA-Delta-Regeln und domänenbezogener Video-Ad-Bereinigung. Prüfen Sie Ihren Browser direkt im <a href="/test-lab" class="text-emerald-700 underline font-semibold">Live-Test-Lab</a>.`
       },
       {
         q: 'Wie viele Geräte deckt eine Pro-Lizenz ab und läuft sie unter Firefox Android?',
@@ -465,7 +467,7 @@ fs.writeFileSync(
       }
     ],
     cmpTechnicalTitle: 'Parameter-Hygiene & OTA-Regeln',
-    cmpTechnicalBodyHtml: `<p class="text-sm text-gray-700 m-0">Neben ${STATIC_RULES.toLocaleString('de-DE')} statischen DNR-Regeln (inklusive ${TRACKER_PARAMS}-Parameter URL-Stripper) stehen 100 dynamische OTA-Regeln bereit. Besuchen Sie den <a href="/de" class="text-emerald-700 font-semibold underline">Deutsch (/de) Hub</a> oder das <a href="/test-lab" class="text-emerald-700 font-semibold underline">Test-Labor</a>.</p>`,
+    cmpTechnicalBodyHtml: `<p class="text-sm text-gray-700 m-0">Neben ${STATIC_RULES_FMT} statischen DNR-Regeln (inklusive ${TRACKER_PARAMS}-Parameter URL-Stripper) stehen 100 dynamische OTA-Regeln bereit. Besuchen Sie den <a href="/de" class="text-emerald-700 font-semibold underline">Deutsch (/de) Hub</a> oder das <a href="/test-lab" class="text-emerald-700 font-semibold underline">Test-Labor</a>.</p>`,
     faqs: [
       {
         q: 'Warum friert das Scrollen bei einfachen CSS-Regeln ein?',
@@ -491,7 +493,7 @@ fs.writeFileSync(
     description: 'Bloquez les pubs, traqueurs et refusez les bandeaux cookies Didomi et Quantcast conformément à la CNIL sans figer le défilement.',
     badge: `SWEEPR Deepblock v${VERSION} · Moteur Manifest V3 pour la France`,
     h1: 'Bloquez les pubs et refusez les bandeaux cookies Didomi automatiquement',
-    lead: `Les éditeurs français s’appuient massivement sur les bandeaux Didomi et Quantcast ainsi que sur des enchères publicitaires multipartenaires. ${PRODUCT_FACTS.name} v${VERSION} automatise le refus conforme à l’Article 82 de la CNIL, applique ${STATIC_RULES} règles statiques C++ et protège jusqu’à ${PRODUCT_FACTS.devicesIncluded} appareils.`,
+    lead: `Les éditeurs français s’appuient massivement sur les bandeaux Didomi et Quantcast ainsi que sur des enchères publicitaires multipartenaires. ${PRODUCT_FACTS.name} v${VERSION} automatise le refus conforme à l’Article 82 de la CNIL, applique ${STATIC_RULES_FMT} règles statiques C++ et protège jusqu’à ${PRODUCT_FACTS.devicesIncluded} appareils.`,
     guideLink: '/test-lab',
     guideLabel: 'Lancer le Test Lab →',
     ctaInstall: 'Installer gratuitement',
@@ -501,8 +503,8 @@ fs.writeFileSync(
     regulatoryCards: [
       {
         tag: 'Filtrage C++ DNR',
-        title: `${STATIC_RULES.toLocaleString('fr-FR')} règles statiques + 100 règles OTA instantanées`,
-        body: `Deepblock v${VERSION} bloque ${STATIC_RULES.toLocaleString('fr-FR')} règles DNR statiques (5 listes : EasyList, EasyPrivacy, EU, 18 règles anticryptominage) et supprime ${TRACKER_PARAMS} paramètres de pistage (<code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">fbclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">gclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">utm_*</code>) directement dans la couche réseau Manifest V3.`
+        title: `${STATIC_RULES_FMT} règles statiques + 100 règles OTA instantanées`,
+        body: `Deepblock v${VERSION} bloque ${STATIC_RULES_FMT} règles DNR statiques (5 listes : EasyList, EasyPrivacy, EU, 18 règles anticryptominage) et supprime ${TRACKER_PARAMS} paramètres de pistage (<code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">fbclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">gclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">utm_*</code>) directement dans la couche réseau Manifest V3.`
       },
       {
         tag: 'Didomi & Quantcast CNIL',
@@ -532,7 +534,7 @@ fs.writeFileSync(
       },
       {
         q: 'SWEEPR Deepblock fonctionne-t-il avec Chrome Manifest V3 sur YouTube ?',
-        a: `Oui. Le moteur associe ${STATIC_RULES} règles C++ statiques à 100 règles dynamiques OTA et au nettoyage cosmétique du lecteur. Testez votre navigateur dans le <a href="/test-lab" class="text-emerald-700 underline font-semibold">Live Test Lab</a>.`
+        a: `Oui. Le moteur associe ${STATIC_RULES_FMT} règles C++ statiques à 100 règles dynamiques OTA et au nettoyage cosmétique du lecteur. Testez votre navigateur dans le <a href="/test-lab" class="text-emerald-700 underline font-semibold">Live Test Lab</a>.`
       },
       {
         q: 'Combien d’appareils couvre une licence Pro et fonctionne-t-elle sur Firefox Android ?',
@@ -604,7 +606,7 @@ fs.writeFileSync(
     description: 'Bloquea anuncios, rastreadores y rechaza avisos de cookies TCF v2.2 (Didomi, OneTrust, Quantcast) conforme a la AEPD sin congelar el scroll.',
     badge: `SWEEPR Deepblock v${VERSION} · Motor Manifest V3 para España y LATAM`,
     h1: 'Bloquea anuncios y rechaza banners de cookies sin congelar el scroll',
-    lead: `Los portales de noticias y medios digitales cargan múltiples subastas publicitarias y avisos TCF v2.2 (Didomi, OneTrust, Sourcepoint y Quantcast). ${PRODUCT_FACTS.name} v${VERSION} automatiza el rechazo no esencial conforme a los criterios de la AEPD, aplica ${STATIC_RULES} reglas estáticas C++ y protege hasta ${PRODUCT_FACTS.devicesIncluded} dispositivos.`,
+    lead: `Los portales de noticias y medios digitales cargan múltiples subastas publicitarias y avisos TCF v2.2 (Didomi, OneTrust, Sourcepoint y Quantcast). ${PRODUCT_FACTS.name} v${VERSION} automatiza el rechazo no esencial conforme a los criterios de la AEPD, aplica ${STATIC_RULES_FMT} reglas estáticas C++ y protege hasta ${PRODUCT_FACTS.devicesIncluded} dispositivos.`,
     guideLink: '/test-lab',
     guideLabel: 'Ejecutar Test Lab →',
     ctaInstall: 'Instalar gratis',
@@ -614,8 +616,8 @@ fs.writeFileSync(
     regulatoryCards: [
       {
         tag: 'Motor Nativo C++',
-        title: `${STATIC_RULES.toLocaleString('es-ES')} reglas estáticas + 100 reglas OTA dinámicas`,
-        body: `Compilado sobre Manifest V3 con ${STATIC_RULES.toLocaleString('es-ES')} reglas DNR estáticas (5 listas: EasyList, EasyPrivacy, EU, 18 reglas anticriptominería) y 1 regla de limpieza de ${TRACKER_PARAMS} parámetros URL (<code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">utm_*</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">fbclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">gclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">ttclid</code>).`
+        title: `${STATIC_RULES_FMT} reglas estáticas + 100 reglas OTA dinámicas`,
+        body: `Compilado sobre Manifest V3 con ${STATIC_RULES_FMT} reglas DNR estáticas (5 listas: EasyList, EasyPrivacy, EU, 18 reglas anticriptominería) y 1 regla de limpieza de ${TRACKER_PARAMS} parámetros URL (<code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">utm_*</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">fbclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">gclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">ttclid</code>).`
       },
       {
         tag: 'Rechazo CMP TCF v2.2',
@@ -645,7 +647,7 @@ fs.writeFileSync(
       },
       {
         q: '¿Funciona en Google Chrome con Manifest V3 en YouTube?',
-        a: `Sí. El motor combina ${STATIC_RULES} reglas nativas <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code> en C++ con 100 reglas OTA y limpieza cosmética. Puedes comprobar tu navegador en el <a href="/test-lab" class="text-emerald-700 underline font-semibold">Test Lab</a>.`
+        a: `Sí. El motor combina ${STATIC_RULES_FMT} reglas nativas <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code> en C++ con 100 reglas OTA y limpieza cosmética. Puedes comprobar tu navegador en el <a href="/test-lab" class="text-emerald-700 underline font-semibold">Test Lab</a>.`
       },
       {
         q: '¿Cuántos dispositivos incluye una licencia y sirve para Android?',

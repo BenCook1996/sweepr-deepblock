@@ -15,14 +15,16 @@ import {
   PRE_EXISTING_WORKSPACE_PATHS,
   readExtensionManifest,
   readZipEntries,
+  readZipEntryHashes,
   readManifestFromZip,
+  extractEmbeddedZipsFromDotNetExe,
   listFilesRecursive,
   findOssLicenseViolationsInDirectory,
   findOssLicenseViolationsInZip
 } from './e2e-competitive-gaps/helpers.mjs';
 
-function createSafariWebKitVmHarness(bgCode) {
-  const localStore = {};
+function createSafariWebKitVmHarness(bgCode, options = {}) {
+  const localStore = { ...(options.initialLocal || {}) };
   const syncStore = {};
   const sessionStore = {};
   const enabledRulesets = new Set([
@@ -140,7 +142,10 @@ function createSafariWebKitVmHarness(bgCode) {
       userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 14_5) AppleWebKit/605.1.15 Version/17.5 Safari/605.1.15',
       language: 'en-US'
     },
-    fetch: async () => {
+    fetch: async (url, init) => {
+      if (typeof options.fetchHandler === 'function') {
+        return options.fetchHandler(String(url), init);
+      }
       throw new TypeError('offline');
     },
     setTimeout: trackedSetTimeout,
@@ -161,6 +166,8 @@ function createSafariWebKitVmHarness(bgCode) {
   vm.runInContext(bgCode, ctx, { filename: 'safari-zip/background.js' });
 
   return {
+    ctx,
+    localStore,
     async triggerInstall() {
       for (const fn of onInstalledListeners) {
         await fn({ reason: 'install' });
@@ -477,6 +484,48 @@ describe('M3 Safari Web Extension & Cross-Browser Packaging Suite', () => {
     } finally {
       vmHarness.cleanup();
     }
+
+    const safariFetched = [];
+    const safariDevLimit = createSafariWebKitVmHarness(bgCode, {
+      fetchHandler: async (url) => {
+        safariFetched.push(url);
+        if (url.startsWith('https://sweeprdeepblock.com/api/license-verify')) {
+          return {
+            ok: false,
+            status: 403,
+            json: async () => ({
+              valid: false,
+              error: 'device_limit_reached',
+              message: 'Device limit reached (5 devices max).',
+              devices_used: 5,
+              devices_max: 5
+            })
+          };
+        }
+        return { ok: false, status: 404, json: async () => ({ valid: false, error: 'license_not_found' }) };
+      }
+    });
+    try {
+      const actRes = await safariDevLimit.sendMessage({
+        type: 'ACTIVATE_LICENSE',
+        licenseKey: 'SWEEPR-DB-SAFR-2026-5555'
+      });
+      assert.equal(actRes.ok, false);
+      assert.equal(actRes.valid, false);
+      assert.equal(actRes.status, 'device_limit_reached');
+      assert.match(actRes.error, /Device limit reached/i);
+      assert.doesNotMatch(actRes.error, /not recognized/i);
+      assert.equal(safariFetched.filter((u) => u.includes('sweepr-crm-production.up.railway.app')).length, 0);
+
+      const revRes = await safariDevLimit.ctx.verifyLicenseWithServer('SWEEPR-DB-SAFR-2026-5555', {
+        revokeOnInvalid: true
+      });
+      assert.equal(revRes.status, 'device_limit_reached');
+      assert.equal(safariDevLimit.localStore.proActive, false);
+      assert.equal(safariDevLimit.localStore.subscriptionStatus, 'device_limit_reached');
+    } finally {
+      safariDevLimit.cleanup();
+    }
   });
 
   test('T5: All 12 store and website archives share v1.4.0, POSIX forward slashes, and zero localhost/127.0.0.1/817797', () => {
@@ -623,5 +672,34 @@ describe('M3 Safari Web Extension & Cross-Browser Packaging Suite', () => {
 
     const contentJs = fs.readFileSync(path.join(EXTENSION_DIR, 'content', 'deepblock-content.js'), 'utf8');
     assert.ok(contentJs.includes('GDPR Cookie Banner Handling (Shadow-DOM Aware Auto-Rejector + Deduped Counter)'));
+  });
+
+  test('T11: website/SWEEPRDeepblockSetup.exe embeds SWEEPRDeepblock.Extension.zip with 100% entry & SHA-256 parity against website/sweepr-deepblock-extension.zip', () => {
+    const exeBuf = fs.readFileSync(path.join(WEBSITE_DIR, 'SWEEPRDeepblockSetup.exe'));
+    assert.ok(
+      exeBuf.includes(Buffer.from('SWEEPRDeepblock.Extension.zip', 'utf8')),
+      'SWEEPRDeepblockSetup.exe must declare SWEEPRDeepblock.Extension.zip managed resource'
+    );
+    const embeddedZips = extractEmbeddedZipsFromDotNetExe(exeBuf);
+    assert.equal(embeddedZips.length, 1, `Expected exactly 1 embedded ZIP in .exe, found ${embeddedZips.length}`);
+
+    const exeMap = readZipEntryHashes(embeddedZips[0]);
+    const diskMap = readZipEntryHashes(path.join(WEBSITE_DIR, 'sweepr-deepblock-extension.zip'));
+    assert.equal(diskMap.size, 33, `Expected 33 extension entries on disk, got ${diskMap.size}`);
+    assert.equal(exeMap.size, diskMap.size, `Entry count mismatch: exe=${exeMap.size} vs disk=${diskMap.size}`);
+    assert.deepEqual([...exeMap.keys()].sort(), [...diskMap.keys()].sort(), 'Embedded vs disk ZIP filenames differ');
+
+    const mismatches = [];
+    for (const [name, diskEntry] of diskMap.entries()) {
+      const exeEntry = exeMap.get(name);
+      if (!exeEntry || exeEntry.size !== diskEntry.size || exeEntry.sha256 !== diskEntry.sha256) {
+        mismatches.push({
+          name,
+          exeSha: exeEntry?.sha256?.slice(0, 12) || 'missing',
+          diskSha: diskEntry.sha256.slice(0, 12)
+        });
+      }
+    }
+    assert.deepEqual(mismatches, [], `Embedded .exe ZIP drifts from website/sweepr-deepblock-extension.zip: ${JSON.stringify(mismatches)}`);
   });
 });
