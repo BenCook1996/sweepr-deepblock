@@ -97,7 +97,7 @@ before(async () => {
       CRM_ADMIN_PASSWORD: 'test_admin_password',
       OWNER_EMAIL: 'owner@sweeprdeepblock.test',
       OWNER_LICENSE_KEY: 'SWEEPR-DB-OWNR-2026-9999',
-      LATEST_EXTENSION_VERSION: '1.4.0',
+      LATEST_EXTENSION_VERSION: '1.4.1',
       STRIPE_SECRET_KEY: '',
       DISABLE_CMO_AUTOPILOT: '1',
       TRUST_PROXY: '',
@@ -144,7 +144,7 @@ after(async () => {
 
 test('E1: manifest.json bumped to 1.4.0 with scripting, optional clipboardRead, MacCtrl shortcuts, 5 rulesets, Gecko 128.0, and valid surrogates WAR', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf8'));
-  assert.equal(manifest.version, '1.4.0');
+  assert.equal(manifest.version, '1.4.1');
   assert.ok(manifest.permissions.includes('scripting'));
   assert.deepEqual(manifest.optional_permissions, ['clipboardRead']);
 
@@ -246,7 +246,7 @@ test('E4: all 9 _locales/*/messages.json files define the 10 ui* i18n keys', () 
 
 test('E5: built v1.4.0 store ZIPs exist and pass Opera/Chrome/Firefox compliance checks', () => {
   const manifestVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf8')).version;
-  assert.equal(manifestVersion, '1.4.0');
+  assert.equal(manifestVersion, '1.4.1');
   const zips = [
     `dist/sweepr-deepblock-v${manifestVersion}-chrome-webstore.zip`,
     `dist/sweepr-deepblock-v${manifestVersion}-firefox-amo.zip`,
@@ -441,7 +441,7 @@ test('E8: live server.js in production allows Chrome/Edge/Opera/Firefox/Safari o
   const deltaRes = await fetch(`${baseUrl}/api/filters/delta?current_version=1.3.0`);
   assert.equal(deltaRes.status, 200);
   const deltaJson = await deltaRes.json();
-  assert.equal(deltaJson.latestExtensionVersion, '1.4.0');
+  assert.equal(deltaJson.latestExtensionVersion, '1.4.1');
   assert.equal(deltaJson.updateAvailable, true);
 });
 
@@ -524,7 +524,7 @@ test('E11: /api/telemetry/live-proof serves real rule counts and v1.4.0 without 
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.ok, true);
-  assert.equal(body.version, '1.4.0');
+  assert.equal(body.version, '1.4.1');
   assert.equal(body.activeMv3StaticRules, expectedStaticRules);
   assert.equal(body.rulesetsActive, enabledResources.length);
   assert.equal(body.activeOtaDeltaRules, 100);
@@ -1063,7 +1063,7 @@ test('E19: background.js deduplicates DNR startup sync, restores storage.sync li
       runtime: {
         id: 'bkdfhdgmglfancgpkcbdceinfdlccmpc',
         lastError: null,
-        getManifest: () => ({ version: '1.4.0' }),
+        getManifest: () => ({ version: '1.4.1' }),
         getURL: (p) => `chrome-extension://bkdfhdgmglfancgpkcbdceinfdlccmpc/${p}`,
         setUninstallURL() {},
         requestUpdateCheck() {},

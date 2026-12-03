@@ -1,4 +1,4 @@
-// SWEEPR Deepblock — Manifest V3 Background Service Worker (v1.4.0)
+// SWEEPR Deepblock — Manifest V3 Background Service Worker (v1.4.1)
 const LICENSE_VERIFY_ENDPOINTS = [
   'https://sweeprdeepblock.com/api/license-verify',
   'https://sweepr-crm-production.up.railway.app/v1/license/verify-key?project=deepblock'
@@ -180,7 +180,7 @@ async function syncRemoteFilterDelta(options = {}) {
           chrome.runtime &&
           chrome.runtime.getManifest &&
           chrome.runtime.getManifest().version) ||
-        '1.4.0';
+        '1.4.1';
       const qs = `?current_version=${encodeURIComponent(currentVersion)}`;
       const endpoints = [
         `https://sweeprdeepblock.com/api/filters/delta${qs}`,
@@ -661,7 +661,7 @@ async function sendAnonymousTelemetry(eventName, properties = {}, onceStorageKey
       await chrome.storage.local.set({ [onceStorageKey]: Date.now() });
     }
     const deviceId = await getOrCreateDeviceId();
-    const manifest = chrome.runtime && chrome.runtime.getManifest ? chrome.runtime.getManifest() : { version: '1.4.0' };
+    const manifest = chrome.runtime && chrome.runtime.getManifest ? chrome.runtime.getManifest() : { version: '1.4.1' };
     const envMeta = detectExtensionEnvironment();
     const safeProps = { ...envMeta };
     if (properties && typeof properties === 'object') {
@@ -680,7 +680,7 @@ async function sendAnonymousTelemetry(eventName, properties = {}, onceStorageKey
         os: envMeta.os_platform ? envMeta.os_platform.toLowerCase() : 'browser_extension',
         browser: envMeta.browser,
         device_id: deviceId,
-        app_version: manifest.version || '1.4.0',
+        app_version: manifest.version || '1.4.1',
         properties: safeProps
       })
     }).catch(() => {});
@@ -873,7 +873,7 @@ async function registerTrialWithServer(deviceId, localStartedAt, localExpiresAt)
         chrome.runtime &&
         chrome.runtime.getManifest &&
         chrome.runtime.getManifest().version) ||
-      '1.4.0';
+      '1.4.1';
     const envMeta = detectExtensionEnvironment();
     const deviceFingerprint = `${deviceId}:${envMeta.browser}:${envMeta.os_platform}`;
     for (const url of TRIAL_START_ENDPOINTS) {
@@ -1446,7 +1446,7 @@ async function attemptChromeProfileAutoActivation(options = {}) {
     const deviceId = await getOrCreateDeviceId();
     const manifestVersion =
       (typeof chrome !== 'undefined' && chrome.runtime && chrome.runtime.getManifest && chrome.runtime.getManifest().version) ||
-      '1.4.0';
+      '1.4.1';
     let lastNetworkError = false;
     let sawAuthReject = false;
 

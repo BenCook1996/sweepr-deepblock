@@ -1,4 +1,4 @@
-# SWEEPR DeepBlock v1.4.0 — Store ASO Listing Pack (日本語 (JP) [ja])
+# SWEEPR DeepBlock v1.4.1 — Store ASO Listing Pack (日本語 (JP) [ja])
 
 ## 1. Validated Manifest Metadata
 - **Locale Code**: `ja`
@@ -18,7 +18,7 @@
 ## 3. Store Description Copy (Chrome Web Store / Edge Add-ons / Firefox AMO / Apple Safari)
 SWEEPR DeepBlockは、Manifest V3のDeclarativeNetRequestエンジンで動画広告・バナー広告・暗号通貨マイナー・URL追跡パラメータを遮断し、Cookie同意バナー自動拒否と非アクティブタブ休止を最大5台で利用できます。 Available across Chromium browsers, Firefox (Desktop & Android), and Apple Safari (macOS 13+ & iOS 16+).
 
-### Core Protection Capabilities (v1.4.0)
+### Core Protection Capabilities (v1.4.1)
 - **Native Manifest V3 DeclarativeNetRequest Rulesets**: 36,019 static DNR rules across 5 rulesets + 100 OTA dynamic rules block video/banner ads, 18 cryptominer rules stop browser mining scripts, and URL stripping removes 229 tracking query parameters directly inside the browser engine with zero browsing history logged.
 - **Automated GDPR / CCPA Cookie Consent Responder**: Auto-clicks "Reject All" across 160 named CMP frameworks + generic container and 9-locale reject matchers (including OneTrust, Quantcast, TrustArc, Didomi, Sourcepoint, and Cookiebot) while preserving page scroll locks.
 - **Total Tab & RAM Tamer (Included in Pro)**: Automatically hibernates inactive background tabs to reduce browser memory usage and saves restorable tab sessions.

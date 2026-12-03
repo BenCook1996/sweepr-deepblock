@@ -819,7 +819,7 @@ const TRIALS_FILE = path.join(DATA_DIR, 'trials.json');
 const SUPPORT_DLQ_FILE = path.join(DATA_DIR, 'support-dlq.json');
 const AB_STATE_FILE = path.join(DATA_DIR, 'ab-experiments-state.json');
 
-let BUNDLED_MANIFEST_VERSION = '1.4.0';
+let BUNDLED_MANIFEST_VERSION = '1.4.1';
 try {
   const parsedMf = JSON.parse(fs.readFileSync(path.join(__dirname, 'extension', 'manifest.json'), 'utf8'));
   if (parsedMf && parsedMf.version) BUNDLED_MANIFEST_VERSION = String(parsedMf.version).trim();
@@ -3542,7 +3542,7 @@ function getCachedDynamicDelta() {
 }
 
   // API -1b: Dynamic Filter Delta & Remote Feature-Flag Kill-Switch + Extension Version Gate Endpoint
-  const LATEST_EXTENSION_VERSION = String(process.env.LATEST_EXTENSION_VERSION || '1.4.0').trim();
+  const LATEST_EXTENSION_VERSION = String(process.env.LATEST_EXTENSION_VERSION || '1.4.1').trim();
   const MIN_EXTENSION_VERSION = String(process.env.MIN_EXTENSION_VERSION || '1.1.6').trim();
   const FORCE_EXTENSION_UPDATE = process.env.FORCE_EXTENSION_UPDATE === 'true';
   const compareSemver = (latestVer, currentVer) => {
