@@ -373,30 +373,27 @@ test('Tier 4: Headless browser desktop (1440x900) & mobile (390x844) runtime, ov
   );
 });
 
-test('Tier 4 M5-P2: homepage setHeroSlider(0) clamps to 8% and content-effort-audit.html exportBtn filters false state keys + /favicon.ico 204', async () => {
+test('Tier 4 M5-P2: homepage #interactiveDemo steps 1-6 respond cleanly and content-effort-audit.html exportBtn filters false state keys + /favicon.ico 204', async () => {
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   const homeAudit = await page.navigateAndAudit(`${srv.baseUrl}/`, srv.baseUrl);
   assert.deepEqual(homeAudit.pageExceptions, []);
   assert.deepEqual(homeAudit.consoleErrors, []);
 
-  const sliderRes = await page.evaluate(`(() => {
-    window.setHeroSlider(0);
-    const range = document.getElementById('heroCompareRange');
-    const handle = document.getElementById('heroSliderHandle');
-    const afterSet0 = { rangeVal: range ? range.value : null, handleLeft: handle ? handle.style.left : null };
-
-    window.setHeroSlider(50);
-    const stage = document.getElementById('heroSliderStage');
-    const rect = stage.getBoundingClientRect();
-    stage.dispatchEvent(new PointerEvent('pointerdown', { clientX: rect.left, clientY: rect.top + 10, bubbles: true }));
-    window.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
-    const afterLeftEdge = { rangeVal: range ? range.value : null, handleLeft: handle ? handle.style.left : null };
-    return { afterSet0, afterLeftEdge };
+  const demoRes = await page.evaluate(`(() => {
+    const btns = Array.from(document.querySelectorAll('#interactiveDemo .demo-step-btn'));
+    const counter = document.getElementById('demoStepCounter');
+    const initial = counter ? counter.textContent.trim() : '';
+    if (btns[2]) btns[2].click();
+    const afterStep3 = counter ? counter.textContent.trim() : '';
+    const nextBtn = document.getElementById('demoNext');
+    if (nextBtn) nextBtn.click();
+    const afterNext = counter ? counter.textContent.trim() : '';
+    return { count: btns.length, initial, afterStep3, afterNext };
   })()`);
-  assert.equal(sliderRes.afterSet0.rangeVal, '8', 'setHeroSlider(0) must clamp to 8, not fall back to 50');
-  assert.equal(sliderRes.afterSet0.handleLeft, '8%', 'setHeroSlider(0) handle must clamp to 8%');
-  assert.equal(sliderRes.afterLeftEdge.rangeVal, '8', 'Left-edge pointerdown must clamp to 8');
-  assert.equal(sliderRes.afterLeftEdge.handleLeft, '8%', 'Left-edge pointerdown handle must clamp to 8%');
+  assert.equal(demoRes.count, 6, 'Expected 6 clickable demo steps on /');
+  assert.equal(demoRes.initial, 'Step 1 of 6');
+  assert.equal(demoRes.afterStep3, 'Step 3 of 6');
+  assert.equal(demoRes.afterNext, 'Step 4 of 6');
 
   const port = await new Promise((resolve, reject) => {
     const s = net.createServer();

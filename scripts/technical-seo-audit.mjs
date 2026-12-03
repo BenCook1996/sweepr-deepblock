@@ -67,6 +67,7 @@ for (const f of htmlFiles) {
   const rel = path.relative(WEBSITE_DIR, f).replace(/\\/g, '/');
   const clean = rel === 'index.html' ? '/' : (rel.endsWith('/index.html') ? '/' + rel.replace(/\/index\.html$/, '') : '/' + rel.replace(/\.html$/, ''));
   existingCleanRoutes.add(clean);
+  if (rel === 'test-lab.html') existingCleanRoutes.add('/tools/test-lab');
   const raw = fs.readFileSync(f, 'utf8');
   htmlContentCache.set(f, raw);
   const robotsContent = (raw.match(/<meta\s+name=["']robots["']\s+content=["']([^"']+)["']/i)?.[1] || '').toLowerCase();
@@ -216,7 +217,11 @@ for (const filePath of htmlFiles) {
     if (!canHref.startsWith('https://sweeprdeepblock.com')) {
       results.htmlIssues.push({ file: rel, type: 'non_production_canonical', msg: `Canonical link does not start with https://sweeprdeepblock.com: "${canHref}"` });
     }
-    const expectedSlug = rel === 'index.html' ? '' : (rel.endsWith('/index.html') ? rel.replace(/\/index\.html$/, '') : rel.replace(/\.html$/, ''));
+    const expectedSlug = rel === 'index.html'
+      ? ''
+      : rel === 'test-lab.html'
+        ? 'tools/test-lab'
+        : (rel.endsWith('/index.html') ? rel.replace(/\/index\.html$/, '') : rel.replace(/\.html$/, ''));
     const expectedUrl = `https://sweeprdeepblock.com/${expectedSlug}`;
     if (canHref !== expectedUrl) {
       results.htmlIssues.push({ file: rel, type: 'canonical_mismatch', msg: `Canonical href "${canHref}" does not match expected "${expectedUrl}"` });
@@ -564,11 +569,25 @@ if (fs.existsSync(sitemapPath)) {
     }
   }
 
-  if (sitemapUrls.length !== results.indexablePages) {
+  const POST_GATE_STAGED_ROUTES = new Set(['/ai-info', '/deals', '/reddit', '/releases']);
+  const sitemapPathSetForCount = new Set(
+    sitemapUrls.map((u) => {
+      const p = u.replace(/^https?:\/\/(?:www\.)?sweeprdeepblock\.com/i, '') || '/';
+      return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
+    })
+  );
+  let stagedHeldCount = 0;
+  for (const stagedRoute of POST_GATE_STAGED_ROUTES) {
+    const fPath = path.join(WEBSITE_DIR, stagedRoute.replace(/^\/+/, '') + '.html');
+    if (fs.existsSync(fPath) && !sitemapPathSetForCount.has(stagedRoute)) {
+      stagedHeldCount++;
+    }
+  }
+  if (sitemapUrls.length !== (results.indexablePages - stagedHeldCount)) {
     results.htmlIssues.push({
       file: 'sitemap.xml',
       type: 'sitemap_count_mismatch',
-      msg: `Sitemap URL count (${sitemapUrls.length}) does not match indexable HTML pages (${results.indexablePages})`
+      msg: `Sitemap URL count (${sitemapUrls.length}) does not match indexable HTML pages (${results.indexablePages - stagedHeldCount}, plus ${stagedHeldCount} post-gate staged routes)`
     });
   }
 
@@ -576,11 +595,13 @@ if (fs.existsSync(sitemapPath)) {
   const canonicalPathSet = new Set(
     sitemapUrls.map((u) => {
       const p = u.replace(/^https?:\/\/sweeprdeepblock\.com/i, '') || '/';
-      return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
+      const c = p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
+      return c === '/test-lab' ? '/tools/test-lab' : c;
     })
   );
   const toDiskHtml = (urlPath) => {
     if (urlPath === '/') return path.join(WEBSITE_DIR, 'index.html');
+    if (urlPath === '/tools/test-lab' || urlPath === '/test-lab') return path.join(WEBSITE_DIR, 'tools', 'test-lab.html');
     const clean = urlPath.replace(/^\/+/, '');
     if (fs.existsSync(path.join(WEBSITE_DIR, `${clean}.html`))) return path.join(WEBSITE_DIR, `${clean}.html`);
     if (fs.existsSync(path.join(WEBSITE_DIR, clean, 'index.html'))) return path.join(WEBSITE_DIR, clean, 'index.html');
@@ -931,10 +952,10 @@ if (fs.existsSync(navJsPath)) {
 }
 
 const funnelChecks = [
-  { file: 'index.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'heroLiveScannerCard'] },
+  { file: 'index.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'heroLiveScannerCard', 'interactiveDemo'] },
   { file: 'order.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'begin_checkout', 'order_payment_error', "'purchase'"] },
   { file: 'download.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'extension_install_started'] },
-  { file: 'test-lab.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'test_lab_benchmark_completed'] },
+  { file: 'tools/test-lab.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'test_lab_benchmark_completed'] },
   { file: 'pricing.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'view_item_list'] }
 ];
 for (const fc of funnelChecks) {

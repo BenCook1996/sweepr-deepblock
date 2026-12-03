@@ -57,7 +57,7 @@ export const KEPT_DIRECTORY_95 = Object.freeze({
     { href: '/download', label: 'Browser Extension Downloads' },
     { href: '/pricing', label: 'Pricing & Pro Plans' },
     { href: '/benchmarks', label: 'v1.4.0 MV3 Benchmarks' },
-    { href: '/test-lab', label: 'Free Adblock Test Lab' },
+    { href: '/tools/test-lab', label: 'Free Adblock Test Lab' },
     { href: '/tools', label: 'Free Browser Privacy & RAM Tools' },
     { href: '/glossary', label: 'Manifest V3 & Privacy Glossary' },
     { href: '/support', label: 'Support & 1-Click Cancellation' },
@@ -332,16 +332,37 @@ export function renderHead({
   lang = 'en',
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   ogType = 'article',
+  ogImage = `${SITE_ORIGIN}/og-image.png`,
   hreflangs = null,
   jsonLd = null,
   extraHead = '',
   assetVersion = ASSET_VERSION
 } = {}) {
-  const safeTitle = escapeHtml(title || 'SWEEPR Deepblock');
+  const safeTitle = escapeHtml(title || 'Sweepr DeepBlock');
   const safeDesc = escapeHtml(description || 'Block video and banner ads, automatically reject GDPR cookie pop-ups, strip URL tracking parameters, and tame background tab RAM.');
   const safeCanonical = escapeHtml(canonicalUrl || `${SITE_ORIGIN}/`);
   const safeRobots = escapeHtml(robots);
   const safeOgType = escapeHtml(ogType);
+  const safeOgImage = escapeHtml(ogImage || `${SITE_ORIGIN}/og-image.png`);
+  const isNoindex = String(robots || '').toLowerCase().includes('noindex');
+  const speculationScript = isNoindex
+    ? ''
+    : `  <script type="speculationrules">
+    {
+      "prerender_until_script": [{
+        "source": "document",
+        "where": {
+          "and": [
+            { "href_matches": "/*" },
+            { "not": { "href_matches": ["/order*", "/checkout*", "/login*", "/api/*", "*\\\\?install=1*"] } },
+            { "not": { "selector_matches": "[rel~=nofollow], [download]" } }
+          ]
+        },
+        "eagerness": "moderate",
+        "expects_no_vary_search": "params=(\\"utm_source\\" \\"utm_medium\\" \\"utm_campaign\\" \\"ref\\" \\"gclid\\" \\"fbclid\\")"
+      }]
+    }
+  </script>\n`;
 
   let hreflangLinks = '';
   if (Array.isArray(hreflangs) && hreflangs.length > 0) {
@@ -376,32 +397,35 @@ export function renderHead({
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${safeTitle}</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="128x128" href="/icon-128.png">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="apple-touch-icon" href="/icon-128.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <meta name="description" content="${safeDesc}">
   <meta name="robots" content="${safeRobots}" />
-  <meta name="author" content="Benjamin Cook (SWEEPR Deepblock)">
+  <meta name="author" content="Benjamin Cook (Sweepr DeepBlock)">
   <meta name="theme-color" content="#ffffff">
   <link rel="canonical" href="${safeCanonical}" />
 ${hreflangLinks}  <meta property="og:type" content="${safeOgType}">
-  <meta property="og:site_name" content="SWEEPR Deepblock">
+  <meta property="og:site_name" content="Sweepr DeepBlock">
   <meta property="og:locale" content="${ogLocale}">
   <meta property="og:url" content="${safeCanonical}">
   <meta property="og:title" content="${safeTitle}">
   <meta property="og:description" content="${safeDesc}">
-  <meta property="og:image" content="${SITE_ORIGIN}/og-image.png">
+  <meta property="og:image" content="${safeOgImage}">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="${safeCanonical}">
   <meta name="twitter:title" content="${safeTitle}">
   <meta name="twitter:description" content="${safeDesc}">
-  <meta name="twitter:image" content="${SITE_ORIGIN}/og-image.png">
+  <meta name="twitter:image" content="${safeOgImage}">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=${escapeHtml(assetVersion)}">
   <link rel="stylesheet" href="/style.css?v=${escapeHtml(assetVersion)}">
   <script src="/nav.js?v=${escapeHtml(assetVersion)}" defer></script>
   <script src="/i18n.js" defer></script>
-${jsonLdBlock}  <script>
+${speculationScript}${jsonLdBlock}  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
@@ -451,8 +475,8 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
     : '<button type="button" id="navDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1.5 cursor-pointer font-medium" aria-expanded="false" aria-haspopup="true">';
 
   const loginLink = isLogin
-    ? '<a rel="nofollow" href="/login" class="btn text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 !px-2.5 sm:!px-4 !h-9 sm:!h-11">Login</a>'
-    : '<a rel="nofollow" href="/login" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 !h-9 sm:!h-11">Login</a>';
+    ? '<a rel="nofollow" href="/login" class="btn text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Login</a>'
+    : '<a rel="nofollow" href="/login" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Login</a>';
 
   const langMeta = lang === 'de'
     ? { flag: '🇩🇪', code: 'DE' }
@@ -466,7 +490,7 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
     <div class="flex items-center gap-2 md:gap-8 min-w-0">
       <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
-        <span class="font-extrabold text-sm sm:text-xl tracking-tight text-gray-900 truncate">SWEEPR <span class="text-emerald-600">Deepblock</span></span>
+        <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
       </a>
       <div class="hidden md:flex items-center gap-2">
         <a href="${featuresHref}" class="btn btn-ghost text-sm">Features</a>
@@ -516,7 +540,7 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
 
     <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
       <div class="relative inline-block text-left" id="langDropdownContainer">
-        <button type="button" id="langDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1 sm:gap-1.5 !px-2 sm:!px-2.5 !h-9 sm:!h-11 cursor-pointer font-medium text-gray-700 hover:text-emerald-600 transition-colors" aria-expanded="false" aria-label="Select Language">
+        <button type="button" id="langDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1 sm:gap-1.5 !px-2 sm:!px-2.5 min-h-[48px] min-w-[48px] cursor-pointer font-medium text-gray-700 hover:text-emerald-600 transition-colors" aria-expanded="false" aria-label="Select Language">
           <span class="text-base" id="currentLangFlag">${langMeta.flag}</span>
           <span class="text-xs font-bold tracking-wide" id="currentLangCode">${langMeta.code}</span>
           <svg id="langDropdownChevron" class="w-3 h-3 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -537,8 +561,23 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
         <span>Add to Browser</span>
         <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
+      <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
     </div>
-  </nav>`;
+  </nav>
+  <div id="mobileNavDrawer" class="hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
+    <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
+      <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
+      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
+    </div>
+  </div>`;
 }
 
 export function renderMainOpen({ maxWidth = 'max-w-5xl', extraClasses = 'space-y-8' } = {}) {
@@ -701,6 +740,7 @@ const CORE_FOOTER_LEGAL_PATHS = new Set([
   '/download',
   '/pricing',
   '/benchmarks',
+  '/tools/test-lab',
   '/test-lab',
   '/support',
   '/terms',
@@ -727,6 +767,9 @@ export function renderFooter({ currentPath = '/', lang = 'en', includeMobileStic
     : '';
 
   const yearLabel = lang === 'de' ? 'Alle Rechte vorbehalten.' : lang === 'fr' ? 'Tous droits réservés.' : lang === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.';
+  const vsHubFooterLink = includeLegalAndGlossary
+    ? ''
+    : '\n          <a href="/vs" class="hover:text-emerald-700">Comparisons</a>';
   const privacyFooterLink = includeLegalAndGlossary
     ? '\n          <a href="/privacy" class="hover:text-emerald-700">Privacy Policy</a>'
     : '';
@@ -735,8 +778,7 @@ export function renderFooter({ currentPath = '/', lang = 'en', includeMobileStic
     <div class="max-w-5xl mx-auto px-4">
       <div class="mt-2 pt-2 text-xs text-gray-600 space-y-3">
         <div class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">Popular Ad Blocker Guides &amp; Comparisons</div>
-        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
-          <a href="/vs" class="hover:text-emerald-700">Comparisons</a>
+        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">${vsHubFooterLink}
           <a href="/vs/total-adblock" class="hover:text-emerald-700">vs Total Adblock</a>
           <a href="/vs/ublock-origin-lite" class="hover:text-emerald-700">vs uBlock Origin Lite</a>
           <a href="/vs/adguard-extension" class="hover:text-emerald-700">vs AdGuard</a>
@@ -747,9 +789,10 @@ export function renderFooter({ currentPath = '/', lang = 'en', includeMobileStic
           <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
           <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
           <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
-          <a href="/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
+          <a href="/tools/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
           <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
-          <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>${privacyFooterLink}
+          <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>
+          <a href="/ai-info" class="hover:text-emerald-700">Product Facts &amp; AI Info</a>${privacyFooterLink}
           <a href="/terms" class="hover:text-emerald-700">Terms of Service</a>
           <a href="/refund" class="hover:text-emerald-700">Refund Policy</a>
           <a href="/support" class="hover:text-emerald-700">Support</a>
@@ -769,6 +812,7 @@ export function renderShellPage({
   htmlLang = '',
   robots = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
   ogType = 'article',
+  ogImage = `${SITE_ORIGIN}/og-image.png`,
   hreflangs = null,
   jsonLd = null,
   breadcrumbs = [],
@@ -798,6 +842,7 @@ export function renderShellPage({
     lang,
     robots,
     ogType,
+    ogImage,
     hreflangs,
     jsonLd: resolvedJsonLd,
     extraHead,

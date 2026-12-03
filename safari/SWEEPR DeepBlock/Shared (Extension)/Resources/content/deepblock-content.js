@@ -1392,7 +1392,22 @@
     #outstream_pb,
     .outstream-wrapper,
     .outstream,
-    div[style*="z-index: 300000"][style*="position: fixed"] {
+    div[style*="z-index: 300000"][style*="position: fixed"],
+    /* Aylo / YouPorn / Stiefmutter MGP AdRoll, PauseRoll & TrafficJunky Slots */
+    ins.adsbytrafficjunky,
+    #popsByTrafficJunky,
+    #pb_template,
+    #pb_block,
+    .pb_iframe,
+    .adRollContainer,
+    .adRollEventCatcher,
+    .adRollContainer .ctaContainer,
+    .mgp_container .ctaContainer,
+    .eudsaWrapper,
+    #eudsa-banner-container-link,
+    #eudsa-banner-container-big,
+    .fk6l7li34m,
+    .f8xr9n688cx9b5j {
       display: none !important;
       visibility: hidden !important;
       height: 0 !important;

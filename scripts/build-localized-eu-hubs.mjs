@@ -78,7 +78,7 @@ const I18N_CHROME = {
     faqHeading: 'Häufig gestellte Fragen (FAQ)',
     relatedHeading: 'Diagnose-Tools & Weiterführende Leitfäden',
     relatedItems: [
-      { href: '/test-lab', badge: 'Live-Test', label: 'Anti-Detection Test Lab starten' },
+      { href: '/tools/test-lab', badge: 'Live-Test', label: 'Anti-Detection Test Lab starten' },
       { href: '/tools/browser-ram-calculator', badge: 'Rechner', label: 'Browser-RAM & Tab-Bloat-Rechner' },
       { href: '/guides/how-to-automatically-reject-cookie-banners-uk', badge: 'CMP-Ratgeber', label: 'Cookie-Banner automatisch ablehnen' },
       { href: '/vs/total-adblock', badge: 'Vergleich', label: 'SWEEPR Deepblock vs. Total Adblock' }
@@ -111,7 +111,7 @@ const I18N_CHROME = {
     faqHeading: 'Questions Fréquentes (FAQ)',
     relatedHeading: 'Outils de Diagnostic & Guides Associés',
     relatedItems: [
-      { href: '/test-lab', badge: 'Test en Direct', label: 'Lancer le Test Lab Anti-Détection' },
+      { href: '/tools/test-lab', badge: 'Test en Direct', label: 'Lancer le Test Lab Anti-Détection' },
       { href: '/tools/browser-ram-calculator', badge: 'Calculateur', label: 'Calculateur RAM & Onglets' },
       { href: '/guides/how-to-automatically-reject-cookie-banners-uk', badge: 'Guide CMP', label: 'Refus automatique des cookies' },
       { href: '/vs/total-adblock', badge: 'Comparatif', label: 'SWEEPR Deepblock vs Total Adblock' }
@@ -144,7 +144,7 @@ const I18N_CHROME = {
     faqHeading: 'Preguntas Frecuentes (FAQ)',
     relatedHeading: 'Herramientas de Diagnóstico y Guías',
     relatedItems: [
-      { href: '/test-lab', badge: 'Test en Vivo', label: 'Ejecutar Test Lab Anti-Detección' },
+      { href: '/tools/test-lab', badge: 'Test en Vivo', label: 'Ejecutar Test Lab Anti-Detección' },
       { href: '/tools/browser-ram-calculator', badge: 'Calculadora', label: 'Calculadora de RAM y Pestañas' },
       { href: '/guides/strip-utm-fbclid-gclid-tracking-links', badge: 'Guía URL', label: 'Limpiar rastreadores UTM, fbclid y gclid' },
       { href: '/vs/total-adblock', badge: 'Comparativa', label: 'SWEEPR Deepblock vs Total Adblock' }
@@ -381,7 +381,7 @@ fs.writeFileSync(
     badge: `SWEEPR Deepblock v${VERSION} · Manifest V3 Engine für Deutschland & DACH`,
     h1: 'Werbung & Usercentrics Cookie-Banner automatisch ablehnen',
     lead: `Deutsche Nachrichtenseiten und Portale laden komplexe Header-Bidding-Skripte sowie Usercentrics- oder Sourcepoint-Einwilligungsdialoge. ${PRODUCT_FACTS.name} v${VERSION} lehnt nicht-essenzielle Cookies nach TDDDG § 25 automatisch ab, blockiert ${STATIC_RULES_FMT} statische Ad-/Tracker-Muster im C++-Netzwerklayer und schützt bis zu ${PRODUCT_FACTS.devicesIncluded} Geräte.`,
-    guideLink: '/test-lab',
+    guideLink: '/tools/test-lab',
     guideLabel: 'Live Test Lab starten →',
     ctaInstall: 'Kostenlos installieren',
     ctaPro: 'Deepblock Pro freischalten',
@@ -421,7 +421,7 @@ fs.writeFileSync(
       },
       {
         q: 'Funktioniert SWEEPR Deepblock mit Chrome Manifest V3 auf YouTube?',
-        a: `Ja. Die Engine kombiniert ${STATIC_RULES_FMT} statische C++ <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code>-Filter mit 100 OTA-Delta-Regeln und domänenbezogener Video-Ad-Bereinigung. Prüfen Sie Ihren Browser direkt im <a href="/test-lab" class="text-emerald-700 underline font-semibold">Live-Test-Lab</a>.`
+        a: `Ja. Die Engine kombiniert ${STATIC_RULES_FMT} statische C++ <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code>-Filter mit 100 OTA-Delta-Regeln und domänenbezogener Video-Ad-Bereinigung. Prüfen Sie Ihren Browser direkt im <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live-Test-Lab</a>.`
       },
       {
         q: 'Wie viele Geräte deckt eine Pro-Lizenz ab und läuft sie unter Firefox Android?',
@@ -467,7 +467,7 @@ fs.writeFileSync(
       }
     ],
     cmpTechnicalTitle: 'Parameter-Hygiene & OTA-Regeln',
-    cmpTechnicalBodyHtml: `<p class="text-sm text-gray-700 m-0">Neben ${STATIC_RULES_FMT} statischen DNR-Regeln (inklusive ${TRACKER_PARAMS}-Parameter URL-Stripper) stehen 100 dynamische OTA-Regeln bereit. Besuchen Sie den <a href="/de" class="text-emerald-700 font-semibold underline">Deutsch (/de) Hub</a> oder das <a href="/test-lab" class="text-emerald-700 font-semibold underline">Test-Labor</a>.</p>`,
+    cmpTechnicalBodyHtml: `<p class="text-sm text-gray-700 m-0">Neben ${STATIC_RULES_FMT} statischen DNR-Regeln (inklusive ${TRACKER_PARAMS}-Parameter URL-Stripper) stehen 100 dynamische OTA-Regeln bereit. Besuchen Sie den <a href="/de" class="text-emerald-700 font-semibold underline">Deutsch (/de) Hub</a> oder das <a href="/tools/test-lab" class="text-emerald-700 font-semibold underline">Test-Labor</a>.</p>`,
     faqs: [
       {
         q: 'Warum friert das Scrollen bei einfachen CSS-Regeln ein?',
@@ -494,7 +494,7 @@ fs.writeFileSync(
     badge: `SWEEPR Deepblock v${VERSION} · Moteur Manifest V3 pour la France`,
     h1: 'Bloquez les pubs et refusez les bandeaux cookies Didomi automatiquement',
     lead: `Les éditeurs français s’appuient massivement sur les bandeaux Didomi et Quantcast ainsi que sur des enchères publicitaires multipartenaires. ${PRODUCT_FACTS.name} v${VERSION} automatise le refus conforme à l’Article 82 de la CNIL, applique ${STATIC_RULES_FMT} règles statiques C++ et protège jusqu’à ${PRODUCT_FACTS.devicesIncluded} appareils.`,
-    guideLink: '/test-lab',
+    guideLink: '/tools/test-lab',
     guideLabel: 'Lancer le Test Lab →',
     ctaInstall: 'Installer gratuitement',
     ctaPro: 'Débloquer Deepblock Pro',
@@ -534,7 +534,7 @@ fs.writeFileSync(
       },
       {
         q: 'SWEEPR Deepblock fonctionne-t-il avec Chrome Manifest V3 sur YouTube ?',
-        a: `Oui. Le moteur associe ${STATIC_RULES_FMT} règles C++ statiques à 100 règles dynamiques OTA et au nettoyage cosmétique du lecteur. Testez votre navigateur dans le <a href="/test-lab" class="text-emerald-700 underline font-semibold">Live Test Lab</a>.`
+        a: `Oui. Le moteur associe ${STATIC_RULES_FMT} règles C++ statiques à 100 règles dynamiques OTA et au nettoyage cosmétique du lecteur. Testez votre navigateur dans le <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Test Lab</a>.`
       },
       {
         q: 'Combien d’appareils couvre une licence Pro et fonctionne-t-elle sur Firefox Android ?',
@@ -607,7 +607,7 @@ fs.writeFileSync(
     badge: `SWEEPR Deepblock v${VERSION} · Motor Manifest V3 para España y LATAM`,
     h1: 'Bloquea anuncios y rechaza banners de cookies sin congelar el scroll',
     lead: `Los portales de noticias y medios digitales cargan múltiples subastas publicitarias y avisos TCF v2.2 (Didomi, OneTrust, Sourcepoint y Quantcast). ${PRODUCT_FACTS.name} v${VERSION} automatiza el rechazo no esencial conforme a los criterios de la AEPD, aplica ${STATIC_RULES_FMT} reglas estáticas C++ y protege hasta ${PRODUCT_FACTS.devicesIncluded} dispositivos.`,
-    guideLink: '/test-lab',
+    guideLink: '/tools/test-lab',
     guideLabel: 'Ejecutar Test Lab →',
     ctaInstall: 'Instalar gratis',
     ctaPro: 'Activar Deepblock Pro',
@@ -638,7 +638,7 @@ fs.writeFileSync(
     cmpTechnicalTitle: 'Compatibilidad AEPD & TCF v2.2 en España',
     cmpTechnicalBodyHtml: `<div class="space-y-3 text-sm text-gray-700 leading-relaxed">
       <p class="m-0">SWEEPR Deepblock v${escapeHtml(VERSION)} detecta contenedores OneTrust (<code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">#onetrust-consent-sdk</code>), Didomi (<code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">#didomi-host</code>), Sourcepoint (<code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">.sp-message-open</code>) y Quantcast (<code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">.qc-cmp2-container</code>), ejecuta el rechazo no esencial y limpia las clases que bloquean el desplazamiento.</p>
-      <p class="m-0">Evalúa el impacto de subastas publicitarias en la memoria de tu navegador con la <a href="/tools/browser-ram-calculator" class="text-emerald-700 font-semibold underline">Calculadora de RAM</a> o ejecuta pruebas reales en el <a href="/test-lab" class="text-emerald-700 font-semibold underline">Test Lab</a>.</p>
+      <p class="m-0">Evalúa el impacto de subastas publicitarias en la memoria de tu navegador con la <a href="/tools/browser-ram-calculator" class="text-emerald-700 font-semibold underline">Calculadora de RAM</a> o ejecuta pruebas reales en el <a href="/tools/test-lab" class="text-emerald-700 font-semibold underline">Test Lab</a>.</p>
     </div>`,
     faqs: [
       {
@@ -647,7 +647,7 @@ fs.writeFileSync(
       },
       {
         q: '¿Funciona en Google Chrome con Manifest V3 en YouTube?',
-        a: `Sí. El motor combina ${STATIC_RULES_FMT} reglas nativas <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code> en C++ con 100 reglas OTA y limpieza cosmética. Puedes comprobar tu navegador en el <a href="/test-lab" class="text-emerald-700 underline font-semibold">Test Lab</a>.`
+        a: `Sí. El motor combina ${STATIC_RULES_FMT} reglas nativas <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code> en C++ con 100 reglas OTA y limpieza cosmética. Puedes comprobar tu navegador en el <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Test Lab</a>.`
       },
       {
         q: '¿Cuántos dispositivos incluye una licencia y sirve para Android?',

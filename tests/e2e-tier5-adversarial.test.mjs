@@ -625,34 +625,29 @@ describe('T5-03: Interactive UI components work cleanly in headless Chrome', { c
     }
   });
 
-  test('T5-03.2 /pricing plan & FAQ controls respond and update #tableProCtaBtn href with 0 JS exceptions', async () => {
+  test('T5-03.2 /pricing unfolded FAQ & selectComparePlan update #tableProCtaBtn href with 0 JS exceptions', async () => {
     const page = await browser.newPage();
     try {
       await page.setViewport({ width: 1280, height: 800, deviceScaleFactor: 1, mobile: false });
       const audit = await page.navigateAndAudit(`${server.baseUrl}/pricing`, server.baseUrl);
       assert.equal(audit.consoleErrors.length, 0);
       const stats = await page.evaluate(`(() => {
-        const details = Array.from(document.querySelectorAll('details'));
-        details.slice(0, 3).forEach(d => { d.open = !d.open; });
+        const faqHeadings = document.querySelectorAll('#faq h3').length;
+        const detailsCount = document.querySelectorAll('details').length;
+        const divOnclickCount = document.querySelectorAll('div[onclick]').length;
         const cta = document.getElementById('tableProCtaBtn');
         const hrefs = {};
-        for (const [id, planKey] of [
-          ['compareCardSixMonth', 'six_month'],
-          ['compareCardMonthly', 'monthly'],
-          ['compareCardAnnual', 'annual']
-        ]) {
-          const el = document.getElementById(id);
-          if (el) el.click();
-          hrefs[planKey] = cta ? cta.getAttribute('href') : null;
-        }
         if (typeof window.selectComparePlan === 'function') {
-          window.selectComparePlan('suite_annual');
-          hrefs.suite_annual = cta ? cta.getAttribute('href') : null;
-          window.selectComparePlan('annual');
+          for (const planKey of ['six_month', 'monthly', 'suite_annual', 'annual']) {
+            window.selectComparePlan(planKey);
+            hrefs[planKey] = cta ? cta.getAttribute('href') : null;
+          }
         }
-        return { detailsCount: details.length, hrefs };
+        return { faqHeadings, detailsCount, divOnclickCount, hrefs };
       })()`);
-      assert.ok(stats.detailsCount >= 1, 'Expected interactive FAQ details elements on /pricing');
+      assert.ok(stats.faqHeadings >= 4, 'Expected unfolded FAQ cards on /pricing');
+      assert.equal(stats.detailsCount, 0, '/pricing must unfold all FAQ <details>');
+      assert.equal(stats.divOnclickCount, 0, '/pricing must have 0 <div onclick>');
       assert.equal(stats.hrefs.six_month, '/order?plan=six_month');
       assert.equal(stats.hrefs.monthly, '/order?plan=monthly');
       assert.equal(stats.hrefs.annual, '/order?plan=annual');
@@ -663,7 +658,7 @@ describe('T5-03: Interactive UI components work cleanly in headless Chrome', { c
     }
   });
 
-  test('T5-03.3 / desktop nav dropdowns + hero before/after slider and mobile drawer work cleanly', async () => {
+  test('T5-03.3 / desktop nav dropdowns + #interactiveDemo and mobile drawer work cleanly', async () => {
     const desk = await browser.newPage();
     try {
       await desk.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
@@ -689,28 +684,24 @@ describe('T5-03: Interactive UI components work cleanly in headless Chrome', { c
         await new Promise(r => setTimeout(r, 50));
         const langClosed = langMenu.classList.contains('hidden');
 
-        const range = document.getElementById('heroCompareRange');
-        const clip = document.getElementById('heroBeforeClip');
-        const handle = document.getElementById('heroSliderHandle');
-        range.value = '80';
-        range.dispatchEvent(new Event('input', { bubbles: true }));
-        const clipAfterRange = clip.style.clipPath;
-        const handleAfterRange = handle.style.left;
+        const stepBtns = Array.from(document.querySelectorAll('#interactiveDemo .demo-step-btn'));
+        const counter = document.getElementById('demoStepCounter');
+        const stageImg = document.getElementById('demoStageImg');
+        const src1 = stageImg ? stageImg.getAttribute('src') : '';
+        if (stepBtns[3]) stepBtns[3].click();
+        await new Promise(r => setTimeout(r, 30));
+        const counter4 = counter ? counter.textContent.trim() : '';
+        const src4 = stageImg ? stageImg.getAttribute('src') : '';
 
-        const stage = document.getElementById('heroSliderStage');
-        const sr = stage.getBoundingClientRect();
-        stage.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true, clientX: sr.left + sr.width * 0.2, clientY: sr.top + sr.height * 0.5 }));
-        stage.dispatchEvent(new PointerEvent('pointerup', { bubbles: true, clientX: sr.left + sr.width * 0.2, clientY: sr.top + sr.height * 0.5 }));
         return {
           navOpen,
           navInViewport: navRect.left >= 0 && navRect.right <= window.innerWidth,
           navClosed,
           langOpen,
           langClosed,
-          clipAfterRange,
-          handleAfterRange,
-          clipAfterDrag: clip.style.clipPath,
-          handleAfterDrag: handle.style.left
+          stepCount: stepBtns.length,
+          counter4,
+          srcChanged: src4 !== src1
         };
       })()`);
       assert.equal(res.navOpen, true);
@@ -718,9 +709,9 @@ describe('T5-03: Interactive UI components work cleanly in headless Chrome', { c
       assert.equal(res.navClosed, true);
       assert.equal(res.langOpen, true);
       assert.equal(res.langClosed, true);
-      assert.match(res.clipAfterRange, /20%/);
-      assert.equal(res.handleAfterRange, '80%');
-      assert.notEqual(res.clipAfterDrag, res.clipAfterRange);
+      assert.equal(res.stepCount, 6);
+      assert.equal(res.counter4, 'Step 4 of 6');
+      assert.equal(res.srcChanged, true);
     } finally {
       await desk.close();
     }
@@ -999,7 +990,7 @@ describe('T5-06: CSS utility completeness and clean unverified-claim checks', { 
     for (const extra of [
       'website/login.html',
       'website/order.html',
-      'website/test-lab.html',
+      'website/tools/test-lab.html',
       'website/llms.txt',
       'website/llms-full.txt',
       'dist/chatgpt-search-ads-stage3-export.csv',
@@ -1035,7 +1026,7 @@ describe('T5-06: CSS utility completeness and clean unverified-claim checks', { 
       path.join(WEBSITE_DIR, 'nav.js'),
       path.join(WEBSITE_DIR, 'order.html'),
       path.join(WEBSITE_DIR, 'login.html'),
-      path.join(WEBSITE_DIR, 'test-lab.html')
+      path.join(WEBSITE_DIR, 'tools', 'test-lab.html')
     ];
     const cssEsc = (c) => '.' + c.replace(/([^a-zA-Z0-9_-])/g, '\\$1');
     const twUtilRe = /^(?:(?:sm|md|lg|xl|hover|focus|focus-visible|disabled|group-hover|group-open):)*(?:!|-)?(?:bg|text|border|px|py|pt|pr|pb|pl|p|mx|my|mt|mr|mb|ml|m|w|h|min-h|min-w|max-w|max-h|grid-cols|col-span|gap|space-y|divide|rounded|shadow|font|leading|tracking|z|opacity|backdrop-blur)-/;

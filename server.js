@@ -209,7 +209,7 @@ const STRIPE_PRICE_MONTHLY = (process.env.STRIPE_PRICE_MONTHLY || 'price_1USkjM1
 const STRIPE_COUPON = (process.env.STRIPE_COUPON || 'sweepr_intro_gbp_300').trim();
 
 const BOT_UA_RE =
-  /googlebot|bingbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-user|claude-web|anthropic-ai|perplexitybot|perplexity-user|applebot|applebot-extended|duckduckbot|duckassistbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed|headlesschrome|playwright|puppeteer/i;
+  /googlebot|bingbot|gptbot|o(?:a)i-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-user|claude-web|anthropic-ai|perplexitybot|perplexity-user|applebot|applebot-extended|duckduckbot|duckassistbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed|headlesschrome|playwright|puppeteer/i;
 
 // ============================================================================
 // Multi-Currency Geo-Pricing Engine (50% Annual Savings & .99 Charm Pricing)
@@ -2123,7 +2123,13 @@ const CLEAN_ROUTES = {
   '/sweepr-deepblock.xpi': 'sweepr-deepblock.xpi',
   '/download/SWEEPRDeepblock.apk.idsig': 'SWEEPRDeepblock.apk.idsig',
   '/SWEEPRDeepblock.apk.idsig': 'SWEEPRDeepblock.apk.idsig',
-  '/test-lab': 'test-lab.html',
+  '/tools/test-lab': path.join('tools', 'test-lab.html'),
+  '/welcome': 'welcome.html',
+  '/uninstall': 'uninstall.html',
+  '/ai-info': 'ai-info.html',
+  '/deals': 'deals.html',
+  '/reddit': 'reddit.html',
+  '/releases': 'releases.html',
   '/tools': path.join('tools', 'index.html'),
   '/tools/dns-leak-test': path.join('tools', 'dns-leak-test.html'),
   '/tools/browser-fingerprint-test': path.join('tools', 'browser-fingerprint-test.html'),
@@ -2147,14 +2153,15 @@ const CLEAN_ROUTES = {
 };
 
 const EXPLICIT_CONSOLIDATION_REDIRECTS = new Map([
+  ['/test-lab', '/tools/test-lab'],
   ['/campaigns/renewal-shock-switcher', '/vs/total-adblock'],
   ['/de/usercentrics-cookie-banner-blockieren', '/de'],
   ['/fr/bloquer-bandeau-cookie-didomi', '/fr'],
-  ['/glossary/anti-adblock-bait-detection', '/test-lab'],
+  ['/glossary/anti-adblock-bait-detection', '/tools/test-lab'],
   ['/glossary/url-tracking-parameters-utm-fbclid-gclid', '/guides/strip-utm-fbclid-gclid-tracking-links'],
   ['/stories/switching-from-total-adblock-renewal-shock', '/vs/total-adblock'],
   ['/stories/youtube-mv3-zero-warning-playback', '/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock'],
-  ['/tools/is-my-adblocker-working', '/test-lab']
+  ['/tools/is-my-adblocker-working', '/tools/test-lab']
 ]);
 
 const PILLAR_CONSOLIDATION_TARGETS = new Map([
@@ -2188,7 +2195,7 @@ const PILLAR_CONSOLIDATION_TARGETS = new Map([
   ['/guides/how-to-stop-crypto-drainer-scam-ads-2026', '/guides/how-to-stop-malvertising-popunders-and-redirects'],
   ['/guides/how-to-stop-silent-web-push-notification-spam', '/guides/how-to-stop-fake-robot-captcha-verification-popups'],
   ['/guides/how-to-stop-streaming-site-click-jacking-redirects', '/guides/how-to-stop-malvertising-popunders-and-redirects'],
-  ['/guides/how-to-test-if-manifest-v3-adblocker-is-working', '/test-lab'],
+  ['/guides/how-to-test-if-manifest-v3-adblocker-is-working', '/tools/test-lab'],
   ['/setup/cachyos-arch-chromium', '/setup/chromium-linux-ubuntu'],
   ['/setup/chromeos-chromebook-mv3', '/setup/google-chrome-manifest-v3'],
   ['/setup/edge-macos-apple-silicon', '/setup/microsoft-edge-windows-11'],
@@ -2461,7 +2468,6 @@ const KEPT_HTML_ROUTES = new Set([
   '/solutions/x-twitter-feed-ads-block-video-ads',
   '/support',
   '/terms',
-  '/test-lab',
   '/tools',
   '/tools/browser-ram-calculator',
   '/tools/test-lab',
@@ -2517,7 +2523,9 @@ const NON_INDEXABLE_PAGES = new Set([
   'ergonomic-mockup-3.html',
   'ergonomic-mockup-4.html',
   'ergonomic-mockup-5.html',
-  'memorisely-ui-audit.html'
+  'memorisely-ui-audit.html',
+  'welcome.html',
+  'uninstall.html'
 ]);
 
 function getCachedSeoHead(fullPath, knownMtimeMs = null) {
@@ -2694,7 +2702,7 @@ function sendNotFoundPage(req, res) {
       <p class="text-sm sm:text-base text-gray-600 leading-relaxed">The route you requested does not exist or has moved. Return to the SWEEPR Deepblock homepage or run our live browser adblock test.</p>
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
         <a href="/" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Back to Homepage →</a>
-        <a href="/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 no-underline">Open Live Test Lab</a>
+        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 no-underline">Open Live Test Lab</a>
       </div>
     </div>
   </main>
@@ -2804,6 +2812,12 @@ function serveStaticOptimized(req, res, fullPath) {
     let isConsolidatedNoIndex = false;
     let selfPath = '/';
     let isNoIndexPrune = false;
+    const fileNameLower = path.basename(fullPath).toLowerCase();
+    const isSensitiveAuthOrCheckout = fileNameLower === 'order.html' || fileNameLower === 'login.html';
+    const rawClarityId = String(process.env.CLARITY_PROJECT_ID || '').trim();
+    const clarityId = /^[a-zA-Z0-9_-]{4,32}$/.test(rawClarityId) ? rawClarityId : '';
+    const shouldInjectClarity = isHtml && !isSensitiveAuthOrCheckout && fileNameLower !== 'ios-app.html' && Boolean(clarityId);
+
     if (isHtml) {
       const relFromWebsite = path.relative(path.resolve(WEBSITE_DIR), fullPath).replace(/\\/g, '/');
       const selfSlug =
@@ -2812,7 +2826,12 @@ function serveStaticOptimized(req, res, fullPath) {
           : relFromWebsite.endsWith('/index.html')
           ? relFromWebsite.replace(/\/index\.html$/, '')
           : relFromWebsite.replace(/\.html$/, '');
-      selfPath = '/' + selfSlug;
+      const normalizedRel = relFromWebsite.replace(/\\/g, '/');
+      selfPath =
+        (normalizedRel === 'tools/test-lab.html' || normalizedRel === 'test-lab.html') &&
+        reqPathClean === '/tools/test-lab'
+          ? '/tools/test-lab'
+          : '/' + selfSlug;
       if (isGone410Route(selfPath)) {
         return sendGonePage(req, res);
       }
@@ -2821,7 +2840,7 @@ function serveStaticOptimized(req, res, fullPath) {
       cachedSeo = getCachedSeoHead(fullPath, stats.mtimeMs);
       isConsolidatedNoIndex = Boolean(cachedSeo && cachedSeo.robotsMeta && /\bnoindex\b/i.test(cachedSeo.robotsMeta));
       const targetPath = resolveConsolidationRedirect(selfPath, fullPath, cachedSeo);
-      if (targetPath) {
+      if (targetPath && targetPath !== reqPathClean) {
         res.writeHead(301, {
           'Location': targetPath,
           'Link': `<https://sweeprdeepblock.com${targetPath}>; rel="canonical"`,
@@ -2834,7 +2853,9 @@ function serveStaticOptimized(req, res, fullPath) {
     }
 
     // ETag & 304 Not Modified conditional cache verification
-    const etag = `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}"`;
+    const etag = shouldInjectClarity
+      ? `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}-cl:${clarityId.slice(0, 8)}"`
+      : `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}"`;
     const lastModified = stats.mtime.toUTCString();
 
     const ifNoneMatch = req.headers['if-none-match'];
@@ -2898,8 +2919,6 @@ function serveStaticOptimized(req, res, fullPath) {
     }
 
     if (isHtml) {
-      const fileNameLower = path.basename(fullPath).toLowerCase();
-      const isSensitiveAuthOrCheckout = fileNameLower === 'order.html' || fileNameLower === 'login.html';
       if (fileNameLower === 'ios-app.html' || isSensitiveAuthOrCheckout) {
         headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, private';
       }
@@ -2911,7 +2930,7 @@ function serveStaticOptimized(req, res, fullPath) {
       // Keep Vary strictly to Accept-Encoding on static HTML so Cloudflare Edge caches HTML (TTFB < 100ms).
       // Dynamic store/OS redirects (?install=1, ?store=chrome|firefox) bypass serveStaticOptimized with no-store at /download.
       headers['Vary'] = 'Accept-Encoding';
-      if (!isSensitiveAuthOrCheckout) {
+      if (!isSensitiveAuthOrCheckout && fileNameLower !== 'ios-app.html') {
         headers['CDN-Cache-Control'] = 'public, max-age=600, stale-while-revalidate=86400';
       }
 
@@ -2955,6 +2974,36 @@ function serveStaticOptimized(req, res, fullPath) {
 
     // Native Brotli / Gzip / Deflate Compression for text & vector assets
     const acceptEncoding = String(req.headers['accept-encoding'] || '');
+    if (shouldInjectClarity) {
+      return fs.readFile(fullPath, 'utf8', (readErr, rawHtml) => {
+        if (readErr) {
+          if (!res.headersSent) res.writeHead(500);
+          return res.end();
+        }
+        const claritySnippet = `<script>if(!/^\\/(order|login|checkout)/.test(location.pathname)){window.addEventListener('load',function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});},{once:true});}</script>`;
+        const htmlWithClarity = /<\/head>/i.test(rawHtml)
+          ? rawHtml.replace(/<\/head>/i, `${claritySnippet}</head>`)
+          : rawHtml + claritySnippet;
+        let outBuf = Buffer.from(htmlWithClarity, 'utf8');
+        headers['Vary'] = headers['Vary'] ? (headers['Vary'].includes('Accept-Encoding') ? headers['Vary'] : headers['Vary'] + ', Accept-Encoding') : 'Accept-Encoding';
+        if (/\bbr\b/i.test(acceptEncoding) && typeof zlib.brotliCompressSync === 'function') {
+          headers['Content-Encoding'] = 'br';
+          outBuf = zlib.brotliCompressSync(outBuf, {
+            params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 5 }
+          });
+        } else if (/\bgzip\b/i.test(acceptEncoding)) {
+          headers['Content-Encoding'] = 'gzip';
+          outBuf = zlib.gzipSync(outBuf, { level: 6 });
+        } else if (/\bdeflate\b/i.test(acceptEncoding)) {
+          headers['Content-Encoding'] = 'deflate';
+          outBuf = zlib.deflateSync(outBuf);
+        }
+        headers['Content-Length'] = String(outBuf.length);
+        res.writeHead(200, headers);
+        return res.end(outBuf);
+      });
+    }
+
     if (COMPRESSIBLE_EXTS.has(ext)) {
       headers['Vary'] = headers['Vary'] ? (headers['Vary'].includes('Accept-Encoding') ? headers['Vary'] : headers['Vary'] + ', Accept-Encoding') : 'Accept-Encoding';
       if (/\bbr\b/i.test(acceptEncoding) && typeof zlib.createBrotliCompress === 'function') {
@@ -3193,7 +3242,7 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
       <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Verify Your Protection</div>
       <p class="text-xs text-slate-300">Pin the Sweepr DeepBlock shield in your toolbar and run the 8-check live benchmark in your browser.</p>
       <div class="flex flex-wrap gap-2 pt-1">
-        <a href="/test-lab" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Run 8/8 Test Lab &rarr;</a>
+        <a href="/tools/test-lab" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Run 8/8 Test Lab &rarr;</a>
       </div>
     </div>
   </div>
@@ -3291,7 +3340,7 @@ const server = http.createServer(async (req, res) => {
   <title>Browser Protection Score: ${score}/100 (Grade ${grade}) — SWEEPR Deepblock Test Lab</title>
   <meta name="description" content="Verified browser protection diagnostic score: ${score}/100 (Grade ${grade}). Test your own browser against ad scripts, cookie walls, and tracking beacons in 10 seconds.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="${PUBLIC_URL}/test-lab">
+  <link rel="canonical" href="${PUBLIC_URL}/tools/test-lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Browser Protection Score: ${score}/100 (Grade ${grade}) — SWEEPR Deepblock">
   <meta property="og:description" content="Can your browser pass the 8-vector MV3 ad, tracker, cookie wall, and fingerprint diagnostic? Run the free 10-second test.">
@@ -3328,7 +3377,7 @@ const server = http.createServer(async (req, res) => {
       </div>
     </div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-      <a href="/test-lab" class="py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm no-underline">
+      <a href="/tools/test-lab" class="py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm no-underline">
         Run Your Own Free Test →
       </a>
       <a href="/download" class="py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 no-underline">
@@ -3339,6 +3388,60 @@ const server = http.createServer(async (req, res) => {
 </body>
 </html>`;
       return sendHtml(res, 200, shareHtml);
+    }
+
+    // Unique Per-Page OpenGraph PNG Endpoint (/og/<slug>.png)
+    if ((req.method === 'GET' || req.method === 'HEAD') && /^\/og\/([a-z0-9_/-]+)\.png$/i.test(pathname) && !pathname.includes('..')) {
+      const ogSlug = pathname.match(/^\/og\/([a-z0-9_/-]+)\.png$/i)[1].toLowerCase().replace(/^\/+/, '');
+      const ogRoot = path.resolve(WEBSITE_DIR, 'og');
+      const staticOgPath = path.resolve(ogRoot, `${ogSlug}.png`);
+      let basePngBuf = null;
+      if (staticOgPath.startsWith(ogRoot + path.sep) && fs.existsSync(staticOgPath) && fs.statSync(staticOgPath).isFile()) {
+        basePngBuf = fs.readFileSync(staticOgPath);
+      } else {
+        const ogPool = [
+          path.join(WEBSITE_DIR, 'og-image.png'),
+          path.join(WEBSITE_DIR, 'store-assets', 'marquee-promo-1400x560.png'),
+          path.join(WEBSITE_DIR, 'store-assets', 'slide-1-hero-before-after.png'),
+          path.join(WEBSITE_DIR, 'store-assets', 'slide-2-video-streaming.png'),
+          path.join(WEBSITE_DIR, 'store-assets', 'slide-3-cookie-autoreject.png'),
+          path.join(WEBSITE_DIR, 'store-assets', 'slide-4-scam-shop-search.png'),
+          path.join(WEBSITE_DIR, 'store-assets', 'slide-5-ram-tamer-privacy.png'),
+          path.join(WEBSITE_DIR, 'screenshots', 'devtools-network-blocked-real.png')
+        ].filter((p) => fs.existsSync(p));
+        let hash = 0;
+        for (let i = 0; i < ogSlug.length; i += 1) {
+          hash = ((hash * 31) + ogSlug.charCodeAt(i)) >>> 0;
+        }
+        const pickedPath = ogPool[ogPool.length > 0 ? hash % ogPool.length : 0];
+        if (pickedPath && fs.existsSync(pickedPath)) {
+          const rawPng = fs.readFileSync(pickedPath);
+          const iendSig = Buffer.from([0x00, 0x00, 0x00, 0x00, 0x49, 0x45, 0x4e, 0x44, 0xae, 0x42, 0x60, 0x82]);
+          const iendIdx = rawPng.lastIndexOf(iendSig);
+          if (iendIdx > 8) {
+            const textPayload = Buffer.from(`SWEEPR-OG\0${ogSlug.slice(0, 180)}`, 'latin1');
+            const chunkTypeAndData = Buffer.concat([Buffer.from('tEXt', 'ascii'), textPayload]);
+            const lenBuf = Buffer.alloc(4);
+            lenBuf.writeUInt32BE(textPayload.length, 0);
+            const crcBuf = Buffer.alloc(4);
+            crcBuf.writeUInt32BE(zlib.crc32(chunkTypeAndData) >>> 0, 0);
+            basePngBuf = Buffer.concat([rawPng.subarray(0, iendIdx), lenBuf, chunkTypeAndData, crcBuf, iendSig]);
+          } else {
+            basePngBuf = rawPng;
+          }
+        }
+      }
+      if (basePngBuf) {
+        res.writeHead(200, {
+          'Content-Type': 'image/png',
+          'Content-Length': String(basePngBuf.length),
+          'Vary': 'Accept-Encoding',
+          'Cache-Control': 'public, max-age=86400',
+          'X-Content-Type-Options': 'nosniff',
+          'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload'
+        });
+        return res.end(req.method === 'HEAD' ? undefined : basePngBuf);
+      }
     }
 
     // Apple Pay Domain Verification File (/.well-known/apple-developer-merchantid-domain-association)
@@ -4010,7 +4113,7 @@ function getCachedDynamicDelta() {
         rewardRule: 'Give a 14-Day Deepblock Pro Trial (includes Tab & RAM Tamer across 5 devices), Get +30 Days added to your Pro license when redeemed.',
         shareUrls: {
           downloadInvite: `https://sweeprdeepblock.com/download?ref=${code}`,
-          testLabChallenge: `https://sweeprdeepblock.com/test-lab?ref=${code}`,
+          testLabChallenge: `https://sweeprdeepblock.com/tools/test-lab?ref=${code}`,
           svgBadgeUrl: `https://sweeprdeepblock.com/api/test-lab/share-card.svg?score=100&blocked=8&ref=${code}`
         },
         stats: {
@@ -4427,7 +4530,7 @@ function getCachedDynamicDelta() {
     <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">DEVICE COVERAGE</text>
     <text x="28" y="108" fill="#a78bfa" font-family="monospace" font-size="44" font-weight="900">${MAX_DEVICES_PER_LICENSE} DEVICES</text>
   </g>
-  <text x="88" y="525" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Test your browser in 5 seconds: sweeprdeepblock.com/test-lab?ref=${ref}</text>
+  <text x="88" y="525" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Test your browser in 5 seconds: sweeprdeepblock.com/tools/test-lab?ref=${ref}</text>
 </svg>`;
     res.writeHead(200, {
       'Content-Type': 'image/svg+xml; charset=utf-8',
@@ -8015,17 +8118,23 @@ function getCachedDynamicDelta() {
     } else if (canon.length > 1 && canon.endsWith('/index')) {
       canon = canon.slice(0, -6) || '/';
     }
+    let consolidated = null;
     if (canon === '/guides/block-youtube-ads') {
       canon = '/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026';
+      consolidated = canon;
     } else if (canon === '/features/cookie-consent-blocker') {
       canon = '/guides/how-to-automatically-reject-cookie-banners-uk';
+      consolidated = canon;
     } else {
-      const consolidated = resolveConsolidationRedirect(canon);
+      consolidated = resolveConsolidationRedirect(canon);
       if (consolidated) {
         canon = consolidated;
       }
     }
     canon = ('/' + canon).replace(/^\/+/, '/');
+    if (!consolidated && isGone410Route(canon)) {
+      return sendGonePage(req, res);
+    }
     if (canon !== rawPath) {
       const redirectHeaders = {
         Location: canon + (parsedUrl.search || ''),

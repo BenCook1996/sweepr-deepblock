@@ -50,7 +50,7 @@ function parseLimitArg() {
 
 function auditPageSpeedBudgets() {
   const candidates = [];
-  for (const rootFile of ['index.html', 'pricing.html', 'download.html', 'benchmarks.html', 'test-lab.html']) {
+  for (const rootFile of ['index.html', 'pricing.html', 'download.html', 'benchmarks.html', 'tools/test-lab.html']) {
     const abs = path.join(WEBSITE_DIR, rootFile);
     if (fs.existsSync(abs)) candidates.push({ absPath: abs, relPath: rootFile });
   }

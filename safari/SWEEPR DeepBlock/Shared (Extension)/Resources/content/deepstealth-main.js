@@ -126,7 +126,8 @@
 
   // Common ad/tracker domain & path patterns used by anti-adblock probes
   const AD_PROBE_URL_REGEX =
-    /(googlesyndication\.com|doubleclick\.net|google-analytics\.com|googletagmanager\.com|imasdk\.googleapis\.com|adnxs\.com|adsrvr\.org|criteo\.(com|net)|rubiconproject\.com|pubmatic\.com|openx\.net|taboola\.com|outbrain\.com|amazon-adsystem\.com|moatads\.com|scorecardresearch\.com|quantserve\.com|ads-twitter\.com|connect\.facebook\.net\/.*\/fbevents|admiral\.com|getadmiral\.com|fundingchoicesmessages\.google\.com|pagefair\.com|applzr\.com|goadserver\.com|gsrv\.dev|aaaconnect\.info|onclckmn\.com|onclicka\.com|adsmediabox\.com|awmdelivery\.com|acquaintjokinglyscoring\.com|rmzsglng\.com|aivanta76\.com|bongacams2\.com|gotpd\.me|superwebhub\.cyou|fozekikikiminu\.com|janusaent\.com|growcdnssedge\.com|saawsedge\.com|doppiocdn\.com|sacdnssedge\.com|magsrv\.com|exoclick\.com|adtng\.com|dreamserve\.dev|velvetloom\.net|creepy-frame\.com|smartfloralab\.com|realxxx\.com|traffichunt\.com|camsoda\.ai|livemediahost\.com|statserv\.net|\/ads\/prebid-ads|s\.yimg\.com\/(aaq\/(vzm\/cs|prebid|f10d509c)|ss\/analytics|du\/)|opus\.analytics\.yahoo\.com|consent\.cmp\.oath\.com|pbs\.yahoo\.com|udc\.yahoo\.com|\/pagead\/gen_204|\/ads\.js(\?|$)|\/adframe\.js(\?|$)|\/adblock-detect|\/show_ads\.js|\/adsbygoogle\.js)/i;
+    /(googlesyndication\.com|doubleclick\.net|google-analytics\.com|googletagmanager\.com|imasdk\.googleapis\.com|adnxs\.com|adsrvr\.org|criteo\.(com|net)|rubiconproject\.com|pubmatic\.com|openx\.net|taboola\.com|outbrain\.com|amazon-adsystem\.com|moatads\.com|scorecardresearch\.com|quantserve\.com|ads-twitter\.com|connect\.facebook\.net\/.*\/fbevents|admiral\.com|getadmiral\.com|fundingchoicesmessages\.google\.com|pagefair\.com|applzr\.com|goadserver\.com|gsrv\.dev|aaaconnect\.info|onclckmn\.com|onclicka\.com|adsmediabox\.com|awmdelivery\.com|acquaintjokinglyscoring\.com|rmzsglng\.com|aivanta76\.com|bongacams2\.com|gotpd\.me|superwebhub\.cyou|fozekikikiminu\.com|janusaent\.com|growcdnssedge\.com|saawsedge\.com|doppiocdn\.com|sacdnssedge\.com|magsrv\.com|exoclick\.com|adtng\.com|dreamserve\.dev|velvetloom\.net|creepy-frame\.com|smartfloralab\.com|realxxx\.com|traffichunt\.com|camsoda\.ai|livemediahost\.com|statserv\.net|voluumtrk3\.com|trafficjunky\.(net|com)|doublepimp\.com|contentabc\.com|cfgr1\.com|afgr1\.com|\/ads\/prebid-ads|s\.yimg\.com\/(aaq\/(vzm\/cs|prebid|f10d509c)|ss\/analytics|du\/)|opus\.analytics\.yahoo\.com|consent\.cmp\.oath\.com|pbs\.yahoo\.com|udc\.yahoo\.com|\/pagead\/gen_204|\/ads\.js(\?|$)|\/adframe\.js(\?|$)|\/adblock-detect|\/show_ads\.js|\/adsbygoogle\.js)/i;
+  const AYLO_XA_AD_URL_REGEX = /\/_xa\/(ads_batch|ads|deep_preroll)(\?|&|$)/i;
 
   // ============================================================================
   // LAYER 1B: <script/img onerror> -> <script/img onload> Alchemist
@@ -656,6 +657,26 @@
   const PROBE_SURROGATE_JS =
     '/* deepstealth ok */\nwindow.googletag=window.googletag||{cmd:[],apiReady:true,pubadsReady:true};window.canRunAds=true;window.google_ad_status=1;window.taboola_view_id=1;window._taboola=window._taboola||[];\n';
 
+  function getSpoofedAyloJsonText(url) {
+    return /\/_xa\/ads(\?|&|$)/i.test(String(url || '')) ? '{"nopreroll":2147483647}' : '{}';
+  }
+
+  function createSpoofedAyloJsonResponse(url) {
+    const resp = new Response(getSpoofedAyloJsonText(url), {
+      status: 200,
+      statusText: 'OK',
+      headers: { 'Content-Type': 'application/json; charset=utf-8' }
+    });
+    try {
+      Object.defineProperty(resp, 'redirected', { value: false, configurable: true });
+      Object.defineProperty(resp, 'type', { value: 'basic', configurable: true });
+      if (url) {
+        Object.defineProperty(resp, 'url', { value: String(url), configurable: true });
+      }
+    } catch (e) {}
+    return resp;
+  }
+
   function createSpoofedProbeResponse(url) {
     const resp = new Response(PROBE_SURROGATE_JS, {
       status: 200,
@@ -676,6 +697,10 @@
   if (typeof origFetch === 'function') {
     const wrappedFetch = async function fetch(input, init) {
       const url = typeof input === 'string' ? input : input && input.url ? input.url : '';
+      if (isProEntitled() && AYLO_XA_AD_URL_REGEX.test(url)) {
+        notifyStealthBypass('aylo-xa-preroll-spoofed:' + url);
+        return createSpoofedAyloJsonResponse(url);
+      }
       if (isProEntitled() && AD_PROBE_URL_REGEX.test(url)) {
         notifyStealthBypass('fetch-probe-spoofed:' + url);
         return createSpoofedProbeResponse(url);
@@ -683,6 +708,10 @@
       try {
         return await origFetch.apply(this, arguments);
       } catch (err) {
+        if (isProEntitled() && AYLO_XA_AD_URL_REGEX.test(url)) {
+          notifyStealthBypass('aylo-xa-preroll-recovered:' + url);
+          return createSpoofedAyloJsonResponse(url);
+        }
         if (isProEntitled() && AD_PROBE_URL_REGEX.test(url)) {
           notifyStealthBypass('fetch-error-recovered:' + url);
           return createSpoofedProbeResponse(url);
@@ -705,22 +734,32 @@
   XMLHttpRequest.prototype.open = wrappedXhrOpen;
 
   const wrappedXhrSend = function send() {
-    if (isProEntitled() && this.__deepstealthUrl && AD_PROBE_URL_REGEX.test(this.__deepstealthUrl)) {
-      notifyStealthBypass('xhr-probe-spoofed:' + this.__deepstealthUrl);
-      const xhr = this;
-      setTimeout(() => {
-        try {
-          Object.defineProperty(xhr, 'readyState', { value: 4, configurable: true });
-          Object.defineProperty(xhr, 'status', { value: 200, configurable: true });
-          Object.defineProperty(xhr, 'statusText', { value: 'OK', configurable: true });
-          Object.defineProperty(xhr, 'responseText', { value: PROBE_SURROGATE_JS, configurable: true });
-          Object.defineProperty(xhr, 'response', { value: PROBE_SURROGATE_JS, configurable: true });
-          xhr.dispatchEvent(new Event('readystatechange'));
-          xhr.dispatchEvent(new ProgressEvent('load'));
-          xhr.dispatchEvent(new ProgressEvent('loadend'));
-        } catch (e) {}
-      }, 4);
-      return;
+    if (isProEntitled() && this.__deepstealthUrl) {
+      const url = this.__deepstealthUrl;
+      const isAyloXa = AYLO_XA_AD_URL_REGEX.test(url);
+      const isProbe = !isAyloXa && AD_PROBE_URL_REGEX.test(url);
+      if (isAyloXa || isProbe) {
+        notifyStealthBypass((isAyloXa ? 'aylo-xa-preroll-spoofed:' : 'xhr-probe-spoofed:') + url);
+        const xhr = this;
+        const payloadText = isAyloXa ? getSpoofedAyloJsonText(url) : PROBE_SURROGATE_JS;
+        setTimeout(() => {
+          try {
+            const respType = String(xhr.responseType || '');
+            const respVal = isAyloXa && respType === 'json' ? JSON.parse(payloadText) : payloadText;
+            Object.defineProperty(xhr, 'readyState', { value: 4, configurable: true });
+            Object.defineProperty(xhr, 'status', { value: 200, configurable: true });
+            Object.defineProperty(xhr, 'statusText', { value: 'OK', configurable: true });
+            Object.defineProperty(xhr, 'response', { value: respVal, configurable: true });
+            if (!respType || respType === 'text') {
+              Object.defineProperty(xhr, 'responseText', { value: payloadText, configurable: true });
+            }
+            xhr.dispatchEvent(new Event('readystatechange'));
+            xhr.dispatchEvent(new ProgressEvent('load'));
+            xhr.dispatchEvent(new ProgressEvent('loadend'));
+          } catch (e) {}
+        }, 4);
+        return;
+      }
     }
     return origXhrSend.apply(this, arguments);
   };
@@ -1689,9 +1728,94 @@
     });
   }
 
+  // Neutralize Aylo / YouPorn / Stiefmutter MGP Player in-player adRolls (pre-roll & post-roll),
+  // TrafficJunky first-party proxy preloaders (/ _xa/ads_batch), and PostRollWidget pause overlays (Pb_block)
+  function sanitizeMgpPlayerParams(params) {
+    if (!isProEntitled() || !params || typeof params !== 'object') return params;
+    try {
+      const target = Object.isFrozen(params) ? { ...params } : params;
+      if (Array.isArray(target.adRolls) && target.adRolls.length > 0) {
+        notifyStealthBypass('mgp-adrolls-stripped');
+      }
+      target.adRolls = [];
+      target.preroll = {};
+      delete target.vast;
+      delete target.vastUrl;
+      delete target.vastURL;
+      delete target.pauseroll;
+      delete target.pauseRoll;
+      delete target.postroll;
+      delete target.postRoll;
+      if (target.events && typeof target.events === 'object') {
+        const events = Object.isFrozen(target.events) ? { ...target.events } : target.events;
+        events['player.rolls.pause'] = noopFn;
+        events['player.rolls.post'] = noopFn;
+        events['adroll.started'] = noopFn;
+        target.events = events;
+      }
+      return target;
+    } catch (e) {}
+    return params;
+  }
+
+  const wrapMgpObject = (mgpObj) => {
+    if (!mgpObj || typeof mgpObj !== 'object') return mgpObj;
+    try {
+      const origCreatePlayer = mgpObj.createPlayer;
+      if (typeof origCreatePlayer === 'function' && !origCreatePlayer.__dsMgpWrapped) {
+        const wrappedCreatePlayer = function createPlayer(containerId, playerParams) {
+          let nextParams = playerParams;
+          try {
+            if (isProEntitled() && playerParams && typeof playerParams === 'object') {
+              nextParams = sanitizeMgpPlayerParams(playerParams);
+            }
+          } catch (e) {}
+          return origCreatePlayer.call(this, containerId, nextParams);
+        };
+        wrappedCreatePlayer.__dsMgpWrapped = true;
+        markNative(wrappedCreatePlayer, 'createPlayer');
+        mgpObj.createPlayer = wrappedCreatePlayer;
+      }
+    } catch (e) {}
+    return mgpObj;
+  };
+
+  let mgpStore = wrapMgpObject(window.MGP);
+  try {
+    Object.defineProperty(window, 'MGP', {
+      get: () => {
+        if (mgpStore && typeof mgpStore.createPlayer === 'function' && !mgpStore.createPlayer.__dsMgpWrapped) {
+          wrapMgpObject(mgpStore);
+        }
+        return mgpStore;
+      },
+      set: (val) => {
+        mgpStore = wrapMgpObject(val);
+      },
+      configurable: true
+    });
+  } catch (e) {}
+
+  safeDefine(
+    window,
+    'Pb_block',
+    Object.freeze({
+      isReady: false,
+      params: Object.freeze({ showBlock: false, isSeeking: false }),
+      initialize: noopFn,
+      openAdBlock: noopFn,
+      closeAdBlock: noopFn,
+      isSeekingFlag: noopFn
+    })
+  );
+  safeDefine(window, 'TJ_ADS_TAKEOVER', Object.freeze({ preloadAds: noopFn, getAd: noopFn }));
+  safeDefine(window, 'tjLoadEmbeddedAds', noopFn);
+  safeDefine(window, 'tjPreloadEmbeddedAds', noopFn);
+  safeDefine(window, 'tjPreloadAds', undefined);
+
   // Block popunders and ad-network URLs
   const POPUNDER_URL_REGEX =
-    /(\/zv3\/(b|url|cam)|\/link\/out\/|\/linkout\/livecams\/|\/player_right_ntv_|\/adx_iframe_|\/away\/(pop|tab)|\/ads\/prebid-ads|\/getape\/|\/prepop\.php|\/getadb\/|\/venor\.php|\/v1\/link\.php|\/splash\.php\?idzone=|\/api\/spots\/|\/api\/click\/|\/agent\.php\?spot=|\/loadeactrl\.go|\/vast\.go|\/click\.go|\/pop\.go|\/banner\.go|banner-iframe|advertiserName=|tsyndicate\.com|contentsserved\.com|exoclick\.com|exosrv\.com|realsrv\.com|magsrv\.com|pemsrv\.com|orbsrv\.com|trafficjunky\.(net|com)|juicyads\.com|jads\.co|clickadu\.com|clickaine\.com|\/lv\/esnk\/|hilltopads\.net|adspyglass\.com|plugrush\.com|adxpansion\.com|crakrevenue\.com|ero-advertising\.com|twinrdsyn\.com|twinrdengine\.com|adtng\.com|dreamserve\.dev|velvetloom\.net|creepy-frame\.com|smartfloralab\.com|realxxx\.com|traffichunt\.com|camsoda\.ai|livemediahost\.com|statserv\.net|etahub\.com|bngpt\.com|xlivrdr\.com|popads\.net|popcash\.net|propellerads\.com|cdn-fc\.com|meteorpomposity\.com|glutenmuttsensuous\.com|cupbearergrowllurch\.com|hollowgoal\.com|u5s5\.com|adplsr\.com|nomarax\.com|fh-wgt\.com|yomeno\.xyz|ahw2lok\.txxx\.com|zog\.link|iloptrex\.com|nereserv\.com|vidvas3\.com|tubecup\.net|fhgte\.com|faphouse4k\.com|tikbblove\.com|directsle\.com|g2fame\.com|rvmessage\.online|rvrpushserv\.com|yequka\.my|tophqcam\.com|doublepimp\.com|advnet\.xyz|hotadultcontent\.com|hotxxxcontent\.com|qoqh\.com|hqpornpro\.com|lxax\.com|koxk\.com|applzr\.com|goadserver\.com|gsrv\.dev|aaaconnect\.info|onclckmn\.com|onclicka\.com|adsmediabox\.com|awmdelivery\.com|acquaintjokinglyscoring\.com|rmzsglng\.com|aivanta76\.com|bongacams2?\.com|gotpd\.me|superwebhub\.cyou|fozekikikiminu\.com|janusaent\.com|growcdnssedge\.com|saawsedge\.com|doppiocdn\.com|landing\.brazzersnetwork\.com|sacdnssedge\.com|kol88\.freeporn8\.com|Y1l0oxvJ\.js|nvdst\.com\/adx_|_pnuvid\.js|p2p\.init\.js|jquery\.shows2\.min\.js|pagerrentablespotlight\.com|holaraphraus\.com|terschomonic\.com|enomotia\.com|janitorprecisiontrio\.com|earthspetti\.com|displayvertising\.com|jusgrmawfbaqu\.com|bspyoibtwrrc\.com|cemhlobja\.com|d3mzokty951c5w\.cloudfront\.net|magnific-popup\.min\.js|\/[a-z]url\.min\.css|adsco\.re|ey43\.com|ajscdn\.com|inppcdn\.com|tapioni\.com|boannre\.com|vstvstsa\.com|vstserv\.com|takedmca\.com|clladss\.com|enrtx\.com|nexttads\.com|innaxx\.com|cherrytv\.media|rtbsuperhub\.com|amazingcontent\.site|\/ipp\.js|\/ip-push\.js|\/vast-im\.js|\/asg_embed\.js|\/v2-banner\.js)/i;
+    /(\/zv3\/(b|url|cam)|\/link\/out\/|\/linkout\/livecams\/|\/_xa\/(ads|ads_batch|deep_preroll)|\/player_right_ntv_|\/adx_iframe_|\/away\/(pop|tab)|\/ads\/prebid-ads|\/getape\/|\/prepop\.php|\/getadb\/|\/venor\.php|\/v1\/link\.php|\/splash\.php\?idzone=|\/api\/spots\/|\/api\/click\/|\/agent\.php\?spot=|\/loadeactrl\.go|\/vast\.go|\/click\.go|\/pop\.go|\/banner\.go|banner-iframe|advertiserName=|tsyndicate\.com|contentsserved\.com|exoclick\.com|exosrv\.com|realsrv\.com|magsrv\.com|pemsrv\.com|orbsrv\.com|trafficjunky\.(net|com)|juicyads\.com|jads\.co|clickadu\.com|clickaine\.com|\/lv\/esnk\/|hilltopads\.net|adspyglass\.com|plugrush\.com|adxpansion\.com|crakrevenue\.com|ero-advertising\.com|twinrdsyn\.com|twinrdengine\.com|adtng\.com|dreamserve\.dev|velvetloom\.net|creepy-frame\.com|smartfloralab\.com|realxxx\.com|traffichunt\.com|camsoda\.ai|livemediahost\.com|statserv\.net|etahub\.com|bngpt\.com|xlivrdr\.com|popads\.net|popcash\.net|propellerads\.com|voluumtrk3\.com|contentabc\.com|cfgr1\.com|afgr1\.com|cdn-fc\.com|meteorpomposity\.com|glutenmuttsensuous\.com|cupbearergrowllurch\.com|hollowgoal\.com|u5s5\.com|adplsr\.com|nomarax\.com|fh-wgt\.com|yomeno\.xyz|ahw2lok\.txxx\.com|zog\.link|iloptrex\.com|nereserv\.com|vidvas3\.com|tubecup\.net|fhgte\.com|faphouse4k\.com|tikbblove\.com|directsle\.com|g2fame\.com|rvmessage\.online|rvrpushserv\.com|yequka\.my|tophqcam\.com|doublepimp\.com|advnet\.xyz|hotadultcontent\.com|hotxxxcontent\.com|qoqh\.com|hqpornpro\.com|lxax\.com|koxk\.com|applzr\.com|goadserver\.com|gsrv\.dev|aaaconnect\.info|onclckmn\.com|onclicka\.com|adsmediabox\.com|awmdelivery\.com|acquaintjokinglyscoring\.com|rmzsglng\.com|aivanta76\.com|bongacams2?\.com|gotpd\.me|superwebhub\.cyou|fozekikikiminu\.com|janusaent\.com|growcdnssedge\.com|saawsedge\.com|doppiocdn\.com|landing\.brazzersnetwork\.com|sacdnssedge\.com|kol88\.freeporn8\.com|Y1l0oxvJ\.js|nvdst\.com\/adx_|_pnuvid\.js|p2p\.init\.js|jquery\.shows2\.min\.js|pagerrentablespotlight\.com|holaraphraus\.com|terschomonic\.com|enomotia\.com|janitorprecisiontrio\.com|earthspetti\.com|displayvertising\.com|jusgrmawfbaqu\.com|bspyoibtwrrc\.com|cemhlobja\.com|d3mzokty951c5w\.cloudfront\.net|magnific-popup\.min\.js|\/[a-z]url\.min\.css|adsco\.re|ey43\.com|ajscdn\.com|inppcdn\.com|tapioni\.com|boannre\.com|vstvstsa\.com|vstserv\.com|takedmca\.com|clladss\.com|enrtx\.com|nexttads\.com|innaxx\.com|cherrytv\.media|rtbsuperhub\.com|amazingcontent\.site|\/ipp\.js|\/ip-push\.js|\/vast-im\.js|\/asg_embed\.js|\/v2-banner\.js)/i;
 
   const isEmbeddedPlayerFrame = () =>
     window !== window.top &&
@@ -1750,6 +1874,9 @@
         id === 'vast-ad-block-button' ||
         id === 'ag-agegate' ||
         id === 'rvt-element' ||
+        id === 'pb_template' ||
+        id === 'pb_block' ||
+        id === 'eudsa-banner-container-big' ||
         id === 'c_window_xEucqIjg' ||
         id === 'alink_overlay_EPXdyaUf' ||
         /^rvt-p2p/i.test(id) ||
@@ -1776,7 +1903,10 @@
             node.classList.contains('eroslider') ||
             node.classList.contains('ourdreamai-native') ||
             node.classList.contains('invideoBlock') ||
-            node.classList.contains('fluid_html_on_pause_container'))))
+            node.classList.contains('fluid_html_on_pause_container') ||
+            node.classList.contains('adRollContainer') ||
+            node.classList.contains('adRollEventCatcher') ||
+            node.classList.contains('eudsaWrapper'))))
     ) {
       return true;
     }
@@ -2029,7 +2159,7 @@
 
   // Capture-phase shield: prevent clicks on invisible video player ad overlays or /link/out/ popunder links
   const VIDEO_AD_OVERLAY_SELECTOR =
-    '.player-click-layer, .new-videoplayer-overlay, .video-extra-overlay, #invideo_wrapper, .vast-overlay, .video-end-overlay, #movieplayer-box-adv, #divExoLayerWrapper, a.blinker, li.media-item.no-popup, .player-adv-link, .player__promo, [class*="-asg-vast-overlay"], .asg-container, .asg-vpaid-overlay, a.top-bar-xx-style, a.bartab, .video-player .caption.bottom-right, a.video.vid-ad, .vid-ad, .eroslider, .odw, #vast-ad-block, #vast-ad-block-button, .invideoBlock, .fluid_html_on_pause_container, .fluid_html_on_pause:not(.fluid_initial_play_button_container), [id*="_ad_html_on_pause"], [data-cl-overlay], #c_window_xEucqIjg, #alink_overlay_EPXdyaUf, [alink="alink"]';
+    '.player-click-layer, .new-videoplayer-overlay, .video-extra-overlay, #invideo_wrapper, .vast-overlay, .video-end-overlay, #movieplayer-box-adv, #divExoLayerWrapper, a.blinker, li.media-item.no-popup, .player-adv-link, .player__promo, [class*="-asg-vast-overlay"], .asg-container, .asg-vpaid-overlay, a.top-bar-xx-style, a.bartab, .video-player .caption.bottom-right, a.video.vid-ad, .vid-ad, .eroslider, .odw, #vast-ad-block, #vast-ad-block-button, .invideoBlock, .fluid_html_on_pause_container, .fluid_html_on_pause:not(.fluid_initial_play_button_container), [id*="_ad_html_on_pause"], [data-cl-overlay], #c_window_xEucqIjg, #alink_overlay_EPXdyaUf, [alink="alink"], .adRollContainer, .adRollEventCatcher, .eudsaWrapper, #eudsa-banner-container-link, #pb_template, #pb_block';
 
   const blockOverlayClick = function (e) {
     if (!isProEntitled() || !e || !e.target || typeof e.target.closest !== 'function') return;

@@ -49,7 +49,7 @@ const SPACING = {
 const MAX_W = {
   xs: '20rem', sm: '24rem', md: '28rem', lg: '32rem', xl: '36rem',
   '2xl': '42rem', '3xl': '48rem', '4xl': '56rem', '5xl': '64rem',
-  '6xl': '72rem', '7xl': '80rem', full: '100%'
+  '6xl': '72rem', '7xl': '80rem', full: '100%', prose: '65ch'
 };
 
 const RADII = {
@@ -303,6 +303,7 @@ function compileUtility(rawUtil) {
   // Sizing & Positioning
   for (const [pfx, props] of [
     ['w-', ['width']], ['h-', ['height']],
+    ['min-w-', ['min-width']],
     ['min-h-', ['min-height']], ['max-h-', ['max-height']],
     ['top-', ['top']], ['bottom-', ['bottom']], ['left-', ['left']], ['right-', ['right']]
   ]) {
@@ -464,7 +465,7 @@ function scanTokens() {
     'border-l-4', 'border-emerald-500', 'bg-slate-900', 'rounded-xl', 'p-5', 'space-y-3',
     'text-sky-400', 'bg-red-500/20', 'text-red-300', 'border-red-500/40',
     'bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/30',
-    'bg-emerald-50', 'text-emerald-700', 'border-emerald-200', 'hidden', 'flex', 'block'
+    'bg-emerald-50', 'text-emerald-700', 'border-emerald-200', 'hidden', 'flex', 'block', 'max-w-prose'
   ]);
   function walk(d) {
     for (const e of fs.readdirSync(d, { withFileTypes: true })) {

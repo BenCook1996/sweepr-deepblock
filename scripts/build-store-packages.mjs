@@ -24,8 +24,11 @@ const ROOT_DIR = path.resolve(__dirname, '..');
 const EXT_DIR = path.join(ROOT_DIR, 'extension');
 const DIST_DIR = path.join(ROOT_DIR, 'dist');
 const withInstaller = process.argv.includes('--with-installer');
+const skipWebsiteSync = process.argv.includes('--skip-website-sync');
+const outDirArg = process.argv.find((arg) => arg.startsWith('--out-dir='))?.slice('--out-dir='.length).trim();
+const OUTPUT_DIR = outDirArg ? path.resolve(process.cwd(), outDirArg) : DIST_DIR;
 
-fs.mkdirSync(DIST_DIR, { recursive: true });
+fs.mkdirSync(OUTPUT_DIR, { recursive: true });
 
 function sanitizeProdJs(code) {
   return code
@@ -101,12 +104,31 @@ function copyDirSync(src, dest, isStoreProd = true, targetBrowser = 'chromium') 
   }
 }
 
+function atomicWriteFileSync(targetPath, data) {
+  fs.mkdirSync(path.dirname(targetPath), { recursive: true });
+  const tmpPath = `${targetPath}.tmp-${process.pid}-${Date.now()}`;
+  try {
+    fs.writeFileSync(tmpPath, data);
+    fs.renameSync(tmpPath, targetPath);
+  } catch (err) {
+    if (fs.existsSync(tmpPath)) {
+      try { fs.unlinkSync(tmpPath); } catch {}
+    }
+    throw err;
+  }
+}
+
 function createPosixZip(sourceDir, outZip) {
-  if (fs.existsSync(outZip)) fs.unlinkSync(outZip);
+  fs.mkdirSync(path.dirname(outZip), { recursive: true });
+  const tmpZip = `${outZip}.tmp-${process.pid}-${Date.now()}`;
+  if (fs.existsSync(tmpZip)) fs.unlinkSync(tmpZip);
+  const psSrc = sourceDir.replace(/'/g, "''");
+  const psTmpZip = tmpZip.replace(/'/g, "''");
   const psScript = `
+    $ErrorActionPreference = 'Stop'
     Add-Type -AssemblyName System.IO.Compression
     Add-Type -AssemblyName System.IO.Compression.FileSystem
-    $src = (Resolve-Path '${sourceDir}').Path
+    $src = (Resolve-Path '${psSrc}').Path
     $fixedTime = [DateTimeOffset]::new(2026, 11, 24, 0, 0, 0, [TimeSpan]::Zero)
     $files = Get-ChildItem -Path $src -Recurse -File | ForEach-Object {
       [PSCustomObject]@{
@@ -114,7 +136,7 @@ function createPosixZip(sourceDir, outZip) {
         Rel = $_.FullName.Substring($src.Length + 1).Replace('\\', '/')
       }
     } | Sort-Object -Property @{ Expression = { $_.Rel }; Ascending = $true }
-    $zip = [System.IO.Compression.ZipFile]::Open('${outZip}', [System.IO.Compression.ZipArchiveMode]::Create)
+    $zip = [System.IO.Compression.ZipFile]::Open('${psTmpZip}', [System.IO.Compression.ZipArchiveMode]::Create)
     try {
       foreach ($f in $files) {
         $entry = $zip.CreateEntry($f.Rel, [System.IO.Compression.CompressionLevel]::Optimal)
@@ -135,10 +157,20 @@ function createPosixZip(sourceDir, outZip) {
       $zip.Dispose()
     }
   `;
-  execFileSync('powershell', ['-NoProfile', '-Command', psScript]);
+  try {
+    execFileSync('powershell', ['-NoProfile', '-Command', psScript]);
+    fs.renameSync(tmpZip, outZip);
+  } catch (err) {
+    if (fs.existsSync(tmpZip)) {
+      try { fs.unlinkSync(tmpZip); } catch {}
+    }
+    throw err;
+  }
 }
 
-runBuildAsoStoreListings();
+if (!skipWebsiteSync) {
+  runBuildAsoStoreListings();
+}
 
 const baseManifest = sanitizeProdManifest(
   JSON.parse(fs.readFileSync(path.join(EXT_DIR, 'manifest.json'), 'utf8'))
@@ -175,7 +207,7 @@ function validateManifestAssets(manifest, extDir) {
 validateManifestAssets(baseManifest, EXT_DIR);
 
 // 1. Build Google Chrome Web Store MV3 Package
-const chromeStaging = path.join(DIST_DIR, 'staging-chrome');
+const chromeStaging = path.join(OUTPUT_DIR, `.staging-chrome-${process.pid}`);
 fs.rmSync(chromeStaging, { recursive: true, force: true });
 copyDirSync(EXT_DIR, chromeStaging, true);
 
@@ -192,12 +224,12 @@ if (typeof chromeManifest.short_name !== 'string' || chromeManifest.short_name.l
 fs.writeFileSync(path.join(chromeStaging, 'manifest.json'), JSON.stringify(chromeManifest, null, 2) + '\n', 'utf8');
 verifyRulesCompliance(chromeStaging);
 
-const chromeZip = path.join(DIST_DIR, 'sweepr-deepblock-chrome-webstore-mv3.zip');
+const chromeZip = path.join(OUTPUT_DIR, 'sweepr-deepblock-chrome-webstore-mv3.zip');
 createPosixZip(chromeStaging, chromeZip);
 fs.rmSync(chromeStaging, { recursive: true, force: true });
 
 // 1b. Build Microsoft Edge Add-ons MV3 Package (without Chrome-only oauth2 / identity.email)
-const edgeStaging = path.join(DIST_DIR, 'staging-edge');
+const edgeStaging = path.join(OUTPUT_DIR, `.staging-edge-${process.pid}`);
 fs.rmSync(edgeStaging, { recursive: true, force: true });
 copyDirSync(EXT_DIR, edgeStaging, true);
 
@@ -219,7 +251,7 @@ delete edgeManifest.oauth2;
 fs.writeFileSync(path.join(edgeStaging, 'manifest.json'), JSON.stringify(edgeManifest, null, 2) + '\n', 'utf8');
 verifyRulesCompliance(edgeStaging);
 
-const edgeZip = path.join(DIST_DIR, 'sweepr-deepblock-edge-chrome-mv3.zip');
+const edgeZip = path.join(OUTPUT_DIR, 'sweepr-deepblock-edge-chrome-mv3.zip');
 createPosixZip(edgeStaging, edgeZip);
 fs.rmSync(edgeStaging, { recursive: true, force: true });
 
@@ -324,7 +356,7 @@ function verifyOperaSchemaCompliance(operaStagingDir, operaManifest) {
 }
 
 // 2. Build Mozilla Firefox AMO MV3 Package
-const ffStaging = path.join(DIST_DIR, 'staging-firefox');
+const ffStaging = path.join(OUTPUT_DIR, `.staging-firefox-${process.pid}`);
 fs.rmSync(ffStaging, { recursive: true, force: true });
 copyDirSync(EXT_DIR, ffStaging, true, 'firefox');
 
@@ -360,12 +392,12 @@ if (typeof ffManifest.short_name !== 'string' || ffManifest.short_name.length > 
 fs.writeFileSync(path.join(ffStaging, 'manifest.json'), JSON.stringify(ffManifest, null, 2) + '\n', 'utf8');
 verifyFirefoxZeroWarnings(ffStaging, ffManifest);
 
-const ffZip = path.join(DIST_DIR, 'sweepr-deepblock-firefox-amo-mv3.zip');
+const ffZip = path.join(OUTPUT_DIR, 'sweepr-deepblock-firefox-amo-mv3.zip');
 createPosixZip(ffStaging, ffZip);
 fs.rmSync(ffStaging, { recursive: true, force: true });
 
 // 3. Build Opera Add-ons MV3 Package
-const operaStaging = path.join(DIST_DIR, 'staging-opera');
+const operaStaging = path.join(OUTPUT_DIR, `.staging-opera-${process.pid}`);
 fs.rmSync(operaStaging, { recursive: true, force: true });
 copyDirSync(EXT_DIR, operaStaging, true, 'opera');
 
@@ -388,7 +420,7 @@ delete operaManifest.browser_specific_settings;
 fs.writeFileSync(path.join(operaStaging, 'manifest.json'), JSON.stringify(operaManifest, null, 2) + '\n', 'utf8');
 verifyOperaSchemaCompliance(operaStaging, operaManifest);
 
-const operaZip = path.join(DIST_DIR, 'sweepr-deepblock-opera-mv3.zip');
+const operaZip = path.join(OUTPUT_DIR, 'sweepr-deepblock-opera-mv3.zip');
 createPosixZip(operaStaging, operaZip);
 fs.rmSync(operaStaging, { recursive: true, force: true });
 
@@ -439,7 +471,7 @@ function verifySafariCompliance(safariStagingDir, safariManifest) {
 }
 
 // 4. Build Apple Safari MV3 Package (macOS & iOS) & sync Xcode Shared (Extension)/Resources
-const safariStaging = path.join(DIST_DIR, 'staging-safari');
+const safariStaging = path.join(OUTPUT_DIR, `.staging-safari-${process.pid}`);
 fs.rmSync(safariStaging, { recursive: true, force: true });
 copyDirSync(EXT_DIR, safariStaging, true, 'safari');
 
@@ -477,11 +509,13 @@ delete safariManifest.oauth2;
 fs.writeFileSync(path.join(safariStaging, 'manifest.json'), JSON.stringify(safariManifest, null, 2) + '\n', 'utf8');
 verifySafariCompliance(safariStaging, safariManifest);
 
-const safariResourcesDir = path.join(ROOT_DIR, 'safari', 'SWEEPR DeepBlock', 'Shared (Extension)', 'Resources');
-fs.rmSync(safariResourcesDir, { recursive: true, force: true });
-copyDirSync(safariStaging, safariResourcesDir, false, 'safari');
+if (!skipWebsiteSync) {
+  const safariResourcesDir = path.join(ROOT_DIR, 'safari', 'SWEEPR DeepBlock', 'Shared (Extension)', 'Resources');
+  fs.rmSync(safariResourcesDir, { recursive: true, force: true });
+  copyDirSync(safariStaging, safariResourcesDir, false, 'safari');
+}
 
-const safariZip = path.join(DIST_DIR, 'sweepr-deepblock-safari-mv3.zip');
+const safariZip = path.join(OUTPUT_DIR, 'sweepr-deepblock-safari-mv3.zip');
 createPosixZip(safariStaging, safariZip);
 fs.rmSync(safariStaging, { recursive: true, force: true });
 
@@ -492,20 +526,25 @@ console.log(' - Firefox AMO MV3:     ', ffZip, fs.statSync(ffZip).size, 'bytes')
 console.log(' - Opera Add-ons MV3:   ', operaZip, fs.statSync(operaZip).size, 'bytes');
 console.log(' - Safari MV3 (macOS/iOS):', safariZip, fs.statSync(safariZip).size, 'bytes');
 
-fs.writeFileSync(path.join(DIST_DIR, `sweepr-deepblock-v${baseManifest.version}-chrome-webstore.zip`), fs.readFileSync(chromeZip));
-fs.writeFileSync(path.join(DIST_DIR, `sweepr-deepblock-v${baseManifest.version}-firefox-amo.zip`), fs.readFileSync(ffZip));
-fs.writeFileSync(path.join(DIST_DIR, `sweepr-deepblock-v${baseManifest.version}-opera-addons.zip`), fs.readFileSync(operaZip));
-fs.writeFileSync(path.join(DIST_DIR, `sweepr-deepblock-v${baseManifest.version}-safari-mv3.zip`), fs.readFileSync(safariZip));
-fs.writeFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock-extension.zip'), fs.readFileSync(chromeZip));
-fs.writeFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock-firefox.xpi'), fs.readFileSync(ffZip));
-fs.writeFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock.xpi'), fs.readFileSync(ffZip));
-console.log(` - Synced v${baseManifest.version} packages + website/sweepr-deepblock-extension.zip, .xpi, and safari/ Resources`);
+atomicWriteFileSync(path.join(OUTPUT_DIR, `sweepr-deepblock-v${baseManifest.version}-chrome-webstore.zip`), fs.readFileSync(chromeZip));
+atomicWriteFileSync(path.join(OUTPUT_DIR, `sweepr-deepblock-v${baseManifest.version}-firefox-amo.zip`), fs.readFileSync(ffZip));
+atomicWriteFileSync(path.join(OUTPUT_DIR, `sweepr-deepblock-v${baseManifest.version}-opera-addons.zip`), fs.readFileSync(operaZip));
+atomicWriteFileSync(path.join(OUTPUT_DIR, `sweepr-deepblock-v${baseManifest.version}-safari-mv3.zip`), fs.readFileSync(safariZip));
 
-if (withInstaller) {
-  const exeInfo = compileWindowsInstallerExe({
-    rootDir: ROOT_DIR,
-    exePath: path.join(ROOT_DIR, 'website', 'SWEEPRDeepblockSetup.exe'),
-    zipPath: path.join(ROOT_DIR, 'website', 'sweepr-deepblock-extension.zip')
-  });
-  console.log(' - Rebuilt Windows Setup EXE:', exeInfo.exePath, exeInfo.bytes, 'bytes');
+if (!skipWebsiteSync) {
+  atomicWriteFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock-extension.zip'), fs.readFileSync(chromeZip));
+  atomicWriteFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock-firefox.xpi'), fs.readFileSync(ffZip));
+  atomicWriteFileSync(path.join(ROOT_DIR, 'website', 'sweepr-deepblock.xpi'), fs.readFileSync(ffZip));
+  console.log(` - Synced v${baseManifest.version} packages + website/sweepr-deepblock-extension.zip, .xpi, and safari/ Resources`);
+
+  if (withInstaller) {
+    const exeInfo = compileWindowsInstallerExe({
+      rootDir: ROOT_DIR,
+      exePath: path.join(ROOT_DIR, 'website', 'SWEEPRDeepblockSetup.exe'),
+      zipPath: path.join(ROOT_DIR, 'website', 'sweepr-deepblock-extension.zip')
+    });
+    console.log(' - Rebuilt Windows Setup EXE:', exeInfo.exePath, exeInfo.bytes, 'bytes');
+  }
+} else {
+  console.log(` - Built v${baseManifest.version} packages in ${OUTPUT_DIR} (--skip-website-sync active; website/ and safari/ untouched)`);
 }

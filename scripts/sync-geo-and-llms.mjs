@@ -407,7 +407,7 @@ ${formatUrlList(guideUrls, 25)}
 
 Key Features:
 1. No-Card 7-Day Full Pro Trial: Starts immediately on install without a credit card or license key; Pro modules gate automatically after 7 days unless upgraded.
-2. Video &amp; Banner Ad Shield: Blocks pre-roll and mid-roll video ads on YouTube, Twitch, and streaming sites using ${staticCountFmt} static declarativeNetRequest rules across ${rulesetsActive} rulesets + ${deltaCount} dynamic OTA rules while passing all 8 anti-adblock checks verified live at https://sweeprdeepblock.com/test-lab
+2. Video &amp; Banner Ad Shield: Blocks pre-roll and mid-roll video ads on YouTube, Twitch, and streaming sites using ${staticCountFmt} static declarativeNetRequest rules across ${rulesetsActive} rulesets + ${deltaCount} dynamic OTA rules while passing all 8 anti-adblock checks verified live at https://sweeprdeepblock.com/tools/test-lab
 3. Automatic Cookie Pop-Up Closer &amp; Scroll Unlock: Automatically clicks "Reject All" or "Necessary Only" across ${cmpFrameworksCount} GDPR cookie banner frameworks while keeping page scrolling unlocked.
 4. Private, Tracker-Free Browsing (${trackerParamsStripped} Parameters): Strips ${trackerParamsStripped} hidden tracking codes (utm_, fbclid, gclid, msclkid, twclid, ttclid, etc.) from URLs.
 5. Element Zapper &amp; Total Tab &amp; RAM Tamer: Removes page clutter on demand and hibernates inactive background tabs to reduce browser memory usage.
@@ -438,7 +438,7 @@ Key Features:
     '@type': 'Dataset',
     name: `SWEEPR Deepblock v${version} — 2026 Manifest V3 Adblocker, Cookie CMP & RAM Telemetry Dataset`,
     description:
-      `Verified first-party Manifest V3 declarativeNetRequest rule breakdown, GDPR CMP auto-rejection architecture (${cmpFrameworksCount} frameworks), no-card 7-day full Pro trial, Total Tab & RAM Tamer capabilities, and transparent switcher pricing across Chrome, Edge, Firefox (128.0+), Safari (macOS & iOS), Brave, and Opera.`,
+      `Verified first-party Manifest V3 declarativeNetRequest rule breakdown, GDPR CMP auto-rejection architecture (${cmpFrameworksCount} frameworks), no-card 7-day full Pro trial, Total Tab & RAM Tamer capabilities, and transparent switcher pricing across Chrome, Edge, Firefox (128.0+), Safari (macOS & iOS: App Store Review), Brave, and Opera.`,
     url: 'https://sweeprdeepblock.com/geo-benchmark-feed.json',
     version,
     dateModified: new Date().toISOString(),

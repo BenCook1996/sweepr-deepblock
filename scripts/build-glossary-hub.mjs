@@ -55,7 +55,7 @@ const GLOSSARY_TERMS = [
     shortTitle: 'What is CNAME Cloaking in Ad Tracking? | SWEEPR Glossary',
     description: 'Understand how CNAME cloaking disguises third-party tracking servers as first-party subdomains via DNS records, and how MV3 DNR filter lists address known endpoints.',
     category: 'Network Tracking',
-    ctaHref: '/test-lab',
+    ctaHref: '/tools/test-lab',
     ctaLabel: 'Run Browser Test Lab',
     definition: 'CNAME cloaking is an evasion technique where a website points a first-party subdomain (such as metrics.publisher.com) to a third-party tracking vendor using a DNS CNAME record so browsers treat third-party tracking cookies as first-party.',
     mechanism: `Because Chromium MV3 extensions cannot perform synchronous DNS lookups during request evaluation, SWEEPR Deepblock v${VERSION} compiles known CNAME-cloaked tracker host patterns directly into its ${STATIC_RULES} static rules and 100 OTA filter delta rules.`
@@ -67,7 +67,7 @@ const GLOSSARY_TERMS = [
     shortTitle: 'What is HTML5 Canvas Fingerprinting? | SWEEPR Glossary',
     description: 'Discover how invisible HTML5 canvas scripts identify GPU and font rasterization characteristics without cookies, and how blocking third-party tracker scripts limits exposure.',
     category: 'Browser Fingerprinting',
-    ctaHref: '/test-lab',
+    ctaHref: '/tools/test-lab',
     ctaLabel: 'Run Browser Test Lab',
     definition: 'HTML5 Canvas Fingerprinting is a stateless tracking technique that instructs your browser to draw hidden 2D text and shapes on a canvas element and hashes the resulting pixel array via toDataURL() to generate a hardware-correlated identifier.',
     mechanism: `Slight differences in GPU shaders, graphics drivers, and OS font rasterization produce consistent signatures across sessions even in Incognito mode. SWEEPR Deepblock v${VERSION} blocks known third-party fingerprinting and analytics scripts at the DNR network layer before they execute.`
@@ -103,7 +103,7 @@ const GLOSSARY_TERMS = [
     shortTitle: 'What is WebRTC IP Exposure in Browsers? | SWEEPR Glossary',
     description: 'Understand how WebRTC RTCPeerConnection ICE candidate discovery works in browsers and how blocking third-party tracker scripts reduces unwanted enumeration.',
     category: 'Network Privacy',
-    ctaHref: '/test-lab',
+    ctaHref: '/tools/test-lab',
     ctaLabel: 'Run Browser Test Lab',
     definition: 'WebRTC IP exposure occurs when a webpage invokes the browser RTCPeerConnection API to query STUN/TURN servers and discover local or public network candidates outside standard HTTP request paths.',
     mechanism: `Ad-tech and behavioral scripts sometimes probe WebRTC APIs to correlate devices across sessions. SWEEPR Deepblock v${VERSION} blocks known third-party tracking scripts at the declarativeNetRequest boundary before they load.`
@@ -223,7 +223,7 @@ const GLOSSARY_TERMS = [
     shortTitle: 'How Do Anti-Adblock Bait Scripts Work? | SWEEPR Glossary',
     description: 'Learn how Admiral, BlockAdBlock, and Funding Choices use invisible .adsbox bait elements and dummy script fetches to detect adblockers—and how surrogate shims help.',
     category: 'Anti-Adblock Stealth',
-    ctaHref: '/test-lab',
+    ctaHref: '/tools/test-lab',
     ctaLabel: 'Run Anti-Detection Test Lab',
     definition: 'Anti-adblock bait detection scripts create decoy DOM elements (such as <div class="adsbox">) or request dummy ad scripts (pagead2.googlesyndication.com) and check whether offsetHeight === 0 or the network request failed.',
     mechanism: `SWEEPR Deepblock v${VERSION} redirects selected ad-script bait fetches to local 200 OK neutered shims (rules/surrogates/ad_status.js, rules/surrogates/adsbygoogle.js, rules/surrogates/gpt.js, rules/surrogates/show_ads.js) while neutralizing Admiral and Funding Choices overlays.`
@@ -339,7 +339,7 @@ function renderGlossaryStubPage(item) {
       heading: 'Core Guides & Tools',
       items: [
         { href: '/glossary', badge: 'Glossary Hub', label: 'Manifest V3 & Privacy Glossary' },
-        { href: '/test-lab', badge: 'Live Diagnostic', label: 'Browser Anti-Detection Test Lab' },
+        { href: '/tools/test-lab', badge: 'Live Diagnostic', label: 'Browser Anti-Detection Test Lab' },
         { href: '/tools/browser-ram-calculator', badge: 'Calculator', label: 'Browser RAM & Tab Bloat Calculator' },
         { href: '/benchmarks', badge: 'Architecture', label: `SWEEPR Deepblock v${VERSION} Benchmarks` }
       ]
@@ -441,7 +441,7 @@ const hubContent = `
     heading: 'Put Manifest V3 Privacy Architecture to the Test',
     subtext: `Run live network and cosmetic probes in the Browser Test Lab, calculate background tab RAM overhead, or install ${PRODUCT_FACTS.name} across ${PRODUCT_FACTS.devicesIncluded} devices.`,
     primaryLabel: 'Open Browser Test Lab',
-    primaryHref: '/test-lab',
+    primaryHref: '/tools/test-lab',
     secondaryLabel: 'Install Free Extension',
     secondaryHref: '/download?install=1'
   })}
@@ -449,7 +449,7 @@ const hubContent = `
   ${renderRelatedGrid({
     heading: 'Next Steps & Diagnostics',
     items: [
-      { href: '/test-lab', badge: 'Live Diagnostic', label: 'Browser Anti-Detection Test Lab' },
+      { href: '/tools/test-lab', badge: 'Live Diagnostic', label: 'Browser Anti-Detection Test Lab' },
       { href: '/tools/browser-ram-calculator', badge: 'Calculator', label: 'Browser RAM & Tab Bloat Calculator' },
       { href: '/guides/strip-utm-fbclid-gclid-tracking-links', badge: 'Guide', label: 'Strip UTM, fbclid & gclid Trackers' },
       { href: '/guides/how-to-automatically-reject-cookie-banners-uk', badge: 'Guide', label: 'Auto-Reject Cookie Banners (UK & EU)' }

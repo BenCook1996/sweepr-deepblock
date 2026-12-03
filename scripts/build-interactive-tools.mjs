@@ -3,9 +3,9 @@
  * SWEEPR Deepblock — Interactive Diagnostic Tools (`/tools` + 5 tool routes)
  *
  * Holographic Pearl Light Shell + M1 Decision Compliant:
- *  - `/tools` (`KEEP_REWRITE`): showcases active kept tools & diagnostics (`/tools/browser-ram-calculator`, `/test-lab`, `/benchmarks`, `/guides/strip-utm-fbclid-gclid-tracking-links`)
+ *  - `/tools` (`KEEP_REWRITE`): showcases active kept tools & diagnostics (`/tools/browser-ram-calculator`, `/tools/test-lab`, `/benchmarks`, `/guides/strip-utm-fbclid-gclid-tracking-links`)
  *  - `/tools/browser-ram-calculator` (`KEEP_REWRITE`): interactive Chromium RAM calculator + honest v1.4.0 methodology
- *  - `/tools/is-my-adblocker-working` (`CONSOLIDATE_301` -> `/test-lab`): `noindex, follow` + `/test-lab` canonical
+ *  - `/tools/is-my-adblocker-working` (`CONSOLIDATE_301` -> `/tools/test-lab`): `noindex, follow` + `/tools/test-lab` canonical
  *  - 3 pruned tools (`NOINDEX_PRUNE`): `noindex, nofollow` + self-canonical
  */
 
@@ -37,7 +37,7 @@ const STATIC_RULES = PRODUCT_FACTS.staticDnrRules;
 
 const KEPT_RELATED_ITEMS = [
   { href: '/tools', badge: 'Tools Hub', label: 'Browser Privacy & RAM Tools' },
-  { href: '/test-lab', badge: 'Live Diagnostic', label: 'Free Adblock Test Lab' },
+  { href: '/tools/test-lab', badge: 'Live Diagnostic', label: 'Free Adblock Test Lab' },
   { href: '/benchmarks', badge: 'Architecture', label: `SWEEPR Deepblock v${VERSION} Benchmarks` },
   { href: '/guides/how-to-reduce-browser-ram-speed-up-slow-tabs', badge: 'Memory Guide', label: 'Reduce Browser RAM & Speed Up Tabs' }
 ];
@@ -77,7 +77,7 @@ const TOOLS = [
           <span class="text-sm font-bold text-emerald-700">Open RAM Calculator &rarr;</span>
         </a>
 
-        <a href="/test-lab" class="glass-card bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl p-6 shadow-sm no-underline flex flex-col justify-between gap-4 transition-all">
+        <a href="/tools/test-lab" class="glass-card bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl p-6 shadow-sm no-underline flex flex-col justify-between gap-4 transition-all">
           <div class="space-y-2">
             <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-100 text-sky-900">Live Browser Probes</span>
             <h2 class="text-xl font-extrabold text-gray-900">Free Adblock Test Lab</h2>
@@ -203,8 +203,8 @@ const TOOLS = [
     title: 'Is My Adblocker Working? Live 8-Point MV3 Test | SWEEPR',
     description: 'Test if your ad blocker is working in 2026. Run 8 live client-side probes against ad networks, tracker scripts, cryptominers, and cosmetic bait elements.',
     h1: 'Is My Adblocker Working? Live 8-Point Browser Benchmark',
-    badge: 'Consolidated Diagnostic · Redirects to /test-lab',
-    lead: 'This diagnostic has moved to our primary Live Anti-Detection Test Lab (/test-lab). You can still run the 8 client-side probes below or open the updated Test Lab.',
+    badge: 'Consolidated Diagnostic · Redirects to /tools/test-lab',
+    lead: 'This diagnostic has moved to our primary Live Anti-Detection Test Lab (/tools/test-lab). You can still run the 8 client-side probes below or open the updated Test Lab.',
     appName: 'SWEEPR Live Adblocker Benchmark Tool',
     faqs: [
       {
@@ -220,7 +220,7 @@ const TOOLS = [
       ${renderCallout({
         tone: 'emerald',
         title: 'Updated Location: Live Anti-Detection Test Lab',
-        bodyHtml: 'For the canonical diagnostic suite, visit <a href="/test-lab" class="text-emerald-700 font-semibold underline">/test-lab</a>.'
+        bodyHtml: 'For the canonical diagnostic suite, visit <a href="/tools/test-lab" class="text-emerald-700 font-semibold underline">/tools/test-lab</a>.'
       })}
       <section class="glass-card bg-white border border-gray-200 rounded-2xl p-6 shadow-sm space-y-5">
         <div class="flex flex-wrap justify-between items-center gap-4">
@@ -230,7 +230,7 @@ const TOOLS = [
           </div>
           <div class="flex flex-wrap gap-3">
             <button id="runAbTestBtn" type="button" onclick="runLiveAdblockAudit()" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm cursor-pointer">Run 8-Point Live Benchmark</button>
-            <a href="/test-lab" class="btn px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm no-underline">Open Main Test Lab &rarr;</a>
+            <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold text-sm no-underline">Open Main Test Lab &rarr;</a>
           </div>
         </div>
         <div id="abChecksGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">

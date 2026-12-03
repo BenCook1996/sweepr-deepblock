@@ -446,7 +446,7 @@ test('E8: live server.js in production allows Chrome/Edge/Opera/Firefox/Safari o
 });
 
 test('E9: website test-lab.html, order.html, download.html, and ios-app.html fixes are in place', () => {
-  const testLab = fs.readFileSync(path.join(ROOT, 'website/test-lab.html'), 'utf8');
+  const testLab = fs.readFileSync(path.join(ROOT, 'website/tools/test-lab.html'), 'utf8');
   assert.ok(!testLab.includes('/deepstealth-preview.js'), 'test-lab.html must not load /deepstealth-preview.js');
   assert.ok(!testLab.includes('playbackRate = 16'), 'test-lab.html must not self-pass YouTube video speed');
   assert.ok(!testLab.includes('if (wall) wall.remove()'), 'test-lab.html must not self-remove simulated wall');
@@ -770,7 +770,7 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
 
   function extractInlineScripts(html) {
     const scripts = [];
-    const re = /<script(?![^>]*\bsrc=)(?![^>]*type=["']application\/ld\+json["'])[^>]*>([\s\S]*?)<\/script>/gi;
+    const re = /<script(?![^>]*\bsrc=)(?![^>]*type=["'](?:application\/ld\+json|speculationrules)["'])[^>]*>([\s\S]*?)<\/script>/gi;
     let m;
     while ((m = re.exec(html)) !== null) {
       if (m[1] && m[1].trim()) scripts.push(m[1]);
@@ -1310,50 +1310,51 @@ test('E19: background.js deduplicates DNR startup sync, restores storage.sync li
 });
 
 test('E20: build-store-packages.mjs injects identity + conditional oauth2 only in Chrome ZIP and excludes from Edge/Firefox/Opera', () => {
+  const tmpOutDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sweepr-pkg-e20-'));
   try {
-    execFileSync(process.execPath, [path.join(ROOT, 'scripts/build-store-packages.mjs')], {
-      cwd: ROOT,
-      env: { ...process.env, GOOGLE_CHROME_EXT_CLIENT_ID: 'test-client.apps.googleusercontent.com' },
-      stdio: 'pipe'
-    });
+    execFileSync(
+      process.execPath,
+      [path.join(ROOT, 'scripts/build-store-packages.mjs'), `--out-dir=${tmpOutDir}`, '--skip-website-sync'],
+      {
+        cwd: ROOT,
+        env: { ...process.env, GOOGLE_CHROME_EXT_CLIENT_ID: 'test-client.apps.googleusercontent.com' },
+        stdio: 'pipe'
+      }
+    );
 
-    const readManifest = (relZip) => {
-      const entries = readZipEntries(path.join(ROOT, relZip));
+    const readManifest = (zipFileName) => {
+      const entries = readZipEntries(path.join(tmpOutDir, zipFileName));
       const m = entries.find((e) => e.name === 'manifest.json');
-      assert.ok(m, `${relZip} missing manifest.json`);
+      assert.ok(m, `${zipFileName} missing manifest.json`);
       return JSON.parse(m.data.toString('utf8'));
     };
 
     const extVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf8')).version;
-    const chromeM = readManifest(`dist/sweepr-deepblock-v${extVersion}-chrome-webstore.zip`);
+    const chromeM = readManifest(`sweepr-deepblock-v${extVersion}-chrome-webstore.zip`);
     assert.ok(chromeM.permissions.includes('identity'));
     assert.ok(chromeM.permissions.includes('identity.email'));
     assert.equal(chromeM.oauth2?.client_id, 'test-client.apps.googleusercontent.com');
     assert.deepEqual(chromeM.oauth2?.scopes, ['https://www.googleapis.com/auth/userinfo.email']);
 
-    for (const rel of [
-      'dist/sweepr-deepblock-edge-chrome-mv3.zip',
-      `dist/sweepr-deepblock-v${extVersion}-firefox-amo.zip`,
-      `dist/sweepr-deepblock-v${extVersion}-opera-addons.zip`
+    for (const fileName of [
+      'sweepr-deepblock-edge-chrome-mv3.zip',
+      `sweepr-deepblock-v${extVersion}-firefox-amo.zip`,
+      `sweepr-deepblock-v${extVersion}-opera-addons.zip`
     ]) {
-      const otherM = readManifest(rel);
-      assert.equal(otherM.oauth2, undefined, `${rel} must omit oauth2`);
-      assert.ok(!otherM.permissions.includes('identity'), `${rel} must omit identity permission`);
-      assert.ok(!otherM.permissions.includes('identity.email'), `${rel} must omit identity.email permission`);
+      const otherM = readManifest(fileName);
+      assert.equal(otherM.oauth2, undefined, `${fileName} must omit oauth2`);
+      assert.ok(!otherM.permissions.includes('identity'), `${fileName} must omit identity permission`);
+      assert.ok(!otherM.permissions.includes('identity.email'), `${fileName} must omit identity.email permission`);
     }
-    const safariRel = 'dist/sweepr-deepblock-safari-mv3.zip';
-    if (fs.existsSync(path.join(ROOT, safariRel))) {
-      const safariM = readManifest(safariRel);
-      assert.equal(safariM.oauth2, undefined, `${safariRel} must omit oauth2`);
-      assert.ok(!safariM.permissions.includes('identity'), `${safariRel} must omit identity permission`);
-      assert.ok(!safariM.permissions.includes('identity.email'), `${safariRel} must omit identity.email permission`);
+    const safariFile = 'sweepr-deepblock-safari-mv3.zip';
+    if (fs.existsSync(path.join(tmpOutDir, safariFile))) {
+      const safariM = readManifest(safariFile);
+      assert.equal(safariM.oauth2, undefined, `${safariFile} must omit oauth2`);
+      assert.ok(!safariM.permissions.includes('identity'), `${safariFile} must omit identity permission`);
+      assert.ok(!safariM.permissions.includes('identity.email'), `${safariFile} must omit identity.email permission`);
     }
   } finally {
-    execFileSync(process.execPath, [path.join(ROOT, 'scripts/build-store-packages.mjs')], {
-      cwd: ROOT,
-      env: { ...process.env, GOOGLE_CHROME_EXT_CLIENT_ID: '' },
-      stdio: 'pipe'
-    });
+    fs.rmSync(tmpOutDir, { recursive: true, force: true });
   }
 });
 
@@ -1371,4 +1372,205 @@ test('E21: POST /api/license/chrome-auto-activate rejects missing google_access_
   const data = await res.json();
   assert.equal(data.valid, false);
   assert.equal(data.error, 'missing_google_token');
+});
+
+test('E22: Aylo/MGP (stiefmutter.com) pre-roll adRolls, /_xa/ads first-party proxy, Pb_block, TJ_ADS_TAKEOVER, and cosmetic rules are neutralized', async () => {
+  const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf8'));
+  const enabledResources = (manifest.declarative_net_request?.rule_resources || []).filter((r) => r.enabled);
+  let totalRules = 0;
+  for (const r of enabledResources) {
+    const parsed = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', r.path), 'utf8'));
+    const seen = new Set();
+    for (const rule of parsed) {
+      assert.equal(seen.has(rule.id), false, `Duplicate rule id ${rule.id} in ${r.path}`);
+      seen.add(rule.id);
+    }
+    totalRules += parsed.length;
+  }
+  assert.equal(totalRules, 36019);
+
+  const staticAds = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/rules/static_ads_and_trackers.json'), 'utf8'));
+  assert.equal(staticAds.length, 20000);
+  const filters = new Set(staticAds.map((r) => r.condition?.urlFilter));
+  for (const requiredFilter of ['/_xa/ads?', '/_xa/ads_batch', '/_xa/deep_preroll', '/_xa/ads&', '||voluumtrk3.com^']) {
+    assert.ok(filters.has(requiredFilter), `Missing DNR filter ${requiredFilter}`);
+  }
+
+  const contentSrc = fs.readFileSync(path.join(ROOT, 'extension/content/deepblock-content.js'), 'utf8');
+  for (const sel of [
+    'ins.adsbytrafficjunky',
+    '#popsByTrafficJunky',
+    '#pb_template',
+    '.pb_iframe',
+    '.adRollContainer',
+    '.adRollEventCatcher',
+    '.adRollContainer .ctaContainer',
+    '.mgp_container .ctaContainer',
+    '.eudsaWrapper',
+    '.fk6l7li34m',
+    '.f8xr9n688cx9b5j'
+  ]) {
+    assert.ok(contentSrc.includes(sel), `deepblock-content.js missing cosmetic selector ${sel}`);
+  }
+  assert.ok(!/^\s*\.ctaContainer,/m.test(contentSrc), 'deepblock-content.js must scope .ctaContainer to MGP containers');
+
+  const bgSrc = fs.readFileSync(path.join(ROOT, 'extension/background.js'), 'utf8');
+  assert.ok(bgSrc.includes('/_xa/(ads|deep_preroll)') || bgSrc.includes('\\/_xa\\/(ads|deep_preroll)'));
+  assert.ok(bgSrc.includes('voluumtrk3\\.com'));
+
+  const stealthSrc = fs.readFileSync(path.join(ROOT, 'extension/content/deepstealth-main.js'), 'utf8');
+  const winListeners = new Map();
+  const docEl = { dataset: {} };
+  const makeStubProto = () => function () {};
+  class FakeEvent { constructor(t) { this.type = t; } stopImmediatePropagation() {} }
+  class FakeMouseEvent extends FakeEvent {}
+  class FakeProgressEvent extends FakeEvent {}
+  class FakeElement { getAttribute() { return null; } setAttribute() {} closest() { return null; } querySelector() { return null; } }
+  class FakeHtmlElement extends FakeElement { click() {} }
+  class FakeAnchor extends FakeHtmlElement {}
+  class FakeScript extends FakeHtmlElement {}
+  class FakeImg extends FakeHtmlElement {}
+  class FakeIframe extends FakeHtmlElement {}
+  class FakeNode { appendChild(c) { return c; } insertBefore(n) { return n; } }
+  class FakeDocument { querySelector() { return null; } addEventListener() {} }
+  class FakeXhr {
+    constructor() { this.responseType = ''; this.listeners = new Map(); }
+    open(_m, u) { this.url = u; }
+    send() {}
+    addEventListener(t, fn) { if (!this.listeners.has(t)) this.listeners.set(t, []); this.listeners.get(t).push(fn); }
+    dispatchEvent(ev) { for (const fn of this.listeners.get(ev.type) || []) fn.call(this, ev); }
+  }
+  class FakeResponse {
+    constructor(body, init = {}) {
+      this._body = String(body || '');
+      this.status = init.status || 200;
+      this.statusText = init.statusText || 'OK';
+      this.headers = init.headers || {};
+      this.ok = this.status >= 200 && this.status < 300;
+    }
+    async json() { return JSON.parse(this._body); }
+    async text() { return this._body; }
+  }
+
+  let popupCalled = false;
+  const ctx = {
+    location: { hostname: 'www.stiefmutter.com', href: 'https://www.stiefmutter.com/watch/301121851/', origin: 'https://www.stiefmutter.com', pathname: '/watch/301121851/', search: '' },
+    document: {
+      documentElement: docEl,
+      cookie: '',
+      body: null,
+      addEventListener() {},
+      querySelector: () => null,
+      querySelectorAll: () => []
+    },
+    EventTarget: { prototype: { addEventListener() {}, dispatchEvent() {} } },
+    Event: FakeEvent,
+    MouseEvent: FakeMouseEvent,
+    ProgressEvent: FakeProgressEvent,
+    DOMRect: class { constructor(x, y, w, h) { this.x = x; this.y = y; this.width = w; this.height = h; } },
+    Node: FakeNode,
+    Element: FakeElement,
+    HTMLElement: FakeHtmlElement,
+    HTMLAnchorElement: FakeAnchor,
+    HTMLScriptElement: FakeScript,
+    HTMLImageElement: FakeImg,
+    HTMLIFrameElement: FakeIframe,
+    Document: FakeDocument,
+    HTMLDocument: FakeDocument,
+    XMLHttpRequest: FakeXhr,
+    Response: FakeResponse,
+    Proxy,
+    URL,
+    localStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    sessionStorage: { getItem: () => null, setItem() {}, removeItem() {} },
+    getComputedStyle: () => ({ display: 'block', visibility: 'visible', getPropertyValue: () => '' }),
+    fetch: async () => new FakeResponse('should-not-hit-network', { status: 500 }),
+    open: () => { popupCalled = true; return {}; },
+    addEventListener(type, fn) { if (!winListeners.has(type)) winListeners.set(type, []); winListeners.get(type).push(fn); },
+    postMessage() {},
+    setTimeout,
+    clearTimeout,
+    setInterval,
+    clearInterval,
+    console
+  };
+  ctx.window = ctx;
+  ctx.self = ctx;
+  ctx.globalThis = ctx;
+  vm.createContext(ctx);
+  vm.runInContext(stealthSrc, ctx, { filename: 'extension/content/deepstealth-main.js' });
+
+  let capturedParams = null;
+  vm.runInContext(`
+    var realPauseCalled = false;
+    var realPostCalled = false;
+    var realAdrollStartedCalled = false;
+    var realReadyCalled = false;
+    var takeoverRan = false;
+    var pbOpened = false;
+    window.MGP = {
+      createPlayer(id, p) {
+        globalThis.__capturedPlayerId = id;
+        globalThis.__capturedParams = p;
+      }
+    };
+    var TJ_ADS_TAKEOVER = { preloadAds() { takeoverRan = true; }, getAd() { takeoverRan = true; } };
+    TJ_ADS_TAKEOVER.preloadAds();
+    window.Pb_block = { isReady: true, openAdBlock() { pbOpened = true; } };
+    MGP.createPlayer('videoContainer', {
+      preroll: { json: 'https://www.stiefmutter.com/_xa/ads?zone_id=2518371' },
+      vast: 'https://www.stiefmutter.com/_xa/ads',
+      adRolls: [
+        { startPoint: 0, json: 'https://www.stiefmutter.com/_xa/ads?zone_id=2518371' },
+        { startPoint: 100, json: 'https://www.stiefmutter.com/_xa/ads?zone_id=2518371' }
+      ],
+      mainRoll: { mediaDefinition: [{ format: 'hls', videoUrl: 'https://www.stiefmutter.com/media/hls/ok' }] },
+      events: {
+        'player.rolls.pause': function () { realPauseCalled = true; },
+        'player.rolls.post': function () { realPostCalled = true; },
+        'adroll.started': function () { realAdrollStartedCalled = true; },
+        'player.ready': function () { realReadyCalled = true; }
+      }
+    });
+    window.__capturedParams.events['player.rolls.pause']();
+    window.__capturedParams.events['player.rolls.post']();
+    window.__capturedParams.events['adroll.started']({});
+    window.__capturedParams.events['player.ready']();
+    window.Pb_block.openAdBlock();
+  `, ctx);
+  capturedParams = ctx.__capturedParams;
+  assert.equal(ctx.__capturedPlayerId, 'videoContainer');
+  assert.deepEqual(Array.from(capturedParams.adRolls), []);
+  assert.deepEqual(Object.keys(capturedParams.preroll), []);
+  assert.equal(capturedParams.vast, undefined);
+  assert.equal(capturedParams.mainRoll.mediaDefinition[0].format, 'hls');
+  assert.equal(ctx.realPauseCalled, false);
+  assert.equal(ctx.realPostCalled, false);
+  assert.equal(ctx.realAdrollStartedCalled, false);
+  assert.equal(ctx.realReadyCalled, true);
+  assert.equal(ctx.takeoverRan, false);
+  assert.equal(ctx.Pb_block.isReady, false);
+  assert.equal(ctx.pbOpened, false);
+
+  const xaResp = await ctx.fetch('https://www.stiefmutter.com/_xa/ads?zone_id=2518371&preroll_type=json');
+  assert.equal(xaResp.status, 200);
+  const xaJson = await xaResp.json();
+  assert.equal(xaJson.nopreroll, 2147483647);
+
+  const batchResp = await ctx.fetch('https://www.stiefmutter.com/_xa/ads_batch?ads=true');
+  assert.deepEqual(await batchResp.json(), {});
+
+  const xhrRes = await new Promise((resolve, reject) => {
+    const x = new ctx.XMLHttpRequest();
+    x.open('GET', 'https://www.stiefmutter.com/_xa/ads?zone_id=2518371&preroll_type=json');
+    x.addEventListener('load', () => resolve({ status: x.status, text: x.responseText }));
+    setTimeout(() => reject(new Error('XHR spoof timed out')), 1000);
+    x.send();
+  });
+  assert.equal(xhrRes.status, 200);
+  assert.deepEqual(JSON.parse(xhrRes.text), { nopreroll: 2147483647 });
+
+  const openStub = ctx.open('https://www.stiefmutter.com/_xa/ads?zone_id=2524311&format=directLP', '_blank');
+  assert.equal(popupCalled, false);
+  assert.equal(openStub.closed, true);
 });

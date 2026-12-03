@@ -67,8 +67,8 @@ export const EXPECTED_VERSION = '1.4.0';
 export const EXPECTED_STATIC_RULES = 36019;
 export const EXPECTED_ENABLED_RULESETS = 5;
 export const EXPECTED_NAMED_CMPS = 160;
-export const EXPECTED_SETUP_EXE_BYTES = 655872;
-export const EXPECTED_SETUP_EXE_SHA256 = '2A873B4FA3E572C1E2FE641A3FF1729D8946398D429ED1F908B7AA17114A5995';
+export const EXPECTED_SETUP_EXE_BYTES = 656896;
+export const EXPECTED_SETUP_EXE_SHA256 = '2D510A836714DBF775818EFC03EF7D42D78DFF201DE28E8500061DF273CA631C';
 export const EXPECTED_APK_BYTES = 29217;
 
 export const EXTENSION_DIR = path.join(ROOT, 'extension');
@@ -84,7 +84,7 @@ export const CORE_WEBSITE_PAGES = [
   { route: '/pricing', file: 'website/pricing.html' },
   { route: '/download', file: 'website/download.html' },
   { route: '/benchmarks', file: 'website/benchmarks.html' },
-  { route: '/test-lab', file: 'website/test-lab.html' },
+  { route: '/tools/test-lab', file: 'website/tools/test-lab.html' },
   { route: '/order', file: 'website/order.html' },
   { route: '/support', file: 'website/support.html' },
   { route: '/privacy', file: 'website/privacy.html' },

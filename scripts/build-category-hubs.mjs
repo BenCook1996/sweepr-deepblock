@@ -268,7 +268,7 @@ function renderHubHtml(hub, items) {
         <a href="/tools" class="text-sky-700 hover:underline">Diagnostic Tools (/tools)</a>
         <a href="/glossary" class="text-sky-700 hover:underline">Privacy Glossary (/glossary)</a>
         <a href="/benchmarks" class="text-emerald-700 hover:underline">MV3 Benchmarks</a>
-        <a href="/test-lab" class="text-emerald-700 hover:underline">Free Adblock Test Lab</a>
+        <a href="/tools/test-lab" class="text-emerald-700 hover:underline">Free Adblock Test Lab</a>
       </div>`
   });
 
@@ -281,7 +281,7 @@ function renderHubHtml(hub, items) {
       <div class="flex flex-wrap gap-3 pt-2">
         <a href="/download" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Download Free Extension &rarr;</a>
         <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">View Pro &amp; Suite Pricing</a>
-        <a href="/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Run Free Adblock Test Lab</a>
+        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Run Free Adblock Test Lab</a>
         <a href="/order?plan=suite_annual" rel="nofollow" class="btn px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm border border-amber-200 no-underline">Complete Suite (£89.99/yr)</a>
       </div>
     </header>

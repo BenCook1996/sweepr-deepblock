@@ -83,7 +83,7 @@ export const KEPT_REWRITE_PATHS = [
   "/solutions/x-twitter-feed-ads-block-video-ads",
   "/support",
   "/terms",
-  "/test-lab",
+  "/tools/test-lab",
   "/tools",
   "/tools/browser-ram-calculator",
   "/vs/adblock-plus",
@@ -118,7 +118,7 @@ export const EXPLICIT_CONSOLIDATION_ENTRIES = [
   ],
   [
     "/glossary/anti-adblock-bait-detection",
-    "/test-lab"
+    "/tools/test-lab"
   ],
   [
     "/glossary/url-tracking-parameters-utm-fbclid-gclid",
@@ -134,7 +134,7 @@ export const EXPLICIT_CONSOLIDATION_ENTRIES = [
   ],
   [
     "/tools/is-my-adblocker-working",
-    "/test-lab"
+    "/tools/test-lab"
   ]
 ];
 export const PILLAR_CONSOLIDATION_ENTRIES = [
@@ -260,7 +260,7 @@ export const PILLAR_CONSOLIDATION_ENTRIES = [
   ],
   [
     "/guides/how-to-test-if-manifest-v3-adblocker-is-working",
-    "/test-lab"
+    "/tools/test-lab"
   ],
   [
     "/setup/cachyos-arch-chromium",

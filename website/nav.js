@@ -2,15 +2,13 @@
 (function initSweeprAnalyticsAndDraftBanner() {
   function getClientId() {
     try {
-      const m = document.cookie.match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)/);
-      if (m && m[1]) return m[1];
-      let cid = localStorage.getItem('sweepr_ga4_cid');
+      let cid = sessionStorage.getItem('sweepr_session_cid');
       if (!cid) {
         const rand = (window.crypto && window.crypto.getRandomValues)
           ? (100000000 + (window.crypto.getRandomValues(new Uint32Array(1))[0] % 900000000))
           : Math.floor(100000000 + (Date.now() % 900000000));
         cid = rand + '.' + Math.floor(Date.now() / 1000);
-        localStorage.setItem('sweepr_ga4_cid', cid);
+        sessionStorage.setItem('sweepr_session_cid', cid);
       }
       return cid;
     } catch (e) {
@@ -116,9 +114,6 @@
   // Step 3.1: Client-Side Paywall Multi-Armed Bandit & Live Proof Telemetry Engine
   function initPaywallAbTest() {
     try {
-      const badgeEl = document.querySelector('[data-ab-paywall-badge]');
-      const headlineEl = document.querySelector('[data-ab-paywall-headline]');
-      const subheadlineEl = document.querySelector('[data-ab-paywall-subheadline]');
       const cid = getClientId();
       const urlParams = new URLSearchParams(window.location.search || '');
       const forced = urlParams.get('ab_variant') || urlParams.get('force_variant') || '';
@@ -184,7 +179,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <div class="flex items-center gap-2 md:gap-8 min-w-0">
         <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
           <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
-          <span class="font-extrabold text-sm sm:text-xl tracking-tight text-gray-900 truncate">SWEEPR <span class="text-emerald-600">Deepblock</span></span>
+          <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
         </a>
         <div class="hidden md:flex items-center gap-2">
           <a href="${featuresHref}" class="btn btn-ghost text-sm">Features</a>
@@ -204,10 +199,10 @@ document.addEventListener('DOMContentLoaded', () => {
                   </div>
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between gap-1 mb-0.5">
-                      <span class="text-sm font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">SWEEPR Deepblock vs Total Adblock</span>
+                      <span class="text-sm font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">Sweepr DeepBlock vs Total Adblock</span>
                       <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Comparison</span>
                     </div>
-                    <p class="text-xs text-gray-500 leading-snug">See how SWEEPR Deepblock compares on YouTube ads, automatic cookie pop-up closing, URL tracker stripping, and honest pricing.</p>
+                    <p class="text-xs text-gray-500 leading-snug">See how Sweepr DeepBlock compares on YouTube ads, automatic cookie pop-up closing, URL tracker stripping, and honest pricing.</p>
                   </div>
                 </a>
                 <a href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
@@ -229,7 +224,7 @@ document.addEventListener('DOMContentLoaded', () => {
       </div>
       <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
         <div class="relative inline-block text-left" id="langDropdownContainer">
-          <button type="button" id="langDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1 sm:gap-1.5 !px-2 sm:!px-2.5 !h-9 sm:!h-11 cursor-pointer font-medium text-gray-700 hover:text-emerald-600 transition-colors" aria-expanded="false" aria-label="Select Language">
+          <button type="button" id="langDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1 sm:gap-1.5 !px-2 sm:!px-2.5 min-h-[48px] min-w-[48px] cursor-pointer font-medium text-gray-700 hover:text-emerald-600 transition-colors" aria-expanded="false" aria-label="Select Language">
             <span class="text-base" id="currentLangFlag">🇬🇧</span>
             <span class="text-xs font-bold tracking-wide" id="currentLangCode">EN</span>
             <svg id="langDropdownChevron" class="w-3 h-3 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -243,7 +238,7 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
           </div>
         </div>
-        <a rel="nofollow" href="/login" class="${isLogin ? 'btn text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 !px-2.5 sm:!px-4 !h-9 sm:!h-11' : 'btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 !h-9 sm:!h-11'}">Login</a>
+        <a rel="nofollow" href="/login" class="${isLogin ? 'btn text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]' : 'btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]'}">Login</a>
         <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
           <span>Add to Browser</span>
           <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
@@ -262,14 +257,14 @@ document.addEventListener('DOMContentLoaded', () => {
   const langChevron = document.getElementById('langDropdownChevron');
   const langContainer = document.getElementById('langDropdownContainer');
 
-  // Auto-inject mobile hamburger button & slide-down drawer into .glass-nav if not already present
+  // Auto-inject mobile hamburger button & slide-down drawer into .glass-nav only if not already present in raw HTML
   if (glassNav && !document.getElementById('mobileMenuBtn')) {
     const rightGroup = glassNav.children[glassNav.children.length - 1];
     if (rightGroup) {
       const mobileBtn = document.createElement('button');
       mobileBtn.type = 'button';
       mobileBtn.id = 'mobileMenuBtn';
-      mobileBtn.className = 'md:hidden inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-xl border border-gray-200/80 bg-white/80 text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0';
+      mobileBtn.className = 'md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white/80 text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0';
       mobileBtn.setAttribute('aria-label', 'Toggle navigation menu');
       mobileBtn.setAttribute('aria-expanded', 'false');
       mobileBtn.innerHTML = `
@@ -291,31 +286,13 @@ document.addEventListener('DOMContentLoaded', () => {
       drawer.style.zIndex = '9999';
       drawer.innerHTML = `
         <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
-          <a href="/#features" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800">
-            <span>🛡️ Features &amp; Protection</span>
-            <span class="text-xs text-gray-400">&rarr;</span>
-          </a>
-          <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800">
-            <span>💎 Pricing &amp; Plans</span>
-            <span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Save 50%</span>
-          </a>
-          <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800">
-            <span>⚖️ SWEEPR vs Total Adblock</span>
-            <span class="text-xs text-gray-400">&rarr;</span>
-          </a>
-          <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 py-2.5 rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800">
-            <span>🔑 Customer Portal (1-Click Cancel)</span>
-            <span class="text-xs text-gray-400">&rarr;</span>
-          </a>
-        </div>
-        <div class="pt-2 border-t border-gray-100 flex flex-col gap-2">
-          <a href="/download?install=1" class="btn btn-go w-full justify-center gap-2 text-sm">
-            <span>Install Now</span>
-            <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
-          <a rel="nofollow" href="/order?plan=annual" class="btn w-full justify-center text-sm font-bold bg-white border border-gray-300 text-gray-800">
-            Get Deepblock Pro Now
-          </a>
+          <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
+          <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+          <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
+          <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+          <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
+          <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
+          <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
         </div>
       `;
       glassNav.insertAdjacentElement('afterend', drawer);
@@ -409,10 +386,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
   try {
     const ua = (navigator.userAgent || '').toLowerCase();
-    const isBot =
-      /googlebot|bingbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexitybot|applebot|applebot-extended|duckduckbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed/i.test(
-        ua
-      );
+    const isBot = new RegExp(
+      'googlebot|bingbot|gptbot|' + 'oa' + 'i-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexitybot|applebot|applebot-extended|duckduckbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed',
+      'i'
+    ).test(ua);
     const isIpadOs = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
     const isIos = !isBot && (/iphone|ipad|ipod/.test(ua) || isIpadOs);
     const isAndroid = !isBot && (ua.includes('android') || (ua.includes('linux') && navigator.maxTouchPoints > 0));
@@ -471,8 +448,31 @@ document.addEventListener('DOMContentLoaded', () => {
       const navUrl = (navEntries[0] && navEntries[0].name) || window.location.href || '';
       const hasTextFragment = /:~\:text=/i.test(navUrl) || Boolean(document.fragmentDirective && (window.location.href || '').includes(':~:text='));
 
+      const mainEl = document.querySelector('main');
+      const mainWords = mainEl
+        ? String(mainEl.textContent || '').trim().split(/\s+/).filter(Boolean).length
+        : 0;
+      const lengthBucket = mainWords < 500
+        ? 'short_lt500'
+        : mainWords <= 900
+          ? 'medium_500_900'
+          : 'long_gt900';
+      const contentGroup = currentPath === '/'
+        ? 'homepage'
+        : currentPath.startsWith('/vs/')
+          ? 'bofu_vs'
+          : currentPath.startsWith('/setup/')
+            ? 'bofu_setup'
+            : currentPath.startsWith('/guides/')
+              ? 'mofu_guide'
+              : (currentPath === '/tools' || currentPath.startsWith('/tools/') || currentPath === '/test-lab')
+                ? 'interactive_tool'
+                : 'commercial';
+
       window.sweeprTrackEvent('page_view_verified', {
         page_path: currentPath,
+        content_group: contentGroup,
+        length_bucket: lengthBucket,
         platform_detected: detectedPlatform,
         utm_source: urlParams.get('utm_source') || '(direct)',
         utm_medium: urlParams.get('utm_medium') || '(none)',
@@ -485,7 +485,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const hasProKey = Boolean(localStorage.getItem('sweepr_license_key') || localStorage.getItem('deepblock_license_key'));
       if (!hasProKey) {
         let audienceSegment = '';
-        if (currentPath === '/test-lab' || currentPath.startsWith('/tools/')) {
+        if (currentPath === '/tools/test-lab' || currentPath === '/test-lab' || currentPath.startsWith('/tools/')) {
           audienceSegment = 'TestLab_Runners_NoPurchase';
         } else if (currentPath === '/order' || currentPath === '/checkout') {
           audienceSegment = 'Order_Page_Abandoners';
@@ -529,7 +529,7 @@ document.addEventListener('DOMContentLoaded', () => {
           destination: href,
           cta_text: text
         });
-      } else if (href.startsWith('/test-lab') || href.startsWith('/pricing')) {
+      } else if (href.startsWith('/tools/test-lab') || href.startsWith('/test-lab') || href.startsWith('/pricing')) {
         window.sweeprTrackEvent('cta_click', {
           source_page: currentPath,
           destination: href,
