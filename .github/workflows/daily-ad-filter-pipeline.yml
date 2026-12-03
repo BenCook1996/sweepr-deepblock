@@ -13,7 +13,7 @@ on:
       git_mode:
         description: 'Git deployment mode (push | pr | commit | dry-run)'
         required: false
-        default: 'push'
+        default: 'pr'
 
 permissions:
   contents: write
@@ -62,6 +62,6 @@ jobs:
           CRM_ADMIN_PASSWORD: ${{ secrets.CRM_ADMIN_PASSWORD }}
           CRM_WEBHOOK_URL: ${{ secrets.CRM_WEBHOOK_URL }}
           PROXY_POOL_URLS: ${{ secrets.PROXY_POOL_URLS }}
-          GIT_DEPLOY_MODE: ${{ inputs.git_mode || 'push' }}
+          GIT_DEPLOY_MODE: ${{ inputs.git_mode || 'pr' }}
         run: |
-          node scripts/daily-ad-filter-pipeline.mjs ${{ inputs.sample_size || '1000' }} --git-mode=${{ inputs.git_mode || 'push' }} --concurrency=20
+          node scripts/daily-ad-filter-pipeline.mjs ${{ inputs.sample_size || '1000' }} --git-mode=${{ inputs.git_mode || 'pr' }} --concurrency=20

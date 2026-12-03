@@ -26,7 +26,7 @@ const CANONICAL_LOCALES = {
   en: {
     extName: 'SWEEPR DeepBlock: Ad Blocker & Cookie Blocker', // 45 chars
     extShortName: 'DeepBlock',
-    extDescription: 'Blocks video & banner ads, auto-rejects GDPR cookie popups, strips URL trackers, and frees browser RAM across 5 devices.', // 125 chars
+    extDescription: 'Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.', // 120 chars
     uiStrings: {
       uiUnlockPro: 'Unlock Full Pro Protection',
       uiFreePreview: 'Free Preview',

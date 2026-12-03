@@ -334,6 +334,9 @@ const ffManifest = {
   name: '__MSG_extName__',
   short_name: 'DeepBlock',
   description: '__MSG_extDescription__',
+  permissions: (baseManifest.permissions || []).filter(
+    (p) => p !== 'identity' && p !== 'identity.email'
+  ),
   background: {
     scripts: ['background.js']
   },
@@ -373,7 +376,7 @@ const operaManifest = {
   short_name: 'DeepBlock',
   description: '__MSG_extDescription__',
   permissions: (baseManifest.permissions || []).filter(
-    (p) => p !== 'declarativeNetRequestWithHostAccess'
+    (p) => p !== 'declarativeNetRequestWithHostAccess' && p !== 'identity' && p !== 'identity.email'
   ),
   background: {
     service_worker: 'background.js'

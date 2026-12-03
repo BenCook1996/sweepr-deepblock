@@ -671,7 +671,7 @@ test('E15: .mobileconfig routes redirect cleanly and mobile UI contains no fake 
   }
 });
 
-test('E16: /download serves 200 text/html with Vary: User-Agent to bots and unparameterized mobile browsers (GET and HEAD)', async () => {
+test('E16: /download serves 200 text/html with Vary: Accept-Encoding to bots and unparameterized mobile browsers (GET and HEAD)', async () => {
   const SMARTPHONE_GOOGLEBOT =
     'Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.6778.69 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)';
   const DESKTOP_GOOGLEBOT =
@@ -701,7 +701,7 @@ test('E16: /download serves 200 text/html with Vary: User-Agent to bots and unpa
       });
       assert.equal(res.status, 200, `${method} ${reqPath} for ${ua.slice(0, 32)} expected 200, got ${res.status}`);
       assert.match(String(res.headers.get('content-type') || ''), /text\/html/i, `${method} ${reqPath} must be text/html`);
-      assert.match(String(res.headers.get('vary') || ''), /user-agent/i, `${method} ${reqPath} Vary must contain User-Agent`);
+      assert.match(String(res.headers.get('vary') || ''), /accept-encoding/i, `${method} ${reqPath} Vary must contain Accept-Encoding`);
       assert.equal(res.headers.get('content-disposition'), null, `${method} ${reqPath} must not set attachment disposition`);
       if (method === 'GET') {
         const body = await res.text();
@@ -963,36 +963,39 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
   for (const botUa of [SMARTPHONE_GOOGLEBOT, DESKTOP_GOOGLEBOT]) {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: botUa, extraScripts: [navJs] });
     assert.equal(byId.get('downloadBtn').getAttribute('href'), '/download?install=1', `Bot UA must keep #downloadBtn href`);
-    assert.equal(byId.get('osDownloadText').textContent, 'Install Free Extension', `Bot UA must keep #osDownloadText`);
-    assert.match(byId.get('heroDeviceBadgeText').textContent, /Works on Chrome, Edge, Firefox,.*Brave & Opera/);
+    assert.equal(byId.get('osDownloadText').textContent, 'Start 7-Day Free Pro Trial', `Bot UA must keep #osDownloadText`);
+    assert.match(byId.get('heroDeviceBadgeText').textContent, /Chrome, Edge, Firefox,.*Brave & Opera/);
     assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), '/download?install=1');
-    const footerDownload = anchors.find((a) => !a.id && a.textContent === 'Browser Extension');
-    assert.ok(footerDownload, 'Footer Browser Extension link must exist');
-    assert.equal(footerDownload.getAttribute('href'), '/download', 'Footer /download link must remain unmutated for bots');
+    const navAddToBrowser = anchors.find((a) => !a.id && a.textContent.trim() === 'Add to Browser');
+    assert.ok(navAddToBrowser, 'Nav Add to Browser link must exist');
+    assert.equal(navAddToBrowser.getAttribute('href'), '/download?install=1', 'Nav /download?install=1 link must remain unmutated for bots');
+    const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
+    assert.ok(footerBenchmarks, 'Footer MV3 Benchmarks link must exist');
+    assert.equal(footerBenchmarks.getAttribute('href'), '/benchmarks', 'Footer /benchmarks link must remain unmutated for bots');
   }
 
   {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: ANDROID_CHROME, extraScripts: [navJs] });
     assert.equal(byId.get('downloadBtn').getAttribute('href'), '/download?platform=android&direct=1');
     assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), '/download?platform=android&direct=1');
-    const footerDownload = anchors.find((a) => !a.id && a.textContent === 'Browser Extension');
-    assert.equal(footerDownload.getAttribute('href'), '/download', 'Footer /download link must remain unmutated on mobile');
+    const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
+    assert.equal(footerBenchmarks.getAttribute('href'), '/benchmarks', 'Footer /benchmarks link must remain unmutated on mobile');
   }
 
   {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: DESKTOP_CHROME, extraScripts: [navJs] });
     assert.ok(byId.get('downloadBtn').getAttribute('href').startsWith('https://chromewebstore.google.com/'));
-    assert.equal(byId.get('osDownloadText').textContent, 'Add to Chrome — Free');
-    const footerDownload = anchors.find((a) => !a.id && a.textContent === 'Browser Extension');
-    assert.equal(footerDownload.getAttribute('href'), '/download');
+    assert.equal(byId.get('osDownloadText').textContent, 'Start 7-Day Chrome Trial');
+    const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
+    assert.equal(footerBenchmarks.getAttribute('href'), '/benchmarks');
   }
 
   {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: DESKTOP_FIREFOX, extraScripts: [navJs] });
     assert.equal(byId.get('downloadBtn').getAttribute('href'), 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/');
-    assert.equal(byId.get('osDownloadText').textContent, 'Add to Firefox — Free');
-    const footerDownload = anchors.find((a) => !a.id && a.textContent === 'Browser Extension');
-    assert.equal(footerDownload.getAttribute('href'), '/download');
+    assert.equal(byId.get('osDownloadText').textContent, 'Add to Firefox (7-Day Pro Trial)');
+    const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
+    assert.equal(footerBenchmarks.getAttribute('href'), '/benchmarks');
   }
 
   {

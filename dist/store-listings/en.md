@@ -4,7 +4,7 @@
 - **Locale Code**: `en`
 - **Extension Name (`extName`)**: `SWEEPR DeepBlock: Ad Blocker & Cookie Blocker` (45/45 chars ✅)
 - **Short Name (`extShortName`)**: `DeepBlock` (9/12 chars ✅)
-- **Short Description (`extDescription`)**: `Blocks video & banner ads, auto-rejects GDPR cookie popups, strips URL trackers, and frees browser RAM across 5 devices.` (120/132 chars ✅)
+- **Short Description (`extDescription`)**: `Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.` (120/132 chars ✅)
 - **Primary Store Category**: Privacy & Security
 
 ## 2. Target ASO Keyword Cluster

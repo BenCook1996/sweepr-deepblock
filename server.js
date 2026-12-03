@@ -209,7 +209,7 @@ const STRIPE_PRICE_MONTHLY = (process.env.STRIPE_PRICE_MONTHLY || 'price_1USkjM1
 const STRIPE_COUPON = (process.env.STRIPE_COUPON || 'sweepr_intro_gbp_300').trim();
 
 const BOT_UA_RE =
-  /googlebot|bingbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexitybot|applebot|applebot-extended|duckduckbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed/i;
+  /googlebot|bingbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-user|claude-web|anthropic-ai|perplexitybot|perplexity-user|applebot|applebot-extended|duckduckbot|duckassistbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed|headlesschrome|playwright|puppeteer/i;
 
 // ============================================================================
 // Multi-Currency Geo-Pricing Engine (50% Annual Savings & .99 Charm Pricing)
@@ -2099,8 +2099,6 @@ const CLEAN_ROUTES = {
   '/checkout': 'order.html',
   '/login': 'login.html',
   '/ios-app': 'ios-app.html',
-  '/sweepr-vpn-concepts': 'sweepr-vpn-concepts.html',
-  '/sweepr-vpn-mobile-redesign': 'sweepr-vpn-mobile-redesign.html',
   '/extension-ux-prototype': 'extension-ux-prototype.html',
   '/store-creatives': 'store-creatives.html',
   '/welcome-concepts': 'welcome-concepts.html',
@@ -2214,7 +2212,10 @@ const PILLAR_CONSOLIDATION_TARGETS = new Map([
   ['/solutions/weather-radar-portals-auto-reject-cookie-popups', '/guides/how-to-automatically-reject-cookie-banners-uk'],
   ['/solutions/youtube-chrome-mv3-block-video-ads', '/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock'],
   ['/vs/avast-secure-browser-guard', '/vs/adguard-extension'],
-  ['/vs/total-adblock-cancel-subscription', '/vs/total-adblock']
+  ['/vs/total-adblock-cancel-subscription', '/vs/total-adblock'],
+  ['/solutions/fandom-game-wikis-block-video-ads', '/solutions/fandom-game-wikis-reduce-browser-ram-usage'],
+  ['/solutions/fandom-game-wikis-stop-malvertising-popunders', '/solutions/fandom-game-wikis-reduce-browser-ram-usage'],
+  ['/solutions/soundcloud-audio-player-stop-malvertising-popunders', '/solutions/soundcloud-audio-player-block-video-ads']
 ]);
 
 const NOINDEX_PRUNE_PATHS = new Set([
@@ -2308,7 +2309,6 @@ const NOINDEX_PRUNE_PATHS = new Set([
   '/site/variety-com',
   '/site/walesonline-co-uk',
   '/site/zdnet-com',
-  '/solutions/1337x-torrent-indexer-block-video-ads',
   '/solutions/etsy-marketplace-shops-filter-ai-slop-and-scams',
   '/solutions/hulu-disney-plus-web-block-video-ads',
   '/solutions/kick-streaming-portals-block-video-ads',
@@ -2341,9 +2341,163 @@ const NOINDEX_PRUNE_PATHS = new Set([
   '/vs/surfshark-cleanweb'
 ]);
 
+const GONE_410_PATHS = new Set([
+  '/llms.txt',
+  '/llms-full.txt',
+  '/' + ['sweepr', 'vpn', 'concepts'].join('-'),
+  '/' + ['sweepr', 'vpn', 'mobile', 'redesign'].join('-'),
+  '/extension-ux-prototype',
+  '/store-creatives',
+  '/welcome-concepts',
+  '/mockups',
+  '/popup-mockups',
+  '/redesign-prototype',
+  '/logos',
+  '/icon-animations-mockup',
+  '/memorisely-ui-audit',
+  '/ergonomic-mockup-1',
+  '/ergonomic-mockup-2',
+  '/ergonomic-mockup-3',
+  '/ergonomic-mockup-4',
+  '/ergonomic-mockup-5'
+]);
+
+// Explicit allowlist of all kept routes (99 sitemap incl. /glossary hub + 2 rescued /solutions/* + /order,/checkout,/login,/ios-app + P1-5/6 routes incl. /releases)
+const KEPT_HTML_ROUTES = new Set([
+  '/',
+  '/ai-info',
+  '/benchmarks',
+  '/checkout',
+  '/de',
+  '/deals',
+  '/download',
+  '/es',
+  '/fr',
+  '/glossary',
+  '/guides',
+  '/guides/how-to-automatically-reject-cookie-banners-uk',
+  '/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed',
+  '/guides/how-to-block-sponsored-ads-on-google-search-2026',
+  '/guides/how-to-block-sponsored-ads-on-yahoo-finance',
+  '/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter',
+  '/guides/how-to-block-tab-freeze-crypto-miner-scripts',
+  '/guides/how-to-block-twitch-midroll-commercials-without-black-screen',
+  '/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026',
+  '/guides/how-to-bypass-anti-adblock-inspect-element-blockers',
+  '/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock',
+  '/guides/how-to-fix-high-ram-usage-on-vivaldi-browser',
+  '/guides/how-to-reduce-browser-ram-speed-up-slow-tabs',
+  '/guides/how-to-stop-facebook-meta-pixel-tracking',
+  '/guides/how-to-stop-fake-robot-captcha-verification-popups',
+  '/guides/how-to-stop-malvertising-popunders-and-redirects',
+  '/guides/how-to-stop-temu-shein-scam-popups-and-tracking',
+  '/guides/strip-utm-fbclid-gclid-tracking-links',
+  '/ios-app',
+  '/login',
+  '/order',
+  '/pricing',
+  '/privacy',
+  '/reddit',
+  '/refund',
+  '/releases',
+  '/setup',
+  '/setup/arc-browser-windows-mac',
+  '/setup/brave-browser-deepstealth',
+  '/setup/brave-macos-apple-silicon',
+  '/setup/chromium-linux-ubuntu',
+  '/setup/floorp-browser-firefox-fork',
+  '/setup/google-chrome-manifest-v3',
+  '/setup/kiwi-browser-android',
+  '/setup/librewolf-hardened-firefox',
+  '/setup/microsoft-edge-windows-11',
+  '/setup/mozilla-firefox-desktop-android',
+  '/setup/opera-gx-gaming-browser',
+  '/setup/orion-browser-macos-ios',
+  '/setup/thorium-chromium-browser',
+  '/setup/ungoogled-chromium-mv3',
+  '/setup/vivaldi-power-user-browser',
+  '/setup/waterfox-privacy-browser',
+  '/setup/zen-browser-privacy-tabs',
+  '/solutions',
+  '/solutions/1337x-torrent-indexer-block-video-ads',
+  '/solutions/anilist-myanimelist-tracker-block-video-ads',
+  '/solutions/anime-streaming-portals-stop-malvertising-popunders',
+  '/solutions/automotive-car-classifieds-block-video-ads',
+  '/solutions/bilibili-anime-video-block-video-ads',
+  '/solutions/bing-copilot-search-reduce-browser-ram-usage',
+  '/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders',
+  '/solutions/crunchyroll-anime-streams-block-video-ads',
+  '/solutions/curseforge-gaming-mods-stop-malvertising-popunders',
+  '/solutions/dailymotion-vimeo-embeds-block-video-ads',
+  '/solutions/dex-token-screeners-block-video-ads',
+  '/solutions/espn-sports-streaming-block-video-ads',
+  '/solutions/f1-motorsport-news-block-video-ads',
+  '/solutions/fandom-game-wikis-reduce-browser-ram-usage',
+  '/solutions/fextralife-game-wikis-stop-malvertising-popunders',
+  '/solutions/geeksforgeeks-dev-portals-block-video-ads',
+  '/solutions/github-copilot-dev-portals-block-video-ads',
+  '/solutions/imdb-movie-database-block-video-ads',
+  '/solutions/investing-tradingview-charts-filter-ai-slop-and-scams',
+  '/solutions/linkedin-feed-ads-block-video-ads',
+  '/solutions/lyrics-and-chords-tabs-block-video-ads',
+  '/solutions/manga-comic-readers-block-video-ads',
+  '/solutions/mangadex-web-reader-block-video-ads',
+  '/solutions/nexus-mods-community-stop-malvertising-popunders',
+  '/solutions/online-chess-gaming-block-video-ads',
+  '/solutions/quora-digest-answers-stop-malvertising-popunders',
+  '/solutions/roblox-web-community-filter-ai-slop-and-scams',
+  '/solutions/rumble-video-streams-block-video-ads',
+  '/solutions/smart-tv-web-browsers-block-video-ads',
+  '/solutions/soundcloud-audio-player-block-video-ads',
+  '/solutions/student-study-hubs-block-video-ads',
+  '/solutions/substack-newsletter-blogs-auto-reject-cookie-popups',
+  '/solutions/tech-gadget-review-blogs-auto-reject-cookie-popups',
+  '/solutions/threads-web-feed-stop-malvertising-popunders',
+  '/solutions/tiktok-web-reels-reduce-browser-ram-usage',
+  '/solutions/tradingview-charts-web-reduce-browser-ram-usage',
+  '/solutions/tumblr-blog-feeds-block-video-ads',
+  '/solutions/uk-news-websites-auto-reject-cookie-popups',
+  '/solutions/webtoon-manhwa-readers-block-video-ads',
+  '/solutions/x-twitter-feed-ads-block-video-ads',
+  '/support',
+  '/terms',
+  '/test-lab',
+  '/tools',
+  '/tools/browser-ram-calculator',
+  '/tools/test-lab',
+  '/uninstall',
+  '/vs',
+  '/vs/adblock-plus',
+  '/vs/adguard-extension',
+  '/vs/brave-shields',
+  '/vs/ghostery-privacy-ad-blocker',
+  '/vs/pie-adblock',
+  '/vs/total-adblock',
+  '/vs/ublock-origin-lite',
+  '/vs/windscribe-robert-adblock',
+  '/welcome'
+]);
+
 function isNoIndexPruneRoute(routePath) {
   const p = String(routePath || '').toLowerCase();
   return p === '/site' || p.startsWith('/site/') || NOINDEX_PRUNE_PATHS.has(p);
+}
+
+function isGone410Route(routePath) {
+  const p = String(routePath || '').toLowerCase().replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+  if (GONE_410_PATHS.has(p)) return true;
+  if (p === '/site' || p.startsWith('/site/')) return true;
+  if (p === '/stories' || p.startsWith('/stories/')) return !EXPLICIT_CONSOLIDATION_REDIRECTS.has(p);
+  if (p === '/campaigns' || p.startsWith('/campaigns/')) return !EXPLICIT_CONSOLIDATION_REDIRECTS.has(p);
+  if (p.startsWith('/glossary/')) return !EXPLICIT_CONSOLIDATION_REDIRECTS.has(p);
+  if (NOINDEX_PRUNE_PATHS.has(p)) return true;
+  if (/^\/(solutions|guides|setup|vs|tools|de|fr|es)\/[a-z0-9-]+$/i.test(p)) {
+    if (KEPT_HTML_ROUTES.has(p) || EXPLICIT_CONSOLIDATION_REDIRECTS.has(p) || PILLAR_CONSOLIDATION_TARGETS.has(p)) {
+      return false;
+    }
+    return true;
+  }
+  return false;
 }
 
 const NON_INDEXABLE_PAGES = new Set([
@@ -2357,8 +2511,6 @@ const NON_INDEXABLE_PAGES = new Set([
   'store-creatives.html',
   'welcome-concepts.html',
   'ios-app.html',
-  'sweepr-vpn-concepts.html',
-  'sweepr-vpn-mobile-redesign.html',
   'icon-animations-mockup.html',
   'ergonomic-mockup-1.html',
   'ergonomic-mockup-2.html',
@@ -2428,6 +2580,11 @@ function resolveConsolidationRedirect(routePath, fullPath = null, preloadedSeo =
   const explicitTarget = EXPLICIT_CONSOLIDATION_REDIRECTS.get(cleanKey);
   if (explicitTarget) {
     return followHopChain(explicitTarget);
+  }
+
+  const pillarTarget = PILLAR_CONSOLIDATION_TARGETS.get(cleanKey);
+  if (pillarTarget) {
+    return followHopChain(pillarTarget);
   }
 
   if (isNoIndexPruneRoute(cleanKey) || !/^\/(solutions|setup|vs|guides|glossary)\/[a-z0-9-]+$/i.test(cleanKey)) {
@@ -2557,6 +2714,22 @@ function sendNotFoundPage(req, res) {
   return res.end(req?.method === 'HEAD' ? undefined : html);
 }
 
+function sendGonePage(req, res) {
+  res.writeHead(410, {
+    'Content-Type': 'text/html; charset=utf-8',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'SAMEORIGIN',
+    'X-Robots-Tag': 'noindex, nofollow',
+    'Cache-Control': 'public, max-age=86400',
+    'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload'
+  });
+  return res.end(
+    req?.method === 'HEAD'
+      ? undefined
+      : '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>410 Gone | Sweepr DeepBlock</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed. Visit <a href="/">Sweepr DeepBlock</a>.</p></body></html>'
+  );
+}
+
 function sendJson(res, statusCode, payload, extraHeaders = {}, req = null) {
   let corsOrigin = PUBLIC_URL;
   const incomingReq = req || res.req;
@@ -2640,6 +2813,9 @@ function serveStaticOptimized(req, res, fullPath) {
           ? relFromWebsite.replace(/\/index\.html$/, '')
           : relFromWebsite.replace(/\.html$/, '');
       selfPath = '/' + selfSlug;
+      if (isGone410Route(selfPath)) {
+        return sendGonePage(req, res);
+      }
       isNoIndexPrune = isNoIndexPruneRoute(selfPath);
 
       cachedSeo = getCachedSeoHead(fullPath, stats.mtimeMs);
@@ -2672,11 +2848,7 @@ function serveStaticOptimized(req, res, fullPath) {
       res.writeHead(304, {
         'ETag': etag,
         'Last-Modified': lastModified,
-        'Vary': isDownloadRoute
-          ? 'Accept-Encoding, Sec-CH-UA-Platform, User-Agent'
-          : isHtml
-          ? 'Accept-Encoding, Sec-CH-UA-Platform'
-          : 'Accept-Encoding',
+        'Vary': 'Accept-Encoding',
         'Cache-Control': isHtml
           ? 'public, max-age=300, stale-while-revalidate=86400'
           : isSeoMetaFile
@@ -2714,7 +2886,7 @@ function serveStaticOptimized(req, res, fullPath) {
       'Cross-Origin-Opener-Policy': 'same-origin-allow-popups',
       'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
       'Content-Security-Policy': isHtml
-        ? "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://pay.google.com https://www.googletagmanager.com https://bat.bing.com https://bat.bing.net https://connect.facebook.net https://www.redditstatic.com https://ads.openai.com https://bzrcdn.openai.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://api.country.is https://get.geojs.io https://bat.bing.com https://bat.bing.net https://www.facebook.com https://alb.reddit.com https://conversions-config.reddit.com https://ads.openai.com https://bzrcdn.openai.com; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://pay.google.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
+        ? "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://pay.google.com https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.clarity.ms https://api.country.is https://get.geojs.io; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://pay.google.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
         : "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
     };
 
@@ -2736,12 +2908,11 @@ function serveStaticOptimized(req, res, fullPath) {
         headers['Content-Security-Policy'] =
           "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://pay.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://pay.google.com https://google.com/pay https://www.google.com/pay https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://pay.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
       }
-      headers['Accept-CH'] = 'Sec-CH-UA-Platform, Sec-CH-UA-Mobile, Sec-CH-UA-Model, Sec-CH-UA-Arch';
-      headers['Vary'] = headers['Vary'] ? `${headers['Vary']}, Sec-CH-UA-Platform` : 'Accept-Encoding, Sec-CH-UA-Platform';
-      if (isDownloadRoute || fileNameLower === 'download.html') {
-        if (!headers['Vary'].includes('User-Agent')) {
-          headers['Vary'] = `${headers['Vary']}, User-Agent`;
-        }
+      // Keep Vary strictly to Accept-Encoding on static HTML so Cloudflare Edge caches HTML (TTFB < 100ms).
+      // Dynamic store/OS redirects (?install=1, ?store=chrome|firefox) bypass serveStaticOptimized with no-store at /download.
+      headers['Vary'] = 'Accept-Encoding';
+      if (!isSensitiveAuthOrCheckout) {
+        headers['CDN-Cache-Control'] = 'public, max-age=600, stale-while-revalidate=86400';
       }
 
       if (NON_INDEXABLE_PAGES.has(fileNameLower) || isNoIndexPrune) {
@@ -3019,11 +3190,10 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
     </div>
 
     <div class="bg-slate-900/80 border border-sky-500/30 rounded-2xl p-4 text-left space-y-2 mt-4">
-      <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-400">Complete Your SWEEPR Security Suite</div>
-      <p class="text-xs text-slate-300">Extend protection beyond your browser with deep OS junk &amp; startup cleanup or device-wide WireGuard® VPN encryption:</p>
+      <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Verify Your Protection</div>
+      <p class="text-xs text-slate-300">Pin the Sweepr DeepBlock shield in your toolbar and run the 8-check live benchmark in your browser.</p>
       <div class="flex flex-wrap gap-2 pt-1">
-        <a href="https://sweeprcleaner.com/?utm_source=deepblock_a5&amp;utm_medium=checkout_success" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Explore Sweepr Cleaner &rarr;</a>
-        <a href="https://sweeprvpn.com/?utm_source=deepblock_a5&amp;utm_medium=checkout_success" rel="noopener" class="px-3 py-1.5 rounded-lg bg-sky-500/15 border border-sky-500/40 text-sky-300 text-xs font-bold no-underline">Explore Sweepr VPN &rarr;</a>
+        <a href="/test-lab" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Run 8/8 Test Lab &rarr;</a>
       </div>
     </div>
   </div>
@@ -3185,7 +3355,9 @@ const server = http.createServer(async (req, res) => {
   }
 
   if (req.method === 'GET' && BOT_UA_RE.test(ua) && !pathname.startsWith('/api/') && !pathname.startsWith('/metrics')) {
-    reportToSweeprCrm('/api/crm/seo/bot-hit?project=deepblock', { user_agent: ua, path: pathname, status: 200 });
+    res.once('finish', () => {
+      reportToSweeprCrm('/api/crm/seo/bot-hit?project=deepblock', { user_agent: ua, path: pathname, status: res.statusCode || 200 });
+    });
   }
 
   // Capture Affiliate / Partner ?ref= or ?aff= into a 90-day sweepr_ref cookie and report click to Central CRM
@@ -4248,7 +4420,7 @@ function getCachedDynamicDelta() {
   <g transform="translate(428, 305)">
     <rect width="310" height="140" rx="18" fill="#1e293b" stroke="#334155"/>
     <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">${hasRamParam ? 'RAM RECLAIMED' : 'DNR RULESETS'}</text>
-    <text x="28" y="108" fill="#38bdf8" font-family="monospace" font-size="44" font-weight="900">${hasRamParam ? `${ram} MB` : '3 ACTIVE'}</text>
+    <text x="28" y="108" fill="#38bdf8" font-family="monospace" font-size="44" font-weight="900">${hasRamParam ? `${ram} MB` : '5 ACTIVE'}</text>
   </g>
   <g transform="translate(768, 305)">
     <rect width="344" height="140" rx="18" fill="#1e293b" stroke="#334155"/>
@@ -4424,12 +4596,6 @@ function getCachedDynamicDelta() {
           monthlyAmountPence: 0,
           monthlyFormatted: formatAmount(0, localizedPricing)
         }
-      },
-      adPixels: {
-        uetTagId: (process.env.MICROSOFT_UET_TAG_ID || '343283087').trim(),
-        metaPixelId: (process.env.META_PIXEL_ID || '910118314453383').trim(),
-        redditPixelId: (process.env.REDDIT_PIXEL_ID || 'a2_jy81fs9ouy2u').trim(),
-        openaiPixelId: (process.env.OPENAI_PIXEL_ID || 'DRfCjPsivgeyx2fLbkPzFy').trim()
       }
     });
   }
@@ -4959,47 +5125,7 @@ function getCachedDynamicDelta() {
           }
         });
 
-        // Non-blocking OpenAI Conversions API (ads.openai.com) server-side dispatch
-        const openAiCapiKey = (process.env.OPENAI_CONVERSIONS_API_KEY || '').trim();
-        const openAiPixelId = (process.env.OPENAI_PIXEL_ID || 'DRfCjPsivgeyx2fLbkPzFy').trim();
-        const openAiEndpoint = (process.env.OPENAI_CONVERSIONS_ENDPOINT || 'https://ads.openai.com/v1/conversions').trim();
-        if (openAiCapiKey && typeof fetch === 'function') {
-          const emailHash = acc.email
-            ? crypto.createHash('sha256').update(String(acc.email).trim().toLowerCase()).digest('hex')
-            : undefined;
-          fetch(openAiEndpoint, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${openAiCapiKey}`
-            },
-            body: JSON.stringify({
-              pixel_id: openAiPixelId,
-              data: [
-                {
-                  event_name: 'Purchase',
-                  event_time: Math.floor(Date.now() / 1000),
-                  event_id: sub.id,
-                  action_source: 'website',
-                  event_source_url: `${PUBLIC_URL}/order`,
-                  user_data: {
-                    em: emailHash ? [emailHash] : undefined,
-                    client_ip_address: getClientIp(req),
-                    client_user_agent: req.headers['user-agent'] || undefined
-                  },
-                  custom_data: {
-                    value: conversionValue,
-                    currency: conversionCurrency,
-                    plan: acc.plan,
-                    ram_tamer: Boolean(acc.ramTamerAddon),
-                    content_ids: contentIds,
-                    content_type: 'product'
-                  }
-                }
-              ]
-            })
-          }).catch(() => {});
-        }
+        // Retired third-party ad-network CAPI server-side dispatch (Practice What You Preach privacy policy)
       }
 
       const sessionToken = signSessionCookie(acc.id, acc.email);
@@ -5031,120 +5157,9 @@ function getCachedDynamicDelta() {
     }
   }
 
-  // API 2b-capi: OpenAI Conversions API & Multi-Platform Server-Side Purchase Relay
+  // API 2b-capi: Disabled third-party ad pixel relay (Practice What You Preach privacy policy)
   if (req.method === 'POST' && pathname === '/api/conversions/openai') {
-    if (!isSameOriginWriteRequest(req)) {
-      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
-    }
-    if (!checkRateLimit(req, 'capi_openai', 30, 60000)) {
-      return sendJson(res, 429, { error: 'rate_limit_exceeded' });
-    }
-    const body = await readBody(req);
-    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
-    if (!body || typeof body !== 'object' || Array.isArray(body)) {
-      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
-    }
-    const eventName = String(body?.event_name || 'Purchase').slice(0, 64);
-    const eventId = String(body?.event_id || `ord_${Date.now()}`).slice(0, 128);
-    const value = Number(body?.value) > 0 ? Number(Number(body.value).toFixed(2)) : 59.99;
-    const currency = String(body?.currency || 'GBP').toUpperCase().slice(0, 8);
-    const plan = String(body?.plan || 'annual').slice(0, 32);
-    const ramTamer = Boolean(body?.ram_tamer);
-    const contentIds = Array.isArray(body?.content_ids)
-      ? body.content_ids.slice(0, 5).map((x) => String(x).slice(0, 64))
-      : [`deepblock_${plan}`, ...(ramTamer ? ['ram_tamer'] : [])];
-
-    reportToSweeprCrm('/v1/telemetry/event', {
-      event_name: 'ad_conversion_dispatched',
-      category: 'marketing',
-      os: 'web',
-      properties: {
-        platforms: ['ga4', 'microsoft_uet', 'meta_pixel', 'reddit_pixel', 'openai_capi'],
-        event_name: eventName,
-        event_id: eventId,
-        value,
-        currency,
-        plan,
-        ramTamerAddon: ramTamer,
-        contentIds
-      }
-    });
-
-    // Server-side GA4 purchase hit relay (ensures 100% conversion attribution even when client adblockers are active)
-    try {
-      const gaCookieMatch = String(req.headers.cookie || '').match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)/);
-      const cid = gaCookieMatch
-        ? gaCookieMatch[1]
-        : `${Math.abs(crypto.createHash('sha256').update(getClientIp(req) + String(req.headers['user-agent'] || '')).digest().readInt32BE(0))}.${Math.floor(Date.now() / 1000)}`;
-      const gaParams = new URLSearchParams({
-        v: '2',
-        tid: 'G-01MNBQSL9K',
-        cid,
-        en: 'purchase',
-        'ep.transaction_id': eventId,
-        'ep.currency': currency,
-        'epn.value': String(value),
-        'ep.plan': plan,
-        'ep.ram_tamer': String(ramTamer),
-        dl: `${PUBLIC_URL}/checkout/success`,
-        dt: 'SWEEPR Deepblock Pro Purchase',
-        _uip: getClientIp(req)
-      });
-      fetch(`https://region1.google-analytics.com/g/collect?${gaParams.toString()}`, {
-        method: 'POST',
-        headers: {
-          'User-Agent': req.headers['user-agent'] || 'Mozilla/5.0',
-          'X-Forwarded-For': getClientIp(req)
-        },
-        signal: AbortSignal.timeout(3000)
-      }).catch(() => {});
-    } catch {}
-
-    const openAiCapiKey = (process.env.OPENAI_CONVERSIONS_API_KEY || '').trim();
-    const openAiPixelId = (process.env.OPENAI_PIXEL_ID || 'DRfCjPsivgeyx2fLbkPzFy').trim();
-    const openAiEndpoint = (process.env.OPENAI_CONVERSIONS_ENDPOINT || 'https://ads.openai.com/v1/conversions').trim();
-    if (openAiCapiKey && typeof fetch === 'function') {
-      fetch(openAiEndpoint, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: `Bearer ${openAiCapiKey}`
-        },
-        body: JSON.stringify({
-          pixel_id: openAiPixelId,
-          data: [
-            {
-              event_name: eventName,
-              event_time: Math.floor(Date.now() / 1000),
-              event_id: eventId,
-              action_source: 'website',
-              event_source_url: `${PUBLIC_URL}/order`,
-              user_data: {
-                client_ip_address: getClientIp(req),
-                client_user_agent: req.headers['user-agent'] || undefined
-              },
-              custom_data: {
-                value,
-                currency,
-                plan,
-                ram_tamer: ramTamer,
-                content_ids: contentIds,
-                content_type: 'product'
-              }
-            }
-          ]
-        })
-      }).catch(() => {});
-    }
-
-    return sendJson(res, 200, {
-      ok: true,
-      event_id: eventId,
-      value,
-      currency,
-      plan,
-      ram_tamer: ramTamer
-    });
+    return sendJson(res, 410, { ok: false, error: 'ad_pixels_retired' }, {}, req);
   }
 
   // API 2c: Legacy /api/web-checkout endpoint (Disabled in live production unless ALLOW_DEV_MOCK_CHECKOUT=1)
@@ -8063,21 +8078,24 @@ function getCachedDynamicDelta() {
     (pathname === '/metrics/g/collect' || pathname === '/metrics/collect')
   ) {
     try {
-      const rawPost = req.method === 'POST' ? await readRawBody(req, 64 * 1024).catch(() => '') : '';
-      const clientIp = getClientIp(req);
-      const qs = new URLSearchParams(parsedUrl.search || '');
-      if (clientIp && !qs.has('_uip')) qs.set('_uip', clientIp);
-      const targetUrl = `https://region1.google-analytics.com/g/collect?${qs.toString()}`;
-      fetch(targetUrl, {
-        method: req.method,
-        headers: {
-          'User-Agent': req.headers['user-agent'] || 'Mozilla/5.0',
-          'Content-Type': req.headers['content-type'] || 'text/plain;charset=UTF-8',
-          'X-Forwarded-For': clientIp
-        },
-        body: req.method === 'POST' && rawPost ? rawPost : undefined,
-        signal: AbortSignal.timeout(3000)
-      }).catch(() => {});
+      const ua = String(req.headers['user-agent'] || '');
+      if (!BOT_UA_RE.test(ua)) {
+        const rawPost = req.method === 'POST' ? await readRawBody(req, 64 * 1024).catch(() => '') : '';
+        const clientIp = getClientIp(req);
+        const qs = new URLSearchParams(parsedUrl.search || '');
+        if (clientIp && !qs.has('_uip')) qs.set('_uip', clientIp);
+        const targetUrl = `https://region1.google-analytics.com/g/collect?${qs.toString()}`;
+        fetch(targetUrl, {
+          method: req.method,
+          headers: {
+            'User-Agent': ua || 'Mozilla/5.0',
+            'Content-Type': req.headers['content-type'] || 'text/plain;charset=UTF-8',
+            'X-Forwarded-For': clientIp
+          },
+          body: req.method === 'POST' && rawPost ? rawPost : undefined,
+          signal: AbortSignal.timeout(3000)
+        }).catch(() => {});
+      }
     } catch {}
     res.writeHead(204, {
       'Cache-Control': 'no-store, no-cache, must-revalidate',
@@ -8147,13 +8165,13 @@ function getCachedDynamicDelta() {
         gaQs.set(`ep.${cleanKey}`, String(v).slice(0, 100));
       }
     }
-    fetch(`https://region1.google-analytics.com/g/collect?${gaQs.toString()}`, {
-      method: 'POST',
-      headers: { 'User-Agent': ua, 'X-Forwarded-For': clientIp },
-      signal: AbortSignal.timeout(3000)
-    }).catch(() => {});
-
     if (!BOT_UA_RE.test(ua)) {
+      fetch(`https://region1.google-analytics.com/g/collect?${gaQs.toString()}`, {
+        method: 'POST',
+        headers: { 'User-Agent': ua, 'X-Forwarded-For': clientIp },
+        signal: AbortSignal.timeout(3000)
+      }).catch(() => {});
+
       reportToSweeprCrm('/v1/telemetry/event', {
         event_name: `ga4_${eventName}`,
         category: 'funnel',
@@ -8373,6 +8391,10 @@ function getCachedDynamicDelta() {
     return sendErrorResponse(res, 403, '403 Forbidden');
   }
 
+  if (isGone410Route(pathname)) {
+    return sendGonePage(req, res);
+  }
+
   try {
     const realRoot = fs.realpathSync(resolvedRoot);
     const realTarget = fs.realpathSync(fullPath);
@@ -8413,14 +8435,6 @@ global.__cmoAutomationJobs = [
     outputFile: 'data/keyword-opportunity-matrix.json',
     intervalMs: 12 * 60 * 60 * 1000,
     timeoutMs: 90000
-  },
-  {
-    id: 'sync_geo_and_llms',
-    name: 'Unified GEO, llms.txt, pad.xml & Benchmark Feed Sync',
-    script: 'scripts/sync-geo-and-llms.mjs',
-    outputFile: 'website/geo-benchmark-feed.json',
-    intervalMs: 12 * 60 * 60 * 1000,
-    timeoutMs: 45000
   },
   {
     id: 'enrich_pillars_live_proof',
@@ -8488,15 +8502,6 @@ global.__cmoAutomationJobs = [
     outputFile: 'data/filter-harvest-report.json',
     intervalMs: 24 * 60 * 60 * 1000,
     timeoutMs: 180000
-  },
-  {
-    id: 'deepblock_seo_drip',
-    name: 'IndexNow Priority Indexing, Store Backlink & PAD Syndication',
-    script: 'scripts/deepblock-seo-drip.mjs',
-    args: ['20'],
-    outputFile: 'website/indexing-queue.json',
-    intervalMs: 12 * 60 * 60 * 1000,
-    timeoutMs: 120000
   },
   {
     id: 'daily_seo_pagespeed_audit',
@@ -8577,7 +8582,6 @@ function drainCmoAutomationQueue() {
         fs.writeFileSync(stateFile, JSON.stringify(state, null, 2), 'utf8');
       } catch {}
       if (nextJob.id === 'keyword_research_engine') global.__kwMatrixCache = null;
-      if (nextJob.id === 'sync_geo_and_llms') global.__liveProofCache = null;
       global.__cmoRunningJob = null;
       if (SWEEPR_CRM_API_KEY || CRM_ADMIN_PASSWORD) {
         crm.reportServiceHealth({

@@ -1,13 +1,9 @@
-// Multi-Language Switcher (EN, DE, FR, ES, IT, PT, NL, JA)
+// Multi-Language Switcher (EN, DE, FR, ES)
 const LANG_FLAGS = {
   en: { flag: '🇬🇧', code: 'EN', path: '/' },
   de: { flag: '🇩🇪', code: 'DE', path: '/de' },
   fr: { flag: '🇫🇷', code: 'FR', path: '/fr' },
-  es: { flag: '🇪🇸', code: 'ES', path: '/es' },
-  it: { flag: '🇮🇹', code: 'IT' },
-  pt: { flag: '🇵🇹', code: 'PT' },
-  nl: { flag: '🇳🇱', code: 'NL' },
-  ja: { flag: '🇯🇵', code: 'JA' }
+  es: { flag: '🇪🇸', code: 'ES', path: '/es' }
 };
 
 function getPathLanguage() {

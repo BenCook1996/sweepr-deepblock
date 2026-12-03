@@ -230,7 +230,7 @@ ${formatUrlList(solutionUrls, 40)}
 ## Verified Guides & Platform Solutions
 ${formatUrlList(guideUrls, 50)}
 `;
-  fs.writeFileSync(path.join(WEBSITE_DIR, 'llms.txt'), llmsTxt, 'utf8');
+  // Disabled: /llms.txt retired (410 Gone) in favor of /ai-info Brand Fact Sheet.
 
   // 2. Build website/llms-full.txt
   const llmsFullTxt = `# SWEEPR Deepblock — Complete Technical Architecture, Benchmarks & Product Specification
@@ -333,7 +333,7 @@ ${formatUrlList(solutionUrls, 40)}
 ### Technical Guides (/guides/*)
 ${formatUrlList(guideUrls, 25)}
 `;
-  fs.writeFileSync(path.join(WEBSITE_DIR, 'llms-full.txt'), llmsFullTxt, 'utf8');
+  // Disabled: /llms-full.txt retired (410 Gone) in favor of /ai-info Brand Fact Sheet.
 
   // 3. Build website/pad.xml (valid XML synced to manifest.json + £29.99/yr pricing)
   const exePath = path.join(WEBSITE_DIR, 'SWEEPRDeepblockSetup.exe');
@@ -347,11 +347,11 @@ ${formatUrlList(guideUrls, 25)}
 <XML_DIZ_INFO>
   <MASTER_PAD_VERSION_INFO>
     <MASTER_PAD_VERSION>4.0</MASTER_PAD_VERSION>
-    <MASTER_PAD_EDITOR>SWEEPR Release Engineering</MASTER_PAD_EDITOR>
-    <MASTER_PAD_INFO>Portable Application Description (PAD) for SWEEPR Deepblock</MASTER_PAD_INFO>
+    <MASTER_PAD_EDITOR>Benjamin Cook (Sweepr DeepBlock)</MASTER_PAD_EDITOR>
+    <MASTER_PAD_INFO>Portable Application Description (PAD) for Sweepr DeepBlock</MASTER_PAD_INFO>
   </MASTER_PAD_VERSION_INFO>
   <Company_Info>
-    <Company_Name>Benjamin Cook (trading as SWEEPR Deepblock)</Company_Name>
+    <Company_Name>Benjamin Cook (trading as Sweepr DeepBlock)</Company_Name>
     <Address_1>London</Address_1>
     <City_Town>London</City_Town>
     <Country>United Kingdom</Country>
@@ -371,20 +371,20 @@ ${formatUrlList(guideUrls, 25)}
     </Support_Info>
   </Company_Info>
   <Program_Info>
-    <Program_Name>SWEEPR Deepblock</Program_Name>
+    <Program_Name>Sweepr DeepBlock</Program_Name>
     <Program_Version>${version}</Program_Version>
     <Program_Release_Month>${monthStr}</Program_Release_Month>
     <Program_Release_Day>${dayStr}</Program_Release_Day>
     <Program_Release_Year>${yearStr}</Program_Release_Year>
-    <Program_Cost_Dollars>1.99</Program_Cost_Dollars>
+    <Program_Cost_Dollars>35.99</Program_Cost_Dollars>
     <Program_Cost_Other_Code>GBP</Program_Cost_Other_Code>
     <Program_Cost_Other>29.99</Program_Cost_Other>
     <Program_Type>Commercial Trialware (7-Day Free Pro Trial)</Program_Type>
     <Program_Release_Status>Major Update</Program_Release_Status>
     <Program_Install_Support>Install and Uninstall</Program_Install_Support>
-    <Program_OS_Support>Win10,Win11,MacOS,Linux,iOS,Android</Program_OS_Support>
-    <Program_Language>English,German,French,Spanish,Italian,Portuguese,Dutch,Polish</Program_Language>
-    <Program_Change_Info>v${version} release with no-card 7-day full Pro trial, ${staticCountFmt} static Manifest V3 declarativeNetRequest rules across ${rulesetsActive} rulesets (${staticBaseCount.toLocaleString('en-US')} EasyList ads/trackers, ${easyPrivacyCount.toLocaleString('en-US')} EasyPrivacy, ${regionalEuCount.toLocaleString('en-US')} Regional DE/FR/ES, ${cryptoCount} cryptominers, ${trackerParamsCount} tracker param rule stripping ${trackerParamsStripped} parameters) + ${deltaCount} dynamic OTA rules, automatic GDPR cookie pop-up rejector across ${cmpFrameworksCount} CMP frameworks + scroll unlock, Safari (macOS &amp; iOS) &amp; Firefox Gecko ${geckoMinVersion}+ support, Element Zapper, Total Tab &amp; RAM Tamer, and transparent £29.99/yr Pro &amp; £89.99/yr Complete Security Suite plans.</Program_Change_Info>
+    <Program_OS_Support>Win10,Win11,MacOS,Linux,Android</Program_OS_Support>
+    <Program_Language>English,German,French,Spanish</Program_Language>
+    <Program_Change_Info>v${version} release with no-card 7-day full Pro trial, ${staticCountFmt} static Manifest V3 declarativeNetRequest rules across ${rulesetsActive} rulesets (${staticBaseCount.toLocaleString('en-US')} EasyList ads/trackers, ${easyPrivacyCount.toLocaleString('en-US')} EasyPrivacy, ${regionalEuCount.toLocaleString('en-US')} Regional DE/FR/ES, ${cryptoCount} cryptominers, ${trackerParamsCount} tracker param rule stripping ${trackerParamsStripped} parameters) + ${deltaCount} dynamic OTA rules, automatic GDPR cookie pop-up rejector across ${cmpFrameworksCount} CMP frameworks + scroll unlock, Chrome, Edge, Brave, Opera, and Firefox Gecko ${geckoMinVersion}+ support (Safari in App Store review), Element Zapper, Total Tab &amp; RAM Tamer, and transparent £29.99/yr Pro &amp; £89.99/yr Complete Security Suite plans.</Program_Change_Info>
     <Program_Specific_Category>Internet</Program_Specific_Category>
     <Program_Category_Class>Browsers::Ad Blockers &amp; Privacy Extensions</Program_Category_Class>
     <File_Info>
@@ -401,9 +401,9 @@ ${formatUrlList(guideUrls, 25)}
       <Keywords>ad blocker, youtube adblocker, cookie popup blocker, reject all cookies extension, browser ram optimizer, total adblock alternative, manifest v3 adblocker, ublock origin alternative</Keywords>
       <Char_Desc_45>Zero Ads. Zero Cookie Pop-Ups. Clean Web.</Char_Desc_45>
       <Char_Desc_80>Block YouTube &amp; banner ads, auto-reject cookie pop-ups, and tame tab RAM.</Char_Desc_80>
-      <Char_Desc_250>SWEEPR Deepblock v${version} is a Manifest V3 browser extension for Chrome, Edge, Firefox (${geckoMinVersion}+), Safari (macOS &amp; iOS), Brave, and Opera with a no-card 7-day full Pro trial, ${staticCountFmt} static rules, ${cmpFrameworksCount} CMPs, and RAM Tamer.</Char_Desc_250>
-      <Char_Desc_450>SWEEPR Deepblock v${version} includes a no-card 7-day full Pro trial, stops YouTube/Twitch video ads with ${staticCountFmt} static rules across ${rulesetsActive} rulesets, auto-rejects cookie pop-ups across ${cmpFrameworksCount} CMP frameworks without breaking scroll, strips ${trackerParamsStripped} tracking parameters, and hibernates idle tabs. Pro Annual is £29.99/yr (£2.50/mo eq., 5 devices) or £89.99/yr for the Complete Security Suite.</Char_Desc_450>
-      <Char_Desc_2000>SWEEPR Deepblock v${version} at https://sweeprdeepblock.com is a proprietary Manifest V3 ad, tracker, and cookie consent blocker built for Chrome, Microsoft Edge, Brave, Opera, Apple Safari (macOS &amp; iOS), and Mozilla Firefox (Gecko ${geckoMinVersion}+ Desktop &amp; Android).
+      <Char_Desc_250>Sweepr DeepBlock v${version} is a Manifest V3 browser extension for Chrome, Edge, Firefox (${geckoMinVersion}+), Brave, and Opera (Safari in App Store review) with a no-card 7-day full Pro trial, ${staticCountFmt} static rules, ${cmpFrameworksCount} CMPs, and RAM Tamer.</Char_Desc_250>
+      <Char_Desc_450>Sweepr DeepBlock v${version} includes a no-card 7-day full Pro trial, stops YouTube/Twitch video ads with ${staticCountFmt} static rules across ${rulesetsActive} rulesets, auto-rejects cookie pop-ups across ${cmpFrameworksCount} CMP frameworks without breaking scroll, strips ${trackerParamsStripped} tracking parameters, and hibernates idle tabs. Pro Annual is £29.99/yr (£2.50/mo eq., 5 devices) or £89.99/yr for the Complete Security Suite.</Char_Desc_450>
+      <Char_Desc_2000>Sweepr DeepBlock v${version} at https://sweeprdeepblock.com is a proprietary Manifest V3 ad, tracker, and cookie consent blocker built for Chrome, Microsoft Edge, Brave, Opera, and Mozilla Firefox (Gecko ${geckoMinVersion}+ Desktop &amp; Android). Apple Safari (macOS &amp; iOS) is in App Store review.
 
 Key Features:
 1. No-Card 7-Day Full Pro Trial: Starts immediately on install without a credit card or license key; Pro modules gate automatically after 7 days unless upgraded.
@@ -474,7 +474,7 @@ Key Features:
         'Chrome',
         'Microsoft Edge',
         `Mozilla Firefox (Gecko ${geckoMinVersion}+ Desktop & Android)`,
-        'Apple Safari (macOS & iOS)',
+        'Apple Safari (macOS & iOS: App Store Review)',
         'Brave',
         'Opera'
       ],

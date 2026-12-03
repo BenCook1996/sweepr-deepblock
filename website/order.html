@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
   <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
@@ -759,7 +759,7 @@
         <a href="/support" class="text-gray-600 hover:text-emerald-700 transition-colors">Support &amp; Help</a>
         <a rel="nofollow" href="/login" class="text-gray-600 hover:text-emerald-700 transition-colors">Customer Portal</a>
       </div>
-      <p class="text-gray-400">&copy; 2026 Benjamin Cook (trading as SWEEPR Deepblock). All rights reserved. SWEEPR Deepblock is an independent ad-blocking &amp; browser privacy software.</p>
+      <p class="text-gray-400">&copy; 2026 Benjamin Cook (trading as Sweepr DeepBlock). UK Sole Trader. All rights reserved. Sweepr DeepBlock is independent ad-blocking &amp; browser privacy software.</p>
     </div>
   </footer>
 
@@ -874,8 +874,8 @@
 
                 <!-- Row 2: 1-Line Unified Telemetry Pill -->
                 <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 mb-2 flex items-center justify-between text-[8.5px] font-bold text-slate-600">
-                  <span>Ads: <strong class="text-emerald-600">1,482</strong> · Cookies: <strong class="text-emerald-600">319</strong> · <strong class="text-emerald-600">⚡ 1.8 GB Saved</strong></span>
-                  <span class="text-[7.5px] px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-extrabold">SAFE</span>
+                  <span>Rules: <strong class="text-emerald-600">36,019</strong> · CMPs: <strong class="text-emerald-600">160</strong> · <strong class="text-emerald-600">5 Devices</strong></span>
+                  <span class="text-[7.5px] px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-extrabold">MV3</span>
                 </div>
 
                 <!-- Row 3: Single Primary Action -->
@@ -1374,49 +1374,7 @@
       }
     }
 
-    // 0b. Ad Platform Conversion Pixels & OpenAI Conversions API (Microsoft UET, Meta Pixel, Reddit Pixel, OpenAI Ads)
-    window.uetq = window.uetq || [];
-    if (typeof window.fbq !== 'function') {
-      const fbqShim = function () {
-        fbqShim.callMethod ? fbqShim.callMethod.apply(fbqShim, arguments) : fbqShim.queue.push(arguments);
-      };
-      fbqShim.push = fbqShim;
-      fbqShim.loaded = true;
-      fbqShim.version = '2.0';
-      fbqShim.queue = [];
-      window.fbq = fbqShim;
-      window._fbq = fbqShim;
-    }
-    if (typeof window.rdt !== 'function') {
-      const rdtShim = function () {
-        rdtShim.sendEvent ? rdtShim.sendEvent.apply(rdtShim, arguments) : rdtShim.callQueue.push(arguments);
-      };
-      rdtShim.callQueue = [];
-      window.rdt = rdtShim;
-    }
-    if (typeof window.oaiq !== 'function') {
-      const oaiqShim = function () {
-        oaiqShim.q.push(arguments);
-      };
-      oaiqShim.q = [];
-      window.oaiq = oaiqShim;
-    }
-    if (typeof window.oai !== 'function') {
-      const oaiShim = function () {
-        oaiShim.queue.push(arguments);
-      };
-      oaiShim.queue = [];
-      window.oai = oaiShim;
-    }
-
-    let adPixelsInitialized = false;
-    function initAdPixels(adPixels = {}) {
-      if (adPixelsInitialized) return;
-      adPixelsInitialized = true;
-      // Conversion tracking is relayed server-side (e.g. /api/conversions/openai) to preserve strict checkout CSP and PCI isolation.
-      void adPixels;
-    }
-
+    // 0b. First-Party Purchase Telemetry (Zero Third-Party Ad Pixels)
     async function firePurchaseConversions(confirmData = {}, fallbackSubId = '') {
       try {
         const rawValue =
@@ -1428,73 +1386,8 @@
         const plan = String(confirmData?.plan || selectedPlan || 'annual');
         const ramTamer = true;
         const transactionId = String(confirmData?.subscriptionId || fallbackSubId || `ord_${Date.now()}`);
-        const contentIds = Array.isArray(confirmData?.contentIds) && confirmData.contentIds.length > 0
-          ? confirmData.contentIds
-          : [`deepblock_${plan}`];
 
-        // 1. Microsoft / Bing UET (uetq.push) — Tag ID: 343283087
-        window.uetq = window.uetq || [];
-        window.uetq.push('event', 'purchase', {
-          revenue_value: value,
-          currency: currency,
-          transaction_id: transactionId,
-          event_category: plan,
-          event_label: plan
-        });
-
-        // 2. Meta Pixel (fbq('track', 'Purchase', { value, currency })) — Dataset ID: 910118314453383
-        if (typeof window.fbq === 'function') {
-          window.fbq(
-            'track',
-            'Purchase',
-            {
-              value: value,
-              currency: currency,
-              content_name: `SWEEPR Deepblock Pro (${plan})`,
-              content_ids: contentIds,
-              content_type: 'product',
-              num_items: 1
-            },
-            { eventID: transactionId }
-          );
-        }
-
-        // 3. Reddit Pixel (rdt('track', 'Purchase')) — Pixel ID: a2_jy81fs9ouy2u
-        if (typeof window.rdt === 'function') {
-          window.rdt('track', 'Purchase', {
-            value: value,
-            currency: currency,
-            transactionId: transactionId,
-            itemCount: 1,
-            products: [
-              { id: `deepblock_${plan}`, name: `SWEEPR Deepblock Pro (${plan})`, category: 'software' }
-            ]
-          });
-        }
-
-        // 4. OpenAI Ads Pixel (oaiq) & Server-Side Conversions API (ads.openai.com) — Pixel ID: DRfCjPsivgeyx2fLbkPzFy
-        if (typeof window.oaiq === 'function') {
-          window.oaiq('track', 'Purchase', {
-            value: value,
-            currency: currency,
-            transaction_id: transactionId,
-            plan: plan,
-            ram_tamer: ramTamer,
-            content_ids: contentIds
-          });
-        }
-        if (typeof window.oai === 'function') {
-          window.oai('track', 'Purchase', {
-            value: value,
-            currency: currency,
-            transaction_id: transactionId,
-            plan: plan,
-            ram_tamer: ramTamer,
-            content_ids: contentIds
-          });
-        }
-
-        // 5. Google Analytics 4 (GA4 E-Commerce purchase + first-party server relay)
+        // First-party GA4 E-Commerce purchase + server relay
         if (typeof window.gtag === 'function') {
           window.gtag('event', 'purchase', {
             transaction_id: transactionId,
@@ -1503,7 +1396,7 @@
             items: [
               {
                 item_id: `deepblock_${plan}`,
-                item_name: `SWEEPR Deepblock Pro (${plan})`,
+                item_name: `Sweepr DeepBlock Pro (${plan})`,
                 price: value,
                 quantity: 1
               }
@@ -1519,21 +1412,6 @@
             ram_tamer: ramTamer
           });
         }
-
-        await fetch('/api/conversions/openai', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          keepalive: true,
-          body: JSON.stringify({
-            event_name: 'Purchase',
-            event_id: transactionId,
-            value: value,
-            currency: currency,
-            plan: plan,
-            ram_tamer: ramTamer,
-            content_ids: contentIds
-          })
-        }).catch(() => {});
 
         const banditVariant =
           window.__sweeprAbVariant ||
@@ -1581,9 +1459,6 @@
         const res = await fetch('/api/checkout-config' + (window.location.search || ''));
         if (res.ok) {
           checkoutConfig = await res.json();
-          if (checkoutConfig.adPixels) {
-            initAdPixels(checkoutConfig.adPixels);
-          }
           if (checkoutConfig.publishableKey) {
             const pk = checkoutConfig.publishableKey;
             const mount = () => {

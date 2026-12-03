@@ -13,6 +13,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 concurrency:
   group: sweepr-deepblock-cloud-seo-cmo
@@ -69,15 +70,7 @@ jobs:
           node scripts/build-aso-store-listings.mjs
           node scripts/build-stage3-expansion-ads.mjs
 
-      - name: 4. Run White-Hat Store Backlink Audit, PAD 4.0 Probe & Dual-Sitemap IndexNow
-        env:
-          SWEEPR_RAILWAY_CRM: ${{ secrets.SWEEPR_RAILWAY_CRM || 'https://sweepr-crm-production.up.railway.app' }}
-          CRM_ADMIN_USER: ${{ secrets.CRM_ADMIN_USER || 'admin' }}
-          CRM_ADMIN_PASSWORD: ${{ secrets.CRM_ADMIN_PASSWORD }}
-        run: |
-          node scripts/deepblock-seo-drip.mjs
-
-      - name: 5. Final Technical SEO & Consolidation Regression Gate (0 Errors / 0 Warnings) + CRM Sync
+      - name: 4. Final Technical SEO & Consolidation Regression Gate (0 Errors / 0 Warnings) + CRM Sync
         env:
           SWEEPR_CRM_API_KEY: ${{ secrets.SWEEPR_CRM_API_KEY }}
           CRM_ADMIN_USER: ${{ secrets.CRM_ADMIN_USER || 'admin' }}
@@ -86,15 +79,14 @@ jobs:
           node scripts/technical-seo-audit.mjs
           node scripts/log-seo-changes-to-crm.mjs
 
-      - name: 6. Commit & Push Updated SEO, Telemetry & CMO Reports to Main (Triggers Railway Deploy)
-        run: |
-          git config user.name "SWEEPR DeepBlock Cloud CMO Bot"
-          git config user.email "bot@sweeprdeepblock.com"
-          git add website/ data/ dist/ TECHNICAL_SEO_AUDIT_LOG.md
-          if git diff --staged --quiet; then
-            echo "No net-new repository changes to commit."
-          else
-            git commit -m "chore(cloud-cmo): automated GSC/GA4 sync, pillar SEO guard, and IndexNow pipeline"
-            git pull --rebase --autostash -X ours origin main
-            git push origin main
-          fi
+      - name: 5. Create Draft Pull Request for Human Review (Never Auto-Push to Main)
+        uses: peter-evans/create-pull-request@v6
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          commit-message: "chore(cloud-cmo): automated GSC/GA4 sync & telemetry audit"
+          branch: "chore/daily-seo-telemetry"
+          title: "Daily SEO Telemetry & Audit Report (Review Required)"
+          body: "Automated read-only telemetry sync. Review diff against Prune-Before-Launch Gate before merging."
+          add-paths: |
+            data/
+            TECHNICAL_SEO_AUDIT_LOG.md

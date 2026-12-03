@@ -40,15 +40,10 @@ jobs:
           node scripts/cloud-security-audit.mjs --append-log
           node scripts/technical-seo-audit.mjs
 
-      - name: Commit & Push Security Audit Report to Main
-        run: |
-          git config user.name "SWEEPR DeepBlock Security Bot"
-          git config user.email "security@sweeprdeepblock.com"
-          git add SECURITY_AUDIT_LOG.md data/security-audit-report.json data/automation-scheduler-state.json
-          if git diff --staged --quiet; then
-            echo "No new security audit log changes to commit."
-          else
-            git commit -m "chore(security): automated weekly cloud white-hat security audit"
-            git pull --rebase --autostash -X ours origin main
-            git push origin main
-          fi
+      - name: Upload Security Audit Report Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-security-audit-report
+          path: |
+            SECURITY_AUDIT_LOG.md
+            data/security-audit-report.json

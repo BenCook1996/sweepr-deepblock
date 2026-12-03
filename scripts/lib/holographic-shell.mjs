@@ -39,8 +39,8 @@ export const PRODUCT_FACTS = Object.freeze({
   }),
   trackerParamsStripped: 229,
   cmpFrameworks: 160,
-  operatingSystem: 'Chrome, Microsoft Edge, Firefox, Safari (macOS & iOS), Brave, Opera, Windows, macOS, Linux, iOS, Android (Firefox)',
-  browsersLabel: 'Chrome, Edge, Firefox, Safari, Brave & Opera',
+  operatingSystem: 'Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)',
+  browsersLabel: 'Chrome, Edge, Firefox, Brave & Opera (Safari in review)',
   devicesIncluded: 5,
   pricing: Object.freeze({
     introMonthlyGbp: 1.99,
@@ -634,7 +634,7 @@ export function renderComparisonTable({ headers = [], rows = [], caption = '', i
 
 export function renderCallout({ title = '', bodyHtml = '', tone = 'emerald' } = {}) {
   const titleHtml = title
-    ? `<h3 class="text-base font-extrabold text-gray-900 mb-1.5">${escapeHtml(title)}</h3>`
+    ? `<h2 class="text-base font-extrabold text-gray-900 mb-1.5">${escapeHtml(title)}</h2>`
     : '';
   if (tone === 'amber') {
     return `<div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
@@ -712,33 +712,11 @@ export function renderFooter({ currentPath = '/', lang = 'en', includeMobileStic
   const normPath = normalizeUrlPath(String(currentPath || '/').split('?')[0].split('#')[0]).toLowerCase();
   const includeLegalAndGlossary = CORE_FOOTER_LEGAL_PATHS.has(normPath);
 
-  const renderList = (items) =>
-    items
-      .map(
-        (it) =>
-          `<li><a href="${escapeHtml(it.href)}" class="hover:text-emerald-600 transition-colors">${escapeHtml(it.label)}</a></li>`
-      )
-      .join('\n              ');
-
-  const coreDrawerItems = includeLegalAndGlossary
-    ? KEPT_DIRECTORY_95.core
-    : KEPT_DIRECTORY_95.core.filter((it) => it.href !== '/privacy' && it.href !== '/glossary');
-
-  const col1 = [...KEPT_DIRECTORY_95.setup, ...KEPT_DIRECTORY_95.vs];
-  const col2 = KEPT_DIRECTORY_95.solutions.slice(0, 20);
-  const col3 = KEPT_DIRECTORY_95.solutions.slice(20);
-  const col4 = [
-    ...KEPT_DIRECTORY_95.guides,
-    ...KEPT_DIRECTORY_95.tools,
-    ...coreDrawerItems,
-    ...KEPT_DIRECTORY_95.locales
-  ];
-
   const stickyCta = includeMobileStickyCta
     ? `
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
-      <div class="text-xs font-extrabold text-gray-900 truncate">SWEEPR Deepblock</div>
+      <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
       <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
@@ -749,71 +727,35 @@ export function renderFooter({ currentPath = '/', lang = 'en', includeMobileStic
     : '';
 
   const yearLabel = lang === 'de' ? 'Alle Rechte vorbehalten.' : lang === 'fr' ? 'Tous droits réservés.' : lang === 'es' ? 'Todos los derechos reservados.' : 'All rights reserved.';
-  const glossaryFooterLink = includeLegalAndGlossary
-    ? '\n        <a href="/glossary" class="hover:text-emerald-600 transition-colors">Glossary</a>'
-    : '';
   const privacyFooterLink = includeLegalAndGlossary
-    ? '\n        <a href="/privacy" class="hover:text-emerald-600 transition-colors">Privacy Policy</a>'
+    ? '\n          <a href="/privacy" class="hover:text-emerald-700">Privacy Policy</a>'
     : '';
 
   return `  <footer class="mt-auto pt-8 pb-24 md:pb-8 text-center text-gray-500 text-xs sm:text-sm border-t border-gray-200/70">
     <div class="max-w-5xl mx-auto px-4">
-      <div class="flex flex-wrap justify-center gap-x-6 gap-y-2 mb-3 font-medium text-gray-600">
-        <a href="/pricing" class="hover:text-emerald-600 transition-colors">Pricing</a>
-        <a href="/vs" class="hover:text-emerald-600 transition-colors">Comparisons</a>
-        <a href="/solutions" class="hover:text-emerald-600 transition-colors">Solutions</a>
-        <a href="/setup" class="hover:text-emerald-600 transition-colors">Setups</a>
-        <a href="/guides" class="hover:text-emerald-600 transition-colors">Guides</a>
-        <a href="/tools" class="hover:text-emerald-600 transition-colors">Diagnostic Tools</a>
-        <a href="/test-lab" class="hover:text-emerald-600 transition-colors">Free Adblock Test Lab</a>
-        <a href="/benchmarks" class="hover:text-emerald-600 transition-colors">Benchmarks</a>${glossaryFooterLink}
-        <a href="/vs/total-adblock" class="hover:text-emerald-600 transition-colors">vs Total Adblock</a>
-        <a href="/download" class="hover:text-emerald-600 transition-colors">Browser Extension</a>
-        <a href="/de" hreflang="de" class="hover:text-emerald-600 transition-colors">Deutsch (DE)</a>
-        <a href="/fr" hreflang="fr" class="hover:text-emerald-600 transition-colors">Français (FR)</a>
-        <a href="/es" hreflang="es" class="hover:text-emerald-600 transition-colors">Español (ES)</a>
-        <a rel="nofollow" href="/login" class="hover:text-emerald-600 transition-colors">Customer Portal</a>
-        <a href="/support" class="hover:text-emerald-600 transition-colors">Support &amp; Help</a>${privacyFooterLink}
-        <a href="/terms" class="hover:text-emerald-600 transition-colors">Terms of Service</a>
-        <a href="/refund" class="hover:text-emerald-600 transition-colors">Refund Policy</a>
-      </div>
-
-      <details class="group text-center">
-        <summary class="inline-flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs text-gray-400 hover:text-gray-600 cursor-pointer list-none select-none py-1">
-          <span>&copy; 2026 Benjamin Cook (trading as SWEEPR Deepblock). ${escapeHtml(yearLabel)}</span>
-          <span aria-hidden="true">&middot;</span>
-          <span class="font-semibold text-gray-500 group-hover:text-emerald-700 inline-flex items-center gap-1 transition-colors">
-            <span>All 95 Setup Guides, Comparisons &amp; Tools</span>
-            <span class="text-emerald-600 transition-transform group-open:rotate-180">▾</span>
-          </span>
-        </summary>
-        <div class="mt-4 p-5 rounded-2xl border border-gray-200/80 bg-white text-left grid grid-cols-2 sm:grid-cols-4 gap-6 text-xs text-gray-500 shadow-xs">
-          <div>
-            <div class="font-bold text-gray-800 uppercase tracking-wider mb-2 text-[11px]">Setup Guides &amp; Comparisons</div>
-            <ul class="space-y-1.5">
-              ${renderList(col1)}
-            </ul>
-          </div>
-          <div>
-            <div class="font-bold text-gray-800 uppercase tracking-wider mb-2 text-[11px]">Platform Ad Solutions</div>
-            <ul class="space-y-1.5">
-              ${renderList(col2)}
-            </ul>
-          </div>
-          <div>
-            <div class="font-bold text-gray-800 uppercase tracking-wider mb-2 text-[11px]">Streaming, Wikis &amp; Feeds</div>
-            <ul class="space-y-1.5">
-              ${renderList(col3)}
-            </ul>
-          </div>
-          <div>
-            <div class="font-bold text-gray-800 uppercase tracking-wider mb-2 text-[11px]">Guides, Tools &amp; Core</div>
-            <ul class="space-y-1.5">
-              ${renderList(col4)}
-            </ul>
-          </div>
+      <div class="mt-2 pt-2 text-xs text-gray-600 space-y-3">
+        <div class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">Popular Ad Blocker Guides &amp; Comparisons</div>
+        <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
+          <a href="/vs" class="hover:text-emerald-700">Comparisons</a>
+          <a href="/vs/total-adblock" class="hover:text-emerald-700">vs Total Adblock</a>
+          <a href="/vs/ublock-origin-lite" class="hover:text-emerald-700">vs uBlock Origin Lite</a>
+          <a href="/vs/adguard-extension" class="hover:text-emerald-700">vs AdGuard</a>
+          <a href="/vs/adblock-plus" class="hover:text-emerald-700">vs AdBlock Plus</a>
+          <a href="/setup/thorium-chromium-browser" class="hover:text-emerald-700">Thorium Adblock Setup</a>
+          <a href="/setup/google-chrome-manifest-v3" class="hover:text-emerald-700">Chrome MV3 Setup</a>
+          <a href="/setup/mozilla-firefox-desktop-android" class="hover:text-emerald-700">Firefox Setup</a>
+          <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
+          <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
+          <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
+          <a href="/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
+          <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
+          <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>${privacyFooterLink}
+          <a href="/terms" class="hover:text-emerald-700">Terms of Service</a>
+          <a href="/refund" class="hover:text-emerald-700">Refund Policy</a>
+          <a href="/support" class="hover:text-emerald-700">Support</a>
         </div>
-      </details>
+        <p class="text-gray-500 pt-1">&copy; 2026 Benjamin Cook (trading as Sweepr DeepBlock). UK Sole Trader. ${escapeHtml(yearLabel)}</p>
+      </div>
     </div>
   </footer>${stickyCta}`;
 }

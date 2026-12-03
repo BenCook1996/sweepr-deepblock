@@ -1,11 +1,8 @@
-// Authoritative M1 URL Audit Decisions (95 KEEP_REWRITE, 63 CONSOLIDATE_301, 121 NOINDEX_PRUNE)
+// Authoritative M1 URL Audit Decisions (94 KEEP_REWRITE + 4 CATEGORY_HUBS = 98 indexable, 63 CONSOLIDATE_301, 120 NOINDEX_PRUNE)
 export const KEPT_REWRITE_PATHS = [
   "/",
   "/benchmarks",
-  "/de",
   "/download",
-  "/es",
-  "/fr",
   "/glossary",
   "/guides/how-to-automatically-reject-cookie-banners-uk",
   "/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed",
@@ -44,6 +41,7 @@ export const KEPT_REWRITE_PATHS = [
   "/setup/vivaldi-power-user-browser",
   "/setup/waterfox-privacy-browser",
   "/setup/zen-browser-privacy-tabs",
+  "/solutions/1337x-torrent-indexer-block-video-ads",
   "/solutions/anilist-myanimelist-tracker-block-video-ads",
   "/solutions/anime-streaming-portals-stop-malvertising-popunders",
   "/solutions/automotive-car-classifieds-block-video-ads",
@@ -61,6 +59,7 @@ export const KEPT_REWRITE_PATHS = [
   "/solutions/geeksforgeeks-dev-portals-block-video-ads",
   "/solutions/github-copilot-dev-portals-block-video-ads",
   "/solutions/imdb-movie-database-block-video-ads",
+  "/solutions/investing-tradingview-charts-filter-ai-slop-and-scams",
   "/solutions/linkedin-feed-ads-block-video-ads",
   "/solutions/lyrics-and-chords-tabs-block-video-ads",
   "/solutions/manga-comic-readers-block-video-ads",
@@ -455,7 +454,6 @@ export const NOINDEX_PRUNE_PATHS = [
   "/site/variety-com",
   "/site/walesonline-co-uk",
   "/site/zdnet-com",
-  "/solutions/1337x-torrent-indexer-block-video-ads",
   "/solutions/etsy-marketplace-shops-filter-ai-slop-and-scams",
   "/solutions/hulu-disney-plus-web-block-video-ads",
   "/solutions/kick-streaming-portals-block-video-ads",

@@ -215,6 +215,9 @@ export function rebuildAllBrowserAndDevicePackages() {
       manifestObj.name = '__MSG_extName__';
       manifestObj.short_name = 'DeepBlock';
       manifestObj.description = '__MSG_extDescription__';
+      manifestObj.permissions = (manifestObj.permissions || []).filter(
+        (p) => p !== 'identity' && p !== 'identity.email'
+      );
       manifestObj.background = {
         scripts: ['background.js']
       };

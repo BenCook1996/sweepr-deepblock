@@ -776,26 +776,14 @@ if (fs.existsSync(padPath)) {
   results.htmlIssues.push({ file: 'pad.xml', type: 'missing_pad_xml', msg: 'pad.xml not found!' });
 }
 
-// Check llms.txt
+// Verify legacy llms.txt / llms-full.txt remain retired (P0-3: deleted on disk & 410 Gone in server.js in favor of M2 /ai-info)
 const llmsPath = path.join(WEBSITE_DIR, 'llms.txt');
-if (fs.existsSync(llmsPath)) {
-  const llmsTxt = fs.readFileSync(llmsPath, 'utf8');
-  if (!llmsTxt.includes('## Verified Guides & Platform Solutions')) {
-    results.htmlWarnings.push({ file: 'llms.txt', type: 'incomplete_llms_txt', msg: 'llms.txt missing Verified Guides section' });
-  }
-} else {
-  results.htmlWarnings.push({ file: 'llms.txt', type: 'missing_llms_txt', msg: 'llms.txt not found!' });
-}
-
-// Check llms-full.txt
 const llmsFullPath = path.join(WEBSITE_DIR, 'llms-full.txt');
+if (fs.existsSync(llmsPath)) {
+  results.htmlWarnings.push({ file: 'llms.txt', type: 'legacy_llms_txt_present', msg: 'Legacy llms.txt still exists on disk (retired under P0-3 in favor of /ai-info)' });
+}
 if (fs.existsSync(llmsFullPath)) {
-  const llmsFullTxt = fs.readFileSync(llmsFullPath, 'utf8');
-  if (!llmsFullTxt.includes('## 1. Executive Summary') || !llmsFullTxt.includes('## 3. Public Anti-Detection Test Lab')) {
-    results.htmlWarnings.push({ file: 'llms-full.txt', type: 'incomplete_llms_full_txt', msg: 'llms-full.txt missing critical technical architecture sections' });
-  }
-} else {
-  results.htmlIssues.push({ file: 'llms-full.txt', type: 'missing_llms_full_txt', msg: 'llms-full.txt not found for GEO/AEO optimization!' });
+  results.htmlWarnings.push({ file: 'llms-full.txt', type: 'legacy_llms_full_txt_present', msg: 'Legacy llms-full.txt still exists on disk (retired under P0-3 in favor of /ai-info)' });
 }
 
 // Check indexing-queue.json
@@ -842,9 +830,17 @@ results.serverAudit = {
     serverCode.includes("pathname === '/metrics/js'") &&
     serverCode.includes("pathname === '/metrics/g/collect'") &&
     serverCode.includes("pathname === '/api/analytics/event'"),
-  hasServerSideGa4PurchaseRelay:
-    serverCode.includes('region1.google-analytics.com/g/collect') &&
-    serverCode.includes("en: 'purchase'"),
+  hasServerSideGa4PurchaseRelay: (() => {
+    const orderHtmlPath = path.join(WEBSITE_DIR, 'order.html');
+    const orderHtml = fs.existsSync(orderHtmlPath) ? fs.readFileSync(orderHtmlPath, 'utf8') : '';
+    return (
+      serverCode.includes('region1.google-analytics.com/g/collect') &&
+      serverCode.includes("pathname === '/api/analytics/event'") &&
+      serverCode.includes("gtag('event', 'purchase'") &&
+      orderHtml.includes("gtag('event', 'purchase'") &&
+      orderHtml.includes("sweeprTrackEvent('purchase'")
+    );
+  })(),
   hasNoOrderDraftRedirectTrap: !serverCode.includes('sweepr_order_draft_active=1(?:;|$)/.test')
 };
 
@@ -866,7 +862,7 @@ if (!results.serverAudit.hasServerSideGa4PurchaseRelay) {
   results.htmlIssues.push({
     file: 'server.js',
     type: 'missing_server_side_ga4_purchase_relay',
-    msg: 'server.js must relay purchase events server-side to region1.google-analytics.com/g/collect'
+    msg: 'server.js (/api/analytics/event + checkout success) and website/order.html must preserve genuine GA4 purchase telemetry to region1.google-analytics.com/g/collect'
   });
 }
 if (!results.serverAudit.hasNoOrderDraftRedirectTrap) {

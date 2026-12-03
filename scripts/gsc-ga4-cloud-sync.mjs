@@ -129,6 +129,18 @@ function loadServiceAccountCredentials() {
     }
   }
 
+  const localSaPath = path.join(ROOT_DIR, '.gcp-service-account.json');
+  if (fs.existsSync(localSaPath)) {
+    try {
+      const parsed = JSON.parse(fs.readFileSync(localSaPath, 'utf8'));
+      if (parsed.client_email && parsed.private_key) {
+        return parsed;
+      }
+    } catch (err) {
+      console.warn('[GSC-GA4-CLOUD] Failed to read local .gcp-service-account.json:', err.message);
+    }
+  }
+
   return null;
 }
 
@@ -221,6 +233,31 @@ async function syncGscSearchAnalytics(accessToken, enrichmentState) {
   });
   const pqData = pqRes.ok ? await pqRes.json() : { rows: [] };
   const pqRows = pqData.rows || [];
+
+  // 2b. Query true daily (date, query, page) rows for 16m+ CRM archive (prevents 12x-32x rollup inflation)
+  const dailyRes = await fetch(`${baseUrl}/searchAnalytics/query`, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify({
+      startDate: startDate28d,
+      endDate,
+      dimensions: ['date', 'query', 'page'],
+      rowLimit: 5000
+    }),
+    signal: AbortSignal.timeout(20000)
+  });
+  const dailyData = dailyRes.ok ? await dailyRes.json() : { rows: [] };
+  const gscIngestRows = (dailyData.rows || [])
+    .map((r) => ({
+      date: String(r.keys?.[0] || endDate),
+      query: String(r.keys?.[1] || '').trim().toLowerCase(),
+      page: String(r.keys?.[2] || '').trim(),
+      clicks: Math.max(0, Number(r.clicks || 0)),
+      impressions: Math.max(0, Number(r.impressions || 0)),
+      ctr: Number(r.ctr || 0),
+      position: Number(r.position || 0)
+    }))
+    .filter((r) => r.query && r.page && r.position > 0);
 
   let totalImpressions = 0;
   let totalClicks = 0;
@@ -346,20 +383,6 @@ async function syncGscSearchAnalytics(accessToken, enrichmentState) {
       }
     } catch {}
   }
-
-  const gscIngestRows = pqRows
-    .map((r) => ({
-      date: endDate,
-      query: String(r.keys?.[1] || '').trim().toLowerCase(),
-      page: String(r.keys?.[0] || '').trim(),
-      clicks: Math.max(0, Number(r.clicks || 0)),
-      impressions: Math.max(0, Number(r.impressions || 0)),
-      ctr: Number(r.ctr || 0),
-      position: Number(r.position || 0)
-    }))
-    .filter((r) => r.query && r.page && r.position > 0)
-    .sort((a, b) => b.impressions - a.impressions)
-    .slice(0, 500);
 
   return {
     totalImpressions,
@@ -513,24 +536,7 @@ async function syncDeepblockGscGa4ToCentralCrm({ report, gscResult, ga4Result })
   };
 
   let rowsPayload = Array.isArray(gscResult?.gscIngestRows) ? gscResult.gscIngestRows : [];
-  if (rowsPayload.length === 0) {
-    const fallbackCandidates = Array.isArray(report.latestGscSnapshot?.strikeZoneCandidates)
-      ? report.latestGscSnapshot.strikeZoneCandidates
-      : [];
-    const todayIso = report.generatedAt.slice(0, 10);
-    rowsPayload = fallbackCandidates
-      .filter((c) => c && c.urlPath && Number(c.position || 0) > 0 && Array.isArray(c.topQueries) && c.topQueries[0]?.query)
-      .map((c) => ({
-        date: todayIso,
-        query: String(c.topQueries[0].query).trim().toLowerCase(),
-        page: `https://sweeprdeepblock.com${c.urlPath === '/' ? '/' : c.urlPath}`,
-        clicks: Number(c.clicks || 0),
-        impressions: Number(c.impressions || 0),
-        ctr: Number(c.ctrPct || 0) / 100,
-        position: Number(c.position || 0)
-      }));
-  }
-  rowsPayload = rowsPayload.slice(0, 500);
+  rowsPayload = rowsPayload.slice(0, 5000);
 
   if (CRM_API_KEY || CRM_PASS) {
     results.cloudSync = await postJsonSafe(

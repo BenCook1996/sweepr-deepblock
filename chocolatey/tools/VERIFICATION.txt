@@ -7,7 +7,7 @@ Verification is intended to assist the Chocolatey moderators and community in ve
    File Size: 655,872 bytes
 
 2. Confirm the SHA-256 checksum matches the embedded value in tools\chocolateyinstall.ps1:
-   Expected SHA-256: 1E9DC9A8A8F41CBCB3795EA54FE8E5C6E09FBA0BC1F4DF15B17E74DF910E583E
+   Expected SHA-256: 2A873B4FA3E572C1E2FE641A3FF1729D8946398D429ED1F908B7AA17114A5995
    Command: Get-FileHash .\SWEEPRDeepblockSetup.exe -Algorithm SHA256
 
 3. Installer source code & silent switch verification:

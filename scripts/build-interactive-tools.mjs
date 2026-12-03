@@ -46,7 +46,7 @@ const TOOLS = [
   {
     slug: 'index',
     canonicalPath: '/tools',
-    title: 'Free Browser Privacy, Adblock & RAM Diagnostic Tools | SWEEPR',
+    title: 'Free Privacy & Adblock Tools | Sweepr DeepBlock',
     description: `Run client-side browser diagnostics: estimate Chromium tab RAM bloat, launch the Live Anti-Detection Test Lab, and verify v${VERSION} MV3 rules.`,
     h1: 'Free Browser Privacy, Adblock & RAM Diagnostic Tools',
     badge: `SWEEPR Interactive Diagnostics · v${VERSION} · 100% Client-Side`,

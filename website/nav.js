@@ -135,13 +135,7 @@
             sessionStorage.setItem('sweepr_ab_variant', activeVar);
             localStorage.setItem('sweepr_ab_variant', activeVar);
           } catch (e) {}
-          if (badgeEl && data.config.badge) {
-            badgeEl.textContent = '✓ ' + data.config.badge + ' • ' + data.config.headline;
-          }
-          // Preserve SSR <h1> text so Googlebot and users always see consistent canonical H1 copy.
-          if (subheadlineEl && data.config.subheadline) {
-            subheadlineEl.textContent = data.config.subheadline;
-          }
+          // Preserve SSR badge and subheadline on /pricing and /order so currency always matches static cards.
           if (typeof window.sweeprTrackEvent === 'function') {
             window.sweeprTrackEvent('paywall_ab_impression', {
               experiment: data.experiment || 'paywall_value_framing_v2',
@@ -433,7 +427,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = 'Add to Firefox — Free';
+        osBtnLbl.textContent = 'Add to Firefox (7-Day Pro Trial)';
       }
     } else if (!isBot && isMobile) {
       const targetHref = isIos ? '/download?platform=ios' : '/download?platform=android&direct=1';
@@ -444,7 +438,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = isIos ? 'Safari (iOS) & Platform Downloads' : 'Activate on Android — Free';
+        osBtnLbl.textContent = isIos ? 'Safari (iOS Status) & Downloads' : 'Install on Firefox for Android';
       }
     } else if (!isBot && /chrome\/|chromium\//.test(ua) && !/edg\/|firefox\/|fxios\//.test(ua) && currentPath !== '/download' && currentPath !== '/download.html') {
       const cwsUrl = 'https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc';
@@ -453,7 +447,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = 'Add to Chrome — Free';
+        osBtnLbl.textContent = 'Start 7-Day Chrome Trial';
       }
     }
 
@@ -503,14 +497,6 @@ document.addEventListener('DOMContentLoaded', () => {
             audience_segment: audienceSegment,
             page_path: currentPath
           });
-          try {
-            if (Array.isArray(window.uetq)) {
-              window.uetq.push('event', audienceSegment, { event_category: 'retargeting', event_label: currentPath });
-            }
-            if (typeof window.rdt === 'function') {
-              window.rdt('track', 'Custom', { customEventName: audienceSegment });
-            }
-          } catch (e) {}
         }
       }
     }

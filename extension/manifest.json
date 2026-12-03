@@ -1,9 +1,10 @@
 {
   "manifest_version": 3,
-  "name": "SWEEPR DeepBlock: Ad Blocker & Cookie Auto-Reject",
-  "short_name": "DeepBlock",
+  "default_locale": "en",
+  "name": "__MSG_extName__",
+  "short_name": "__MSG_extShortName__",
   "version": "1.4.0",
-  "description": "Blocks video & banner ads, auto-rejects GDPR cookie popups, strips URL trackers, and frees browser RAM across 5 devices.",
+  "description": "__MSG_extDescription__",
   "homepage_url": "https://sweeprdeepblock.com",
   "minimum_chrome_version": "116",
   "icons": {
@@ -19,7 +20,9 @@
     "alarms",
     "tabs",
     "contextMenus",
-    "scripting"
+    "scripting",
+    "identity",
+    "identity.email"
   ],
   "optional_permissions": [
     "clipboardRead"

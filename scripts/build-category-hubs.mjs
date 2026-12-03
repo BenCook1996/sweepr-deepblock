@@ -140,7 +140,7 @@ function groupBy(items, classifier, sectionOrder) {
 const HUB_DEFINITIONS = [
   {
     cluster: 'vs',
-    title: 'AdBlocker Comparisons & Renewal Switcher Hub | SWEEPR',
+    title: 'AdBlocker Comparisons Hub | Sweepr DeepBlock',
     description:
       `Compare SWEEPR Deepblock v${PRODUCT_FACTS.version} vs Total Adblock, uBlock Origin Lite, AdGuard, AdBlock Plus, Pie, Ghostery, and Windscribe on MV3 blocking and renewal price.`,
     badge: 'Comparisons Hub • Zero Acceptable Ads Bribes',
@@ -157,7 +157,7 @@ const HUB_DEFINITIONS = [
   },
   {
     cluster: 'solutions',
-    title: 'Platform & Streaming Ad-Block Solutions Hub | SWEEPR',
+    title: 'Platform Ad-Block Solutions Hub | Sweepr DeepBlock',
     description:
       'Explore verified platform-specific Manifest V3 guides to block video commercials, strip tracking parameters, reject cookie walls, and lower browser RAM usage.',
     badge: 'Solutions Directory • Streaming, Wikis & News',
@@ -175,7 +175,7 @@ const HUB_DEFINITIONS = [
   },
   {
     cluster: 'setup',
-    title: 'Browser & OS Manifest V3 Setup Guides Hub | SWEEPR',
+    title: 'Browser & OS MV3 Setup Guides | Sweepr DeepBlock',
     description:
       `Step-by-step SWEEPR Deepblock v${PRODUCT_FACTS.version} installation guides for Chrome MV3, Edge, Firefox (Desktop & Android), Safari (macOS & iOS), Brave, Opera GX, Thorium, Floorp, Zen, and LibreWolf.`,
     badge: 'Setup Hub • Cross-Browser & ARM64 Optimized',
@@ -192,7 +192,7 @@ const HUB_DEFINITIONS = [
   },
   {
     cluster: 'guides',
-    title: 'Technical Privacy, CMP Cookie & RAM Guides Hub | SWEEPR',
+    title: 'Privacy, Cookie & RAM Guides Hub | Sweepr DeepBlock',
     description:
       'Browse practical guides covering automated GDPR cookie consent rejection, YouTube & Twitch MV3 blocking, URL tracker stripping, and browser memory optimization.',
     badge: 'Engineering Guides • Privacy, Speed & Safety',
