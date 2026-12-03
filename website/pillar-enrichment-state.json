@@ -1,6 +1,6 @@
 {
   "cooldownDays": 14,
-  "lastRunAt": "2026-12-02T03:13:35.619Z",
+  "lastRunAt": "2026-12-03T07:58:10.942Z",
   "titleUpdatedAt": {
     "/setup/thorium-chromium-browser": "2026-11-03T20:45:00.000Z",
     "/setup/orion-browser-macos-ios": "2026-11-03T20:45:00.000Z",
@@ -357,6 +357,15 @@
       "impressions": 39,
       "clicks": 1,
       "activePagesWithImpressions": 27,
+      "newlyDiscoveredPaths": 0,
+      "source": "gsc_cloud_api_v3"
+    },
+    {
+      "date": "2026-12-03",
+      "window": "2026-11-03..2026-12-01",
+      "impressions": 42,
+      "clicks": 1,
+      "activePagesWithImpressions": 28,
       "newlyDiscoveredPaths": 0,
       "source": "gsc_cloud_api_v3"
     }
@@ -1072,6 +1081,19 @@
       "beginCheckout": 123,
       "orderPaymentErrors": 2,
       "purchases": 0,
+      "source": "ga4_data_api_v1beta"
+    },
+    {
+      "date": "2026-12-03",
+      "activeUsers28d": 317,
+      "sessions28d": 351,
+      "engagementRatePct": 42.7,
+      "avgSessionDurationSec": 80.5,
+      "extensionInstallsStarted": 16,
+      "testLabRuns": 33,
+      "beginCheckout": 123,
+      "orderPaymentErrors": 2,
+      "purchases": 3,
       "source": "ga4_data_api_v1beta"
     }
   ]
