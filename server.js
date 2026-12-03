@@ -2721,7 +2721,21 @@ const COMPRESSIBLE_EXTS = new Set([
 ]);
 
 function serveStaticOptimized(req, res, fullPath) {
-  const reqPathClean = String(req.url || '/').split('?')[0].replace(/\/+$/, '') || '/';
+  let reqPathClean = '/';
+  let isDownloadDynamicQuery = false;
+  try {
+    const reqUrl = new URL(String(req.url || '/'), 'http://localhost');
+    reqPathClean = reqUrl.pathname.replace(/\/+$/, '') || '/';
+    if (reqPathClean === '/download') {
+      const sp = reqUrl.searchParams;
+      isDownloadDynamicQuery =
+        sp.get('install') === '1' ||
+        sp.get('direct') === '1' ||
+        sp.has('store');
+    }
+  } catch {
+    reqPathClean = String(req.url || '/').split('?')[0].replace(/\/+$/, '') || '/';
+  }
   const isDownloadRoute = reqPathClean === '/download';
   fs.stat(fullPath, (err, stats) => {
     if (err || !stats.isFile()) {
@@ -2789,6 +2803,7 @@ function serveStaticOptimized(req, res, fullPath) {
 
     if (
       !isInstallerBinary &&
+      !isDownloadDynamicQuery &&
       ((ifNoneMatch && ifNoneMatch === etag) ||
        (ifModifiedSince && new Date(ifModifiedSince) >= stats.mtime))
     ) {
@@ -2847,6 +2862,8 @@ function serveStaticOptimized(req, res, fullPath) {
     if (isHtml) {
       if (fileNameLower === 'ios-app.html' || isSensitiveAuthOrCheckout) {
         headers['Cache-Control'] = 'no-store, no-cache, must-revalidate, private';
+      } else if (isDownloadDynamicQuery) {
+        headers['Cache-Control'] = 'private, no-store, no-cache, must-revalidate';
       }
       if (isSensitiveAuthOrCheckout) {
         headers['X-Frame-Options'] = 'DENY';
@@ -2854,9 +2871,10 @@ function serveStaticOptimized(req, res, fullPath) {
           "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://pay.google.com https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://pay.google.com https://google.com/pay https://www.google.com/pay https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://pay.google.com; frame-ancestors 'none'; base-uri 'self'; object-src 'none'";
       }
       // Keep Vary strictly to Accept-Encoding on static HTML so Cloudflare Edge caches HTML (TTFB < 100ms).
-      // Dynamic store/OS redirects (?install=1, ?store=chrome|firefox) bypass serveStaticOptimized with no-store at /download.
-      headers['Vary'] = 'Accept-Encoding';
-      if (!isSensitiveAuthOrCheckout && fileNameLower !== 'ios-app.html') {
+      // Dynamic store/OS redirects (?install=1, ?store=chrome|firefox) bypass serveStaticOptimized with no-store at /download,
+      // and non-Chrome/non-Firefox/bot fallbacks on /download or /download/ with ?install=1, ?direct=1, or ?store= stay private, no-store.
+      headers['Vary'] = isDownloadDynamicQuery ? 'Accept-Encoding, User-Agent' : 'Accept-Encoding';
+      if (!isSensitiveAuthOrCheckout && fileNameLower !== 'ios-app.html' && !isDownloadDynamicQuery) {
         headers['CDN-Cache-Control'] = 'public, max-age=600, stale-while-revalidate=86400';
       }
 
