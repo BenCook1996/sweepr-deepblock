@@ -12,10 +12,10 @@
 
 Do **NOT** submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, or Wave 1 `/faq/*` to `website/sitemap.xml` or IndexNow until every checkbox in Gate 0 passes in live production:
 
-- [x] **DONE (`2026-12-03T13:32Z`) — Deploy `M1 + M2 + M3` to Production (`P0-1`..`P2-5`):**
-  - Pushed `main` cleanly (`038d266ad2eada51c70e4dd29f98d7bb4907695b`) and verified Railway production deployment `93296643-9eb8-47d3-9201-b73607f42f56` (`SUCCESS`, `2026-12-03T13:21:43Z`).
-  - Configured Cloudflare Free-plan `http_request_cache_settings` Ruleset `ed12275c3c81408fb1ec77c6cc23f84a` + purged zone cache (`2026-12-03T13:29:53Z`) and confirmed live endpoints (`https://sweeprdeepblock.com/` and `/download`):
-    - `cf-cache-status: HIT`, `Vary: Accept-Encoding`, and warm TTFB `0.109s–0.121s` (`< 0.15s`), with `/download?install=1` returning `302` + `cf-cache-status: DYNAMIC` (`P0-2`).
+- [x] **DONE (`2026-12-03` M4 Iter 4) — Deploy `M1 + M2 + M3 + M4` to Production (`P0-1`..`P4`):**
+  - Pushed `main` cleanly (`6bf5064f2c29b55d687df56fd47d0e009764e174`; prior M4 deploys `038d266a` / `96497718`) and verified Railway production deployment `18999fe5-7f31-4f45-aae3-76ec62aea346` (`SUCCESS`; prior M4 deploys `93296643`, `f79178da`).
+  - Configured Cloudflare Free-plan `http_request_cache_settings` Ruleset `ed12275c3c81408fb1ec77c6cc23f84a` (`version: "4"`) + purged zone cache after Railway `SUCCESS` and confirmed live endpoints (`https://sweeprdeepblock.com/` and `/download`):
+    - `cf-cache-status: HIT`, `Vary: Accept-Encoding`, and verified warm TTFB `0.025s–0.056s` (`< 0.15s`), with `120/120` `/download?*` (`install=1`, `direct=1`, `store=`, `platform=`, trailing-slash `/download/?*`) returning `cf-cache-status: DYNAMIC` (`302` or `private, no-store`) and `Accept: text/markdown` on `/ai-info` & `/benchmarks` returning `cf-cache-status: DYNAMIC` + `private, no-store` (`0` HTML cache poisoning) (`P0-2`, `P3-5`).
     - `0` Meta (`fbq`), Reddit (`rdt`), Bing UET (`uetq`), or OpenAI (`oaiq`) pixels or cross-site `utm_source=deepblock` links (`P0-1`).
     - `HTTP 410 Gone` verified live on `/site/forbes-com`, `/sweepr-vpn-concepts`, `/llms.txt`, etc. (`P0-3`).
     - `HTTP 301` on `/test-lab -> /tools/test-lab` and the 3 Fandom/SoundCloud consolidations (`P0-3`, `P1-6`).
@@ -36,7 +36,7 @@ Do **NOT** submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, or 
   - Set `CLARITY_PROJECT_ID` in Railway production environment variables so `server.js` injects masked Clarity heatmaps on non-checkout routes (`order.html`, `login.html`, `ios-app.html` remain excluded).
 - [x] **DONE (`2026-12-03T13:46Z`) — Log Deploy to Railway CRM SEO Changelog (`R4`):**
   - Verified clean `scripts/gsc-ga4-cloud-sync.mjs` `['date','query','page']` sync (`HTTP 200`, `4` rows, `0` inflation; auto-entry ID `257`).
-  - Logged M1–M4 structured entries to `POST https://sweepr-crm-production.up.railway.app/api/crm/seo/changelog?project=deepblock` (**IDs `258`, `259`, `260`, `261`**, `200 OK`) with commit `038d266ad2eada51c70e4dd29f98d7bb4907695b`, Railway deploy `93296643-9eb8-47d3-9201-b73607f42f56`, CF Ruleset `ed12275c3c81408fb1ec77c6cc23f84a`, and Gary Illyes checkpoints (`discovery_20h: 2026-12-04`, `deindex_3w: 2026-12-24`, `outcome_60d: 2027-02-01`).
+  - Logged M1–M4 structured entries to `POST https://sweepr-crm-production.up.railway.app/api/crm/seo/changelog?project=deepblock` (**IDs `258`, `259`, `260`, `261`**, `200 OK`) initially with `038d266a` / `93296643`, superseded by final M4 Iter 4 commit `6bf5064f2c29b55d687df56fd47d0e009764e174`, Railway deploy `18999fe5-7f31-4f45-aae3-76ec62aea346` (`SUCCESS`), CF Ruleset `ed12275c3c81408fb1ec77c6cc23f84a` (`version: "4"`), and Gary Illyes checkpoints (`discovery_20h: 2026-12-04`, `deindex_3w: 2026-12-24`, `outcome_60d: 2027-02-01`).
 
 ---
 
