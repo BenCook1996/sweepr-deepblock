@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T03:13:34.866Z",
-  "durationMs": 54540,
+  "generatedAt": "2026-12-03T07:58:10.349Z",
+  "durationMs": 50826,
   "mode": "live_google_cloud_service_account_api",
   "serviceAccountConfigured": true,
   "serviceAccountEmail": "sweepr-seo-bot@sweepr-514223.iam.gserviceaccount.com",
@@ -8,9 +8,9 @@
   "ga4PropertyId": "559863555",
   "trackedDiscoveredGscPathsCount": 64,
   "latestGscSnapshot": {
-    "totalImpressions": 39,
+    "totalImpressions": 42,
     "totalClicks": 1,
-    "activePagesWithImpressions": 27,
+    "activePagesWithImpressions": 28,
     "newlyDiscoveredPaths": [],
     "strikeZoneCandidates": [
       {
@@ -77,26 +77,26 @@
     ]
   },
   "latestGa4Snapshot": {
-    "date": "2026-12-02",
-    "activeUsers28d": 318,
-    "sessions28d": 352,
-    "engagementRatePct": 42.9,
-    "avgSessionDurationSec": 81.2,
+    "date": "2026-12-03",
+    "activeUsers28d": 317,
+    "sessions28d": 351,
+    "engagementRatePct": 42.7,
+    "avgSessionDurationSec": 80.5,
     "extensionInstallsStarted": 16,
     "testLabRuns": 33,
     "beginCheckout": 123,
     "orderPaymentErrors": 2,
-    "purchases": 0,
+    "purchases": 3,
     "source": "ga4_data_api_v1beta"
   },
   "warnings": [],
   "crmSync": {
-    "syncedAt": "2026-12-02T03:13:34.866Z",
+    "syncedAt": "2026-12-03T07:58:10.349Z",
     "cloudSync": {
       "url": "https://sweepr-crm-production.up.railway.app/api/crm/seo/gsc/cloud-sync",
       "status": 200,
       "ok": true,
-      "body": "{\"ok\":true,\"mode\":\"cloud_ingest\",\"project_id\":\"deepblock\",\"ingested\":4,\"keywords_added\":25,\"total_rows\":518,\"latest_date\":\"2026-11-30\"}"
+      "body": "{\"ok\":true,\"mode\":\"cloud_ingest\",\"project_id\":\"deepblock\",\"ingested\":4,\"keywords_added\":25,\"total_rows\":522,\"latest_date\":\"2026-12-01\"}"
     },
     "telemetry": {
       "url": "https://sweepr-crm-production.up.railway.app/v1/telemetry/event",
