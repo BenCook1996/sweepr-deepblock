@@ -8426,8 +8426,7 @@ function getCachedDynamicDelta() {
     res.writeHead(200, {
       'Content-Type': 'text/markdown; charset=utf-8',
       'Vary': 'Accept-Encoding, Accept',
-      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
-      'CDN-Cache-Control': 'public, max-age=600, stale-while-revalidate=86400',
+      'Cache-Control': 'private, no-store, no-cache, must-revalidate',
       'X-Content-Type-Options': 'nosniff',
       'Link': `<https://sweeprdeepblock.com${pathname}>; rel="canonical"`,
       'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',

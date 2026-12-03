@@ -15,7 +15,7 @@ Do **NOT** submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, or 
 - [x] **DONE (`2026-12-03T13:32Z`) — Deploy `M1 + M2 + M3` to Production (`P0-1`..`P2-5`):**
   - Pushed `main` cleanly (`038d266ad2eada51c70e4dd29f98d7bb4907695b`) and verified Railway production deployment `93296643-9eb8-47d3-9201-b73607f42f56` (`SUCCESS`, `2026-12-03T13:21:43Z`).
   - Configured Cloudflare Free-plan `http_request_cache_settings` Ruleset `ed12275c3c81408fb1ec77c6cc23f84a` + purged zone cache (`2026-12-03T13:29:53Z`) and confirmed live endpoints (`https://sweeprdeepblock.com/` and `/download`):
-    - `cf-cache-status: HIT`, `Vary: Accept-Encoding`, and warm TTFB `0.109s–0.121s` (`< 0.15s`), with `/download?install=1` returning `302` + `cf-cache-status: BYPASS` (`P0-2`).
+    - `cf-cache-status: HIT`, `Vary: Accept-Encoding`, and warm TTFB `0.109s–0.121s` (`< 0.15s`), with `/download?install=1` returning `302` + `cf-cache-status: DYNAMIC` (`P0-2`).
     - `0` Meta (`fbq`), Reddit (`rdt`), Bing UET (`uetq`), or OpenAI (`oaiq`) pixels or cross-site `utm_source=deepblock` links (`P0-1`).
     - `HTTP 410 Gone` verified live on `/site/forbes-com`, `/sweepr-vpn-concepts`, `/llms.txt`, etc. (`P0-3`).
     - `HTTP 301` on `/test-lab -> /tools/test-lab` and the 3 Fandom/SoundCloud consolidations (`P0-3`, `P1-6`).
