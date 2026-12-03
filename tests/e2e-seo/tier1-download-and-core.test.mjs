@@ -246,7 +246,7 @@ describe('Tier 1 — /download, Bot Guard & Core/EU Page Expansion (F1, F2, F6)'
       'pricing.html',
       'support.html',
       'benchmarks.html',
-      'test-lab.html',
+      'tools/test-lab.html',
       'privacy.html',
       'refund.html',
       'terms.html',

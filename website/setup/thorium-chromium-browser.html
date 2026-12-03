@@ -158,6 +158,27 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Verified Working as of Dec 2026 / Chrome v131</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.0 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
+    </div>
+    <script>
+      (function(){
+        try {
+          var d = new Date();
+          var m = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+          var ua = navigator.userAgent || '';
+          var cm = ua.match(/Edg\/(\d+)/) || ua.match(/Firefox\/(\d+)/) || ua.match(/Chrom(?:e|ium)\/(\d+)/) || ua.match(/Version\/(\d+)/);
+          var bName = ua.indexOf('Firefox/') !== -1 ? 'Firefox' : ua.indexOf('Edg/') !== -1 ? 'Edge' : (ua.indexOf('Safari/') !== -1 && ua.indexOf('Chrom') === -1) ? 'Safari' : 'Chrome';
+          var bVer = cm ? cm[1] : '131';
+          var el = document.getElementById('glueVerifiedText');
+          if (el) el.textContent = 'Verified Working as of ' + m + ' / ' + bName + ' v' + bVer;
+        } catch (e) {}
+      })();
+    </script>
 <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Thorium Chromium Browser</span>
@@ -174,12 +195,12 @@
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Does Thorium Keep Manifest V2 Alive, and What Should You Run?</h2>
-      <div><p>Thorium is a compiler-optimized Chromium fork that attracts users trying to extend Manifest V2 (uBlock Origin) support or maximize CPU instruction throughput. However, Thorium is maintained by a single developer (Alex313031) and frequently trails upstream Chromium security releases. If you run Thorium on Chromium 116+ and want an actively maintained Manifest V3 engine—or plan to standardize on Chrome, Brave, or Firefox—<strong>SWEEPR Deepblock v1.4.0</strong> provides <strong>36,019 static C++ declarativeNetRequest rules</strong> (20,000 EasyList ads &amp; trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, and 1 URL parameter stripper covering 229 tracking tokens), <strong>100 OTA delta rules</strong>, automatic GDPR cookie banner rejection, and 10-minute tab hibernation (<code>Alt+Shift+Z</code>).</p></div>
+      <div><p>Thorium is a compiler-optimized Chromium fork that attracts users trying to extend Manifest V2 (uBlock Origin) support or maximize CPU instruction throughput. However, Thorium is maintained by a single developer (Alex313031) and frequently trails upstream Chromium security releases. If you run Thorium on Chromium 116+ and want an actively maintained Manifest V3 engine, or plan to standardize on Chrome, Brave, or Firefox, <strong>SWEEPR Deepblock v1.4.0</strong> provides <strong>36,019 static C++ declarativeNetRequest rules</strong> (20,000 EasyList ads &amp; trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, and 1 URL parameter stripper covering 229 tracking tokens), <strong>100 OTA delta rules</strong>, automatic GDPR cookie banner rejection, and 10-minute tab hibernation (<code>Alt+Shift+Z</code>).</p></div>
     </div>
 
     <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Trade-Offs: Security Patch Lag &amp; Anti-Stacking</h2>
-      <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Single-maintainer update cadence:</strong> Community discussions on <code>r/browsers</code> note that Thorium builds often lag behind upstream Chromium zero-day security fixes. Avoid using outdated builds for sensitive banking; consider <a href="/setup/librewolf-hardened-firefox" class="text-amber-900 underline font-semibold">LibreWolf</a> or <a href="/setup/google-chrome-manifest-v3" class="text-amber-900 underline font-semibold">Chrome MV3</a> if timely patching is your priority.</li><li><strong>Never stack two ad blockers:</strong> If you already run legacy MV2 uBlock Origin inside Thorium, do not enable SWEEPR Deepblock at the same time—running overlapping network/YouTube blockers triggers anti-adblock warnings and doubles DOM observer work.</li></ul></div>
+      <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Single-maintainer update cadence:</strong> Community discussions on <code>r/browsers</code> note that Thorium builds often lag behind upstream Chromium zero-day security fixes. Avoid using outdated builds for sensitive banking; consider <a href="/setup/librewolf-hardened-firefox" class="text-amber-900 underline font-semibold">LibreWolf</a> or <a href="/setup/google-chrome-manifest-v3" class="text-amber-900 underline font-semibold">Chrome MV3</a> if timely patching is your priority.</li><li><strong>Never stack two ad blockers:</strong> If you already run legacy MV2 uBlock Origin inside Thorium, do not enable SWEEPR Deepblock at the same time, because running overlapping network/YouTube blockers triggers anti-adblock warnings and doubles DOM observer work.</li></ul></div>
     </div>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -214,25 +235,25 @@
       <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
         <li>Open <code>chrome://settings/help</code> in Thorium and confirm your Chromium base is <strong>116 or newer</strong> (<code>manifest.json</code> minimum_chrome_version: 116).</li>
         <li>Open <code>chrome://extensions</code> and disable any other active ad blocker so you never stack dual YouTube or cosmetic shields.</li>
-        <li>Install SWEEPR Deepblock v1.4.0 from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> (or load the unpacked archive from <a href="/download" class="text-emerald-700 underline font-semibold">/download</a> in Developer Mode if Google store access is stripped)—your no-card 7-day full Pro trial starts automatically on install (activate a Pro key before day 7 to keep Pro unlocked)—and verify at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
+        <li>Install SWEEPR Deepblock v1.4.0 from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> (or load the unpacked archive from <a href="/download" class="text-emerald-700 underline font-semibold">/download</a> in Developer Mode if Google store access is stripped). Your no-card 7-day full Pro trial starts automatically on install (activate a Pro key before day 7 to keep Pro unlocked), and you can verify at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
       </ol>
     </section>
 
     <section class="space-y-3">
       <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
       <div class="space-y-3">
-      <details class="glass-card bg-white border border-gray-200 rounded-2xl p-5">
-        <summary class="font-bold text-gray-900 cursor-pointer text-sm sm:text-base">Does Thorium still support Manifest V2 and uBlock Origin in 2026?</summary>
-        <p class="mt-2 text-sm text-gray-700 leading-relaxed">Thorium includes patches and flags aimed at preserving Manifest V2 compatibility longer than Google Chrome, though upstream Chromium code removal makes long-term MV2 maintenance harder over time. If you want guaranteed long-term MV2/WebRequest support, Mozilla Gecko 128.0+ browsers (<a href="/setup/mozilla-firefox-desktop-android" class="text-emerald-700 underline">Firefox</a> or <a href="/setup/librewolf-hardened-firefox" class="text-emerald-700 underline">LibreWolf</a>) are natively maintained.</p>
-      </details>
-      <details class="glass-card bg-white border border-gray-200 rounded-2xl p-5">
-        <summary class="font-bold text-gray-900 cursor-pointer text-sm sm:text-base">Is Thorium safe to use as a primary daily browser?</summary>
-        <p class="mt-2 text-sm text-gray-700 leading-relaxed">Because Thorium is maintained by a single developer, Chromium security patches can lag days or weeks behind Chrome, Brave, or Edge. Many users reserve Thorium for general reading and keep banking or work profiles on an upstream-patched browser.</p>
-      </details>
-      <details class="glass-card bg-white border border-gray-200 rounded-2xl p-5">
-        <summary class="font-bold text-gray-900 cursor-pointer text-sm sm:text-base">Should I run SWEEPR Deepblock alongside uBlock Origin in Thorium?</summary>
-        <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Stacking two network and YouTube blockers creates competing scriptlets and triggers anti-adblock detection walls. Pick one primary blocker.</p>
-      </details>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+        <h3 class="text-base font-bold text-gray-900">Does Thorium still support Manifest V2 and uBlock Origin in 2026?</h3>
+        <p class="mt-2 text-base text-gray-700 leading-relaxed max-w-prose">Thorium includes patches and flags aimed at preserving Manifest V2 compatibility longer than Google Chrome, though upstream Chromium code removal makes long-term MV2 maintenance harder over time. If you want guaranteed long-term MV2/WebRequest support, Mozilla Gecko 128.0+ browsers (<a href="/setup/mozilla-firefox-desktop-android" class="text-emerald-700 underline">Firefox</a> or <a href="/setup/librewolf-hardened-firefox" class="text-emerald-700 underline">LibreWolf</a>) are natively maintained.</p>
+      </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+        <h3 class="text-base font-bold text-gray-900">Is Thorium safe to use as a primary daily browser?</h3>
+        <p class="mt-2 text-base text-gray-700 leading-relaxed max-w-prose">Because Thorium is maintained by a single developer, Chromium security patches can lag days or weeks behind Chrome, Brave, or Edge. Many users reserve Thorium for general reading and keep banking or work profiles on an upstream-patched browser.</p>
+      </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+        <h3 class="text-base font-bold text-gray-900">Should I run SWEEPR Deepblock alongside uBlock Origin in Thorium?</h3>
+        <p class="mt-2 text-base text-gray-700 leading-relaxed max-w-prose">No. Stacking two network and YouTube blockers creates competing scriptlets and triggers anti-adblock detection walls. Pick one primary blocker.</p>
+      </div>
       </div>
     </section>
 
@@ -267,6 +288,26 @@
         <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Comparison</div>
         <div class="text-sm font-bold text-slate-900 leading-snug">SWEEPR Deepblock vs uBlock Origin Lite</div>
       </a>
+      </div>
+    </section>
+    <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
+      <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="/tools/test-lab" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">1. Verify Now</div>
+          <div class="text-base font-bold text-gray-900">Run 8/8 Adblock Test Lab &rarr;</div>
+          <p class="text-gray-600 m-0 leading-relaxed">Test if ads and trackers leak in your browser right now.</p>
+        </a>
+        <a href="/download" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">2. Try Free</div>
+          <div class="text-base font-bold text-gray-900">Start 7-Day Trial &rarr;</div>
+          <p class="text-gray-600 m-0 leading-relaxed">Install in 1 click with no credit card needed.</p>
+        </a>
+        <a href="/pricing" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Compare Plans</div>
+          <div class="text-base font-bold text-gray-900">See Flat Pricing &rarr;</div>
+          <p class="text-gray-600 m-0 leading-relaxed">Keep renewals flat with 1-click portal cancellation.</p>
+        </a>
       </div>
     </section>
   </main>

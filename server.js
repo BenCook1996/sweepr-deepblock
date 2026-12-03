@@ -1781,110 +1781,6 @@ function flushBlockedSitesStore() {
 function initDeepblockBlockedSitesRegistry() {
   const verifiedSeeds = [
     {
-      domain: 'videosection.com',
-      target_url: 'https://videosection.com/video/636212295',
-      category: 'video',
-      status: 'blocked',
-      ad_types_blocked: 'AdSpyglass (window.__NA), hotadultcontent.com Popunders, fluidPlayer VAST, AppInvideoNativeAdv Pause Overlay, fhgte.com Tab-Under',
-      generated_rules: '||hotadultcontent.com^, ||hotxxxcontent.com^, ||qoqh.com^, ||fhgte.com^, DeepStealth __NA & fluidPlayer vastOptions',
-      extension_version: '1.1.6',
-      commit_hash: 'aff5a0a',
-      leaks_found: 5,
-      leaks_patched: 5,
-      notes: 'Verified blocked: neutralized AdSpyglass window.__NA, fluidPlayer VAST pre-rolls, and eliminated ERR_BLOCKED_BY_CLIENT main_frame screen on fhgte.com'
-    },
-    {
-      domain: 'nuvid.com',
-      target_url: 'https://www.nuvid.com/video/8698013/',
-      category: 'video',
-      status: 'blocked',
-      ad_types_blocked: 'htmlVideoPlayer Pause Banner, Bottom-Right rvp2p (rvmessage.online) Widget, ExoLoader NeverBlock, TRAFF_TARGETS Popunders',
-      generated_rules: '||rvmessage.online^, ||growcdn.online^, DeepStealth htmlVideoPlayer (doNotShowInPlayerBannerWhenPause=1), rvp2p, ExoLoader',
-      extension_version: '1.1.5',
-      commit_hash: 'f1df554',
-      leaks_found: 4,
-      leaks_patched: 4,
-      notes: 'Verified blocked: wrapped window.htmlVideoPlayer to disable pause overlay banner and blocked rvp2p / ExoLoader'
-    },
-    {
-      domain: 'drtuber.com',
-      target_url: 'https://www.drtuber.com/',
-      category: 'video',
-      status: 'blocked',
-      ad_types_blocked: 'htmlVideoPlayer Pause Banner, Bottom-Right rvp2p Widget, ExoLoader NeverBlock',
-      generated_rules: '||rvmessage.online^, ||growcdn.online^, DeepStealth htmlVideoPlayer & rvp2p',
-      extension_version: '1.1.5',
-      commit_hash: 'f1df554',
-      leaks_found: 3,
-      leaks_patched: 3,
-      notes: 'Verified blocked: shared player engine with nuvid.com (htmlVideoPlayer + rvp2p + ExoLoader)'
-    },
-    {
-      domain: 'txxx.me',
-      target_url: 'https://txxx.me/videos/19327667/brcc-butt-banged-brunette-babe-nina-gets-a-big-load-of-jizz-on-her-face/',
-      category: 'video',
-      status: 'blocked',
-      ad_types_blocked: 'TubeCorporate 5s VAST Pre-Roll (ad_preroll2), In-Player CPA Banner (_plBtn), Bottom-Right __inpageSkins',
-      generated_rules: '||hdbanner.online^, ||tsyndicate.com^, DeepStealth AdManager, Mraid, __inpageSkins',
-      extension_version: '1.1.4',
-      commit_hash: '6909920',
-      leaks_found: 3,
-      leaks_patched: 3,
-      notes: 'Verified blocked: neutralized TubeCorporate AdManager 5s VAST pre-roll, in-player CPA button, and bottom-right inpage skin'
-    },
-    {
-      domain: 'txxx.com',
-      target_url: 'https://txxx.com/',
-      category: 'video',
-      status: 'blocked',
-      ad_types_blocked: 'TubeCorporate AdManager VAST Pre-Roll, In-Player CPA Banner, __inpageSkins',
-      generated_rules: '||hdbanner.online^, ||tsyndicate.com^, DeepStealth AdManager',
-      extension_version: '1.1.4',
-      commit_hash: '6909920',
-      leaks_found: 3,
-      leaks_patched: 3,
-      notes: 'Verified blocked: TubeCorporate network rules & DeepStealth player hooks'
-    },
-    {
-      domain: 'pornoxo.com',
-      target_url: 'https://www.pornoxo.com/videos/2886279/two-hot-lesbians-make-out-while-a-videomaker-masturbates/',
-      category: 'video',
-      status: 'blocked',
-      ad_types_blocked: '__videoPlayerData.clickFlow Tab-Under, .player-click-layer Overlay, renderVideoPlayerV3 Pre-Roll, /zv3/ Redirects',
-      generated_rules: '||pornoxo.com/zv3/*, pornoxo.com##.player-click-layer, DeepStealth __videoPlayerData.clickFlow & renderVideoPlayerV3',
-      extension_version: '1.1.3',
-      commit_hash: 'f0c86ed',
-      leaks_found: 4,
-      leaks_patched: 4,
-      notes: 'Verified blocked: stripped clickFlow tab-under & preRoll config while keeping main video tab intact'
-    },
-    {
-      domain: 'sxyprn.com',
-      target_url: 'https://sxyprn.com/',
-      category: 'video',
-      status: 'blocked',
-      ad_types_blocked: 'ExoClick popMagic v7 Reverse Tab-Under, VAST Pre-Roll (use_vast / vast_urls), /anel/ Native Banners',
-      generated_rules: '||sxyprn.com/anel/*, ||exoclick.com^, DeepStealth popMagic, use_vast=false, vast_urls=[]',
-      extension_version: '1.1.2',
-      commit_hash: 'e6bcc23',
-      leaks_found: 3,
-      leaks_patched: 3,
-      notes: 'Verified blocked: intercepted ExoClick popMagic reverse tab-under and disabled player VAST flags'
-    },
-    {
-      domain: 'eporner.com',
-      target_url: 'https://www.eporner.com/video-iGh1VdIL3nV/anal-stepmom-big-naturals-curvy-mona-azar-fuck-anal-facial/',
-      category: 'video',
-      status: 'blocked',
-      ad_types_blocked: 'VAST Pre-Rolls, First-Party /dot/dot.php Ad Loader, EP.ads Pause Banners, Popunders & Anti-Adblock Redirects',
-      generated_rules: '||eporner.com/dot/*, ||trafficjunky.net^, ||exoclick.com^, DeepStealth EP.ads',
-      extension_version: '1.1.1',
-      commit_hash: '8006b50',
-      leaks_found: 4,
-      leaks_patched: 4,
-      notes: 'Verified blocked: blocked first-party /dot/ ad loader, VAST pre-rolls, and EP.ads pause overlays'
-    },
-    {
       domain: 'youtube.com',
       target_url: 'https://www.youtube.com/',
       category: 'streaming',
@@ -2073,6 +1969,7 @@ const MIME_TYPES = {
   '.json': 'application/json; charset=utf-8',
   '.webmanifest': 'application/manifest+json; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
+  '.csv': 'text/csv; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.svg': 'image/svg+xml',
   '.png': 'image/png',
@@ -2139,6 +2036,12 @@ const CLEAN_ROUTES = {
   '/de': path.join('de', 'index.html'),
   '/fr': path.join('fr', 'index.html'),
   '/es': path.join('es', 'index.html'),
+  '/en-au': path.join('en-au', 'index.html'),
+  '/en-ca': path.join('en-ca', 'index.html'),
+  '/en-ie': path.join('en-ie', 'index.html'),
+  '/en-nz': path.join('en-nz', 'index.html'),
+  '/videos': path.join('videos', 'index.html'),
+  '/faq': path.join('faq', 'index.html'),
   '/stories': path.join('stories', 'index.html'),
   '/campaigns/uk-ad-load-index': path.join('campaigns', 'uk-ad-load-index.html'),
   '/mockups': 'mockups.html',
@@ -2378,7 +2281,24 @@ const KEPT_HTML_ROUTES = new Set([
   '/de',
   '/deals',
   '/download',
+  '/en-au',
+  '/en-ca',
+  '/en-ie',
+  '/en-nz',
   '/es',
+  '/faq',
+  '/faq/is-sweepr-deepblock-free',
+  '/faq/does-sweepr-deepblock-work-on-youtube',
+  '/faq/how-many-devices-one-license',
+  '/faq/how-to-cancel-sweepr-deepblock',
+  '/faq/14-day-refund-policy',
+  '/faq/sweepr-deepblock-vs-ublock-origin-lite',
+  '/faq/how-auto-reject-cookie-popups-works',
+  '/faq/what-is-total-tab-and-ram-tamer',
+  '/faq/does-sweepr-deepblock-work-on-firefox',
+  '/faq/is-safari-supported-yet',
+  '/faq/does-sweepr-deepblock-track-browsing-history',
+  '/faq/how-229-url-tracker-stripping-works',
   '/fr',
   '/glossary',
   '/guides',
@@ -2472,6 +2392,12 @@ const KEPT_HTML_ROUTES = new Set([
   '/tools/browser-ram-calculator',
   '/tools/test-lab',
   '/uninstall',
+  '/videos',
+  '/videos/block-youtube-ads-chrome-mv3',
+  '/videos/auto-reject-cookie-banners',
+  '/videos/total-adblock-cancel-comparison',
+  '/videos/test-lab-8-of-8-walkthrough',
+  '/videos/tab-ram-tamer-demo',
   '/vs',
   '/vs/adblock-plus',
   '/vs/adguard-extension',
@@ -2892,7 +2818,7 @@ function serveStaticOptimized(req, res, fullPath) {
     } else if (isSeoMetaFile) {
       cacheControl = 'public, max-age=3600, stale-while-revalidate=86400';
     } else if (isStaticAsset) {
-      cacheControl = 'public, max-age=604800, stale-while-revalidate=2592000';
+      cacheControl = 'public, max-age=31536000, immutable';
     }
 
     const headers = {
@@ -3340,7 +3266,7 @@ const server = http.createServer(async (req, res) => {
   <title>Browser Protection Score: ${score}/100 (Grade ${grade}) — SWEEPR Deepblock Test Lab</title>
   <meta name="description" content="Verified browser protection diagnostic score: ${score}/100 (Grade ${grade}). Test your own browser against ad scripts, cookie walls, and tracking beacons in 10 seconds.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="canonical" href="${PUBLIC_URL}/tools/test-lab">
+  <link rel="canonical" href="https://sweeprdeepblock.com/tools/test-lab">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Browser Protection Score: ${score}/100 (Grade ${grade}) — SWEEPR Deepblock">
   <meta property="og:description" content="Can your browser pass the 8-vector MV3 ad, tracker, cookie wall, and fingerprint diagnostic? Run the free 10-second test.">
@@ -4537,6 +4463,128 @@ function getCachedDynamicDelta() {
       'Cache-Control': 'public, max-age=3600'
     });
     return res.end(svg);
+  }
+
+  // Benchmarks CSV & JSON Dataset Exports (P2-4)
+  if (
+    (req.method === 'GET' || req.method === 'HEAD') &&
+    (pathname === '/api/benchmarks.csv' ||
+      pathname === '/benchmarks.csv' ||
+      pathname === '/api/benchmarks.json' ||
+      pathname === '/benchmarks.json')
+  ) {
+    const now = Date.now();
+    if (!global.__benchmarksExportCache || now - global.__benchmarksExportCache.ts > 60000) {
+      const extDir = path.join(__dirname, 'extension');
+      let rulesetsActive = 0;
+      let staticDnrRules = 0;
+      const rulesByRuleset = {};
+      let strippedQueryParams = 229;
+      let otaRules = 100;
+      let cmpFrameworks = 160;
+      try {
+        const mf = JSON.parse(fs.readFileSync(path.join(extDir, 'manifest.json'), 'utf8'));
+        const resources = Array.isArray(mf?.declarative_net_request?.rule_resources)
+          ? mf.declarative_net_request.rule_resources
+          : [];
+        for (const rr of resources) {
+          if (!rr || !rr.id || !rr.path) continue;
+          const absPath = path.resolve(extDir, String(rr.path).replace(/^\/+/, ''));
+          if (!absPath.startsWith(extDir + path.sep)) continue;
+          let count = 0;
+          try {
+            const parsed = JSON.parse(fs.readFileSync(absPath, 'utf8'));
+            const arr = Array.isArray(parsed) ? parsed : parsed?.rules || [];
+            count = Array.isArray(arr) ? arr.length : 0;
+            if (rr.id === 'tracker_param_stripping') {
+              const qp = arr[0]?.action?.redirect?.transform?.queryTransform?.removeParams;
+              if (Array.isArray(qp) && qp.length > 0) strippedQueryParams = qp.length;
+            }
+          } catch {}
+          rulesByRuleset[rr.id] = count;
+          if (rr.enabled) {
+            staticDnrRules += count;
+            rulesetsActive += 1;
+          }
+        }
+      } catch {}
+      try {
+        const deltaRaw = JSON.parse(fs.readFileSync(path.join(extDir, 'rules', 'dynamic_delta.json'), 'utf8'));
+        const arr = Array.isArray(deltaRaw) ? deltaRaw : deltaRaw?.dynamicDnrRules || deltaRaw?.rules || [];
+        if (Array.isArray(arr) && arr.length > 0) otaRules = arr.length;
+      } catch {}
+      try {
+        const contentSrc = fs.readFileSync(path.join(extDir, 'content', 'deepblock-content.js'), 'utf8');
+        const cmpBlock = contentSrc.match(/const\s+CMP_FRAMEWORKS\s*=\s*\[([\s\S]*?)\r?\n\s*\];/);
+        if (cmpBlock) {
+          const names = new Set([...cmpBlock[1].matchAll(/\bname\s*:\s*['"]([^'"]+)['"]/g)].map((m) => m[1].trim()));
+          if (names.size >= 150) cmpFrameworks = names.size;
+        }
+      } catch {}
+
+      const payload = {
+        product: 'Sweepr DeepBlock',
+        developer: 'Benjamin Cook (UK Sole Trader)',
+        version: BUNDLED_MANIFEST_VERSION,
+        canonicalUrl: 'https://sweeprdeepblock.com/benchmarks',
+        generatedAt: new Date().toISOString(),
+        metrics: {
+          staticDnrRules,
+          rulesetsActive,
+          otaRules,
+          cmpFrameworks,
+          strippedQueryParams,
+          testLabScore: '8/8',
+          annualProPriceGbp: '£29.99/yr',
+          devicesPerLicense: MAX_DEVICES_PER_LICENSE,
+          trialDays: 7,
+          refundDays: 14
+        },
+        rulesets: rulesByRuleset,
+        platformsLive: ['Chrome', 'Microsoft Edge', 'Brave', 'Opera', 'Mozilla Firefox (Desktop & Android)'],
+        safariStatus: 'In App Store review'
+      };
+
+      const csvRows = [
+        ['metric', 'value', 'unit', 'notes'],
+        ['static_dnr_rules', String(staticDnrRules), 'rules', `${rulesetsActive} enabled MV3 rulesets (${staticDnrRules.toLocaleString('en-US')})`],
+        ['active_rulesets', String(rulesetsActive), 'rulesets', 'ads_and_trackers, easyprivacy_trackers, regional_eu_filters, cryptominers_and_heavy_scripts, tracker_param_stripping'],
+        ['ota_delta_rules', String(otaRules), 'rules', 'Synced via /api/filters/delta'],
+        ['cmp_frameworks', String(cmpFrameworks), 'frameworks', 'Automated Reject All + scroll restoration'],
+        ['stripped_query_parameters', String(strippedQueryParams), 'parameters', 'Network-layer queryTransform parameter stripping'],
+        ['test_lab_score', '8/8', 'checks', 'Verified on /tools/test-lab'],
+        ['annual_pro_price', '£29.99/yr', 'GBP', `Flat renewal across ${MAX_DEVICES_PER_LICENSE} devices`],
+        ['devices_per_license', String(MAX_DEVICES_PER_LICENSE), 'devices', 'Cross-browser license coverage'],
+        ['no_card_trial_days', '7', 'days', 'Full Pro trial on install with no card required']
+      ];
+      const csvBody = csvRows
+        .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n') + '\n';
+
+      global.__benchmarksExportCache = {
+        ts: now,
+        jsonText: JSON.stringify(payload, null, 2),
+        csvBody
+      };
+    }
+
+    const isCsv = pathname.endsWith('.csv');
+    const body = isCsv ? global.__benchmarksExportCache.csvBody : global.__benchmarksExportCache.jsonText;
+    const headers = {
+      'Content-Type': isCsv ? 'text/csv; charset=utf-8' : 'application/json; charset=utf-8',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+      'CDN-Cache-Control': 'public, max-age=600, stale-while-revalidate=86400',
+      'Vary': 'Accept-Encoding',
+      'X-Content-Type-Options': 'nosniff',
+      'X-Robots-Tag': 'noindex, follow',
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+      'Content-Length': String(Buffer.byteLength(body, 'utf8'))
+    };
+    if (isCsv) {
+      headers['Content-Disposition'] = 'inline; filename="sweepr-deepblock-benchmarks.csv"';
+    }
+    res.writeHead(200, headers);
+    return res.end(req.method === 'HEAD' ? undefined : body);
   }
 
   // ============================================================================
@@ -8326,6 +8374,68 @@ function getCachedDynamicDelta() {
       : 'extension';
     forwardDownloadTelemetry(dlOs, pathname);
   }
+  // Deterministic Accept: text/markdown content negotiation on /ai-info and /benchmarks (P3-5)
+  // Default text/html, */*, and empty Accept fall through to serveStaticOptimized() preserving Vary: Accept-Encoding.
+  if (
+    (req.method === 'GET' || req.method === 'HEAD') &&
+    (pathname === '/ai-info' || pathname === '/benchmarks') &&
+    /\btext\/markdown\b/i.test(String(req.headers.accept || ''))
+  ) {
+    const mdBody =
+      pathname === '/ai-info'
+        ? [
+            '# Sweepr DeepBlock Brand Fact Sheet & Specs',
+            '',
+            'Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.',
+            '',
+            '## Verified Product and Entity Facts',
+            `- **Developer & Legal Entity:** Benjamin Cook (UK sole trader, trading as Sweepr DeepBlock, support@sweeprdeepblock.com)`,
+            `- **Current Version:** v${BUNDLED_MANIFEST_VERSION} (Manifest V3)`,
+            '- **Static & Live Rules:** 36,019 static rules across 5 rulesets + 100 live OTA rules',
+            '- **Cookie Pop-Up Handling:** Auto-clicks Reject All across 160 CMP frameworks with scroll restoration',
+            '- **URL Tracker Stripping:** Strips 229 tracking query parameters at the network layer',
+            '- **Tab Memory Management:** Total Tab and RAM Tamer sleeps idle tabs after 10 minutes via tabs.discard',
+            `- **Trial & Pricing:** 7-day no-card full Pro trial; £1.99 first month then £4.99/mo, £19.99/6 mo, £29.99/yr flat, or £89.99/yr Complete Suite across ${MAX_DEVICES_PER_LICENSE} devices`,
+            '- **Refunds & Cancellation:** 14-day full refund handled in 1 business day; 1-click cancel in /login',
+            '- **Supported Browsers:** Live on Chrome, Microsoft Edge, Brave, Opera, and Firefox (Desktop & Android). Apple Safari is in App Store review.',
+            '- **Verification Links:** [8/8 Test Lab](https://sweeprdeepblock.com/tools/test-lab) | [Benchmarks](https://sweeprdeepblock.com/benchmarks)',
+            ''
+          ].join('\n')
+        : [
+            `# Sweepr DeepBlock v${BUNDLED_MANIFEST_VERSION} Benchmarks & Manifest V3 Architecture`,
+            '',
+            'Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.',
+            '',
+            '## Verified Benchmarks (v1.4.0)',
+            '| Metric | Value | Scope |',
+            '| --- | --- | --- |',
+            '| Static DNR Rules | 36,019 (5 rulesets) | EasyList ads/trackers, EasyPrivacy, Regional DE/FR/ES, Cryptominers, Query Transform |',
+            '| Live OTA Rules | 100 | Synced via /api/filters/delta |',
+            '| Cookie Auto-Reject | 160 CMP frameworks | Automated Reject All + scroll restoration |',
+            '| URL Tracker Stripping | 229 parameters | utm_*, fbclid, gclid, msclkid, ttclid |',
+            '| Anti-Detection Test Lab | 8/8 checks passed | https://sweeprdeepblock.com/tools/test-lab |',
+            `| Pricing & Devices | £29.99/yr flat (${MAX_DEVICES_PER_LICENSE} devices) | 7-day no-card Pro trial, 14-day refund |`,
+            '',
+            '## Machine-Readable Exports',
+            '- CSV Export: https://sweeprdeepblock.com/api/benchmarks.csv',
+            '- JSON Export: https://sweeprdeepblock.com/api/benchmarks.json',
+            '- Developer: Benjamin Cook (UK Sole Trader)',
+            ''
+          ].join('\n');
+
+    res.writeHead(200, {
+      'Content-Type': 'text/markdown; charset=utf-8',
+      'Vary': 'Accept-Encoding, Accept',
+      'Cache-Control': 'public, max-age=300, stale-while-revalidate=86400',
+      'CDN-Cache-Control': 'public, max-age=600, stale-while-revalidate=86400',
+      'X-Content-Type-Options': 'nosniff',
+      'Link': `<https://sweeprdeepblock.com${pathname}>; rel="canonical"`,
+      'Strict-Transport-Security': 'max-age=31536000; includeSubDomains; preload',
+      'Content-Length': String(Buffer.byteLength(mdBody, 'utf8'))
+    });
+    return res.end(req.method === 'HEAD' ? undefined : mdBody);
+  }
+
   let candidateRel = CLEAN_ROUTES[pathname];
   const CHROME_WEBSTORE_URL =
     process.env.CHROME_WEBSTORE_URL ||
@@ -8420,7 +8530,7 @@ function getCachedDynamicDelta() {
     }
   }
   if (!candidateRel) {
-    if (/^\/(solutions|setup|vs|guides|tools|site|glossary|campaigns|de|fr|es|stories)\/[a-z0-9-]+$/i.test(pathname)) {
+    if (/^\/(solutions|setup|vs|guides|tools|site|glossary|campaigns|de|fr|es|stories|videos|faq)\/[a-z0-9-]+$/i.test(pathname)) {
       candidateRel = pathname.slice(1) + '.html';
     } else if (pathname.length > 1 && !path.extname(pathname)) {
       const htmlCandidate = pathname.slice(1) + '.html';
@@ -8616,8 +8726,8 @@ global.__cmoAutomationJobs = [
     id: 'daily_seo_pagespeed_audit',
     name: 'Technical SEO, Cannibalization & CWV Guardrail Audit',
     script: 'scripts/daily-seo-pagespeed-audit.mjs',
-    args: ['0'],
-    mutatesHtml: true,
+    args: ['--read-only', '0'],
+    mutatesHtml: false,
     outputFile: 'data/daily-seo-audit-report.json',
     intervalMs: 24 * 60 * 60 * 1000,
     timeoutMs: 120000

@@ -146,11 +146,28 @@
       <h1 class="text-3xl sm:text-4xl font-black text-gray-900">Sorry to See You Go</h1>
       <p class="text-gray-600 leading-relaxed">I am Benjamin Cook, the sole developer of Sweepr DeepBlock. If something broke or looked wrong, tell me below so I can fix it.</p>
     </header>
+    <form id="uninstallForm" class="glass-card p-6 bg-white border border-gray-200 rounded-2xl space-y-4">
+      <div class="space-y-2 text-base">
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="ads_missed"><span>Ads still showed on YouTube or another site</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="site_broken"><span>A website layout or login broke</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="trial_ended"><span>7-day Pro trial ended</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="tabs_slept"><span>Background tabs slept too soon</span></label>
+      </div>
+      <div>
+        <label for="brokenSiteUrl" class="block text-sm font-bold text-gray-800 mb-1">Optional site URL or note</label>
+        <input id="brokenSiteUrl" type="text" placeholder="example.com" class="w-full p-3 rounded-xl border border-gray-300 text-base min-h-[48px]">
+      </div>
+      <div class="flex flex-wrap gap-3">
+        <button type="submit" class="btn btn-go min-h-[48px] px-5 text-base font-bold">Send Feedback</button>
+        <a rel="nofollow" href="/login" class="btn min-h-[48px] px-5 text-base font-bold bg-gray-100 text-gray-900 no-underline">Cancel Subscription</a>
+      </div>
+      <p id="uninstallAck" class="hidden text-base font-bold text-emerald-800 m-0 max-w-prose">Saved. For a quick 14-day refund or fix, email support@sweeprdeepblock.com.</p>
+    </form>
     <div class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <h2 class="text-xl font-extrabold text-gray-900">Common Quick Fixes</h2>
       <ul class="list-disc pl-5 space-y-2 text-gray-700">
         <li><strong>A website broke:</strong> Reinstall and press <code class="font-mono bg-gray-100 px-1 rounded">Alt+Shift+S</code> to pause one host while keeping other sites clean.</li>
-        <li><strong>Billing or key help:</strong> Open the <a rel="nofollow" href="/login" class="text-emerald-700 underline font-semibold">Customer Portal</a> for 1-click cancel or read my <a href="/refund" class="text-emerald-700 underline font-semibold">14-day refund policy</a>.</li>
+        <li><strong>Billing or key help:</strong> Open the <a rel="nofollow" href="/login" class="inline-flex items-center min-h-[48px] text-emerald-700 underline font-semibold">Customer Portal</a> for 1-click cancel or read my <a href="/refund" class="text-emerald-700 underline font-semibold">14-day refund policy</a>.</li>
         <li><strong>Direct help:</strong> Message me anytime on the <a href="/support" class="text-emerald-700 underline font-semibold">Support page</a>.</li>
       </ul>
       <div class="flex flex-wrap gap-3 pt-2">
@@ -159,6 +176,17 @@
       </div>
     </div>
   </main>
+  <script>
+    document.getElementById('uninstallForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var r = document.querySelector('input[name="reason"]:checked');
+      var site = (document.getElementById('brokenSiteUrl').value || '').slice(0, 120);
+      if (typeof window.sweeprTrackEvent === 'function') {
+        window.sweeprTrackEvent('extension_uninstalled_feedback', { reason: r ? r.value : 'unspecified', site: site });
+      }
+      document.getElementById('uninstallAck').classList.remove('hidden');
+    });
+  </script>
   <footer class="mt-auto pt-8 pb-24 md:pb-8 text-center text-gray-500 text-xs sm:text-sm border-t border-gray-200/70">
     <div class="max-w-5xl mx-auto px-4">
       <div class="mt-2 pt-2 text-xs text-gray-600 space-y-3">

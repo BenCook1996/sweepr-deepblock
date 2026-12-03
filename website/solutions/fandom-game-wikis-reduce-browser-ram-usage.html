@@ -166,7 +166,7 @@
     <div class="space-y-3">
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.0 • Fandom Bloat &amp; Indie Wiki Guide</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Why Does Fandom Use So Much Memory &amp; RAM? (And How to Fix It)</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Fandom game wikis are notorious for bogging down laptops with dozens of header-bidding ad auctions, Amazon TAM scripts, Outbrain widgets, and sticky auto-playing video players—especially when you keep 10+ wiki tabs open while gaming.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Fandom game wikis are notorious for bogging down laptops with dozens of header-bidding ad auctions, Amazon TAM scripts, Outbrain widgets, and sticky auto-playing video players, especially when you keep 10+ wiki tabs open while gaming.</p>
     </div>
   </header>
 
@@ -181,7 +181,7 @@
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">v1.4.0 Architecture</span>
       </div>
       <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
-      <p>Instead of inventing synthetic RAM percentages, look at what actually runs inside a Fandom tab—and what v1.4.0 stops:</p>
+      <p>Instead of inventing synthetic RAM percentages, look at what actually runs inside a Fandom tab, and what v1.4.0 stops:</p>
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>Continuous Header-Bidding &amp; Amazon TAM Auctions:</strong> Static DNR rules <code>#1</code> (DoubleClick), <code>#11</code> (GPT surrogate), <code>#13</code> (<code>amazon-adsystem.com</code>), <code>#16–#18</code> (Rubicon/PubMatic/OpenX), and <code>#5</code> (Outbrain) stop bidder iframes and ad refresh timers before they allocate memory.</li>
         <li><strong>Sticky Video Player &amp; IMA Ads:</strong> Rule <code>#40</code> (<code>imasdk.googleapis.com</code>) plus <code>deepstealth-main.js</code> IMA stubs block third-party video ad calls, while our maintained <code>extension/rules/abp_filter_list.txt</code> defines Fandom rules (<code>||services.fandom.com/icbm/api/*</code>, <code>||vid.fandom.com^</code>, <code>fandom.com###featured-video-player</code>, <code>.top-ads-container</code>, <code>.bottom-ads-container</code>, <code>.rail-module.ad-slot</code>). Use <strong>Hide Element</strong> (Element Zapper) on <code>fandom.com</code> if a sticky video box still appears under MV3 static rules.</li>
@@ -236,9 +236,53 @@
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Can I keep one map or crafting guide tab awake while hibernating the rest?</h3>
-      <p class="text-sm text-gray-700 leading-relaxed">Yes—either keep that tab active/pinned or add its host to <strong>Never Snooze</strong> in SWEEPR Settings.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Yes, either keep that tab active/pinned or add its host to <strong>Never Snooze</strong> in SWEEPR Settings.</p>
     </div>
   </div>
+    </section>
+
+<section aria-labelledby="verifiedCapturesHeading" class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified v1.4.0 Product &amp; Network Captures</h2>
+        <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline">Inspect Full Benchmarks &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/chrome-task-manager-ram-real.webp" type="image/webp">
+            <img src="/screenshots/chrome-task-manager-ram-real.png" alt="Chrome Task Manager Shift+Esc showing Sweepr DeepBlock v1.4.0 running at 41,924K memory" width="1120" height="640" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome Task Manager (Shift+Esc) verifying low extension memory while background tabs hibernate.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-5-ram-tamer-privacy.webp" type="image/webp">
+            <img src="/store-assets/slide-5-ram-tamer-privacy.png" alt="Sweepr DeepBlock Total Tab and RAM Tamer and URL tracking parameter stripping overview" width="1280" height="800" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Total Tab & RAM Tamer snoozing idle tabs alongside 229-parameter URL tracker stripping.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp">
+            <img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing ad and tracker scripts blocked pre-DOM by MV3 DNR rules" width="1360" height="920" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome DevTools Network panel confirming third-party ad and tracker requests blocked before execution.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp">
+            <img src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock v1.4.0 extension popup showing live protection modules and DNR status" width="840" height="642" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Sweepr DeepBlock v1.4.0 extension popup displaying active ad, cookie, and tab-hibernation controls.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 md:col-span-2">
+          <picture>
+            <source srcset="/store-assets/slide-1-hero-before-after.webp" type="image/webp">
+            <img src="/store-assets/slide-1-hero-before-after.png" alt="Sweepr DeepBlock v1.4.0 before and after overview on video ads and cookie banners" width="1280" height="800" class="w-full max-w-xl mx-auto h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed text-center">Before and after view showing clean web pages with ad slots and consent overlays removed.</figcaption>
+        </figure>
+      </div>
     </section>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">

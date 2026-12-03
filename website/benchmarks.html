@@ -340,17 +340,17 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5">
-          <img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing outbrain.js, ld.js, and test.js blocked at the DNR layer by SWEEPR Deepblock v1.4.0" width="1360" height="920" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200" />
+          <picture><source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp"><img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing outbrain.js, ld.js, and test.js blocked at the DNR layer by SWEEPR Deepblock v1.4.0" width="1360" height="920" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
           <div class="text-xs font-bold text-gray-900">DevTools Network: Pre-DOM DNR Blocking</div>
           <p class="text-xs text-gray-600 m-0">Ad and tracker scripts terminated natively as <code class="font-mono bg-gray-100 px-1 rounded">blocked:other</code> across 5 enabled rulesets.</p>
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5">
-          <img src="/screenshots/chrome-task-manager-ram-real.png" alt="Chrome Shift+Esc Task Manager showing SWEEPR Deepblock extension process memory at 41,924K" width="1120" height="640" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200" />
+          <picture><source srcset="/screenshots/chrome-task-manager-ram-real.webp" type="image/webp"><img src="/screenshots/chrome-task-manager-ram-real.png" alt="Chrome Shift+Esc Task Manager showing SWEEPR Deepblock extension process memory at 41,924K" width="1120" height="640" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
           <div class="text-xs font-bold text-gray-900">Chrome Task Manager: 41,924K Footprint</div>
           <p class="text-xs text-gray-600 m-0">Lightweight extension process memory measured in Chrome <code class="font-mono bg-gray-100 px-1 rounded">Shift+Esc</code> Task Manager.</p>
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5">
-          <img src="/screenshots/deepblock-popup-real.png" alt="SWEEPR Deepblock v1.4.0 live extension popup showing Auto-Pilot ON and 7-day Pro trial status" width="840" height="642" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200" />
+          <picture><source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp"><img src="/screenshots/deepblock-popup-real.png" alt="SWEEPR Deepblock v1.4.0 live extension popup showing Auto-Pilot ON and 7-day Pro trial status" width="840" height="642" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
           <div class="text-xs font-bold text-gray-900">Live Extension Popup (Auto-Pilot ON)</div>
           <p class="text-xs text-gray-600 m-0">Real-time ad/cookie counters, 7-day no-card Pro trial timer, and instant pause controls.</p>
         </div>
@@ -358,11 +358,23 @@
     </section>
 
     <section aria-labelledby="machine-feeds" class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-4 shadow-sm">
-      <h2 id="machine-feeds" class="text-xl font-extrabold text-gray-900">4. Machine-Readable Audit Feeds &amp; Live Verification</h2>
+      <h2 id="machine-feeds" class="text-xl font-extrabold text-gray-900">4. Machine-Readable Audit Feeds, Dataset Exports &amp; Video Walkthrough</h2>
       <p class="text-sm text-gray-600 leading-relaxed">
-        Independent researchers, security auditors, and AI answer engines can verify SWEEPR Deepblock capabilities against our public client-side test suite and machine-readable benchmark files:
+        Independent researchers, security auditors, and AI answer engines can verify SWEEPR Deepblock capabilities against our public client-side test suite, downloadable CSV/JSON benchmark exports, and walkthrough page:
       </p>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <a href="/api/benchmarks.csv" download="sweepr-deepblock-benchmarks.csv" class="block bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-3.5 text-gray-900 no-underline transition-colors">
+          <div class="font-bold text-emerald-700">Download Benchmarks CSV (/api/benchmarks.csv)</div>
+          <div class="text-gray-600 mt-1">Raw spreadsheet export with 36,019 rules, 160 CMPs, and 229 stripped parameters.</div>
+        </a>
+        <a href="/api/benchmarks.json" class="block bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-3.5 text-gray-900 no-underline transition-colors">
+          <div class="font-bold text-emerald-700">Inspect Benchmarks JSON (/api/benchmarks.json)</div>
+          <div class="text-gray-600 mt-1">Structured v1.4.0 engineering benchmark dataset for scripts and citations.</div>
+        </a>
+        <a href="/videos/tab-ram-tamer-demo" class="block bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-3.5 text-gray-900 no-underline transition-colors">
+          <div class="font-bold text-emerald-700">Watch Tab &amp; RAM Tamer Demo &rarr;</div>
+          <div class="text-gray-600 mt-1">Walkthrough watch page showing 10-minute idle tab hibernation and Shift+Esc memory checks.</div>
+        </a>
         <a href="/tools/test-lab" class="block bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-3.5 text-gray-900 no-underline transition-colors">
           <div class="font-bold text-emerald-700">Free Adblock Test Lab</div>
           <div class="text-gray-600 mt-1">Interactive ad, beacon, scroll-lock &amp; anti-adblock wall verification.</div>
@@ -371,11 +383,7 @@
           <div class="font-bold text-emerald-700">geo-benchmark-feed.json</div>
           <div class="text-gray-600 mt-1">Structured Schema.org Dataset JSON feed (v1.4.0).</div>
         </a>
-        <a href="/tools/browser-ram-calculator" class="block bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-3.5 text-gray-900 no-underline transition-colors">
-          <div class="font-bold text-emerald-700">Browser RAM Calculator</div>
-          <div class="text-gray-600 mt-1">Model Chromium tab RAM bloat and idle tab savings (v1.4.0).</div>
-        </a>
-        <a href="/download?install=1" class="block bg-emerald-600 hover:bg-emerald-700 rounded-xl p-3.5 text-white no-underline transition-colors">
+        <a href="/download?install=1" class="block bg-emerald-700 hover:bg-emerald-800 rounded-xl p-3.5 text-white no-underline transition-colors">
           <div class="font-bold">Install v1.4.0 Extension</div>
           <div class="text-emerald-50 mt-1">Chrome, Edge, Firefox, Brave &amp; Opera (Safari in review).</div>
         </a>

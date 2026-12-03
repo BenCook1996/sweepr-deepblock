@@ -166,7 +166,7 @@
     <div class="space-y-3">
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.0 • LinkedIn Extension Guide</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">LinkedIn Ad Blocker Extension for Chrome &amp; Firefox</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Looking for a Chrome or Firefox extension that stops LinkedIn ads and retargeting beacons? Here is what MV3 DNR rules block automatically—and how Element Zapper handles first-party feed promos.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Looking for a Chrome or Firefox extension that stops LinkedIn ads and retargeting beacons? Here is what MV3 DNR rules block automatically, and how Element Zapper handles first-party feed promos.</p>
     </div>
   </header>
 
@@ -209,7 +209,7 @@
 <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Limitation: First-Party GraphQL Promoted Posts &amp; Mobile App</h2>
       <div><div class="space-y-2">
-      <p>No third-party domain DNR rule can block promoted posts returned inside <code>linkedin.com</code>'s own GraphQL timeline payload. Element Zapper hides static promo containers cleanly, though LinkedIn occasionally rotates hashed class names—requiring a quick re-zap. The native LinkedIn iOS/Android mobile app is outside browser extension scope.</p></div></div>
+      <p>No third-party domain DNR rule can block promoted posts returned inside <code>linkedin.com</code>'s own GraphQL timeline payload. Element Zapper hides static promo containers cleanly, though LinkedIn occasionally rotates hashed class names, requiring a quick re-zap. The native LinkedIn iOS/Android mobile app is outside browser extension scope.</p></div></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -239,6 +239,43 @@
       <p class="text-sm text-gray-700 leading-relaxed">No. First-party messaging, profile views, and Easy Apply forms run on LinkedIn's primary domain and stay fully functional.</p>
     </div>
   </div>
+    </section>
+
+<section aria-labelledby="verifiedCapturesHeading" class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified v1.4.0 Product &amp; Network Captures</h2>
+        <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline">Inspect Full Benchmarks &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-2-video-streaming.webp" type="image/webp">
+            <img src="/store-assets/slide-2-video-streaming.png" alt="Sweepr DeepBlock v1.4.0 blocking pre-roll and mid-roll video ads on desktop browsers" width="1280" height="800" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Pre-roll and mid-roll video ad scripts intercepted cleanly in desktop web browsers.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp">
+            <img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing ad and tracker scripts blocked pre-DOM by MV3 DNR rules" width="1360" height="920" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome DevTools Network panel confirming third-party ad and tracker requests blocked before execution.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp">
+            <img src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock v1.4.0 extension popup showing live protection modules and DNR status" width="840" height="642" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Sweepr DeepBlock v1.4.0 extension popup displaying active ad, cookie, and tab-hibernation controls.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-1-hero-before-after.webp" type="image/webp">
+            <img src="/store-assets/slide-1-hero-before-after.png" alt="Sweepr DeepBlock v1.4.0 before and after overview on video ads and cookie banners" width="1280" height="800" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Before and after view showing clean web pages with ad slots and consent overlays removed.</figcaption>
+        </figure>
+      </div>
     </section>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">

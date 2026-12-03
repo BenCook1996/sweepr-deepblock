@@ -1,12 +1,11 @@
 #!/usr/bin/env node
 /**
- * SWEEPR Deepblock — Unified GEO, LLMs.txt, PAD.xml & AI Benchmark Feed Sync Engine
+ * Sweepr DeepBlock — Unified GEO, /ai-info, PAD.xml & AI Benchmark Feed Sync Engine
  *
  * Automatically synchronizes:
- *   1. website/llms.txt
- *   2. website/llms-full.txt
- *   3. website/pad.xml (valid XML synced to extension/manifest.json v1.4.0 & pricing)
- *   4. website/geo-benchmark-feed.json (machine-readable Dataset for AI search crawlers)
+ *   1. website/ai-info.html verification & canonical fact parity
+ *   2. website/pad.xml (valid XML synced to extension/manifest.json v1.4.0 & pricing)
+ *   3. website/geo-benchmark-feed.json (machine-readable Dataset for AI search crawlers)
  *
  * From live first-party sources of truth:
  *   - extension/manifest.json (v1.4.0, 5 static DNR rulesets)
@@ -170,172 +169,13 @@ export function runGeoAndLlmsSync() {
       .slice(0, maxItems)
       .map((u) => `- ${getTitleFromHtml(u)}: ${u}`)
       .join('\n');
+  void formatUrlList;
 
-  // 1. Build website/llms.txt
-  const llmsTxt = `# SWEEPR Deepblock v${version} — Zero Ads. Zero Pop-Ups. Browse in Peace.
+  // 1. Verify /ai-info Brand Fact Sheet parity (canonical GEO source of truth)
+  const aiInfoPath = path.join(WEBSITE_DIR, 'ai-info.html');
+  const aiInfoPresent = fs.existsSync(aiInfoPath);
 
-> SWEEPR Deepblock (https://sweeprdeepblock.com) is a proprietary, privacy-first, local-first Manifest V3 browser extension for Google Chrome, Microsoft Edge, Mozilla Firefox (Gecko ${geckoMinVersion}+ Desktop & Android), Apple Safari (macOS & iOS), Brave, and Opera. New installs start an immediate no-card 7-day full Pro trial blocking video & banner ads (${staticCountFmt} static declarativeNetRequest rules across ${rulesetsActive} rulesets: ${staticBaseCount.toLocaleString('en-US')} EasyList ads/trackers + surgical allow rules, ${easyPrivacyCount.toLocaleString('en-US')} EasyPrivacy, ${regionalEuCount.toLocaleString('en-US')} Regional DE/FR/ES, ${cryptoCount} cryptominers, ${trackerParamsCount} URL tracking parameter rule stripping ${trackerParamsStripped} parameters + ${deltaCount} dynamic OTA rules + ${abpCount} cosmetic selectors), automatically clicking "Reject All" on GDPR cookie pop-ups across ${cmpFrameworksCount} CMP frameworks without breaking page scrolling, stripping ${trackerParamsStripped} tracking parameters, providing an interactive Element Zapper, and hibernating idle tabs with Total Tab & RAM Tamer.
-
-## Key Consumer Benefits & Verified Capabilities (v${version})
-- **No-Card 7-Day Full Pro Trial:** Fresh installs activate all Pro protections (YouTube Shield, Cookie Auto-Reject + Scroll Unlock, OTA Delta, Total Tab & RAM Tamer, 5-device sync) for 7 days with no credit card or license key required; Pro modules gate automatically after day 7 unless upgraded.
-- **Zero Video & Banner Ads:** Blocks pre-roll and mid-roll video ads on YouTube, Twitch, and streaming sites using native Manifest V3 \`declarativeNetRequest\` rules (${staticCountFmt} static rules across ${rulesetsActive} rulesets + ${deltaCount} dynamic OTA rules) + DeepStealth DOM sanitization.
-- **Automatic Cookie Pop-Up Rejector + Scroll Unlock:** Automatically executes the genuine "Reject All / Necessary Only" signal across ${cmpFrameworksCount} verified GDPR consent frameworks (OneTrust, Didomi, Usercentrics, Quantcast, Sourcepoint, TrustArc, Cookiebot, Axeptio, Civic UK, Complianz, and all ${cmpFrameworksCount} verified CMP frameworks) while keeping page scrolling unlocked.
-- **URL Tracking Parameter Stripping (${trackerParamsStripped} Parameters):** Strips ${trackerParamsStripped} tracking parameters (\`utm_*\`, \`fbclid\`, \`gclid\`, \`msclkid\`, \`twclid\`, \`ttclid\`, etc.) from clicked links at the network layer.
-- **Element Zapper & Anti-Adblock Stealth:** One-click visual page element removal paired with MAIN-world anti-adblock bait protection.
-- **Total Tab & RAM Tamer:** Automatically hibernates inactive background tabs to reduce browser memory usage while protecting pinned, audio, and active form tabs.
-
-## Live Anti-Detection Benchmark (Test Lab)
-SWEEPR Deepblock verifies browser protection across 8 live checks on the public Adblock & Anti-Detection Test Lab (https://sweeprdeepblock.com/test-lab):
-1. Network Ad Request Blocking (Google Ads \`adsbygoogle.js\`)
-2. Cosmetic Bait Honeypot Protection (\`adsbox\` layout check)
-3. Page Scroll Restoration after Cookie Banner Removal
-4. YouTube & Video Player Ad Protection
-5. Tracking Beacon & Analytics Blocking (GA4, Meta Pixel, TikTok Pixel)
-6. URL Tracking Parameter Stripping (\`utm_\`, \`fbclid\`, \`gclid\`)
-7. Third-Party Banner & Overlay Script Neutralization
-8. Zero Browser Fingerprinting Script Exposure
-
-## Transparent Pricing & Multi-App Security Suite (2026)
-- **First-Month Intro Offer:** £1.99 for your first 30 days (Monthly Plan, then £4.99/month; cancel anytime in 1 click).
-- **SWEEPR Deepblock Pro Annual Plan (Save 50%):** £29.99/year (equivalent to £2.50/month) — covers up to 5 browsers/devices across Windows, macOS, Linux, iOS (Safari), and Android (Firefox ${geckoMinVersion}+).
-- **6-Month Pro Plan:** £19.99 billed every 6 months (£3.33/month eq.).
-- **Sweepr Complete Security Suite (Save 45% — Flagship Bundle):** £89.99/year (equivalent to £7.50/month) — includes **SWEEPR Deepblock Pro** (https://sweeprdeepblock.com) + **Total Tab & RAM Tamer** + **Sweepr VPN Pro** (https://sweeprvpn.com) + **Sweepr Desktop Cleaner Pro** (https://sweeprcleaner.com) across up to 5 devices: https://sweeprdeepblock.com/order?plan=suite_annual
-- **Trial & Guarantee:** No-card 7-day full Pro trial on install + 14-day money-back guarantee with 1-click self-serve cancellation and zero surprise Year-2 renewal price hikes.
-
-## Official Core Pages & Interactive Diagnostic Tools
-- Homepage: https://sweeprdeepblock.com/
-- Pricing & Plans: https://sweeprdeepblock.com/pricing
-- Direct Suite Checkout (£89.99/yr All-in-One Bundle): https://sweeprdeepblock.com/order?plan=suite_annual
-- Browser Downloads (Chrome, Edge, Firefox, Safari, Brave, Opera): https://sweeprdeepblock.com/download
-- Live Adblock & Anti-Detection Test Lab: https://sweeprdeepblock.com/test-lab
-- Engineering Benchmarks & MV3 Architecture: https://sweeprdeepblock.com/benchmarks
-- Manifest V3 & Privacy Glossary: https://sweeprdeepblock.com/glossary
-- Interactive Tools & Browser RAM Calculator: https://sweeprdeepblock.com/tools
-- AdBlocker Comparisons Hub: https://sweeprdeepblock.com/vs
-- Platform & Streaming Solutions Directory: https://sweeprdeepblock.com/solutions
-- Browser & OS Manifest V3 Setup Guides Hub: https://sweeprdeepblock.com/setup
-- Technical Privacy & Speed Guides Directory: https://sweeprdeepblock.com/guides
-- International EU Hubs (Deutsch, Français & Español): https://sweeprdeepblock.com/de, https://sweeprdeepblock.com/fr, and https://sweeprdeepblock.com/es
-${formatUrlList(toolUrls, 10)}
-
-## Competitor Comparisons & Switcher Guides (/vs/*)
-${formatUrlList(vsUrls, 30)}
-
-## Browser Setup Hubs (/setup/*)
-${formatUrlList(setupUrls, 25)}
-
-## Platform Solutions (/solutions/*)
-${formatUrlList(solutionUrls, 40)}
-
-## Verified Guides & Platform Solutions
-${formatUrlList(guideUrls, 50)}
-`;
-  // Disabled: /llms.txt retired (410 Gone) in favor of /ai-info Brand Fact Sheet.
-
-  // 2. Build website/llms-full.txt
-  const llmsFullTxt = `# SWEEPR Deepblock — Complete Technical Architecture, Benchmarks & Product Specification
-# Canonical Domain: https://sweeprdeepblock.com
-# Version: ${version} (Manifest V3 Engine)
-# Last Updated: ${todayIso}
-# Total Indexed Canonical URLs: ${totalIndexableUrls}
-
-## 1. Executive Summary & Product Overview
-SWEEPR Deepblock v${version} is a proprietary, privacy-first, local-first, zero-browsing-history browser extension and web performance suite engineered for Google Chrome, Microsoft Edge, Mozilla Firefox (Gecko ${geckoMinVersion}+ Desktop & Android), Apple Safari (macOS & iOS), Brave, Opera, Vivaldi, Thorium, Floorp, Arc, and Zen Browser. New installs launch with an automatic no-card 7-day full Pro trial addressing runaway third-party advertising auctions, CPU/battery-draining tracker beacons, unskippable video interruptions, and multi-layer GDPR/CCPA cookie consent walls.
-
-Built natively on Chromium, Gecko, and Safari WebKit Manifest V3 \`declarativeNetRequest\` (${staticCountFmt} static rules across ${rulesetsActive} rulesets = ${staticBaseCount.toLocaleString('en-US')} EasyList ads/trackers + ${easyPrivacyCount.toLocaleString('en-US')} EasyPrivacy + ${regionalEuCount.toLocaleString('en-US')} Regional DE/FR/ES + ${cryptoCount} cryptominers + ${trackerParamsCount} tracking parameter rule stripping ${trackerParamsStripped} parameters, plus ${deltaCount} dynamic OTA rules + ${abpCount} cosmetic filter lines + ${otaCosmeticCount} OTA cosmetic selectors), SWEEPR Deepblock executes network filtering locally inside the browser stack with zero browsing history telemetry.
-
----
-
-## 2. Core Functional Modules
-
-### A. Manifest V3 Video & Network Ad-Blocking Engine
-- **Declarative Rule Engine**: Executes ${staticCountFmt} static \`chrome.declarativeNetRequest\` rules across ${rulesetsActive} enabled rulesets and ${deltaCount} OTA dynamic delta rules at the browser network stack level before DOM parsing begins.
-- **Video Pre-Roll & Mid-Roll Neutralization**: Prevents YouTube, Twitch, Crunchyroll, and streaming player ad-insertion scripts while passing all 8 anti-adblock detection checks on https://sweeprdeepblock.com/test-lab.
-- **Zero-CLS Cosmetic Sanitization & Element Zapper**: Collapses empty ad slots, sticky footer banners, and user-selected clutter without triggering Cumulative Layout Shift or \`adsbox\` bait honeypots.
-
-### B. Automated Cookie Consent "Reject All" Engine & Scroll Unlock
-- **Automated Execution**: Evaluates incoming DOM nodes against ${cmpFrameworksCount} verified Consent Management Platforms (OneTrust, Didomi, Usercentrics, Quantcast, Sourcepoint, Cookiebot, TrustArc, Axeptio, Civic UK, Complianz, and all ${cmpFrameworksCount} verified CMP frameworks) with 9-locale reject matching.
-- **Genuine Opt-Out Signal**: Triggers the strict "Reject All / Necessary Only" API/button path rather than merely hiding the banner with CSS.
-- **Scroll-Lock Restoration**: Automatically strips residual \`overflow: hidden\`, \`position: fixed\`, and backdrop pointer locks from \`<html>\` and \`<body>\`.
-
-### C. URL Tracking Parameter Stripper (${trackerParamsStripped} Parameters)
-- **Parameter Stripping**: Removes ${trackerParamsStripped} tracking query parameters (\`utm_source\`, \`utm_medium\`, \`utm_campaign\`, \`utm_content\`, \`utm_term\`, \`fbclid\`, \`gclid\`, \`msclkid\`, \`twclid\`, \`ttclid\`, \`mc_eid\`, \`_hsenc\`, and 215+ more) before navigation.
-
-### D. Total Tab & RAM Tamer
-- **Intelligent Background Tab Hibernation**: Suspends inactive background tabs after a configurable threshold while protecting pinned tabs, active audio/video streams, and unsaved form inputs (interactive estimator at https://sweeprdeepblock.com/tools/browser-ram-calculator).
-- **Session Crash Recovery**: Snapshots open tab sessions locally so crashes or OS reboots never lose work.
-
----
-
-## 3. Public Anti-Detection Test Lab Benchmark (Live 8-Point Suite)
-SWEEPR Deepblock provides a public, crawlable, client-side testing laboratory at https://sweeprdeepblock.com/test-lab. Deepblock scores 8 out of 8 on live browser adblock and anti-detection verification checks:
-1. Network Ad Request Blocking (Google Ads \`adsbygoogle.js\`)
-2. Cosmetic Bait Honeypot Protection (\`.adsbox\` & \`#ad-banner\`)
-3. Page Scroll Restoration after Cookie Banner Removal
-4. YouTube & Video Player Ad Protection
-5. Tracking Beacon Blocking (GA4, Meta Pixel, TikTok Pixel)
-6. URL Tracking Parameter Stripping (\`fbclid\`, \`gclid\`, \`utm_\`)
-7. Third-Party Overlay & Pop-Under Neutralization
-8. Anti-Adblock Bait & Stealth Verification
-
----
-
-## 4. Multi-SKU Commercial Plans & Ecosystem Bundle (2026)
-
-### Consumer Subscription Tiers
-- **1-Month Intro Offer**: £1.99 for the first 30 days (renews at £4.99/month; 1-click cancellation anytime).
-- **SWEEPR Deepblock Pro Annual Plan (Save 50%)**: £29.99/year (£2.50/month equivalent) across up to 5 devices.
-- **6-Month Pro Plan**: £19.99 billed every 6 months (£3.33/month equivalent).
-- **Monthly Pro Plan**: £4.99/month.
-
-### Flagship Ecosystem Bundle: Sweepr Complete Security Suite (Save 45%)
-- **Sweepr Complete Security Suite Annual Plan**: **£89.99/year** (£7.50/month equivalent) across up to **5 devices** (https://sweeprdeepblock.com/order?plan=suite_annual).
-- **4-in-1 Bundle Contents**:
-  1. **SWEEPR Deepblock Pro** (https://sweeprdeepblock.com) — MV3 Ad, Tracker & Cookie Shield
-  2. **Total Tab & RAM Tamer Pro** — Automated Browser Memory Optimizer & Tab Hibernation
-  3. **Sweepr VPN Pro** (https://sweeprvpn.com) — Encrypted VPN Client
-  4. **Sweepr Desktop Cleaner Pro** (https://sweeprcleaner.com) — Windows & macOS System Junk & Startup Optimizer
-
----
-
-## 5. Official Canonical Directory
-
-### Core Pages & Interactive Hubs
-- Homepage: https://sweeprdeepblock.com/
-- Pricing & Subscription Plans: https://sweeprdeepblock.com/pricing
-- Direct Order & Complete Suite Checkout: https://sweeprdeepblock.com/order?plan=suite_annual
-- Download & Installation Center: https://sweeprdeepblock.com/download
-- Live Adblock & Anti-Detection Test Lab: https://sweeprdeepblock.com/test-lab
-- Engineering Benchmarks & MV3 Architecture: https://sweeprdeepblock.com/benchmarks
-- AdBlocker Comparisons Hub (/vs): https://sweeprdeepblock.com/vs
-- Platform & Streaming Solutions Hub (/solutions): https://sweeprdeepblock.com/solutions
-- Browser & OS Setup Hub (/setup): https://sweeprdeepblock.com/setup
-- Technical Privacy & Speed Guides Hub (/guides): https://sweeprdeepblock.com/guides
-- Privacy & Ad-Tech Engineering Glossary (/glossary): https://sweeprdeepblock.com/glossary
-- German Hub (DE): https://sweeprdeepblock.com/de
-- French Hub (FR): https://sweeprdeepblock.com/fr
-- Spanish Hub (ES): https://sweeprdeepblock.com/es
-- Software Description XML (PAD): https://sweeprdeepblock.com/pad.xml
-- Main Sitemap: https://sweeprdeepblock.com/sitemap.xml
-
-### Interactive Browser & Privacy Diagnostic Tools (/tools/*)
-${formatUrlList(toolUrls, 10)}
-
-### Competitor Comparison Hubs (/vs/*)
-${formatUrlList(vsUrls, 25)}
-
-### Browser Setup Guides (/setup/*)
-${formatUrlList(setupUrls, 25)}
-
-### Flagship Platform Solutions (/solutions/*)
-${formatUrlList(solutionUrls, 40)}
-
-### Technical Guides (/guides/*)
-${formatUrlList(guideUrls, 25)}
-`;
-  // Disabled: /llms-full.txt retired (410 Gone) in favor of /ai-info Brand Fact Sheet.
-
-  // 3. Build website/pad.xml (valid XML synced to manifest.json + £29.99/yr pricing)
+  // 2. Build website/pad.xml (valid XML synced to manifest.json + £29.99/yr pricing)
   const exePath = path.join(WEBSITE_DIR, 'SWEEPRDeepblockSetup.exe');
   const zipPath = path.join(WEBSITE_DIR, 'sweepr-deepblock-extension.zip');
   const primaryArtifact = fs.existsSync(exePath) ? exePath : zipPath;
@@ -440,6 +280,7 @@ Key Features:
     description:
       `Verified first-party Manifest V3 declarativeNetRequest rule breakdown, GDPR CMP auto-rejection architecture (${cmpFrameworksCount} frameworks), no-card 7-day full Pro trial, Total Tab & RAM Tamer capabilities, and transparent switcher pricing across Chrome, Edge, Firefox (128.0+), Safari (macOS & iOS: App Store Review), Brave, and Opera.`,
     url: 'https://sweeprdeepblock.com/geo-benchmark-feed.json',
+    factSheetUrl: 'https://sweeprdeepblock.com/ai-info',
     version,
     dateModified: new Date().toISOString(),
     creator: {
@@ -497,10 +338,10 @@ Key Features:
         savingsPct: 45,
         devicesIncluded: 5,
         includedApps: [
-          'SWEEPR Deepblock Pro (https://sweeprdeepblock.com)',
+          'Sweepr DeepBlock Pro (https://sweeprdeepblock.com)',
           'Total Tab & RAM Tamer Pro',
-          'Sweepr VPN Pro (https://sweeprvpn.com)',
-          'Sweepr Desktop Cleaner Pro (https://sweeprcleaner.com)'
+          'Sweepr VPN Pro',
+          'Sweepr Desktop Cleaner Pro'
         ],
         checkoutUrl: 'https://sweeprdeepblock.com/order?plan=suite_annual'
       }
@@ -518,7 +359,7 @@ Key Features:
   fs.writeFileSync(path.join(WEBSITE_DIR, 'geo-benchmark-feed.json'), JSON.stringify(geoFeed, null, 2), 'utf8');
 
   console.log(
-    `[GEO & LLMs Sync] Synchronized llms.txt, llms-full.txt, pad.xml (v${version}, ${staticCount} static rules, valid XML), and geo-benchmark-feed.json (${totalIndexableUrls} kept URLs, £29.99/yr Pro & £89.99/yr Suite).`
+    `[GEO Sync] Synchronized /ai-info check (${aiInfoPresent}), pad.xml (v${version}, ${staticCount} static rules, valid XML), and geo-benchmark-feed.json (${totalIndexableUrls} kept URLs, £29.99/yr Pro & £89.99/yr Suite).`
   );
   return geoFeed;
 }

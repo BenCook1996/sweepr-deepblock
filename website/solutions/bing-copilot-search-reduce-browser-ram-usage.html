@@ -210,7 +210,7 @@
 <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Limitation: Native Edge Sidebar &amp; No Search-Result Summarizer</h2>
       <div><div class="space-y-2">
-      <p>Browser extensions run inside web page tabs—they cannot alter Microsoft Edge's native browser chrome, Settings pages, or built-in Edge Copilot sidebar (turn those off directly in <code>edge://settings/sidebar</code> and Edge Performance settings). SWEEPR v1.4.0 also does not ship an AI-summary purifier; use Element Zapper for static web boxes.</p></div></div>
+      <p>Browser extensions run inside web page tabs, they cannot alter Microsoft Edge's native browser chrome, Settings pages, or built-in Edge Copilot sidebar (turn those off directly in <code>edge://settings/sidebar</code> and Edge Performance settings). SWEEPR v1.4.0 also does not ship an AI-summary purifier; use Element Zapper for static web boxes.</p></div></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -221,7 +221,7 @@
       <ol class="list-decimal pl-5 space-y-3 text-sm text-gray-700 leading-relaxed">
     <li><strong class="text-gray-900">Install SWEEPR Deepblock v1.4.0 on Edge or Chrome:</strong> Add the extension from <a href="/download" class="text-emerald-700 font-semibold hover:underline">/download</a> and follow our <a href="/setup/microsoft-edge-windows-11" class="text-emerald-700 font-semibold hover:underline">Microsoft Edge Windows 11 Setup</a>.</li>
     <li><strong class="text-gray-900">Enable Auto-Hibernate Idle Tabs:</strong> Turn on <strong>Auto-Hibernate Idle Tabs</strong> and <strong>Tracker-Free Links</strong> in Settings, and keep <code>Alt+Shift+Z</code> handy for instant snoozing.</li>
-    <li><strong class="text-gray-900">Disable unused native Edge sidebar panels:</strong> If you want lower baseline Edge memory, toggle off unused sidebar apps in <code>edge://settings/sidebar</code>.</li>
+    <li><strong class="text-gray-900">Disable unused native Edge sidebar panels:</strong> If you want lower baseline Edge memory, toggle off unused sidebar apps in <code>edge://settings/sidebar</code>. For related developer and chart tab optimizations, see <a href="/solutions/github-copilot-dev-portals-block-video-ads" class="text-emerald-700 font-semibold hover:underline">Developer Portals Shield</a> and <a href="/solutions/tradingview-charts-web-reduce-browser-ram-usage" class="text-emerald-700 font-semibold hover:underline">TradingView Web RAM Tamer</a>.</li>
   </ol>
     </section>
 
@@ -240,6 +240,43 @@
       <p class="text-sm text-gray-700 leading-relaxed">Pick one tab-sleeping system (either Edge's built-in Sleeping Tabs or SWEEPR's <code>autoRamTamer</code>) so you have predictable allowlists, while keeping SWEEPR's <code>36,019</code> static DNR rules active to prevent ad bloat on active tabs.</p>
     </div>
   </div>
+    </section>
+
+<section aria-labelledby="verifiedCapturesHeading" class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified v1.4.0 Product &amp; Network Captures</h2>
+        <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline">Inspect Full Benchmarks &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/chrome-task-manager-ram-real.webp" type="image/webp">
+            <img src="/screenshots/chrome-task-manager-ram-real.png" alt="Chrome Task Manager Shift+Esc showing Sweepr DeepBlock v1.4.0 running at 41,924K memory" width="1120" height="640" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome Task Manager (Shift+Esc) verifying low extension memory while background tabs hibernate.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-5-ram-tamer-privacy.webp" type="image/webp">
+            <img src="/store-assets/slide-5-ram-tamer-privacy.png" alt="Sweepr DeepBlock Total Tab and RAM Tamer and URL tracking parameter stripping overview" width="1280" height="800" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Total Tab & RAM Tamer snoozing idle tabs alongside 229-parameter URL tracker stripping.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp">
+            <img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing ad and tracker scripts blocked pre-DOM by MV3 DNR rules" width="1360" height="920" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome DevTools Network panel confirming third-party ad and tracker requests blocked before execution.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp">
+            <img src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock v1.4.0 extension popup showing live protection modules and DNR status" width="840" height="642" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Sweepr DeepBlock v1.4.0 extension popup displaying active ad, cookie, and tab-hibernation controls.</figcaption>
+        </figure>
+      </div>
     </section>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">

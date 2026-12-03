@@ -292,7 +292,7 @@ describe('Tier 2 Boundary & Corner-Case Suite (F1–F11)', { concurrency: 1 }, (
       'support.html',
       'download.html',
       'benchmarks.html',
-      'test-lab.html',
+      'tools/test-lab.html',
       'privacy.html',
       'refund.html',
       'terms.html',

@@ -569,17 +569,54 @@ if (fs.existsSync(sitemapPath)) {
     }
   }
 
-  const POST_GATE_STAGED_ROUTES = new Set(['/ai-info', '/deals', '/reddit', '/releases']);
+  const POST_GATE_STAGED_ROUTES = new Set([
+    '/ai-info',
+    '/deals',
+    '/reddit',
+    '/releases',
+    '/videos',
+    '/faq',
+    '/en-au',
+    '/en-ca',
+    '/en-ie',
+    '/en-nz'
+  ]);
+  const isPostGateStagedRoute = (routePath) =>
+    POST_GATE_STAGED_ROUTES.has(routePath) ||
+    routePath.startsWith('/videos/') ||
+    routePath.startsWith('/faq/');
   const sitemapPathSetForCount = new Set(
     sitemapUrls.map((u) => {
       const p = u.replace(/^https?:\/\/(?:www\.)?sweeprdeepblock\.com/i, '') || '/';
       return p.length > 1 && p.endsWith('/') ? p.slice(0, -1) : p;
     })
   );
+  const pruneGateCleared = process.env.PRUNE_GATE_CLEARED === '1';
+  if (!pruneGateCleared) {
+    for (const smRoute of sitemapPathSetForCount) {
+      if (isPostGateStagedRoute(smRoute)) {
+        results.htmlIssues.push({
+          file: 'sitemap.xml',
+          type: 'staged_route_in_sitemap_pre_gate',
+          msg: `Staged post-gate route ${smRoute} must NOT be in website/sitemap.xml before PRUNE_GATE_CLEARED=1`
+        });
+      }
+    }
+  }
   let stagedHeldCount = 0;
-  for (const stagedRoute of POST_GATE_STAGED_ROUTES) {
-    const fPath = path.join(WEBSITE_DIR, stagedRoute.replace(/^\/+/, '') + '.html');
-    if (fs.existsSync(fPath) && !sitemapPathSetForCount.has(stagedRoute)) {
+  for (const filePath of htmlFiles) {
+    const content = htmlContentCache.get(filePath) ?? fs.readFileSync(filePath, 'utf8');
+    if (/meta\s+name=["']robots["']\s+content=["'][^"']*noindex/i.test(content)) continue;
+    const rel = path.relative(WEBSITE_DIR, filePath).replace(/\\/g, '/');
+    const clean =
+      rel === 'index.html'
+        ? '/'
+        : rel === 'test-lab.html'
+          ? '/tools/test-lab'
+          : rel.endsWith('/index.html')
+            ? '/' + rel.replace(/\/index\.html$/, '')
+            : '/' + rel.replace(/\.html$/, '');
+    if (isPostGateStagedRoute(clean) && !sitemapPathSetForCount.has(clean)) {
       stagedHeldCount++;
     }
   }
@@ -835,7 +872,7 @@ results.serverAudit = {
   hasDynamicHtmlFallback: serverCode.includes('htmlCandidate') || serverCode.includes('directHtmlCandidate'),
   hasSecurityHeaders: serverCode.includes('Strict-Transport-Security') && serverCode.includes('X-Content-Type-Options'),
   hasXRobotsTagSupport: serverCode.includes('X-Robots-Tag'),
-  hasExtendedStaticCaching: serverCode.includes('max-age=604800'),
+  hasExtendedStaticCaching: serverCode.includes('max-age=31536000') || serverCode.includes('max-age=604800'),
   hasBotHitTelemetry: serverCode.includes('BOT_UA_RE') && serverCode.includes('bot-hit'),
   hasPreconnectHeaders: serverCode.includes('rel=preconnect'),
   hasPreloadHeaders: serverCode.includes('rel=preload'),

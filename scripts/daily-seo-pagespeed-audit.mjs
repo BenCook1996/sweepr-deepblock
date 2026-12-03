@@ -156,45 +156,115 @@ function auditPageSpeedBudgets() {
 
 export async function runDailySeoPageSpeedPipeline() {
   const newPagesLimit = parseLimitArg();
+  const isDraftPrMode = process.argv.includes('--draft-pr');
+  const isReadOnlyMode = !isDraftPrMode || process.argv.includes('--read-only');
   const skipKeywordRefresh = process.argv.includes('--skip-keywords');
 
+  if (isReadOnlyMode) {
+    console.log('\n============================================================================');
+    console.log('  MODE: --read-only (CWV / PageSpeed + Technical SEO + Consolidation Guard)');
+    console.log('  (Zero HTML mutations, zero sitemap writes, zero daily-50 calls)');
+    console.log('============================================================================');
+
+    let kwSummary = {};
+    const kwMatrixPath = path.join(DATA_DIR, 'keyword-opportunity-matrix.json');
+    if (fs.existsSync(kwMatrixPath)) {
+      try {
+        kwSummary = JSON.parse(fs.readFileSync(kwMatrixPath, 'utf8'))?.summary || {};
+      } catch {}
+    }
+
+    const guardStdout = execFileSync(
+      process.execPath,
+      [path.join(__dirname, 'gsc-consolidation-redirect-guard.mjs'), '--check'],
+      { encoding: 'utf8' }
+    );
+    console.log(guardStdout.trim());
+
+    let techAuditExitCode = 0;
+    try {
+      const techAuditStdout = execFileSync(
+        process.execPath,
+        [path.join(__dirname, 'technical-seo-audit.mjs')],
+        { encoding: 'utf8' }
+      );
+      console.log(techAuditStdout.trim());
+    } catch (auditErr) {
+      techAuditExitCode = auditErr?.status || 1;
+      if (auditErr?.stdout) console.log(String(auditErr.stdout).trim());
+      if (auditErr?.stderr) console.error(String(auditErr.stderr).trim());
+    }
+
+    const cwvReport = auditPageSpeedBudgets();
+    console.log(
+      `[PAGESPEED CWV AUDIT] Indexable Pages Checked: ${cwvReport.pillarFilesChecked} | Avg Brotli: ${(
+        cwvReport.avgBrotliBytes / 1024
+      ).toFixed(2)} KB | Max Brotli: ${(cwvReport.maxBrotliBytes / 1024).toFixed(2)} KB (Budget: <20.00 KB, >14 KB warns: ${cwvReport.brotliWarnCount}) | Light Shell: ${cwvReport.holographicShellPages}/${cwvReport.pillarFilesChecked} | Violations: ${
+        cwvReport.budgetViolations.length
+      }`
+    );
+
+    if (cwvReport.budgetViolations.length > 0) {
+      console.error('[PAGESPEED CWV AUDIT] Budget violations detected:', cwvReport.budgetViolations);
+    }
+    if (cwvReport.budgetViolations.length > 0 || techAuditExitCode !== 0) {
+      process.exitCode = 1;
+    }
+
+    const readOnlySummary = {
+      generatedAt: new Date().toISOString(),
+      mode: 'read-only',
+      status: cwvReport.budgetViolations.length === 0 && techAuditExitCode === 0 ? 'PASS' : 'FAIL',
+      technicalSeoAuditExitCode: techAuditExitCode,
+      keywordEngineSummary: kwSummary,
+      pageGenerationSummary: { frozen: true, created: 0 },
+      pageSpeedCwvAudit: cwvReport
+    };
+    console.log('[READ-ONLY SUMMARY]', JSON.stringify({
+      mode: readOnlySummary.mode,
+      status: readOnlySummary.status,
+      technicalSeoAuditExitCode: readOnlySummary.technicalSeoAuditExitCode,
+      pillarFilesChecked: cwvReport.pillarFilesChecked,
+      avgBrotliBytes: cwvReport.avgBrotliBytes,
+      maxBrotliBytes: cwvReport.maxBrotliBytes,
+      violations: cwvReport.budgetViolations.length
+    }));
+    return readOnlySummary;
+  }
+
   console.log('\n============================================================================');
-  console.log('  STEP 1/6: RUNNING AUTOMATED KEYWORD RESEARCH & LOW-KD OPPORTUNITY ENGINE');
+  console.log('  MODE: --draft-pr (Outputs draft PR queue & audit report; no sitemap mutation / auto-push)');
+  console.log('============================================================================');
+
+  console.log('\n============================================================================');
+  console.log('  STEP 1/5: RUNNING AUTOMATED KEYWORD RESEARCH & LOW-KD OPPORTUNITY ENGINE');
   console.log('============================================================================');
   const kwReport = skipKeywordRefresh
     ? JSON.parse(fs.readFileSync(path.join(DATA_DIR, 'keyword-opportunity-matrix.json'), 'utf8'))
     : await runKeywordResearchEngine();
 
   console.log('\n============================================================================');
-  console.log(`  STEP 2/6: GENERATING UP TO ${newPagesLimit} NET-NEW LOW-KD KEYWORD PILLAR PAGES`);
+  console.log(`  STEP 2/5: CHECKING FROZEN DAILY-50 GUARD (requested limit=${newPagesLimit})`);
   console.log('============================================================================');
-  const genSummary = await runDaily50DeepBlockPages(newPagesLimit, false);
+  const genSummary = await runDaily50DeepBlockPages(0, false);
 
   console.log('\n============================================================================');
-  console.log('  STEP 3/6: STRIPPING LEGACY DARK SLOP BLOCKS & NORMALIZING PILLARS');
-  console.log('============================================================================');
-  runLiveProofEnrichment(500, false);
-
-  console.log('\n============================================================================');
-  console.log('  STEP 4/6: RUNNING GSC CONSOLIDATION & 301 REDIRECT HEALTH GUARD');
+  console.log('  STEP 3/5: RUNNING GSC CONSOLIDATION & 410/301 REDIRECT HEALTH GUARD (--check)');
   console.log('============================================================================');
   const guardStdout = execFileSync(
     process.execPath,
-    [path.join(__dirname, 'gsc-consolidation-redirect-guard.mjs')],
+    [path.join(__dirname, 'gsc-consolidation-redirect-guard.mjs'), '--check'],
     { encoding: 'utf8' }
   );
   console.log(guardStdout.trim());
 
   console.log('\n============================================================================');
-  console.log('  STEP 5/6: REBUILDING CATEGORY HUBS, SCULPTING LINKS & SYNCING GEO MANIFEST');
+  console.log('  STEP 4/5: SYNCING GEO MANIFESTS (NO SITEMAP MUTATION OR GIT PUSH)');
   console.log('============================================================================');
-  buildCategoryHubs();
-  sculptInternalLinks();
-  runGscStrikeZoneOptimizer();
   const geoSummary = runGeoAndLlmsSync();
 
   console.log('\n============================================================================');
-  console.log('  STEP 6/6: RUNNING TECHNICAL SEO, ANTI-CANNIBALIZATION & PAGESPEED AUDIT');
+  console.log('  STEP 5/5: RUNNING TECHNICAL SEO, ANTI-CANNIBALIZATION & PAGESPEED AUDIT');
   console.log('============================================================================');
   const techAuditStdout = execFileSync(
     process.execPath,
@@ -219,6 +289,7 @@ export async function runDailySeoPageSpeedPipeline() {
 
   const finalReport = {
     generatedAt: new Date().toISOString(),
+    mode: 'draft-pr',
     status: cwvReport.budgetViolations.length === 0 ? 'PASS' : 'FAIL',
     keywordEngineSummary: kwReport?.summary || {},
     pageGenerationSummary: genSummary,
@@ -228,6 +299,16 @@ export async function runDailySeoPageSpeedPipeline() {
 
   fs.mkdirSync(DATA_DIR, { recursive: true });
   fs.writeFileSync(REPORT_OUTPUT_PATH, JSON.stringify(finalReport, null, 2), 'utf8');
+  const draftQueuePath = path.join(DATA_DIR, 'draft-pr-seo-queue.json');
+  const draftQueue = {
+    generatedAt: finalReport.generatedAt,
+    mode: 'draft-pr',
+    sitemapMutated: false,
+    autoPushed: false,
+    topOpportunities: Array.isArray(kwReport?.opportunities) ? kwReport.opportunities.slice(0, 20) : [],
+    cwvViolations: cwvReport.budgetViolations
+  };
+  fs.writeFileSync(draftQueuePath, JSON.stringify(draftQueue, null, 2), 'utf8');
 
   if (!process.argv.includes('--no-crm')) {
     try {

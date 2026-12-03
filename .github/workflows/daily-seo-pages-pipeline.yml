@@ -55,9 +55,9 @@ jobs:
         run: |
           node scripts/gsc-ga4-cloud-sync.mjs
 
-      - name: 2. Run Keyword Research, Consolidation Guard & CWV Audit (Audit-Only)
+      - name: 2. Run Keyword Research, Consolidation Guard & CWV Audit (Read-Only)
         run: |
-          node scripts/daily-seo-pagespeed-audit.mjs ${{ inputs.batch_size || '0' }}
+          node scripts/daily-seo-pagespeed-audit.mjs --read-only ${{ inputs.batch_size || '0' }}
 
       - name: 3. Run Category Hubs, Link Sculpting, GSC Strike-Zone Optimizer, Funnel CRO & ASO/Ads Builders
         run: |

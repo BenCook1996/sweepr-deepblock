@@ -198,7 +198,7 @@
             <tr><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Manga Site Vector</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">v1.4.0 Defense</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Chapter Image Impact</th></tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">PopAds / PopCash / Adsterra / ExoClick</td><td class="px-4 py-3.5 text-gray-700">Static DNR (#34-#36, #68, #76, #219, #278)</td><td class="px-4 py-3.5 text-gray-700">None — chapter panels load normally</td></tr>
+            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">PopAds / PopCash / Adsterra / ExoClick</td><td class="px-4 py-3.5 text-gray-700">Static DNR (#34-#36, #68, #76, #219, #278)</td><td class="px-4 py-3.5 text-gray-700">None ,  chapter panels load normally</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Click-triggered new-tab popunders</td><td class="px-4 py-3.5 text-gray-700">POPUNDER_TAB_URL_REGEX tab killer</td><td class="px-4 py-3.5 text-gray-700">Closes spawned ad tab &amp; refocuses reader</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Hidden miner scripts</td><td class="px-4 py-3.5 text-gray-700">18 cryptominer DNR rules (#101-#118)</td><td class="px-4 py-3.5 text-gray-700">Prevents background CPU freezes</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Mobile reader apps (Mihon / Webtoon app)</td><td class="px-4 py-3.5 text-gray-700">Native Android/iOS apps</td><td class="px-4 py-3.5 text-gray-700">Outside browser extension scope</td></tr>
@@ -237,9 +237,46 @@
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Will this work on Firefox for Android?</h3>
-      <p class="text-sm text-gray-700 leading-relaxed">Yes—SWEEPR Deepblock v1.4.0 supports Firefox Android (<code>gecko &gt;= 128.0</code>) for mobile web manga reading.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Yes, SWEEPR Deepblock v1.4.0 supports Firefox Android (<code>gecko &gt;= 128.0</code>) for mobile web manga reading.</p>
     </div>
   </div>
+    </section>
+
+<section aria-labelledby="verifiedCapturesHeading" class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified v1.4.0 Product &amp; Network Captures</h2>
+        <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline">Inspect Full Benchmarks &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-2-video-streaming.webp" type="image/webp">
+            <img src="/store-assets/slide-2-video-streaming.png" alt="Sweepr DeepBlock v1.4.0 blocking pre-roll and mid-roll video ads on desktop browsers" width="1280" height="800" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Pre-roll and mid-roll video ad scripts intercepted cleanly in desktop web browsers.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp">
+            <img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing ad and tracker scripts blocked pre-DOM by MV3 DNR rules" width="1360" height="920" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome DevTools Network panel confirming third-party ad and tracker requests blocked before execution.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp">
+            <img src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock v1.4.0 extension popup showing live protection modules and DNR status" width="840" height="642" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Sweepr DeepBlock v1.4.0 extension popup displaying active ad, cookie, and tab-hibernation controls.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-1-hero-before-after.webp" type="image/webp">
+            <img src="/store-assets/slide-1-hero-before-after.png" alt="Sweepr DeepBlock v1.4.0 before and after overview on video ads and cookie banners" width="1280" height="800" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Before and after view showing clean web pages with ad slots and consent overlays removed.</figcaption>
+        </figure>
+      </div>
     </section>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">

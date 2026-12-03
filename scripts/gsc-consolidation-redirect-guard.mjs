@@ -82,6 +82,60 @@ function parseServerExplicitRedirects() {
   return parsed;
 }
 
+function parseServerSetLiteral(src, varName) {
+  const re = new RegExp(`const\\s+${varName}\\s*=\\s*new\\s+Set\\(\\s*\\[([\\s\\S]*?)\\]\\s*\\)`);
+  const match = src.match(re);
+  const out = new Set();
+  if (!match) return out;
+  const body = match[1];
+  for (const line of body.split(/\r?\n/)) {
+    const joinMatch = line.match(/['"]\/['"]\s*\+\s*\[([^\]]+)\]\.join\(\s*['"]([^'"]*)['"]\s*\)/);
+    if (joinMatch) {
+      const parts = [...joinMatch[1].matchAll(/['"]([^'"]+)['"]/g)].map((m) => m[1]);
+      if (parts.length > 0) out.add('/' + parts.join(joinMatch[2]));
+      continue;
+    }
+    const strMatch = line.match(/^\s*['"]([^'"]+)['"]\s*,?\s*$/);
+    if (strMatch) {
+      out.add(strMatch[1].trim());
+    }
+  }
+  return out;
+}
+
+function parseServerMapLiteral(src, varName) {
+  const re = new RegExp(`const\\s+${varName}\\s*=\\s*new\\s+Map\\(\\s*\\[([\\s\\S]*?)\\]\\s*\\)`);
+  const match = src.match(re);
+  const out = new Map();
+  if (!match) return out;
+  for (const m of match[1].matchAll(/\[\s*['"]([^'"]+)['"]\s*,\s*['"]([^'"]+)['"]\s*\]/g)) {
+    out.set(m[1].trim(), m[2].trim());
+  }
+  return out;
+}
+
+function loadServer410Config() {
+  if (!fs.existsSync(SERVER_PATH)) {
+    return {
+      gone410Paths: new Set(),
+      keptHtmlRoutes: new Set(),
+      noindexPrunePaths: new Set(),
+      pillarTargets: new Map(),
+      explicit301s: new Map(),
+      hasIsGone410Route: false
+    };
+  }
+  const src = fs.readFileSync(SERVER_PATH, 'utf8');
+  return {
+    gone410Paths: parseServerSetLiteral(src, 'GONE_410_PATHS'),
+    keptHtmlRoutes: parseServerSetLiteral(src, 'KEPT_HTML_ROUTES'),
+    noindexPrunePaths: parseServerSetLiteral(src, 'NOINDEX_PRUNE_PATHS'),
+    pillarTargets: parseServerMapLiteral(src, 'PILLAR_CONSOLIDATION_TARGETS'),
+    explicit301s: parseServerMapLiteral(src, 'EXPLICIT_CONSOLIDATION_REDIRECTS'),
+    hasIsGone410Route: /function\s+isGone410Route\s*\(/.test(src)
+  };
+}
+
 function checkNeedsConsolidationSync(allHtmlFiles) {
   if (process.argv.includes('--force-sync')) return { needed: true, reason: '--force-sync flag' };
 
@@ -285,7 +339,7 @@ function main() {
       const targetRec = routeMap.get(actualTarget);
       if (!targetRec) {
         brokenCanonicalTargets.push({ source: srcPath, target: actualTarget, reason: 'explicit_301_target_not_found' });
-      } else if (targetRec.isNoIndex) {
+      } else if (targetRec.isNoIndex && (targetRec.isNoFollow || (targetRec.canonicalPath && targetRec.canonicalPath !== actualTarget))) {
         redirectChains.push({ source: srcPath, intermediateTarget: actualTarget, finalTarget: targetRec.canonicalPath });
       }
     }
@@ -364,12 +418,61 @@ function main() {
     }
   }
 
+  // Validate 410 Gone purge-route rules in server.js against sitemap.xml and disk files
+  const server410Cfg = loadServer410Config();
+  const isServer410Route = (routePath) => {
+    const p = String(routePath || '').toLowerCase().replace(/\.html$/i, '').replace(/\/+$/, '') || '/';
+    if (server410Cfg.gone410Paths.has(p)) return true;
+    if (p === '/site' || p.startsWith('/site/')) return true;
+    if (p === '/stories' || p.startsWith('/stories/')) return !server410Cfg.explicit301s.has(p);
+    if (p === '/campaigns' || p.startsWith('/campaigns/')) return !server410Cfg.explicit301s.has(p);
+    if (p.startsWith('/glossary/')) return !server410Cfg.explicit301s.has(p);
+    if (server410Cfg.noindexPrunePaths.has(p)) return true;
+    if (/^\/(solutions|guides|setup|vs|tools|de|fr|es)\/[a-z0-9-]+$/i.test(p)) {
+      if (
+        server410Cfg.keptHtmlRoutes.has(p) ||
+        server410Cfg.explicit301s.has(p) ||
+        server410Cfg.pillarTargets.has(p)
+      ) {
+        return false;
+      }
+      return true;
+    }
+    return false;
+  };
+
+  const gone410Conflicts = [];
+  const purged410FilesOnDisk = [];
+  if (!server410Cfg.hasIsGone410Route || server410Cfg.gone410Paths.size === 0 || server410Cfg.keptHtmlRoutes.size === 0) {
+    gone410Conflicts.push({ reason: 'missing_server_410_allowlist_or_handler' });
+  }
+  for (const item of sitemapUrls) {
+    const urlPath = item.url.replace(/^https?:\/\/sweeprdeepblock\.com/i, '') || '/';
+    if (isServer410Route(urlPath)) {
+      gone410Conflicts.push({ sitemap: item.sitemap, url: item.url, reason: 'sitemap_url_triggers_410' });
+    }
+  }
+  for (const f of allHtmlFiles) {
+    const rel = path.relative(WEBSITE_DIR, f).replace(/\\/g, '/');
+    const clean = toCleanRoute(rel);
+    if (isServer410Route(clean)) {
+      purged410FilesOnDisk.push({ file: rel, route: clean, reason: 'purged_410_html_remains_on_disk' });
+    }
+  }
+  for (const retiredTxt of ['llms.txt', 'llms-full.txt']) {
+    if (fs.existsSync(path.join(WEBSITE_DIR, retiredTxt))) {
+      purged410FilesOnDisk.push({ file: retiredTxt, route: `/${retiredTxt}`, reason: 'retired_410_file_remains_on_disk' });
+    }
+  }
+
   const healthy =
     redirectLoops.length === 0 &&
     redirectChains.length === 0 &&
     brokenCanonicalTargets.length === 0 &&
     sitemapRobotsConflicts.length === 0 &&
     sitemapNoIndexConflicts.length === 0 &&
+    gone410Conflicts.length === 0 &&
+    purged410FilesOnDisk.length === 0 &&
     (!STRICT_MODE || (explicit301SitemapWarnings.length === 0 && stalePillarCanonicalMismatches.length === 0));
 
   const durationMs = Date.now() - startMs;
@@ -386,6 +489,10 @@ function main() {
       consolidated301Pages: consolidated301Count,
       noIndexPrunedPages: noIndexPrunedCount,
       explicitServer301s: serverExplicit301s.size,
+      keptHtmlRoutesAllowlist: server410Cfg.keptHtmlRoutes.size,
+      gone410ExplicitPaths: server410Cfg.gone410Paths.size,
+      gone410Conflicts: gone410Conflicts.length,
+      purged410FilesOnDisk: purged410FilesOnDisk.length,
       legacySlopBoxesRemaining,
       sitemapUrlCount: sitemapUrls.length,
       redirectLoops: redirectLoops.length,
@@ -402,6 +509,8 @@ function main() {
       brokenCanonicalTargets: brokenCanonicalTargets.slice(0, 20),
       sitemapRobotsConflicts: sitemapRobotsConflicts.slice(0, 20),
       sitemapNoIndexConflicts: sitemapNoIndexConflicts.slice(0, 20),
+      gone410Conflicts: gone410Conflicts.slice(0, 20),
+      purged410FilesOnDisk: purged410FilesOnDisk.slice(0, 20),
       explicit301SitemapWarnings: explicit301SitemapWarnings.slice(0, 20),
       stalePillarCanonicalMismatches: stalePillarCanonicalMismatches.slice(0, 20)
     }
@@ -425,7 +534,7 @@ function main() {
   }
 
   console.log(
-    `[GSC-GUARD] 4/4 Complete in ${durationMs}ms | Healthy: ${healthy} | Indexable: ${report.counts.totalIndexablePages} | Consolidated 301s: ${consolidated301Count} | Pruned Noindex: ${noIndexPrunedCount} | Server Explicit 301s: ${serverExplicit301s.size} | Loops: ${redirectLoops.length} | Chains: ${redirectChains.length} | Broken: ${brokenCanonicalTargets.length} | Sitemap/Robots Conflicts: ${sitemapRobotsConflicts.length} | Stale Pillar Canonicals: ${stalePillarCanonicalMismatches.length}`
+    `[GSC-GUARD] 4/4 Complete in ${durationMs}ms | Healthy: ${healthy} | Indexable: ${report.counts.totalIndexablePages} | Consolidated 301s: ${consolidated301Count} | Pruned Noindex: ${noIndexPrunedCount} | Server Explicit 301s: ${serverExplicit301s.size} | 410 Allowlist: ${server410Cfg.keptHtmlRoutes.size} | 410 Conflicts: ${gone410Conflicts.length} | Purged 410 On Disk: ${purged410FilesOnDisk.length} | Loops: ${redirectLoops.length} | Chains: ${redirectChains.length} | Broken: ${brokenCanonicalTargets.length} | Sitemap/Robots Conflicts: ${sitemapRobotsConflicts.length} | Stale Pillar Canonicals: ${stalePillarCanonicalMismatches.length}`
   );
 
   if (healthy && stalePillarCanonicalMismatches.length > 0) {

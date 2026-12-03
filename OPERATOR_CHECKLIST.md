@@ -1,0 +1,104 @@
+# Sweepr DeepBlock (`sweeprdeepblock.com`) — Operator Execution Checklist (`P0`–`P4` Gated, External & Manual Actions)
+
+**Owner:** Benjamin Cook (UK Sole Trader, `support@sweeprdeepblock.com`)  
+**Property:** `https://sweeprdeepblock.com` (`sc-domain:sweeprdeepblock.com`)  
+**Repository:** `c:\Users\Benjamin\Downloads\adblocker`  
+
+> **Purpose:** Every codebase, config, template, script, and staged-route deliverable for `P0`–`P4` is code-ready in the repo. This checklist tracks every **(c) external, manual, paid-spend, multi-week-gated, or human-recording item** that cannot be executed locally without live production deploy, third-party account logins, or Googlebot crawl wait windows.
+
+---
+
+## Gate 0: Deploy & Clear `P0-3` Prune-Before-Launch Gate (Hard Blocker — Weeks 1–3)
+
+Do **NOT** submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, or Wave 1 `/faq/*` to `website/sitemap.xml` or IndexNow until every checkbox in Gate 0 passes in live production:
+
+- [ ] **Deploy `M1 + M2 + M3` to Production (`P0-1`..`P2-5`):**
+  - Push `main` cleanly after verifying all local E2E gates pass (`node tests/e2e-seo-master/run-all.mjs --mode=disk,http,cdp`).
+  - Confirm live production endpoints (`https://sweeprdeepblock.com/` and `/download`):
+    - `cf-cache-status: HIT` and TTFB `< 0.15s` (`P0-2`).
+    - `0` Meta (`fbq`), Reddit (`rdt`), Bing UET (`uetq`), or OpenAI (`oaiq`) pixels or cross-site `utm_source=deepblock` links (`P0-1`).
+    - `HTTP 410 Gone` on `/site/forbes-com`, `/sweepr-vpn-concepts`, `/llms.txt`, `/llms-full.txt`, and `/solutions/etsy-marketplace-shops-filter-ai-slop-and-scams` (`P0-3`).
+    - `HTTP 301` on `/test-lab -> /tools/test-lab` and the 3 Fandom/SoundCloud consolidations (`P0-3`, `P1-6`).
+    - `index, follow` verified on `/solutions/1337x-torrent-indexer-block-video-ads` (`P0-3`).
+- [ ] **Delete Legacy Sitemaps in Google Search Console UI (`P0-3`):**
+  - Open GSC (`sc-domain:sweeprdeepblock.com`) -> **Sitemaps** -> delete `sitemap-consolidations.xml` and `sitemap-sites.xml`.
+  - Confirm only `https://sweeprdeepblock.com/sitemap.xml` (and `sitemap-index.xml` if used) remains active.
+- [ ] **Fire IndexNow Deletion Pings (`P0-3`):**
+  - Run `node scripts/indexnow-410-ping.mjs` against production to notify Bing / IndexNow of the `410` purged URLs.
+- [ ] **Verify Googlebot `410` Recrawl & Indexation Recovery (`P0-3` — Gary Illyes `1–3w` window):**
+  - Wait for the 7-day post-Core-Update stabilization baseline (`Nov 25–Dec 1` vs `Nov 3–9`) and monitor GSC Crawl Stats + Page Indexing.
+  - Confirm Googlebot has recrawled `410` responses on `/site/*` and purged stubs, and Site-Wide Indexation Ratio recovers to **`>= 85%`** (`>= 90%` target) before proceeding to Gate 1.
+- [ ] **Extension Store Uploads (`P0-4`):**
+  - Upload packaged `v1.4.0` artifacts (`dist/`) to **Chrome Web Store (CWS)**, **Microsoft Edge Add-ons**, **Mozilla Firefox AMO**, and **Opera Add-ons** (confirming 120-char unified SVO description and `identity` permission parity).
+  - Monitor **Apple App Store** review for Safari (`macOS` & `iOS`); keep Safari marked *"in App Store review"* until live approval ships.
+- [ ] **GSC Disavow Clearance & Microsoft Clarity ID (`P1-6`):**
+  - Open Google Search Console **Disavow Links** tool -> verify `0` Manual Actions -> remove/clear the `2026-11-20` 3-domain disavow file.
+  - Set `CLARITY_PROJECT_ID` in Railway production environment variables so `server.js` injects masked Clarity heatmaps on non-checkout routes (`order.html`, `login.html`, `ios-app.html` remain excluded).
+- [ ] **Log Deploy to Railway CRM SEO Changelog (`R4`):**
+  - Run `node scripts/log-seo-changes-to-crm.mjs` (or `POST /api/crm/seo/changelog?project=deepblock`) with the production commit SHA and Gary Illyes checkpoint dates (`discovery_20h`, `deindex_3w`, `outcome_60d`).
+
+---
+
+## Gate 1: Post-Purge `P1-5b` & `P2` Growth Releases (Only After Gate 0 Clears)
+
+- [ ] **Unlock Staged Strategic Routes & Wave 1 `/faq/*` (`P1-5b`, `P2-4`):**
+  - Once Gate 0 clears (`>= 85%` indexation & verified `410` recrawl), add `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos` + 5 Watch Pages, and `/faq` + the 12 Wave 1 `/faq/*` pages to `website/sitemap.xml` and submit via IndexNow.
+- [ ] **Record 5+ Human Walkthrough Videos & Launch YouTube Playlist (`P2-2`):**
+  - Recorded personally by **Benjamin Cook** (real Chromium/Firefox screen capture + real human voice; **zero AI avatars, zero AI voices, zero fake review ratings**):
+    1. `block-youtube-ads-chrome-mv3`: 45–90s demo on Chrome MV3 YouTube pre-roll/anti-adblock (`https://sweeprdeepblock.com/videos/block-youtube-ads-chrome-mv3`).
+    2. `auto-reject-cookie-banners`: 45–90s demo showing 160-CMP Reject All + scroll restoration (`https://sweeprdeepblock.com/videos/auto-reject-cookie-banners`).
+    3. `total-adblock-cancel-comparison`: 45–90s comparison of flat `£29.99/yr` + 1-click `/login` cancel vs renewal shock (`https://sweeprdeepblock.com/videos/total-adblock-cancel-comparison`).
+    4. `test-lab-8-of-8-walkthrough`: 45–90s live pass of all 8 checks on `/tools/test-lab` (`https://sweeprdeepblock.com/videos/test-lab-8-of-8-walkthrough`).
+    5. `tab-ram-tamer-demo`: 45–90s Shift+Esc Task Manager `41,924K` footprint & 10-min `tabs.discard` demo (`https://sweeprdeepblock.com/videos/tab-ram-tamer-demo`).
+  - Upload to YouTube, create the featured **`Sweepr DeepBlock Reviews`** playlist, paste each verbatim transcript into the YouTube video description, and update `embedUrl` / `contentUrl` in `website/videos/*.html` `VideoObject` JSON-LD.
+- [ ] **Post-CNI `thorium` `<title>` CTR Test (`P2-4`):**
+  - **Only after** `/setup/thorium-chromium-browser` moves from `Crawled - currently not indexed` (`CNI`) back to `Indexed` in GSC:
+  - Test `<title>` -> `Thorium Adblock Setup: MV2 vs MV3 Guide [Just Updated]` (59 chars) and `<meta description>` from `m4_roadmap_patches_copy.md` §3.6. Keep slug, `<h1>`, and core copy intact; re-check CTR after 48h and 14–28d.
+- [ ] **Resolve 9-URL `automatically reject cookies` Cannibalization Split (`P2-4`):**
+  - Run the 30-Minute GSC Test on the 8 remaining `/solutions/*-auto-reject-cookie-popups` URLs splitting `automatically reject cookies` against `/guides/how-to-automatically-reject-cookie-banners-uk`.
+  - Add `301` redirects in `server.js` `PILLAR_CONSOLIDATION_TARGETS` for zero-impression duplicates to `/guides/how-to-automatically-reject-cookie-banners-uk`.
+
+---
+
+## Gate 2: `P3` Off-Page Authority, DataForSEO, Outreach & Verification (Months 1–2)
+
+- [ ] **`P3-1` Keyword-Gap & CRM `DataForSEO` Enrichment:**
+  - Populate `55/55` Railway CRM `seo_keywords` with live `DataForSEO` search volume, keyword difficulty (KD), and SERP snapshots.
+  - Audit Google Images Filter Chips and competitor BM25 contextual terms across top BOFU queries (`/pricing`, `/download`, `/vs/total-adblock`, `/vs/ublock-origin-lite`).
+  - Review the `18` stop-word / `-2026` slugs: strip stale `-2026` tokens only with `301` redirects where genuine external links or ranking value exist (never touch protected winners `1337x`, `thorium`, `brave-macos-apple-silicon`, `fandom`, `geeksforgeeks`, `investing-tradingview`).
+- [ ] **`P3-2` White-Hat Link-Gap Outreach, Broken-Link & GitHub Awesome-Lists:**
+  - Filter the `41` 4/4 Link-Gap domains (`66` 3+ rival targets in CRM `seo_dfs_link_gap`, including `eff.org`, `itechfaqs.com`, `ycombinator.com`, `pcastuces.com`, `activatesecurity.com`, `tecnobits.com`, `derealestreviews.com`, `github.com`, `pchelpforum.net`, `keywordseverywhere.com`, `worldmetrics.org`, `wifitalents.com`, `hide.me`) by **referring-page organic traffic** (`UNVERIFIED — MANUAL CHECK REQUIRED`).
+  - Send manual 60–90 word cold outreach emails (templates in `.agents/directory-submission-kit.md`) pitching `/tools/test-lab` and `/benchmarks` (`api/benchmarks.csv`, `api/benchmarks.json`).
+  - Run broken-link replacement pitches on dead adblock-tester links and submit factual PRs to curated GitHub `awesome-privacy` / `awesome-adblock` repositories.
+  - Pitch the `"SEO for Good"` free school/non-profit privacy browser guide (`.agents/seo-for-good-community-guide-draft.md`). **Strict white-hat editorial outreach only — zero paid placements, private link networks, or automated link exchanges.**
+- [ ] **`P3-3` Entity Claims, Profiles, GSC Platform Properties & Review Audits:**
+  - Claim **ChatGPT Business Hub** using the exact 120-char SVO sentence (`Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.`).
+  - Claim and complete profiles on **G2**, **Capterra**, **AlternativeTo**, **SaaSHub**, **Product Hunt**, and **SourceForge** (using `.agents/directory-submission-kit.md`).
+  - Update **Trustpilot** profile from `"SWEEPR Global Limited"` to `Benjamin Cook (Sweepr DeepBlock)`.
+  - Add **GSC Platform Properties** (Chrome Web Store, Edge Add-ons, Firefox AMO) and sync bidirectional `sameAs` URLs in `website/index.html` JSON-LD once each profile URL is live.
+  - Schedule quarterly store review audits and post factual, keyword-relevant replies from `Benjamin Cook` (and add 1 real verified CWS/Trustpilot quote to `website/order.html`).
+- [ ] **`P3-4` `/releases` 3-Tier PR & Embargoed Journalist Dataset:**
+  - Publish `/releases` PR announcement post-Gate 0 and offer the embargoed `/tools/test-lab` + `/benchmarks` MV3 dataset (`.agents/seo-for-good-community-guide-draft.md`) to privacy and tech journalists.
+- [ ] **`P3-5` Field & AI Citation Verification Sweep:**
+  - Verify 28-day **CrUX** (Chrome User Experience Report) field metrics for core routes.
+  - Verify **Bing Webmaster Tools** AI Performance & IndexNow health.
+  - Test **Google Rich Results API** / Rich Results Test across `SoftwareApplication`, `Dataset`, `VideoObject`, and `BreadcrumbList` schemas.
+  - Run multi-region anonymous checks on ChatGPT Search, Claude, and Perplexity confirming clean citations from `/ai-info` and `/benchmarks` (`Accept: text/markdown`).
+
+---
+
+## Gate 3: `P4` Geo Scale, Lean Signal Tests, Google Doc & 60–90d Pareto Audits (Months 2–3+)
+
+- [ ] **`P4-1` Post-`P3` Geo Cornerstones (`>= 90%` Indexation) & Wave 2 BOFU / Safari Launch:**
+  - Only once site-wide GSC indexation reaches `>= 90%` and Gate 0–2 settle: remove `noindex` from `website/en-au/index.html`, `website/en-ca/index.html`, `website/en-ie/index.html`, `website/en-nz/index.html`, add to `website/sitemap.xml`, and ping IndexNow.
+  - Launch Wave 2 BOFU specs (`.agents/wave2-bofu-and-geo-specs.md`): `ublock settings` (`/guides/ublock-origin-settings-guide`) and `manifest v3 based ublock origin lite` (`/vs/manifest-v3-based-ublock-origin-lite`), plus `/setup/safari-macos-ios-ipad` **only after** Apple App Store approval ships.
+- [ ] **`P4-2` Lean 80/20 Paid & `$1/day` YouTube Signal Tests:**
+  - Run small, **strictly pixel-free** Google Ads exact-match tests (server-side / GA4 conversion verification only; zero Meta/Reddit/UET/OpenAI retargeting pixels) and **`$1/day` YouTube** view/CTR tests on top BOFU comparisons (`/vs/total-adblock`, `/vs/ublock-origin-lite`) before building full 10-page topic clusters.
+- [ ] **`P4-3` Public Google Doc `/mobilebasic` Benchmark Tables & `3:1` Reverse-Silo Audits:**
+  - Publish a read-only public Google Doc (sharing the `/mobilebasic` HTML view URL) containing clean MV3 adblock benchmark tables linking back to `https://sweeprdeepblock.com/benchmarks` and `/tools/test-lab`.
+  - Audit `A <-> B <-> C -> Target` **`3:1` reverse-silo** internal links across every kept cluster (`/vs/*`, `/setup/*`, `/guides/*`, `/faq/*`) so informational pages funnel equity cleanly to BOFU `/pricing`, `/download`, `/vs/*`, and `/tools/*`.
+- [ ] **`P4-4` Quarterly `Screaming Frog` 500-URL Pareto Crawl, HAR, 3D Link-Graph & 1-Hour GSC Refreshes:**
+  - Run a 500-URL **Screaming Frog** Pareto 20% crawl to inspect orphan pages, crawl depth (`<= 3`), status codes, and canonical chains.
+  - Capture **HAR waterfalls** and **3D internal link-graph** visualizations for top landing pages.
+  - Monitor **1-Hour GSC Refreshes** immediately after title/copy updates on key BOFU pages.
+  - Close 60–90 day experiments in Railway CRM SEO Changelog (`POST /api/crm/seo/changelog?project=deepblock`) targeting **`>= 1,365 / 1,400` (`97.5%`, `A+`)**.

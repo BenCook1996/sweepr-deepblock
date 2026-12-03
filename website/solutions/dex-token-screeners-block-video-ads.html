@@ -210,7 +210,7 @@
 <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Limitation: First-Party &quot;Boosted&quot; Rows &amp; Wallet Safety</h2>
       <div><div class="space-y-2">
-      <p>"Boosted" tokens inside the DEXScreener table come directly from DEXScreener's own first-party API response—do not zap live table rows or you may hide legitimate pairs. Also remember that an adblocker blocks risky external ad domains, not malicious smart contracts; always verify token contract addresses independently.</p></div></div>
+      <p>"Boosted" tokens inside the DEXScreener table come directly from DEXScreener's own first-party API response, do not zap live table rows or you may hide legitimate pairs. Also remember that an adblocker blocks risky external ad domains, not malicious smart contracts; always verify token contract addresses independently.</p></div></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -221,7 +221,7 @@
       <ol class="list-decimal pl-5 space-y-3 text-sm text-gray-700 leading-relaxed">
     <li><strong class="text-gray-900">Install SWEEPR Deepblock v1.4.0:</strong> Add v1.4.0 from <a href="/download" class="text-emerald-700 font-semibold hover:underline">/download</a> with <strong>Video &amp; Page Ad Blocking</strong> enabled.</li>
     <li><strong class="text-gray-900">Whitelist dexscreener.com from Tab Snooze if needed:</strong> Add <code>dexscreener.com</code> to <strong>Never Snooze</strong> if you need background limit-alert tabs running continuously, or use <strong><code>Alt+Shift+Z</code></strong> manually when switching setups.</li>
-    <li><strong class="text-gray-900">Hide only static banner containers:</strong> Use <strong>Hide distracting element on this page</strong> strictly on static outer banner wrappers—never on main chart canvases or token table rows.</li>
+    <li><strong class="text-gray-900">Hide only static banner containers:</strong> Use <strong>Hide distracting element on this page</strong> strictly on static outer banner wrappers, never on main chart canvases or token table rows.</li>
   </ol>
     </section>
 
@@ -240,6 +240,43 @@
       <p class="text-sm text-gray-700 leading-relaxed">No. Chart rendering scripts run on first-party/charting endpoints that are never blocked by our ad/tracker rulesets.</p>
     </div>
   </div>
+    </section>
+
+<section aria-labelledby="verifiedCapturesHeading" class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified v1.4.0 Product &amp; Network Captures</h2>
+        <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline">Inspect Full Benchmarks &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-4-scam-shop-search.webp" type="image/webp">
+            <img src="/store-assets/slide-4-scam-shop-search.png" alt="Sweepr DeepBlock v1.4.0 filtering AI slop and malvertising search clutter" width="1280" height="800" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Low-quality AI slop and sponsored malvertising redirects filtered cleanly from browsing workflows.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp">
+            <img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing ad and tracker scripts blocked pre-DOM by MV3 DNR rules" width="1360" height="920" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome DevTools Network panel confirming third-party ad and tracker requests blocked before execution.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp">
+            <img src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock v1.4.0 extension popup showing live protection modules and DNR status" width="840" height="642" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Sweepr DeepBlock v1.4.0 extension popup displaying active ad, cookie, and tab-hibernation controls.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-3-cookie-autoreject.webp" type="image/webp">
+            <img src="/store-assets/slide-3-cookie-autoreject.png" alt="Sweepr DeepBlock v1.4.0 automatically clicking Reject All across 160 cookie consent frameworks" width="1280" height="800" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm" loading="lazy" decoding="async">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Automated Reject All cookie consent handling across 160 CMP frameworks with smooth scroll preserved.</figcaption>
+        </figure>
+      </div>
     </section>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">

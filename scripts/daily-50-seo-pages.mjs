@@ -47,6 +47,7 @@ const INDEXING_QUEUE_PATH = path.join(WEBSITE_DIR, 'indexing-queue.json');
 const DAILY_STATE_PATH = path.join(WEBSITE_DIR, 'daily-seo-pages-state.json');
 const KEYWORD_MATRIX_PATH = path.join(ROOT_DIR, 'data', 'keyword-opportunity-matrix.json');
 const INDEXNOW_KEY = '9a4e7b2c5d8f1a3e6b9c0d4f7a2e5b8c';
+export const DAILY_50_FROZEN = true;
 const LIVE_RULES_DATA = loadLiveRules();
 const MANIFEST_VERSION = LIVE_RULES_DATA?.manifestVersion || PRODUCT_FACTS.version;
 const STATIC_RULE_COUNT = LIVE_RULES_DATA?.staticCount || PRODUCT_FACTS.staticDnrRules;
@@ -1240,6 +1241,10 @@ function renderHtml(cand, existingPool = [], existingIdx = 0) {
 }
 
 export async function runDaily50DeepBlockPages(targetCount = 0, force = false) {
+  if (DAILY_50_FROZEN) {
+    console.log('[DAILY-50 FROZEN] Programmatic daily page generation is frozen (P2-3). Created: 0.');
+    return { frozen: true, created: 0, reRendered: 0, newGenerated: 0, newUrls: [] };
+  }
   const todayStr = new Date().toISOString().slice(0, 10);
   const allowCartesian = process.argv.includes('--allow-cartesian');
   const allowBulk = process.argv.includes('--allow-bulk');
@@ -1584,6 +1589,10 @@ ${allUrls
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  if (DAILY_50_FROZEN) {
+    console.log('[DAILY-50 FROZEN] Programmatic daily page generation is frozen (P2-3). Exiting 0 with 0 files created.');
+    process.exit(0);
+  }
   const countArg = process.argv[2] !== undefined && !process.argv[2].startsWith('--') ? Number(process.argv[2]) : 0;
   const forceFlag = process.argv.includes('--force') || process.argv.includes('--regenerate-all');
   runDaily50DeepBlockPages(countArg, forceFlag).catch(console.error);

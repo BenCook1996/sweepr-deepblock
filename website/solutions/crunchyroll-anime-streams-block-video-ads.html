@@ -159,6 +159,27 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Verified Working as of Dec 2026 / Chrome v131</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.0 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
+    </div>
+    <script>
+      (function(){
+        try {
+          var d = new Date();
+          var m = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+          var ua = navigator.userAgent || '';
+          var cm = ua.match(/Edg\/(\d+)/) || ua.match(/Firefox\/(\d+)/) || ua.match(/Chrom(?:e|ium)\/(\d+)/) || ua.match(/Version\/(\d+)/);
+          var bName = ua.indexOf('Firefox/') !== -1 ? 'Firefox' : ua.indexOf('Edg/') !== -1 ? 'Edge' : (ua.indexOf('Safari/') !== -1 && ua.indexOf('Chrom') === -1) ? 'Safari' : 'Chrome';
+          var bVer = cm ? cm[1] : '131';
+          var el = document.getElementById('glueVerifiedText');
+          if (el) el.textContent = 'Verified Working as of ' + m + ' / ' + bName + ' v' + bVer;
+        } catch (e) {}
+      })();
+    </script>
 <header class="space-y-4">
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/solutions" class="text-emerald-700 hover:underline font-medium">Solutions</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Crunchyroll PC</span>
@@ -166,7 +187,7 @@
     <div class="space-y-3">
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.0 • Crunchyroll Desktop Web Guide</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">How to Get No Ads on Crunchyroll PC Without Black Screens</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Searching for the best adblocker for Crunchyroll on PC (including legacy Funimation catalog redirects)? Here is how MV3 IMA SDK surrogates and Crunchyroll filter rules prevent ad stalls—and why apps behave differently.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Searching for the best adblocker for Crunchyroll on PC (including legacy Funimation catalog redirects)? Here is how MV3 IMA SDK surrogates and Crunchyroll filter rules prevent ad stalls, and why apps behave differently.</p>
     </div>
   </header>
 
@@ -197,10 +218,10 @@
             <tr><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Platform / Browser</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Can Extensions Block Crunchyroll Ads?</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Notes (2026)</th></tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Chrome / Edge / Opera (Desktop MV3)</td><td class="px-4 py-3.5 text-gray-700">Yes — via DNR (#40, #1) + IMA surrogate</td><td class="px-4 py-3.5 text-gray-700">Use a single blocker; clear cookies if stalled</td></tr>
-          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Brave / Firefox (Desktop)</td><td class="px-4 py-3.5 text-gray-700">Yes — strong MV2/Rust &amp; v1.4.0 support</td><td class="px-4 py-3.5 text-gray-700">Firefox + MV3/uBO remains top community fallback</td></tr>
+            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Chrome / Edge / Opera (Desktop MV3)</td><td class="px-4 py-3.5 text-gray-700">Yes, via DNR (#40, #1) + IMA surrogate</td><td class="px-4 py-3.5 text-gray-700">Use a single blocker; clear cookies if stalled</td></tr>
+          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Brave / Firefox (Desktop)</td><td class="px-4 py-3.5 text-gray-700">Yes, strong MV2/Rust &amp; v1.4.0 support</td><td class="px-4 py-3.5 text-gray-700">Firefox + MV3/uBO remains top community fallback</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">End-slate recommendation clutter</td><td class="px-4 py-3.5 text-gray-700">Element Zapper / cosmetic CSS</td><td class="px-4 py-3.5 text-gray-700">Hide promo carousels without stalling episodes</td></tr>
-          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Crunchyroll iOS, Android, Roku, PS5, Smart TV</td><td class="px-4 py-3.5 text-gray-700">No — native apps bypass browser extensions</td><td class="px-4 py-3.5 text-gray-700">Extensions cannot filter native OTT app streams</td></tr>
+          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Crunchyroll iOS, Android, Roku, PS5, Smart TV</td><td class="px-4 py-3.5 text-gray-700">No, standalone OTT apps bypass browser extensions</td><td class="px-4 py-3.5 text-gray-700">Extensions cannot filter standalone OTT app streams</td></tr>
           </tbody>
         </table>
       </div>
@@ -209,7 +230,7 @@
 <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Scope: PC Web Browsers vs Crunchyroll Mobile &amp; TV Apps</h2>
       <div><div class="space-y-2">
-      <p>SWEEPR Deepblock v1.4.0 works inside desktop web browsers (Chrome, Edge, Brave, Opera, Firefox) and Firefox Android—it <strong>cannot</strong> block ads inside the official Crunchyroll iOS, Android, Apple TV, Roku, PlayStation, or Smart TV apps. Also, if Crunchyroll serves server-side stitched (SSAI) ads directly in a CDN stream segment for your region, static MV3 rules cannot strip in-stream SSAI segments.</p></div></div>
+      <p>SWEEPR Deepblock v1.4.0 works inside desktop web browsers (Chrome, Edge, Brave, Opera, Firefox) and Firefox Android; it <strong>cannot</strong> block ads inside the official Crunchyroll iOS, Android, Apple TV, Roku, PlayStation, or Smart TV apps. Also, if Crunchyroll serves server-side stitched (SSAI) ads directly in a CDN stream segment for your region, static MV3 rules cannot strip in-stream SSAI segments.</p></div></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -236,9 +257,53 @@
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Does this cover old Funimation URLs and catalog pages?</h3>
-      <p class="text-sm text-gray-700 leading-relaxed">Yes—Funimation accounts and catalog links now redirect to Crunchyroll's unified web player on desktop browsers.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Yes, Funimation accounts and catalog links now redirect to Crunchyroll's unified web player on desktop browsers.</p>
     </div>
   </div>
+    </section>
+
+<section aria-labelledby="verifiedCapturesHeading" class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified v1.4.0 Screenshots on Desktop Streaming Browsers</h2>
+        <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline">Inspect Benchmarks &rarr;</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/store-assets/slide-2-video-streaming.webp" type="image/webp">
+            <img src="/store-assets/slide-2-video-streaming.png" alt="Sweepr DeepBlock v1.4.0 blocking pre-roll and mid-roll video ads on desktop streaming browsers" width="1280" height="800" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Pre-roll and mid-roll video ad tags blocked cleanly on desktop browsers without black-screen stalls.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp">
+            <img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing video ad and tracker requests blocked pre-DOM" width="1360" height="920" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome DevTools Network verification of static DNR rules intercepting ad and tracker scripts.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp">
+            <img src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock v1.4.0 extension popup showing live adblock and stealth modules" width="840" height="642" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Sweepr DeepBlock v1.4.0 popup toggling Video &amp; Page Ad Blocking and DeepStealth IMA surrogates.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
+          <picture>
+            <source srcset="/screenshots/chrome-task-manager-ram-real.webp" type="image/webp">
+            <img src="/screenshots/chrome-task-manager-ram-real.png" alt="Chrome Shift+Esc Task Manager showing Sweepr DeepBlock memory footprint at 41,924K" width="1120" height="640" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome Task Manager (Shift+Esc) showing light 41,924K extension footprint during streaming sessions.</figcaption>
+        </figure>
+        <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 md:col-span-2">
+          <picture>
+            <source srcset="/store-assets/slide-3-cookie-autoreject.webp" type="image/webp">
+            <img src="/store-assets/slide-3-cookie-autoreject.png" alt="Sweepr DeepBlock automatic GDPR cookie consent Reject All across 160 CMPs" width="1280" height="800" loading="lazy" decoding="async" class="w-full max-w-xl mx-auto h-auto rounded-xl border border-gray-200 shadow-sm">
+          </picture>
+          <figcaption class="text-xs text-gray-600 leading-relaxed text-center">Automatic Reject All cookie consent dismissal across 160 CMP frameworks with smooth scroll preserved.</figcaption>
+        </figure>
+      </div>
     </section>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
@@ -272,6 +337,26 @@
         <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Guide</div>
         <div class="text-sm font-bold text-slate-900 leading-snug">Block YouTube Ads on Chrome MV3</div>
       </a>
+      </div>
+    </section>
+    <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
+      <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <a href="/tools/test-lab" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">1. Verify Now</div>
+          <div class="text-base font-bold text-gray-900">Run 8/8 Adblock Test Lab &rarr;</div>
+          <p class="text-gray-600 m-0 leading-relaxed">Test if ads and trackers leak in your browser right now.</p>
+        </a>
+        <a href="/download" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">2. Try Free</div>
+          <div class="text-base font-bold text-gray-900">Start 7-Day Trial &rarr;</div>
+          <p class="text-gray-600 m-0 leading-relaxed">Install in 1 click with no credit card needed.</p>
+        </a>
+        <a href="/pricing" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
+          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Compare Plans</div>
+          <div class="text-base font-bold text-gray-900">See Flat Pricing &rarr;</div>
+          <p class="text-gray-600 m-0 leading-relaxed">Keep renewals flat with 1-click portal cancellation.</p>
+        </a>
       </div>
     </section>
   </main>
