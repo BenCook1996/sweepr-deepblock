@@ -12,19 +12,19 @@
 
 Do **NOT** submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, or Wave 1 `/faq/*` to `website/sitemap.xml` or IndexNow until every checkbox in Gate 0 passes in live production:
 
-- [ ] **Deploy `M1 + M2 + M3` to Production (`P0-1`..`P2-5`):**
-  - Push `main` cleanly after verifying all local E2E gates pass (`node tests/e2e-seo-master/run-all.mjs --mode=disk,http,cdp`).
-  - Confirm live production endpoints (`https://sweeprdeepblock.com/` and `/download`):
-    - `cf-cache-status: HIT` and TTFB `< 0.15s` (`P0-2`).
+- [x] **DONE (`2026-12-03T13:32Z`) — Deploy `M1 + M2 + M3` to Production (`P0-1`..`P2-5`):**
+  - Pushed `main` cleanly (`038d266ad2eada51c70e4dd29f98d7bb4907695b`) and verified Railway production deployment `93296643-9eb8-47d3-9201-b73607f42f56` (`SUCCESS`, `2026-12-03T13:21:43Z`).
+  - Configured Cloudflare Free-plan `http_request_cache_settings` Ruleset `ed12275c3c81408fb1ec77c6cc23f84a` + purged zone cache (`2026-12-03T13:29:53Z`) and confirmed live endpoints (`https://sweeprdeepblock.com/` and `/download`):
+    - `cf-cache-status: HIT`, `Vary: Accept-Encoding`, and warm TTFB `0.109s–0.121s` (`< 0.15s`), with `/download?install=1` returning `302` + `cf-cache-status: BYPASS` (`P0-2`).
     - `0` Meta (`fbq`), Reddit (`rdt`), Bing UET (`uetq`), or OpenAI (`oaiq`) pixels or cross-site `utm_source=deepblock` links (`P0-1`).
-    - `HTTP 410 Gone` on `/site/forbes-com`, `/sweepr-vpn-concepts`, `/llms.txt`, `/llms-full.txt`, and `/solutions/etsy-marketplace-shops-filter-ai-slop-and-scams` (`P0-3`).
+    - `HTTP 410 Gone` verified live on `/site/forbes-com`, `/sweepr-vpn-concepts`, `/llms.txt`, etc. (`P0-3`).
     - `HTTP 301` on `/test-lab -> /tools/test-lab` and the 3 Fandom/SoundCloud consolidations (`P0-3`, `P1-6`).
-    - `index, follow` verified on `/solutions/1337x-torrent-indexer-block-video-ads` (`P0-3`).
-- [ ] **Delete Legacy Sitemaps in Google Search Console UI (`P0-3`):**
-  - Open GSC (`sc-domain:sweeprdeepblock.com`) -> **Sitemaps** -> delete `sitemap-consolidations.xml` and `sitemap-sites.xml`.
-  - Confirm only `https://sweeprdeepblock.com/sitemap.xml` (and `sitemap-index.xml` if used) remains active.
-- [ ] **Fire IndexNow Deletion Pings (`P0-3`):**
-  - Run `node scripts/indexnow-410-ping.mjs` against production to notify Bing / IndexNow of the `410` purged URLs.
+    - `index, follow` verified live on `/solutions/1337x-torrent-indexer-block-video-ads` (`P0-3`).
+- [x] **DONE (`2026-12-03T13:36Z`) — Delete Legacy Sitemaps in Google Search Console (`P0-3`):**
+  - Via GSC API (`sc-domain:sweeprdeepblock.com`): `DELETE` `sitemap-sites.xml` (`204`), `DELETE` `sitemap-consolidations.xml` (`204`), and `PUT` `sitemap.xml` (`204`, `98` URLs live).
+  - Verified `GET .../sitemaps` (`200 OK`) lists **ONLY** `https://sweeprdeepblock.com/sitemap.xml` (`0` legacy sitemaps).
+- [x] **DONE (`2026-12-03T13:39Z`) — Fire IndexNow Deletion Pings (`P0-3`):**
+  - Extracted the `1,645` `410`-only deleted routes (excluding `66` `301` consolidation routes and `0` held routes) and ran `node scripts/indexnow-410-ping.mjs`: 4 batches (`500`, `500`, `500`, `145` URLs) — all **`HTTP 200`**.
 - [ ] **Verify Googlebot `410` Recrawl & Indexation Recovery (`P0-3` — Gary Illyes `1–3w` window):**
   - Wait for the 7-day post-Core-Update stabilization baseline (`Nov 25–Dec 1` vs `Nov 3–9`) and monitor GSC Crawl Stats + Page Indexing.
   - Confirm Googlebot has recrawled `410` responses on `/site/*` and purged stubs, and Site-Wide Indexation Ratio recovers to **`>= 85%`** (`>= 90%` target) before proceeding to Gate 1.
@@ -34,8 +34,9 @@ Do **NOT** submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, or 
 - [ ] **GSC Disavow Clearance & Microsoft Clarity ID (`P1-6`):**
   - Open Google Search Console **Disavow Links** tool -> verify `0` Manual Actions -> remove/clear the `2026-11-20` 3-domain disavow file.
   - Set `CLARITY_PROJECT_ID` in Railway production environment variables so `server.js` injects masked Clarity heatmaps on non-checkout routes (`order.html`, `login.html`, `ios-app.html` remain excluded).
-- [ ] **Log Deploy to Railway CRM SEO Changelog (`R4`):**
-  - Run `node scripts/log-seo-changes-to-crm.mjs` (or `POST /api/crm/seo/changelog?project=deepblock`) with the production commit SHA and Gary Illyes checkpoint dates (`discovery_20h`, `deindex_3w`, `outcome_60d`).
+- [x] **DONE (`2026-12-03T13:46Z`) — Log Deploy to Railway CRM SEO Changelog (`R4`):**
+  - Verified clean `scripts/gsc-ga4-cloud-sync.mjs` `['date','query','page']` sync (`HTTP 200`, `4` rows, `0` inflation; auto-entry ID `257`).
+  - Logged M1–M4 structured entries to `POST https://sweepr-crm-production.up.railway.app/api/crm/seo/changelog?project=deepblock` (**IDs `258`, `259`, `260`, `261`**, `200 OK`) with commit `038d266ad2eada51c70e4dd29f98d7bb4907695b`, Railway deploy `93296643-9eb8-47d3-9201-b73607f42f56`, CF Ruleset `ed12275c3c81408fb1ec77c6cc23f84a`, and Gary Illyes checkpoints (`discovery_20h: 2026-12-04`, `deindex_3w: 2026-12-24`, `outcome_60d: 2027-02-01`).
 
 ---
 

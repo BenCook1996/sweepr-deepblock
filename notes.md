@@ -2,7 +2,7 @@
 
 **Owner:** Benjamin Cook (UK Sole Trader)  
 **Property:** `https://sweeprdeepblock.com` (`sc-domain:sweeprdeepblock.com`)  
-**Last Updated:** 2026-12-03 UTC
+**Last Updated:** 2026-12-03T13:46Z UTC
 
 ## 1. Canonical Source of Truth (Never Drift)
 - **Unified SVO Sentence:** "Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs."
@@ -11,21 +11,21 @@
 - **Platforms:** Live on Chrome, Edge, Brave, Opera, Firefox (Desktop & Android). Safari (macOS & iOS) = App Store review.
 
 ## 2. Prune-Before-Launch Gate Status
-- [x] `P0-1` (Local Code): Ad pixels (`fbq`, `rdt`, `uetq`, `oaiq`), cross-site UTMs & `sweepr-vpn-*` removed (`56b0b38e`) — **pending live production deploy**.
-- [x] `P0-2` (Local Code): Cloudflare `Vary` fixed in `server.js` (`Vary: Accept-Encoding`, `CDN-Cache-Control` omitted on sensitive/ios-app pages) — **pending live deploy & Cloudflare `cf-cache-status: HIT` / TTFB `< 150ms` verification**.
-- [x] `P0-3` (Local Code): Allowlist-driven `HTTP 410 Gone` (`KEPT_HTML_ROUTES`, keeping `/glossary` hub per M3) wired in `server.js`, `1,709` purged/stub/`/site/*`/mockup HTML files + `llms*.txt` deleted locally (`56b0b38e`), `/site` links scrubbed, `scripts/indexnow-410-ping.mjs` created, `.html` 1-hop `410` carryover fixed — **BLOCKED ON LIVE:** pending production deploy, deletion of `sitemap-consolidations.xml` & `sitemap-sites.xml` in GSC UI, firing IndexNow `410` pings, and Googlebot `410` recrawl verification.
-- [x] `P0-4` (Local Code): Sole-trader entity & SOT sync (`Benjamin Cook`, `36,019` static DNR rules, `160` CMPs, `229` stripped params, Chrome/Edge/Firefox/Opera live vs Safari App Store review) applied across `extension/`, `safari/`, `website/`, `pad.xml`, `geo-benchmark-feed.json` (`56b0b38e`).
-- [x] `P0-5` (Local Code): `scripts/deepblock-seo-drip.mjs` deleted; `scripts/gsc-ga4-cloud-sync.mjs` rollup & scheduled workflows hardened (`56b0b38e`).
-- [x] `P0-6` (Local Code): Curated BOFU footer hub, `<h1>`..`<h3>` hierarchy, and mobile tap/contrast/overflow fixes applied across M1 (`56b0b38e`) and M2 (`b9698ad5`).
-- [x] `P1-1..P1-6` (Local Code): Speculation rules, mobile nav drawer & ergonomics, Glue Status Card + 6-step interactive demo, rewritten `FKGL <= 8.5` copy, `/welcome` & `/uninstall`, staged `/ai-info` `/deals` `/reddit` `/releases`, `/tools/test-lab` isolation, `robots.txt` AI search vs training split committed (`b9698ad5`).
-- [x] `P2..P4` (M3 Code-Ready Local):
+- [x] `P0-1` (Live Verified `038d266a` / `93296643`): Ad pixels (`fbq`, `rdt`, `uetq`, `oaiq`), cross-site UTMs & `sweepr-vpn-*` removed (`56b0b38e`) and verified `0` hits on live `/pricing` (`2026-12-03T13:32Z`).
+- [x] `P0-2` (Live Verified `038d266a` / `ed12275c`): Cloudflare `Vary: Accept-Encoding`, `CDN-Cache-Control` bypass on sensitive/install routes, Free-plan Cache Ruleset `ed12275c3c81408fb1ec77c6cc23f84a` + zone purge live (`cf-cache-status: HIT`, warm TTFB `0.109s–0.121s` `< 0.15s`, `/download?install=1` `302` `BYPASS`).
+- [x] `P0-3` (Live Deployed `038d266a` — Awaiting `1–3w` Googlebot Recrawl): Allowlist `HTTP 410 Gone` (`KEPT_HTML_ROUTES`), `/site` scrub, `1337x` `index, follow`, GSC legacy sitemaps deleted (`sitemap-sites.xml` & `sitemap-consolidations.xml` -> `204`, only `sitemap.xml` `98` URLs active), and `1,645` `410`-only IndexNow pings fired (`4` batches, all `HTTP 200` at `2026-12-03T13:39Z`). **GATE HELD** pending Googlebot `410` recrawl & `>= 85%` indexation recovery.
+- [x] `P0-4` (Live Deployed `038d266a`): Sole-trader entity & SOT sync (`Benjamin Cook`, `36,019` static DNR rules, `160` CMPs, `229` stripped params, Chrome/Edge/Firefox/Opera live vs Safari App Store review) live on production (`56b0b38e`); store artifact uploads remain in `OPERATOR_CHECKLIST.md`.
+- [x] `P0-5` (Live Verified `2026-12-03T13:43Z`): `scripts/deepblock-seo-drip.mjs` deleted; `scripts/gsc-ga4-cloud-sync.mjs` ran cleanly against Railway CRM (`['date','query','page']`, `4` rows, `HTTP 200`, `0` inflation).
+- [x] `P0-6` (Live Deployed `038d266a`): Curated BOFU footer hub, `<h1>`..`<h3>` hierarchy, and mobile tap/contrast/overflow fixes live (`56b0b38e`, `b9698ad5`).
+- [x] `P1-1..P1-6` (Live Deployed `038d266a`): Speculation rules, mobile nav drawer & ergonomics, Glue Status Card + 6-step interactive demo, rewritten `FKGL <= 8.5` copy, `/welcome` & `/uninstall`, staged `/ai-info` `/deals` `/reddit` `/releases` (held out of `sitemap.xml`), `/tools/test-lab` isolation, `robots.txt` AI search vs training split live (`b9698ad5`).
+- [x] `P2..P4` (Live Deployed `038d266a`, Staged Routes Held Pre-Gate):
   - `P2-1`: WebP assets & `<picture>`/`srcset`, `Cache-Control: public, max-age=31536000, immutable` on static assets in `server.js`.
   - `P2-2`: Staged `/videos` hub + 5 Watch Pages (`VideoObject` JSON-LD + transcripts + embed hooks; held out of `sitemap.xml`).
   - `P2-3`: 8 adult-site seeds removed from `server.js`; `scripts/daily-50-seo-pages.mjs` frozen (`DAILY_50_FROZEN = true`); `scripts/daily-seo-pagespeed-audit.mjs` split into `--read-only` (default) vs `--draft-pr`; `scripts/sync-geo-and-llms.mjs` pivoted off `llms.txt`; `scripts/gsc-consolidation-redirect-guard.mjs` extended with `410` purge-route verification; 3 `.agents/workflows/*.md` specs added.
   - `P2-4`: `/api/benchmarks.csv`, `/benchmarks.csv`, `/api/benchmarks.json`, `/benchmarks.json` live in `server.js`; staged `/faq` hub + Wave 1 PAA pages (`3:1` BOFU ratio, held out of `sitemap.xml`); `thorium` `<title>` and 9-URL cookie cluster preserved behind gate.
   - `P2-5`: Unfolded `<details>` across all 18 `/setup/*` pages; `/solutions/*` de-templated with `<main>` WebP screenshots & `crunchyroll` browser-only scope (`1337x` & ranking winners protected).
-  - `P3-1..P3-5` & `P4-1..P4-4`: `Accept: text/markdown` on `/ai-info` & `/benchmarks`; `mobile/android/AndroidManifest.xml` `1.4.0`; `.agents/directory-submission-kit.md`, `.agents/seo-for-good-community-guide-draft.md`, `.agents/wave2-bofu-and-geo-specs.md`; staged `en-AU`/`en-CA`/`en-IE`/`en-NZ` drafts (held out of `sitemap.xml`); `OPERATOR_CHECKLIST.md` created for all external/manual/multi-week-gated items.
-- [ ] **GATE CLEARED? (HELD):** Only after live deploy, GSC legacy sitemap deletion, IndexNow `410` pings, and verified Googlebot `410` recrawl clears in production: submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, and Wave 1 `/faq/*` to `website/sitemap.xml` / IndexNow.
+  - `P3-1..P3-5` & `P4-1..P4-4`: `Accept: text/markdown` on `/ai-info` & `/benchmarks`; `mobile/android/AndroidManifest.xml` `1.4.0`; `.agents/directory-submission-kit.md`, `.agents/seo-for-good-community-guide-draft.md`, `.agents/wave2-bofu-and-geo-specs.md`; staged `en-AU`/`en-CA`/`en-IE`/`en-NZ` drafts (held out of `sitemap.xml`); `OPERATOR_CHECKLIST.md` updated for M4 live execution (CRM Changelog IDs `258–261`).
+- [ ] **GATE CLEARED? (HELD):** Live deploy, GSC legacy sitemap deletion, and IndexNow `410` pings are complete (`2026-12-03`); Gate 1 stays **HELD** until Googlebot `410` recrawl (`1–3w`) and `>= 85%` indexation recovery clear in production before submitting `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, and Wave 1 `/faq/*` to `website/sitemap.xml` / IndexNow.
 
 ## 3. Protected Winners (Do Not Break)
 - `/solutions/1337x-torrent-indexer-block-video-ads` (Pos `2.00` `1337x ads` — restored `index, follow` + `sitemap.xml` ONLY; keep slug/target/`<title>`/`<h1>`/body copy intact)
@@ -45,6 +45,6 @@
 ## 5. Active Experiments & Gary Illyes Checkpoints
 | Deploy Date | Change ID | Summary | Expected Window (Gary Illyes) | Checkpoint Date | Outcome |
 |---|---|---|---|---|---|
-| Pending deploy | `P0-3` | `410` purge + `1337x` restore | Discovery `20h`, Deindex `1-3w` | `2026-12-22` | Local code committed (`56b0b38e`); pending live deploy & recrawl |
-| Pending deploy | `P1-5 / P1-6` | `/welcome`, `/uninstall`, staged `/ai-info` `/deals` `/reddit` `/releases`, `/tools/test-lab` isolation, `robots.txt` AI search vs training split | Discovery `20h`, Canonical `1-3w` | `2026-12-24` | Local code committed (`b9698ad5`); staged URLs held from `sitemap.xml` until `P0-3` gate clears |
-| Pending deploy | `P2-P4 (M3)` | WebP + `31536000` TTL, staged `/videos/*` & `/faq/*` & `en-AU/CA/IE/NZ`, `/benchmarks.{csv,json}`, `Accept: text/markdown`, automation split & freeze | Discovery `20h`, Refresh `~1m` | `2027-01-05` | Code-ready locally; staged routes held from `sitemap.xml` behind Prune-Before-Launch Gate |
+| `2026-12-03` (`038d266a`) | `P0-3` | `410` purge + `1337x` restore + GSC/IndexNow sync | Discovery `20h` (`2026-12-04`), Deindex `1-3w` (`2026-12-24`) | `2026-12-24` | Deployed `93296643`; CF Ruleset `ed12275c`; GSC legacy sitemaps deleted; `1,645` IndexNow `410` pings `200 OK`; CRM IDs `258`, `261` — awaiting Googlebot recrawl |
+| `2026-12-03` (`038d266a`) | `P1-5 / P1-6` | `/welcome`, `/uninstall`, staged `/ai-info` `/deals` `/reddit` `/releases`, `/tools/test-lab` isolation, `robots.txt` AI search vs training split | Discovery `20h`, Canonical `1-3w` | `2026-12-24` | Live on `93296643` (CRM ID `259`); staged URLs held from `sitemap.xml` until `P0-3` gate clears |
+| `2026-12-03` (`038d266a`) | `P2-P4 (M3)` | WebP + `31536000` TTL, staged `/videos/*` & `/faq/*` & `en-AU/CA/IE/NZ`, `/benchmarks.{csv,json}`, `Accept: text/markdown`, automation split & freeze | Discovery `20h`, Refresh `~1m`, Outcome `60d` (`2027-02-01`) | `2027-02-01` | Live on `93296643` (CRM ID `260`); staged routes held from `sitemap.xml` behind Prune-Before-Launch Gate |
