@@ -42,7 +42,7 @@ export const SAFARI_DIR = path.join(ROOT, 'safari');
 export const SCRIPTS_DIR = path.join(ROOT, 'scripts');
 export const CRM_DB_PATH = path.join(ROOT, 'data', 'sweepr-crm.db');
 export const EXPECTED_SETUP_EXE_SHA256 =
-  '2D510A836714DBF775818EFC03EF7D42D78DFF201DE28E8500061DF273CA631C';
+  '9AD9CB175B5C2EF7588EBAEB654A07074C9EB30CF88C7044473B489D83F4AA00';
 
 export const SWEEPR_FIRST_PARTY_DOMAINS = [
   'sweeprdeepblock.com',

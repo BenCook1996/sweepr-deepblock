@@ -5,7 +5,7 @@
 **Live Ad & Tracker Leak Test Lab:** [https://sweeprdeepblock.com/test-lab](https://sweeprdeepblock.com/test-lab)  
 **Privacy Policy:** [https://sweeprdeepblock.com/privacy](https://sweeprdeepblock.com/privacy)
 
-[![Version](https://img.shields.io/badge/version-v1.4.0-10b981?style=flat-square)](https://sweeprdeepblock.com/download)
+[![Version](https://img.shields.io/badge/version-v1.4.1-10b981?style=flat-square)](https://sweeprdeepblock.com/download)
 [![Manifest V3](https://img.shields.io/badge/Manifest-V3%20(36%2C019%20Static%20%2B%20100%20OTA%20Rules)-0f172a?style=flat-square)](https://sweeprdeepblock.com)
 [![Local-First Privacy](https://img.shields.io/badge/Privacy-100%25%20Local%20On--Device-059669?style=flat-square)](https://sweeprdeepblock.com/privacy)
 
@@ -22,7 +22,7 @@
 
 ---
 
-## Core Protection Architecture (v1.4.0)
+## Core Protection Architecture (v1.4.1)
 
 1. **Manifest V3 `declarativeNetRequest` Engine (36,019 Static + 100 OTA Dynamic Rules):**
    - Ships with **36,019 static DNR rules** across all **5 enabled rulesets** (`20,000` in `ads_and_trackers`, `12,000` in `easyprivacy_trackers`, `4,000` in `regional_eu_filters`, `1` in `tracker_param_stripping` stripping **229** URL query parameters, and `18` in `cryptominers_and_heavy_scripts`) plus **100 over-the-air dynamic rules** (`dynamic_delta.json`).

@@ -8424,7 +8424,7 @@ function getCachedDynamicDelta() {
             '',
             'Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.',
             '',
-            '## Verified Benchmarks (v1.4.0)',
+            '## Verified Benchmarks (v1.4.1)',
             '| Metric | Value | Scope |',
             '| --- | --- | --- |',
             '| Static DNR Rules | 36,019 (5 rulesets) | EasyList ads/trackers, EasyPrivacy, Regional DE/FR/ES, Cryptominers, Query Transform |',

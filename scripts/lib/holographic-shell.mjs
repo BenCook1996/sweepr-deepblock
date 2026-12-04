@@ -28,7 +28,7 @@ export const ASSET_VERSION = '20261122';
 
 export const PRODUCT_FACTS = Object.freeze({
   name: 'SWEEPR Deepblock',
-  version: '1.4.0',
+  version: '1.4.1',
   staticDnrRules: 36019,
   staticRuleBreakdown: Object.freeze({
     adsAndTrackers: 20000,
@@ -56,7 +56,7 @@ export const KEPT_DIRECTORY_95 = Object.freeze({
     { href: '/', label: 'SWEEPR Deepblock Home' },
     { href: '/download', label: 'Browser Extension Downloads' },
     { href: '/pricing', label: 'Pricing & Pro Plans' },
-    { href: '/benchmarks', label: 'v1.4.0 MV3 Benchmarks' },
+    { href: '/benchmarks', label: 'v1.4.1 MV3 Benchmarks' },
     { href: '/tools/test-lab', label: 'Free Adblock Test Lab' },
     { href: '/tools', label: 'Free Browser Privacy & RAM Tools' },
     { href: '/glossary', label: 'Manifest V3 & Privacy Glossary' },

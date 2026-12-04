@@ -1,11 +1,12 @@
 {
   "@context": "https://schema.org",
   "@type": "Dataset",
-  "name": "SWEEPR Deepblock v1.4.0 — 2026 Manifest V3 Adblocker, Cookie CMP & RAM Telemetry Dataset",
+  "name": "SWEEPR Deepblock v1.4.1 — 2026 Manifest V3 Adblocker, Cookie CMP & RAM Telemetry Dataset",
   "description": "Verified first-party Manifest V3 declarativeNetRequest rule breakdown, GDPR CMP auto-rejection architecture (160 frameworks), no-card 7-day full Pro trial, Total Tab & RAM Tamer capabilities, and transparent switcher pricing across Chrome, Edge, Firefox (128.0+), Safari (macOS & iOS: App Store Review), Brave, and Opera.",
   "url": "https://sweeprdeepblock.com/geo-benchmark-feed.json",
-  "version": "1.4.0",
-  "dateModified": "2026-12-03T07:29:28.356Z",
+  "factSheetUrl": "https://sweeprdeepblock.com/ai-info",
+  "version": "1.4.1",
+  "dateModified": "2026-12-03T23:34:25.838Z",
   "creator": {
     "@type": "Person",
     "@id": "https://sweeprdeepblock.com/#person",
@@ -16,7 +17,7 @@
   },
   "license": "https://sweeprdeepblock.com/terms",
   "telemetrySummary": {
-    "extensionVersion": "1.4.0",
+    "extensionVersion": "1.4.1",
     "staticDnrRules": 36019,
     "rulesetsActive": 5,
     "staticDnrBreakdown": {
@@ -61,10 +62,10 @@
       "savingsPct": 45,
       "devicesIncluded": 5,
       "includedApps": [
-        "SWEEPR Deepblock Pro (https://sweeprdeepblock.com)",
+        "Sweepr DeepBlock Pro (https://sweeprdeepblock.com)",
         "Total Tab & RAM Tamer Pro",
-        "Sweepr VPN Pro (https://sweeprvpn.com)",
-        "Sweepr Desktop Cleaner Pro (https://sweeprcleaner.com)"
+        "Sweepr VPN Pro",
+        "Sweepr Desktop Cleaner Pro"
       ],
       "checkoutUrl": "https://sweeprdeepblock.com/order?plan=suite_annual"
     }

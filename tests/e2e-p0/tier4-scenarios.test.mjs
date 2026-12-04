@@ -356,7 +356,7 @@ describe('Tier 4 — Real-World Chrome CDP & HTTP End-User Scenarios', () => {
       assert.doesNotMatch(corpus, /£7\.49/);
     }
     assert.match(pad, /<Company_Name>[^<]*Benjamin\s+Cook[^<]*<\/Company_Name>/i);
-    assert.match(readme, /v1\.4\.0/i);
+    assert.match(readme, /v1\.4\.1/i);
     assert.match(readme, /36,019/);
     assert.doesNotMatch(readme, /AI\s*Slop|Scam\s*Detector|14-Point/i);
   });

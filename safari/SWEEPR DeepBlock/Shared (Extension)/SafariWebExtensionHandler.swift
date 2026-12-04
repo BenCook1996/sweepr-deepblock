@@ -11,7 +11,7 @@ import SafariServices
 import os.log
 
 private let extensionBundleIdentifier = "com.sweeprdeepblock.safari"
-private let extensionVersion = "1.4.0"
+private let extensionVersion = "1.4.1"
 private let proprietaryCopyright = "Copyright (c) 2026 Benjamin Cook (SWEEPR DeepBlock). All rights reserved."
 
 class SafariWebExtensionHandler: NSObject, NSExtensionRequestHandling {

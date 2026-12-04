@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * SWEEPR DeepBlock v1.4.0 — Multi-Locale Extension Store ASO & CWS Compliance Packager
+ * SWEEPR DeepBlock v1.4.1 — Multi-Locale Extension Store ASO & CWS Compliance Packager
  *
  * 1. Normalizes all 9 `extension/_locales/{locale}/messages.json` files so every locale
  *    strictly satisfies Chrome Web Store & Edge Add-ons hard limits:
@@ -280,7 +280,7 @@ const CANONICAL_LOCALES = {
 export function runBuildAsoStoreListings() {
   fs.mkdirSync(OUT_DIR, { recursive: true });
   const manifest = JSON.parse(fs.readFileSync(path.join(EXT_DIR, 'manifest.json'), 'utf8'));
-  const version = manifest.version || '1.4.0';
+  const version = manifest.version || '1.4.1';
 
   let matrixKeywords = [];
   const matrixPath = path.join(ROOT_DIR, 'data', 'keyword-opportunity-matrix.json');

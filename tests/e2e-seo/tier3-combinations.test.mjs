@@ -180,7 +180,7 @@ describe('Tier 3 — Cross-Feature Pairwise Combinations (T3-1 to T3-11)', { con
   );
 
   it(
-    'T3-5: Sandbox build-localized-eu-hubs.mjs -> /de, /fr, /es >= 350w, v1.4.0, 36,019 rules, 160 CMPs, 5-way hreflang & /de/* /fr/* 301s',
+    'T3-5: Sandbox build-localized-eu-hubs.mjs -> /de, /fr, /es >= 350w, v1.4.1, 36,019 rules, 160 CMPs, 5-way hreflang & /de/* /fr/* 301s',
     { timeout: 720000 },
     async () => {
       const sb = await createSandboxWorkspaceAsync();
@@ -200,7 +200,7 @@ describe('Tier 3 — Cross-Feature Pairwise Combinations (T3-1 to T3-11)', { con
           const r = await httpRequest(sbSrv.baseUrl, route);
           assert.equal(r.status, 200, route);
           assert.ok(countWords(extractMainText(r.bodyText)) >= 350, route);
-          assert.match(r.bodyText, /\bv?1\.4\.0\b/i, route);
+          assert.match(r.bodyText, /\bv?1\.4\.1\b/i, route);
           assert.match(r.bodyText, /\b36(?:[.,\s\u00a0\u202f])?019\b/, route);
           assert.match(r.bodyText, /\b160\b/, route);
           assert.doesNotMatch(r.bodyText, /\b(?:1\.3\.1|283)\b/, route);
@@ -386,7 +386,7 @@ describe('Tier 3 — Cross-Feature Pairwise Combinations (T3-1 to T3-11)', { con
   );
 
   it(
-    'T3-10: Sandbox build-customer-stories.mjs -> 36,019 static + 100 OTA + v1.4.0, 0 stale v1.2/v1.3.1/242/271/283 across /stories/* & indexable /vs/*',
+    'T3-10: Sandbox build-customer-stories.mjs -> 36,019 static + 100 OTA + v1.4.1, 0 stale v1.2/v1.3.1/242/271/283 across /stories/* & indexable /vs/*',
     { timeout: 720000 },
     async () => {
       const sb = await createSandboxWorkspaceAsync();
@@ -410,7 +410,7 @@ describe('Tier 3 — Cross-Feature Pairwise Combinations (T3-1 to T3-11)', { con
         assert.ok(checkFiles.length >= 12);
         for (const rel of checkFiles) {
           const html = fs.readFileSync(path.join(sb.websiteDir, rel), 'utf8');
-          assert.match(html, /\bv?1\.4\.0\b/i, `${rel} missing v1.4.0`);
+          assert.match(html, /\bv?1\.4\.1\b/i, `${rel} missing v1.4.1`);
           if (rel !== 'stories/index.html') {
             assert.match(html, /\b36,?019\b/, `${rel} missing 36,019 static rules`);
           }

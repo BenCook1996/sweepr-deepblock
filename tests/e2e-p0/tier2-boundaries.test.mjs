@@ -385,7 +385,7 @@ describe('Tier 2 — Boundary & Corner Cases (>=5 per feature)', () => {
       assert.doesNotMatch(readme, /AI\s*Slop|Scam\s*Detector|Fake\s*Online\s*Shop|14-Point/i);
     });
 
-    test('T2-P0-5.5: binary boundary checks (>20KB, HEAD Content-Length == GET bytes, SHA-256/size, PE/ZIP structure & v1.4.0 parity)', async () => {
+    test('T2-P0-5.5: binary boundary checks (>20KB, HEAD Content-Length == GET bytes, SHA-256/size, PE/ZIP structure & v1.4.1 parity)', async () => {
       for (const binPath of [
         '/download/SWEEPRDeepblockSetup.exe',
         '/download/SWEEPRDeepblock.apk',
@@ -408,7 +408,7 @@ describe('Tier 2 — Boundary & Corner Cases (>=5 per feature)', () => {
           assert.equal(crypto.createHash('sha256').update(buf).digest('hex').toUpperCase(), EXPECTED_SETUP_EXE_SHA256);
           const exeUtf8 = buf.toString('latin1');
           const exeUtf16 = buf.toString('utf16le');
-          assert.ok(/1\.4\.0/.test(exeUtf8) || /1\.4\.0/.test(exeUtf16), '.exe must embed v1.4.0');
+          assert.ok(/1\.4\.1/.test(exeUtf8) || /1\.4\.1/.test(exeUtf16), '.exe must embed v1.4.1');
           assert.doesNotMatch(exeUtf8, /1\.3\.1/);
           assert.doesNotMatch(exeUtf16, /1\.3\.1/);
           assert.doesNotMatch(exeUtf8, /SWEEPR\s+Global\s+Limited/i);

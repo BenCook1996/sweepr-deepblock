@@ -2,7 +2,7 @@
 <package xmlns="http://schemas.microsoft.com/packaging/2015/06/nuspec.xsd">
   <metadata>
     <id>sweepr-deepblock</id>
-    <version>1.4.0</version>
+    <version>1.4.1</version>
     <title>SWEEPR Deepblock</title>
     <authors>Benjamin Cook</authors>
     <owners>Bcook96</owners>
@@ -27,7 +27,7 @@ Silent install supports `/S` (or `/silent`, `--silent`, `/qn`) and silent uninst
 
 ### Source Transparency
 `SWEEPRDeepblockSetup.exe` is compiled directly from public C# source code (`https://github.com/BenCook1996/sweepr-deepblock/blob/main/installer/SWEEPRDeepblockSetup.cs`; documentation at `https://sweeprdeepblock.com/support`).</description>
-    <releaseNotes>v1.4.0 ships the self-contained Windows desktop privacy suite with embedded offline MV3 extension package (36,019 static DNR rules across 5 rulesets + 100 OTA dynamic rules), 160 named CMP cookie auto-reject frameworks, automatic no-card 7-day full Pro trial with expiry gating, Apple Safari (macOS 13+ &amp; iOS 16+) support, standalone URL tracking cleaner, and 8-point domain audit.</releaseNotes>
+    <releaseNotes>v1.4.1 ships the self-contained Windows desktop privacy suite with embedded offline MV3 extension package (36,019 static DNR rules across 5 rulesets + 100 OTA dynamic rules), 160 named CMP cookie auto-reject frameworks, automatic no-card 7-day full Pro trial with expiry gating, Apple Safari (macOS 13+ &amp; iOS 16+) support, standalone URL tracking cleaner, and 8-point domain audit.</releaseNotes>
     <copyright>Copyright (c) 2026 Benjamin Cook (SWEEPR Deepblock)</copyright>
   </metadata>
   <files>

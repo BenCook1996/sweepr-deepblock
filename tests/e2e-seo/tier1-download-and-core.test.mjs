@@ -293,7 +293,7 @@ describe('Tier 1 — /download, Bot Guard & Core/EU Page Expansion (F1, F2, F6)'
     const nodes = jsonLdBlocks.flatMap((b) => (Array.isArray(b) ? b : b['@graph'] || [b]));
     const softwareApp = nodes.find((n) => n['@type'] === 'SoftwareApplication');
     assert.ok(softwareApp, '/pricing must include SoftwareApplication JSON-LD');
-    assert.equal(softwareApp.softwareVersion, '1.4.0');
+    assert.equal(softwareApp.softwareVersion, '1.4.1');
     assert.equal(softwareApp.publisher?.['@type'], 'Person');
     assert.equal(softwareApp.publisher?.name, 'Benjamin Cook');
     assert.equal(softwareApp.offers?.['@type'], 'AggregateOffer');
@@ -304,7 +304,7 @@ describe('Tier 1 — /download, Bot Guard & Core/EU Page Expansion (F1, F2, F6)'
     assert.doesNotMatch(res.bodyText, /SWEEPR\s+Global\s+Limited/i);
   });
 
-  it('F6.2: /support >= 420w, static CSS, no eager gtag, and 3rd glass-card (Reinstall SWEEPR Deepblock) links /download with v1.4.0', async () => {
+  it('F6.2: /support >= 420w, static CSS, no eager gtag, and 3rd glass-card (Reinstall SWEEPR Deepblock) links /download with v1.4.1', async () => {
     const res = await httpRequest(srv.baseUrl, '/support', {
       headers: { 'User-Agent': BOT_USER_AGENTS.googlebotDesktop }
     });
@@ -324,7 +324,7 @@ describe('Tier 1 — /download, Bot Guard & Core/EU Page Expansion (F1, F2, F6)'
     const downloadCard = cardMatch[0];
 
     assert.match(downloadCard, /Reinstall SWEEPR Deepblock/i);
-    assert.match(downloadCard, /\bv1\.4\.0\b/i, 'Reinstall card must cite v1.4.0');
+    assert.match(downloadCard, /\bv1\.4\.1\b/i, 'Reinstall card must cite v1.4.1');
     assert.doesNotMatch(downloadCard, /Activation\s*&\amp;\s*Portal\s*Login|Cancel\s+or\s+Manage\s+Billing/i);
     assert.doesNotMatch(res.bodyText, /SWEEPR\s+Global\s+Limited/i);
 
@@ -354,7 +354,7 @@ describe('Tier 1 — /download, Bot Guard & Core/EU Page Expansion (F1, F2, F6)'
     assert.doesNotMatch(res.bodyText, /\b1,?280\s+reviews\b/i);
   });
 
-  it('F6.4: /de, /fr, /es each >= 350w, cite v1.4.0 & 36,019 static rules, static CSS, deferred /metrics/js, zero unshipped claims', async () => {
+  it('F6.4: /de, /fr, /es each >= 350w, cite v1.4.1 & 36,019 static rules, static CSS, deferred /metrics/js, zero unshipped claims', async () => {
     for (const route of ['/de', '/fr', '/es']) {
       const res = await httpRequest(srv.baseUrl, route, {
         headers: { 'User-Agent': BOT_USER_AGENTS.googlebotDesktop }
@@ -362,7 +362,7 @@ describe('Tier 1 — /download, Bot Guard & Core/EU Page Expansion (F1, F2, F6)'
       assert.equal(res.status, 200, `${route} status`);
       const words = countWords(extractMainText(res.bodyText));
       assert.ok(words >= 350, `${route} main word count expected >= 350, got ${words}`);
-      assert.match(res.bodyText, /\bv?1\.4\.0\b/i, `${route} must cite version 1.4.0`);
+      assert.match(res.bodyText, /\bv?1\.4\.1\b/i, `${route} must cite version 1.4.1`);
       assert.match(res.bodyText, /\b36(?:[.,\u00a0\u202f ]?)019\b/, `${route} must cite 36,019 static rules`);
 
       const sheets = extractStylesheets(res.bodyText);

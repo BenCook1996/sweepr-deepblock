@@ -441,7 +441,7 @@ describe('Tier 2 Boundary & Corner-Case Suite (F1–F11)', { concurrency: 1 }, (
 
   it('F5.B2: extension/manifest.json & extension/rules/ 5 enabled static rulesets have unique IDs totaling 36,019', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(EXTENSION_DIR, 'manifest.json'), 'utf8'));
-    assert.equal(manifest.version, '1.4.0');
+    assert.equal(manifest.version, '1.4.1');
     const resources = manifest?.declarative_net_request?.rule_resources || [];
     const expected = [
       ['ads_and_trackers', 'rules/static_ads_and_trackers.json', 20000],
@@ -483,18 +483,18 @@ describe('Tier 2 Boundary & Corner-Case Suite (F1–F11)', { concurrency: 1 }, (
     }
   });
 
-  it('F5.B4: GET /api/filters/delta and /api/telemetry/live-proof return consistent 36,019 static / 5 rulesets / 100 OTA / v1.4.0', async () => {
+  it('F5.B4: GET /api/filters/delta and /api/telemetry/live-proof return consistent 36,019 static / 5 rulesets / 100 OTA / v1.4.1', async () => {
     const deltaRes = await httpRequest(srv.baseUrl, '/api/filters/delta');
     assert.equal(deltaRes.status, 200);
     const deltaJson = JSON.parse(deltaRes.bodyText);
     assert.equal(deltaJson.dynamicDnrRules.length, 100);
-    assert.equal(deltaJson.latestExtensionVersion, '1.4.0');
+    assert.equal(deltaJson.latestExtensionVersion, '1.4.1');
 
     const proofRes = await httpRequest(srv.baseUrl, '/api/telemetry/live-proof');
     assert.equal(proofRes.status, 200);
     const proofJson = JSON.parse(proofRes.bodyText);
     assert.equal(proofJson.ok, true);
-    assert.equal(proofJson.version, '1.4.0');
+    assert.equal(proofJson.version, '1.4.1');
     assert.equal(proofJson.activeMv3StaticRules, 36019);
     assert.equal(proofJson.rulesetsActive, 5);
     assert.equal(proofJson.activeOtaDeltaRules, 100);
@@ -552,13 +552,13 @@ describe('Tier 2 Boundary & Corner-Case Suite (F1–F11)', { concurrency: 1 }, (
     assert.match(res.bodyText, /Reinstall SWEEPR Deepblock[\s\S]*?href=["']\/download["']/i);
   });
 
-  it('F6.B4: /download >= 450w, accurately documents v1.4.0 Safari Web Extension + 7-day trial, and makes no unshipped/stale claims', async () => {
+  it('F6.B4: /download >= 450w, accurately documents v1.4.1 Safari Web Extension + 7-day trial, and makes no unshipped/stale claims', async () => {
     const res = await httpRequest(srv.baseUrl, '/download');
     assert.equal(res.status, 200);
     assert.ok(countWords(extractMainText(res.bodyText)) >= 450);
     assert.match(res.bodyText, /Apple\s+Safari\s*\(macOS\s*&(?:amp;)?\s*iOS\)/i);
     assert.match(res.bodyText, /Safari\s+Web\s+Extension/i);
-    assert.match(res.bodyText, /\bv?1\.4\.0\b/i);
+    assert.match(res.bodyText, /\bv?1\.4\.1\b/i);
     assert.match(res.bodyText, /\b36,?019\b/);
     assert.match(res.bodyText, /\b160\b/);
     assert.match(res.bodyText, /7-day/i);

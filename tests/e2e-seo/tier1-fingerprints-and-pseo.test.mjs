@@ -300,20 +300,20 @@ describe('Tier 1 â€” Fingerprints, PSEO Pruning, Sitemaps, Disavow & Safety (F3â
     assert.deepEqual(hits, []);
   });
 
-  it('F5.2: download.html and setup/google-chrome-manifest-v3.html have 0 zero-OTA badges and cite 1.4.0 & 36,019 static rules', () => {
+  it('F5.2: download.html and setup/google-chrome-manifest-v3.html have 0 zero-OTA badges and cite 1.4.1 & 36,019 static rules', () => {
     for (const rel of ['download.html', 'setup/google-chrome-manifest-v3.html']) {
       const html = fs.readFileSync(path.join(WEBSITE_DIR, rel), 'utf8');
       assert.deepEqual(findZeroOtaBadges(html), [], `${rel} must have 0 zero-OTA badges`);
-      assert.match(html, /\bv?1\.4\.0\b/i, `${rel} must cite v1.4.0`);
+      assert.match(html, /\bv?1\.4\.1\b/i, `${rel} must cite v1.4.1`);
       assert.match(html, /\b36,?019\b/, `${rel} must cite 36,019 static rules`);
       assert.doesNotMatch(html, /SWEEPR\s+Global\s+Limited/i, `${rel} must not cite SWEEPR Global Limited`);
       assert.doesNotMatch(html, /150\+\s*CMP|<\s*50\s*ms/i, `${rel} must not contain stale 150+ CMP or <50ms claims`);
     }
   });
 
-  it('F5.3: extension/manifest.json & Safari manifest.json are 1.4.0 and extension/rules/ totals 36,019 static rules across 5 enabled rulesets + 100 dynamicDnrRules', () => {
+  it('F5.3: extension/manifest.json & Safari manifest.json are 1.4.1 and extension/rules/ totals 36,019 static rules across 5 enabled rulesets + 100 dynamicDnrRules', () => {
     const manifest = JSON.parse(fs.readFileSync(path.join(EXTENSION_DIR, 'manifest.json'), 'utf8'));
-    assert.equal(manifest.version, '1.4.0');
+    assert.equal(manifest.version, '1.4.1');
 
     const safariManifest = JSON.parse(
       fs.readFileSync(
@@ -321,7 +321,7 @@ describe('Tier 1 â€” Fingerprints, PSEO Pruning, Sitemaps, Disavow & Safety (F3â
         'utf8'
       )
     );
-    assert.equal(safariManifest.version, '1.4.0');
+    assert.equal(safariManifest.version, '1.4.1');
 
     const enabledRulesets = (manifest?.declarative_net_request?.rule_resources || []).filter((r) => r.enabled === true);
     assert.equal(enabledRulesets.length, 5);
@@ -349,7 +349,7 @@ describe('Tier 1 â€” Fingerprints, PSEO Pruning, Sitemaps, Disavow & Safety (F3â
     assert.match(res.contentType, /application\/json/i);
     const data = JSON.parse(res.bodyText);
     assert.equal(data.ok, true);
-    assert.equal(data.latestExtensionVersion, '1.4.0');
+    assert.equal(data.latestExtensionVersion, '1.4.1');
     assert.equal(Array.isArray(data.dynamicDnrRules) ? data.dynamicDnrRules.length : 0, 100);
     const serialized = JSON.stringify(data.dynamicDnrRules).toLowerCase();
     assert.doesNotMatch(serialized, /\b(?:pornhub|xvideos|xnxx|onlyfans|chaturbate)\b/);

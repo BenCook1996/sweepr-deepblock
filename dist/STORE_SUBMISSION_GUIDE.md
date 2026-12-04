@@ -1,13 +1,13 @@
-# SWEEPR DeepBlock v1.4.0 — Cross-Browser Store Submission Guide
+# SWEEPR DeepBlock v1.4.1 — Cross-Browser Store Submission Guide
 
 Copyright (c) 2026 Benjamin Cook (SWEEPR DeepBlock). All rights reserved.
 SWEEPR DeepBlock is strictly proprietary, closed-source commercial software. Do not publish client source code under any public distribution terms.
 
 ---
 
-## 1. Release Artifacts & Verified v1.4.0 Specifications
+## 1. Release Artifacts & Verified v1.4.1 Specifications
 
-- **Extension Version**: `1.4.0` (`CURRENT_PROJECT_VERSION = 140` for Apple platforms)
+- **Extension Version**: `1.4.1` (`CURRENT_PROJECT_VERSION = 141` for Apple platforms)
 - **Static Declarative Net Request (DNR) Rules**: `36,019` total compiled static rules across `5` enabled rulesets (well within the 330,000 MV3 global limit and <= 20,000 rules per file):
   - `ads_and_trackers` (`rules/static_ads_and_trackers.json`): `20,000` rules (including surgical anti-breakage `allow` rules and local surrogate redirects)
   - `easyprivacy_trackers` (`rules/easyprivacy_trackers.json`): `12,000` rules
@@ -25,17 +25,17 @@ SWEEPR DeepBlock is strictly proprietary, closed-source commercial software. Do 
 
 | Target Store | Ready-to-Submit Package(s) | Key Manifest Constraints |
 |---|---|---|
-| **Chrome Web Store** | `dist/sweepr-deepblock-chrome-webstore-mv3.zip`<br>`dist/sweepr-deepblock-v1.4.0-chrome-webstore.zip`<br>`website/sweepr-deepblock-extension.zip` | `background.service_worker`, `minimum_chrome_version: "116"`, optional `oauth2` when `GOOGLE_CHROME_EXT_CLIENT_ID` is set |
-| **Mozilla Firefox Add-ons (AMO)** | `dist/sweepr-deepblock-firefox-amo-mv3.zip`<br>`dist/sweepr-deepblock-v1.4.0-firefox-amo.zip`<br>`website/sweepr-deepblock-firefox.xpi`<br>`website/sweepr-deepblock.xpi` | `gecko.id: "extension@sweeprdeepblock.com"`, `gecko.strict_min_version: "128.0"`, `data_collection_permissions.required: ["none"]`, `background.scripts: ["background.js"]` |
+| **Chrome Web Store** | `dist/sweepr-deepblock-chrome-webstore-mv3.zip`<br>`dist/sweepr-deepblock-v1.4.1-chrome-webstore.zip`<br>`website/sweepr-deepblock-extension.zip` | `background.service_worker`, `minimum_chrome_version: "116"`, optional `oauth2` when `GOOGLE_CHROME_EXT_CLIENT_ID` is set |
+| **Mozilla Firefox Add-ons (AMO)** | `dist/sweepr-deepblock-firefox-amo-mv3.zip`<br>`dist/sweepr-deepblock-v1.4.1-firefox-amo.zip`<br>`website/sweepr-deepblock-firefox.xpi`<br>`website/sweepr-deepblock.xpi` | `gecko.id: "extension@sweeprdeepblock.com"`, `gecko.strict_min_version: "128.0"`, `data_collection_permissions.required: ["none"]`, `background.scripts: ["background.js"]` |
 | **Microsoft Edge Add-ons** | `dist/sweepr-deepblock-edge-chrome-mv3.zip` | `background.service_worker`, `minimum_chrome_version: "116"`, omits `oauth2`, `identity`, `identity.email` |
-| **Apple App Store / Safari (macOS & iOS)** | `dist/sweepr-deepblock-safari-mv3.zip`<br>`dist/sweepr-deepblock-v1.4.0-safari-mv3.zip`<br>`safari/SWEEPR DeepBlock.xcodeproj` | `com.sweeprdeepblock.safari` & `com.sweeprdeepblock.safari.Extension`, `MACOSX_DEPLOYMENT_TARGET = 13.0`, `IPHONEOS_DEPLOYMENT_TARGET = 16.0`, omits `minimum_chrome_version`, `browser_specific_settings`, `oauth2`, `identity`, `clipboardRead` |
-| **Opera Add-ons** | `dist/sweepr-deepblock-opera-mv3.zip`<br>`dist/sweepr-deepblock-v1.4.0-opera-addons.zip` | `background.service_worker`, omits `declarativeNetRequestWithHostAccess`, `minimum_chrome_version`, `browser_specific_settings` |
+| **Apple App Store / Safari (macOS & iOS)** | `dist/sweepr-deepblock-safari-mv3.zip`<br>`dist/sweepr-deepblock-v1.4.1-safari-mv3.zip`<br>`safari/SWEEPR DeepBlock.xcodeproj` | `com.sweeprdeepblock.safari` & `com.sweeprdeepblock.safari.Extension`, `MACOSX_DEPLOYMENT_TARGET = 13.0`, `IPHONEOS_DEPLOYMENT_TARGET = 16.0`, omits `minimum_chrome_version`, `browser_specific_settings`, `oauth2`, `identity`, `clipboardRead` |
+| **Opera Add-ons** | `dist/sweepr-deepblock-opera-mv3.zip`<br>`dist/sweepr-deepblock-v1.4.1-opera-addons.zip` | `background.service_worker`, omits `declarativeNetRequestWithHostAccess`, `minimum_chrome_version`, `browser_specific_settings` |
 
 ---
 
 ## 2. Shared ASO Copy, Media Assets & Privacy Disclosures
 
-- **Validated Localized Listings (`9` locales)**: `dist/store-listings/aso-compliance-report.json` (`allPassed: true`, `version: "1.4.0"`) and per-locale files:
+- **Validated Localized Listings (`9` locales)**: `dist/store-listings/aso-compliance-report.json` (`allPassed: true`, `version: "1.4.1"`) and per-locale files:
   - `dist/store-listings/en.md`
   - `dist/store-listings/de.md`
   - `dist/store-listings/fr.md`
@@ -67,7 +67,7 @@ SWEEPR DeepBlock is strictly proprietary, closed-source commercial software. Do 
 ### Manual Developer Dashboard Steps
 1. Sign in to the Chrome Web Store Developer Dashboard (`https://chrome.google.com/webstore/devconsole`).
 2. Select the **SWEEPR DeepBlock** item (or create a new item).
-3. Under **Package -> Upload new package**, upload `dist/sweepr-deepblock-v1.4.0-chrome-webstore.zip` (built with `GOOGLE_CHROME_EXT_CLIENT_ID` exported if Google Sign-In OAuth2 is enabled, or `dist/sweepr-deepblock-chrome-webstore-mv3.zip`).
+3. Under **Package -> Upload new package**, upload `dist/sweepr-deepblock-v1.4.1-chrome-webstore.zip` (built with `GOOGLE_CHROME_EXT_CLIENT_ID` exported if Google Sign-In OAuth2 is enabled, or `dist/sweepr-deepblock-chrome-webstore-mv3.zip`).
 4. Under **Store listing**, copy title, summary, and detailed description from `dist/store-listings/en.md` (and additional locales `de.md`, `fr.md`, `es.md`, `it.md`, `nl.md`, `pl.md`, `pt_BR.md`, `ja.md`).
 5. Upload `dist/store-assets/cws-icon-128x128.png`, `dist/store-assets/small-promo-440x280.png`, `dist/store-assets/marquee-promo-1400x560.png`, and `dist/store-assets/slide-1-hero-before-after.png`, `dist/store-assets/slide-2-video-streaming.png`, `dist/store-assets/slide-3-cookie-autoreject.png`, `dist/store-assets/slide-4-scam-shop-search.png`, `dist/store-assets/slide-5-ram-tamer-privacy.png` (`1280x800`).
 6. Under **Privacy practices**, justify `declarativeNetRequest`, `declarativeNetRequestWithHostAccess`, `storage`, `alarms`, `tabs`, `contextMenus`, `scripting`, `identity`, `identity.email`, and `<all_urls>`, certify non-collection of browsing history, and click **Submit for review**.
@@ -85,7 +85,7 @@ ACCESS_TOKEN=$(curl -sS -X POST "https://oauth2.googleapis.com/token" \
 curl -f -X PUT \
   -H "Authorization: Bearer ${ACCESS_TOKEN}" \
   -H "x-goog-api-version: 2" \
-  -T dist/sweepr-deepblock-v1.4.0-chrome-webstore.zip \
+  -T dist/sweepr-deepblock-v1.4.1-chrome-webstore.zip \
   "https://www.googleapis.com/upload/chromewebstore/v1.1/items/${CWS_EXTENSION_ID}"
 
 curl -f -X POST \
@@ -102,7 +102,7 @@ curl -f -X POST \
 ### Manual Developer Hub Steps
 1. Sign in to Mozilla Add-ons Developer Hub (`https://addons.mozilla.org/developers/`).
 2. Select **SWEEPR DeepBlock** (`extension@sweeprdeepblock.com`) -> **Upload New Version**.
-3. Upload `dist/sweepr-deepblock-v1.4.0-firefox-amo.zip` (identical bytes to `dist/sweepr-deepblock-firefox-amo-mv3.zip` and `website/sweepr-deepblock-firefox.xpi`).
+3. Upload `dist/sweepr-deepblock-v1.4.1-firefox-amo.zip` (identical bytes to `dist/sweepr-deepblock-firefox-amo-mv3.zip` and `website/sweepr-deepblock-firefox.xpi`).
 4. Verify compatibility metadata detected by AMO:
    - `strict_min_version`: `128.0` (Firefox Desktop >= `128.0`)
    - `gecko_android.strict_min_version`: `142.0`
@@ -114,14 +114,14 @@ curl -f -X POST \
 Required secrets: `AMO_JWT_ISSUER`, `AMO_JWT_SECRET`.
 
 ```bash
-# Unpacked staging or direct upload of dist/sweepr-deepblock-v1.4.0-firefox-amo.zip via AMO v5 API:
+# Unpacked staging or direct upload of dist/sweepr-deepblock-v1.4.1-firefox-amo.zip via AMO v5 API:
 rm -rf dist/staging-firefox-check && mkdir -p dist/staging-firefox-check
-unzip -q dist/sweepr-deepblock-v1.4.0-firefox-amo.zip -d dist/staging-firefox-check
+unzip -q dist/sweepr-deepblock-v1.4.1-firefox-amo.zip -d dist/staging-firefox-check
 npx --yes web-ext lint --source-dir dist/staging-firefox-check
 rm -rf dist/staging-firefox-check
 # Or sign/submit via AMO v5 API using JWT (HS256 signed with AMO_JWT_ISSUER & AMO_JWT_SECRET):
-# POST https://addons.mozilla.org/api/v5/addons/upload/ (multipart form: upload=@dist/sweepr-deepblock-v1.4.0-firefox-amo.zip, channel=listed)
-# PATCH https://addons.mozilla.org/api/v5/addons/addon/extension@sweeprdeepblock.com/versions/1.4.0/
+# POST https://addons.mozilla.org/api/v5/addons/upload/ (multipart form: upload=@dist/sweepr-deepblock-v1.4.1-firefox-amo.zip, channel=listed)
+# PATCH https://addons.mozilla.org/api/v5/addons/addon/extension@sweeprdeepblock.com/versions/1.4.1/
 ```
 
 ---
@@ -156,7 +156,7 @@ curl -f -X POST \
   -H "Authorization: ApiKey ${EDGE_API_KEY}" \
   -H "X-ClientID: ${EDGE_CLIENT_ID}" \
   -H "Content-Type: application/json" \
-  -d '{"notes":"v1.4.0 release: 36,019 static DNR rules, 229 stripped tracker parameters, 160 CMP auto-reject frameworks, and 7-day no-card Pro trial."}' \
+  -d '{"notes":"v1.4.1 release: 36,019 static DNR rules, 229 stripped tracker parameters, 160 CMP auto-reject frameworks, and 7-day no-card Pro trial."}' \
   "https://api.addons.microsoftedge.microsoft.com/v1/products/${EDGE_PRODUCT_ID}/submissions"
 ```
 
@@ -167,7 +167,7 @@ curl -f -X POST \
 Because Xcode and `xcrun` require macOS hardware, the proprietary Xcode project (`safari/SWEEPR DeepBlock.xcodeproj`) and GitHub Actions workflow (`.github/workflows/safari-build.yml`) are preconfigured for macOS CI and local Xcode release builds.
 
 ### Manual macOS + Xcode Steps
-1. On macOS with Xcode 15+, pull the repository and run `node scripts/build-store-packages.mjs` so `safari/SWEEPR DeepBlock/Shared (Extension)/Resources/` and `dist/sweepr-deepblock-v1.4.0-safari-mv3.zip` are freshly synced.
+1. On macOS with Xcode 15+, pull the repository and run `node scripts/build-store-packages.mjs` so `safari/SWEEPR DeepBlock/Shared (Extension)/Resources/` and `dist/sweepr-deepblock-v1.4.1-safari-mv3.zip` are freshly synced.
 2. Open `safari/SWEEPR DeepBlock.xcodeproj` in Xcode.
 3. Add a `1024x1024` non-alpha PNG icon (exported from `extension/icons/icon.svg`) into:
    - `safari/SWEEPR DeepBlock/macOS (App)/Assets.xcassets/AppIcon.appiconset`
@@ -179,7 +179,7 @@ Because Xcode and `xcrun` require macOS hardware, the proprietary Xcode project 
    - `SWEEPR DeepBlock Extension (iOS)` (`com.sweeprdeepblock.safari.Extension`)
 5. Optionally validate the standalone Safari MV3 archive with Apple's converter:
    ```bash
-   mkdir -p /tmp/safari-ext && unzip -q dist/sweepr-deepblock-v1.4.0-safari-mv3.zip -d /tmp/safari-ext
+   mkdir -p /tmp/safari-ext && unzip -q dist/sweepr-deepblock-v1.4.1-safari-mv3.zip -d /tmp/safari-ext
    xcrun safari-web-extension-converter /tmp/safari-ext --project-location /tmp/safari-check --app-name "SWEEPR DeepBlock" --bundle-identifier "com.sweeprdeepblock.safari" --swift --no-open --no-prompt --force
    ```
 6. Archive both schemes (`Product -> Archive`) for **Any Mac** (`SWEEPR DeepBlock (macOS)`) and **Any iOS Device (arm64)** (`SWEEPR DeepBlock (iOS)`), then choose **Distribute App -> App Store Connect** (`https://appstoreconnect.apple.com`).

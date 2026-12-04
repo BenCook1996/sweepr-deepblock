@@ -392,7 +392,7 @@ export function applyVerifiedRulesToProject(verifiedPatches = [], runSummary = {
   // 3. Update OTA `extension/rules/dynamic_delta.json` (Rule IDs 80000 - 80099 for `syncRemoteFilterDelta` in background.js)
   let deltaObj = {
     ok: true,
-    version: '1.4.0',
+    version: '1.4.1',
     updatedAt: new Date().toISOString(),
     featureFlags: {
       cookieAutoClose: true,

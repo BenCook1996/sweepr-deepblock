@@ -222,10 +222,10 @@ describe('Tier 3 — Cross-Feature Pairwise Combination Tests', () => {
     assert.equal(manifest.version, EXPECTED_VERSION);
     assert.equal(safariManifest.version, manifest.version);
     assert.deepEqual(safariManifest.declarative_net_request.rule_resources, manifest.declarative_net_request.rule_resources);
-    assert.match(cs, /AppVersion\s*=\s*"1\.4\.0"/);
-    assert.match(readme, /v1\.4\.0/i);
+    assert.match(cs, /AppVersion\s*=\s*"1\.4\.1"/);
+    assert.match(readme, /v1\.4\.1/i);
     assert.equal(liveProof.version, manifest.version);
-    assert.match(pad, /<Program_Version>1\.4\.0<\/Program_Version>/);
+    assert.match(pad, /<Program_Version>1\.4\.1<\/Program_Version>/);
     assert.match(pad, new RegExp(`<File_Size_Bytes>${exeSize}</File_Size_Bytes>`));
   });
 

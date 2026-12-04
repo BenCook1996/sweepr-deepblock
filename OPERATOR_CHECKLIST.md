@@ -25,11 +25,13 @@ Do **NOT** submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, or 
   - Verified `GET .../sitemaps` (`200 OK`) lists **ONLY** `https://sweeprdeepblock.com/sitemap.xml` (`0` legacy sitemaps).
 - [x] **DONE (`2026-12-03T13:39Z`) — Fire IndexNow Deletion Pings (`P0-3`):**
   - Extracted the `1,645` `410`-only deleted routes (excluding `66` `301` consolidation routes and `0` held routes) and ran `node scripts/indexnow-410-ping.mjs`: 4 batches (`500`, `500`, `500`, `145` URLs) — all **`HTTP 200`**.
+- [x] **DONE (`2026-12-04` M5 Iter 2) — Cross-Platform `v1.4.1` Parity Sync (Builds, Feeds, Web, Tests):**
+  - Rebuilt `website/SWEEPRDeepblockSetup.exe` (`656896` B, `FileVersion 1.4.1.0`, SHA-256 `9AD9CB175B5C2EF7588EBAEB654A07074C9EB30CF88C7044473B489D83F4AA00`), `website/SWEEPRDeepblock.apk` (`29217` B, `versionCode=27`, `versionName=1.4.1`, SHA-256 `971E5E261DA301092A9A589DE69784B6FE8563FFA924BF95705E92CFECA48C11`), and `website/sweepr-deepblock-extension.zip` (`597905` B, SHA-256 `2C5AA7D29A8A01CA18F8D14D2A8F31FC2F1AFF2092CB7AC562A0681B88AE7AF1`), plus Safari `1.4.1` (`CURRENT_PROJECT_VERSION = 141`), Chocolatey, `winget-manifests/.../1.4.1/`, `pad.xml`, `geo-benchmark-feed.json`, `127` website HTML files (`0` `stale_schema_version` warnings; R3 winners `1337x`/`thorium` preserved), and test pins (`57/57` unit, `88/88` `e2e-seo-master`).
 - [ ] **Verify Googlebot `410` Recrawl & Indexation Recovery (`P0-3` — Gary Illyes `1–3w` window):**
   - Wait for the 7-day post-Core-Update stabilization baseline (`Nov 25–Dec 1` vs `Nov 3–9`) and monitor GSC Crawl Stats + Page Indexing.
   - Confirm Googlebot has recrawled `410` responses on `/site/*` and purged stubs, and Site-Wide Indexation Ratio recovers to **`>= 85%`** (`>= 90%` target) before proceeding to Gate 1.
 - [ ] **Extension Store Uploads (`P0-4`):**
-  - Upload packaged `v1.4.0` artifacts (`dist/`) to **Chrome Web Store (CWS)**, **Microsoft Edge Add-ons**, **Mozilla Firefox AMO**, and **Opera Add-ons** (confirming 120-char unified SVO description and `identity` permission parity).
+  - Upload packaged `v1.4.1` artifacts (`dist/`) to **Chrome Web Store (CWS)**, **Microsoft Edge Add-ons**, **Mozilla Firefox AMO**, and **Opera Add-ons** (confirming 120-char unified SVO description and `identity` permission parity).
   - Monitor **Apple App Store** review for Safari (`macOS` & `iOS`); keep Safari marked *"in App Store review"* until live approval ships.
 - [ ] **GSC Disavow Clearance & Microsoft Clarity ID (`P1-6`):**
   - Open Google Search Console **Disavow Links** tool -> verify `0` Manual Actions -> remove/clear the `2026-11-20` 3-domain disavow file.

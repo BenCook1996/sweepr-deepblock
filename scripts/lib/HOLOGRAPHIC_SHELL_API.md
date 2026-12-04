@@ -5,8 +5,8 @@ Shared light-mode design system shell and authoritative M1 URL decision module f
 ## Constants & M1 Decision Exports
 - `SITE_ORIGIN`: `'https://sweeprdeepblock.com'`
 - `ASSET_VERSION`: `'20261122'`
-- `PRODUCT_FACTS`: `{ name: 'SWEEPR Deepblock', version: '1.4.0', staticDnrRules: 36019, staticRuleBreakdown: { adsAndTrackers: 20000, easyPrivacy: 12000, regionalEu: 4000, cryptominers: 18, trackerParams: 1 }, trackerParamsStripped: 229, cmpFrameworks: 160, operatingSystem, browsersLabel, devicesIncluded: 5, pricing }`
-- `KEPT_DIRECTORY_95`: Structured object `{ core, locales, tools, vs, setup, guides, solutions }` containing all **95 `KEEP_REWRITE` URLs** with clean v1.4.0 labels.
+- `PRODUCT_FACTS`: `{ name: 'SWEEPR Deepblock', version: '1.4.1', staticDnrRules: 36019, staticRuleBreakdown: { adsAndTrackers: 20000, easyPrivacy: 12000, regionalEu: 4000, cryptominers: 18, trackerParams: 1 }, trackerParamsStripped: 229, cmpFrameworks: 160, operatingSystem, browsersLabel, devicesIncluded: 5, pricing }`
+- `KEPT_DIRECTORY_95`: Structured object `{ core, locales, tools, vs, setup, guides, solutions }` containing all **95 `KEEP_REWRITE` URLs** with clean v1.4.1 labels.
 - Re-exported from `scripts/lib/m1-decisions.mjs`:
   - `KEPT_REWRITE_PATHS`, `KEPT_URLS_SET` (`95`)
   - `CATEGORY_HUB_PATHS` (`4`: `/vs`, `/solutions`, `/setup`, `/guides`), `ALL_INDEXABLE_PATHS` (`99`), `ALL_INDEXABLE_SET` (`99`)
@@ -18,7 +18,7 @@ Shared light-mode design system shell and authoritative M1 URL decision module f
 
 ## Component & Page Helpers
 - `escapeHtml(value)` — HTML entity escaping (`&`, `<`, `>`, `"`, `'`).
-- `buildJsonLd({ canonicalUrl, breadcrumbs, includeSoftwareApp, softwareName, article, extraGraph })` — Returns `@graph` with `BreadcrumbList` + `SoftwareApplication` (`v1.4.0`, `36,019` rules, shipped platforms only, GBP `AggregateOffer`) and optional `TechArticle`, automatically filtering out any `FAQPage` or `HowTo` nodes.
+- `buildJsonLd({ canonicalUrl, breadcrumbs, includeSoftwareApp, softwareName, article, extraGraph })` — Returns `@graph` with `BreadcrumbList` + `SoftwareApplication` (`v1.4.1`, `36,019` rules, shipped platforms only, GBP `AggregateOffer`) and optional `TechArticle`, automatically filtering out any `FAQPage` or `HowTo` nodes.
 - `renderHead({ title, description, canonicalUrl, lang, robots, ogType, hreflangs, jsonLd, extraHead, assetVersion })` — Emits `<meta name="color-scheme" content="light">`, `/sweepr-tailwind.min.css?v=20261122`, `/style.css?v=20261122`, `/nav.js?v=20261122`, `/i18n.js`, deferred GA4 (`/metrics/js?id=G-01MNBQSL9K`), and JSON-LD.
 - `renderNav({ currentPath, lang })` — Canonical `.glass-nav` header with mobile-safe compact padding (zero `390px` truncation), `SWEEPR Deepblock` casing, Tile 1 `/vs/total-adblock`, Tile 2 `Total Tab & RAM Tamer` -> `/pricing`, `<a rel="nofollow" href="/login">`, and `Add to Browser`.
 - `renderMainOpen({ maxWidth, extraClasses })` / `renderMainClose()` — `<main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 ...">`.

@@ -587,7 +587,7 @@
 				CODE_SIGN_ENTITLEMENTS = "SWEEPR DeepBlock/macOS (App)/SWEEPR DeepBlock.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 140;
+				CURRENT_PROJECT_VERSION = 141;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "SWEEPR DeepBlock/macOS (App)/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -595,7 +595,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				OTHER_CODE_SIGN_FLAGS = "--options=runtime";
 				PRODUCT_BUNDLE_IDENTIFIER = com.sweeprdeepblock.safari;
 				PRODUCT_NAME = "SWEEPR DeepBlock";
@@ -612,7 +612,7 @@
 				CODE_SIGN_ENTITLEMENTS = "SWEEPR DeepBlock/macOS (App)/SWEEPR DeepBlock.entitlements";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 140;
+				CURRENT_PROJECT_VERSION = 141;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "SWEEPR DeepBlock/macOS (App)/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -620,7 +620,7 @@
 					"@executable_path/../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				OTHER_CODE_SIGN_FLAGS = "--options=runtime";
 				PRODUCT_BUNDLE_IDENTIFIER = com.sweeprdeepblock.safari;
 				PRODUCT_NAME = "SWEEPR DeepBlock";
@@ -634,7 +634,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "SWEEPR DeepBlock/macOS (Extension)/SWEEPR DeepBlock Extension.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 140;
+				CURRENT_PROJECT_VERSION = 141;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "SWEEPR DeepBlock/macOS (Extension)/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -643,7 +643,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				OTHER_CODE_SIGN_FLAGS = "--options=runtime";
 				PRODUCT_BUNDLE_IDENTIFIER = com.sweeprdeepblock.safari.Extension;
 				PRODUCT_NAME = "SWEEPR DeepBlock Extension";
@@ -658,7 +658,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "SWEEPR DeepBlock/macOS (Extension)/SWEEPR DeepBlock Extension.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 140;
+				CURRENT_PROJECT_VERSION = 141;
 				ENABLE_HARDENED_RUNTIME = YES;
 				INFOPLIST_FILE = "SWEEPR DeepBlock/macOS (Extension)/Info.plist";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -667,7 +667,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 13.0;
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				OTHER_CODE_SIGN_FLAGS = "--options=runtime";
 				PRODUCT_BUNDLE_IDENTIFIER = com.sweeprdeepblock.safari.Extension;
 				PRODUCT_NAME = "SWEEPR DeepBlock Extension";
@@ -684,14 +684,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "SWEEPR DeepBlock/iOS (App)/SWEEPR DeepBlock.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 140;
+				CURRENT_PROJECT_VERSION = 141;
 				INFOPLIST_FILE = "SWEEPR DeepBlock/iOS (App)/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sweeprdeepblock.safari;
 				PRODUCT_NAME = "SWEEPR DeepBlock";
 				SDKROOT = iphoneos;
@@ -707,14 +707,14 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = "SWEEPR DeepBlock/iOS (App)/SWEEPR DeepBlock.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 140;
+				CURRENT_PROJECT_VERSION = 141;
 				INFOPLIST_FILE = "SWEEPR DeepBlock/iOS (App)/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
 					"@executable_path/Frameworks",
 				);
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sweeprdeepblock.safari;
 				PRODUCT_NAME = "SWEEPR DeepBlock";
 				SDKROOT = iphoneos;
@@ -728,7 +728,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "SWEEPR DeepBlock/iOS (Extension)/SWEEPR DeepBlock Extension.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 140;
+				CURRENT_PROJECT_VERSION = 141;
 				INFOPLIST_FILE = "SWEEPR DeepBlock/iOS (Extension)/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -736,7 +736,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sweeprdeepblock.safari.Extension;
 				PRODUCT_NAME = "SWEEPR DeepBlock Extension";
 				SDKROOT = iphoneos;
@@ -751,7 +751,7 @@
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = "SWEEPR DeepBlock/iOS (Extension)/SWEEPR DeepBlock Extension.entitlements";
 				CODE_SIGN_STYLE = Automatic;
-				CURRENT_PROJECT_VERSION = 140;
+				CURRENT_PROJECT_VERSION = 141;
 				INFOPLIST_FILE = "SWEEPR DeepBlock/iOS (Extension)/Info.plist";
 				IPHONEOS_DEPLOYMENT_TARGET = 16.0;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -759,7 +759,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 1.4.0;
+				MARKETING_VERSION = 1.4.1;
 				PRODUCT_BUNDLE_IDENTIFIER = com.sweeprdeepblock.safari.Extension;
 				PRODUCT_NAME = "SWEEPR DeepBlock Extension";
 				SDKROOT = iphoneos;

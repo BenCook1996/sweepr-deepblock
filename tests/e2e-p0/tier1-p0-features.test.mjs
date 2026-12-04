@@ -72,7 +72,7 @@ describe('Tier 1 — P0-1..P0-7, R1, R8 Feature Coverage', () => {
   // P0-1: 7-Day No-Card Pro Trial, Expiry Gating & Above-the-Fold Clarity
   // =========================================================================
   describe('P0-1: 7-Day No-Card Pro Trial, Expiry Gating & Above-the-Fold Clarity', () => {
-    test('T1-P0-1.1: extension/manifest.json v1.4.0 ships all 5 DNR rule_resources (36,019 rules) enabled: true', () => {
+    test('T1-P0-1.1: extension/manifest.json v1.4.1 ships all 5 DNR rule_resources (36,019 rules) enabled: true', () => {
       const manifest = readExtensionManifest();
       assert.equal(manifest.version, EXPECTED_VERSION, `Expected manifest version ${EXPECTED_VERSION}`);
       const resources = manifest?.declarative_net_request?.rule_resources;
@@ -90,7 +90,7 @@ describe('Tier 1 — P0-1..P0-7, R1, R8 Feature Coverage', () => {
       assert.deepEqual(
         resources.map((r) => r.id),
         expectedIds,
-        'DNR rule_resources IDs must match v1.4.0 5-ruleset architecture'
+        'DNR rule_resources IDs must match v1.4.1 5-ruleset architecture'
       );
       let totalRules = 0;
       for (const r of resources) {
@@ -514,12 +514,12 @@ describe('Tier 1 — P0-1..P0-7, R1, R8 Feature Coverage', () => {
       assert.match(serverSrc, /sweepr_intro_gbp_300/, 'server.js must use sweepr_intro_gbp_300 fallback coupon');
     });
 
-    test('T1-P0-5.4: installer/SWEEPRDeepblockSetup.cs synced to v1.4.0 with 5 rulesets & without stale 1.3.x / 253-Rule / 100% Free Forever claims', () => {
+    test('T1-P0-5.4: installer/SWEEPRDeepblockSetup.cs synced to v1.4.1 with 5 rulesets & without stale 1.3.x / 253-Rule / 100% Free Forever claims', () => {
       const cs = readText('installer/SWEEPRDeepblockSetup.cs');
-      assert.match(cs, /AssemblyVersion\("1\.4\.0\.0"\)/);
-      assert.match(cs, /AssemblyFileVersion\("1\.4\.0\.0"\)/);
-      assert.match(cs, /AppVersion\s*=\s*"1\.4\.0"/);
-      assert.match(cs, /SWEEPRDeepblockSetup\/1\.4\.0/);
+      assert.match(cs, /AssemblyVersion\("1\.4\.1\.0"\)/);
+      assert.match(cs, /AssemblyFileVersion\("1\.4\.1\.0"\)/);
+      assert.match(cs, /AppVersion\s*=\s*"1\.4\.1"/);
+      assert.match(cs, /SWEEPRDeepblockSetup\/1\.4\.1/);
       for (const rulesetFile of [
         'static_ads_and_trackers.json',
         'easyprivacy_trackers.json',
@@ -532,9 +532,9 @@ describe('Tier 1 — P0-1..P0-7, R1, R8 Feature Coverage', () => {
       assert.doesNotMatch(cs, /1\.3\.0|1\.3\.1|253-Rule|100%\s*Free\s*Forever/i);
     });
 
-    test('T1-P0-5.5: README.md synced to v1.4.0 (36,019 static + 100 OTA rules, 160 CMPs, Safari, 7-day trial, zero unshipped Scam/AI-Slop claims)', () => {
+    test('T1-P0-5.5: README.md synced to v1.4.1 (36,019 static + 100 OTA rules, 160 CMPs, Safari, 7-day trial, zero unshipped Scam/AI-Slop claims)', () => {
       const readme = readText('README.md');
-      assert.match(readme, /v1\.4\.0/i);
+      assert.match(readme, /v1\.4\.1/i);
       assert.doesNotMatch(readme, /v?1\.2\.9|v?1\.3\.1/i);
       assert.match(readme, /36,?019/);
       assert.match(readme, /\b100\b/);
@@ -546,7 +546,7 @@ describe('Tier 1 — P0-1..P0-7, R1, R8 Feature Coverage', () => {
       assert.doesNotMatch(readme, /14-Point|Fake\s+Online\s+Shop|Scam\s+Detector/i);
     });
 
-    test('T1-P0-5.6: served binaries (.exe, .apk, .zip) & Safari manifest pass HTTP 200, SHA-256/size, PE/ZIP integrity & v1.4.0 parity', async () => {
+    test('T1-P0-5.6: served binaries (.exe, .apk, .zip) & Safari manifest pass HTTP 200, SHA-256/size, PE/ZIP integrity & v1.4.1 parity', async () => {
       const exeRes = await fetchWithRetry(`${srv.baseUrl}/download/SWEEPRDeepblockSetup.exe`);
       assert.equal(exeRes.status, 200);
       assert.equal(exeRes.headers.get('content-type'), 'application/vnd.microsoft.portable-executable');
@@ -558,7 +558,7 @@ describe('Tier 1 — P0-1..P0-7, R1, R8 Feature Coverage', () => {
       assert.equal(exeInfo.isPeExe, true, '.exe must have valid MZ + PE\\0\\0 signature');
       const exeUtf8 = exeBuf.toString('latin1');
       const exeUtf16 = exeBuf.toString('utf16le');
-      assert.ok(/1\.4\.0/.test(exeUtf8) || /1\.4\.0/.test(exeUtf16), '.exe binary strings must reflect v1.4.0');
+      assert.ok(/1\.4\.1/.test(exeUtf8) || /1\.4\.1/.test(exeUtf16), '.exe binary strings must reflect v1.4.1');
       assert.ok(/Benjamin Cook/.test(exeUtf8) || /Benjamin Cook/.test(exeUtf16), '.exe binary strings must reflect Benjamin Cook');
       assert.doesNotMatch(exeUtf8, /SWEEPR\s+Global\s+Limited/i, '.exe UTF-8 strings must not contain banned corporate entity');
       assert.doesNotMatch(exeUtf16, /SWEEPR\s+Global\s+Limited/i, '.exe UTF-16LE strings must not contain banned corporate entity');

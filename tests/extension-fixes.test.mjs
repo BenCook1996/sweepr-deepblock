@@ -142,7 +142,7 @@ after(async () => {
   }
 });
 
-test('E1: manifest.json bumped to 1.4.0 with scripting, optional clipboardRead, MacCtrl shortcuts, 5 rulesets, Gecko 128.0, and valid surrogates WAR', () => {
+test('E1: manifest.json bumped to 1.4.1 with scripting, optional clipboardRead, MacCtrl shortcuts, 5 rulesets, Gecko 128.0, and valid surrogates WAR', () => {
   const manifest = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf8'));
   assert.equal(manifest.version, '1.4.1');
   assert.ok(manifest.permissions.includes('scripting'));
@@ -244,7 +244,7 @@ test('E4: all 9 _locales/*/messages.json files define the 10 ui* i18n keys', () 
   }
 });
 
-test('E5: built v1.4.0 store ZIPs exist and pass Opera/Chrome/Firefox compliance checks', () => {
+test('E5: built v1.4.1 store ZIPs exist and pass Opera/Chrome/Firefox compliance checks', () => {
   const manifestVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension/manifest.json'), 'utf8')).version;
   assert.equal(manifestVersion, '1.4.1');
   const zips = [
@@ -402,7 +402,7 @@ test('E7: deepblock-content.js isolates settings.adBlocking === false so cookieA
   assert.equal(removedCosmetic, true, 'removeUniversalAdCosmeticStyle must run when adBlocking === false');
 });
 
-test('E8: live server.js in production allows Chrome/Edge/Opera/Firefox/Safari origins, blocks unknown extension IDs with 403, and serves v1.4.0 delta', async () => {
+test('E8: live server.js in production allows Chrome/Edge/Opera/Firefox/Safari origins, blocks unknown extension IDs with 403, and serves v1.4.1 delta', async () => {
   const allowedOrigins = [
     'chrome-extension://bkdfhdgmglfancgpkcbdceinfdlccmpc',
     'chrome-extension://pbidlabhfmaoghmofkaegcgjgmaajhop',
@@ -499,7 +499,7 @@ test('E10: /api/license-verify enforces 5-device cap, includes RAM Tamer in base
   assert.equal(lkBody.valid, true);
 });
 
-test('E11: /api/telemetry/live-proof serves real rule counts and v1.4.0 without fabricated receipts', async () => {
+test('E11: /api/telemetry/live-proof serves real rule counts and v1.4.1 without fabricated receipts', async () => {
   const blockedSitesRaw = JSON.parse(
     fs.readFileSync(path.join(ROOT, 'data', 'deepblock-blocked-sites.json'), 'utf8')
   );

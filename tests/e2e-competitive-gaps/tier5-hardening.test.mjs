@@ -865,7 +865,7 @@ describe('Tier 5 Hardening — Backend Trial, Licensing, Website Spec Sync & Gen
     assert.equal(crossSiteRes.status, 403, 'Sec-Fetch-Site: cross-site without Origin must return 403');
   });
 
-  test('T5H-10 [G3]: all indexable /vs pages, support.html, and llms*.txt display exact v1.4.0, 36,019 rules, and 160 CMPs (zero 150+)', () => {
+  test('T5H-10 [G3]: all indexable /vs pages, support.html, and llms*.txt display exact v1.4.1, 36,019 rules, and 160 CMPs (zero 150+)', () => {
     const manifest = readExtensionManifest();
     const compiled = computeCompiledStaticDnrRules(manifest);
     const cmp = inspectCmpCoverage();
@@ -911,11 +911,11 @@ describe('Tier 5 Hardening — Backend Trial, Licensing, Website Spec Sync & Gen
   });
 
   if (process.env.VERIFY_LIVE_PROD === '1') {
-    test('T5H-12 [LIVE PROD PARITY]: https://sweeprdeepblock.com matches v1.4.0, 36,019 rules, 160 CMPs across pages & feeds', async () => {
+    test('T5H-12 [LIVE PROD PARITY]: https://sweeprdeepblock.com matches v1.4.1, 36,019 rules, 160 CMPs across pages & feeds', async () => {
       const ver = await (await fetch('https://sweeprdeepblock.com/api/version')).json();
-      assert.equal(ver.version, '1.4.0');
+      assert.equal(ver.version, '1.4.1');
       const proof = await (await fetch('https://sweeprdeepblock.com/api/telemetry/live-proof')).json();
-      assert.equal(proof.version, '1.4.0');
+      assert.equal(proof.version, '1.4.1');
       assert.equal(proof.activeMv3StaticRules, 36019);
       assert.equal(proof.rulesetsActive, 5);
 
@@ -1188,7 +1188,7 @@ describe('Tier 5 Hardening — Backend Trial, Licensing, Website Spec Sync & Gen
           chrome: {
             runtime: {
               id: extId,
-              getManifest: () => ({ version: '1.4.0' }),
+              getManifest: () => ({ version: '1.4.1' }),
               getURL: (p = '') => `safari-web-extension://${extId}/${String(p).replace(/^\/+/, '')}`,
               onInstalled: { addListener() {} },
               onStartup: { addListener() {} },
@@ -1469,7 +1469,7 @@ describe('Tier 5 Hardening — Backend Trial, Licensing, Website Spec Sync & Gen
           chrome: {
             runtime: {
               id: extId,
-              getManifest: () => ({ version: '1.4.0' }),
+              getManifest: () => ({ version: '1.4.1' }),
               getURL: (p = '') => `safari-web-extension://${extId}/${String(p).replace(/^\/+/, '')}`,
               onInstalled: { addListener() {} },
               onStartup: { addListener() {} },

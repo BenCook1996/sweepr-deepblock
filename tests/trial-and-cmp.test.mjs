@@ -131,7 +131,7 @@ function createBackgroundHarness({
     runtime: {
       id: 'bkdfhdgmglfancgpkcbdceinfdlccmpc',
       lastError: null,
-      getManifest: () => ({ version: '1.4.0' }),
+      getManifest: () => ({ version: '1.4.1' }),
       getURL: (p) => `chrome-extension://bkdfhdgmglfancgpkcbdceinfdlccmpc/${p}`,
       setUninstallURL() {},
       requestUpdateCheck() {},
@@ -874,7 +874,7 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.equal(welExpired.byId.get('welcomeLicenseInput').value || '', '');
   });
 
-  describe('5. Server /api/trial/start, 5-device cap, /api/license/verify expiry, and v1.4.0 default', () => {
+  describe('5. Server /api/trial/start, 5-device cap, /api/license/verify expiry, and v1.4.1 default', () => {
     let serverProc;
     let baseUrl;
     let tempDataDir;
@@ -923,17 +923,17 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
       if (tempDataDir) fs.rmSync(tempDataDir, { recursive: true, force: true });
     });
 
-    test('GET /api/version and /api/filters/delta default to 1.4.0; POST /api/trial/start is idempotent and enforces 5-device cap + expiry', async () => {
+    test('GET /api/version and /api/filters/delta default to 1.4.1; POST /api/trial/start is idempotent and enforces 5-device cap + expiry', async () => {
       const verRes = await fetch(`${baseUrl}/api/version?current_version=1.3.2`);
       assert.equal(verRes.status, 200);
       const verJson = await verRes.json();
-      assert.equal(verJson.version, '1.4.0');
-      assert.equal(verJson.latest_version, '1.4.0');
+      assert.equal(verJson.version, '1.4.1');
+      assert.equal(verJson.latest_version, '1.4.1');
       assert.equal(verJson.update_available, true);
 
       const deltaRes = await fetch(`${baseUrl}/api/filters/delta?current_version=1.3.2`);
       const deltaJson = await deltaRes.json();
-      assert.equal(deltaJson.latestExtensionVersion, '1.4.0');
+      assert.equal(deltaJson.latestExtensionVersion, '1.4.1');
 
       const t1Res = await fetch(`${baseUrl}/api/trial/start`, {
         method: 'POST',

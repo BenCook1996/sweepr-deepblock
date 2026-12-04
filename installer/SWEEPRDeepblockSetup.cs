@@ -20,8 +20,8 @@ using Microsoft.Win32;
 [assembly: AssemblyCompany("Benjamin Cook")]
 [assembly: AssemblyProduct("SWEEPR Deepblock")]
 [assembly: AssemblyCopyright("Copyright (c) 2026 Benjamin Cook (SWEEPR Deepblock)")]
-[assembly: AssemblyVersion("1.4.0.0")]
-[assembly: AssemblyFileVersion("1.4.0.0")]
+[assembly: AssemblyVersion("1.4.1.0")]
+[assembly: AssemblyFileVersion("1.4.1.0")]
 
 namespace SWEEPRDeepblockSetup
 {
@@ -58,7 +58,7 @@ namespace SWEEPRDeepblockSetup
     internal static class Program
     {
         internal const string AppName = "SWEEPR Deepblock";
-        internal const string AppVersion = "1.4.0";
+        internal const string AppVersion = "1.4.1";
         internal const string PublisherName = "Benjamin Cook";
         internal const string UninstallSubKey = @"Software\Microsoft\Windows\CurrentVersion\Uninstall\SWEEPR.Deepblock";
         internal const string EmbeddedZipResourceName = "SWEEPRDeepblock.Extension.zip";
@@ -220,7 +220,7 @@ namespace SWEEPRDeepblockSetup
                 req.Method = "POST";
                 req.ContentType = "application/json";
                 req.Accept = "application/json";
-                req.UserAgent = "SWEEPRDeepblockSetup/1.4.0";
+                req.UserAgent = "SWEEPRDeepblockSetup/1.4.1";
                 req.Timeout = 8000;
                 req.ReadWriteTimeout = 8000;
                 req.ContentLength = bodyBytes.Length;
@@ -927,7 +927,7 @@ namespace SWEEPRDeepblockSetup
 
                 var exports = new[]
                 {
-                    new { TabIdx = 0, File = "uptodown-win-1-shield.png", Caption = "SWEEPR Deepblock v1.4.0 — Offline MV3 Extension & Local Browser Deployer" },
+                    new { TabIdx = 0, File = "uptodown-win-1-shield.png", Caption = "SWEEPR Deepblock v1.4.1 — Offline MV3 Extension & Local Browser Deployer" },
                     new { TabIdx = 1, File = "uptodown-win-2-scanner.png", Caption = "Standalone URL Tracker Stripper & 8-Point Domain Scanner" },
                     new { TabIdx = 2, File = "uptodown-win-3-rules.png", Caption = "Searchable 36,019-Rule MV3 Inspector & 8/8 Local Engine Self-Test" }
                 };

@@ -2,11 +2,11 @@
 
 **Owner:** Benjamin Cook (UK Sole Trader)  
 **Property:** `https://sweeprdeepblock.com` (`sc-domain:sweeprdeepblock.com`)  
-**Last Updated:** 2026-12-03T21:45Z UTC (M4 Iter 4 Live `6bf5064f` / `18999fe5`)
+**Last Updated:** 2026-12-04T00:40Z UTC (M5 Iter 2 `v1.4.1` Parity Sync; M4 Iter 4 Live `6bf5064f` / `18999fe5`)
 
 ## 1. Canonical Source of Truth (Never Drift)
 - **Unified SVO Sentence:** "Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs."
-- **Engine:** `v1.4.0` | `36,019` static DNR rules (`5` rulesets) | `100` OTA rules | `160` CMPs | `229` stripped query params
+- **Engine:** `v1.4.1` | `36,019` static DNR rules (`5` rulesets) | `100` OTA rules | `160` CMPs | `229` stripped query params
 - **Pricing (GBP):** 7-day no-card Pro trial -> Day 8 gates; £1.99 1st mo -> £4.99/mo | £19.99/6mo | £29.99/yr flat | £89.99/yr Complete Suite | 5 devices | 14-day refund | 1-click `/login` cancel
 - **Platforms:** Live on Chrome, Edge, Brave, Opera, Firefox (Desktop & Android). Safari (macOS & iOS) = App Store review.
 
@@ -24,7 +24,7 @@
   - `P2-3`: 8 adult-site seeds removed from `server.js`; `scripts/daily-50-seo-pages.mjs` frozen (`DAILY_50_FROZEN = true`); `scripts/daily-seo-pagespeed-audit.mjs` split into `--read-only` (default) vs `--draft-pr`; `scripts/sync-geo-and-llms.mjs` pivoted off `llms.txt`; `scripts/gsc-consolidation-redirect-guard.mjs` extended with `410` purge-route verification; 3 `.agents/workflows/*.md` specs added.
   - `P2-4`: `/api/benchmarks.csv`, `/benchmarks.csv`, `/api/benchmarks.json`, `/benchmarks.json` live in `server.js`; staged `/faq` hub + Wave 1 PAA pages (`3:1` BOFU ratio, held out of `sitemap.xml`); `thorium` `<title>` and 9-URL cookie cluster preserved behind gate.
   - `P2-5`: Unfolded `<details>` across all 18 `/setup/*` pages; `/solutions/*` de-templated with `<main>` WebP screenshots & `crunchyroll` browser-only scope (`1337x` & ranking winners protected).
-  - `P3-1..P3-5` & `P4-1..P4-4`: `Accept: text/markdown` on `/ai-info` & `/benchmarks`; `mobile/android/AndroidManifest.xml` `1.4.0`; `.agents/directory-submission-kit.md`, `.agents/seo-for-good-community-guide-draft.md`, `.agents/wave2-bofu-and-geo-specs.md`; staged `en-AU`/`en-CA`/`en-IE`/`en-NZ` drafts (held out of `sitemap.xml`); `OPERATOR_CHECKLIST.md` updated for M4 live execution (CRM Changelog IDs `258–261`).
+  - `P3-1..P3-5` & `P4-1..P4-4`: `Accept: text/markdown` on `/ai-info` & `/benchmarks`; `mobile/android/AndroidManifest.xml` `1.4.0` (synced to `1.4.1` / `versionCode=27` in M5 Iter 2); `.agents/directory-submission-kit.md`, `.agents/seo-for-good-community-guide-draft.md`, `.agents/wave2-bofu-and-geo-specs.md`; staged `en-AU`/`en-CA`/`en-IE`/`en-NZ` drafts (held out of `sitemap.xml`); `OPERATOR_CHECKLIST.md` updated for M4 live execution (CRM Changelog IDs `258–261`) and M5 Iter 2 `v1.4.1` cross-platform parity sync.
 - [ ] **GATE CLEARED? (HELD):** Live deploy, GSC legacy sitemap deletion, and IndexNow `410` pings are complete (`2026-12-03`); Gate 1 stays **HELD** until Googlebot `410` recrawl (`1–3w`) and `>= 85%` indexation recovery clear in production before submitting `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, and Wave 1 `/faq/*` to `website/sitemap.xml` / IndexNow.
 
 ## 3. Protected Winners (Do Not Break)
@@ -48,3 +48,4 @@
 | `2026-12-03` (`6bf5064f2c29b55d687df56fd47d0e009764e174`) | `P0-3` | `410` purge + `1337x` restore + GSC/IndexNow sync | Discovery `20h` (`2026-12-04`), Deindex `1-3w` (`2026-12-24`) | `2026-12-24` | Deployed `18999fe5-7f31-4f45-aae3-76ec62aea346` (`SUCCESS`); CF Ruleset `ed12275c` `version: "4"` (`0.025s–0.056s` warm TTFB, `120/120` `/download?*` & `Accept: text/markdown` `DYNAMIC`); GSC legacy sitemaps deleted; `1,645` IndexNow `410` pings `200 OK`; CRM IDs `258`, `261` — awaiting Googlebot recrawl |
 | `2026-12-03` (`6bf5064f2c29b55d687df56fd47d0e009764e174`) | `P1-5 / P1-6` | `/welcome`, `/uninstall`, staged `/ai-info` `/deals` `/reddit` `/releases`, `/tools/test-lab` isolation, `robots.txt` AI search vs training split | Discovery `20h`, Canonical `1-3w` | `2026-12-24` | Live on `18999fe5-7f31-4f45-aae3-76ec62aea346` (CRM ID `259`); staged URLs held from `sitemap.xml` until `P0-3` gate clears |
 | `2026-12-03` (`6bf5064f2c29b55d687df56fd47d0e009764e174`) | `P2-P4 (M3)` | WebP + `31536000` TTL, staged `/videos/*` & `/faq/*` & `en-AU/CA/IE/NZ`, `/benchmarks.{csv,json}`, `Accept: text/markdown`, automation split & freeze | Discovery `20h`, Refresh `~1m`, Outcome `60d` (`2027-02-01`) | `2027-02-01` | Live on `18999fe5-7f31-4f45-aae3-76ec62aea346` (CRM ID `260`); staged routes held from `sitemap.xml` behind Prune-Before-Launch Gate |
+| `2026-12-04` (M5 Iter 2) | `P0-4 / P3-3 (v1.4.1)` | Full `v1.4.1` cross-platform parity (`.exe` SHA-256 `9AD9CB17...`, `.apk` `v1.4.1`/`27`, Safari `141`, Winget/Choco, feeds, `127` HTML files, tests) | Immediate deploy + CF purge | `2026-12-04` | Local verification `0` SEO errors (`0` stale schema), `57/57` unit, `88/88` `e2e-seo-master`; Prune-Before-Launch Gate remains HELD on `1–3w` recrawl |

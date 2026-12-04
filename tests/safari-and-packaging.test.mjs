@@ -63,7 +63,7 @@ function createSafariWebKitVmHarness(bgCode, options = {}) {
   const chromeMock = {
     runtime: {
       id: extId,
-      getManifest: () => ({ version: '1.4.0' }),
+      getManifest: () => ({ version: '1.4.1' }),
       getURL: (p) => `${extOrigin}${String(p || '').replace(/^\/+/, '')}`,
       onInstalled: { addListener: (fn) => onInstalledListeners.push(fn) },
       onStartup: { addListener() {} },
@@ -318,7 +318,7 @@ describe('M3 Safari Web Extension & Cross-Browser Packaging Suite', () => {
     assert.match(pbx, /MACOSX_DEPLOYMENT_TARGET\s*=\s*13\.0;/);
     assert.match(pbx, /IPHONEOS_DEPLOYMENT_TARGET\s*=\s*16\.0;/);
     assert.match(pbx, new RegExp(`MARKETING_VERSION\\s*=\\s*${rootManifest.version.replace(/\./g, '\\.')};`));
-    assert.match(pbx, /CURRENT_PROJECT_VERSION\s*=\s*140;/);
+    assert.match(pbx, /CURRENT_PROJECT_VERSION\s*=\s*141;/);
     assert.match(pbx, /SWEEPR DeepBlock \(macOS\)/);
     assert.match(pbx, /SWEEPR DeepBlock Extension \(macOS\)/);
     assert.match(pbx, /SWEEPR DeepBlock \(iOS\)/);
@@ -359,7 +359,7 @@ describe('M3 Safari Web Extension & Cross-Browser Packaging Suite', () => {
     assert.match(handler, /import SafariServices/);
     assert.match(handler, /NSExtensionRequestHandling/);
     assert.match(handler, /SFExtensionMessageKey/);
-    assert.match(handler, /1\.4\.0/);
+    assert.match(handler, /1\.4\.1/);
 
     const viewController = fs.readFileSync(path.join(SAFARI_DIR, 'SWEEPR DeepBlock/Shared (App)/ViewController.swift'), 'utf8');
     assert.match(
@@ -406,7 +406,7 @@ describe('M3 Safari Web Extension & Cross-Browser Packaging Suite', () => {
     assert.doesNotMatch(yml, /BEGIN\s+(?:RSA\s+)?PRIVATE\s+KEY/);
   });
 
-  test('T3: Safari MV3 ZIPs match v1.4.0, omit unsupported keys, use service_worker, and bundle all 5 DNR rulesets', () => {
+  test('T3: Safari MV3 ZIPs match v1.4.1, omit unsupported keys, use service_worker, and bundle all 5 DNR rulesets', () => {
     const rootManifest = readExtensionManifest();
     const unversioned = path.join(DIST_DIR, 'sweepr-deepblock-safari-mv3.zip');
     const versioned = path.join(DIST_DIR, `sweepr-deepblock-v${rootManifest.version}-safari-mv3.zip`);
@@ -528,7 +528,7 @@ describe('M3 Safari Web Extension & Cross-Browser Packaging Suite', () => {
     }
   });
 
-  test('T5: All 12 store and website archives share v1.4.0, POSIX forward slashes, and zero localhost/127.0.0.1/817797', () => {
+  test('T5: All 12 store and website archives share v1.4.1, POSIX forward slashes, and zero localhost/127.0.0.1/817797', () => {
     const ver = readExtensionManifest().version;
     const archives = [
       path.join(DIST_DIR, 'sweepr-deepblock-chrome-webstore-mv3.zip'),
@@ -635,25 +635,25 @@ describe('M3 Safari Web Extension & Cross-Browser Packaging Suite', () => {
     assert.match(guide, /Copyright \(c\) 2026 Benjamin Cook \(SWEEPR DeepBlock\)\. All rights reserved\./);
   });
 
-  test('T9: dist/STORE_SUBMISSION_GUIDE.md documents all 4 store targets, exact v1.4.0 archives & CI/CLI commands', () => {
+  test('T9: dist/STORE_SUBMISSION_GUIDE.md documents all 4 store targets, exact v1.4.1 archives & CI/CLI commands', () => {
     const guidePath = path.join(DIST_DIR, 'STORE_SUBMISSION_GUIDE.md');
     assert.ok(fs.existsSync(guidePath), 'Missing dist/STORE_SUBMISSION_GUIDE.md');
     const guide = fs.readFileSync(guidePath, 'utf8');
 
     for (const requiredSnippet of [
-      '1.4.0',
+      '1.4.1',
       '36,019',
       'Chrome Web Store',
       'Firefox Add-ons',
       'Microsoft Edge Add-ons',
       'Apple App Store / Safari',
       'sweepr-deepblock-chrome-webstore-mv3.zip',
-      'sweepr-deepblock-v1.4.0-chrome-webstore.zip',
+      'sweepr-deepblock-v1.4.1-chrome-webstore.zip',
       'sweepr-deepblock-firefox-amo-mv3.zip',
-      'sweepr-deepblock-v1.4.0-firefox-amo.zip',
+      'sweepr-deepblock-v1.4.1-firefox-amo.zip',
       'sweepr-deepblock-edge-chrome-mv3.zip',
       'sweepr-deepblock-safari-mv3.zip',
-      'sweepr-deepblock-v1.4.0-safari-mv3.zip',
+      'sweepr-deepblock-v1.4.1-safari-mv3.zip',
       'safari/SWEEPR DeepBlock.xcodeproj',
       'xcrun safari-web-extension-converter',
       'xcrun altool --upload-app'
