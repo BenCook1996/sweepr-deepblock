@@ -1,0 +1,109 @@
+{
+  "generatedAt": "2026-12-03T07:58:10.349Z",
+  "durationMs": 50826,
+  "mode": "live_google_cloud_service_account_api",
+  "serviceAccountConfigured": true,
+  "serviceAccountEmail": "sweepr-seo-bot@sweepr-514223.iam.gserviceaccount.com",
+  "gscSiteUrl": "sc-domain:sweeprdeepblock.com",
+  "ga4PropertyId": "559863555",
+  "trackedDiscoveredGscPathsCount": 64,
+  "latestGscSnapshot": {
+    "totalImpressions": 42,
+    "totalClicks": 1,
+    "activePagesWithImpressions": 28,
+    "newlyDiscoveredPaths": [],
+    "strikeZoneCandidates": [
+      {
+        "urlPath": "/guides/how-to-fix-high-ram-usage-on-vivaldi-browser",
+        "impressions": 3,
+        "clicks": 0,
+        "ctrPct": 0,
+        "position": 7,
+        "topQueries": []
+      },
+      {
+        "urlPath": "/site",
+        "impressions": 3,
+        "clicks": 0,
+        "ctrPct": 0,
+        "position": 20,
+        "topQueries": []
+      }
+    ],
+    "sitemapStatuses": {
+      "https://sweeprdeepblock.com/sitemap.xml": "HTTP 204"
+    },
+    "inspectedUrls": [
+      {
+        "url": "https://sweeprdeepblock.com/",
+        "verdict": "PASS",
+        "coverageState": "Submitted and indexed"
+      },
+      {
+        "url": "https://sweeprdeepblock.com/download",
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed"
+      },
+      {
+        "url": "https://sweeprdeepblock.com/glossary",
+        "verdict": "NEUTRAL",
+        "coverageState": "URL is unknown to Google"
+      },
+      {
+        "url": "https://sweeprdeepblock.com/guides/how-to-automatically-reject-cookie-banners-uk",
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed"
+      },
+      {
+        "url": "https://sweeprdeepblock.com/guides/how-to-fix-high-ram-usage-on-vivaldi-browser",
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed"
+      },
+      {
+        "url": "https://sweeprdeepblock.com/guides/how-to-reduce-browser-ram-speed-up-slow-tabs",
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed"
+      },
+      {
+        "url": "https://sweeprdeepblock.com/pricing",
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed"
+      },
+      {
+        "url": "https://sweeprdeepblock.com/setup/arc-browser-windows-mac",
+        "verdict": "NEUTRAL",
+        "coverageState": "Crawled - currently not indexed"
+      }
+    ]
+  },
+  "latestGa4Snapshot": {
+    "date": "2026-12-03",
+    "activeUsers28d": 317,
+    "sessions28d": 351,
+    "engagementRatePct": 42.7,
+    "avgSessionDurationSec": 80.5,
+    "extensionInstallsStarted": 16,
+    "testLabRuns": 33,
+    "beginCheckout": 123,
+    "orderPaymentErrors": 2,
+    "purchases": 3,
+    "source": "ga4_data_api_v1beta"
+  },
+  "warnings": [],
+  "crmSync": {
+    "syncedAt": "2026-12-03T07:58:10.349Z",
+    "cloudSync": {
+      "url": "https://sweepr-crm-production.up.railway.app/api/crm/seo/gsc/cloud-sync",
+      "status": 200,
+      "ok": true,
+      "body": "{\"ok\":true,\"mode\":\"cloud_ingest\",\"project_id\":\"deepblock\",\"ingested\":4,\"keywords_added\":25,\"total_rows\":522,\"latest_date\":\"2026-12-01\"}"
+    },
+    "telemetry": {
+      "url": "https://sweepr-crm-production.up.railway.app/v1/telemetry/event",
+      "status": 200,
+      "ok": true,
+      "body": "{\"ok\":true,\"project_id\":\"deepblock\"}"
+    },
+    "changelog": []
+  }
+}

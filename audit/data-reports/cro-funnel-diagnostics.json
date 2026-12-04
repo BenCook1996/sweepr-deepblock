@@ -1,0 +1,149 @@
+{
+  "generatedAt": "2026-12-03T07:58:15.627Z",
+  "dataMode": "real_telemetry_unfloored",
+  "totalPaidCheckouts": 3,
+  "hasMinimumConversionSample": false,
+  "overallHealth": "INSUFFICIENT_TELEMETRY",
+  "unitEconomics": {
+    "updatedAt": "2026-12-03T07:58:15.627Z",
+    "dataMode": "real_telemetry_unfloored",
+    "dailySpendGbp": 10,
+    "storeAndDownloadViews": 0,
+    "extensionInstalls": 16,
+    "permissionsGranted": 0,
+    "firstValueAhaMoment": 0,
+    "paywallExposures": 0,
+    "totalPaidCheckouts": 3,
+    "suiteAnnualCheckouts": 0,
+    "refunds14d": 0,
+    "hasMinimumConversionSample": false,
+    "blendedCacGbp": null,
+    "year1BlendedAovGbp": 29.99,
+    "blendedNetLtvGbp": 34.19,
+    "ltvToCacRatio": null,
+    "permissionActivationRatePct": 0,
+    "freeToProCheckoutRatePct": 18.75,
+    "suiteAttachRatePct": 0,
+    "refundRate14dPct": 0,
+    "pricingTiersGbp": {
+      "introMonthly": 1.99,
+      "monthlyStandard": 4.99,
+      "sixMonthPro": 19.99,
+      "annualPro": 29.99,
+      "completeSuiteAnnual": 89.99
+    }
+  },
+  "funnelStages": [
+    {
+      "stageId": "1_store_or_download_to_install",
+      "name": "Download / Store Listing -> Extension Installed",
+      "visitorsIn": 0,
+      "conversionsOut": 16,
+      "conversionRatePct": 0,
+      "targetRatePct": 28,
+      "status": "INSUFFICIENT_TELEMETRY",
+      "automatedRemedy": "Promote interactive 8/8 Test Lab widget above the fold on /download and /vs/* pages."
+    },
+    {
+      "stageId": "2_install_to_permissions_granted",
+      "name": "Extension Installed -> MV3 Permissions Activated",
+      "visitorsIn": 16,
+      "conversionsOut": 0,
+      "conversionRatePct": 0,
+      "targetRatePct": 85,
+      "status": "BOTTLENECK_DETECTED",
+      "automatedRemedy": "Trigger simplified single-screen permission activation modal in extension onboarding."
+    },
+    {
+      "stageId": "3_permissions_to_aha_moment_60s",
+      "name": "Permissions Activated -> First 100 Trackers Blocked / 8/8 Test Lab Run (<60s)",
+      "visitorsIn": 0,
+      "conversionsOut": 0,
+      "conversionRatePct": 0,
+      "targetRatePct": 75,
+      "status": "INSUFFICIENT_TELEMETRY",
+      "automatedRemedy": "Auto-run 5-second Test Lab diagnostic on /welcome immediately after install."
+    },
+    {
+      "stageId": "4_active_free_to_pro_checkout",
+      "name": "Active Free User -> Paid Pro / Suite Checkout",
+      "visitorsIn": 16,
+      "conversionsOut": 3,
+      "conversionRatePct": 18.75,
+      "targetRatePct": 4.2,
+      "status": "INSUFFICIENT_TELEMETRY",
+      "automatedRemedy": "Paywall Multi-Armed Bandit routes 80% of traffic to highest-RPV framing while testing £1.99 Intro vs £29.99/yr Pro vs £89.99/yr Complete Suite."
+    },
+    {
+      "stageId": "5_pro_checkout_to_complete_suite_bundle",
+      "name": "Paid Checkout -> £89.99/yr Sweepr Complete Security Suite Attach",
+      "visitorsIn": 3,
+      "conversionsOut": 0,
+      "conversionRatePct": 0,
+      "targetRatePct": 20,
+      "status": "BUNDLE_UPSELL_OPPORTUNITY",
+      "automatedRemedy": "Increase bandit exploration weight on ram_speedometer_bundle variant pre-selecting /order?plan=suite_annual."
+    }
+  ],
+  "paywallBanditSnapshot": {
+    "experiment": "paywall_value_framing_v2",
+    "epsilon": 0.2,
+    "updatedAt": "2026-11-23T17:40:25.891Z",
+    "leaderVariantId": "control_value_stack",
+    "mode": "exploration_uniform",
+    "stats": {
+      "control_value_stack": {
+        "visitors": 11,
+        "conversions": 0,
+        "suiteAttachCount": 0,
+        "totalRevenueGbp": 0
+      },
+      "renewal_transparency": {
+        "visitors": 10,
+        "conversions": 0,
+        "suiteAttachCount": 0,
+        "totalRevenueGbp": 0
+      },
+      "ram_speedometer_bundle": {
+        "visitors": 11,
+        "conversions": 0,
+        "suiteAttachCount": 0,
+        "totalRevenueGbp": 0
+      }
+    },
+    "computedMetrics": {
+      "control_value_stack": {
+        "visitors": 11,
+        "conversions": 0,
+        "suiteAttachCount": 0,
+        "totalRevenueGbp": 0,
+        "conversionRatePct": 0,
+        "aovGbp": 0,
+        "rpvGbp": 0,
+        "zScoreVsControl": 0
+      },
+      "renewal_transparency": {
+        "visitors": 10,
+        "conversions": 0,
+        "suiteAttachCount": 0,
+        "totalRevenueGbp": 0,
+        "conversionRatePct": 0,
+        "aovGbp": 0,
+        "rpvGbp": 0,
+        "zScoreVsControl": 0
+      },
+      "ram_speedometer_bundle": {
+        "visitors": 11,
+        "conversions": 0,
+        "suiteAttachCount": 0,
+        "totalRevenueGbp": 0,
+        "conversionRatePct": 0,
+        "aovGbp": 0,
+        "rpvGbp": 0,
+        "zScoreVsControl": 0
+      }
+    }
+  },
+  "strikeZoneSeoPrescriptions": [],
+  "ctrEnrichmentTargetsQueued": 5
+}
