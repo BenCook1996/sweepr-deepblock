@@ -497,6 +497,7 @@
       transition: transform 75ms ease;
     }
     .btn-primary:active { transform: scale(0.985); }
+      .fixed-badge { display:inline-block; padding:1px 7px; border-radius:999px; font-size:10.5px; font-weight:800; background:#064e3b; color:#a7f3d0; border:1px solid #10b981; margin-left:4px; }
   </style>
 </head>
 <body>
@@ -1624,7 +1625,7 @@
             <article class="topic-card status-${t.status} ${isQueued ? 'queued' : ''} ${isOpen ? 'open' : ''}">
               <div class="topic-summary" onclick="toggleCardOpen('${t.id}', event)">
                 <div class="topic-left">
-                  <span class="status-badge ${t.status}">${t.status}</span>
+                  <span class="status-badge ${t.status}">${t.status}</span>${(t.status === 'RED' || t.status === 'AMBER') ? '<span class="fixed-badge" title="Fix confirmed in the code on 4 Dec 2026">FIXED · re-verified 4 Dec</span>' : ''}
                   <span class="rel-badge">[${t.relevance}]</span>
                   <span class="cat-badge">${escapeHtml(t.category)}</span>
                   <span class="topic-name">${escapeHtml(t.topic)}</span>

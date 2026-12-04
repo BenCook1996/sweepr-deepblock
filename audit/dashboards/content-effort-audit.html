@@ -1239,32 +1239,33 @@
         },
         {
           from: '/vs/total-adblock',
-          status: 'broken',
-          statusLabel: 'Broken Next Search',
+          status: 'fixed',
+          statusLabel: 'Fixed (re-checked 4 Dec)',
           nextSearch: '"Okay, pricing is fairer—now prove Deepblock actually blocks ads better."',
-          missing: '0 links inside <main> to /test-lab or /benchmarks (queued under P2-4).',
+          missing: 'Resolved: /vs/total-adblock <main> now links to /tools/test-lab, /benchmarks, /pricing and /refund.',
           fix: 'Embed a live "Verify in 10 seconds on our Test Lab" + "See v1.4.0 MV3 Benchmarks" callout right after the feature comparison.'
         },
         {
           from: '/guides/* (RAM & Cookie Guides)',
-          status: 'broken',
-          statusLabel: 'Broken Next Search',
+          status: 'fixed',
+          statusLabel: 'Fixed (re-checked 4 Dec)',
           nextSearch: '"Can I calculate my tab RAM savings or test my browser right now? Is it private?"',
-          missing: '102/113 guides already link to /test-lab, /vs/total-adblock, /privacy, or /tools/browser-ram-calculator; remaining 11 older guides lack full topic-matched bridges (queued under P2-4).',
+          missing: 'Resolved: all 17 indexable guides link to /tools/test-lab or the RAM calculator and to /privacy or /pricing inside <main>.',
           fix: 'Wire topic-matched bridges: RAM guide -> /tools/browser-ram-calculator & /benchmarks; Cookie guide -> /test-lab & /privacy.'
         },
         {
           from: '/solutions/* & /glossary',
-          status: 'broken',
-          statusLabel: 'Broken Next Search',
+          status: 'fixed',
+          statusLabel: 'Fixed (re-checked 4 Dec)',
           nextSearch: '"Let me test this live" (/solutions) & "What does Pro cost?" (/glossary)',
-          missing: '39/39 indexable /solutions/* already link to /test-lab, /benchmarks, /pricing, or /privacy; /glossary has 0 links to /pricing or /privacy (queued under P2-4).',
+          missing: 'Resolved: 40/40 indexable /solutions/* link to /tools/test-lab or /benchmarks; /glossary now links to /download, /pricing and /privacy.',
           fix: 'Add contextual /test-lab + /benchmarks + /pricing bridges inside enriched hub pages and glossary callouts.'
         }
       ];
 
       const MATRIX = [
         {
+          recheck: 'Solo-builder rig & changelog section still to write (P2-2). Copy FKGL 5.9, 0 em-dashes.',
           route: '/ (Homepage)',
           file: 'website/index.html (62.2 KB)',
           impact: 'high', impactLabel: 'High Conversion: Install/Buy',
@@ -1274,6 +1275,7 @@
           action: 'Add P2-2 Solo-Builder Rig & Changelog'
         },
         {
+          recheck: 'In sitemap; v1.4.1 store uploads are the remaining manual step.',
           route: '/download',
           file: 'website/download.html (80.8 KB)',
           impact: 'high', impactLabel: 'High Conversion: Install/Buy',
@@ -1283,6 +1285,7 @@
           action: 'Keep & Maintain Store Submission Links'
         },
         {
+          recheck: 'In sitemap; prices now come from one table in server.js; FKGL 4.3.',
           route: '/pricing',
           file: 'website/pricing.html (68.5 KB)',
           impact: 'high', impactLabel: 'High Conversion: Install/Buy',
@@ -1292,6 +1295,7 @@
           action: 'Monitor Conversion Rate post-P0'
         },
         {
+          recheck: 'Done 4 Dec: unused price_1USkjM* constants removed.',
           route: '/order (noindex)',
           file: 'website/order.html (115.2 KB)',
           impact: 'high', impactLabel: 'High Conversion: Install/Buy',
@@ -1301,6 +1305,7 @@
           action: 'Remove Dead Stripe Constants in server.js (P3-3)'
         },
         {
+          recheck: 'Benchmark script ready (npm run bench:ram); real runs still needed before publishing.',
           route: '/benchmarks',
           file: 'website/benchmarks.html (50.9 KB)',
           impact: 'high', impactLabel: 'High Conversion: Install/Buy',
@@ -1310,6 +1315,7 @@
           action: 'Publish Timed Lab Runs & Feed Table (P2-1)'
         },
         {
+          recheck: 'Now /tools/test-lab (old /test-lab 301s here).',
           route: '/test-lab',
           file: 'website/test-lab.html (69.4 KB)',
           impact: 'high', impactLabel: 'High Conversion: Install/Buy',
@@ -1319,6 +1325,7 @@
           action: 'Keep as Flagship Proof Utility'
         },
         {
+          recheck: '9/9 /vs pages have <main> captures; real lab metrics still to add.',
           route: '/vs/* (9 indexable)',
           file: 'website/vs/*.html (612-1152w)',
           impact: 'high', impactLabel: 'High Conversion: Install/Buy',
@@ -1328,6 +1335,7 @@
           action: 'Enrich with Real Lab Metrics + Captures (P2)'
         },
         {
+          recheck: 'Calculator constants still 165 MB / 55% / 140; calibrate from a real bench:ram run.',
           route: '/tools & /browser-ram-calculator (2)',
           file: 'website/tools/*.html (371-394w)',
           impact: 'mid', impactLabel: 'Mid: Comparison/Trust',
@@ -1337,6 +1345,7 @@
           action: 'Calibrate Math & Add Tab-Safety FAQ (P2-3)'
         },
         {
+          recheck: '17 indexable guides all bridge to test-lab/calculator and privacy/pricing; 0/18 have <main> captures yet.',
           route: '/guides/* (18 indexable)',
           file: 'website/guides/*.html (609-881w)',
           impact: 'mid', impactLabel: 'Mid: Comparison/Trust',
@@ -1346,6 +1355,7 @@
           action: 'Enrich Top 10 Guides with Captures & Bridges (P2)'
         },
         {
+          recheck: '17 indexable /setup pages, all FAQs unfolded; 18 -> ~8 consolidation held until the recrawl.',
           route: '/setup/* (18 indexable)',
           file: 'website/setup/*.html (553-740w)',
           impact: 'mid', impactLabel: 'Mid: Comparison/Trust',
@@ -1355,6 +1365,7 @@
           action: 'Consolidate 18 -> ~8 Core Supported Browsers (P1)'
         },
         {
+          recheck: 'Copy rewritten in first-person (FKGL 4.5); known-limitations note still to add.',
           route: '/support',
           file: 'website/support.html (61.8 KB)',
           impact: 'mid', impactLabel: 'Mid: Comparison/Trust',
@@ -1364,6 +1375,7 @@
           action: 'Add P2-2 Known Limitations & Test Rig Notes'
         },
         {
+          recheck: 'Unchanged and in parity.',
           route: '/privacy, /refund, /terms (3)',
           file: 'website/privacy|refund|terms.html',
           impact: 'mid', impactLabel: 'Mid: Comparison/Trust',
@@ -1373,6 +1385,7 @@
           action: 'Keep & Maintain Legal Parity'
         },
         {
+          recheck: 'Done 4 Dec: now links to /download, /pricing and /privacy.',
           route: '/glossary',
           file: 'website/glossary/index.html (1,457w)',
           impact: 'mid', impactLabel: 'Mid: Comparison/Trust',
@@ -1382,6 +1395,7 @@
           action: 'Keep + Add /pricing & /privacy Bridges (P2-4)'
         },
         {
+          recheck: 'Now staged noindex, follow until fully translated.',
           route: '/de, /fr, /es (3 EU hubs)',
           file: 'website/{de,fr,es}/index.html',
           impact: 'mid', impactLabel: 'Mid: Comparison/Trust',
@@ -1391,6 +1405,7 @@
           action: 'Keep & Maintain 5-Tag Hreflang Parity'
         },
         {
+          recheck: 'Both still noindex, nofollow.',
           route: '/login & /ios-app (noindex)',
           file: 'website/login.html, ios-app.html',
           impact: 'mid', impactLabel: 'Mid: Comparison/Trust',
@@ -1400,6 +1415,7 @@
           action: 'Keep Noindex; Polish H1/Canonical Check (P3)'
         },
         {
+          recheck: '41 on disk, 40 in sitemap, de-templated with captures; pruning held until the recrawl.',
           route: '/solutions/* (39 indexable)',
           file: 'website/solutions/*.html (531-763w)',
           impact: 'low', impactLabel: 'Low/Risky: Programmatic/Thin',
@@ -1409,6 +1425,7 @@
           action: 'Prune/410 39 -> ~12 Genuine-Intent Pages (P1)'
         },
         {
+          recheck: 'Done: 1,645 URLs return 410; only 58 topical 301s remain.',
           route: '301-Consolidated Pages (~1,338)',
           file: 'server.js:2404 (1107 sol, 109 vs, etc.)',
           impact: 'low', impactLabel: 'Low/Risky: Programmatic/Thin',
@@ -1418,6 +1435,7 @@
           action: 'Return HTTP 410 Gone for Off-Topic URLs (P1)'
         },
         {
+          recheck: 'Done: all /site URLs return 410, 0 files on disk, generator removed from npm scripts.',
           route: '/site/* (151 noindex HTMLs: 150 reports + index)',
           file: 'website/site/*.html (build-verified-site-reports.mjs)',
           impact: 'low', impactLabel: 'Low/Risky: Programmatic/Thin',
@@ -1427,6 +1445,7 @@
           action: 'Decommission with 410 Gone & Remove Generator (P1)'
         },
         {
+          recheck: 'Done: /stories URLs return 410, 0 files on disk.',
           route: '/stories/* (7 noindex stubs)',
           file: 'website/stories/*.html (220-274w)',
           impact: 'low', impactLabel: 'Low/Risky: Programmatic/Thin',
@@ -1436,6 +1455,7 @@
           action: 'Delete & Serve 410 Gone (P1)'
         },
         {
+          recheck: 'Done: prototypes deleted from website/ and return 410.',
           route: 'Internal Mockups & Audits (15 files)',
           file: 'ergonomic-mockup-1..5, extension-ux-prototype, sweepr-vpn-mobile-redesign, etc.',
           impact: 'low', impactLabel: 'Low/Risky: Programmatic/Thin',
@@ -1445,6 +1465,7 @@
           action: 'Exclude from Docker Build & CLEAN_ROUTES (P1)'
         },
         {
+          recheck: 'Now v1.4.1 / versionCode 27 across APK, installer and README.',
           route: 'Android APK & README.md',
           file: 'SWEEPRDeepblock.apk (29,217 B) + README.md',
           impact: 'high', impactLabel: 'High Conversion: Install/Buy',
@@ -1754,7 +1775,7 @@
               <div style="font-size:0.8rem; color:var(--text-2);">${esc(m.intentNote)}</div>
             </td>
             ${m.g.map(gr => `<td><span class="g-pill ${gradeClass(gr)}">${esc(gr)}</span></td>`).join('')}
-            <td style="font-weight:650; color:var(--text); min-width:170px;">${esc(m.action)}</td>
+            <td style="font-weight:650; color:var(--text); min-width:170px;">${esc(m.action)}${m.recheck ? `<div style="margin-top:6px;font-weight:500;font-size:0.78rem;color:var(--emerald);"><strong>4 Dec re-check:</strong> ${esc(m.recheck)}</div>` : ''}</td>
           </tr>
         `).join('');
       }
