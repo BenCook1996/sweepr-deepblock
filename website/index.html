@@ -227,25 +227,11 @@
     <div class="lg:col-span-5 w-full">
       <div id="glueStatusCard" class="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="glueVerifiedText" class="font-bold text-emerald-900">Verified Working as of Dec 2026 / Chrome v131</span>
+          <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
           <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
         </div>
         <p class="mt-1 text-gray-700 leading-relaxed">I test Sweepr DeepBlock v1.4.1 against YouTube, Google search, and cookie banners. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in under 30 seconds.</p>
       </div>
-      <script>
-        (function(){
-          try {
-            var d = new Date();
-            var m = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-            var ua = navigator.userAgent || '';
-            var cm = ua.match(/Edg\/(\d+)/) || ua.match(/Firefox\/(\d+)/) || ua.match(/Chrom(?:e|ium)\/(\d+)/) || ua.match(/Version\/(\d+)/);
-            var bName = ua.indexOf('Firefox/') !== -1 ? 'Firefox' : ua.indexOf('Edg/') !== -1 ? 'Edge' : (ua.indexOf('Safari/') !== -1 && ua.indexOf('Chrom') === -1) ? 'Safari' : 'Chrome';
-            var bVer = cm ? cm[1] : '131';
-            var el = document.getElementById('glueVerifiedText');
-            if (el) el.textContent = 'Verified Working as of ' + m + ' / ' + bName + ' v' + bVer;
-          } catch (e) {}
-        })();
-      </script>
 
       <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-200 mb-5">
         <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>

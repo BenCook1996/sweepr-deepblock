@@ -574,7 +574,7 @@ for (const tool of TOOLS) {
       badge: `${PRODUCT_FACTS.name} v${VERSION}`,
       heading: 'Block Ads, Trackers & Idle Tab Bloat Automatically',
       subtext: `${STATIC_RULES} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
-      primaryLabel: 'Install Free Extension',
+      primaryLabel: 'Start 7-Day Free Trial',
       primaryHref: '/download?install=1',
       secondaryLabel: 'Compare Pro Plans',
       secondaryHref: '/pricing'

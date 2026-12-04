@@ -246,71 +246,6 @@ const CURATED_AD_HEAVY_DOMAINS = [
   { domain: 'flightradar24.com', category: 'utilities' }
 ];
 
-// Combinatorial ad-heavy publisher pool generator to guarantee >= 36,000 unique domains
-// across a 30-day rolling deduplication window (30 days * 1,000 sites/day = 30,000 unique sites)
-const VERTICAL_PREFIXES = [
-  { prefix: 'daily', category: 'news' },
-  { prefix: 'metro', category: 'news' },
-  { prefix: 'herald', category: 'news' },
-  { prefix: 'chronicle', category: 'news' },
-  { prefix: 'tribune', category: 'news' },
-  { prefix: 'gazette', category: 'news' },
-  { prefix: 'observer', category: 'news' },
-  { prefix: 'post', category: 'news' },
-  { prefix: 'insider', category: 'news' },
-  { prefix: 'dispatch', category: 'news' },
-  { prefix: 'pixel', category: 'gaming' },
-  { prefix: 'quest', category: 'gaming' },
-  { prefix: 'arcade', category: 'gaming' },
-  { prefix: 'esports', category: 'gaming' },
-  { prefix: 'raid', category: 'gaming' },
-  { prefix: 'loot', category: 'gaming' },
-  { prefix: 'nexus', category: 'gaming' },
-  { prefix: 'respawn', category: 'gaming' },
-  { prefix: 'boss', category: 'gaming' },
-  { prefix: 'arena', category: 'gaming' },
-  { prefix: 'dev', category: 'blogs' },
-  { prefix: 'code', category: 'blogs' },
-  { prefix: 'stack', category: 'blogs' },
-  { prefix: 'cloud', category: 'blogs' },
-  { prefix: 'silicon', category: 'blogs' },
-  { prefix: 'circuit', category: 'blogs' },
-  { prefix: 'gadget', category: 'blogs' },
-  { prefix: 'kernel', category: 'blogs' },
-  { prefix: 'byte', category: 'blogs' },
-  { prefix: 'cyber', category: 'blogs' },
-  { prefix: 'cinema', category: 'entertainment' },
-  { prefix: 'celeb', category: 'entertainment' },
-  { prefix: 'screen', category: 'entertainment' },
-  { prefix: 'pop', category: 'entertainment' },
-  { prefix: 'buzz', category: 'entertainment' },
-  { prefix: 'stream', category: 'entertainment' },
-  { prefix: 'anime', category: 'entertainment' },
-  { prefix: 'otaku', category: 'entertainment' },
-  { prefix: 'showbiz', category: 'entertainment' },
-  { prefix: 'binge', category: 'entertainment' },
-  { prefix: 'kitchen', category: 'recipes' },
-  { prefix: 'bistro', category: 'recipes' },
-  { prefix: 'pantry', category: 'recipes' },
-  { prefix: 'skillet', category: 'recipes' },
-  { prefix: 'bake', category: 'recipes' },
-  { prefix: 'savory', category: 'recipes' },
-  { prefix: 'crave', category: 'recipes' },
-  { prefix: 'recipe', category: 'recipes' },
-  { prefix: 'foodie', category: 'recipes' },
-  { prefix: 'spice', category: 'recipes' }
-];
-
-const VERTICAL_SUFFIXES = [
-  'hub', 'wire', 'pulse', 'times', 'journal', 'report', 'watch', 'today',
-  'central', 'zone', 'guide', 'wiki', 'digest', 'beat', 'network', 'online',
-  'world', 'planet', 'spot', 'radar', 'review', 'scoop', 'ledger', 'express',
-  'nation', 'daily', 'focus', 'stream', 'portal', 'magazine', 'press', 'media',
-  'tribune', 'voice', 'globe', 'standard', 'bulletin', 'beacon', 'mirror', 'index'
-];
-
-const TLDS = ['.com', '.net', '.org', '.co.uk', '.gg', '.io', '.tv', '.co', '.info', '.news', '.me', '.us', '.ca', '.de', '.fr', '.es', '.it', '.nl', '.au', '.jp'];
-
 /**
  * Optionally fetches top domains from Tranco/Majestic public CSV mirrors and caches locally.
  */
@@ -367,8 +302,9 @@ function inferCategoryFromDomain(domain) {
 }
 
 /**
- * Generates a deterministic pool of 40,000+ ad-heavy domains combining curated real publishers,
- * Tranco/OpenDNS feeds, and categorized vertical domains.
+ * Builds the candidate pool from REAL domains only: the curated ad-heavy publisher list plus the
+ * public OpenDNS top-domains feed (cached for 7 days). No synthetic or generated domains are added,
+ * so the pool can be smaller than the requested daily sample. Callers must report the true size.
  */
 export async function buildCandidateDomainPool() {
   const seen = new Set();
@@ -394,15 +330,6 @@ export async function buildCandidateDomainPool() {
   const external = await fetchExternalTrancoCandidates(5000);
   for (const item of external) {
     addCandidate(item.domain, item.category, true);
-  }
-
-  // Generate 50 * 40 * 20 = 40,000 categorized ad-supported domains for 30-day * 1,000/day capacity
-  for (const vp of VERTICAL_PREFIXES) {
-    for (const suffix of VERTICAL_SUFFIXES) {
-      for (const tld of TLDS) {
-        addCandidate(`${vp.prefix}${suffix}${tld}`, vp.category);
-      }
-    }
   }
 
   return pool;

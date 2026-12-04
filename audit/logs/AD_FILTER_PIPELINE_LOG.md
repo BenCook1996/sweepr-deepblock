@@ -1,6 +1,8 @@
-# SWEEPR DeepBlock — Daily 1,000-Site Ad-Filter Pipeline Audit Log
+# SWEEPR DeepBlock — Daily Ad-Filter Pipeline Audit Log
 
-Automated daily 24-hour pipeline (`00:00 UTC`) sampling 1,000 unique ad-heavy domains (30-day rolling deduplication), detecting unblocked network/DOM/script ads, synthesizing & self-healing verifying MV3 + ABP rules, and syncing to the SWEEPR CRM.
+Automated daily 24-hour pipeline (`00:00 UTC`) sampling up to 1,000 real ad-heavy domains per day (curated publishers + public top-domains feed, 30-day rolling deduplication), detecting unblocked network/DOM/script ads, synthesizing & self-healing verifying MV3 + ABP rules, and syncing to the SWEEPR CRM.
+
+> **Correction (2026-12-04):** Runs logged before this date drew part of their daily sample from a generated list of made-up domain names (for example `pixelhubwire.gg`). Those domains do not resolve, but they were still counted under "Sites Evaluated" and as having no ad leaks. The real number of sites scanned per run was therefore lower than the "Sites Sampled" and "Sites Evaluated" figures below. The generator has been removed (`scripts/ad-filter-pipeline/target-selector.mjs`), and from now on only sites that load are counted as evaluated, with unreachable sites listed separately. Rule totals and auto-patch counts below are unaffected.
 
 ## Run `adpipe-2026-10-25-3g109` — 2026-10-25T11:15:29.887Z
 - **Sites Sampled (30-Day Deduplicated):** 1000

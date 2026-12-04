@@ -516,6 +516,7 @@
           <div>
             <div class="score-label">Post-Remediation Health</div>
             <div style="font-size:11px;color:var(--muted);">All 24 Red &amp; Amber Fixes Applied • 62 Green • 22 N/A</div>
+            <div style="font-size:11px;color:var(--muted);">Re-verified in code 2026-12-04: 24/24 present (Rate Limiting was missing and is now fixed; Garbage Collection fixed via throttling)</div>
           </div>
         </div>
       </div>
@@ -732,8 +733,10 @@
         category: "RAM & Content Scripts",
         location: "extension/content/deepblock-content.js:322, 663, 782",
         finding: "processCookieBanners() allocates Array.from(document.querySelectorAll('button, a[role=\"button\"]')) and stealthObs runs 24 CSS selectors every 150ms on every mutation, creating short-lived array allocations on heavy SPAs.",
-        diff: `+ // Disconnect or relax stealthObs polling once 15s post-load window completes
-+ setTimeout(() => stealthObs.disconnect(), 15000);`
+        diff: `// Re-checked 2026-12-04: fixed by throttling instead of a timed disconnect.
++ portalObs = new MutationObserver(createThrottle(scanPageForLicenseKey, 250)); // + disconnect after sync / 15s
++ ytShieldObserver = new MutationObserver(createThrottle(neutralizeYouTubeVideoAd, 120));
++ domProtectionObserver = new MutationObserver(createThrottle(domPass)); // each with a disconnect path`
       },
       {
         id: "T-45",
@@ -788,9 +791,9 @@
         relevance: "CRITICAL NOW",
         category: "Extension Security",
         location: "server.js:56-78 (getClientIp) & server.js:80-112 (checkRateLimit)",
-        finding: "TRUST_CLOUDFLARE is only enabled when process.env.TRUST_CLOUDFLARE === '1'. On Railway behind Cloudflare, getClientIp() falls back to x-forwarded-for rightmost hop (Cloudflare edge IP), sharing rate-limit buckets across users on the same Cloudflare PoP.",
-        diff: `- const TRUST_CLOUDFLARE = process.env.TRUST_CLOUDFLARE === '1';
-+ const TRUST_CLOUDFLARE = process.env.TRUST_CLOUDFLARE !== '0' && Boolean(TRUST_PROXY);`
+        finding: "Re-checked 2026-12-04: the earlier remediation was not in code. TRUST_CLOUDFLARE stayed opt-in (correctly, since the Railway origin is reachable directly and CF-Connecting-IP can be spoofed there), so behind Cloudflare every visitor on the same edge shared one rate-limit bucket. Fixed: CF-Connecting-IP is now trusted only when the proxy-appended rightmost X-Forwarded-For hop is inside Cloudflare's published edge ranges (net.BlockList); direct origin hits are still limited by their real IP, and pentest T5 still passes.",
+        diff: `+ const CLOUDFLARE_EDGE_RANGES = new net.BlockList(); // 15 IPv4 + 7 IPv6 Cloudflare ranges
++ if (cfIp && net.isIP(cfIp) && (isCloudflareEdgeIp(rightmost) || (TRUST_CLOUDFLARE && req.headers['cf-ray']))) return cfIp;`
       },
       {
         id: "T-39",

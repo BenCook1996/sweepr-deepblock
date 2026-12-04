@@ -3,6 +3,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const net = require('net');
 const zlib = require('zlib');
 const { SweeprCrmClient } = require('./sweepr-client.js');
 
@@ -13,6 +14,7 @@ if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
 
 const PORT = Number(process.env.PORT) || 3000;
 const PUBLIC_URL = (process.env.PUBLIC_URL || `http://localhost:${PORT}`).replace(/\/+$/, '');
+const CANONICAL_HOST = (() => { try { return new URL(PUBLIC_URL).hostname.toLowerCase().replace(/^www\./, ''); } catch { return ''; } })();
 const WEBSITE_DIR = path.join(__dirname, 'website');
 const SWEEPR_CRM_URL = (process.env.SWEEPR_CRM_URL || 'http://localhost:8788').replace(/\/+$/, '');
 const SWEEPR_CRM_API_KEY = (process.env.SWEEPR_CRM_API_KEY || '').trim();
@@ -117,21 +119,47 @@ const TRUST_PROXY =
   Boolean(process.env.RAILWAY_ENVIRONMENT || process.env.RAILWAY_PROJECT_ID || process.env.RENDER);
 const TRUST_CLOUDFLARE = process.env.TRUST_CLOUDFLARE === '1';
 
+// Cloudflare's published edge ranges (https://www.cloudflare.com/ips/). When the hop appended by our own proxy
+// (rightmost X-Forwarded-For entry) is a Cloudflare edge, CF-Connecting-IP was set by Cloudflare and is the real
+// visitor IP. Direct requests to the origin hostname cannot forge this, so per-visitor rate limits work without
+// trusting spoofable headers (security scorecard T-67).
+const CLOUDFLARE_EDGE_RANGES = (() => {
+  const list = new net.BlockList();
+  for (const cidr of ['173.245.48.0/20', '103.21.244.0/22', '103.22.200.0/22', '103.31.4.0/22', '141.101.64.0/18', '108.162.192.0/18', '190.93.240.0/20', '188.114.96.0/20', '197.234.240.0/22', '198.41.128.0/17', '162.158.0.0/15', '104.16.0.0/13', '104.24.0.0/14', '172.64.0.0/13', '131.0.72.0/22']) {
+    const [addr, bits] = cidr.split('/');
+    list.addSubnet(addr, Number(bits), 'ipv4');
+  }
+  for (const cidr of ['2400:cb00::/32', '2606:4700::/32', '2803:f800::/32', '2405:b500::/32', '2405:8100::/32', '2a06:98c0::/29', '2c0f:f248::/32']) {
+    const [addr, bits] = cidr.split('/');
+    list.addSubnet(addr, Number(bits), 'ipv6');
+  }
+  return list;
+})();
+
+function isCloudflareEdgeIp(ip) {
+  const clean = String(ip || '').trim().replace(/^::ffff:/, '');
+  const family = net.isIP(clean);
+  if (!family) return false;
+  try {
+    return CLOUDFLARE_EDGE_RANGES.check(clean, family === 6 ? 'ipv6' : 'ipv4');
+  } catch {
+    return false;
+  }
+}
+
 function getClientIp(req) {
   if (TRUST_PROXY) {
-    if (TRUST_CLOUDFLARE && (req.headers['cf-ray'] || process.env.TRUST_CLOUDFLARE === '1')) {
-      const cfIp = String(req.headers['cf-connecting-ip'] || '').trim();
-      if (cfIp) return cfIp;
-    }
     const xff = String(req.headers['x-forwarded-for'] || '').trim();
-    if (xff) {
-      const hops = xff
-        .split(',')
-        .map((s) => s.trim())
-        .filter(Boolean);
-      const rightmost = hops[hops.length - 1];
-      if (rightmost) return rightmost;
+    const hops = xff
+      .split(',')
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const rightmost = hops[hops.length - 1] || '';
+    const cfIp = String(req.headers['cf-connecting-ip'] || '').trim();
+    if (cfIp && net.isIP(cfIp) && (isCloudflareEdgeIp(rightmost) || (TRUST_CLOUDFLARE && req.headers['cf-ray']))) {
+      return cfIp;
     }
+    if (rightmost) return rightmost;
   }
   return String(req.socket?.remoteAddress || '127.0.0.1').replace(/^::ffff:/, '');
 }
@@ -203,9 +231,6 @@ const STRIPE_PUBLISHABLE_KEY = (
 
 const STRIPE_PRODUCT_MAIN = (process.env.STRIPE_PRODUCT_MAIN || 'prod_VTi9pQfsnRD8Uo').trim();
 const STRIPE_PRODUCT_RAM_TAMER = (process.env.STRIPE_PRODUCT_RAM_TAMER || 'prod_VTi9kxjGjyWMIj').trim();
-const STRIPE_PRICE_ANNUAL = (process.env.STRIPE_PRICE_ANNUAL || 'price_1USkjM12f60YC3BgrVwMQXa6').trim();
-const STRIPE_PRICE_SIX_MONTH = (process.env.STRIPE_PRICE_SIX_MONTH || 'price_1USkjM12f60YC3BgMe9vezeT').trim();
-const STRIPE_PRICE_MONTHLY = (process.env.STRIPE_PRICE_MONTHLY || 'price_1USkjM12f60YC3BgGgzH91v5').trim();
 const STRIPE_COUPON = (process.env.STRIPE_COUPON || 'sweepr_intro_gbp_300').trim();
 
 const BOT_UA_RE =
@@ -215,15 +240,25 @@ const BOT_UA_RE =
 // Multi-Currency Geo-Pricing Engine (50% Annual Savings & .99 Charm Pricing)
 // ============================================================================
 const PRICING_BY_CURRENCY = {
-  gbp: { currency: 'gbp', symbol: '£', symbolPosition: 'prefix', zeroDecimal: false, annualAmount: 2999, sixMonthAmount: 1999, monthlyAmount: 499, introMonthlyAmount: 199, ramTamerAnnualAmount: 1499, ramTamerSixMonthAmount: 999, ramTamerMonthlyAmount: 199 },
-  usd: { currency: 'usd', symbol: '$', symbolPosition: 'prefix', zeroDecimal: false, annualAmount: 3599, sixMonthAmount: 2399, monthlyAmount: 599, introMonthlyAmount: 199, ramTamerAnnualAmount: 1999, ramTamerSixMonthAmount: 1299, ramTamerMonthlyAmount: 299 },
-  eur: { currency: 'eur', symbol: '€', symbolPosition: 'prefix', zeroDecimal: false, annualAmount: 3499, sixMonthAmount: 2299, monthlyAmount: 599, introMonthlyAmount: 199, ramTamerAnnualAmount: 1799, ramTamerSixMonthAmount: 1199, ramTamerMonthlyAmount: 249 },
+  gbp: { currency: 'gbp', symbol: '£', symbolPosition: 'prefix', zeroDecimal: false, suiteAnnualAmount: 8999, suiteStandaloneAnchorAmount: 16497, annualAmount: 2999, sixMonthAmount: 1999, monthlyAmount: 499, introMonthlyAmount: 199, ramTamerAnnualAmount: 1499, ramTamerSixMonthAmount: 999, ramTamerMonthlyAmount: 199 },
+  usd: { currency: 'usd', symbol: '$', symbolPosition: 'prefix', zeroDecimal: false, suiteAnnualAmount: 10999, suiteStandaloneAnchorAmount: 19997, annualAmount: 3599, sixMonthAmount: 2399, monthlyAmount: 599, introMonthlyAmount: 199, ramTamerAnnualAmount: 1999, ramTamerSixMonthAmount: 1299, ramTamerMonthlyAmount: 299 },
+  eur: { currency: 'eur', symbol: '€', symbolPosition: 'prefix', zeroDecimal: false, suiteAnnualAmount: 9999, suiteStandaloneAnchorAmount: 18497, annualAmount: 3499, sixMonthAmount: 2299, monthlyAmount: 599, introMonthlyAmount: 199, ramTamerAnnualAmount: 1799, ramTamerSixMonthAmount: 1199, ramTamerMonthlyAmount: 249 },
   cad: { currency: 'cad', symbol: 'CA$', symbolPosition: 'prefix', zeroDecimal: false, annualAmount: 4999, sixMonthAmount: 3299, monthlyAmount: 799, introMonthlyAmount: 299, ramTamerAnnualAmount: 2699, ramTamerSixMonthAmount: 1799, ramTamerMonthlyAmount: 349 },
   aud: { currency: 'aud', symbol: 'A$', symbolPosition: 'prefix', zeroDecimal: false, annualAmount: 5499, sixMonthAmount: 3699, monthlyAmount: 899, introMonthlyAmount: 299, ramTamerAnnualAmount: 2999, ramTamerSixMonthAmount: 1999, ramTamerMonthlyAmount: 399 },
   nzd: { currency: 'nzd', symbol: 'NZ$', symbolPosition: 'prefix', zeroDecimal: false, annualAmount: 5999, sixMonthAmount: 3999, monthlyAmount: 999, introMonthlyAmount: 299, ramTamerAnnualAmount: 3299, ramTamerSixMonthAmount: 2199, ramTamerMonthlyAmount: 449 },
   chf: { currency: 'chf', symbol: 'CHF ', symbolPosition: 'prefix', zeroDecimal: false, annualAmount: 3299, sixMonthAmount: 2199, monthlyAmount: 549, introMonthlyAmount: 199, ramTamerAnnualAmount: 1699, ramTamerSixMonthAmount: 1099, ramTamerMonthlyAmount: 249 },
   jpy: { currency: 'jpy', symbol: '¥', symbolPosition: 'prefix', zeroDecimal: true, annualAmount: 5480, sixMonthAmount: 3680, monthlyAmount: 880, introMonthlyAmount: 290, ramTamerAnnualAmount: 2999, ramTamerSixMonthAmount: 1999, ramTamerMonthlyAmount: 399 }
 };
+
+// GBP plan prices in pounds, derived from PRICING_BY_CURRENCY so no other code hardcodes them (audit P3-3).
+const formatGbp = (pounds) => `£${Number(pounds).toFixed(2)}`;
+const GBP_PLAN_PRICES = Object.freeze({
+  introMonthly: PRICING_BY_CURRENCY.gbp.introMonthlyAmount / 100,
+  monthly: PRICING_BY_CURRENCY.gbp.monthlyAmount / 100,
+  sixMonth: PRICING_BY_CURRENCY.gbp.sixMonthAmount / 100,
+  annual: PRICING_BY_CURRENCY.gbp.annualAmount / 100,
+  suiteAnnual: PRICING_BY_CURRENCY.gbp.suiteAnnualAmount / 100
+});
 
 const COUNTRY_TO_CURRENCY = {
   GB: 'gbp', UK: 'gbp', IM: 'gbp', JE: 'gbp', GG: 'gbp',
@@ -271,22 +306,9 @@ function buildLocalizedPricing(countryCode = 'GB', overrideCurrency) {
   const ramAnnualMonthlyEq = Math.round(cfg.ramTamerAnnualAmount / 12);
   const ramSixMonthMonthlyEq = Math.round(cfg.ramTamerSixMonthAmount / 6);
 
-  const suiteAnnualAmount =
-    cfg.currency === 'gbp'
-      ? 8999
-      : cfg.currency === 'usd'
-      ? 10999
-      : cfg.currency === 'eur'
-      ? 9999
-      : Math.round(cfg.annualAmount * 1.5);
-  const suiteStandaloneAnchorAmount =
-    cfg.currency === 'gbp'
-      ? 16497
-      : cfg.currency === 'usd'
-      ? 19997
-      : cfg.currency === 'eur'
-      ? 18497
-      : Math.round(suiteAnnualAmount * 1.83);
+  // Suite amounts live in PRICING_BY_CURRENCY; other currencies derive from the annual price.
+  const suiteAnnualAmount = cfg.suiteAnnualAmount || Math.round(cfg.annualAmount * 1.5);
+  const suiteStandaloneAnchorAmount = cfg.suiteStandaloneAnchorAmount || Math.round(suiteAnnualAmount * 1.83);
   const suiteAnnualMonthlyEq = Math.round(suiteAnnualAmount / 12);
 
   return {
@@ -2885,6 +2907,10 @@ function serveStaticOptimized(req, res, fullPath) {
       } else {
         headers['X-Robots-Tag'] = 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
       }
+      // The raw Railway origin hostname must never be indexed (content-effort audit P3-1).
+      if (String((req && req.headers && req.headers.host) || '').toLowerCase().split(':')[0].endsWith('.up.railway.app')) {
+        headers['X-Robots-Tag'] = 'noindex, nofollow';
+      }
       const baseResourceHints =
         '<https://fonts.googleapis.com>; rel=preconnect, <https://fonts.gstatic.com>; rel=preconnect; crossorigin, <https://fonts.googleapis.com>; rel=dns-prefetch, <https://fonts.gstatic.com>; rel=dns-prefetch, </logo.svg>; rel=preload; as=image';
       if (NON_INDEXABLE_PAGES.has(fileNameLower)) {
@@ -3212,6 +3238,24 @@ const server = http.createServer(async (req, res) => {
     res.once('finish', () => {
       recordRequestLatency(Date.now() - reqStartMs, res.statusCode || 200, isCheckoutRoute);
     });
+
+    // Host & scheme canonicalization (content-effort audit P3-1). Only active when PUBLIC_URL is the
+    // https production origin. Uses Cloudflare's CF-Visitor header for the visitor's real scheme, because
+    // X-Forwarded-Proto describes the Cloudflare -> Railway hop and could cause redirect loops.
+    if (CANONICAL_HOST && PUBLIC_URL.startsWith('https://')) {
+      const reqHost = String(req.headers.host || '').toLowerCase().split(':')[0];
+      const isReadMethod = req.method === 'GET' || req.method === 'HEAD';
+      let visitorScheme = '';
+      try { visitorScheme = String(JSON.parse(String(req.headers['cf-visitor'] || '{}')).scheme || '').toLowerCase(); } catch {}
+      if (isReadMethod && (reqHost === `www.${CANONICAL_HOST}` || (reqHost === CANONICAL_HOST && visitorScheme === 'http'))) {
+        res.writeHead(301, { Location: `${PUBLIC_URL}${req.url || '/'}`, 'Cache-Control': 'public, max-age=86400' });
+        return res.end();
+      }
+      if (reqHost.endsWith('.up.railway.app')) {
+        // Keep the Railway origin hostname out of search indexes without breaking health checks.
+        res.setHeader('X-Robots-Tag', 'noindex, nofollow');
+      }
+    }
 
     // CORS Preflight OPTIONS Handling for all API & v1 routes
     if (req.method === 'OPTIONS') {
@@ -3822,10 +3866,10 @@ function getCachedDynamicDelta() {
       ? 'renewal_transparency'
       : 'control_value_stack';
     const AB_PLAN_CANONICAL_GBP = {
-      suite_annual: 89.99,
-      annual: 29.99,
-      six_month: 19.99,
-      monthly: 1.99
+      suite_annual: GBP_PLAN_PRICES.suiteAnnual,
+      annual: GBP_PLAN_PRICES.annual,
+      six_month: GBP_PLAN_PRICES.sixMonth,
+      monthly: GBP_PLAN_PRICES.introMonthly
     };
     const rawPlan = String(safeBody.plan || 'annual').trim().toLowerCase();
     const plan = Object.hasOwn(AB_PLAN_CANONICAL_GBP, rawPlan) ? rawPlan : 'annual';
@@ -3924,9 +3968,9 @@ function getCachedDynamicDelta() {
           maxDevicesPerLicense: MAX_DEVICES_PER_LICENSE,
           sampleBlockedDomains,
           pricingSummary: {
-            introMonthlyGbp: 1.99,
-            proAnnualGbp: 29.99,
-            completeSuiteAnnualGbp: 89.99
+            introMonthlyGbp: GBP_PLAN_PRICES.introMonthly,
+            proAnnualGbp: GBP_PLAN_PRICES.annual,
+            completeSuiteAnnualGbp: GBP_PLAN_PRICES.suiteAnnual
           }
         }
       };
@@ -3950,6 +3994,13 @@ function getCachedDynamicDelta() {
   // API -0c: Automated Funnel Health & CRO Diagnostics (/api/cro/funnel-health)
   // ============================================================================
   if (req.method === 'GET' && pathname === '/api/cro/funnel-health') {
+    // Internal funnel numbers: admin-only (content-effort audit P3-2).
+    if (!isAdminAuthConfigured()) {
+      return sendJson(res, 503, { ok: false, error: 'admin_not_configured', message: 'Administrative secret is not configured.' });
+    }
+    if (!hasBlockedSitesAdminAuth(req)) {
+      return sendJson(res, 401, { ok: false, error: 'unauthorized', message: 'Administrative authentication required.' }, { 'X-Robots-Tag': 'noindex, nofollow' }, req);
+    }
     const diagPath = path.join(__dirname, 'data', 'cro-funnel-diagnostics.json');
     if (fs.existsSync(diagPath)) {
       try {
@@ -4553,7 +4604,7 @@ function getCachedDynamicDelta() {
           cmpFrameworks,
           strippedQueryParams,
           testLabScore: '8/8',
-          annualProPriceGbp: '£29.99/yr',
+          annualProPriceGbp: `${formatGbp(GBP_PLAN_PRICES.annual)}/yr`,
           devicesPerLicense: MAX_DEVICES_PER_LICENSE,
           trialDays: 7,
           refundDays: 14
@@ -4571,7 +4622,7 @@ function getCachedDynamicDelta() {
         ['cmp_frameworks', String(cmpFrameworks), 'frameworks', 'Automated Reject All + scroll restoration'],
         ['stripped_query_parameters', String(strippedQueryParams), 'parameters', 'Network-layer queryTransform parameter stripping'],
         ['test_lab_score', '8/8', 'checks', 'Verified on /tools/test-lab'],
-        ['annual_pro_price', '£29.99/yr', 'GBP', `Flat renewal across ${MAX_DEVICES_PER_LICENSE} devices`],
+        ['annual_pro_price', `${formatGbp(GBP_PLAN_PRICES.annual)}/yr`, 'GBP', `Flat renewal across ${MAX_DEVICES_PER_LICENSE} devices`],
         ['devices_per_license', String(MAX_DEVICES_PER_LICENSE), 'devices', 'Cross-browser license coverage'],
         ['no_card_trial_days', '7', 'days', 'Full Pro trial on install with no card required']
       ];
@@ -6950,12 +7001,12 @@ function getCachedDynamicDelta() {
     }).catch(() => {});
     const confirmMsg =
       targetPlan === 'suite_annual'
-        ? 'Upgraded to Sweepr Complete Security Suite (£89.99/yr — Deepblock Pro + Sweepr VPN + Sweepr Cleaner)'
+        ? `Upgraded to Sweepr Complete Security Suite (${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr: Deepblock Pro + Sweepr VPN + Sweepr Cleaner)`
         : targetPlan === 'six_month'
-        ? 'Switched to 6-Month Plan (£19.99/6 mo — Total Tab & RAM Tamer Included)'
+        ? `Switched to 6-Month Plan (${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, Total Tab & RAM Tamer included)`
         : targetPlan === 'monthly'
-        ? 'Switched to Monthly Plan (£4.99/mo — Total Tab & RAM Tamer Included)'
-        : 'Switched to Annual Plan (£29.99/yr — Total Tab & RAM Tamer Included)';
+        ? `Switched to Monthly Plan (${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, Total Tab & RAM Tamer included)`
+        : `Switched to Annual Plan (${formatGbp(GBP_PLAN_PRICES.annual)}/yr, Total Tab & RAM Tamer included)`;
     return sendJson(res, 200, {
       ok: true,
       plan: acc.plan,
@@ -8066,6 +8117,13 @@ function getCachedDynamicDelta() {
       if (!checkRateLimit(req, 'seo_kw_matrix', 60, 60000)) {
         return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' });
       }
+      // Internal keyword strategy: admin-only (content-effort audit P3-2).
+      if (!isAdminAuthConfigured()) {
+        return sendJson(res, 503, { ok: false, error: 'admin_not_configured', message: 'Administrative secret is not configured.' });
+      }
+      if (!hasBlockedSitesAdminAuth(req)) {
+        return sendJson(res, 401, { ok: false, error: 'unauthorized', message: 'Administrative authentication required.' }, { 'X-Robots-Tag': 'noindex, nofollow' }, req);
+      }
       try {
         if (!fs.existsSync(matrixPath)) {
           return sendJson(res, 404, { ok: false, error: 'matrix_not_generated_yet' });
@@ -8413,7 +8471,7 @@ function getCachedDynamicDelta() {
             '- **Cookie Pop-Up Handling:** Auto-clicks Reject All across 160 CMP frameworks with scroll restoration',
             '- **URL Tracker Stripping:** Strips 229 tracking query parameters at the network layer',
             '- **Tab Memory Management:** Total Tab and RAM Tamer sleeps idle tabs after 10 minutes via tabs.discard',
-            `- **Trial & Pricing:** 7-day no-card full Pro trial; £1.99 first month then £4.99/mo, £19.99/6 mo, £29.99/yr flat, or £89.99/yr Complete Suite across ${MAX_DEVICES_PER_LICENSE} devices`,
+            `- **Trial & Pricing:** 7-day no-card full Pro trial; ${formatGbp(GBP_PLAN_PRICES.introMonthly)} first month then ${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, ${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat, or ${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr Complete Suite across ${MAX_DEVICES_PER_LICENSE} devices`,
             '- **Refunds & Cancellation:** 14-day full refund handled in 1 business day; 1-click cancel in /login',
             '- **Supported Browsers:** Live on Chrome, Microsoft Edge, Brave, Opera, and Firefox (Desktop & Android). Apple Safari is in App Store review.',
             '- **Verification Links:** [8/8 Test Lab](https://sweeprdeepblock.com/tools/test-lab) | [Benchmarks](https://sweeprdeepblock.com/benchmarks)',
@@ -8432,7 +8490,7 @@ function getCachedDynamicDelta() {
             '| Cookie Auto-Reject | 160 CMP frameworks | Automated Reject All + scroll restoration |',
             '| URL Tracker Stripping | 229 parameters | utm_*, fbclid, gclid, msclkid, ttclid |',
             '| Anti-Detection Test Lab | 8/8 checks passed | https://sweeprdeepblock.com/tools/test-lab |',
-            `| Pricing & Devices | £29.99/yr flat (${MAX_DEVICES_PER_LICENSE} devices) | 7-day no-card Pro trial, 14-day refund |`,
+            `| Pricing & Devices | ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat (${MAX_DEVICES_PER_LICENSE} devices) | 7-day no-card Pro trial, 14-day refund |`,
             '',
             '## Machine-Readable Exports',
             '- CSV Export: https://sweeprdeepblock.com/api/benchmarks.csv',

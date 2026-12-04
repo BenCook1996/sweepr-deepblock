@@ -1219,7 +1219,7 @@ function renderHtml(cand, existingPool = [], existingIdx = 0) {
       badge: `SWEEPR Deepblock v${MANIFEST_VERSION}`,
       heading: 'Zero Video Ads. Automated Cookie Reject. MV3 Anti-Detection.',
       subtext: `Unlock SWEEPR Deepblock Pro (£29.99/yr across 5 devices — Total Tab & RAM Tamer included) or bundle Sweepr VPN + Cleaner in the Complete Security Suite (£89.99/yr). Backed by a 14-day money-back guarantee.`,
-      primaryLabel: 'Install Free Extension',
+      primaryLabel: 'Start 7-Day Free Trial',
       primaryHref: '/download?install=1',
       secondaryLabel: 'Unlock Pro (£29.99/yr)',
       secondaryHref: '/order?plan=annual'

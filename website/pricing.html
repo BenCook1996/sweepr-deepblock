@@ -171,25 +171,11 @@
     <section id="plans">
       <div id="glueStatusCard" class="max-w-3xl mx-auto mb-6 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
         <div class="flex flex-wrap items-center justify-between gap-2">
-          <span id="glueVerifiedText" class="font-bold text-emerald-900">Verified Working as of Dec 2026 / Chrome v131</span>
+          <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
           <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">7-Day No-Card Trial</span>
         </div>
         <p class="mt-1 text-gray-700 leading-relaxed">I keep every plan flat with zero hidden price jumps. Test your browser in my <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> first.</p>
       </div>
-      <script>
-        (function(){
-          try {
-            var d = new Date();
-            var m = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-            var ua = navigator.userAgent || '';
-            var cm = ua.match(/Edg\/(\d+)/) || ua.match(/Firefox\/(\d+)/) || ua.match(/Chrom(?:e|ium)\/(\d+)/) || ua.match(/Version\/(\d+)/);
-            var bName = ua.indexOf('Firefox/') !== -1 ? 'Firefox' : ua.indexOf('Edg/') !== -1 ? 'Edge' : (ua.indexOf('Safari/') !== -1 && ua.indexOf('Chrom') === -1) ? 'Safari' : 'Chrome';
-            var bVer = cm ? cm[1] : '131';
-            var el = document.getElementById('glueVerifiedText');
-            if (el) el.textContent = 'Verified Working as of ' + m + ' / ' + bName + ' v' + bVer;
-          } catch (e) {}
-        })();
-      </script>
 
       <div class="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
         <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-200 mb-4">

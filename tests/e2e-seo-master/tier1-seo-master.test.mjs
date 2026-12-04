@@ -585,6 +585,8 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
         assert.equal(res.status, 200);
         assert.match(res.bodyText, /id=["']glueStatusCard["']/);
         assert.match(res.bodyText, /id=["']glueVerifiedText["']/);
+        // The verification date must be a real, static date, never rewritten from the visitor's own clock/browser.
+        assert.doesNotMatch(res.bodyText, /getElementById\(['"]glueVerifiedText['"]\)/, `${r} must not rewrite the verified date client-side`);
         assert.match(res.bodyText, /\/tools\/test-lab/);
       }
       for (const r of ['/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026', '/setup/google-chrome-manifest-v3', '/vs/total-adblock']) {
@@ -600,7 +602,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
       assertCleanCdpAudit(audit, 'T1-11 / demo');
 
       const glueText = await page.evaluate("document.getElementById('glueVerifiedText')?.textContent?.trim() || ''");
-      assert.match(glueText, /Verified Working as of .+\/\s*(?:Chrome|Firefox|Edge|Safari)\s+v\d+/i);
+      assert.match(glueText, /^Last verified \d{1,2} [A-Z][a-z]{2} \d{4} \(v\d+\.\d+\.\d+ release tests\)$/);
 
       const stepCheck = await page.evaluate(`(async () => {
         const btns = Array.from(document.querySelectorAll('.demo-step-btn'));

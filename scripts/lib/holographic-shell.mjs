@@ -697,7 +697,7 @@ export function renderCtaBanner({
   badge = `SWEEPR Deepblock v${PRODUCT_FACTS.version}`,
   heading = 'Block Ads, Cookie Pop-Ups & Trackers in Seconds',
   subtext = `${PRODUCT_FACTS.staticDnrRules} static Manifest V3 declarativeNetRequest rules, automated cookie banner rejection, URL tracker stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
-  primaryLabel = 'Install Free Extension',
+  primaryLabel = 'Start 7-Day Free Trial',
   primaryHref = '/download?install=1',
   secondaryLabel = 'Compare Pro Plans',
   secondaryHref = '/pricing'
