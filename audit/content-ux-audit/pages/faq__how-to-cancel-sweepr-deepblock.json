@@ -1,0 +1,452 @@
+{
+ "slug": "faq__how-to-cancel-sweepr-deepblock",
+ "url": "/faq/how-to-cancel-sweepr-deepblock",
+ "file": "website/faq/how-to-cancel-sweepr-deepblock.html",
+ "grade": "C",
+ "gradeRationale": "The first sentence answers the question and matches the canonical 1-click /login cancel, so the core is right. But it misnames the sign-in step (the portal uses a 6-digit email code, login.html:165-176), skips the three most common cancel traps (trial users, uninstall is not cancel, intro-month renewal), and ends a cancellation answer on a 7-button sales grid plus an \"Install Now\" sticky bar.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Correct, calm one-line answer wrapped in a sales template. Fix the sign-in detail, add the three traps, and replace upsells with a support ending.",
+ "aiTells": [
+  {
+   "id": "faq__how-to-cancel-sweepr-deepblock-AT1",
+   "location": "website/faq/how-to-cancel-sweepr-deepblock.html:137",
+   "element": "lede (answer sentence)",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Open /login, sign in with your checkout email, and click Cancel Auto-Renewal. Your renewal stops in one click.",
+   "draft": "Sign in at sweeprdeepblock.com/login with your checkout email and the 6-digit code I send you, then click 1-Click Cancel Auto-Renewal. You will not be charged again, and Pro keeps working until your paid time ends.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sign in at sweeprdeepblock.com/login with your checkout email and the 6-digit code I send you, then click 1-Click Cancel Auto-Renewal. You will not be charged again, and Pro keeps working until your paid time ends.",
+     "verdict": "approved",
+     "notes": "Pass: button label and 6-digit code verified (login.html:232, 176); paid time continues (login.html:360)."
+    }
+   ],
+   "final": "Sign in at sweeprdeepblock.com/login with your checkout email and the 6-digit code I send you, then click 1-Click Cancel Auto-Renewal. You will not be charged again, and Pro keeps working until your paid time ends.",
+   "iterationNote": "R1 approved after matching the portal's exact button label.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-to-cancel-sweepr-deepblock-AT2",
+   "location": "website/faq/how-to-cancel-sweepr-deepblock.html:142",
+   "element": "body paragraph 1",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "I never hide cancel buttons behind chat bots, phone calls, or pop-ups. Your current paid time stays active until the end of your term.",
+   "draft": "The portal then shows \"Auto-renew cancelled (active until term end)\". When your paid time ends, Pro tools and ad blocking pause. You can restart any time from the pricing page.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The portal then shows \"Auto-renew cancelled (active until term end)\". When your paid time ends, Pro tools and ad blocking pause. You can restart any time from the pricing page.",
+     "verdict": "rejected",
+     "notes": "C11 upsell in cancel copy: cut 'You can restart any time from the pricing page.' Status text verified (login.html:360). Write: 'The portal then shows \"Auto-renew cancelled (active until term end)\". When your paid time ends, Pro tools and ad blocking switch off.'",
+     "revised": "The portal then shows \"Auto-renew cancelled (active until term end)\". When your paid time ends, Pro tools and ad blocking switch off."
+    },
+    {
+     "round": 2,
+     "proposal": "The portal then shows \"Auto-renew cancelled (active until term end)\". When your paid time ends, Pro tools and ad blocking switch off.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "The portal then shows \"Auto-renew cancelled (active until term end)\". When your paid time ends, Pro tools and ad blocking switch off.",
+   "iterationNote": "R1 cut a restart upsell from cancel copy; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-to-cancel-sweepr-deepblock-AT3",
+   "location": "website/faq/how-to-cancel-sweepr-deepblock.html:143",
+   "element": "body paragraph 2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "If you bought within the last 14 days, email me at support@sweeprdeepblock.com for a full refund.",
+   "draft": "Bought in the last 14 days? Email support@sweeprdeepblock.com from your checkout email and I will refund you in full as well.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Bought in the last 14 days? Email support@sweeprdeepblock.com from your checkout email and I will refund you in full as well.",
+     "verdict": "approved",
+     "notes": "Pass: calm, true."
+    }
+   ],
+   "final": "Bought in the last 14 days? Email support@sweeprdeepblock.com from your checkout email and I will refund you in full as well.",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-to-cancel-sweepr-deepblock-AT4",
+   "location": "website/faq/how-to-cancel-sweepr-deepblock.html:141",
+   "element": "answer card h2",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Full Answer and Verified Details",
+   "draft": "Before you cancel: 3 quick checks",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Before you cancel: 3 quick checks",
+     "verdict": "rejected",
+     "notes": "C11: 'Before you cancel' reads as a retention gate on a cancel page. Write a neutral heading: '3 things to know about cancelling'.",
+     "revised": "3 things to know about cancelling"
+    },
+    {
+     "round": 2,
+     "proposal": "3 things to know about cancelling",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "3 things to know about cancelling",
+   "iterationNote": "R1 replaced a retention-style 'Before you cancel'; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-to-cancel-sweepr-deepblock-AT5",
+   "location": "website/faq/how-to-cancel-sweepr-deepblock.html:144-148",
+   "element": "h3 + Key Facts list",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Key Facts at a Glance: \"Log into /login and click Cancel once.\" \"Zero phone calls, chat queues, or tricks.\" \"Access stays active until your paid period ends.\"",
+   "draft": "Replace with: \"On the free trial? There is nothing to cancel. I never took a card, so you will not be billed.\" / \"Removing the extension does not stop billing. Cancel in the portal first.\" / \"On the £1.99 first month? Cancel before day 30 and you will never pay £4.99.\"",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Replace with: \"On the free trial? There is nothing to cancel. I never took a card, so you will not be billed.\" / \"Removing the extension does not stop billing. Cancel in the portal first.\" / \"On the £1.99 first month? Cancel before day 30 and you will never pay £4.99.\"",
+     "verdict": "approved",
+     "notes": "Pass: all three are true and calm (no card on trial; uninstall does not cancel; £1.99 then £4.99)."
+    }
+   ],
+   "final": "Replace with: \"On the free trial? There is nothing to cancel. I never took a card, so you will not be billed.\" / \"Removing the extension does not stop billing. Cancel in the portal first.\" / \"On the £1.99 first month? Cancel before day 30 and you will never pay £4.99.\"",
+   "iterationNote": "R1 approved: replaced repeated facts with three real edge cases.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-to-cancel-sweepr-deepblock-AT6",
+   "location": "website/faq/how-to-cancel-sweepr-deepblock.html:153-154",
+   "element": "next-step section h2 + intro",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Try or Compare Sweepr DeepBlock Next / Start a 7-day no-card trial, check live test scores, or compare flat annual plans.",
+   "draft": "Still stuck? / Email support@sweeprdeepblock.com and I will cancel it for you. I read every message myself.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Still stuck? / Email support@sweeprdeepblock.com and I will cancel it for you. I read every message myself.",
+     "verdict": "approved",
+     "notes": "Pass: calm, human fallback, matches canon (human support only)."
+    }
+   ],
+   "final": "Still stuck? / Email support@sweeprdeepblock.com and I will cancel it for you. I read every message myself.",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-to-cancel-sweepr-deepblock-AT7",
+   "location": "website/faq/how-to-cancel-sweepr-deepblock.html:156",
+   "element": "primary CTA in next-step block",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Start 7-Day Free Trial",
+   "draft": "Open the Customer Portal",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Open the Customer Portal",
+     "verdict": "approved",
+     "notes": "Pass: CTA fits the task."
+    }
+   ],
+   "final": "Open the Customer Portal",
+   "iterationNote": "R1 approved: removed a trial upsell from cancel help.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-to-cancel-sweepr-deepblock-AT8",
+   "location": "website/faq/how-to-cancel-sweepr-deepblock.html:197-200",
+   "element": "mobile sticky bar",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Sweepr DeepBlock / 14-Day Money-Back Guarantee / Install Now",
+   "draft": "Cancel in 1 click / Open portal (link to /login)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Cancel in 1 click / Open portal (link to /login)",
+     "verdict": "approved",
+     "notes": "Pass: sticky bar now serves the page's task."
+    }
+   ],
+   "final": "Cancel in 1 click / Open portal (link to /login)",
+   "iterationNote": "R1 approved: removed 'Install Now' from a cancel page.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Annotated screenshot of the /login portal showing the \"1-Click Cancel Auto-Renewal\" button (login.html:232) and the \"AUTO-RENEW CANCELLED (ACTIVE UNTIL TERM END)\" badge (login.html:360), placed directly under the lede.",
+  "Link the existing 30-second clip /videos/total-adblock-cancel-comparison under the screenshot as \"Watch me cancel in 1 click\"."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:137-143 says nothing about trial users (no card, nothing to cancel), that uninstalling does not stop billing, the email fallback offered at website/refund.html:211, or the £1.99 intro month renewing at £4.99 unless cancelled before day 30 (website/refund.html:219)",
+   "fix": "Add the 3-bullet 'Before you cancel' list drafted in AT5 and the email fallback in the closing block."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:137 'sign in with your checkout email, and click Cancel Auto-Renewal' but the portal asks for a 6-digit emailed code (website/login.html:176) and the button reads '1-Click Cancel Auto-Renewal' (website/login.html:367)",
+   "fix": "Use the exact button label and name the code step (AT1 draft)."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:144-148 'Key Facts at a Glance' bullets restate website/faq/how-to-cancel-sweepr-deepblock.html:137-143; JSON-LD at website/faq/how-to-cancel-sweepr-deepblock.html:52 repeats the whole answer a third time",
+   "fix": "Delete the h3 and ul at website/faq/how-to-cancel-sweepr-deepblock.html:144-148. Keep the answer once in visible copy (JSON-LD may mirror it)."
+  },
+  {
+   "principle": "Practice Progressive Disclosure",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+   "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:153 'Try or Compare Sweepr DeepBlock Next', website/faq/how-to-cancel-sweepr-deepblock.html:156 'Start 7-Day Free Trial', mobile sticky bar website/faq/how-to-cancel-sweepr-deepblock.html:197-200 '14-Day Money-Back Guarantee' + 'Install Now', drawer badge website/faq/how-to-cancel-sweepr-deepblock.html:119 'Save 50%'",
+   "fix": "On billing and support answers the tone must be calm and done-for-you. Swap the sales block for a support block (portal, refund policy, email) and hide the sticky install bar (see actions)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+   "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/faq__how-to-cancel-sweepr-deepblock.json tapSamples ['FAQ 23x48'] at all 3 viewports (breadcrumb link website/faq/how-to-cancel-sweepr-deepblock.html:130) is under the WCAG 2.2 24px minimum width",
+   "fix": "nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; min-width:24px; min-height:24px; padding:0 4px; }"
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:141 h2 'Full Answer and Verified Details' is identical on all 12 answer pages and nothing on the page is shown being verified",
+   "fix": "Use an h2 that names what the section answers (drafts in aiTells)."
+  },
+  {
+   "law": "Peak-End Rule",
+   "status": "Fail",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:152-162 the page ends on a sales grid; mobile ends on fixed 'Install Now' bar website/faq/how-to-cancel-sweepr-deepblock.html:199",
+   "fix": "End support pages on the support action (portal link, refund policy, email) and nothing else."
+  },
+  {
+   "law": "Error Prevention",
+   "status": "Fail",
+   "evidence": "No warning anywhere on website/faq/how-to-cancel-sweepr-deepblock.html that removing the extension leaves the subscription running",
+   "fix": "Add the bullet 'Removing the extension does not stop billing. Cancel in the portal first.' and mirror it on /uninstall."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "server.js:6850-6856 swallows any Stripe error (catch {}) then still sets cancelAtPeriodEnd and returns ok:true at server.js:6874, so the portal can show 'Auto-Renewal Cancelled' when Stripe was never updated; the FAQ promises the renewal 'stops in one click'",
+   "fix": "In server.js only return ok:true after Stripe confirms cancel_at_period_end=true; on failure return 502 and show 'Cancel did not go through. Email support@sweeprdeepblock.com and I will do it by hand.' Send a cancel confirmation email either way."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "One paragraph line exceeds 90 characters despite max-w-prose",
+   "evidence": "render/faq__how-to-cancel-sweepr-deepblock.json desktop maxLineCh and longLinesOver90ch",
+   "fix": "main p.max-w-prose, main ul.max-w-prose { max-width: 34rem; } (about 70 characters at 16px)"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+   "evidence": "render/faq__how-to-cancel-sweepr-deepblock.json mobile tapUnder24=1, tapSamples ['FAQ 23x48']",
+   "fix": "nav[aria-label=\"Breadcrumb\"] a { padding: 0 4px; min-width: 24px; display:inline-flex; align-items:center; }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Fixed 'Install Now' bar covers the bottom of a support page and pushes a sales message at a cancelling customer",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:194-202; render mobile aboveFoldCtas includes 'Install Now'",
+   "fix": "body.support-intent .fixed.bottom-0.md\\:hidden { display:none; } and add class support-intent to <body> on cancel, refund and devices answers."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Intro-month renewal not explained where people go to cancel",
+   "evidence": "website/refund.html:219 '£1.99 ... then renewal is £4.99/mo ... unless cancelled before day 30'; absent from website/faq/how-to-cancel-sweepr-deepblock.html",
+   "fix": "Add bullet: 'On the £1.99 first month? Cancel before day 30 and you will never pay £4.99.'"
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Cancel answer ends in upsell and install prompts instead of confirming the user is safe",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:152-162, website/faq/how-to-cancel-sweepr-deepblock.html:199",
+   "fix": "Closing block: h2 'Still stuck?', primary 'Open the Customer Portal' (/login), text links 'Refund Policy' (/refund) and 'Email me' (/support)."
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Possible silent cancel failure (Stripe error swallowed) would turn a 1-click promise into a surprise renewal and a chargeback",
+   "evidence": "server.js:6850-6856, server.js:6874",
+   "fix": "See Visibility of System Status fix; add a confirmation email with the end date."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "FAQPage JSON-LD re-added on a held page although the tech SEO log records FAQPage schema as removed site-wide; Google only shows FAQ rich results for a small set of authoritative government and health sites, so it earns nothing here",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:52 \"@type\":\"FAQPage\"; registry CL-tech-seo-log",
+   "fix": "Remove the FAQPage node and keep only BreadcrumbList (log as registry conflict CL-tech-seo-log)."
+  },
+  {
+   "issue": "Thin page: about 95 to 140 words of unique answer inside a shared 7-button template; competes with an existing indexed page on the same intent",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:137-148; harness word count of main prose under 140",
+   "fix": "Before the Prune-Before-Launch Gate clears, either add the missing detail listed in contentIssues or fold the answer into the stronger existing page (see registryConflicts). Do not add to sitemap before the gate."
+  },
+  {
+   "issue": "Date pill uses US order on an en-GB page and differs from the site's 'Last verified 4 Dec 2026' card",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:134 'Last Updated: Dec 3, 2026'",
+   "fix": "'Last checked 3 Dec 2026 by Benjamin Cook'"
+  },
+  {
+   "issue": "Meta description uses odd claims ('no quizzes') and raw path '(/login)'",
+   "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:15",
+   "fix": "'Cancel Sweepr DeepBlock in 1 click at sweeprdeepblock.com/login. Pro keeps working until your paid time ends. Trial users have nothing to cancel.'"
+  }
+ ],
+ "deleteList": [
+  "website/faq/how-to-cancel-sweepr-deepblock.html:157-162 six secondary buttons (Test Lab, Benchmarks, vs Total Adblock, RAM Calculator, vs uBOL, Compare Pro Plans): none help someone cancelling.",
+  "website/faq/how-to-cancel-sweepr-deepblock.html:144-148 'Key Facts at a Glance' list: repeats the lede.",
+  "website/faq/how-to-cancel-sweepr-deepblock.html:194-202 mobile sticky install bar on this page only.",
+  "website/faq/how-to-cancel-sweepr-deepblock.html:119 'Save 50%' badge in the mobile drawer on this page: a discount nudge to a cancelling customer."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-tech-seo-log",
+   "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/how-to-cancel-sweepr-deepblock.html:52, keep BreadcrumbList",
+   "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result.",
+   "tribunalId": "TR-23",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove the FAQPage node from all 13 held FAQ pages; keep BreadcrumbList and the visible Q&A text. Do not apply this sweep to the 1337x winner (needs its own ruling). Verify: grep -c FAQPage website/faq/*.html returns 0 and Rich Results Test is clean."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Replace the generic nextStepHeading block (website/faq/how-to-cancel-sweepr-deepblock.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+   "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches.",
+   "tribunalId": "TR-20",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Each answer shows 1 primary and 1 secondary button, set from a per-page config (not hand-coded 12 times). The other existing links stay as plain-text internal links, keeping data-sweepr-related. Keep id=nextStepHeading. Verify by crawl diff that internal links from each FAQ to /pricing, /download and /benchmarks are not lost. Ship before the gate."
+  },
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Swap the 'Start 7-Day Free Trial' primary CTA at website/faq/how-to-cancel-sweepr-deepblock.html:156 for a support action on this billing/support page",
+   "why": "Sales CTA on a cancel/refund/billing answer is the wrong tone at the Retention stage.",
+   "tribunalId": "TR-18",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Only on /faq/how-to-cancel-sweepr-deepblock and /faq/14-day-refund-policy, make the primary CTA 'Email me' (support@sweeprdeepblock.com) or the Customer Portal (/login); the trial CTA may stay as a secondary text link. Keep the trial primary on /faq/how-many-devices-one-license (pre-purchase intent). On the /faq hub, add Email me and Customer Portal, and keep Test Lab and Benchmarks as text links so cta_click (nav.js:533) still fires. Ship before the gate."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "Hide #mobileStickyDownloadBtn (/download?install=1, website/faq/how-to-cancel-sweepr-deepblock.html:199) on this page via a body class, or swap it for a /login link",
+   "why": "Install prompt on a support-intent page; the param stays intact on every other page.",
+   "tribunalId": "TR-27",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Hide #mobileStickyDownloadBtn with a body class only on /faq/how-to-cancel-sweepr-deepblock and /faq/14-day-refund-policy; keep it on how-many-devices. Do not edit the shared sticky template. The Firefox CTA may become /download?install=1&store=firefox (exact names). Ship with or after TR-12."
+  },
+  {
+   "registryId": "CL-P2",
+   "proposedChange": "Rewrite meta description at website/faq/how-to-cancel-sweepr-deepblock.html:15",
+   "why": "Remove '(/login)' raw path and 'no quizzes'; add trial-user clarification.",
+   "tribunalId": "TR-21",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve the meta fixes for browsing-history, YouTube (mid-roll) and cancel. h1/title edits must keep question phrasing and the core terms ('229 URL tracker', 'auto-reject cookie pop-ups'). Each new og:image must be unique per page with a versioned filename. The Tab & RAM Tamer rename follows TR-65's one-sweep rule. Drop 'without losing form text' unless a test shows discarded tabs keep form input. All before the gate."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Stop reporting a cancel as done when Stripe failed",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "server.js:6850-6856: capture the Stripe response; if it throws or cancel_at_period_end is not true, return sendJson(res,502,{ok:false,error:'stripe_cancel_failed'}) and have login.html show 'Cancel did not go through. Email support@sweeprdeepblock.com and I will do it by hand.' Email a confirmation with the end date on success."
+  },
+  {
+   "priority": "P0",
+   "title": "Correct the sign-in step and add the 3 cancel traps",
+   "files": [
+    "website/faq/how-to-cancel-sweepr-deepblock.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Replace lede, paragraphs and Key Facts with drafts AT1-AT5 (6-digit code, exact button label, trial users, uninstall is not cancel, intro month)."
+  },
+  {
+   "priority": "P1",
+   "title": "Replace sales ending with a support ending",
+   "files": [
+    "website/faq/how-to-cancel-sweepr-deepblock.html"
+   ],
+   "pillar": "D",
+   "principle": "Peak-End Rule",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Next-step block: h2 'Still stuck?', p 'Email support@sweeprdeepblock.com and I will cancel it for you. I read every message myself.', primary button 'Open the Customer Portal' -> /login, text links Refund Policy and Support. Hide the sticky install bar via body.support-intent. Tribunal: CL-P1-3, CL-2026-12-04, CRM-install-param."
+  },
+  {
+   "priority": "P2",
+   "title": "Remove FAQPage JSON-LD",
+   "files": [
+    "website/faq/how-to-cancel-sweepr-deepblock.html"
+   ],
+   "pillar": "E",
+   "principle": "Occam's Razor",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Delete the FAQPage object from the @graph at website/faq/how-to-cancel-sweepr-deepblock.html:52; keep BreadcrumbList. Tribunal: CL-tech-seo-log."
+  },
+  {
+   "priority": "P2",
+   "title": "Delete the Key Facts list and fix the breadcrumb tap target",
+   "files": [
+    "website/faq/how-to-cancel-sweepr-deepblock.html",
+    "website/style.css"
+   ],
+   "pillar": "B",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Remove website/faq/how-to-cancel-sweepr-deepblock.html:144-148. Add to style.css: nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; align-items:center; min-width:24px; min-height:24px; padding:0 4px; }"
+  },
+  {
+   "priority": "P2",
+   "title": "Cap prose width and fix date format",
+   "files": [
+    "website/faq/how-to-cancel-sweepr-deepblock.html",
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "style.css: main p.max-w-prose { max-width: 34rem; }. Pill at website/faq/how-to-cancel-sweepr-deepblock.html:134: 'Last checked 3 Dec 2026 by Benjamin Cook'."
+  }
+ ]
+}

@@ -1,0 +1,699 @@
+{
+ "slug": "pricing",
+ "url": "/pricing",
+ "file": "website/pricing.html",
+ "grade": "D",
+ "gradeRationale": "Prices match the canonical facts, but the page never says that ad blocking pauses on day 8, anchors against an unnamed 'Typical Competitor' at £19 then £99, labels annual 'Most Popular' with no data, and misstates 100 OTA rules as '100 live daily updates'. The monthly card promises a £1.99 first month that /order does not charge by default (order.html:1050, 1528). Trust-eroding framing on the highest-intent page is D territory.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Clean three-card layout with honest renewal maths, let down by a hidden day-8 gate, unverifiable anchors and social proof, and a monthly promise the checkout breaks.",
+ "aiTells": [
+  {
+   "id": "pricing-AT1",
+   "location": "website/pricing.html:186",
+   "element": "h1",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Simple Pricing With Zero Renewal Shock",
+   "draft": "Simple Pricing With Zero Renewal Shock (keep, registry SEO-pricing; add a plain subhead: 'Pay £29.99 a year. Next year you pay £29.99 again.')",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Simple Pricing With Zero Renewal Shock (keep, registry SEO-pricing; add a plain subhead: 'Pay £29.99 a year. Next year you pay £29.99 again.')",
+     "verdict": "approved",
+     "notes": "Approved with critic edit: R1 kept the protected h1 (SEO-pricing) and cut the proposed extra subhead: pricing.html:188 already holds the A/B subheadline (CRM-ab-paywall), so the renewal point goes in the intro (pricing-AT2)."
+    }
+   ],
+   "final": "Simple Pricing With Zero Renewal Shock",
+   "iterationNote": "R1 kept the protected h1 (SEO-pricing) and cut the proposed extra subhead: pricing.html:188 already holds the A/B subheadline (CRM-ab-paywall), so the renewal point goes in the intro (pricing-AT2).",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT2",
+   "location": "website/pricing.html:192",
+   "element": "intro paragraph",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Start with a 7-day free trial with no credit card needed. Pick a flat plan below when you are ready. I keep your renewal price the same every year.",
+   "draft": "Try every Pro tool free for 7 days. No card. On day 8 blocking pauses until you add a key. Whatever you pay today is what you pay at renewal.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try every Pro tool free for 7 days. No card. On day 8 blocking pauses until you add a key. Whatever you pay today is what you pay at renewal.",
+     "verdict": "rejected",
+     "notes": "C6 false claim: \"Whatever you pay today is what you pay at renewal\" is untrue for Monthly (£1.99 month 1, then £4.99; pricing.html:495). State it per plan: \"Yearly and 6-month plans renew at the same price. Monthly is £1.99 for month 1, then £4.99.\" Keep \"Try every Pro tool free for 7 days. No card.\" Day-8 line is accurate (background.js gates ad rulesets on proActive): keep.",
+     "revised": "Try every Pro tool free for 7 days. No card. On day 8 blocking pauses until you add a key. Yearly and 6-month plans renew at the same price. Monthly is £1.99 for month 1, then £4.99."
+    },
+    {
+     "round": 2,
+     "proposal": "Try every Pro tool free for 7 days. No card. On day 8 blocking pauses until you add a key. Yearly and 6-month plans renew at the same price. Monthly is £1.99 for month 1, then £4.99.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the false \"same price at renewal\" claim for Monthly; R2 approved per-plan renewal facts."
+    }
+   ],
+   "final": "Try every Pro tool free for 7 days. No card. On day 8 blocking pauses until you add a key. Yearly and 6-month plans renew at the same price. Monthly is £1.99 for month 1, then £4.99.",
+   "iterationNote": "R1 caught the false \"same price at renewal\" claim for Monthly; R2 approved per-plan renewal facts.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT3",
+   "location": "website/pricing.html:205",
+   "element": "annual card ribbon",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Most Popular · Best Value",
+   "draft": "Cheapest per month",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Cheapest per month",
+     "verdict": "rejected",
+     "notes": "C2/C3: \"Cheapest per month\" invites confusion with the £1.99 first month. Show the maths instead: \"£2.50 a month, paid yearly\" (29.99 / 12). Good that \"Most Popular\" is gone (no data backs it). Must fit the whitespace-nowrap ribbon at pricing.html:205.",
+     "revised": "£2.50 a month, paid yearly"
+    },
+    {
+     "round": 2,
+     "proposal": "£2.50 a month, paid yearly",
+     "verdict": "approved",
+     "notes": "Approved. R1 replaced the ambiguous \"Cheapest per month\" with the maths; R2 approved (fits the nowrap ribbon)."
+    }
+   ],
+   "final": "£2.50 a month, paid yearly",
+   "iterationNote": "R1 replaced the ambiguous \"Cheapest per month\" with the maths; R2 approved (fits the nowrap ribbon).",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT4",
+   "location": "website/pricing.html:220",
+   "element": "annual card body",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Pay £29.99 once per year. It renews flat at £29.99 next year with zero hikes.",
+   "draft": "£29.99 today. £29.99 again in 12 months. Covers 5 browsers.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "£29.99 today. £29.99 again in 12 months. Covers 5 browsers.",
+     "verdict": "rejected",
+     "notes": "C6: canonical is 5 devices, not \"5 browsers\"; fix to \"Covers 5 devices.\" Rest is good.",
+     "revised": "£29.99 today. £29.99 again in 12 months. Covers 5 devices."
+    },
+    {
+     "round": 2,
+     "proposal": "£29.99 today. £29.99 again in 12 months. Covers 5 devices.",
+     "verdict": "approved",
+     "notes": "Approved. R1 fixed \"5 browsers\" to the canonical 5 devices; R2 approved."
+    }
+   ],
+   "final": "£29.99 today. £29.99 again in 12 months. Covers 5 devices.",
+   "iterationNote": "R1 fixed \"5 browsers\" to the canonical 5 devices; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT5",
+   "location": "website/pricing.html:252",
+   "element": "6-month CTA",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Choose Semi-Annual Plan",
+   "draft": "Choose 6-month plan",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Choose 6-month plan",
+     "verdict": "approved",
+     "notes": "Approved with critic edit: R1 replaced \"Semi-Annual\" jargon and matched sibling title case (\"Choose Annual Plan\", \"Choose Monthly Plan\"); also change the JS copy at pricing.html:561."
+    }
+   ],
+   "final": "Choose 6-Month Plan",
+   "iterationNote": "R1 replaced \"Semi-Annual\" jargon and matched sibling title case (\"Choose Annual Plan\", \"Choose Monthly Plan\"); also change the JS copy at pricing.html:561.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT6",
+   "location": "website/pricing.html:360",
+   "element": "Pro section intro",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Every install gives you a 7-day free trial with no card needed. After 7 days, pick a Pro plan to keep all filters active.",
+   "draft": "After 7 days, ads, cookie banners and trackers come back until you add a key.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "After 7 days, ads, cookie banners and trackers come back until you add a key.",
+     "verdict": "approved",
+     "notes": "R1 approved: states the day-8 consequence plainly; verified ad and tracker rulesets switch off without proActive (background.js:446-482)."
+    }
+   ],
+   "final": "After 7 days, ads, cookie banners and trackers come back until you add a key.",
+   "iterationNote": "R1 approved: states the day-8 consequence plainly; verified ad and tracker rulesets switch off without proActive (background.js:446-482).",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT7",
+   "location": "website/pricing.html:365-367",
+   "element": "card 'Fast Ad Rules'",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Fast Ad Rules. Sweepr DeepBlock runs 36,019 fast local rules and 100 live updates.",
+   "draft": "Rules that run before the page loads. 36,019 rules ship inside the extension, and I can push 100 more fixes without a store update.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Rules that run before the page loads. 36,019 rules ship inside the extension, and I can push 100 more fixes without a store update.",
+     "verdict": "rejected",
+     "notes": "Unclear mapping: say which part replaces the h3 (\"Fast Ad Rules\", pricing.html:365) and which the p. C6: \"run before the page loads\" is not how DNR works; each request is checked before it is sent. C10: the draft drops the \"8 out of 8 checks in my live test lab\" link, the only proof on the card; keep it. Direction: h3 \"36,019 rules inside the extension\"; p \"Your browser checks every request against them before it is sent. I can push 100 more fixes without a store update. It passes 8 of 8 checks in my <a>test lab</a>.\"",
+     "revised": "h3: 36,019 rules inside the extension / p: Your browser checks every request against them before it is sent. I can push 100 more fixes without a store update. It passes 8 of 8 checks in my <a href=\"/tools/test-lab\">test lab</a>."
+    },
+    {
+     "round": 2,
+     "proposal": "h3: 36,019 rules inside the extension / p: Your browser checks every request against them before it is sent. I can push 100 more fixes without a store update. It passes 8 of 8 checks in my <a href=\"/tools/test-lab\">test lab</a>.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the wrong DNR mechanism, unclear h3/p split and the dropped test-lab proof link; R2 approved."
+    }
+   ],
+   "final": "h3: 36,019 rules inside the extension / p: Your browser checks every request against them before it is sent. I can push 100 more fixes without a store update. It passes 8 of 8 checks in my <a href=\"/tools/test-lab\">test lab</a>.",
+   "iterationNote": "R1 caught the wrong DNR mechanism, unclear h3/p split and the dropped test-lab proof link; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT8",
+   "location": "website/pricing.html:499",
+   "element": "FAQ uBO answer",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Pro adds 100 live daily updates, cookie pop-up clicking, Tab RAM Tamer, and direct email support from me.",
+   "draft": "uBlock Origin Lite is free and good. Pay for Sweepr DeepBlock if you want cookie banners clicked away, idle tabs put to sleep, fixes pushed without a store update, and email support from me.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "uBlock Origin Lite is free and good. Pay for Sweepr DeepBlock if you want cookie banners clicked away, idle tabs put to sleep, fixes pushed without a store update, and email support from me.",
+     "verdict": "approved",
+     "notes": "R1 approved: honest POV on uBlock Origin Lite plus four DeepBlock-only differences; keep the trailing \"Read my honest comparison\" link (/vs/ublock-origin-lite) and update any FAQPage JSON-LD to match."
+    }
+   ],
+   "final": "uBlock Origin Lite is free and good. Pay for Sweepr DeepBlock if you want cookie banners clicked away, idle tabs put to sleep, fixes pushed without a store update, and email support from me.",
+   "iterationNote": "R1 approved: honest POV on uBlock Origin Lite plus four DeepBlock-only differences; keep the trailing \"Read my honest comparison\" link (/vs/ublock-origin-lite) and update any FAQPage JSON-LD to match.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT9",
+   "location": "website/pricing.html:414",
+   "element": "renewal section intro",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Some blockers charge £19 in Year 1 and jump to £99 in Year 2. I keep your renewal rate flat.",
+   "draft": "Many paid blockers sell year one cheap and renew higher. Check any rival's renewal price in their checkout terms. Mine renews at the price you paid.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Many paid blockers sell year one cheap and renew higher. Check any rival's renewal price in their checkout terms. Mine renews at the price you paid.",
+     "verdict": "rejected",
+     "notes": "C6: \"Mine renews at the price you paid\" is false for Monthly. C2: \"Many paid blockers sell year one cheap\" is an unsourced generalisation any rival can write. Use the DeepBlock numbers: \"My yearly plan is £29.99 in year 1 and £29.99 in year 2. Monthly is £1.99 for month 1, then £4.99.\" Drop the \"check any rival\" line unless the row in pricing-AT10 cites a real product.",
+     "revised": "My yearly plan is £29.99 in year 1 and £29.99 in year 2. Monthly is £1.99 for month 1, then £4.99."
+    },
+    {
+     "round": 2,
+     "proposal": "My yearly plan is £29.99 in year 1 and £29.99 in year 2. Monthly is £1.99 for month 1, then £4.99.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught a false renewal claim and an unsourced rival generalisation; R2 approved concrete DeepBlock numbers."
+    }
+   ],
+   "final": "My yearly plan is £29.99 in year 1 and £29.99 in year 2. Monthly is £1.99 for month 1, then £4.99.",
+   "iterationNote": "R1 caught a false renewal claim and an unsourced rival generalisation; R2 approved concrete DeepBlock numbers.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT10",
+   "location": "website/pricing.html:449-453",
+   "element": "comparison row label",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Typical Competitor £19.00 / £99.00 / £99.00 / £217.00",
+   "draft": "Name the product and link its public renewal price with the date checked, or delete the row.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Name the product and link its public renewal price with the date checked, or delete the row.",
+     "verdict": "approved",
+     "notes": "R1 approved as a structural fix: no copy can stand on an unnamed \"Typical Competitor\"; cite a named product with date checked or delete the row."
+    }
+   ],
+   "final": "Name the product and link its public renewal price with the date checked, or delete the row.",
+   "iterationNote": "R1 approved as a structural fix: no copy can stand on an unnamed \"Typical Competitor\"; cite a named product with date checked or delete the row.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT11",
+   "location": "website/pricing.html:476",
+   "element": "payment trust copy",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Pay safely with Visa, Mastercard, Apple Pay, Google Pay, or PayPal. Every plan has a 14-day refund promise.",
+   "draft": "Stripe handles your card. I never see the number. Ask within 14 days and I refund you in full.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Stripe handles your card. I never see the number. Ask within 14 days and I refund you in full.",
+     "verdict": "rejected",
+     "notes": "C6/C7: the original lists accepted methods (Visa, Mastercard, Apple Pay, Google Pay, PayPal), which is what people check at this friction point; the draft drops it. \"Stripe handles your card\" is incomplete: PayPal is a separate path (order.html:547). Direction: \"Pay by card, Apple Pay, Google Pay or PayPal. Stripe or PayPal takes the payment, so I never see your card number. Full refund if you ask within 14 days.\"",
+     "revised": "Pay by card, Apple Pay, Google Pay or PayPal. Stripe or PayPal takes the payment, so I never see your card number. Full refund if you ask within 14 days."
+    },
+    {
+     "round": 2,
+     "proposal": "Pay by card, Apple Pay, Google Pay or PayPal. Stripe or PayPal takes the payment, so I never see your card number. Full refund if you ask within 14 days.",
+     "verdict": "approved",
+     "notes": "Approved. R1 restored the accepted payment methods and corrected the Stripe-only claim (PayPal path); R2 approved."
+    }
+   ],
+   "final": "Pay by card, Apple Pay, Google Pay or PayPal. Stripe or PayPal takes the payment, so I never see your card number. Full refund if you ask within 14 days.",
+   "iterationNote": "R1 restored the accepted payment methods and corrected the Stripe-only claim (PayPal path); R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT12",
+   "location": "website/pricing.html:177",
+   "element": "glue card",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "I keep every plan flat with zero hidden price jumps. Test your browser in my 8-point adblock test lab first.",
+   "draft": "No hidden price jumps. Not sure yet? Test your current blocker in my 8-point lab first.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "No hidden price jumps. Not sure yet? Test your current blocker in my 8-point lab first.",
+     "verdict": "rejected",
+     "notes": "C2: \"No hidden price jumps\" fails the swap test, and Monthly does jump (£1.99 to £4.99), just not hidden. C10: \"Not sure yet?\" is filler. Direction: \"Yearly renews at £29.99, not more. Test your current blocker in my 8-point lab first.\" (keep the /tools/test-lab link).",
+     "revised": "Yearly renews at £29.99, not more. Test your current blocker in my <a href=\"/tools/test-lab\">8-point lab</a> first."
+    },
+    {
+     "round": 2,
+     "proposal": "Yearly renews at £29.99, not more. Test your current blocker in my <a href=\"/tools/test-lab\">8-point lab</a> first.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the swap-test \"no hidden price jumps\" and filler question; R2 approved a falsifiable renewal line with the lab link."
+    }
+   ],
+   "final": "Yearly renews at £29.99, not more. Test your current blocker in my <a href=\"/tools/test-lab\">8-point lab</a> first.",
+   "iterationNote": "R1 caught the swap-test \"no hidden price jumps\" and filler question; R2 approved a falsifiable renewal line with the lab link.",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT13",
+   "location": "website/pricing.html:290",
+   "element": "suite h2",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Sweepr Complete Security Suite (Annual Bundle)",
+   "draft": "Need a VPN too? Get all three for £89.99 a year",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Need a VPN too? Get all three for £89.99 a year",
+     "verdict": "rejected",
+     "notes": "C7/C8: \"all three\" is unexplained; the reader only sees \"VPN\" in the h2. Name the bundle first: \"Complete Suite: Pro, Sweepr VPN and Sweepr Cleaner for £89.99 a year\". Keep \"Complete Suite\" naming consistent with home-AT15.",
+     "revised": "Complete Suite: Pro, Sweepr VPN and Sweepr Cleaner for £89.99 a year"
+    },
+    {
+     "round": 2,
+     "proposal": "Complete Suite: Pro, Sweepr VPN and Sweepr Cleaner for £89.99 a year",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the unexplained \"all three\"; R2 approved the named bundle (63 chars)."
+    }
+   ],
+   "final": "Complete Suite: Pro, Sweepr VPN and Sweepr Cleaner for £89.99 a year",
+   "iterationNote": "R1 caught the unexplained \"all three\"; R2 approved the named bundle (63 chars).",
+   "status": "final"
+  },
+  {
+   "id": "pricing-AT14",
+   "location": "website/pricing.html:358",
+   "element": "section h2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "What Every Pro License Unlocks",
+   "draft": "What stops on day 8 without a key",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What stops on day 8 without a key",
+     "verdict": "rejected",
+     "notes": "C10: repeats pricing-AT6, the intro directly under it (\"After 7 days, ads, cookie banners and trackers come back\"). C11: a negative h2 over a feature list reads like a threat on a buying page. Direction: \"What your key keeps switched on\".",
+     "revised": "What your key keeps switched on"
+    },
+    {
+     "round": 2,
+     "proposal": "What your key keeps switched on",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the h2 repeating the intro and a threatening tone on a buying page; R2 approved."
+    }
+   ],
+   "final": "What your key keeps switched on",
+   "iterationNote": "R1 caught the h2 repeating the intro and a threatening tone on a buying page; R2 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Add a 'Day 8 without a key' screenshot of the real popup ('Trial Expired' state, extension/popup.js:414-529) beside the comparison table so the gate is visible, not implied.",
+  "Replace 'Typical Competitor' with a named, dated, linked renewal price (e.g. a screenshot of a rival's public checkout terms, stored under /store-assets with date).",
+  "Show a sample Stripe receipt and the /login cancel button screenshot under '14-Day Money-Back Promise' as proof of 1-click cancel."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "No statement that blocking stops on day 8 anywhere on pricing.html; comparison column says 'Included for 7 Days' (321-336) without saying what happens after",
+   "fix": "Add a third table column 'Day 8 without a key' with 'Paused' in every row, plus AT2 copy."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "Plans start below glue card, badge, h1, SVO sentence, intro, date line and 3 jump links (172-199); mobile fold shows no price (screenshots/pricing.mobile.fold.jpg)",
+   "fix": "Delete the SVO paragraph (189) and jump links (195-199) so the cards rise into the first screen."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "'Save 33%' appears twice on one card (232 and 237); 'Save 50%' twice (205/210); duplicate 'Last updated 3 Dec' vs 'Last verified 4 Dec' (174, 194)",
+   "fix": "One savings badge per card; one date."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "'Renewal Shock', 'OTA Rules', 'Scroll Unlock', 'Semi-Annual'",
+   "fix": "Use 'price jump at renewal', 'fixes I push without a store update', '6-month'."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Card names 'Fast Ad Rules', 'Tab & RAM Saver' (365, 377) do not match feature names elsewhere ('Total Tab & RAM Tamer')",
+   "fix": "Use one name: Tab & RAM Tamer."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "'Most Popular · Best Value' (205) has no sales data; 'Typical Competitor' (449) is unnamed; Suite strikethrough £164.97 (296) has no breakdown",
+   "fix": "Use AT3 and AT10; show VPN and Cleaner standalone prices or drop the strikethrough."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "5 options (trial, monthly, 6-month, annual, suite) plus a 3-year table with 3 rows",
+   "fix": "Drop the 6-month plan from the main grid into a 'Prefer 6 months?' link under the cards, keep 2 Pro cards + trial, keep suite as a slim row below."
+  },
+  {
+   "law": "Law of Similarity",
+   "status": "Needs Work",
+   "evidence": "Top 'Save 33%' ribbon and inline 'Save 33%' pill are identical tags; 'Cancel Anytime' tag looks like a savings tag (264)",
+   "fix": "One tag style for savings only."
+  },
+  {
+   "law": "Hick's Law",
+   "status": "Needs Work",
+   "evidence": "3 jump links + 4 CTAs per screen",
+   "fix": "Remove jump links."
+  },
+  {
+   "law": "Working Memory",
+   "status": "Needs Work",
+   "evidence": "Table 'Get Started' CTA always says 'Choose Annual Plan' (347); selectComparePlan() (548) is never called",
+   "fix": "Either wire plan-card clicks to selectComparePlan or remove the dead function."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/pricing.json desktop.tapUnder24=11 ('Jump to Plans 83x16')",
+   "fix": "Delete jump links; add min-h-[44px] to inline links at 418-419."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Needs Work",
+   "evidence": "No refund/cancel/Stripe line inside the plan cards; trust content sits 2 screens lower (473-483)",
+   "fix": "Add one line under each card button: '14-day refund. Cancel in 1 click at /login.'"
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "tablet",
+   "issue": "Desktop nav links collide with the logo and language switcher at 768px ('Pricing' pill over logo, 'Compare & Guides' over EN)",
+   "evidence": "screenshots/pricing.tablet.fold.jpg",
+   "fix": "Change the nav link group breakpoint from md:flex to lg:flex (pricing.html:102, nav.js:184) and show the hamburger up to lg."
+  },
+  {
+   "viewport": "tablet",
+   "issue": "'Choose Semi-Annual Plan' text overflows its button",
+   "evidence": "screenshots/pricing.tablet.fold.jpg; #compareBtnSixMonth",
+   "fix": "Use AT5 label and add whitespace-normal text-balance to the button."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "No price in first screen",
+   "evidence": "screenshots/pricing.mobile.fold.jpg",
+   "fix": "Delete the SVO paragraph (website/pricing.html:189) and the 3 jump links (195-199) so the plan cards start in the first 390x844 screen; verify with screenshots/pricing.mobile.fold.jpg after the change."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Desktop fold capture rendered blank except the active nav pill and lazy product images rendered empty in the full capture",
+   "evidence": "screenshots/pricing.desktop.fold.jpg, pricing.desktop.full.jpg (Inside Sweepr DeepBlock Pro tiles)",
+   "fix": "Verify no opacity/reveal animation hides content before paint; set loading='eager' on the first capture or add explicit aspect-ratio boxes with a background so empty tiles never show."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Monthly card promises '£1.99 first month' but /order?plan=monthly charges £4.99 unless the exit-intent modal fires",
+   "evidence": "pricing.html:271-278 vs order.html:1050, 1528-1530",
+   "fix": "Make ?plan=monthly apply the intro (call activateDiscountOffer-equivalent without the modal) for first-time customers."
+  },
+  {
+   "issue": "'I never raise prices in Year 2' conflicts with checkout consent 'Prices may change with notice'",
+   "evidence": "pricing.html:491 vs order.html:713",
+   "fix": "Pick one. If the price lock is real, write it into /terms and remove the order.html sentence."
+  },
+  {
+   "issue": "'100 live daily updates' contradicts the fact '100 OTA dynamic rules'",
+   "evidence": "pricing.html:499",
+   "fix": "AT8 draft."
+  },
+  {
+   "issue": "PayPal listed as a payment method on pricing, Revolut Pay and Amazon Pay shown on order but not here",
+   "evidence": "pricing.html:476 vs order.html:611-630",
+   "fix": "List the same methods on both pages."
+  },
+  {
+   "issue": "No Stripe mention before checkout",
+   "evidence": "pricing.html:473-483",
+   "fix": "AT11 draft."
+  },
+  {
+   "issue": "False feature claim on the pricing page: the feature card says Pro \"filters AI spam results\", and the image alt calls it a \"search cleaner\". v1.4.1 has no search-result filtering.",
+   "evidence": "website/pricing.html:402 (alt \"Sweepr DeepBlock v1.4.1 MV3 search cleaner and tracker parameter stripping\"), website/pricing.html:403 (\"Clean Search & Link Protection\"), website/pricing.html:404 (\"Strips 229 link trackers and filters AI spam results.\"); BRIEF correction (4 Dec): AI-slop/scam search filtering and fake-shop warnings are not implemented in v1.4.1; extension/background.js:290-300 only stores a remote extraSlopDomains list and no content script filters results or warns about shops.",
+   "fix": "website/pricing.html:403 \"Clean Search &amp; Link Protection\" -> \"Clean Links\"; website/pricing.html:404 \"Strips 229 link trackers and filters AI spam results.\" -> \"Strips 229 tracking tags from the links you click.\"; website/pricing.html:402 alt -> \"Sweepr DeepBlock popup with tracking-link stripping switched on\"; replace slide-4-scam-shop-search.(webp|png) with /store-assets/deepblock-popup-real.png until a link-stripping capture exists."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Free vs Pro gap invisible: table implies the trial column simply ends",
+   "evidence": "pricing.html:314-337",
+   "fix": "Add 'Day 8 without a key: Paused' column."
+  },
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Every plan CTA has rel=nofollow and goes straight to a payment form; no trial CTA near the cards",
+   "evidence": "pricing.html:224-278",
+   "fix": "Add a secondary 'Or start the free 7-day trial' link under the grid pointing to /download?install=1."
+  },
+  {
+   "stage": "Expansion/Advocacy",
+   "issue": "Suite upsell sits between the plans and the comparison table, interrupting the decision",
+   "evidence": "pricing.html:285-306",
+   "fix": "Move suite below the FAQ as a single row."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Title carries '[Just Updated]' bait",
+   "evidence": "pricing.html:7",
+   "fix": "Drop the bracket tag (registry conflict SEO-pricing)."
+  },
+  {
+   "issue": "og:image is the extension popup, not a pricing visual",
+   "evidence": "pricing.html:26",
+   "fix": "Make a 1200x630 card showing the 3 prices."
+  },
+  {
+   "issue": "Dead function selectComparePlan",
+   "evidence": "pricing.html:547-567",
+   "fix": "Delete or wire up."
+  },
+  {
+   "issue": "JSON-LD lists 4 offers but the monthly Offer has no ListPrice £4.99, unlike index.html",
+   "evidence": "pricing.html:33",
+   "fix": "Mirror index.html's UnitPriceSpecification for monthly (registry SEO-pricing schema)."
+  }
+ ],
+ "deleteList": [
+  "Jump links row (pricing.html:195-199): the plans are already on screen; three tiny links.",
+  "Duplicate SVO paragraph (pricing.html:189): repeats the homepage, pushes prices down.",
+  "Duplicate 'Save' pills on each card (pricing.html:210, 237): ribbon already says it.",
+  "'Typical Competitor' row (pricing.html:448-454) unless it is named and sourced.",
+  "'Sweepr Complete Suite' row in the 3-year table (441-447): £269.97 total is higher than the competitor and undercuts the point.",
+  "Dead selectComparePlan script (547-567).",
+  "'Inside Sweepr DeepBlock Pro v1.4.1' screenshot band (385-407): same images as home and download; replace with one day-8 gate capture."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-pricing",
+   "proposedChange": "Remove '[Just Updated]' from <title>; keep h1; add schema ListPrice for monthly",
+   "why": "Title and schema are registry-protected.",
+   "tribunalId": "TR-96",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove only ' [Just Updated]' from the <title>; keep 'Sweepr DeepBlock Pricing & 7-Day Trial Plans', the h1, slug /pricing and canonical. Add the monthly ListPrice (4.99 GBP) to the Offer schema and validate in the Rich Results Test. Ship now; record GSC impressions and CTR for /pricing from the deploy date for 14 days."
+  },
+  {
+   "registryId": "CRM-checkout-plan-param",
+   "proposedChange": "Keep ?plan= values; change /order handling so plan=monthly applies the intro coupon",
+   "why": "Changes what plan=monthly charges; touches begin_checkout value.",
+   "tribunalId": "TR-93",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Same release and annotation as TR-86. All ~380 /order?plan= links and their values stay unchanged; verify by a link crawl count before and after. Annotate the begin_checkout value step in GA4 and the CRM sync on deploy day."
+  },
+  {
+   "registryId": "CRM-stripe-coupon",
+   "proposedChange": "Apply sweepr_intro_gbp_300 by default for first-time monthly buyers",
+   "why": "Billing hook.",
+   "tribunalId": "TR-95",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Same release as TR-92 and gated on its fallback fix. Add the qualifier 'first month for new customers' next to £1.99 on the pricing card in the same release, and show returning customers a line at checkout explaining the £4.99 price. Verify with a test email already in usedIntroDiscountEmails."
+  },
+  {
+   "registryId": "CRM-event-view_item_list",
+   "proposedChange": "No change to event; flagged because cards and plan list change if 6-month is demoted",
+   "why": "Item list composition changes.",
+   "tribunalId": "TR-94",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "If the 6-month card is demoted later, view_item_list (pricing.html:87) must still list monthly, six_month, annual and suite_annual, and select_item (nav.js:527) must still fire for six_month via the text link. Do not demote until 28 days of select_item share by plan exist."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Disclose the day-8 gate on pricing",
+   "files": [
+    "website/pricing.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "AT2 + AT6 + 'Day 8 without a key: Paused' column in #compare table."
+  },
+  {
+   "priority": "P0",
+   "title": "Make the £1.99 first month real on /order?plan=monthly",
+   "files": [
+    "website/order.html",
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "In order.html init (1528) set isDiscountApplied=true when p==='monthly'; server still enforces one intro per email."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove unbacked 'Most Popular' and unnamed competitor anchor",
+   "files": [
+    "website/pricing.html"
+   ],
+   "pillar": "D",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "AT3; delete or source the Typical Competitor row."
+  },
+  {
+   "priority": "P0",
+   "title": "Fix '100 live daily updates'",
+   "files": [
+    "website/pricing.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT8 draft."
+  },
+  {
+   "priority": "P1",
+   "title": "Fix tablet nav collision",
+   "files": [
+    "website/pricing.html",
+    "website/nav.js",
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "md:flex -> lg:flex on nav link group, md:hidden -> lg:hidden on hamburger and drawer."
+  },
+  {
+   "priority": "P1",
+   "title": "Trust line under each plan button",
+   "files": [
+    "website/pricing.html"
+   ],
+   "pillar": "E",
+   "principle": "Fogg Behavior Model",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Add '<p class=\"text-xs text-gray-600 mt-2\">14-day refund. Cancel in 1 click at /login. Paid via Stripe.</p>' under each CTA."
+  },
+  {
+   "priority": "P1",
+   "title": "Reconcile price-lock promise with checkout consent",
+   "files": [
+    "website/pricing.html",
+    "website/order.html",
+    "website/terms.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Delete 'Prices may change with notice.' at order.html:713 and add a price-lock clause to /terms, or soften pricing.html:491."
+  },
+  {
+   "priority": "P2",
+   "title": "Demote 6-month plan",
+   "files": [
+    "website/pricing.html"
+   ],
+   "pillar": "D",
+   "principle": "Choice Overload",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "2-card grid (annual, monthly) + text link for 6-month."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove \"filters AI spam results\" from the feature card",
+   "files": [
+    "website/pricing.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "website/pricing.html:404 \"Strips 229 link trackers and filters AI spam results.\" -> \"Strips 229 tracking tags from the links you click.\"; website/pricing.html:403 heading -> \"Clean Links\"; website/pricing.html:402 alt as in privacyPricing."
+  }
+ ]
+}

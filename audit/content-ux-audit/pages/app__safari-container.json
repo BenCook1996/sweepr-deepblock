@@ -1,0 +1,237 @@
+{
+ "slug": "app__safari-container",
+ "url": "Safari container app",
+ "file": "safari/SWEEPR DeepBlock/Shared (App)/Resources/Base.lproj/Main.html",
+ "grade": "C",
+ "gradeRationale": "A close copy of Apple's Safari Web Extension template: plain, platform-correct and with dark mode. It is generic (the subtitle is a spec list), says 'Safari Preferences' in one state and 'Safari Settings' in another, gives no reassurance at the 'Allow on All Websites' step, and offers no next step after the extension is on. No render data; audited from source and Style.css.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "B",
+  "D": "C",
+  "E": "C"
+ },
+ "summary": "Fine as a template; needs one reassurance line at the scary permission step and a clear 'what next'.",
+ "aiTells": [
+  {
+   "id": "app__safari-container-AT1",
+   "location": "safari/SWEEPR DeepBlock/Shared (App)/Resources/Base.lproj/Main.html:15-18",
+   "element": "subtitle",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 declarative rules, 229 stripped URL tracking parameters, 160 CMP cookie banner frameworks, and a no-card 7-day full Pro trial.",
+   "draft": "Blocks ads, rejects cookie banners and strips tracking tags from links, all inside Safari. Your 7-day Pro trial needs no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Blocks ads, rejects cookie banners and strips tracking tags from links, all inside Safari. Your 7-day Pro trial needs no card.",
+     "verdict": "rejected",
+     "notes": "C2 Swap Test fail: 'Blocks ads, rejects cookie banners and strips tracking tags from links, all inside Safari' works for AdGuard. Put the numbers back, plainly: 'Blocks ads with 36,019 rules, rejects banners from 160 cookie tools and strips 229 tracking tags from links. Your 7-day Pro trial needs no card.'",
+     "revised": "Blocks ads with 36,019 rules, rejects banners from 160 cookie tools and strips 229 tracking tags from links. Your 7-day Pro trial needs no card."
+    },
+    {
+     "round": 2,
+     "proposal": "Blocks ads with 36,019 rules, rejects banners from 160 cookie tools and strips 229 tracking tags from links. Your 7-day Pro trial needs no card.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Blocks ads with 36,019 rules, rejects banners from 160 cookie tools and strips 229 tracking tags from links. Your 7-day Pro trial needs no card.",
+   "iterationNote": "R1 caught a Swap Test fail; R2 approved with 36,019 / 160 / 229.",
+   "status": "final"
+  },
+  {
+   "id": "app__safari-container-AT2",
+   "location": "safari/SWEEPR DeepBlock/Shared (App)/Resources/Base.lproj/Main.html:23-24",
+   "element": "enabled / disabled states",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "SWEEPR DeepBlock is currently enabled in Safari Preferences. / ...disabled. Turn it on in Safari Settings → Extensions.",
+   "draft": "Sweepr DeepBlock is on in Safari. / Sweepr DeepBlock is off. Turn it on in Safari Settings, then Extensions.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock is on in Safari. / Sweepr DeepBlock is off. Turn it on in Safari Settings, then Extensions.",
+     "verdict": "approved",
+     "notes": "Pass: short states, arrow gone."
+    }
+   ],
+   "final": "Sweepr DeepBlock is on in Safari. / Sweepr DeepBlock is off. Turn it on in Safari Settings, then Extensions.",
+   "iterationNote": "R1 approved: tightened both states.",
+   "status": "final"
+  },
+  {
+   "id": "app__safari-container-AT3",
+   "location": "safari/SWEEPR DeepBlock/Shared (App)/Resources/Base.lproj/Main.html:34",
+   "element": "iOS step 4",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Set website permissions to Allow for All Websites to enable ad, tracker, and cookie auto-reject protection.",
+   "draft": "Set Sweepr DeepBlock to Allow on All Websites. Safari warns that it can read pages. It needs that to find ads and cookie banners. Nothing you browse is sent to me.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Set Sweepr DeepBlock to Allow on All Websites. Safari warns that it can read pages. It needs that to find ads and cookie banners. Nothing you browse is sent to me.",
+     "verdict": "approved",
+     "notes": "Pass: explains Safari's warning at the friction point; 'nothing ... sent to me' is true for Safari (telemetry strips URLs; Chrome Sync is not used in Safari)."
+    }
+   ],
+   "final": "Set Sweepr DeepBlock to Allow on All Websites. Safari warns that it can read pages. It needs that to find ads and cookie banners. Nothing you browse is sent to me.",
+   "iterationNote": "R1 approved: added the why behind Safari's scary permission prompt.",
+   "status": "final"
+  },
+  {
+   "id": "app__safari-container-AT4",
+   "location": "safari/SWEEPR DeepBlock/Shared (App)/Resources/Script.js:12-14",
+   "element": "macOS button",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Quit and Open Safari Extensions Preferences...",
+   "draft": "Open Safari Settings",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Open Safari Settings",
+     "verdict": "approved",
+     "notes": "Pass: action-first label."
+    }
+   ],
+   "final": "Open Safari Settings",
+   "iterationNote": "R1 approved: 'Quit and Open Safari Extensions Preferences...' cut to the action.",
+   "status": "final"
+  },
+  {
+   "id": "app__safari-container-AT5",
+   "location": "safari/SWEEPR DeepBlock/Shared (App)/Resources/Base.lproj/Main.html:13",
+   "element": "badge",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "SWEEPR DeepBlock v1.4.1",
+   "draft": "Sweepr DeepBlock",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock",
+     "verdict": "approved",
+     "notes": "Pass: brand casing fixed; version belongs in About."
+    }
+   ],
+   "final": "Sweepr DeepBlock",
+   "iterationNote": "R1 approved: fixed casing, dropped version noise.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Add a screenshot of the exact Safari permission sheet with an arrow to 'Always Allow on Every Website' for macOS and iOS."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Needs Work",
+   "evidence": "No reassurance at the all-websites permission (Main.html:34)",
+   "fix": "AT3."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "'Preferences' at :23 vs 'Settings' at :24; Script.js switches the button text but not the paragraph",
+   "fix": "Use 'Settings' everywhere (current macOS naming)."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "Subtitle is a spec list (Main.html:15-18)",
+   "fix": "AT1."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Zeigarnik Effect",
+   "status": "Needs Work",
+   "evidence": "After the extension is on, nothing tells the user what to do next (no Pro key, no test, no /login link)",
+   "fix": "Add in the enabled state: 'Next: open a news site in Safari. Have a Pro key? Add it from the Sweepr DeepBlock button in Safari's toolbar.'"
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "'Checking Safari extension status…' stays forever if the message handler is missing (Main.html:22; Script.js only posts)",
+   "fix": "After 3 seconds show 'Could not check. Open Safari Settings to see if Sweepr DeepBlock is on.'"
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Layout is fine (max-width 540px, 14-24px type, dark mode)",
+   "evidence": "Style.css:37-63",
+   "fix": "No change."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "No link to the privacy policy or terms from the app",
+   "evidence": "Main.html (no links)",
+   "fix": "Add a footer line with links to sweeprdeepblock.com/privacy and /terms (App Store review also checks this)."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Onboarding",
+   "issue": "Trial start and licence entry are not explained in the container app",
+   "evidence": "Main.html:15-35",
+   "fix": "One line on the trial and where to enter a key."
+  }
+ ],
+ "technicalSeo": [],
+ "deleteList": [
+  "Version number in the badge (Main.html:13): users need status, not a build number. Nothing else to cut; the page is already minimal."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-v141",
+   "proposedChange": "Remove 'v1.4.1' from the visible badge only; app version metadata stays at 1.4.1",
+   "why": "Guardrail for v1.4.1 parity",
+   "tribunalId": "TR-4",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Before removing the badge, grep tests/ for any assertion on the rendered 'v1.4.1' string and move it to the metadata/manifest version; unit suite must stay 57/57. App metadata and manifest stay at 1.4.1 (CL-v141)."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P1",
+   "title": "Add permission reassurance and a next step",
+   "files": [
+    "safari/SWEEPR DeepBlock/Shared (App)/Resources/Base.lproj/Main.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT3 and the Zeigarnik fix."
+  },
+  {
+   "priority": "P2",
+   "title": "Unify Settings wording and subtitle",
+   "files": [
+    "safari/SWEEPR DeepBlock/Shared (App)/Resources/Base.lproj/Main.html",
+    "safari/SWEEPR DeepBlock/Shared (App)/Resources/Script.js"
+   ],
+   "pillar": "B",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "AT1, AT2, AT4."
+  },
+  {
+   "priority": "P2",
+   "title": "Add privacy and terms links",
+   "files": [
+    "safari/SWEEPR DeepBlock/Shared (App)/Resources/Base.lproj/Main.html"
+   ],
+   "pillar": "E",
+   "principle": "Jakob's Law",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Add a footer to Main.html with two links opening in the default browser: 'Privacy' -> https://sweeprdeepblock.com/privacy and 'Terms' -> https://sweeprdeepblock.com/terms (text-sm, min-height 44px)."
+  }
+ ]
+}

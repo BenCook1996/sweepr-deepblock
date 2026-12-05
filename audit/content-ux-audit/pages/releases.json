@@ -1,0 +1,399 @@
+{
+ "slug": "releases",
+ "url": "/releases",
+ "file": "website/releases.html",
+ "grade": "D",
+ "gradeRationale": "A changelog with no release dates (171, 180, 190) proves nothing about shipping pace. The latest entry names adult-video networks ('Aylo and MGP stiefmutter', 174) on a public brand page. The same counts (36,019 / 160 / 100) are repeated across 1.4.0 and 1.4.1 (175, 183-184), and website launches are listed as extension releases (192-193).",
+ "pillarGrades": {
+  "A": "D",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "This page should be the strongest proof of a living product. Right now it is three undated cards. Add dates, version-to-version diffs and store links, and remove the adult-site names.",
+ "aiTells": [
+  {
+   "id": "releases-AT1",
+   "location": "website/releases.html:7",
+   "element": "<title>",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Sweepr DeepBlock Changelog & Release Notes [Just Updated]",
+   "draft": "Sweepr DeepBlock Changelog: What Changed in Each Version",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock Changelog: What Changed in Each Version",
+     "verdict": "rejected",
+     "notes": "Crit 2: generic for any product changelog. Add the version: 'Sweepr DeepBlock Changelog: v1.4.1 and Earlier'. Title/h1/meta change: log to registryConflicts for tribunal (held page, not a protected winner; no keyword lock).",
+     "revised": "Sweepr DeepBlock Changelog: v1.4.1 and Earlier"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock Changelog: v1.4.1 and Earlier",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Sweepr DeepBlock Changelog: v1.4.1 and Earlier",
+   "iterationNote": "R1 made the title specific; R2 adds v1.4.1 in place of '[Just Updated]'.",
+   "status": "final"
+  },
+  {
+   "id": "releases-AT2",
+   "location": "website/releases.html:167",
+   "element": "lede",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.",
+   "draft": "What changed in each version of Sweepr DeepBlock, newest first. To see your version, open your browser's extensions page and find Sweepr DeepBlock.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What changed in each version of Sweepr DeepBlock, newest first. To see your version, open your browser's extensions page and find Sweepr DeepBlock.",
+     "verdict": "rejected",
+     "notes": "Crit 2: still swappable. Add the current version and a concrete path: 'What changed in each version of Sweepr DeepBlock, newest first. The latest is v1.4.1. To check yours, open chrome://extensions (or your browser's extensions page).'",
+     "revised": "What changed in each version of Sweepr DeepBlock, newest first. The latest is v1.4.1. To check yours, open chrome://extensions (or your browser's extensions page)."
+    },
+    {
+     "round": 2,
+     "proposal": "What changed in each version of Sweepr DeepBlock, newest first. The latest is v1.4.1. To check yours, open chrome://extensions (or your browser's extensions page).",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "What changed in each version of Sweepr DeepBlock, newest first. The latest is v1.4.1. To check yours, open chrome://extensions (or your browser's extensions page).",
+   "iterationNote": "R1 caught a swappable lede; R2 adds the current version and where to check yours.",
+   "status": "final"
+  },
+  {
+   "id": "releases-AT3",
+   "location": "website/releases.html:171",
+   "element": "latest h2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "v1.4.1 (Latest Stable Release)",
+   "draft": "v1.4.1, released [date from the store dashboard] (latest)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "v1.4.1, released [date from the store dashboard] (latest)",
+     "verdict": "rejected",
+     "notes": "Crit 10: '[date from the store dashboard]' is an unshippable placeholder. Ship 'v1.4.1 (latest)' and log adding the release date (from the store dashboard) as a proof-of-work action.",
+     "revised": "v1.4.1 (latest)"
+    },
+    {
+     "round": 2,
+     "proposal": "v1.4.1 (latest)",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "v1.4.1 (latest)",
+   "iterationNote": "R1 removed a date placeholder; R2 ships 'v1.4.1 (latest)' with the date logged as proof of work.",
+   "status": "final"
+  },
+  {
+   "id": "releases-AT4",
+   "location": "website/releases.html:172",
+   "element": "1.4.1 intro",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Built and maintained by Benjamin Cook. Works on Chrome, Edge, Firefox, Brave, Opera, Windows, and Android. Safari is in App Store review.",
+   "draft": "Live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is still in App Store review.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is still in App Store review.",
+     "verdict": "approved",
+     "notes": "Pass. Matches canon exactly; removes 'Windows' (not a browser) and the byline repetition."
+    }
+   ],
+   "final": "Live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is still in App Store review.",
+   "iterationNote": "R1 approved: removed the byline duplicate and the browser/OS mix-up, kept Safari's review status.",
+   "status": "final"
+  },
+  {
+   "id": "releases-AT5",
+   "location": "website/releases.html:174",
+   "element": "1.4.1 bullet",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Fixed Aylo and MGP stiefmutter video ads so streams play cleanly with no ad overlays.",
+   "draft": "Fixed video ads on two adult video networks that got past the old rules (see content/deepstealth-main.js).",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Fixed video ads on two adult video networks that got past the old rules (see content/deepstealth-main.js).",
+     "verdict": "rejected",
+     "notes": "Crit 10: '(see content/deepstealth-main.js)' is an internal file path, not reader copy; cut it. Final: 'Fixed video ads on two adult video networks that got past the old rules.'",
+     "revised": "Fixed video ads on two adult video networks that got past the old rules."
+    },
+    {
+     "round": 2,
+     "proposal": "Fixed video ads on two adult video networks that got past the old rules.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Fixed video ads on two adult video networks that got past the old rules.",
+   "iterationNote": "R1 removed an internal file path from reader copy; R2 is the clean bullet.",
+   "status": "final"
+  },
+  {
+   "id": "releases-AT6",
+   "location": "website/releases.html:175",
+   "element": "1.4.1 bullet",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Updated live OTA filter rules (delta v1.1.44640) plus 36,019 static MV3 rules and 160 cookie Reject All tools.",
+   "draft": "Pushed over-the-air rule update v1.1.44640. Built-in rules unchanged at 36,019.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pushed over-the-air rule update v1.1.44640. Built-in rules unchanged at 36,019.",
+     "verdict": "approved",
+     "notes": "Pass. Names the OTA version and makes clear the static count did not change."
+    }
+   ],
+   "final": "Pushed over-the-air rule update v1.1.44640. Built-in rules unchanged at 36,019.",
+   "iterationNote": "R1 approved: separated what changed (OTA v1.1.44640) from what did not (36,019 built-in rules).",
+   "status": "final"
+  },
+  {
+   "id": "releases-AT7",
+   "location": "website/releases.html:176",
+   "element": "1.4.1 bullet",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Synced v1.4.1 across all browser store ZIPs, Windows setup EXE, and Android APK builds.",
+   "draft": "Same version (1.4.1) in every store, the Windows installer and the Android app.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Same version (1.4.1) in every store, the Windows installer and the Android app.",
+     "verdict": "rejected",
+     "notes": "Crit 6: 'every store' includes Safari, which is in review and not live. Use 'Every live store, the Windows installer and the Android app now run 1.4.1.'",
+     "revised": "Every live store, the Windows installer and the Android app now run 1.4.1."
+    },
+    {
+     "round": 2,
+     "proposal": "Every live store, the Windows installer and the Android app now run 1.4.1.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Every live store, the Windows installer and the Android app now run 1.4.1.",
+   "iterationNote": "R1 caught 'every store' wrongly including Safari; R2 says 'every live store'.",
+   "status": "final"
+  },
+  {
+   "id": "releases-AT8",
+   "location": "website/releases.html:183-186",
+   "element": "1.4.0 bullets",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Expanded to 36,019 static Manifest V3 rules and 100 live OTA rules. / Added 160 cookie banner Reject All handlers ... / Included Total Tab & RAM Tamer across 5 browser devices.",
+   "draft": "Built-in rules went from [old count] to 36,019. / Cookie pop-ups: now clicks Reject All on 160 named consent tools and turns scrolling back on. / New: Tab & RAM Tamer puts tabs to sleep after 10 idle minutes.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Built-in rules went from [old count] to 36,019. / Cookie pop-ups: now clicks Reject All on 160 named consent tools and turns scrolling back on. / New: Tab & RAM Tamer puts tabs to sleep after 10 idle minutes.",
+     "verdict": "rejected",
+     "notes": "Crit 6: '[old count]' is a placeholder and 'New: Tab & RAM Tamer' is an invented claim (the before says 'Included', not new in 1.4.0; no evidence it shipped first here). Use: 'Built-in rules: 36,019 in 5 sets, plus up to 100 over-the-air rules.' / 'Cookie pop-ups: clicks Reject All on 160 named consent tools and turns scrolling back on.' / 'Tab & RAM Tamer puts tabs to sleep after 10 idle minutes.'",
+     "revised": "Built-in rules: 36,019 in 5 sets, plus up to 100 over-the-air rules. / Cookie pop-ups: clicks Reject All on 160 named consent tools and turns scrolling back on. / Tab & RAM Tamer puts tabs to sleep after 10 idle minutes."
+    },
+    {
+     "round": 2,
+     "proposal": "Built-in rules: 36,019 in 5 sets, plus up to 100 over-the-air rules. / Cookie pop-ups: clicks Reject All on 160 named consent tools and turns scrolling back on. / Tab & RAM Tamer puts tabs to sleep after 10 idle minutes.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Built-in rules: 36,019 in 5 sets, plus up to 100 over-the-air rules. / Cookie pop-ups: clicks Reject All on 160 named consent tools and turns scrolling back on. / Tab & RAM Tamer puts tabs to sleep after 10 idle minutes.",
+   "iterationNote": "R1 removed a placeholder and an invented 'New' claim; R2 states only verified 1.4.0 facts.",
+   "status": "final"
+  },
+  {
+   "id": "releases-AT9",
+   "location": "website/releases.html:192-193",
+   "element": "1.3.0 bullets",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Launched free 7-day no-card Pro trial on fresh extension installs. / Published live 8/8 Adblock Test Lab and Chrome Task Manager benchmarks.",
+   "draft": "New installs get a 7-day Pro trial with no card. (Move the Test Lab and benchmarks line to a 'Website' note: they are not extension changes.)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "New installs get a 7-day Pro trial with no card. (Move the Test Lab and benchmarks line to a 'Website' note: they are not extension changes.)",
+     "verdict": "rejected",
+     "notes": "Crit 10: copy and an instruction are mixed. Copy: 'New installs get a 7-day Pro trial with no card.' Move the Test Lab/benchmarks relocation to actions.",
+     "revised": "New installs get a 7-day Pro trial with no card."
+    },
+    {
+     "round": 2,
+     "proposal": "New installs get a 7-day Pro trial with no card.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "New installs get a 7-day Pro trial with no card.",
+   "iterationNote": "R1 split an editor instruction out of the bullet; R2 is copy only.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "A real release date on every version, taken from the Chrome Web Store and AMO developer dashboards.",
+  "A 'Rules' line per version with the before and after counts from extension/rules/*.json, so the 36,019 figure has a history.",
+  "Links to each store's listing and AMO's public version history (addons.mozilla.org/.../versions/), which third parties can check.",
+  "An Atom feed at /releases.xml generated from the same data, and a 'What's new' link from the extension popup to /releases#v1-4-1."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "website/releases.html:171, 180, 190 have no dates",
+   "fix": "Put the date in each h2 (AT3)."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Fail",
+   "evidence": "website/releases.html:175 repeats the 36,019/160 counts from 183-184; 172 repeats the browser list from 181",
+   "fix": "State only what changed in each version (AT6, AT8)."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "website/releases.html:174 names adult-video networks on a public brand page",
+   "fix": "Use the AT5 draft."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "website/releases.html:175 'delta v1.1.44640', 'OTA'; 176 'store ZIPs'",
+   "fix": "Use the AT6 and AT7 drafts."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "website/releases.html:190 'v1.3.0 & Earlier' merges an unknown number of releases",
+   "fix": "Give each version its own entry, or say 'Before 1.4.0 I did not keep public notes'."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Fail",
+   "evidence": "There is no way to tell how recent the latest release is, or whether the product is maintained",
+   "fix": "Dates (AT3), plus 'Next: Safari, waiting on App Store review' as a status line under the h1."
+  },
+  {
+   "law": "Law of Uniform Connectedness",
+   "status": "Needs Work",
+   "evidence": "Version cards are separate glass boxes (170, 179, 189) with no timeline link",
+   "fix": "Use one <ol> with a 2px left border (border-l-2 border-gray-200) and a dot per version. Drop the cards."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "A line over 90 characters, and links 20px tall",
+   "evidence": "render/releases.json desktop longLinesOver90ch=1, tapSamples '8/8 Adblock Test Lab 164x20', 'Chrome Task Manager benchmarks 275x20'",
+   "fix": "main ul { max-width:68ch } main li a { display:inline-block; padding-block:12px }"
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "The trial is listed as a 'release' with no date, so readers cannot tell when trial terms changed",
+   "evidence": "website/releases.html:192",
+   "fix": "Date it, and link /pricing."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Retention/Renewal",
+   "issue": "A changelog is the main renewal proof ('it is still being worked on') and nothing links to it",
+   "evidence": "grep: 0 files link href=\"/releases\"; extension popup.html has no 'What's new' link",
+   "fix": "After the gate, add a footer link and an extension popup link to /releases."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "No dates in the HTML or schema",
+   "evidence": "website/releases.html:32 WebPage has no datePublished/dateModified",
+   "fix": "Add <time datetime> in each h2, and dateModified in the schema."
+  },
+  {
+   "issue": "Clickbait title on a page that has no dates at all",
+   "evidence": "website/releases.html:7",
+   "fix": "Use the AT1 draft."
+  }
+ ],
+ "deleteList": [
+  "releases.html:174 adult-network names ('Aylo', 'MGP stiefmutter'): a brand-safety risk on a public page.",
+  "releases.html:193 Test Lab/benchmarks bullet: a website change, not an extension release.",
+  "releases.html:165 'Maintained by Benjamin Cook' badge: it repeats 172. Keep one byline."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-P1-5",
+   "proposedChange": "Change the title and add dates and schema dateModified on held /releases",
+   "why": "Built and held under CL-P1-5.",
+   "tribunalId": "TR-106",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove '[Just Updated]' from the title; keep slug /releases and canonical. Every <time> and dateModified must come from the real CRM 265 / store release dates, never the build date. Remove adult-network names from release notes. Stays out of sitemap.xml and IndexNow until the gate clears (~24 Dec); settle the title before the planned post-gate announcement."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Remove the adult-network names from the public changelog",
+   "files": [
+    "website/releases.html"
+   ],
+   "pillar": "A",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Replace releases.html:174 with the AT5 draft."
+  },
+  {
+   "priority": "P0",
+   "title": "Add real release dates to every version",
+   "files": [
+    "website/releases.html"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Take the dates from the store dashboards and add <time> in 171, 180 and 190."
+  },
+  {
+   "priority": "P1",
+   "title": "Write diffs, not totals: before and after rule counts per version",
+   "files": [
+    "website/releases.html"
+   ],
+   "pillar": "A",
+   "principle": "Eliminate Redundancy",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "Apply AT6 and AT8, using git or ruleset history."
+  },
+  {
+   "priority": "P2",
+   "title": "Timeline layout plus an Atom feed",
+   "files": [
+    "website/releases.html",
+    "server.js"
+   ],
+   "pillar": "C",
+   "principle": "Law of Uniform Connectedness",
+   "effort": "Med",
+   "impact": "Low",
+   "fix": "Use an <ol> timeline, and serve /releases.xml from the same data."
+  }
+ ]
+}

@@ -442,7 +442,7 @@ const hubContent = `
     subtext: `Run live network and cosmetic probes in the Browser Test Lab, calculate background tab RAM overhead, or install ${PRODUCT_FACTS.name} across ${PRODUCT_FACTS.devicesIncluded} devices.`,
     primaryLabel: 'Open Browser Test Lab',
     primaryHref: '/tools/test-lab',
-    secondaryLabel: 'Install Free Extension',
+    secondaryLabel: 'Start 7-Day Free Trial',
     secondaryHref: '/download?install=1'
   })}
 

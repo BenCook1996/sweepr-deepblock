@@ -1,0 +1,306 @@
+{
+ "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+ "url": "/guides/how-to-block-tab-freeze-crypto-miner-scripts",
+ "viewports": {
+  "desktop": {
+   "title": "How to Block In-Browser Crypto Miner Scripts (2026)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Detect and Block In-Browser Crypto-Mining Scripts Automatically"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Detect and Block In-Browser Crypto-Mining Scripts Automatically"
+    },
+    {
+     "l": 2,
+     "t": "How do I detect and block hidden in-browser crypto-mining scripts that freeze tabs and spi"
+    },
+    {
+     "l": 2,
+     "t": "Inside the 18 Shipped Cryptominer DNR Rules (cryptominers.json)"
+    },
+    {
+     "l": 2,
+     "t": "Honest Note: Network Blocklist vs Real-Time CPU Profiling"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "Are separate anti-cryptominer extensions needed if cryptominers.json / standard DNR filter"
+    },
+    {
+     "l": 3,
+     "t": "Can cryptomining scripts run after a tab is discarded with Alt+Shift+Z?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 38,
+   "tapUnder24": 1,
+   "tapUnder44": 3,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 82,
+   "fontUnder12": 5,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 91,
+   "longLinesOver90ch": 10,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 307,
+   "docHeightPx": 3671,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 85,
+   "loadMs": 90,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 0,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "tablet": {
+   "title": "How to Block In-Browser Crypto Miner Scripts (2026)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Detect and Block In-Browser Crypto-Mining Scripts Automatically"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Detect and Block In-Browser Crypto-Mining Scripts Automatically"
+    },
+    {
+     "l": 2,
+     "t": "How do I detect and block hidden in-browser crypto-mining scripts that freeze tabs and spi"
+    },
+    {
+     "l": 2,
+     "t": "Inside the 18 Shipped Cryptominer DNR Rules (cryptominers.json)"
+    },
+    {
+     "l": 2,
+     "t": "Honest Note: Network Blocklist vs Real-Time CPU Profiling"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "Are separate anti-cryptominer extensions needed if cryptominers.json / standard DNR filter"
+    },
+    {
+     "l": 3,
+     "t": "Can cryptomining scripts run after a tab is discarded with Alt+Shift+Z?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 37,
+   "tapUnder24": 1,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 82,
+   "fontUnder12": 5,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 84,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 307,
+   "docHeightPx": 4315,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 58,
+   "loadMs": 65,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 132,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "mobile": {
+   "title": "How to Block In-Browser Crypto Miner Scripts (2026)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Detect and Block In-Browser Crypto-Mining Scripts Automatically"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Detect and Block In-Browser Crypto-Mining Scripts Automatically"
+    },
+    {
+     "l": 2,
+     "t": "How do I detect and block hidden in-browser crypto-mining scripts that freeze tabs and spi"
+    },
+    {
+     "l": 2,
+     "t": "Inside the 18 Shipped Cryptominer DNR Rules (cryptominers.json)"
+    },
+    {
+     "l": 2,
+     "t": "Honest Note: Network Blocklist vs Real-Time CPU Profiling"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "Are separate anti-cryptominer extensions needed if cryptominers.json / standard DNR filter"
+    },
+    {
+     "l": 3,
+     "t": "Can cryptomining scripts run after a tab is discarded with Alt+Shift+Z?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 36,
+   "tapUnder24": 1,
+   "tapUnder44": 3,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 79,
+   "fontUnder12": 5,
+   "fontUnder14": 28,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 45,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "🇬🇧 EN",
+    "Login",
+    "Install Now"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 307,
+   "docHeightPx": 6617,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 73,
+   "loadMs": 74,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 104,
+   "consoleErrors": [],
+   "failedRequests": []
+  }
+ }
+}

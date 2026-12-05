@@ -1,0 +1,401 @@
+{
+ "slug": "terms",
+ "url": "/terms",
+ "file": "website/terms.html",
+ "grade": "D",
+ "gradeRationale": "FKGL 18.74 (harness: 699 words, 20 sentences) with 90-word bullets, generic EULA boilerplate, an em-dash, 'we/us' voice that clashes with the site's 'I', a false claim that Safari on macOS and iOS is covered, and a '391 ABP cosmetic/video filters' figure that is not in the canonical facts. Missing standard consumer clauses (trader address, price changes, ending the contract, changes to terms).",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Jurisdiction (England and Wales) and the liability carve-out are right, but the page reads like generated legalese with marketing copy pasted into the licence grant.",
+ "aiTells": [
+  {
+   "id": "terms-AT1",
+   "location": "website/terms.html:196",
+   "element": "clause 1 opening",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "These Terms of Service and End-User License Agreement (\"Terms\") constitute a legally binding agreement between you (\"User\" or \"Customer\") and Benjamin Cook (trading as SWEEPR Deepblock, \"SWEEPR\", \"we\", \"us\", or \"our\") governing your download, installation, activation, and use of...",
+   "draft": "These terms are a contract between you and me, Benjamin Cook, a UK sole trader trading as Sweepr DeepBlock. They cover the Sweepr DeepBlock browser extension, the Android companion app and this website. By installing or using Sweepr DeepBlock, you agree to them.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "These terms are a contract between you and me, Benjamin Cook, a UK sole trader trading as Sweepr DeepBlock. They cover the Sweepr DeepBlock browser extension, the Android companion app and this website. By installing or using Sweepr DeepBlock, you agree to them.",
+     "verdict": "approved",
+     "notes": "Pass: neutral legal tone, plain, names the parties and scope; covered products exist (mobile/android, extension, website)."
+    }
+   ],
+   "final": "These terms are a contract between you and me, Benjamin Cook, a UK sole trader trading as Sweepr DeepBlock. They cover the Sweepr DeepBlock browser extension, the Android companion app and this website. By installing or using Sweepr DeepBlock, you agree to them.",
+   "iterationNote": "R1 approved: cut the legalese definitions list to three plain sentences.",
+   "status": "final"
+  },
+  {
+   "id": "terms-AT2",
+   "location": "website/terms.html:196",
+   "element": "covered browsers list",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Apple Safari on macOS & iOS, Brave, and Opera across Windows, macOS, Linux, iOS, and Android",
+   "draft": "Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is waiting for App Store approval and will be covered when it goes live.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is waiting for App Store approval and will be covered when it goes live.",
+     "verdict": "rejected",
+     "notes": "C6 ambiguity: 'Chrome, Edge, Brave, Opera and Firefox (desktop and Android)' reads as if all five run on Android. Only Firefox does. Write: 'Chrome, Edge, Brave and Opera on desktop, and Firefox on desktop and Android. Safari is waiting for App Store approval and will be covered when it goes live.'",
+     "revised": "Chrome, Edge, Brave and Opera on desktop, and Firefox on desktop and Android. Safari is waiting for App Store approval and will be covered when it goes live."
+    },
+    {
+     "round": 2,
+     "proposal": "Chrome, Edge, Brave and Opera on desktop, and Firefox on desktop and Android. Safari is waiting for App Store approval and will be covered when it goes live.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Chrome, Edge, Brave and Opera on desktop, and Firefox on desktop and Android. Safari is waiting for App Store approval and will be covered when it goes live.",
+   "iterationNote": "R1 fixed the 'all five on Android' ambiguity; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "terms-AT3",
+   "location": "website/terms.html:206",
+   "element": "trial bullet",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Every fresh install automatically begins a 7-day full Pro trial with zero credit card or account required—providing full network/video ad & tracker blocking, YouTube Shield...",
+   "draft": "Free 7-day trial: every new install gets all Pro features for 7 days. You do not need a card or an account. On day 8, Pro features switch off until you add a paid licence key.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Free 7-day trial: every new install gets all Pro features for 7 days. You do not need a card or an account. On day 8, Pro features switch off until you add a paid licence key.",
+     "verdict": "approved",
+     "notes": "Pass: matches canon (7-day, no card, day 8 gates Pro). Em-dash gone, front-loaded."
+    }
+   ],
+   "final": "Free 7-day trial: every new install gets all Pro features for 7 days. You do not need a card or an account. On day 8, Pro features switch off until you add a paid licence key.",
+   "iterationNote": "R1 approved: removed the em-dash and the feature dump; kept the day-8 rule.",
+   "status": "final"
+  },
+  {
+   "id": "terms-AT4",
+   "location": "website/terms.html:207",
+   "element": "Pro licence bullet",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 static MV3 rules + 100 OTA dynamic rules + 391 ABP cosmetic/video filters",
+   "draft": "Pro unlocks all features on up to 5 of your own browsers or devices at the same time. The Complete Suite (£89.99 a year) adds Sweepr VPN and Sweepr Cleaner on the same 5 devices.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pro unlocks all features on up to 5 of your own browsers or devices at the same time. The Complete Suite (£89.99 a year) adds Sweepr VPN and Sweepr Cleaner on the same 5 devices.",
+     "verdict": "approved",
+     "notes": "Pass: 5 devices and £89.99 Suite match canon; 'same 5 devices' matches existing terms.html:207 ('same 5-device quota')."
+    }
+   ],
+   "final": "Pro unlocks all features on up to 5 of your own browsers or devices at the same time. The Complete Suite (£89.99 a year) adds Sweepr VPN and Sweepr Cleaner on the same 5 devices.",
+   "iterationNote": "R1 approved: swapped a rule-count spec list for what the licence actually grants.",
+   "status": "final"
+  },
+  {
+   "id": "terms-AT5",
+   "location": "website/terms.html:213",
+   "element": "clause 3 intro",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock Pro is offered on transparent recurring subscription plans ... All payments are processed securely via Stripe",
+   "draft": "Pro is a subscription. You pay through Stripe (card, Apple Pay, Google Pay, Link, Revolut Pay, Amazon Pay) or PayPal.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pro is a subscription. You pay through Stripe (card, Apple Pay, Google Pay, Link, Revolut Pay, Amazon Pay) or PayPal.",
+     "verdict": "approved",
+     "notes": "Pass: payment methods match terms.html:214; 'transparent' and 'securely' cut."
+    }
+   ],
+   "final": "Pro is a subscription. You pay through Stripe (card, Apple Pay, Google Pay, Link, Revolut Pay, Amazon Pay) or PayPal.",
+   "iterationNote": "R1 approved: removed the hype adjectives from the billing clause.",
+   "status": "final"
+  },
+  {
+   "id": "terms-AT6",
+   "location": "website/terms.html:218",
+   "element": "renewal bullet",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "...renew at the same flat rate with zero Year-2 renewal-shock markups; Monthly (£1.99 1st month intro) renews at the standard monthly rate...",
+   "draft": "6-month (£19.99), annual (£29.99) and Complete Suite (£89.99) plans renew at the same price. Monthly costs £1.99 for the first month, then £4.99 a month. Cancel any time in the Customer Portal and Pro stays on until the paid period ends.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "6-month (£19.99), annual (£29.99) and Complete Suite (£89.99) plans renew at the same price. Monthly costs £1.99 for the first month, then £4.99 a month. Cancel any time in the Customer Portal and Pro stays on until the paid period ends.",
+     "verdict": "approved",
+     "notes": "Pass: prices match canon; 'Pro stays on until the paid period ends' matches login.html:360 ('active until term end')."
+    }
+   ],
+   "final": "6-month (£19.99), annual (£29.99) and Complete Suite (£89.99) plans renew at the same price. Monthly costs £1.99 for the first month, then £4.99 a month. Cancel any time in the Customer Portal and Pro stays on until the paid period ends.",
+   "iterationNote": "R1 approved: replaced 'zero Year-2 renewal-shock markups' with plain renewal prices.",
+   "status": "final"
+  },
+  {
+   "id": "terms-AT7",
+   "location": "website/terms.html:219",
+   "element": "refund bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Initial subscription purchases and eligible unused accidental renewals are covered within 14 calendar days",
+   "draft": "You can get a full refund within 14 days of buying, and within 14 days of a renewal you did not mean to keep. See the Refund Policy.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "You can get a full refund within 14 days of buying, and within 14 days of a renewal you did not mean to keep. See the Refund Policy.",
+     "verdict": "rejected",
+     "notes": "C6 legal change: 'within 14 days of a renewal you did not mean to keep' drops the 'unused' condition in the current clause (terms.html:219 'eligible unused accidental renewals'). Keep it: 'You can get a full refund within 14 days of buying, or within 14 days of a renewal you did not mean to buy and have not used. See the Refund Policy.' Must match refund-AT7.",
+     "revised": "You can get a full refund within 14 days of buying, or within 14 days of a renewal you did not mean to buy and have not used. See the Refund Policy."
+    },
+    {
+     "round": 2,
+     "proposal": "You can get a full refund within 14 days of buying, or within 14 days of a renewal you did not mean to buy and have not used. See the Refund Policy.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "You can get a full refund within 14 days of buying, or within 14 days of a renewal you did not mean to buy and have not used. See the Refund Policy.",
+   "iterationNote": "R1 restored the 'not used' condition; R2 approved, matching refund-AT7.",
+   "status": "final"
+  },
+  {
+   "id": "terms-AT8",
+   "location": "website/terms.html:225",
+   "element": "clause 4",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock is engineered to block intrusive advertisements ... may pause SWEEPR Deepblock on any trusted site with a single click (Alt+Shift+S).",
+   "draft": "Sites change often, so Sweepr DeepBlock may sometimes break part of a page. Check important pages such as banking and checkout. To pause Sweepr DeepBlock on one site, press Alt+Shift+S or use the switch in the popup.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sites change often, so Sweepr DeepBlock may sometimes break part of a page. Check important pages such as banking and checkout. To pause Sweepr DeepBlock on one site, press Alt+Shift+S or use the switch in the popup.",
+     "verdict": "rejected",
+     "notes": "Two fixes. C8: 'Check important pages such as banking and checkout' does not say what to check or why. Write: 'If a payment or banking page acts oddly, pause Sweepr DeepBlock on that site and try again.' C6: Mac users press Control+Shift+S (manifest.json:58 'MacCtrl+Shift+S'), not Alt+Shift+S. Say 'press Alt+Shift+S (Control+Shift+S on a Mac)'. Neutral tone otherwise good.",
+     "revised": "Sites change often, so Sweepr DeepBlock may sometimes break part of a page. If a payment or banking page acts oddly, pause Sweepr DeepBlock on that site and try again. To pause it, press Alt+Shift+S (Control+Shift+S on a Mac) or use the switch in the popup."
+    },
+    {
+     "round": 2,
+     "proposal": "Sites change often, so Sweepr DeepBlock may sometimes break part of a page. If a payment or banking page acts oddly, pause Sweepr DeepBlock on that site and try again. To pause it, press Alt+Shift+S (Control+Shift+S on a Mac) or use the switch in the popup.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Sites change often, so Sweepr DeepBlock may sometimes break part of a page. If a payment or banking page acts oddly, pause Sweepr DeepBlock on that site and try again. To pause it, press Alt+Shift+S (Control+Shift+S on a Mac) or use the switch in the popup.",
+   "iterationNote": "R1 replaced a vague 'check important pages' and added the Mac shortcut; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "terms-AT9",
+   "location": "website/terms.html:187",
+   "element": "last updated line",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Last Updated: November 2026 • Benjamin Cook (trading as SWEEPR Deepblock)",
+   "draft": "Last updated: [exact edit date, e.g. 3 December 2026]. Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Last updated: [exact edit date, e.g. 3 December 2026]. Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock.",
+     "verdict": "rejected",
+     "notes": "C10: '[exact edit date, e.g. 3 December 2026]' is a placeholder. Final copy must be shippable: 'Last updated: <date these terms go live>' is still a placeholder. Use the real publish date in the format 'Last updated: 3 December 2026. Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock.' and note in the action that the date changes on publish.",
+     "revised": "Last updated: 3 December 2026. Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock."
+    },
+    {
+     "round": 2,
+     "proposal": "Last updated: 3 December 2026. Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Last updated: 3 December 2026. Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock.",
+   "iterationNote": "R1 removed a placeholder date; R2 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Add a 6-line plain-English summary box at the top ('The short version'), with each line linking to its clause, the way Basecamp and Proton do.",
+  "Keep a public change log of terms versions (date + one-line change) at the bottom."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "FKGL 18.74 via computeFkglFromHtml (699 words / 20 sentences); clause 1 is one 100+ word sentence (terms.html:196)",
+   "fix": "Rewrite to one idea per sentence, target FKGL <= 10 for legal text; apply AT1-AT8."
+  },
+  {
+   "principle": "Write for Scannability",
+   "status": "Fail",
+   "evidence": "Renewal bullet at terms.html:218 is one ~90-word sentence",
+   "fix": "Split into one bullet per plan and one bullet for how to cancel."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "'we/us/our' (terms.html:196) vs 'I' on refund and privacy pages; brand cased 'SWEEPR Deepblock' throughout",
+   "fix": "Use 'I' and 'Sweepr DeepBlock'."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "No clauses for: trader geographic address, price changes and notice, ending the contract by either side, suspension for abuse, changes to these terms, complaints contact (terms.html:191-246)",
+   "fix": "Add clauses 7-11: 'How I tell you about price changes (30 days email notice)', 'Ending your plan', 'When I can suspend a key', 'Changes to these terms', 'My postal address' (a sole trader must give a geographic address under the Consumer Contracts Regulations 2013)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Load",
+   "status": "Fail",
+   "evidence": "FKGL 18.74; 6 sections averaging 116 words each",
+   "fix": "Add the summary box; shorten clauses."
+  },
+  {
+   "law": "Jakob's Law",
+   "status": "Needs Work",
+   "evidence": "Users expect standard headings (Changes, Ending your subscription, Contact); only 6 sections exist",
+   "fix": "Add the missing clauses as numbered sections."
+  },
+  {
+   "law": "Chunking",
+   "status": "Needs Work",
+   "evidence": "Licence grant (terms.html:207) mixes feature list, rule counts and Suite pricing",
+   "fix": "Move features to /pricing; keep the grant to licence scope and device limit."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "12 lines over 90 characters",
+   "evidence": "render/terms.json desktop longLinesOver90ch 12, maxLineCh 91",
+   "fix": "Add 'max-w-[72ch]' to section p and li."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Sales sticky bar on terms page",
+   "evidence": "terms.html:284",
+   "fix": "Do not render the mobile sticky sales bar on /terms: remove its markup from website/terms.html:284 (or add hidden to it on this page)."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Terms say Safari on macOS and iOS is covered; Safari is in App Store review, not live",
+   "evidence": "terms.html:196; canonical facts (notes.md section 1)",
+   "fix": "Use AT2."
+  },
+  {
+   "issue": "'391 ABP cosmetic/video filters' is not in the canonical facts and appears nowhere in the SOT",
+   "evidence": "terms.html:207; registry CL-notes-SOT",
+   "fix": "Delete the number, or add it to notes.md with its source first."
+  },
+  {
+   "issue": "No digital-content consent wording, though the trial starts and paid Pro unlocks immediately",
+   "evidence": "terms.html clause 3; website/order.html (no consent text)",
+   "fix": "Add: 'Pro starts as soon as you pay. You agree to this, and you still have my 14-day refund.' to terms and to checkout."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No price-change or renewal-notice clause",
+   "evidence": "terms.html:214-220",
+   "fix": "Add a clause promising 30 days email notice of any price change, and the pre-renewal reminder."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Title and meta description use 'SWEEPR Deepblock' while the site brand is 'Sweepr DeepBlock'",
+   "evidence": "terms.html <title>, meta description (registry SEO-terms)",
+   "fix": "Change to 'Terms of Service & Licence | Sweepr DeepBlock' (tribunal)."
+  },
+  {
+   "issue": "Section headings have no id anchors, so the refund page cannot deep-link to clause 3",
+   "evidence": "terms.html:200-241",
+   "fix": "Add id='subscriptions', id='refunds' etc. to each section."
+  }
+ ],
+ "deleteList": [
+  "Feature and rule-count list inside the licence grant (terms.html:206-207): marketing copy that will drift from the pricing page.",
+  "'391 ABP cosmetic/video filters' (terms.html:207): unsourced number.",
+  "'zero Year-2 renewal-shock markups' and 'engineered' (terms.html:218, 225): sales language in a contract.",
+  "Mobile sticky install bar (terms.html:284 block)."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-terms",
+   "proposedChange": "Title/meta casing 'SWEEPR Deepblock' to 'Sweepr DeepBlock'",
+   "why": "Brand consistency (house style rule 7)",
+   "tribunalId": "TR-146",
+   "verdict": "Approve",
+   "guardrails": null
+  },
+  {
+   "registryId": "CL-notes-SOT",
+   "proposedChange": "Remove '391 ABP cosmetic/video filters' figure",
+   "why": "Not part of the source-of-truth facts",
+   "tribunalId": "TR-145",
+   "verdict": "Approve",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Remove the false Safari coverage and unsourced 391 figure",
+   "files": [
+    "website/terms.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Apply AT2 and AT4."
+  },
+  {
+   "priority": "P1",
+   "title": "Rewrite terms in plain English with missing consumer clauses",
+   "files": [
+    "website/terms.html"
+   ],
+   "pillar": "B",
+   "principle": "Use Plain, Everyday Language",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "AT1-AT9; add clauses 7-11 incl. geographic address and price-change notice."
+  },
+  {
+   "priority": "P1",
+   "title": "Add digital-content consent at checkout",
+   "files": [
+    "website/order.html",
+    "website/terms.html"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "One line above Pay plus terms clause."
+  },
+  {
+   "priority": "P2",
+   "title": "Add summary box and anchors",
+   "files": [
+    "website/terms.html"
+   ],
+   "pillar": "B",
+   "principle": "Write for Scannability",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "'The short version' box; section ids."
+  }
+ ]
+}

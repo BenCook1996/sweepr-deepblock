@@ -1,0 +1,178 @@
+{
+ "slug": "ssr__checkout-cancel",
+ "url": "/checkout/cancel",
+ "file": "server.js",
+ "grade": "C",
+ "gradeRationale": "Short, honest copy ('No charge was made') but the route is orphaned: Stripe cancel_url points to /order and /order?error=payment_cancelled (server.js:5083, 5131), nothing links to /checkout/cancel, and the page uses a dark theme, lang='en', 'SWEEPR Deepblock', no support link and a return link that drops the chosen plan.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "C"
+ },
+ "summary": "Harmless but dead: either delete it or make it the real cancel_url with plan-preserving recovery.",
+ "aiTells": [
+  {
+   "id": "ssr__checkout-cancel-AT1",
+   "location": "server.js:3082",
+   "element": "body copy",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "No charge was made to your account. You can return to the order page anytime.",
+   "draft": "You have not been charged. Your plan choice is saved if you want to try again.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "You have not been charged. Your plan choice is saved if you want to try again.",
+     "verdict": "rejected",
+     "notes": "C6: \"Your plan choice is saved\" is false: clearOrderDraft() runs before the wallet redirect (order.html:2148-2149) and the CTA goes to bare /order. Direction: \"You have not been charged. Pick a plan again whenever you are ready.\"",
+     "revised": "You have not been charged. Pick a plan again whenever you are ready."
+    },
+    {
+     "round": 2,
+     "proposal": "You have not been charged. Pick a plan again whenever you are ready.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the false \"plan choice is saved\" (draft cleared before redirect); R2 approved."
+    }
+   ],
+   "final": "You have not been charged. Pick a plan again whenever you are ready.",
+   "iterationNote": "R1 caught the false \"plan choice is saved\" (draft cleared before redirect); R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__checkout-cancel-AT2",
+   "location": "server.js:3083",
+   "element": "CTA",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Return to Order Page",
+   "draft": "Back to checkout",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Back to checkout",
+     "verdict": "approved",
+     "notes": "R1 approved: says where the button goes."
+    }
+   ],
+   "final": "Back to checkout",
+   "iterationNote": "R1 approved: says where the button goes.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__checkout-cancel-AT3",
+   "location": "server.js:3081",
+   "element": "h1",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Checkout Cancelled",
+   "draft": "Payment cancelled",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Payment cancelled",
+     "verdict": "approved",
+     "notes": "R1 approved: calm, plain h1; the <title> at server.js:3075 still has an em-dash, log separately."
+    }
+   ],
+   "final": "Payment cancelled",
+   "iterationNote": "R1 approved: calm, plain h1; the <title> at server.js:3075 still has an em-dash, log separately.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Nothing to prove here; add a support line 'Payment problem? Email support@sweeprdeepblock.com and I will help' (human support is the proof)."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Needs Work",
+   "evidence": "No reason or help offered (server.js:3079-3085)",
+   "fix": "Add support line and 'Or start the free 7-day trial instead' link to /download."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Brand 'SWEEPR Deepblock' in title (3075); dark theme",
+   "fix": "'Sweepr DeepBlock'; site theme."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Flow",
+   "status": "Needs Work",
+   "evidence": "Return link '/order' loses ?plan (3083)",
+   "fix": "Link /order?plan=<plan> or rely on stored draft."
+  },
+  {
+   "law": "Occam's Razor",
+   "status": "Needs Work",
+   "evidence": "Route is never reached (cancel_url at server.js:5083, 5131 goes to /order)",
+   "fix": "Delete the route and the isCancelled branch, or point cancel_url here."
+  },
+  {
+   "law": "Jakob's Law",
+   "status": "Needs Work",
+   "evidence": "No header or logo, no way home except the order button",
+   "fix": "Add logo linking to /."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "No layout issues; single card",
+   "evidence": "render/ssr__checkout-cancel.json mobile overflowX=0, tapUnder24=0",
+   "fix": "None needed."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "No issues; page loads no analytics",
+   "evidence": "render/ssr__checkout-cancel.json jsBytes=0",
+   "fix": "Keep it tracker-free if retained."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Dead end with one action and no alternative (trial, support)",
+   "evidence": "server.js:3079-3085",
+   "fix": "Add trial and support links."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "lang='en'; no /style.css",
+   "evidence": "server.js:3071-3077",
+   "fix": "lang='en-GB'; include /style.css."
+  }
+ ],
+ "deleteList": [
+  "The whole /checkout/cancel route and isCancelled branch (server.js:3069-3087, 5736-5738) if cancel_url keeps pointing to /order: dead code."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-checkout-plan-param",
+   "proposedChange": "Return link would carry ?plan=",
+   "why": "Funnel URL param.",
+   "tribunalId": "TR-138",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Prefer deleting the unreached route (cancel_url goes to /order at server.js:5083/5131). If kept, its return link uses the existing ?plan= values unchanged."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P2",
+   "title": "Delete or wire the cancel route",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "D",
+   "principle": "Occam's Razor",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Remove route, or set cancel_url to /checkout/cancel?plan=<plan> and add trial/support links."
+  }
+ ]
+}

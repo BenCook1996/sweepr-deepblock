@@ -1,0 +1,355 @@
+{
+ "slug": "refund",
+ "url": "/refund",
+ "file": "website/refund.html",
+ "grade": "C",
+ "gradeRationale": "The clearest page in this batch: real prices, exact timings (1 working day, 3 to 5 bank days) and FKGL 5.73. It is held at C by a templated 3-card trio that repeats the sections below it, a vague 'without using it' clause, and a promise of 'cooling-off rights' that checkout never sets up.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "B",
+  "C": "C",
+  "D": "C",
+  "E": "C"
+ },
+ "summary": "Honest and specific, but it repeats the 14-day promise four times, and refunds still need an email because the portal has no refund button.",
+ "aiTells": [
+  {
+   "id": "refund-AT1",
+   "location": "website/refund.html:199",
+   "element": "section 1 opener",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "I stand behind Sweepr DeepBlock.",
+   "draft": "(delete)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(delete)",
+     "verdict": "approved",
+     "notes": "Pass: delete. Unbacked stance line adds nothing the 14-day promise does not already prove."
+    }
+   ],
+   "final": "(delete)",
+   "iterationNote": "R1 approved deletion of the filler opener.",
+   "status": "final"
+  },
+  {
+   "id": "refund-AT2",
+   "location": "website/refund.html:186",
+   "element": "card 1 body",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Ask within 14 days of purchase for a full 100% refund.",
+   "draft": "Ask within 14 days of buying for a full refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Ask within 14 days of buying for a full refund.",
+     "verdict": "approved",
+     "notes": "Pass: 14 days matches canon; '100%' redundancy with 'full' removed."
+    }
+   ],
+   "final": "Ask within 14 days of buying for a full refund.",
+   "iterationNote": "R1 approved: cut the doubled '100% full'.",
+   "status": "final"
+  },
+  {
+   "id": "refund-AT3",
+   "location": "website/refund.html:190",
+   "element": "card 3 title",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "1-Day Handling",
+   "draft": "Refund sent in 1 working day",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Refund sent in 1 working day",
+     "verdict": "approved",
+     "notes": "Pass: says what happens and how fast; matches support.html:285 '1 working day'."
+    }
+   ],
+   "final": "Refund sent in 1 working day",
+   "iterationNote": "R1 approved: '1-Day Handling' became an outcome label.",
+   "status": "final"
+  },
+  {
+   "id": "refund-AT4",
+   "location": "website/refund.html:203",
+   "element": "statutory rights line",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Your statutory UK and EU cooling-off rights stay intact.",
+   "draft": "This promise is on top of your legal rights. It does not replace them.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "This promise is on top of your legal rights. It does not replace them.",
+     "verdict": "approved",
+     "notes": "Pass: neutral legal tone, plain words, no hedge."
+    }
+   ],
+   "final": "This promise is on top of your legal rights. It does not replace them.",
+   "iterationNote": "R1 approved: replaced 'stay intact' with a plain statement of how the promise relates to the law.",
+   "status": "final"
+  },
+  {
+   "id": "refund-AT5",
+   "location": "website/refund.html:208",
+   "element": "section 2 intro",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "You control your renewal settings at all times. You can turn off auto-renewal in two easy ways:",
+   "draft": "Turn off auto-renewal in one of two ways:",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Turn off auto-renewal in one of two ways:",
+     "verdict": "approved",
+     "notes": "Pass: front-loaded, filler ('at all times', 'easy') cut."
+    }
+   ],
+   "final": "Turn off auto-renewal in one of two ways:",
+   "iterationNote": "R1 approved: removed throat-clearing and 'easy'.",
+   "status": "final"
+  },
+  {
+   "id": "refund-AT6",
+   "location": "website/refund.html:219",
+   "element": "monthly intro bullet",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "The first 30 days cost £1.99 ($1.99 / €1.99), then renewal is £4.99/mo ($5.99/mo or €5.99/mo) unless cancelled before day 30.",
+   "draft": "Your first month costs £1.99 ($1.99 / €1.99). After that it is £4.99 a month ($5.99 / €5.99) until you cancel.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Your first month costs £1.99 ($1.99 / €1.99). After that it is £4.99 a month ($5.99 / €5.99) until you cancel.",
+     "verdict": "approved",
+     "notes": "Pass: prices match canon and refund.html:219; 'until you cancel' is clearer than 'unless cancelled before day 30'."
+    }
+   ],
+   "final": "Your first month costs £1.99 ($1.99 / €1.99). After that it is £4.99 a month ($5.99 / €5.99) until you cancel.",
+   "iterationNote": "R1 approved: split one 30-word sentence into two and cut passive voice.",
+   "status": "final"
+  },
+  {
+   "id": "refund-AT7",
+   "location": "website/refund.html:221",
+   "element": "accidental renewal bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "If a renewal charge bills by mistake and you write to me within 14 days without using it, I refund it in full.",
+   "draft": "Renewed by mistake? Email me within 14 days of the renewal charge and I refund it in full.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Renewed by mistake? Email me within 14 days of the renewal charge and I refund it in full.",
+     "verdict": "rejected",
+     "notes": "C6 policy change: the source (refund.html:221) and terms.html:219 ('eligible unused accidental renewals') both limit this to renewals you have not used. The draft drops 'without using it', which widens the refund promise. Keep the condition: 'Renewed by mistake? Email me within 14 days of the charge, before you use it, and I refund it in full.' Same wording must go into terms-AT7.",
+     "revised": "Renewed by mistake? Email me within 14 days of the charge, before you use it, and I refund it in full."
+    },
+    {
+     "round": 2,
+     "proposal": "Renewed by mistake? Email me within 14 days of the charge, before you use it, and I refund it in full.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Renewed by mistake? Email me within 14 days of the charge, before you use it, and I refund it in full.",
+   "iterationNote": "R1 caught a dropped 'unused' condition that widened the refund promise; R2 approved with it restored.",
+   "status": "final"
+  },
+  {
+   "id": "refund-AT8",
+   "location": "website/refund.html:241",
+   "element": "bottom CTA",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Manage Plan",
+   "draft": "Cancel or manage my plan",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Cancel or manage my plan",
+     "verdict": "approved",
+     "notes": "Pass: label says what happens next and links /login, where 1-click cancel lives (login.html:232). Calm, no upsell."
+    }
+   ],
+   "final": "Cancel or manage my plan",
+   "iterationNote": "R1 approved: 'Manage Plan' now names the cancel path.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Add a cropped screenshot of the portal's Cancel Auto-Renewal button and the confirmation state (showing the 'active until' date) under section 2 (refund.html:207-213).",
+  "Add a sample refund confirmation email (real template, personal data blurred) under section 4 so users know what they will receive."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "The 14-day promise is stated at refund.html:186 (card), :199, :202 and in the h1; the 3 cards (:180-193) repeat sections 1, 2 and 4",
+   "fix": "Delete the 3-card trio and keep the numbered sections, or keep the cards and cut sections 1 and 2 to one line each."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Needs Work",
+   "evidence": "No line says what happens to a Complete Suite refund (VPN and Cleaner) or that cancelling shows an end date; section 4 (:226-232) only asks for the checkout email",
+   "fix": "Add: 'A Complete Suite refund also ends Sweepr VPN and Sweepr Cleaner Pro.' and 'After you cancel, the portal shows the date your Pro access ends.' (only if the portal shows it; otherwise build it)."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "'without using it' (:221) is not measurable by the user or by you",
+   "fix": "Use the AT7 rewrite, or name the exact test (for example, no new device activated since the charge) if you need one."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Tesler's Law",
+   "status": "Needs Work",
+   "evidence": "Cancel is self-serve but refunds need an email (refund.html:226-232); website/login.html has no refund control",
+   "fix": "Add a 'Request refund' button in the portal for orders under 14 days that opens a pre-filled billing ticket with the order ID."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "Bottom CTA 'Manage Plan' (refund.html:241) does not say cancel",
+   "fix": "Relabel 'Cancel or manage my plan'."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/refund.json mobile tapUnder24: 5 (samples 'sweeprdeepblock.com/login 221x20', 'Support page 105x20')",
+   "fix": "Inline links in sentences are exempt; make the standalone 'Customer Portal' (:184) and section 2 list links min-height 44px with inline-flex."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "5 lines exceed 90 characters (max 91ch) in the policy body",
+   "evidence": "render/refund.json desktop maxLineCh 91, longLinesOver90ch 5",
+   "fix": "Add 'max-w-[72ch]' to section p and li in the policy column (refund.html:196 onwards), matching CL-P1-2's <=72ch rule."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Sales sticky bar ('Install Now') on a refund page",
+   "evidence": "refund.html:282; render/refund.json mobile aboveFoldCtas 'Install Now'",
+   "fix": "Remove the sticky bar on /refund."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "The page promises 'statutory UK and EU cooling-off rights stay intact', but checkout has no digital-content consent step, so the legal position is unclear",
+   "evidence": "refund.html:203; website/order.html has no 'cooling'/'waive'/'digital content' text (grep 0)",
+   "fix": "Add to checkout above Pay: 'Pro starts as soon as you pay. You still get my 14-day refund.' and record the tick; then use the AT4 rewrite here."
+  },
+  {
+   "issue": "No renewal reminder exists for £29.99 annual or £89.99 Suite renewals",
+   "evidence": "server.js: grep for renewal reminder / invoice.upcoming returns 0",
+   "fix": "Send an email 7 days before any 6-month, annual or Suite renewal with the amount, date and a 1-click cancel link; then state it on this page."
+  },
+  {
+   "issue": "No failed-payment (dunning) handling or copy exists",
+   "evidence": "server.js: grep for invoice.payment_failed returns 0",
+   "fix": "Handle Stripe invoice.payment_failed: email 'Your payment for Sweepr DeepBlock Pro did not go through. Update your card here' with a portal link; add one line about it on this page."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Silent renewals with no reminder raise refund and chargeback risk",
+   "evidence": "server.js (no reminder code)",
+   "fix": "Add the 7-day pre-renewal email; link it from section 3."
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Involuntary churn: no dunning copy or card-update path",
+   "evidence": "server.js (no payment_failed handler)",
+   "fix": "Add the failed-payment email and a portal 'Update card' button."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Title says 'Cancellation Policy', h1 says 'Cancel Policy'",
+   "evidence": "refund.html title vs :174-176",
+   "fix": "Optional: align h1 to 'Refund & Cancellation Policy' (registry SEO-refund; tribunal before change)."
+  }
+ ],
+ "deleteList": [
+  "'I stand behind Sweepr DeepBlock.' (refund.html:199): filler.",
+  "3-card trio (refund.html:180-193): repeats sections 1, 2 and 4.",
+  "Mobile sticky install bar (refund.html:282 block)."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-P1-4",
+   "proposedChange": "Edit refund body copy (AT1-AT8) that was rewritten in CRM changelog 259",
+   "why": "Removes repetition and a vague clause without touching price facts",
+   "tribunalId": "TR-104",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the facts '14-day refund' and '1-click cancel at /login' word for word. Do not publish 'Refund sent in 1 working day' unless 30 days of Stripe refund records show it is met; otherwise write 'I process refunds within 2 working days; your bank may take 5-10 days' only if true, or omit the timeline. Keep FKGL <= 8.5 and 0 em-dashes."
+  },
+  {
+   "registryId": "SEO-refund",
+   "proposedChange": "Optional h1 change 'Cancel Policy' to 'Cancellation Policy' to match title",
+   "why": "Consistency only; low priority",
+   "tribunalId": "TR-105",
+   "verdict": "Approve",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Add pre-renewal reminder and failed-payment emails",
+   "files": [
+    "server.js",
+    "website/refund.html"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Stripe webhooks invoice.upcoming (7 days) and invoice.payment_failed; templates with amount, date, portal link."
+  },
+  {
+   "priority": "P1",
+   "title": "Add a portal refund button for orders under 14 days",
+   "files": [
+    "website/login.html",
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Tesler's Law",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Button creates a billing ticket with order ID; confirm 'Refund requested. I process it within 1 working day.'"
+  },
+  {
+   "priority": "P1",
+   "title": "Cut repetition and fix vague clauses",
+   "files": [
+    "website/refund.html"
+   ],
+   "pillar": "B",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete card trio or sections; apply AT1-AT8."
+  },
+  {
+   "priority": "P2",
+   "title": "Cap line length at 72ch",
+   "files": [
+    "website/refund.html"
+   ],
+   "pillar": "C",
+   "principle": "Cognitive Load",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "max-w-[72ch] on policy p/li."
+  }
+ ]
+}

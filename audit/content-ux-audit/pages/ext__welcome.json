@@ -1,0 +1,409 @@
+{
+ "slug": "ext__welcome",
+ "url": "chrome-extension://…/welcome.html",
+ "file": "extension/welcome.html",
+ "grade": "D",
+ "gradeRationale": "The first screen after install opens in a background tab (background.js:2207 active:false), leads with a Swap-Test-failing h1 ('Complete Browser Privacy & Speed') and metric tiles that say 'Auto' and 'MV3', and defaults to the 'Get Pro License' tab during an active trial (welcome.js:401). There is no first-value step. The built-in support form hardcodes os:'browser_extension' (welcome.js:853) despite knowing the browser, OS, version and trial state. No render data; audited from source.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Onboarding that sells before it shows. Swap the buy panel for a 3-step checklist that ends with the user seeing an ad blocked.",
+ "aiTells": [
+  {
+   "id": "ext__welcome-AT1",
+   "location": "extension/welcome.html:755",
+   "element": "h1",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Complete Browser Privacy & Speed",
+   "draft": "Sweepr DeepBlock is on. Your 7-day Pro trial has started.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock is on. Your 7-day Pro trial has started.",
+     "verdict": "rejected",
+     "notes": "C10/C6: the trial line repeats the trial banner directly below (welcome.js:384, AT3), and it is wrong for installs with no trial (welcome.js:447 no-trial state). Keep the h1 to the state plus a DeepBlock fact: 'Sweepr DeepBlock is on and blocking with 36,019 rules'.",
+     "revised": "Sweepr DeepBlock is on and blocking with 36,019 rules"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock is on and blocking with 36,019 rules",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Sweepr DeepBlock is on and blocking with 36,019 rules",
+   "iterationNote": "R1 cut a trial line that duplicated the banner; R2 approved the 36,019-rule h1.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT2",
+   "location": "extension/welcome.html:762-778",
+   "element": "metric tiles",
+   "type": "Feature-not-outcome",
+   "swapTestFail": true,
+   "before": "Auto / Cookie banner reject · MV3 / YouTube & pre-roll ads · 5 Devices / Desktop & mobile QR · 14-Day / Money-back guarantee",
+   "draft": "36,019 / blocking rules · 160 / cookie banner types rejected · 229 / tracking tags stripped from links · 5 / devices per licence",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "36,019 / blocking rules · 160 / cookie banner types rejected · 229 / tracking tags stripped from links · 5 / devices per licence",
+     "verdict": "approved",
+     "notes": "Pass: four canonical numbers (36,019 / 160 / 229 / 5) pass the Swap Test; each tile is a fact."
+    }
+   ],
+   "final": "36,019 / blocking rules · 160 / cookie banner types rejected · 229 / tracking tags stripped from links · 5 / devices per licence",
+   "iterationNote": "R1 approved: vague tiles ('Auto', 'MV3') became four canonical numbers.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT3",
+   "location": "extension/welcome.js:384-388",
+   "element": "trial banner",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "7-Day Full Pro Trial Active — 6d 23h / No card required. YouTube Shield, 160+ CMP Cookie Auto-Reject + Scroll Unlock, OTA Delta, RAM Tamer, and 5-device sync are active now.",
+   "draft": "Pro trial: 6 days 23 hours left / No card needed. For the next 7 days, Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools, and puts idle tabs to sleep.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pro trial: 6 days 23 hours left / No card needed. For the next 7 days, Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools, and puts idle tabs to sleep.",
+     "verdict": "rejected",
+     "notes": "C6 privacy: the banner lists what the trial turns on but omits Chrome Sync of tab sessions, which the trial enables by default. background.js:993 sets cloudTabSyncEnabled:true for every trial install and syncSessionsToChromeSync (background.js:2500-2517) copies up to 2 saved sessions x 15 tab titles and links to Chrome Sync (Google's servers). C10: 'For the next 7 days' repeats the countdown. Write: 'Pro trial: 6 days 23 hours left / No card needed. Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools and puts idle tabs to sleep. It also saves your recent tabs to Chrome Sync; turn that off in Settings.'",
+     "revised": "Pro trial: 6 days 23 hours left / No card needed. Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools and puts idle tabs to sleep. It also saves your recent tabs to Chrome Sync; turn that off in Settings."
+    },
+    {
+     "round": 2,
+     "proposal": "Pro trial: 6 days 23 hours left / No card needed. Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools and puts idle tabs to sleep. It also saves your recent tabs to Chrome Sync; turn that off in Settings.",
+     "verdict": "rejected",
+     "notes": "C9/C6: 'turn that off in Settings' points nowhere; the toggle is the popup row 'Sync Saved Tab Sessions' (popup.html:1090). Write: '... It also saves your recent tabs to Chrome Sync. Turn that off in the popup under Sync Saved Tab Sessions.' Sync disclosure itself now passes.",
+     "revised": "Pro trial: 6 days 23 hours left / No card needed. Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools and puts idle tabs to sleep. It also saves your recent tabs to Chrome Sync. Turn that off in the popup under Sync Saved Tab Sessions."
+    },
+    {
+     "round": 3,
+     "proposal": "Pro trial: 6 days 23 hours left / No card needed. Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools and puts idle tabs to sleep. It also saves your recent tabs to Chrome Sync. Turn that off in the popup under Sync Saved Tab Sessions.",
+     "verdict": "approved",
+     "notes": "Pass: literally true against background.js:993, 1225-1228, 2500-2517; toggle location matches popup.html:1090; plain and front-loaded."
+    }
+   ],
+   "final": "Pro trial: 6 days 23 hours left / No card needed. Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools and puts idle tabs to sleep. It also saves your recent tabs to Chrome Sync. Turn that off in the popup under Sync Saved Tab Sessions.",
+   "iterationNote": "R1 added the missing default-on Chrome Sync disclosure; R2 fixed the vague 'Settings' pointer; R3 approved.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT4",
+   "location": "extension/welcome.js:447",
+   "element": "status badge (no trial)",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Extension installed — activate Pro",
+   "draft": "Installed. Add your licence key to turn on Pro.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Installed. Add your licence key to turn on Pro.",
+     "verdict": "approved",
+     "notes": "Pass: plain, says the next step, em-dash gone."
+    }
+   ],
+   "final": "Installed. Add your licence key to turn on Pro.",
+   "iterationNote": "R1 approved: em-dash removed and the next step stated.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT5",
+   "location": "extension/welcome.html:813; welcome.js:401",
+   "element": "default tab",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Get Pro License (active by default during trial)",
+   "draft": "(default to a 'Set up' tab: 1. Allow site access 2. Pin the icon 3. Open a site you use)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(default to a 'Set up' tab: 1. Allow site access 2. Pin the icon 3. Open a site you use)",
+     "verdict": "approved",
+     "notes": "Pass: structural change is right (setup before upsell during the trial). Steps are concrete."
+    }
+   ],
+   "final": "(default to a 'Set up' tab: 1. Allow site access 2. Pin the icon 3. Open a site you use)",
+   "iterationNote": "R1 approved defaulting to setup instead of a licence tab during the trial.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT6",
+   "location": "extension/welcome.html:799-800",
+   "element": "host permission banner",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Site access permission is required to block ads & cookie pop-ups automatically on websites. / Grant Site Access",
+   "draft": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. The pages you visit are never sent anywhere. / Allow on all sites",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. The pages you visit are never sent anywhere. / Allow on all sites",
+     "verdict": "rejected",
+     "notes": "C6: same as ext__popup-AT10. 'never sent anywhere' is false while trial tab sync is on (background.js:993, 2500-2517). Write: '... It never sends me the pages you visit.'",
+     "revised": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit. / Allow on all sites"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit. / Allow on all sites",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit. / Allow on all sites",
+   "iterationNote": "R1 caught a false 'never sent anywhere'; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT7",
+   "location": "extension/welcome.html:849",
+   "element": "Chrome identity button",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Verify Pro with Chrome Google account",
+   "draft": "Find my paid plan with my Google email",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Find my paid plan with my Google email",
+     "verdict": "approved",
+     "notes": "Pass: says the goal; behaviour verified (background.js:1407-1472)."
+    }
+   ],
+   "final": "Find my paid plan with my Google email",
+   "iterationNote": "R1 approved: matched the popup label.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT8",
+   "location": "extension/welcome.html:937-938",
+   "element": "support message label + placeholder",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Diagnostic details / Include website URL or steps to reproduce...",
+   "draft": "What happened? / Which site, and what did you see?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What happened? / Which site, and what did you see?",
+     "verdict": "approved",
+     "notes": "Pass: plain questions instead of 'Diagnostic details'."
+    }
+   ],
+   "final": "What happened? / Which site, and what did you see?",
+   "iterationNote": "R1 approved: replaced jargon with two plain questions.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT9",
+   "location": "extension/welcome.js:890-894",
+   "element": "support success / error",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "✓ Sent to SWEEPR Support (Ticket #123) — we'll reply by email. / Could not reach support server — please check your internet connection.",
+   "draft": "Sent. Ticket 123. I will reply by email within 24 hours. / Your message did not send. Check your connection and press Send again, or email support@sweeprdeepblock.com.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sent. Ticket 123. I will reply by email within 24 hours. / Your message did not send. Check your connection and press Send again, or email support@sweeprdeepblock.com.",
+     "verdict": "approved",
+     "notes": "Pass: 24-hour reply matches support.html:405; error gives a recovery step and the email fallback."
+    }
+   ],
+   "final": "Sent. Ticket 123. I will reply by email within 24 hours. / Your message did not send. Check your connection and press Send again, or email support@sweeprdeepblock.com.",
+   "iterationNote": "R1 approved: em-dashes and 'we' removed; error now has a recovery path.",
+   "status": "final"
+  },
+  {
+   "id": "ext__welcome-AT10",
+   "location": "extension/welcome.html:898-899",
+   "element": "QR pairing card",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Mobile Device Pairing QR / Scan in the Customer Portal to link your mobile devices",
+   "draft": "Using Firefox on Android? Add it as one of your 5 devices at sweeprdeepblock.com/login",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Using Firefox on Android? Add it as one of your 5 devices at sweeprdeepblock.com/login",
+     "verdict": "approved",
+     "notes": "Pass: honest about which phone works today (Firefox Android), 5 devices canon."
+    }
+   ],
+   "final": "Using Firefox on Android? Add it as one of your 5 devices at sweeprdeepblock.com/login",
+   "iterationNote": "R1 approved: replaced an unexplained QR label with who it is for.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Add a live 'Blocked so far' counter that updates while the tab is open (read stats from chrome.storage), with the first blocked domain named. That is the activation moment.",
+  "Embed a 'Test it now' button that opens /tools/test-lab and returns a pass count to this page."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "h1 (welcome.html:755) is a generic claim; trial state and next step sit in the right column",
+   "fix": "Use AT1 and put the 3-step checklist directly under it."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Fail",
+   "evidence": "Metric tiles show 'Auto' and 'MV3' (welcome.html:763, 767)",
+   "fix": "Use AT2 numbers from the canonical facts, or delete the tiles."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "'OTA Delta', 'CMP', 'Scroll Unlock', 'ptk_' (welcome.js:388; welcome.html:830)",
+   "fix": "AT3; explain pairing codes as 'a code from your account page'."
+  },
+  {
+   "principle": "Write Conversationally",
+   "status": "Needs Work",
+   "evidence": "'we'll reply' (welcome.js:890) vs 'directly to me' (welcome.html:914)",
+   "fix": "Use 'I'."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Fail",
+   "evidence": "Buy tab active by default in trial and no-trial states (welcome.js:401, 433, 461)",
+   "fix": "Default to the setup checklist; show Buy only after day 5 or when the trial has ended."
+  },
+  {
+   "law": "Goal-Gradient Effect",
+   "status": "Fail",
+   "evidence": "No checklist or progress; setup steps are absent from the extension welcome",
+   "fix": "Checklist with ticks: site access granted (from checkHostPermissionsAndProtection), icon pinned (chrome.action.getUserSettings().isOnToolbar), first block seen (stats > 0)."
+  },
+  {
+   "law": "Tesler's Law",
+   "status": "Needs Work",
+   "evidence": "Support payload hardcodes os:'browser_extension' and sends no version or plan (welcome.js:847-854)",
+   "fix": "Add browser, os_platform from detectExtensionEnvironment, app_version from the manifest, and plan/trial state from storage."
+  },
+  {
+   "law": "Zeigarnik Effect",
+   "status": "Needs Work",
+   "evidence": "Incomplete setup (no site access) only shows a banner that is easy to miss",
+   "fix": "Keep the checklist item open with 'Not done yet' until access is granted."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Two-column 'obsidian' dark/light split stage; minimum text 11.5-12px",
+   "evidence": "welcome.html CSS font-size counts (12px x8, 11.5px x2)",
+   "fix": "Raise the smallest labels to 13px; no render data to check breakpoints, so test at 1280 and 800 widths."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Support form falls back to posting straight to sweepr-crm-production.up.railway.app",
+   "evidence": "extension/welcome.js:855-858",
+   "fix": "Name Railway as a processor in the privacy policy, or drop the direct fallback and queue locally."
+  },
+  {
+   "issue": "Google identity check wording gives no data statement",
+   "evidence": "welcome.html:849",
+   "fix": "AT7 plus sub-line 'Sends your Google email to my licence server once.'"
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Onboarding",
+   "issue": "Welcome tab opens in the background, so many users never see onboarding",
+   "evidence": "extension/background.js:2207 chrome.tabs.create({..., active:false})",
+   "fix": "Open with active:true on install only."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "No first-value moment before the upsell",
+   "evidence": "welcome.html:813, welcome.js:401",
+   "fix": "Checklist ends with 'Open a site you use' and a live blocked counter."
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Support tickets from the extension arrive without context",
+   "evidence": "welcome.js:847-854",
+   "fix": "Attach environment fields automatically."
+  }
+ ],
+ "technicalSeo": [],
+ "deleteList": [
+  "Metric tile grid (welcome.html:762-778): 'Auto' and 'MV3' are not values.",
+  "'Get Pro protection →' inline link (welcome.html:855-862) when the Buy tab is also present.",
+  "QR pairing card on day 0 (welcome.html:885-905): Safari and iOS are not live."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-welcome",
+   "proposedChange": "Change default tab and open the tab active:true; trial start POST /api/trial/start untouched",
+   "why": "Improves activation without touching the trial hook",
+   "tribunalId": "TR-17",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "POST /api/trial/start must still fire only on the explicit user action. Verify in a fresh-profile install that the network log shows no trial POST from the new default tab. Keep the event names welcome_tab_choice and welcome_friction_survey, and annotate the ship date so pre/post comparisons are split."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Open the welcome tab in the foreground",
+   "files": [
+    "extension/background.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "active:true at background.js:2207."
+  },
+  {
+   "priority": "P0",
+   "title": "Default to a setup checklist instead of the Buy tab",
+   "files": [
+    "extension/welcome.html",
+    "extension/welcome.js"
+   ],
+   "pillar": "D",
+   "principle": "Fogg Behavior Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "New 'Set up' panel with 3 tickable steps; Buy after day 5."
+  },
+  {
+   "priority": "P1",
+   "title": "Rewrite h1, tiles and trial copy",
+   "files": [
+    "extension/welcome.html",
+    "extension/welcome.js"
+   ],
+   "pillar": "A",
+   "principle": "Focus on User Outcomes, Not Features",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT1-AT4."
+  },
+  {
+   "priority": "P1",
+   "title": "Attach context to extension support tickets",
+   "files": [
+    "extension/welcome.js"
+   ],
+   "pillar": "E",
+   "principle": "Tesler's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "browser, os, version, plan_state in payload."
+  }
+ ]
+}

@@ -1,0 +1,794 @@
+{
+ "slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+ "url": "/solutions/fandom-game-wikis-reduce-browser-ram-usage",
+ "file": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html",
+ "grade": "D",
+ "gradeRationale": "Has a real point of view ('Instead of inventing synthetic RAM percentages', :184) and a useful Indie Wiki Buddy tip, but body says v1.4.0 18 times against schema 1.4.1, step 2 promises a zap 'across all Fandom wikis' that the per-hostname zapper cannot do, and it cites ABP Fandom rules that never load.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "Protected winner with good instincts and three factual errors; fixes must go through the tribunal.",
+ "aiTells": [
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT1",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:169",
+   "element": "hero intro",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Fandom game wikis are notorious for bogging down laptops with dozens of header-bidding ad auctions, Amazon TAM scripts, Outbrain widgets, and sticky auto-playing video players, especially when you keep 10+ wiki tabs open while gaming.",
+   "draft": "Fandom wiki tabs eat RAM because each one runs ad auctions and a sticky video player. Keep 10 open while you game and your laptop feels it.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Fandom wiki tabs eat RAM because each one runs ad auctions and a sticky video player. Keep 10 open while you game and your laptop feels it.",
+     "verdict": "rejected",
+     "notes": "Protected page: 'Fandom' and 'RAM' kept, good. C3: 'your laptop feels it' is a feeling, not a mechanism. With no brand in it, the copy is not specific to Sweepr DeepBlock. The cause is rightly front-loaded. Replace sentence 2 with the fix: 'Sweepr DeepBlock blocks those auctions before they load and puts tabs to sleep after 10 minutes idle.' Do not imply a measured RAM figure.",
+     "revised": "Fandom wiki tabs eat RAM because each one runs ad auctions and a sticky video player. Sweepr DeepBlock blocks those auctions before they load and puts tabs to sleep after 10 minutes idle."
+    },
+    {
+     "round": 2,
+     "proposal": "Fandom wiki tabs eat RAM because each one runs ad auctions and a sticky video player. Sweepr DeepBlock blocks those auctions before they load and puts tabs to sleep after 10 minutes idle.",
+     "verdict": "approved",
+     "notes": "R2 pass: R1 notes applied; facts match the code and BRIEF, mechanism named, no hype."
+    }
+   ],
+   "final": "Fandom wiki tabs eat RAM because each one runs ad auctions and a sticky video player. Sweepr DeepBlock blocks those auctions before they load and puts tabs to sleep after 10 minutes idle.",
+   "iterationNote": "R1 replaced 'your laptop feels it' with the fix; R2 adds blocking before load and 10-minute sleep. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT2",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:175",
+   "element": "answer box paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Fandom pages load a heavy stack of continuous OpenRTB header-bidding scripts (Prebid, Google Publisher Tag, Amazon TAM), Outbrain recommendations, and sticky JWPlayer/IMA video units that keep allocating JavaScript heap and video buffers in every open tab. SWEEPR Deepblock v1.4.0 blocks those third-party ad/video networks via 20,000 static DNR rules (#1, #11, #13 amazon-adsystem, #16–#18, #40 imasdk) and discards idle wiki tabs via chrome.tabs.discard() (Alt+Shift+Z). For the cleanest long-term fix, Redditors also pair Indie Wiki Buddy to redirect to ad-free independent wikis.",
+   "draft": "Each Fandom tab runs ad auctions and a sticky video player that keep using memory. Sweepr DeepBlock v1.4.1 blocks the big ad networks before they load and puts idle tabs to sleep after 10 minutes, or straight away with Alt+Shift+Z. For the cleanest fix, add Indie Wiki Buddy, which sends you to ad-free community wikis.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Each Fandom tab runs ad auctions and a sticky video player that keep using memory. Sweepr DeepBlock v1.4.1 blocks the big ad networks before they load and puts idle tabs to sleep after 10 minutes, or straight away with Alt+Shift+Z. For the cleanest fix, add Indie Wiki Buddy, which sends you to ad-free community wikis.",
+     "verdict": "rejected",
+     "notes": "Protected page (keep 'Fandom' and 'RAM'/'memory'). C6: 'ad-free community wikis' is not true for every Indie Wiki Buddy target (wiki.gg pages carry ads); say 'independent wikis'. C3: 'the big ad networks' is vague; name them as the before does: 'Amazon's and Google's ad auctions, Outbrain and Google's video ad server'. C10: sentence 1 repeats the hero intro almost word for word; start with 'Sweepr DeepBlock v1.4.1 blocks...'. 'the cleanest fix' is an untested superlative; use 'To leave Fandom wikis behind, add Indie Wiki Buddy'. The 10-minute and Alt+Shift+Z facts are correct (AUTO_RAM_IDLE_MS, manifest command): keep them.",
+     "revised": "Sweepr DeepBlock v1.4.1 blocks Amazon's and Google's ad auctions, Outbrain and Google's video ad server before they load. It puts Fandom tabs to sleep after 10 idle minutes, or straight away with Alt+Shift+Z, to free memory. To leave Fandom wikis behind, add Indie Wiki Buddy, which sends you to independent wikis."
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock v1.4.1 blocks Amazon's and Google's ad auctions, Outbrain and Google's video ad server before they load. It puts Fandom tabs to sleep after 10 idle minutes, or straight away with Alt+Shift+Z, to free memory. To leave Fandom wikis behind, add Indie Wiki Buddy, which sends you to independent wikis.",
+     "verdict": "approved",
+     "notes": "R2 pass: R1 notes applied; facts match the code and BRIEF, mechanism named, no hype."
+    }
+   ],
+   "final": "Sweepr DeepBlock v1.4.1 blocks Amazon's and Google's ad auctions, Outbrain and Google's video ad server before they load. It puts Fandom tabs to sleep after 10 idle minutes, or straight away with Alt+Shift+Z, to free memory. To leave Fandom wikis behind, add Indie Wiki Buddy, which sends you to independent wikis.",
+   "iterationNote": "R1 caught 'ad-free wikis', vague networks and a repeat of the intro; R2 names the networks and says 'independent wikis'. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT3",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:187",
+   "element": "how-it-works bullet (sticky video)",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Sticky Video Player & IMA Ads: Rule #40 (imasdk.googleapis.com) plus deepstealth-main.js IMA stubs block third-party video ad calls, while our maintained extension/rules/abp_filter_list.txt defines Fandom rules (||services.fandom.com/icbm/api/*, ||vid.fandom.com^, fandom.com###featured-video-player,.top-ads-container,.bottom-ads-container,.rail-module.ad-slot). Use Hide Element (Element Zapper) on fandom.com if a sticky video box still appears under MV3 static rules.",
+   "draft": "Sticky video player: I block Google's video ad server, so the ad slot stays empty. If the video box still shows, right-click it and choose Hide distracting element.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sticky video player: I block Google's video ad server, so the ad slot stays empty. If the video box still shows, right-click it and choose Hide distracting element.",
+     "verdict": "rejected",
+     "notes": "C6: blocking Google's IMA server stops the pre-roll, but Fandom's own featured video (vid.fandom.com, first-party) still loads, so 'the ad slot stays empty' is wrong. Voice: 'I block' makes the maker the blocker; write 'Sweepr DeepBlock blocks'. The menu item only starts zapper mode (background.js:2120, 2447-2450); the hide happens when you then click the box (deepblock-content.js:585-617). Element Zapper is Pro-gated (background.js:2448 checks proActive). Suggested: 'Sticky video: Sweepr DeepBlock blocks Google's video ad server, so the pre-roll never plays. Fandom's own video box still loads. To hide it, right-click it, choose Hide distracting element on this page, then click the box.' Protected page: body only.",
+     "revised": "Sticky video: Sweepr DeepBlock blocks Google's video ad server, so the pre-roll never plays. Fandom's own video box still loads. To hide it, right-click it, choose Hide distracting element on this page, then click the box (a Pro feature)."
+    },
+    {
+     "round": 2,
+     "proposal": "Sticky video: Sweepr DeepBlock blocks Google's video ad server, so the pre-roll never plays. Fandom's own video box still loads. To hide it, right-click it, choose Hide distracting element on this page, then click the box (a Pro feature).",
+     "verdict": "approved",
+     "notes": "R2 pass: R1 notes applied; facts match the code and BRIEF, mechanism named, no hype."
+    }
+   ],
+   "final": "Sticky video: Sweepr DeepBlock blocks Google's video ad server, so the pre-roll never plays. Fandom's own video box still loads. To hide it, right-click it, choose Hide distracting element on this page, then click the box (a Pro feature).",
+   "iterationNote": "R1 caught a wrong 'slot stays empty' claim and the missing click step; R2 states both correctly and flags Pro. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT4",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:212",
+   "element": "community paragraph (ABP note)",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Across r/gaming and r/uBlockOrigin, players consistently recommend pairing a lightweight MV3 blocker with Indie Wiki Buddy (which automatically redirects Fandom search results to community-run independent wikis like wiki.gg, Weird Gloop, or UESP, or opens BreezeWiki mirrors). Note also that abp_filter_list.txt rules are maintained filter definitions, whereas MV3 runtime execution relies on our 36,019 static DNR rules, OTA dynamic rules, Element Zapper, and chrome.tabs.discard().",
+   "draft": "Delete the second sentence ('Note also that abp_filter_list.txt...'). Link the Reddit threads you mean instead of 'players consistently recommend'.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete the second sentence ('Note also that abp_filter_list.txt...'). Link the Reddit threads you mean instead of 'players consistently recommend'.",
+     "verdict": "rejected",
+     "notes": "Protected page. Cutting the abp_filter_list.txt sentence is right (that file is never loaded). But for sentence 1 the draft gives an instruction, not copy. 'Link the Reddit threads' is a proof-of-work artifact you do not have yet: write the sentence that ships now and put the links in proofOfWork. Cut 'lightweight' (unbacked) and 'consistently' (unmeasured). Suggested: 'On r/gaming and r/uBlockOrigin, players often suggest Indie Wiki Buddy. It sends Fandom search results to independent wikis such as wiki.gg and UESP, or to BreezeWiki.'",
+     "revised": "On r/gaming and r/uBlockOrigin, players often suggest Indie Wiki Buddy. It sends Fandom search results to independent wikis such as wiki.gg and UESP, or to BreezeWiki."
+    },
+    {
+     "round": 2,
+     "proposal": "On r/gaming and r/uBlockOrigin, players often suggest Indie Wiki Buddy. It sends Fandom search results to independent wikis such as wiki.gg and UESP, or to BreezeWiki.",
+     "verdict": "approved",
+     "notes": "R2 pass: R1 notes applied; facts match the code and BRIEF, mechanism named, no hype."
+    }
+   ],
+   "final": "On r/gaming and r/uBlockOrigin, players often suggest Indie Wiki Buddy. It sends Fandom search results to independent wikis such as wiki.gg and UESP, or to BreezeWiki.",
+   "iterationNote": "R1 cut the abp_filter_list.txt sentence and the unbacked adjectives; R2 ships real copy. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT5",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:221",
+   "element": "setup step 1",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Install SWEEPR Deepblock v1.4.0: Add v1.4.0 from /download with Video & Page Ad Blocking and Auto-Hibernate Idle Tabs enabled.",
+   "draft": "Install Sweepr DeepBlock v1.4.1 from /download. Video & Page Ad Blocking and Auto-Hibernate Idle Tabs are on by default.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Install Sweepr DeepBlock v1.4.1 from /download. Video & Page Ad Blocking and Auto-Hibernate Idle Tabs are on by default.",
+     "verdict": "approved",
+     "notes": "Pass: fixes v1.4.0 to v1.4.1 and is accurate: both engines switch on when the automatic trial starts (startAutomatic7DayTrial sets adBlocking and autoRamTamer to true, background.js:988-992)."
+    }
+   ],
+   "final": "Install Sweepr DeepBlock v1.4.1 from /download. Video & Page Ad Blocking and Auto-Hibernate Idle Tabs are on by default.",
+   "iterationNote": "R1 pass: corrected the version and the engine names to match the popup. Protected winner (SEO-solutions__fandom-game-wikis-reduce-browser-ram-usage): 'Fandom' and 'RAM' kept; slug/title/h1 unchanged; body edit goes to the tribunal via the logged registry conflict.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT6",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:222",
+   "element": "setup step 2",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Zap any sticky Fandom featured video frame once: If a first-party Fandom featured video container appears above an article, right-click it and choose Hide distracting element on this page to hide it across all Fandom wikis.",
+   "draft": "Hide the sticky video box: right-click it and choose Hide distracting element on this page. Each Fandom wiki has its own address, so do this once on each wiki you use.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Hide the sticky video box: right-click it and choose Hide distracting element on this page. Each Fandom wiki has its own address, so do this once on each wiki you use.",
+     "verdict": "rejected",
+     "notes": "Protected page. Good: it fixes the false 'across all Fandom wikis' claim. Hides are saved per hostname (deepblock-content.js:434, 613), and each wiki has its own subdomain. Missing step: The menu item only starts zapper mode (background.js:2120, 2447-2450); the hide happens when you then click the box (deepblock-content.js:585-617). Element Zapper is Pro-gated (background.js:2448 checks proActive). Rewrite: 'Hide the sticky video box: right-click it, choose Hide distracting element on this page, then click the box. Each Fandom wiki has its own address, so do this once per wiki.'",
+     "revised": "Hide the sticky video box: right-click it, choose Hide distracting element on this page, then click the box. Each Fandom wiki has its own address, so do this once per wiki."
+    },
+    {
+     "round": 2,
+     "proposal": "Hide the sticky video box: right-click it, choose Hide distracting element on this page, then click the box. Each Fandom wiki has its own address, so do this once per wiki.",
+     "verdict": "approved",
+     "notes": "R2 pass: R1 notes applied; facts match the code and BRIEF, mechanism named, no hype."
+    }
+   ],
+   "final": "Hide the sticky video box: right-click it, choose Hide distracting element on this page, then click the box. Each Fandom wiki has its own address, so do this once per wiki.",
+   "iterationNote": "R1 added the missing click step; R2 keeps the per-wiki fact from the code. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT7",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:295",
+   "element": "CTA button",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Install Free Extension",
+   "draft": "Start 7-day free trial",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Start 7-day free trial",
+     "verdict": "approved",
+     "notes": "Pass: 'Install Free Extension' was false (day 8 gates Pro features; revokeProState turns protection off). 'Start 7-day free trial' says what happens next and fits a button. Keep the existing href and its analytics event."
+    }
+   ],
+   "final": "Start 7-day free trial",
+   "iterationNote": "R1 pass: replaced a false 'Free' claim with the real 7-day trial. Protected winner (SEO-solutions__fandom-game-wikis-reduce-browser-ram-usage): 'Fandom' and 'RAM' kept; slug/title/h1 unchanged; body edit goes to the tribunal via the logged registry conflict.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT8",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:167",
+   "element": "eyebrow pill above h1",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "v1.4.0 • Fandom Bloat & Indie Wiki Guide",
+   "draft": "Delete the pill. If a label is needed: \"Fandom guide\"",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete the pill. If a label is needed: \"Fandom guide\"",
+     "verdict": "rejected",
+     "notes": "C10/C4: the draft offers two outcomes ('Delete the pill' or a fallback label), so the builder must choose. Commit to one: 'Delete the pill.' The version string and 'Shield' add nothing the h1 does not already say. Drop the fallback.",
+     "revised": "Delete the pill."
+    },
+    {
+     "round": 2,
+     "proposal": "Delete the pill.",
+     "verdict": "approved",
+     "notes": "R2 pass: one clear action. Final normalised to the [DELETE] form."
+    }
+   ],
+   "final": "[DELETE] Eyebrow pill repeats the h1 and adds a version string.",
+   "iterationNote": "R1 caught a two-option instruction; R2 committed to deleting the pill. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT9",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:180",
+   "element": "section h2 (how it works)",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Real Technical Cause of Fandom Memory Bloat & v1.4.0 Fixes",
+   "draft": "What gets blocked on Fandom",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What gets blocked on Fandom",
+     "verdict": "rejected",
+     "notes": "Site Swap fail: swap the site name and the heading still works. It also drops the mechanism the before named. Name what happens on this site: e.g. 'What fills RAM in a Fandom tab, and what gets blocked'. Protected page: keep 'Fandom' and 'RAM'.",
+     "revised": "What fills RAM in a Fandom tab, and what gets blocked"
+    },
+    {
+     "round": 2,
+     "proposal": "What fills RAM in a Fandom tab, and what gets blocked",
+     "verdict": "approved",
+     "notes": "R2 pass: site-specific result with its mechanism; under 70 characters."
+    }
+   ],
+   "final": "What fills RAM in a Fandom tab, and what gets blocked",
+   "iterationNote": "R1 caught a site-swappable heading; R2 names the on-site result. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT10",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:210",
+   "element": "amber callout h2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Community Consensus: Pair Indie Wiki Buddy or BreezeWiki Where Available",
+   "draft": "Add Indie Wiki Buddy for ad-free wikis",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add Indie Wiki Buddy for ad-free wikis",
+     "verdict": "rejected",
+     "notes": "C6: 'ad-free wikis' is not true for every Indie Wiki Buddy target (wiki.gg runs ads). Protected page. Suggest 'Add Indie Wiki Buddy to reach independent wikis'.",
+     "revised": "Add Indie Wiki Buddy to reach independent wikis"
+    },
+    {
+     "round": 2,
+     "proposal": "Add Indie Wiki Buddy to reach independent wikis",
+     "verdict": "approved",
+     "notes": "R2 pass: puts the real limit in the heading."
+    }
+   ],
+   "final": "Add Indie Wiki Buddy to reach independent wikis",
+   "iterationNote": "R1 caught a hedge that dropped the named limit; R2 states it. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT11",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:217",
+   "element": "setup section h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers",
+   "draft": "Set it up for Fandom in 3 steps",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Set it up for Fandom in 3 steps",
+     "verdict": "rejected",
+     "notes": "Site Swap fail: 'Set it up for X in 3 steps' fits every guide. Front-load the step that is specific to this site: e.g. 'Set up for Fandom, then hide the sticky video box'.",
+     "revised": "Set up for Fandom, then hide the sticky video box"
+    },
+    {
+     "round": 2,
+     "proposal": "Set up for Fandom, then hide the sticky video box",
+     "verdict": "approved",
+     "notes": "R2 pass: front-loads the site-specific step."
+    }
+   ],
+   "final": "Set up for Fandom, then hide the sticky video box",
+   "iterationNote": "R1 caught a site-swappable setup heading; R2 front-loads the site-specific step. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT12",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:229",
+   "element": "FAQ section h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Community Questions & Technical Answers",
+   "draft": "Questions about Fandom",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Questions about Fandom",
+     "verdict": "rejected",
+     "notes": "Site Swap fail and weak information scent: 'Questions about X' fits any page. Name the questions the section answers: e.g. 'Indie Wiki Buddy and keeping a map tab awake'. Also on this page: the copy names 'Never Snooze'; the real control is 'Keep Site Awake' (popup.js:383). Raise it as its own aiTell.",
+     "revised": "Indie Wiki Buddy and keeping a map tab awake"
+    },
+    {
+     "round": 2,
+     "proposal": "Indie Wiki Buddy and keeping a map tab awake",
+     "verdict": "approved",
+     "notes": "R2 pass: names the questions the section answers."
+    }
+   ],
+   "final": "Indie Wiki Buddy and keeping a map tab awake",
+   "iterationNote": "R1 caught a site-swappable FAQ heading; R2 names the actual questions. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT13",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:230",
+   "element": "pill next to FAQ h2",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Verified Research",
+   "draft": "Delete. FAQ answers are not research and nothing on the page shows a test.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete. FAQ answers are not research and nothing on the page shows a test.",
+     "verdict": "approved",
+     "notes": "Pass: 'Verified Research' claims a test that no artifact on the page backs (C6). Deleting is correct."
+    }
+   ],
+   "final": "Delete. FAQ answers are not research and nothing on the page shows a test.",
+   "iterationNote": "R1 pass: removes an unbacked 'Verified Research' badge.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT14",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:246",
+   "element": "screenshot section h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Verified v1.4.0 Product & Network Captures",
+   "draft": "Screenshots from my test browser (not taken on Fandom)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Screenshots from my test browser (not taken on Fandom)",
+     "verdict": "rejected",
+     "notes": "Rule breach: never call marketing mock-ups 'screenshots'. This section mixes store-asset slides (designed mock-ups showing YouTube and a sample news site) with a DevTools capture and a popup capture; 'Screenshots from my test browser' calls the mock-ups screenshots, and 'my test browser' cannot be checked. Rewrite as 'Mock-ups and captures of the extension (none taken on Fandom)'. Keep it under ~60 characters.",
+     "revised": "Mock-ups and captures (none taken on Fandom)"
+    },
+    {
+     "round": 2,
+     "proposal": "Mock-ups and captures (none taken on Fandom)",
+     "verdict": "approved",
+     "notes": "R2 pass: no longer calls mock-ups screenshots; says where they were not taken."
+    }
+   ],
+   "final": "Mock-ups and captures (none taken on Fandom)",
+   "iterationNote": "R1 caught mock-ups labelled as screenshots; R2 labels them as mock-ups and captures. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT15",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:262",
+   "element": "figcaption for slide-5-ram-tamer-privacy.webp (designed marketing slide)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Total Tab & RAM Tamer snoozing idle tabs alongside 229-parameter URL tracker stripping.",
+   "draft": "Design mock-up of the extension, not a capture from Fandom. My real Fandom screenshots are coming.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Design mock-up of the extension, not a capture from Fandom. My real Fandom screenshots are coming.",
+     "verdict": "rejected",
+     "notes": "C6/C10: drop 'My real ... screenshots are coming'. It is a promise with no date or artifact, and the template breaks grammar on plural names ('My real motorsport news sites screenshots'). Site Swap: the caption says nothing about the image. Describe what the mock-up shows, then the disclaimer: 'Mock-up: the Tab & RAM Tamer panel putting tabs to sleep after 10 minutes idle. Not taken on Fandom.'",
+     "revised": "Mock-up: the Tab & RAM Tamer panel putting tabs to sleep after 10 minutes idle. Not taken on Fandom."
+    },
+    {
+     "round": 2,
+     "proposal": "Mock-up: the Tab & RAM Tamer panel putting tabs to sleep after 10 minutes idle. Not taken on Fandom.",
+     "verdict": "approved",
+     "notes": "R2 pass: describes what the mock-up shows, drops the undated promise, keeps the disclaimer."
+    }
+   ],
+   "final": "Mock-up: the Tab & RAM Tamer panel putting tabs to sleep after 10 minutes idle. Not taken on Fandom.",
+   "iterationNote": "R1 caught a generic caption with an undated promise; R2 says what the mock-up shows. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT16",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:283",
+   "element": "figcaption for slide-1-hero-before-after.webp (designed marketing slide)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Before and after view showing clean web pages with ad slots and consent overlays removed.",
+   "draft": "Design mock-up of the extension, not a capture from Fandom. My real Fandom screenshots are coming.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Design mock-up of the extension, not a capture from Fandom. My real Fandom screenshots are coming.",
+     "verdict": "rejected",
+     "notes": "C6/C10: drop 'My real ... screenshots are coming'. It is a promise with no date or artifact, and the template breaks grammar on plural names ('My real motorsport news sites screenshots'). Site Swap: the caption says nothing about the image. Describe what the mock-up shows, then the disclaimer: 'Mock-up: YouTube with and without Sweepr DeepBlock, ads and the cookie box gone. Not taken on Fandom.'",
+     "revised": "Mock-up: YouTube with and without Sweepr DeepBlock, ads and the cookie box gone. Not taken on Fandom."
+    },
+    {
+     "round": 2,
+     "proposal": "Mock-up: YouTube with and without Sweepr DeepBlock, ads and the cookie box gone. Not taken on Fandom.",
+     "verdict": "approved",
+     "notes": "R2 pass: describes what the mock-up shows, drops the undated promise, keeps the disclaimer."
+    }
+   ],
+   "final": "Mock-up: YouTube with and without Sweepr DeepBlock, ads and the cookie box gone. Not taken on Fandom.",
+   "iterationNote": "R1 caught a generic caption with an undated promise; R2 says what the mock-up shows. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT17",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:291",
+   "element": "closing CTA h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Run Clean, Light Manifest V3 Filtering Across 5 Devices",
+   "draft": "Try it on Fandom free for 7 days",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try it on Fandom free for 7 days",
+     "verdict": "rejected",
+     "notes": "Site Swap fail: the same trial offer appears on all 40 guides, only the name changes. It also repeats the paragraph below ('Every Pro feature is free for 7 days'), C10. Make the h2 the result on this site and leave the offer to the paragraph: e.g. 'Keep Fandom tabs open; idle ones sleep after 10 minutes'. Under 60 characters.",
+     "revised": "Keep Fandom tabs open; idle ones sleep after 10 minutes"
+    },
+    {
+     "round": 2,
+     "proposal": "Keep Fandom tabs open; idle ones sleep after 10 minutes",
+     "verdict": "approved",
+     "notes": "R2 pass: names the result on this site and no longer repeats the 7-day offer in the paragraph."
+    }
+   ],
+   "final": "Keep Fandom tabs open; idle ones sleep after 10 minutes",
+   "iterationNote": "R1 caught a site-swappable CTA that repeated the trial line; R2 names the on-site result. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT18",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:292",
+   "element": "closing CTA paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": true,
+   "before": "36,019 static declarativeNetRequest rules (20,000 EasyList ads/trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 tracking-param stripper (229 params)), automatic cookie banner rejection, Element Zapper, and Total Tab & RAM Tamer.",
+   "draft": "Every Pro feature is free for 7 days, with no card. After that, Pro is £1.99 for the first month, then £4.99 a month, or £29.99 a year. It works on 5 devices and you can cancel in one click.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Every Pro feature is free for 7 days, with no card. After that, Pro is £1.99 for the first month, then £4.99 a month, or £29.99 a year. It works on 5 devices and you can cancel in one click.",
+     "verdict": "approved",
+     "notes": "Pass: every figure matches BRIEF (7-day no-card trial, £1.99 then £4.99/mo, £29.99/yr, 5 devices, 1-click cancel). Replaces a rule-count dump the reader cannot act on. Competitor Swap passes on the no-card trial and prices. The site hook belongs in the h2 above, which must not repeat the 7-day offer."
+    }
+   ],
+   "final": "Every Pro feature is free for 7 days, with no card. After that, Pro is £1.99 for the first month, then £4.99 a month, or £29.99 a year. It works on 5 devices and you can cancel in one click.",
+   "iterationNote": "R1 pass: swapped a 36,019-rule spec dump for the exact trial and price facts. Protected winner (SEO-solutions__fandom-game-wikis-reduce-browser-ram-usage): 'Fandom' and 'RAM' kept; slug/title/h1 unchanged; body edit goes to the tribunal via the logged registry conflict.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT19",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:301",
+   "element": "related links h2",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Related Verified Guides & Solutions",
+   "draft": "More guides like this",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "More guides like this",
+     "verdict": "rejected",
+     "notes": "C9 information scent: 'More guides like this' does not say what is behind the links (Fextralife, CurseForge, RAM guide and RAM calculator). Name the topics: e.g. 'More game wiki and tab memory guides'.",
+     "revised": "More game wiki and tab memory guides"
+    },
+    {
+     "round": 2,
+     "proposal": "More game wiki and tab memory guides",
+     "verdict": "approved",
+     "notes": "R2 pass: names the linked topics, so the heading has information scent."
+    }
+   ],
+   "final": "More game wiki and tab memory guides",
+   "iterationNote": "R1 caught a vague 'more guides' label; R2 names the linked topics. Protected winner: keyword kept, slug/title/h1 untouched; body edit goes to the tribunal.",
+   "status": "final"
+  },
+  {
+   "id": "solutions__fandom-game-wikis-reduce-browser-ram-usage-AT20",
+   "location": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:353",
+   "element": "mobile sticky bar subline",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "14-Day Money-Back Guarantee",
+   "draft": "7 days free. No card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "7 days free. No card.",
+     "verdict": "approved",
+     "notes": "Pass: pairs with the 'Install Now' button, front-loaded, 5 words, accurate (no card at install). The refund line belongs after purchase, not before install."
+    }
+   ],
+   "final": "7 days free. No card.",
+   "iterationNote": "R1 pass: swapped a refund line for the no-card trial fact that matters before install. Protected winner (SEO-solutions__fandom-game-wikis-reduce-browser-ram-usage): 'Fandom' and 'RAM' kept; slug/title/h1 unchanged; body edit goes to the tribunal via the logged registry conflict.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Chrome Task Manager capture: 10 Fandom wiki tabs open, extension off vs on, plus after Alt+Shift+Z, with tab count, date and machine noted (replaces the 'instead of inventing percentages' promise with a real number)",
+  "Dated Fandom before/after screenshot pair (Chrome, extension off/on), placed in the screenshot section at website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:246, replacing the store-assets/slide-* mock-ups",
+  "DevTools Network capture on a real Fandom page filtered to blocked requests, so the named networks on this page are shown, not asserted"
+ ],
+ "contentIssues": [
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "FKGL 14.84 (tests/e2e-seo-master harness computeFkglFromHtml; house target <= 8). Answer box website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:175 and bullets website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:184-189 are built from rule IDs (#1, #40), file names (deepstealth-main.js, tracker_params.json) and function names (unlockScrollIfFrozenByModal())",
+   "fix": "Lead every block with one plain sentence a non-developer can act on (what disappears, what keeps working). Move rule IDs, file names and function names into a single <details><summary>Technical detail for the curious</summary> block at the end of the 'What gets blocked' section."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Fail",
+   "evidence": "The same rule list appears three times: answer box (website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:175), 'how it works' bullets (website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:184+) and the table (website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:195+). The closing CTA paragraph website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:292 repeats the ruleset breakdown again.",
+   "fix": "Keep the table as the single source of 'what is blocked / what is not'. Cut the bullets to 2 outcome sentences. Replace the CTA paragraph with the pricing/trial sentence (see aiTells)."
+  },
+  {
+   "principle": "Practice Progressive Disclosure",
+   "status": "Fail",
+   "evidence": "Internal implementation detail shown at full weight above the fold: answer box website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:175",
+   "fix": "Collapse implementation detail into <details> (closed by default). Above the fold keep: what it blocks on this site, what it cannot block, one install button."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "Headings name mechanisms not results: website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:180 'Real Technical Cause of Fandom Memory Bloat & v1.4.0 Fixes'",
+   "fix": "Rewrite each h2 as the result the reader gets (see aiTells drafts), e.g. 'What gets blocked on Fandom'."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Brand written as 'SWEEPR Deepblock' in body (website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:175) but 'Sweepr DeepBlock' in nav and figcaptions; page speaks as 'Our'/'SWEEPR' not the sole-trader 'I' voice used on /, /pricing (changelog CL-P1-4).",
+   "fix": "Use 'Sweepr DeepBlock' everywhere in visible copy and switch to first person ('I block...', 'I have not tested...')."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Error Prevention",
+   "status": "Fail",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:222 says one zap hides the box 'across all Fandom wikis'; Element Zapper saves selectors per exact hostname (extension/content/deepblock-content.js:434-438, customMap[currentHost]), and each wiki is its own subdomain (e.g. eldenring.fandom.com)",
+   "fix": "Use the step 2 draft so readers expect to zap once per wiki."
+  },
+  {
+   "law": "Law of Similarity",
+   "status": "Needs Work",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:295 'Install Free Extension' where sibling pages use 'Start 7-Day Free Trial' for the same /download target",
+   "fix": "Use 'Start 7-day free trial' on every solutions page."
+  },
+  {
+   "law": "Cognitive Load",
+   "status": "Fail",
+   "evidence": "Mobile page is 7947px tall with 80 text elements; the answer to 'will it work on Fandom?' is buried in rule IDs at website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:175",
+   "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "Section h2 website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:246 labels the images 'Verified' but the store-assets/slide-*.webp images are designed marketing slides (slide-2 shows a YouTube mock-up, not Fandom); none of the images were captured on Fandom",
+   "fix": "Rename the section (see aiTells) and either remove the slide-* mock-ups or caption them as illustrations. Never use 'Verified' without a dated capture from the named site."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "Image section website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:246 promises screenshots for this site but shows generic assets; 'Inspect Full Benchmarks' link (website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:247) leads to site-wide benchmarks, not Fandom",
+   "fix": "Only promise what is behind the link: 'See my test results for all sites' for /benchmarks."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Needs Work",
+   "evidence": "First in-content install prompt is the closing CTA at website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:295; nothing follows the answer box (website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:173) where motivation peaks",
+   "fix": "Add one 'Start 7-day free trial' button (href=/download?install=1) directly under the answer box. Keep the existing href and cta_click tracking."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/solutions__fandom-game-wikis-reduce-browser-ram-usage.json mobile tapUnder44=2 tapUnder24=2; samples ['/download 82x20', 'Inspect Full Benchmarks → 158x16']",
+   "fix": "Inline text links in steps and the 'Inspect Benchmarks' link: add .py-3 .inline-block (min-height 44px) or wrap as full-width buttons on <640px."
+  },
+  {
+   "law": "Aesthetic-Usability Effect",
+   "status": "Needs Work",
+   "evidence": "8 stacked bordered .glass-card sections each with an uppercase 11px pill (render fontUnder12=5); reads as a template, not a hand-made guide",
+   "fix": "Remove the pills, drop the border on prose sections (keep it only on the table and CTA), and use spacing (mt-12) to separate sections."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+   "evidence": "render/solutions__fandom-game-wikis-reduce-browser-ram-usage.json desktop.maxLineCh/longLinesOver90ch",
+   "fix": "Add max-w-[68ch] to the answer box <div> and section prose wrappers (.space-y-4.text-sm)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "5 text elements under 12px (11px pills/eyebrows)",
+   "evidence": "render/solutions__fandom-game-wikis-reduce-browser-ram-usage.json mobile.fontUnder12",
+   "fix": "Replace text-[11px] with text-xs (12px) on remaining labels, or delete the pills (see deleteList)."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Version contradiction on the same page",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html: 'v1.4.0' x18 in body, JSON-LD softwareVersion 1.4.1, hub card /solutions:228 says 'v1.4.1'",
+   "fix": "Tribunal: body to v1.4.1."
+  },
+  {
+   "issue": "ABP Fandom rules described as protection",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:187, :212; extension/rules/abp_filter_list.txt is not referenced anywhere in the extension (grep 'abp_filter' extension/ = 0 hits; manifest.json rule_resources lists only 5 JSON rulesets)",
+   "fix": "Delete those clauses."
+  },
+  {
+   "issue": "Page sells tracker blocking but loads GA4 through a first-party /metrics proxy designed to survive blockers, with no disclosure on the page",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:41 gtag config transport_url '/metrics'; registry CRM-ga4-firstparty",
+   "fix": "Add one line in the footer: 'This site counts visits with Google Analytics, routed through my own server. No ad pixels.' with a link to /privacy. Removing GA is a tribunal item (registryConflicts)."
+  },
+  {
+   "issue": "Mobile sticky bar sells a refund guarantee at the install step, where the real offer is a no-card trial",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:353 '14-Day Money-Back Guarantee' beside 'Install Now' -> /download?install=1",
+   "fix": "Change the subline to '7 days free. No card.' Keep the 14-day refund on /pricing and checkout where money changes hands."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "No evidence that the extension was tried on Fandom: no dated capture, no before/after, no list of what was actually seen loading on the site",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:246 image section uses generic assets only",
+   "fix": "Add a dated Fandom before/after pair and a DevTools capture filtered to the site (see proofOfWork)."
+  },
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Closing CTA does not say what happens on day 8",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:292",
+   "fix": "Use the CTA paragraph draft in aiTells, which states trial length, no card, then prices and 1-click cancel."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Answer-box h2 restates the h1 as a question (keyword duplication) and adds a second near-identical heading",
+   "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:168 vs website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:174",
+   "fix": "Turn the answer box h2 into a short plain question (see aiTells) or a <p class=font-bold>; keep the h1 unchanged."
+  }
+ ],
+ "deleteList": [
+  "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:212 sentence about abp_filter_list.txt vs runtime: internal note, not reader help",
+  "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:167 eyebrow pill: decorative, repeats the version badge on every page",
+  "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:181 'v1.4.x Architecture' pill: no reader value",
+  "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:230 'Verified Research' pill: self-certifying label with no research shown",
+  "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html: store-assets/slide-*.webp figures in the 'Verified' screenshot grid (259, 280): marketing mock-ups presented as verification",
+  "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:292 ruleset breakdown in the CTA: fourth repeat of the rule counts on this page"
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "proposedChange": "Body edits: v1.4.0 -> v1.4.1, fix step 2 zap scope, remove ABP clauses, intro/answer drafts",
+   "why": "Protected winner; edits correct false claims without touching title, h1 or slug",
+   "tribunalId": "TR-127",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve the v1.4.1 tokens, the zap-scope sentence and removal of the ABP-protection clauses (:187, :212). Remove 'notorious' as a single-word cut. Reject the AT1-AT2 intro and answer rewrites until after the gate with a 14-day GSC CTR baseline. Keep title, h1, slug."
+  },
+  {
+   "registryId": "CL-v141",
+   "proposedChange": "Apply v1.4.1 parity to this frozen page",
+   "why": "Changelog says v1.4.1 parity everywhere; winner freeze left v1.4.0 in body",
+   "tribunalId": "TR-125",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Token-only swap of all 18 'v1.4.0' strings and the meta description token to 'v1.4.1'. No other edits under this ruling."
+  },
+  {
+   "registryId": "CL-notes-winners",
+   "proposedChange": "Permit factual-correction edits on this winner",
+   "why": "False zapper claim will generate support tickets",
+   "tribunalId": "TR-124",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Change only the step 2 sentence at :222 so it says zaps apply to the wiki you zapped on. Title, h1, slug and the 301 targets stay. Ship now."
+  },
+  {
+   "registryId": "CRM-ga4-firstparty",
+   "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+   "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim",
+   "tribunalId": "TR-126",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Add the GA4 disclosure line to the shared footer template, not page body. Do not remove GA4 from /solutions/*. Wording must match the TR-100 consent outcome."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Correct the 'across all Fandom wikis' zap claim",
+   "files": [
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html"
+   ],
+   "pillar": "B",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Replace line 222 with the step 2 draft (via tribunal)."
+  },
+  {
+   "priority": "P1",
+   "title": "Version parity v1.4.0 -> v1.4.1",
+   "files": [
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html"
+   ],
+   "pillar": "E",
+   "principle": "Cross-Page Consistency",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Replace all 18 'v1.4.0' strings in body (via tribunal)."
+  },
+  {
+   "priority": "P0",
+   "title": "Stop calling marketing mock-ups 'Verified screenshots'",
+   "files": [
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Rename h2 at line 246 to 'Screenshots from my test browser (not taken on Fandom)'; delete or re-caption every store-assets/slide-*.webp figure as 'Design mock-up'."
+  },
+  {
+   "priority": "P1",
+   "title": "Capture real Fandom proof",
+   "files": [
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html"
+   ],
+   "pillar": "A",
+   "principle": "Proof of Work",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Record a dated before/after of one Fandom page in Chrome with Sweepr DeepBlock off/on plus a DevTools Network capture filtered to blocked requests; replace the slide-* figures with them (WebP, width/height set)."
+  },
+  {
+   "priority": "P1",
+   "title": "Move implementation detail behind <details>",
+   "files": [
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html"
+   ],
+   "pillar": "B",
+   "principle": "Practice Progressive Disclosure",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Wrap rule IDs, file names and function names in one closed <details> per page; rewrite the visible text to FKGL <= 8."
+  },
+  {
+   "priority": "P1",
+   "title": "Replace rule-count CTA paragraph with trial and price facts",
+   "files": [
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Line 292: use the CTA paragraph draft (7 days free, no card, £1.99 then £4.99/mo or £29.99/yr, 5 devices, 1-click cancel)."
+  },
+  {
+   "priority": "P2",
+   "title": "Remove decorative pills and lift 11px text",
+   "files": [
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Delete the eyebrow and section pills; change remaining text-[11px] to text-xs; add max-w-[68ch] to prose."
+  }
+ ]
+}

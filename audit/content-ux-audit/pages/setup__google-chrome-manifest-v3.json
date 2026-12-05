@@ -1,0 +1,714 @@
+{
+ "slug": "setup__google-chrome-manifest-v3",
+ "url": "/setup/google-chrome-manifest-v3",
+ "file": "website/setup/google-chrome-manifest-v3.html",
+ "grade": "C",
+ "gradeRationale": "Correct store, correct Chrome 116+ floor (manifest.json:9) and a fair uBOL comparison, but the 4 install steps start 3.7 mobile screens down, FKGL is 12.16, and \"36,019 static C++ DNR rules\" is both jargon and inaccurate (the rules are JSON; Chrome applies them). No screenshot of the real install flow.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "C"
+ },
+ "summary": "Accurate Chrome facts buried under spec-sheet copy; a visitor who just wants to install has to scroll past five blocks to find step 1.",
+ "aiTells": [
+  {
+   "id": "setup__google-chrome-manifest-v3-AT1",
+   "location": "website/setup/google-chrome-manifest-v3.html:174",
+   "element": "hero subhead p",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Chrome retired Manifest V2 extensions including classic uBlock Origin. Configure SWEEPR Deepblock v1.4.1 on Chrome 116+ and Chromebooks with 36,019 static C++ DNR rules, cookie banner rejection, and tab hibernation.",
+   "draft": "Chrome has switched off the old uBlock Origin. Sweepr DeepBlock is built for the new rules. It blocks ads, clicks Reject on cookie banners and sleeps idle tabs on Chrome 116+ and Chromebooks.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Chrome has switched off the old uBlock Origin. Sweepr DeepBlock is built for the new rules. It blocks ads, clicks Reject on cookie banners and sleeps idle tabs on Chrome 116+ and Chromebooks.",
+     "verdict": "rejected",
+     "notes": "Browser Swap/accuracy: Chrome's own Memory Saver already sleeps inactive tabs, so 'sleeps idle tabs' is not a differentiator. 'built for the new rules' is vague (criterion 3): give the number. Rewrite: \"Chrome has switched off the old uBlock Origin. Sweepr DeepBlock was built for the new rules: 36,019 of them stop ads before they load. It also clicks Reject on cookie banners and sleeps tabs after 10 idle minutes, on Chrome 116+ and Chromebooks.\"",
+     "revised": "Chrome has switched off the old uBlock Origin. Sweepr DeepBlock was built for the new rules: 36,019 of them stop ads before they load. It also clicks Reject on cookie banners and sleeps tabs after 10 idle minutes, on Chrome 116+ and Chromebooks."
+    },
+    {
+     "round": 2,
+     "proposal": "Chrome has switched off the old uBlock Origin. Sweepr DeepBlock was built for the new rules: 36,019 of them stop ads before they load. It also clicks Reject on cookie banners and sleeps tabs after 10 idle minutes, on Chrome 116+ and Chromebooks.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Chrome has switched off the old uBlock Origin. Sweepr DeepBlock was built for the new rules: 36,019 of them stop ads before they load. It also clicks Reject on cookie banners and sleeps tabs after 10 idle minutes, on Chrome 116+ and Chromebooks.",
+   "iterationNote": "R1 added the 36,019 figure and stopped selling tab sleep as new to Chrome; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT2",
+   "location": "website/setup/google-chrome-manifest-v3.html:183",
+   "element": "callout h2",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Direct Answer: What Works on Chrome After Manifest V2 Was Retired?",
+   "draft": "What still blocks ads on Chrome now that Manifest V2 is gone?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What still blocks ads on Chrome now that Manifest V2 is gone?",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: 'Direct Answer:' label cut; the h2 is now the question Chrome users actually search."
+    }
+   ],
+   "final": "What still blocks ads on Chrome now that Manifest V2 is gone?",
+   "iterationNote": "R1 approved: 'Direct Answer:' label cut; the h2 is now the question Chrome users actually search.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT3",
+   "location": "website/setup/google-chrome-manifest-v3.html:184",
+   "element": "Direct Answer paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.1 compiles 36,019 static C++ DNR rules",
+   "draft": "Sweepr DeepBlock v1.4.1 hands Chrome 36,019 block rules. Chrome applies them itself, so ads are stopped before they load.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock v1.4.1 hands Chrome 36,019 block rules. Chrome applies them itself, so ads are stopped before they load.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: 'static C++ DNR rules' made plain while keeping the 36,019 figure and the mechanism (Chrome applies them)."
+    }
+   ],
+   "final": "Sweepr DeepBlock v1.4.1 hands Chrome 36,019 block rules. Chrome applies them itself, so ads are stopped before they load.",
+   "iterationNote": "R1 approved: 'static C++ DNR rules' made plain while keeping the 36,019 figure and the mechanism (Chrome applies them).",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT4",
+   "location": "website/setup/google-chrome-manifest-v3.html:188",
+   "element": "callout h2",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Honest Comparison vs Free uBlock Origin Lite & Non-Stacking Rule",
+   "draft": "uBlock Origin Lite or Sweepr DeepBlock? Pick one",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "uBlock Origin Lite or Sweepr DeepBlock? Pick one",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: 'Honest Comparison' hedge replaced with a clear pick-one stance."
+    }
+   ],
+   "final": "uBlock Origin Lite or Sweepr DeepBlock? Pick one",
+   "iterationNote": "R1 approved: 'Honest Comparison' hedge replaced with a clear pick-one stance.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT5",
+   "location": "website/setup/google-chrome-manifest-v3.html:189",
+   "element": "comparison bullet 1",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "uBOL is an excellent free open-source static MV3 filter—see our honest uBOL comparison.",
+   "draft": "uBOL is a good free blocker. If you only want ads gone, use it. I built Sweepr DeepBlock for what it skips: Reject clicks on cookie banners and idle tab sleep.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "uBOL is a good free blocker. If you only want ads gone, use it. I built Sweepr DeepBlock for what it skips: Reject clicks on cookie banners and idle tab sleep.",
+     "verdict": "rejected",
+     "notes": "'idle tab sleep' fails on Chrome: Memory Saver does that already. Name what uBOL truly skips: \"uBOL is a good free blocker. If you only want ads gone, use it. I built Sweepr DeepBlock for what it skips: clicking Reject on 160 cookie consent tools and cutting 229 tracking tags from links.\"",
+     "revised": "uBOL is a good free blocker. If you only want ads gone, use it. I built Sweepr DeepBlock for what it skips: clicking Reject on 160 cookie consent tools and cutting 229 tracking tags from links."
+    },
+    {
+     "round": 2,
+     "proposal": "uBOL is a good free blocker. If you only want ads gone, use it. I built Sweepr DeepBlock for what it skips: clicking Reject on 160 cookie consent tools and cutting 229 tracking tags from links.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "uBOL is a good free blocker. If you only want ads gone, use it. I built Sweepr DeepBlock for what it skips: clicking Reject on 160 cookie consent tools and cutting 229 tracking tags from links.",
+   "iterationNote": "R1 swapped tab sleep (Chrome has Memory Saver) for the 160 CMP and 229 parameter facts; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT6",
+   "location": "website/setup/google-chrome-manifest-v3.html:189",
+   "element": "comparison bullet 2",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Do not run uBOL, ABP, or AdGuard alongside SWEEPR in Chrome—stacking causes YouTube anti-adblock warnings.",
+   "draft": "Run one blocker only. Two blockers on YouTube often set off its ad blocker warning.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Run one blocker only. Two blockers on YouTube often set off its ad blocker warning.",
+     "verdict": "rejected",
+     "notes": "'often' is an unbacked frequency: write 'can'. Browser Swap Test FAIL: add the Chrome step. \"Run one blocker only. Two blockers on YouTube can set off its warning, so turn the other one off in chrome://extensions.\"",
+     "revised": "Run one blocker only. Two blockers on YouTube can set off its warning, so turn the other one off in chrome://extensions."
+    },
+    {
+     "round": 2,
+     "proposal": "Run one blocker only. Two blockers on YouTube can set off its warning, so turn the other one off in chrome://extensions.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Run one blocker only. Two blockers on YouTube can set off its warning, so turn the other one off in chrome://extensions.",
+   "iterationNote": "R1 cut 'often' and added the chrome://extensions step; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT7",
+   "location": "website/setup/google-chrome-manifest-v3.html:194",
+   "element": "architecture card h2",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Inside Chrome’s 36,019 Static + 100 OTA DNR Architecture",
+   "draft": "Why it stays light on a Chromebook",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Why it stays light on a Chromebook",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: architecture jargon h2 replaced with the Chromebook question the paragraph answers."
+    }
+   ],
+   "final": "Why it stays light on a Chromebook",
+   "iterationNote": "R1 approved: architecture jargon h2 replaced with the Chromebook question the paragraph answers.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT8",
+   "location": "website/setup/google-chrome-manifest-v3.html:197",
+   "element": "architecture card paragraph",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "That means minimal idle overhead on Chromebooks and laptops, paired with throttled MutationObserver content scripts for YouTube DOM cleanup and GDPR banner rejection.",
+   "draft": "The extension does not have to stay awake to filter, because Chrome does the blocking. See what I measured on /benchmarks.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The extension does not have to stay awake to filter, because Chrome does the blocking. See what I measured on /benchmarks.",
+     "verdict": "rejected",
+     "notes": "Criterion 6 FAIL: /benchmarks holds methodology and file names, not measurements (see pages/benchmarks.json, grade D), so 'See what I measured' points at nothing. Keep sentence 1 only: \"The extension does not have to stay awake to filter, because Chrome does the blocking.\"",
+     "revised": "The extension does not have to stay awake to filter, because Chrome does the blocking."
+    },
+    {
+     "round": 2,
+     "proposal": "The extension does not have to stay awake to filter, because Chrome does the blocking.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "The extension does not have to stay awake to filter, because Chrome does the blocking.",
+   "iterationNote": "R1 cut the pointer to a /benchmarks page that has no measurements; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT9",
+   "location": "website/setup/google-chrome-manifest-v3.html:224",
+   "element": "install step 3",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Click the puzzle icon, pin SWEEPR Deepblock to the toolbar—your no-card 7-day full Pro trial starts automatically on install (activate your Pro key before day 7, or click Details → Allow in Incognito if desired).",
+   "draft": "Click the puzzle icon and pin Sweepr DeepBlock. Your 7-day Pro trial has already started. No card needed.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Click the puzzle icon and pin Sweepr DeepBlock. Your 7-day Pro trial has already started. No card needed.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: puzzle-icon path kept, trial jargon ('activate your Pro key before day 7') cut."
+    }
+   ],
+   "final": "Click the puzzle icon and pin Sweepr DeepBlock. Your 7-day Pro trial has already started. No card needed.",
+   "iterationNote": "R1 approved: puzzle-icon path kept, trial jargon ('activate your Pro key before day 7') cut.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT10",
+   "location": "website/setup/google-chrome-manifest-v3.html:242",
+   "element": "FAQ 3 answer",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Yes. Chromebooks running ChromeOS 116+ use the exact same Chrome Web Store MV3 runtime and benefit immediately from 10-minute idle tab discarding on 4 GB / 8 GB devices.",
+   "draft": "Yes. ChromeOS 116+ installs the same Chrome Web Store version. Tabs you have not used for 10 minutes go to sleep, which gives memory back to the tab you are using.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Yes. ChromeOS 116+ installs the same Chrome Web Store version. Tabs you have not used for 10 minutes go to sleep, which gives memory back to the tab you are using.",
+     "verdict": "rejected",
+     "notes": "ChromeOS has Memory Saver too, so say what differs: \"Yes. ChromeOS 116+ installs the same Chrome Web Store version. It sleeps tabs after 10 idle minutes, and Alt+Shift+Z sleeps them all at once.\"",
+     "revised": "Yes. ChromeOS 116+ installs the same Chrome Web Store version. It sleeps tabs after 10 idle minutes, and Alt+Shift+Z sleeps them all at once."
+    },
+    {
+     "round": 2,
+     "proposal": "Yes. ChromeOS 116+ installs the same Chrome Web Store version. It sleeps tabs after 10 idle minutes, and Alt+Shift+Z sleeps them all at once.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Yes. ChromeOS 116+ installs the same Chrome Web Store version. It sleeps tabs after 10 idle minutes, and Alt+Shift+Z sleeps them all at once.",
+   "iterationNote": "R1 named what differs from ChromeOS Memory Saver; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT11",
+   "location": "website/setup/google-chrome-manifest-v3.html:166",
+   "element": "#glueStatusCard p (above h1)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Tested against live ad scripts, cookie pop-ups, and tab memory limits.",
+   "draft": "Check it on your own Chrome: the 8-point test lab takes 30 seconds.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check it on your own Chrome: the 8-point test lab takes 30 seconds.",
+     "verdict": "rejected",
+     "notes": "Criterion 2 + Browser Swap Test FAIL: swap 'Chrome' for any other browser and \"Check it on your own Chrome: the 8-point test lab takes 30 seconds.\" still works. Criterion 10 FAIL: the same <p> already ends 'Run the 8-point adblock test lab in 30 seconds', so the card now names the lab twice. Replace the whole <p> (keep the /tools/test-lab link on 'test lab') with one line that carries a Chrome fact, e.g. \"Check chrome://extensions shows one ad blocker switched on, then run the 8-point test lab.\"",
+     "revised": "Check chrome://extensions shows one ad blocker switched on, then run the 8-point test lab."
+    },
+    {
+     "round": 2,
+     "proposal": "Check chrome://extensions shows one ad blocker switched on, then run the 8-point test lab.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Check chrome://extensions shows one ad blocker switched on, then run the 8-point test lab.",
+   "iterationNote": "R1 caught a browser-swappable status line that named the test lab twice; R2 approved with a browser-specific step as the whole <p>.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT12",
+   "location": "website/setup/google-chrome-manifest-v3.html:250",
+   "element": "closing CTA block h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Block Ads, Cookie Banners & Trackers Across 5 Devices",
+   "draft": "One licence covers Chrome and 4 more devices",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One licence covers Chrome and 4 more devices",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: \"One licence covers Chrome and 4 more devices\" works on all 17 guides by changing one word; only the browser name is specific. Criterion 4: no stance. Use a Chrome-only fact and keep under ~60 chars, e.g. \"One licence: Chrome, your Chromebook and 3 more devices\"",
+     "revised": "One licence: Chrome, your Chromebook and 3 more devices"
+    },
+    {
+     "round": 2,
+     "proposal": "One licence: Chrome, your Chromebook and 3 more devices",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "One licence: Chrome, your Chromebook and 3 more devices",
+   "iterationNote": "R1 caught a browser-swappable h2; R2 approved with a browser-only fact.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT13",
+   "location": "website/setup/google-chrome-manifest-v3.html:251",
+   "element": "closing CTA block paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 static declarativeNetRequest rules (20,000 EasyList ads & trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 queryTransform stripping 229 tracking parameters) plus 100 OTA delta rules and 10-minute background tab hibernation.",
+   "draft": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+     "verdict": "rejected",
+     "notes": "Facts check out against BRIEF (7 days, no card, £1.99/£4.99/£29.99, 14-day refund). But Browser Swap Test FAIL: the paragraph is identical on all 17 guides and never says how to get it onto Chrome. Criterion 7: front-load the Chrome install route (the Chrome Web Store), then the price. Suggest: \"Add it to Chrome from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.\"",
+     "revised": "Add it to Chrome from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it to Chrome from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Add it to Chrome from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+   "iterationNote": "R1 caught a paragraph identical on all guides; R2 approved with the browser's install route first, prices per BRIEF.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT14",
+   "location": "website/setup/google-chrome-manifest-v3.html:291",
+   "element": "Next Steps card 2 body",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Install in 1 click with no credit card needed.",
+   "draft": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: vague '1 click' claim replaced with Chrome's real store (Chrome Web Store); no-card trial kept."
+    }
+   ],
+   "final": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+   "iterationNote": "R1 approved: vague '1 click' claim replaced with Chrome's real store (Chrome Web Store); no-card trial kept.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT15",
+   "location": "website/setup/google-chrome-manifest-v3.html:296",
+   "element": "Next Steps card 3 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Keep renewals flat with 1-click portal cancellation.",
+   "draft": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: identical on every guide, no Chrome fact. Criterion 8: '/login' is a URL path, not words; write 'from your account' and link it to /login. Card title is 'See Flat Pricing', so keep the price first. Suggest: \"£1.99 for month one, then £4.99 a month for Chrome and 4 more devices. Cancel in 1 click from your account.\"",
+     "revised": "£1.99 for month one, then £4.99 a month for Chrome and 4 more devices. Cancel in 1 click from your account."
+    },
+    {
+     "round": 2,
+     "proposal": "£1.99 for month one, then £4.99 a month for Chrome and 4 more devices. Cancel in 1 click from your account.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "£1.99 for month one, then £4.99 a month for Chrome and 4 more devices. Cancel in 1 click from your account.",
+   "iterationNote": "R1 replaced the raw '/login' path and added a browser fact; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__google-chrome-manifest-v3-AT16",
+   "location": "website/setup/google-chrome-manifest-v3.html:332",
+   "element": "mobile sticky bar subline + \"Install Now\" button",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "14-Day Money-Back Guarantee",
+   "draft": "Chrome is a desktop browser. Copy the link for your computer.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Chrome is a desktop browser. Copy the link for your computer.",
+     "verdict": "rejected",
+     "notes": "'Chrome is a desktop browser' is false: Chrome ships on Android and iOS, it just cannot add extensions there. Criterion 10 FAIL (fit): the subline is a 11px .truncate div beside the 44px button; at 390px about 40 characters fit, and \"Chrome is a desktop browser. Copy the link for your computer.\" is 61 so it gets cut mid-sentence. Use a short Chrome-specific subline, e.g. \"Chrome on phones cannot add extensions\" (38 chars), and rename the button 'Copy install link' so the label says what happens (criterion 9). The href change is already logged as CRM-install-param.",
+     "revised": "Subline: \"Chrome on phones cannot add extensions\". Button: \"Copy install link\"."
+    },
+    {
+     "round": 2,
+     "proposal": "Subline: \"Chrome on phones cannot add extensions\". Button: \"Copy install link\".",
+     "verdict": "rejected",
+     "notes": "Measured at 390px with Playwright (fallback fonts): with the proposed 'Copy install link' button the .truncate subline gets 171px. 'Chrome on phones cannot add extensions' needs 224px. Use: Subline: \"Chrome on phones: no add-ons\". Button: \"Copy install link\".",
+     "revised": "Subline: \"Chrome on phones: no add-ons\". Button: \"Copy install link\"."
+    },
+    {
+     "round": 3,
+     "proposal": "Subline: \"Chrome on phones: no add-ons\". Button: \"Copy install link\".",
+     "verdict": "approved",
+     "notes": "Approved: R2 notes addressed exactly; A-grade on CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Subline: \"Chrome on phones: no add-ons\". Button: \"Copy install link\".",
+   "iterationNote": "R1 caught a false or cut-off 'desktop browser' subline; R2 caught truncation beside 'Copy install link' (Playwright, 390px); R3 approved, fits within the 171px subline. Copy-link button is a proposal (CRM-install-param).",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Screenshot of chrome://extensions on a Chromebook with Sweepr DeepBlock pinned, plus Task Manager memory before and after the 10-minute tab sleep (only if you measure it; label device and tab count).",
+  "Annotated screenshot of the real Chrome Web Store listing and its permission dialog on Chrome (WebP, 1200px wide, alt text) placed inside step 1.",
+  "A 10-second screen recording (WebM/MP4, muted, poster frame) of a clean Chrome profile: install, pin icon, open a cookie-banner site, banner rejected. Place after the steps."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Practice Progressive Disclosure",
+   "status": "Needs Work",
+   "evidence": "website/setup/google-chrome-manifest-v3.html:194 architecture card and the 3-row table sit between the hero and the install steps.",
+   "fix": "Wrap the architecture card and table in <details><summary>How it works on Chrome</summary> and place after the FAQ."
+  },
+  {
+   "principle": "Write for Scannability",
+   "status": "Needs Work",
+   "evidence": "Step 3 at website/setup/google-chrome-manifest-v3.html:224 packs pinning, trial, licence key and incognito into one 45-word item.",
+   "fix": "Split into step 3 \"Pin the icon\" and an optional step 5 \"Allow in Incognito: Details, then Allow in Incognito\"."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "Install steps <ol> at website/setup/google-chrome-manifest-v3.html:221 start at y=3103px of 6744px on mobile 390 (3.7 screens down) and y=1863px on desktop 1440 (measured with headless Chrome against localhost:3456). Glue card, header, Direct Answer, caveats, architecture card and table all come first.",
+   "fix": "Move the <ol> section directly under </header> and rename it \"Install on Chrome in 4 steps\". Push the architecture card and table below the FAQ."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "FKGL 12.16 on main prose (computeFkglFromHtml, target <= 8). Jargon in body: \"declarativeNetRequest\", \"queryTransform\", \"Shadow-DOM\", \"OTA delta rules\", \"scriptlet\". CTA block paragraph website/setup/google-chrome-manifest-v3.html:251 is one 50-word sentence.",
+   "fix": "Keep one plain sentence per mechanism (\"It blocks ad requests before they load\"). Move rule counts and API names into a <details> \"Technical detail\" block. Re-run computeFkglFromHtml until <= 8."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "No sentence on this page explains the permissions the Chrome Web Store prompt will show. extension/manifest.json:16-32 requests host_permissions <all_urls>, tabs, scripting, identity and identity.email.",
+   "fix": "Add above the install step: \"Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\" Link to /privacy."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "The 36,019-rule breakdown appears in the Direct Answer or architecture card and again in the CTA block (website/setup/google-chrome-manifest-v3.html:251). Three CTA zones close the page: CTA block, \"Related Browser Setups\" (website/setup/google-chrome-manifest-v3.html:260), \"Next Steps\" (website/setup/google-chrome-manifest-v3.html:281).",
+   "fix": "State the rule count once, in the technical <details>. Keep one closing block: the Next Steps grid, with the install card first."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Body says \"SWEEPR Deepblock\" while nav (website/setup/google-chrome-manifest-v3.html:91) and sticky bar say \"Sweepr DeepBlock\". The page speaks as a faceless brand; no first-person maker voice. 3 em-dashes in main prose (countEmDashes).",
+   "fix": "Replace every \"SWEEPR Deepblock\" with \"Sweepr DeepBlock\". Write tips as the maker: \"I tested this on ...\" only where a test exists. Replace each em-dash with a full stop or comma."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Paradox of the Active User",
+   "status": "Fail",
+   "evidence": "Users scan for \"how do I install on Chrome\". The numbered steps start 3.7 mobile screens down (y=3103px). The first screen is a status card plus a 3-line H1.",
+   "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "Mobile first screen CTAs (render/setup__google-chrome-manifest-v3.json mobile.aboveFoldCtas): ['🇬🇧 EN', 'Login', 'Install from Chrome Web Store →', 'Verify in Live Test Lab', 'Pro Plans (£1.99 Intro)', 'Install Now']. Hero row website/setup/google-chrome-manifest-v3.html:176 offers install, test lab and \"Pro Plans (£1.99 Intro)\" side by side.",
+   "fix": "One primary button (store install). Demote the test lab to a text link after the steps. Delete the pricing button from the hero."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/setup__google-chrome-manifest-v3.json mobile.tapUnder24=5, tapUnder44=2; samples ['uBOL comparison 138x20', '/benchmarks 103x20', 'Chrome Web Store 145x20', 'Live Anti-Detection Test Lab 219x20']. Inline store links inside steps are 20px tall.",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; } and make the in-step store link a full .btn (min-height:48px)."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "nav.js:398 already detects the browser (detectedPlatform) but this page never uses it. No official store badge, no screenshot of the Chrome Web Store listing.",
+   "fix": "If detectedPlatform does not match Chrome, show a one-line note above step 1: \"You are on X. Use the X guide instead.\" Add the official Chrome Web Store badge as the step-1 button."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "One tool, four names on this page: \"8-point adblock test lab\" (website/setup/google-chrome-manifest-v3.html:166), \"Verify in Live Test Lab\", \"Live Anti-Detection Test Lab\", \"Run 8/8 Adblock Test Lab\".",
+   "fix": "Use one label everywhere: \"8-point test lab\"."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Needs Work",
+   "evidence": "Next Steps grid (website/setup/google-chrome-manifest-v3.html:284) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+   "fix": "Order: 1. Install on Chrome, 2. Run the test lab, 3. See prices."
+  },
+  {
+   "law": "Occam's Razor",
+   "status": "Needs Work",
+   "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/google-chrome-manifest-v3.html:260), Next Steps, then an 18-link footer. Mobile doc height 6744px.",
+   "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Chrome users."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Fail",
+   "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/google-chrome-manifest-v3.html:173 and the step list).",
+   "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+   "evidence": "render/setup__google-chrome-manifest-v3.json desktop.maxLineCh=91, longLinesOver90ch=10",
+   "fix": "main p, main li { max-width: 72ch; } (the callout <div> and .glass-card sections have no max-width on their text)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "5 inline links under 24px tall, below WCAG 2.2 target size.",
+   "evidence": "render/setup__google-chrome-manifest-v3.json mobile.tapSamples=['uBOL comparison 138x20', '/benchmarks 103x20', 'Chrome Web Store 145x20', 'Live Anti-Detection Test Lab 219x20', 'v1.4.1 Benchmarks 143x20']",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "3 text elements under 12px (text-[10px]/text-[11px] badge pills) and 28 under 14px.",
+   "evidence": "render/setup__google-chrome-manifest-v3.json mobile.fontUnder12=3, fontUnder14=28",
+   "fix": "Replace text-[10px] and text-[11px] with text-xs (12px) on badges; set table cells to text-[15px] on < 640px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Page is 6744px tall on a 844px screen and the install steps sit at y=3103px.",
+   "evidence": "headless Chrome 390x844 measurement; render/setup__google-chrome-manifest-v3.json mobile.docHeightPx=6744",
+   "fix": "Move the steps under the header (see Front-Load fix). Collapse the table and architecture card into <details> on < 768px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Chrome extensions cannot be installed from a phone, yet the hero button and the sticky \"Install Now\" are the same as on desktop. Mobile Chrome/Safari users hit a store page they cannot use.",
+   "evidence": "website/setup/google-chrome-manifest-v3.html:334 links /download?install=1; server.js /download handler only redirects desktop Chromium/Firefox UAs.",
+   "fix": "On < 768px swap the sticky button for \"Copy link for desktop\" (navigator.share with clipboard fallback). Keep the href for desktop."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "The page sells tracker blocking but loads GA4 (G-01MNBQSL9K) through a first-party /metrics proxy, and never says so.",
+   "evidence": "website/setup/google-chrome-manifest-v3.html:37-68 (gtag config with transport_url /metrics, lazy /metrics/js loader)",
+   "fix": "Add one line in the footer of setup pages: \"This site counts visits with Google Analytics, sent through my own server. No ad pixels.\" Link /privacy. (GA4 transport itself is registry CRM-ga4-firstparty; do not change it here.)"
+  },
+  {
+   "issue": "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable.",
+   "evidence": "extension/manifest.json:24-25 (identity, identity.email); extension/background.js:1354-1372 getProfileUserInfo",
+   "fix": "In the permission explainer add: \"It can read your browser account email only to restore your licence. It is not used for ads.\""
+  },
+  {
+   "issue": "\"See Flat Pricing\" and \"Keep renewals flat\" contradict the real price step from £1.99 to £4.99 a month.",
+   "evidence": "website/setup/google-chrome-manifest-v3.html:295, website/setup/google-chrome-manifest-v3.html:296",
+   "fix": "\"See what you pay after the trial\" / \"£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.\""
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Trial wording \"activate your Pro key before day 7\" implies a key is needed to keep blocking; canonical fact is that day 8 gates Pro features only.",
+   "evidence": "website/setup/google-chrome-manifest-v3.html:224",
+   "fix": "\"Your 7-day Pro trial starts on install. On day 8 the Pro features lock unless you pick a plan.\""
+  },
+  {
+   "stage": "Discovery",
+   "issue": "Time to Value: a visitor scrolls 3.7 mobile screens past 5 blocks before the first install step.",
+   "evidence": "steps at y=3103px (mobile), y=1863px (desktop)",
+   "fix": "Steps first, explanation after."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "No \"what happens after you click Add\" block: the welcome tab, the toolbar pin, the trial start and the day-8 Pro lock are not shown in order.",
+   "evidence": "steps website/setup/google-chrome-manifest-v3.html:221 mention the trial in a parenthetical only",
+   "fix": "Add a 3-line \"After install\" list: \"A welcome tab opens. Pin the icon from the puzzle menu. Your 7-day Pro trial starts now; on day 8 Pro features lock unless you pick a plan.\""
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No troubleshooting or support exit: nothing for \"the store button does nothing\" or \"YouTube still shows ads\".",
+   "evidence": "no link to /support between the steps and the FAQ",
+   "fix": "Add after the steps: \"Stuck? Email support@sweeprdeepblock.com with your Chrome version. A person replies, not a bot.\""
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "TechArticle dateModified is 2026-11-23 but the visible card says verified 4 Dec 2026.",
+   "evidence": "website/setup/google-chrome-manifest-v3.html:36 JSON-LD dateModified vs website/setup/google-chrome-manifest-v3.html:163",
+   "fix": "Set dateModified to the date of the last real content change on this page; keep the two in sync from one build value. (Schema change: registry conflict.)"
+  },
+  {
+   "issue": "Setup article carries a SoftwareApplication with a 4-offer AggregateOffer that duplicates /pricing; it adds pricing noise to a how-to result.",
+   "evidence": "website/setup/google-chrome-manifest-v3.html:36 offers AggregateOffer lowPrice 1.99 highPrice 89.99",
+   "fix": "Keep SoftwareApplication @id reference only; let /pricing own offers. (Schema change: registry conflict.)"
+  }
+ ],
+ "deleteList": [
+  "Table row \"Stock Google Chrome\" (website/setup/google-chrome-manifest-v3.html:208): states the obvious and lengthens the scroll to the steps.",
+  "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/google-chrome-manifest-v3.html:178): pricing before install splits attention; pricing is 1 click away in the nav.",
+  "Closing CTA block section (website/setup/google-chrome-manifest-v3.html:251): repeats the rule breakdown and duplicates Next Steps.",
+  "\"Related Browser Setups & Guides\" grid (website/setup/google-chrome-manifest-v3.html:260): third link farm before an 18-link footer; keep at most 2 links inside the FAQ instead."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Change the static \"Last verified\" card body on this page to a Chrome-specific line and move the card below the install steps.",
+   "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages.",
+   "tribunalId": "TR-46",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Move the card below the install steps; keep its id. Wording must stay true: 'v1.4.1 release tests' unless that browser was actually tested, never 'tested on <browser>' without a test record. Exclude the protected /setup/thorium-chromium-browser and /setup/brave-macos-apple-silicon."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+   "why": "The sticky button sends phone visitors to a store they cannot install from.",
+   "tribunalId": "TR-50",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Exclude kiwi-browser-android and mozilla-firefox-desktop-android (and any browser that installs extensions on Android); also exclude the protected setup winners. Implement as one body-class switch, mobile only. 'Copy install link' fires a new event install_link_copied, not extension_install_started. Template ?install=1 hrefs stay intact."
+  },
+  {
+   "registryId": "SEO-setup__google-chrome-manifest-v3",
+   "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+   "why": "Visible date and schema date disagree; offers duplicate /pricing.",
+   "tribunalId": "TR-51",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Set each page's TechArticle dateModified to the real last-edit date (git). Replace the AggregateOffer with one Offer: price 1.99 GBP, description 'First month, then £4.99/month', matching CL-notes-SOT. Never add ratings or reviews to make the page eligible. Exclude thorium and brave-macos-apple-silicon. Verify with Rich Results Test."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+   "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use.",
+   "tribunalId": "TR-50",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Exclude kiwi-browser-android and mozilla-firefox-desktop-android (and any browser that installs extensions on Android); also exclude the protected setup winners. Implement as one body-class switch, mobile only. 'Copy install link' fires a new event install_link_copied, not extension_install_started. Template ?install=1 hrefs stay intact."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Replace \"36,019 static C++ DNR rules\" with an accurate plain line",
+   "files": [
+    "website/setup/google-chrome-manifest-v3.html"
+   ],
+   "pillar": "A",
+   "principle": "Use Plain, Everyday Language",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Hero subhead and Direct Answer: use the drafts in aiTells; the rules are JSON that Chrome applies, not C++ code."
+  },
+  {
+   "priority": "P0",
+   "title": "Move the Chrome install steps into the first screen",
+   "files": [
+    "website/setup/google-chrome-manifest-v3.html"
+   ],
+   "pillar": "D",
+   "principle": "Paradox of the Active User",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Cut the <section> containing <ol> (website/setup/google-chrome-manifest-v3.html:221) and paste it directly after </header>. Put the store button inside step 1."
+  },
+  {
+   "priority": "P1",
+   "title": "Add a permission explainer above the store button",
+   "files": [
+    "website/setup/google-chrome-manifest-v3.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Insert a <p class=\"text-sm\"> with: \"Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\""
+  },
+  {
+   "priority": "P1",
+   "title": "Replace template CTA and Next Steps copy with the drafts in aiTells",
+   "files": [
+    "website/setup/google-chrome-manifest-v3.html"
+   ],
+   "pillar": "A",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete the CTA block; reorder Next Steps to install, test lab, prices; replace \"1 click\" and \"flat\" claims."
+  },
+  {
+   "priority": "P2",
+   "title": "Cap line length and fix tap targets",
+   "files": [
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Fitts's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "main p, main li { max-width:72ch } and main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px }; badges text-xs."
+  },
+  {
+   "priority": "P1",
+   "title": "Mobile fallback for a desktop-only browser",
+   "files": [
+    "website/setup/google-chrome-manifest-v3.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "At < 768px show: \"Chrome add-ons install on a computer. Copy this page link and open it there.\" with a navigator.share/clipboard button; hide the store button."
+  }
+ ]
+}

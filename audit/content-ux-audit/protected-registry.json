@@ -1,0 +1,3104 @@
+{
+ "generatedAt": "2026-12-04T22:28:13.413Z",
+ "howToUse": "Any proposed fix that changes a title, h1, meta description, slug, canonical, schema, hreflang, sitemap/robots state, a protected winner page, an analytics event, a form field, a funnel URL parameter, a billing hook, or a canonical fact must be logged to tribunal.md (Challenger / Defender / Judge) before it enters the action plan.",
+ "protectedWinners": [
+  "/setup/brave-macos-apple-silicon",
+  "/setup/thorium-chromium-browser",
+  "/solutions/1337x-torrent-indexer-block-video-ads",
+  "/solutions/fandom-game-wikis-reduce-browser-ram-usage",
+  "/solutions/geeksforgeeks-dev-portals-block-video-ads",
+  "/solutions/investing-tradingview-charts-filter-ai-slop-and-scams"
+ ],
+ "pruneGateHeldRoutes": [
+  "/ai-info",
+  "/deals",
+  "/reddit",
+  "/releases",
+  "/videos/*",
+  "/faq/*",
+  "/en-au",
+  "/en-ca",
+  "/en-ie",
+  "/en-nz"
+ ],
+ "changelog": [
+  {
+   "id": "CL-notes-SOT",
+   "source": "notes.md section 1",
+   "summary": "Canonical facts: v1.4.1, 36,019 static DNR rules in 5 rulesets, 100 OTA, 160 CMPs, 229 params; 7-day no-card trial; £1.99 first month then £4.99/mo, £19.99/6mo, £29.99/yr, £89.99/yr Suite; 5 devices; 14-day refund; 1-click /login cancel; Safari = App Store review. Unified SVO sentence."
+  },
+  {
+   "id": "CL-notes-winners",
+   "source": "notes.md section 3",
+   "summary": "6 protected ranking winners: keep slug/title/h1/body."
+  },
+  {
+   "id": "CL-P0-1",
+   "source": "notes.md / CRM changelog 258",
+   "summary": "Ad pixels, cross-site UTMs and sweepr-vpn-* removed."
+  },
+  {
+   "id": "CL-P0-3",
+   "source": "notes.md / CRM 258, 261",
+   "summary": "410 purge, 1337x restored to index, legacy sitemaps deleted; Prune-Before-Launch Gate HELD: do not add /ai-info /deals /reddit /releases /videos /faq /en-* to sitemap or IndexNow before ~2026-12-24 and >=85% indexation."
+  },
+  {
+   "id": "CL-P0-6",
+   "source": "notes.md / CRM 258",
+   "summary": "Curated 12-18 link BOFU footer; H1->H2->H3 hierarchy fixed on kept routes."
+  },
+  {
+   "id": "CL-P1-1",
+   "source": "notes.md / CRM 259",
+   "summary": "Speculation rules on public templates."
+  },
+  {
+   "id": "CL-P1-2",
+   "source": "notes.md / CRM 259",
+   "summary": "Static #mobileNavDrawer, >=48px targets, 16px text, <=72ch, #047857 contrast."
+  },
+  {
+   "id": "CL-P1-3",
+   "source": "notes.md / CRM 259",
+   "summary": "Glue status card + 6-step demo + next-step journey cards (data-sweepr-related, nextStepHeading)."
+  },
+  {
+   "id": "CL-P1-4",
+   "source": "notes.md / CRM 259; m4_roadmap_patches_copy.md section 3",
+   "summary": "Rewritten copy at FKGL <= 8.5, 0 em-dashes, sole-trader \"I\" voice on /, /pricing, /download, /vs/total-adblock, /vs/ublock-origin-lite, support, refund, order, deals, reddit, faq."
+  },
+  {
+   "id": "CL-P1-5",
+   "source": "notes.md / CRM 259",
+   "summary": "/welcome & /uninstall noindex; /ai-info, /deals, /reddit, /releases built and held from sitemap."
+  },
+  {
+   "id": "CL-P1-6",
+   "source": "notes.md / CRM 259",
+   "summary": "robots.txt AI search vs training split; favicons + unique og:image; 5,983 comments stripped; /test-lab -> /tools/test-lab 301."
+  },
+  {
+   "id": "CL-P2",
+   "source": "notes.md / CRM 260",
+   "summary": "WebP + srcset, 1y immutable caching; staged /videos, /faq, en-AU/CA/IE/NZ; benchmarks csv/json; markdown negotiation; daily-50 frozen."
+  },
+  {
+   "id": "CL-v141",
+   "source": "notes.md / CRM 265",
+   "summary": "v1.4.1 parity across extension, Safari, Android, installers, JSON-LD."
+  },
+  {
+   "id": "CL-2026-12-04",
+   "source": "this session (commits fe5e70d, 9cff722)",
+   "summary": "Static \"Last verified 4 Dec 2026\" card (39 pages), \"Start 7-Day Free Trial\" CTA, host canonicalization, single-source pricing, glossary bridges."
+  },
+  {
+   "id": "CL-tech-seo-log",
+   "source": "TECHNICAL_SEO_AUDIT_LOG.md (74 entries, 2026-10-22..2026-12-03)",
+   "summary": "Static Tailwind (no CDN), deprecated FAQPage/HowTo schema removed, hreflang 5-tag on locale hubs, sitemap partitioning, IndexNow submissions."
+  },
+  {
+   "id": "CL-crm-remote",
+   "source": "Railway CRM SEO changelog IDs 257-261, 265, 270",
+   "summary": "Entries live in the CRM (not in repo); repo summaries above mirror them."
+  }
+ ],
+ "seo": [
+  {
+   "id": "SEO-benchmarks",
+   "url": "/benchmarks",
+   "file": "website/benchmarks.html",
+   "slug": "/benchmarks",
+   "title": "SWEEPR Deepblock v1.4.1 Benchmarks &amp; MV3 Architecture (2026)",
+   "h1": "SWEEPR Deepblock v1.4.1 Benchmarks Manifest V3 Architecture",
+   "metaDescription": "Verified SWEEPR Deepblock v1.4.1 MV3 benchmarks: 36,019 static DNR rules, 100 OTA rules, 8/8 Test Lab score, 160 CMP auto-reject, and 7-day free Pro trial.",
+   "canonical": "https://sweeprdeepblock.com/benchmarks",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Dataset",
+    "DataDownload"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-download",
+   "url": "/download",
+   "file": "website/download.html",
+   "slug": "/download",
+   "title": "Download Sweepr DeepBlock Extension v1.4.1 [Just Updated]",
+   "h1": "Install Sweepr DeepBlock",
+   "metaDescription": "Install Sweepr DeepBlock v1.4.1 for Chrome, Edge, Firefox 128.0+, Brave &amp; Opera. Start a 7-day free Pro trial with no credit card required.",
+   "canonical": "https://sweeprdeepblock.com/download",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-glossary",
+   "url": "/glossary",
+   "file": "website/glossary/index.html",
+   "slug": "/glossary",
+   "title": "Browser Privacy &amp; MV3 Glossary | Sweepr DeepBlock",
+   "h1": "Browser Privacy, Manifest V3 Ad-Tech Glossary",
+   "metaDescription": "Technical glossary explaining Manifest V3 declarativeNetRequest, CNAME cloaking, canvas fingerprinting, TCF v2.2 CMPs, URL stripping, and tab hibernation.",
+   "canonical": "https://sweeprdeepblock.com/glossary",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "DefinedTermSet",
+    "DefinedTerm"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-automatically-reject-cookie-banners-uk",
+   "url": "/guides/how-to-automatically-reject-cookie-banners-uk",
+   "file": "website/guides/how-to-automatically-reject-cookie-banners-uk.html",
+   "slug": "/guides/how-to-automatically-reject-cookie-banners-uk",
+   "title": "Automatically Reject Cookies (2026): Auto-Decline Popups",
+   "h1": "How to Automatically Reject Cookie Banners Without Breaking Page Scroll",
+   "metaDescription": "Auto-reject UK and EU GDPR cookie banners in Chrome, Edge, Brave, Opera, and Firefox without breaking page scroll or accepting hidden tracking.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-automatically-reject-cookie-banners-uk",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "url": "/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "file": "website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html",
+   "slug": "/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "title": "Reddit Promoted Ad Blocker: Hide Sponsored Posts (2026)",
+   "h1": "Reddit Promoted Ad Blocker: How to Hide Sponsored Posts in Feeds Comments",
+   "metaDescription": "Hide Promoted posts and sponsored comment ads on Shreddit and Old Reddit desktop feeds, strip outbound tracking params, and avoid link traps.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-block-sponsored-ads-on-google-search-2026",
+   "url": "/guides/how-to-block-sponsored-ads-on-google-search-2026",
+   "file": "website/guides/how-to-block-sponsored-ads-on-google-search-2026.html",
+   "slug": "/guides/how-to-block-sponsored-ads-on-google-search-2026",
+   "title": "How to Remove Sponsored Ads &amp; Overviews on Google Search",
+   "h1": "How to Remove Sponsored Ads and Shopping Clutter From Google Search",
+   "metaDescription": "Block Sponsored text ads and Shopping tracking on Google Search with DNR + cosmetic rules, and use &amp;udm=14 to hide AI Overviews cleanly.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-block-sponsored-ads-on-google-search-2026",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-block-sponsored-ads-on-yahoo-finance",
+   "url": "/guides/how-to-block-sponsored-ads-on-yahoo-finance",
+   "file": "website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html",
+   "slug": "/guides/how-to-block-sponsored-ads-on-yahoo-finance",
+   "title": "Block Yahoo Finance Video Ads &amp; Banners (2026 Guide)",
+   "h1": "How to Stop Sponsored Ads Autoplay Videos on Yahoo Finance",
+   "metaDescription": "Stop autoplay video commercials, Taboola/Outbrain widgets, and Next.js Ad-Shield anti-adblock containers on Yahoo Finance.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-block-sponsored-ads-on-yahoo-finance",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "url": "/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "file": "website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html",
+   "slug": "/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "title": "How to Stop Spam Ads &amp; Promoted Posts on X / Twitter",
+   "h1": "How to Stop Spam Ads and Promoted Posts on X / Twitter Web",
+   "metaDescription": "Block ads-twitter.com telemetry, strip twclid click tracking, block malvertising reply links, and hide promoted cards on X desktop web.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-block-tab-freeze-crypto-miner-scripts",
+   "url": "/guides/how-to-block-tab-freeze-crypto-miner-scripts",
+   "file": "website/guides/how-to-block-tab-freeze-crypto-miner-scripts.html",
+   "slug": "/guides/how-to-block-tab-freeze-crypto-miner-scripts",
+   "title": "How to Block In-Browser Crypto Miner Scripts (2026)",
+   "h1": "How to Detect and Block In-Browser Crypto-Mining Scripts Automatically",
+   "metaDescription": "Stop hidden WebAssembly and CoinHive-family cryptojacking scripts using 18 dedicated MV3 DNR rules, Shift+Esc inspection, and Alt+Shift+Z.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-block-tab-freeze-crypto-miner-scripts",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+   "url": "/guides/how-to-block-twitch-midroll-commercials-without-black-screen",
+   "file": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html",
+   "slug": "/guides/how-to-block-twitch-midroll-commercials-without-black-screen",
+   "title": "Twitch Mid-Roll Ads &amp; Purple Screen Fix (2026 Honest Guide)",
+   "h1": "Blocking Twitch Mid-Roll Ads Without Black or Purple Screens (2026)",
+   "metaDescription": "Why generic MV3 adblockers show purple screens on Twitch SSAI mid-rolls, what SWEEPR v1.4.1 blocks vs VAFT / TTV LOL PRO workarounds.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-block-twitch-midroll-commercials-without-black-screen",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "url": "/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "file": "website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html",
+   "slug": "/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "title": "How to Block YouTube Ads on Chrome Manifest V3 (2026)",
+   "h1": "How to Block YouTube Ads on Chrome Manifest V3 Without Detection in 2026",
+   "metaDescription": "Block YouTube pre-roll and mid-roll ads on Chrome MV3 without triggering anti-adblock slowdowns, rule-cap conflicts, or extension stacking errors.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+   "url": "/guides/how-to-bypass-anti-adblock-inspect-element-blockers",
+   "file": "website/guides/how-to-bypass-anti-adblock-inspect-element-blockers.html",
+   "slug": "/guides/how-to-bypass-anti-adblock-inspect-element-blockers",
+   "title": "Bypass &quot;Disable Your Adblocker&quot; Overlays Without F12 (2026)",
+   "h1": "How to Bypass Disable Your Adblocker Overlays Without Inspect Element",
+   "metaDescription": "How DeepStealth surrogate scripts, bait-element cloaking, scroll unlock, and Element Zapper remove anti-adblock overlays without DevTools F12.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-bypass-anti-adblock-inspect-element-blockers",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "url": "/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "file": "website/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock.html",
+   "slug": "/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "title": "Fix YouTube Anti-Adblock CPU Usage &amp; Lag Loops (2026)",
+   "h1": "How to Fix High CPU Usage Stuttering From YouTube Anti-Adblock Scripts",
+   "metaDescription": "Eliminate YouTube 5-second artificial delays, player stuttering, and 100% CPU spikes caused by anti-adblock script loops and stacked extensions.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "url": "/guides/how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "file": "website/guides/how-to-fix-high-ram-usage-on-vivaldi-browser.html",
+   "slug": "/guides/how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "title": "How to Fix High RAM Usage on Vivaldi Browser (2026 Guide)",
+   "h1": "How to Fix High RAM Usage on Vivaldi Browser Without Losing Tab Stacks",
+   "metaDescription": "Stop Vivaldi memory bloat using Shift+Esc diagnostics, Vivaldi native Tab Hibernation, hardware acceleration checks, and SWEEPR v1.4.1.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "url": "/guides/how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "file": "website/guides/how-to-reduce-browser-ram-speed-up-slow-tabs.html",
+   "slug": "/guides/how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "title": "Fix Chrome Freezing &amp; High RAM Usage (Tab Tamer Guide)",
+   "h1": "Why Chrome Uses High RAM How to Reduce Tab Memory Safely",
+   "metaDescription": "Diagnose Chrome memory leaks with Shift+Esc, block heavy ad-auction scripts with 36,019 DNR rules, and auto-hibernate idle tabs using Alt+Shift+Z.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-stop-facebook-meta-pixel-tracking",
+   "url": "/guides/how-to-stop-facebook-meta-pixel-tracking",
+   "file": "website/guides/how-to-stop-facebook-meta-pixel-tracking.html",
+   "slug": "/guides/how-to-stop-facebook-meta-pixel-tracking",
+   "title": "How to Stop Facebook Meta Pixel Tracking (vs Server CAPI)",
+   "h1": "How to Stop Facebook Meta Pixel Tracking Across Websites (2026)",
+   "metaDescription": "Block client-side connect.facebook.net/fbevents.js via MV3 DNR and strip fbclid links—plus an honest look at server-side Meta Conversions API (CAPI).",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-stop-facebook-meta-pixel-tracking",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-stop-fake-robot-captcha-verification-popups",
+   "url": "/guides/how-to-stop-fake-robot-captcha-verification-popups",
+   "file": "website/guides/how-to-stop-fake-robot-captcha-verification-popups.html",
+   "slug": "/guides/how-to-stop-fake-robot-captcha-verification-popups",
+   "title": "How to Stop Fake Robot Captcha &amp; Notification Popups (2026)",
+   "h1": "How to Stop Fake Robot Captcha Verification Popups Push Spam",
+   "metaDescription": "Stop deceptive &quot;I am not a robot&quot; Allow Notification traps by blocking push-ad domains with DNR and revoking rogue browser notification permissions.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-stop-fake-robot-captcha-verification-popups",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-stop-malvertising-popunders-and-redirects",
+   "url": "/guides/how-to-stop-malvertising-popunders-and-redirects",
+   "file": "website/guides/how-to-stop-malvertising-popunders-and-redirects.html",
+   "slug": "/guides/how-to-stop-malvertising-popunders-and-redirects",
+   "title": "How to Stop Malvertising Popunders &amp; Forced Redirects",
+   "h1": "How to Stop Malvertising Popunders Hijack Redirects Automatically",
+   "metaDescription": "Stop aggressive pop-under windows, fake software update traps, and click-jacking redirects using DNR rules, stopImmediatePropagation locks, and tab auto-close.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-stop-malvertising-popunders-and-redirects",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+   "url": "/guides/how-to-stop-temu-shein-scam-popups-and-tracking",
+   "file": "website/guides/how-to-stop-temu-shein-scam-popups-and-tracking.html",
+   "slug": "/guides/how-to-stop-temu-shein-scam-popups-and-tracking",
+   "title": "Block Temu &amp; Shein Retargeting Ads, Popups &amp; Tracking",
+   "h1": "How to Block Temu Shein Retargeting Ads, Popups Tracking Links",
+   "metaDescription": "Stop Temu and Shein cross-site retargeting ads, strip 229 tracking parameters, and hide spin-the-wheel modals with Element Zapper.",
+   "canonical": "https://sweeprdeepblock.com/guides/how-to-stop-temu-shein-scam-popups-and-tracking",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides",
+   "url": "/guides",
+   "file": "website/guides/index.html",
+   "slug": "/guides",
+   "title": "MV3 Ad-Block, Cookie &amp; RAM Guides | Sweepr DeepBlock",
+   "h1": "Technical Ad-Block, Cookie Auto-Reject RAM Guides (17 Verified Guides)",
+   "metaDescription": "17 verified SWEEPR Deepblock v1.4.1 guides covering 36,019 static DNR rules, YouTube MV3 blocking, active cookie auto-reject, URL stripping, and Tab RAM Tamer.",
+   "canonical": "https://sweeprdeepblock.com/guides",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "CollectionPage",
+    "Person",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-guides__strip-utm-fbclid-gclid-tracking-links",
+   "url": "/guides/strip-utm-fbclid-gclid-tracking-links",
+   "file": "website/guides/strip-utm-fbclid-gclid-tracking-links.html",
+   "slug": "/guides/strip-utm-fbclid-gclid-tracking-links",
+   "title": "Strip utm_source, fbclid &amp; gclid Tracking Links (MV3)",
+   "h1": "How to Strip utm_source, fbclid gclid Tracking Parameters Automatically",
+   "metaDescription": "Automatically strip 229 tracking parameters including utm_*, fbclid, gclid, ttclid, and mc_eid using MV3 declarativeNetRequest queryTransform.",
+   "canonical": "https://sweeprdeepblock.com/guides/strip-utm-fbclid-gclid-tracking-links",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-home",
+   "url": "/",
+   "file": "website/index.html",
+   "slug": "/",
+   "title": "Sweepr DeepBlock: Zero Ads, Zero Pop-Ups, Clean Web",
+   "h1": "Watch YouTube Browse Without Ads or Cookie Pop-Ups.",
+   "metaDescription": "Block YouTube &amp; video ads, auto-reject cookie pop-ups, strip URL trackers, and hibernate idle tabs across Chrome, Edge, Firefox &amp; Brave.",
+   "canonical": "https://sweeprdeepblock.com/",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es",
+    "x-default",
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "Person",
+    "ImageObject",
+    "WebSite",
+    "SoftwareApplication",
+    "AggregateOffer",
+    "Offer",
+    "UnitPriceSpecification"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-pricing",
+   "url": "/pricing",
+   "file": "website/pricing.html",
+   "slug": "/pricing",
+   "title": "Sweepr DeepBlock Pricing &amp; 7-Day Trial Plans [Just Updated]",
+   "h1": "Simple Pricing With Zero Renewal Shock",
+   "metaDescription": "Compare Sweepr DeepBlock Pro plans and start a free 7-day trial with no card required. Transparent flat pricing with zero Year-2 price hikes.",
+   "canonical": "https://sweeprdeepblock.com/pricing",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-privacy",
+   "url": "/privacy",
+   "file": "website/privacy.html",
+   "slug": "/privacy",
+   "title": "Privacy Policy &amp; Data Protection | Sweepr DeepBlock",
+   "h1": "Privacy Policy Data Protection",
+   "metaDescription": "Sweepr DeepBlock Privacy Policy by Benjamin Cook: local ad blocking, zero browsing logs uploaded, and full GDPR, UK DPA 2018, and CCPA compliance.",
+   "canonical": "https://sweeprdeepblock.com/privacy",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "x-default",
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "WebPage"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-refund",
+   "url": "/refund",
+   "file": "website/refund.html",
+   "slug": "/refund",
+   "title": "14-Day Refund &amp; Cancellation Policy | Sweepr DeepBlock",
+   "h1": "14-Day Refund Cancel Policy",
+   "metaDescription": "Read Benjamin Cook",
+   "canonical": "https://sweeprdeepblock.com/refund",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "x-default",
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "WebPage"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__arc-browser-windows-mac",
+   "url": "/setup/arc-browser-windows-mac",
+   "file": "website/setup/arc-browser-windows-mac.html",
+   "slug": "/setup/arc-browser-windows-mac",
+   "title": "Arc Ad Blocker &amp; Sunset Guide | Sweepr DeepBlock",
+   "h1": "Arc Browser Ad Blocker (Win Mac) + Dec 2026 Sunset Zen Migration Guide",
+   "metaDescription": "Does Arc have a built-in ad blocker? No. Block ads on Arc Windows &amp; Mac now, tame Arc Space RAM, and plan your pre-Dec 22, 2026 migration to Zen Browser or Dia.",
+   "canonical": "https://sweeprdeepblock.com/setup/arc-browser-windows-mac",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__brave-browser-deepstealth",
+   "url": "/setup/brave-browser-deepstealth",
+   "file": "website/setup/brave-browser-deepstealth.html",
+   "slug": "/setup/brave-browser-deepstealth",
+   "title": "Brave Browser + Sweepr DeepBlock Setup Guide",
+   "h1": "Brave Browser Setup (2026): Non-Stacking Shields Guide, Cookie Auto-Reject Tab Tamer",
+   "metaDescription": "Should you add an adblocker extension to Brave? Avoid stacking with Brave Aggressive Shields—use SWEEPR Deepblock v1.4.1 cleanly for CMP auto-reject &amp; Tab RAM Tamer.",
+   "canonical": "https://sweeprdeepblock.com/setup/brave-browser-deepstealth",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__brave-macos-apple-silicon",
+   "url": "/setup/brave-macos-apple-silicon",
+   "file": "website/setup/brave-macos-apple-silicon.html",
+   "slug": "/setup/brave-macos-apple-silicon",
+   "title": "Brave Mac Setup (Apple Silicon M1-M4) | SWEEPR Deepblock",
+   "h1": "Brave Browser on Mac (Apple Silicon M1–M4): Setup Anti-Stacking Guide",
+   "metaDescription": "Configure SWEEPR Deepblock v1.4.0 on Brave for Apple Silicon Macs (M1–M4). Avoid double-blocker conflicts, auto-reject cookie banners, and sleep idle tabs.",
+   "canonical": "https://sweeprdeepblock.com/setup/brave-macos-apple-silicon",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": true,
+   "rule": "PROTECTED RANKING WINNER (notes.md section 3): do not change slug, <title>, <h1> or body copy."
+  },
+  {
+   "id": "SEO-setup__chromium-linux-ubuntu",
+   "url": "/setup/chromium-linux-ubuntu",
+   "file": "website/setup/chromium-linux-ubuntu.html",
+   "slug": "/setup/chromium-linux-ubuntu",
+   "title": "Chromium Linux Ad Blocker Setup | Sweepr DeepBlock",
+   "h1": "Chromium on Linux Setup: Ubuntu Snap, Flatpak, Arch Raspberry Pi",
+   "metaDescription": "Install SWEEPR Deepblock v1.4.1 on Chromium for Ubuntu, Debian, Arch/CachyOS, Fedora, and Raspberry Pi. Runs 100% sandboxed in Snap and Flatpak with zero native host.",
+   "canonical": "https://sweeprdeepblock.com/setup/chromium-linux-ubuntu",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__floorp-browser-firefox-fork",
+   "url": "/setup/floorp-browser-firefox-fork",
+   "file": "website/setup/floorp-browser-firefox-fork.html",
+   "slug": "/setup/floorp-browser-firefox-fork",
+   "title": "Floorp AdBlock Setup Guide | Sweepr DeepBlock",
+   "h1": "Floorp Browser Ad Blocker Setup: Mozilla AMO (.xpi) Workspace Guide",
+   "metaDescription": "Does Floorp have a built-in ad blocker? No. Install SWEEPR Deepblock v1.4.1 on Floorp via Mozilla Add-ons to block video ads, reject cookies, and sleep workspace tabs.",
+   "canonical": "https://sweeprdeepblock.com/setup/floorp-browser-firefox-fork",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__google-chrome-manifest-v3",
+   "url": "/setup/google-chrome-manifest-v3",
+   "file": "website/setup/google-chrome-manifest-v3.html",
+   "slug": "/setup/google-chrome-manifest-v3",
+   "title": "Chrome MV3 Ad Blocker Setup | Sweepr DeepBlock",
+   "h1": "Google Chrome Manifest V3 Ad Blocker Setup (Chrome ChromeOS)",
+   "metaDescription": "Looking for a Manifest V3 ad blocker after Chrome retired MV2 extensions? Set up SWEEPR Deepblock v1.4.1 with 36,019 static DNR rules, cookie auto-reject, and RAM taming.",
+   "canonical": "https://sweeprdeepblock.com/setup/google-chrome-manifest-v3",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup",
+   "url": "/setup",
+   "file": "website/setup/index.html",
+   "slug": "/setup",
+   "title": "Browser MV3 Ad Blocker Setup Guides | Sweepr DeepBlock",
+   "h1": "Browser OS Setup Guides for SWEEPR Deepblock (17 Verified Guides)",
+   "metaDescription": "Step-by-step SWEEPR Deepblock v1.4.1 setup guides for Chrome MV3, Edge, Firefox (Desktop &amp; Android), Brave, Opera GX, Thorium, Floorp, Zen, and LibreWolf.",
+   "canonical": "https://sweeprdeepblock.com/setup",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "CollectionPage",
+    "Person"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__kiwi-browser-android",
+   "url": "/setup/kiwi-browser-android",
+   "file": "website/setup/kiwi-browser-android.html",
+   "slug": "/setup/kiwi-browser-android",
+   "title": "Kiwi Browser EOL Android Guide | Sweepr DeepBlock",
+   "h1": "Kiwi Browser Android Ad Blocker: Jan 2025 Discontinuation Warning Safe Migration",
+   "metaDescription": "Kiwi Browser was archived in January 2025 and removed from Google Play. Read the security warning and migrate safely to Firefox for Android, Edge Canary, or Cromite.",
+   "canonical": "https://sweeprdeepblock.com/setup/kiwi-browser-android",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__librewolf-hardened-firefox",
+   "url": "/setup/librewolf-hardened-firefox",
+   "file": "website/setup/librewolf-hardened-firefox.html",
+   "slug": "/setup/librewolf-hardened-firefox",
+   "title": "LibreWolf Ad Blocker Setup | Sweepr DeepBlock",
+   "h1": "LibreWolf Hardened Firefox Setup (2026): uBlock Origin Non-Stacking Cookie Auto-Reject",
+   "metaDescription": "LibreWolf pre-installs uBlock Origin and wipes cookies on exit—causing repeated GDPR pop-ups. Avoid stacking blockers and configure SWEEPR Deepblock v1.4.1 cleanly.",
+   "canonical": "https://sweeprdeepblock.com/setup/librewolf-hardened-firefox",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__microsoft-edge-windows-11",
+   "url": "/setup/microsoft-edge-windows-11",
+   "file": "website/setup/microsoft-edge-windows-11.html",
+   "slug": "/setup/microsoft-edge-windows-11",
+   "title": "Microsoft Edge Ad Blocker Setup | Sweepr DeepBlock",
+   "h1": "Microsoft Edge Ad Blocker Setup (Windows 11 macOS)",
+   "metaDescription": "Close the gaps left by Edge Strict Tracking Prevention. Install SWEEPR Deepblock v1.4.1 from Edge Add-ons to block video ads, cookie pop-ups, and tab bloat.",
+   "canonical": "https://sweeprdeepblock.com/setup/microsoft-edge-windows-11",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__mozilla-firefox-desktop-android",
+   "url": "/setup/mozilla-firefox-desktop-android",
+   "file": "website/setup/mozilla-firefox-desktop-android.html",
+   "slug": "/setup/mozilla-firefox-desktop-android",
+   "title": "Firefox Ad Blocker Setup Guide | Sweepr DeepBlock",
+   "h1": "Mozilla Firefox Ad Blocker Setup (Desktop Android GeckoView)",
+   "metaDescription": "Install SWEEPR Deepblock v1.4.1 on Mozilla Firefox for Windows, macOS, Linux, and Android via AMO. Block video ads, reject cookie pop-ups, and strip link trackers.",
+   "canonical": "https://sweeprdeepblock.com/setup/mozilla-firefox-desktop-android",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__opera-gx-gaming-browser",
+   "url": "/setup/opera-gx-gaming-browser",
+   "file": "website/setup/opera-gx-gaming-browser.html",
+   "slug": "/setup/opera-gx-gaming-browser",
+   "title": "Opera GX Ad Blocker &amp; RAM Fix | Sweepr DeepBlock",
+   "h1": "Opera Opera GX Ad Blocker Setup (2026): Replace Native Shields Tame Wiki RAM",
+   "metaDescription": "Opera GX’s built-in ad blocker triggers YouTube warnings. Disable native shields, clear cookies, install SWEEPR Deepblock from Opera Add-ons, and tame wiki RAM.",
+   "canonical": "https://sweeprdeepblock.com/setup/opera-gx-gaming-browser",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__orion-browser-macos-ios",
+   "url": "/setup/orion-browser-macos-ios",
+   "file": "website/setup/orion-browser-macos-ios.html",
+   "slug": "/setup/orion-browser-macos-ios",
+   "title": "Orion Browser Ad Blocker Guide | Sweepr DeepBlock",
+   "h1": "Orion Browser Ad Blocker (macOS iOS): WebKit Extension Reality Setup Guide",
+   "metaDescription": "How ad blockers really work on Kagi Orion: macOS Chrome and Firefox extension bridge vs iOS WKWebView limits. Honest 2026 setup guide for SWEEPR Deepblock v1.4.1.",
+   "canonical": "https://sweeprdeepblock.com/setup/orion-browser-macos-ios",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__thorium-chromium-browser",
+   "url": "/setup/thorium-chromium-browser",
+   "file": "website/setup/thorium-chromium-browser.html",
+   "slug": "/setup/thorium-chromium-browser",
+   "title": "Thorium Ad Blocker (2026): MV2, MV3 &amp; Security | SWEEPR",
+   "h1": "Thorium Browser Ad Blocker Setup (2026): MV2 Reality, Security Caveats MV3 Filtering",
+   "metaDescription": "Need an ad blocker for Thorium Browser in 2026? Learn how MV2 vs MV3 works on Thorium, its single-maintainer security cadence, and how to run SWEEPR Deepblock v1.4.0.",
+   "canonical": "https://sweeprdeepblock.com/setup/thorium-chromium-browser",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": true,
+   "rule": "PROTECTED RANKING WINNER (notes.md section 3): do not change slug, <title>, <h1> or body copy."
+  },
+  {
+   "id": "SEO-setup__ungoogled-chromium-mv3",
+   "url": "/setup/ungoogled-chromium-mv3",
+   "file": "website/setup/ungoogled-chromium-mv3.html",
+   "slug": "/setup/ungoogled-chromium-mv3",
+   "title": "Ungoogled Chromium Ad Blocker | Sweepr DeepBlock",
+   "h1": "Ungoogled Chromium MV3 Setup (2026): Install Extensions Without Google Web Store",
+   "metaDescription": "Install an MV3 ad blocker on Ungoogled Chromium without Google services: use #extension-mime-request-handling + NeverDecaf chromium-web-store or SWEEPR’s offline .zip.",
+   "canonical": "https://sweeprdeepblock.com/setup/ungoogled-chromium-mv3",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__vivaldi-power-user-browser",
+   "url": "/setup/vivaldi-power-user-browser",
+   "file": "website/setup/vivaldi-power-user-browser.html",
+   "slug": "/setup/vivaldi-power-user-browser",
+   "title": "Vivaldi Ad Blocker Setup Guide | Sweepr DeepBlock",
+   "h1": "Vivaldi Browser Ad Blocker Setup (2026): Disable Partner Ads Fix YouTube Detection",
+   "metaDescription": "Vivaldi’s built-in blocker allows partner ads and triggers YouTube warnings. Disable native shields, clear cookies, and run SWEEPR Deepblock v1.4.1 cleanly.",
+   "canonical": "https://sweeprdeepblock.com/setup/vivaldi-power-user-browser",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__waterfox-privacy-browser",
+   "url": "/setup/waterfox-privacy-browser",
+   "file": "website/setup/waterfox-privacy-browser.html",
+   "slug": "/setup/waterfox-privacy-browser",
+   "title": "Waterfox Ad Blocker Setup | Sweepr DeepBlock",
+   "h1": "Waterfox Browser Ad Blocker Setup: Gecko 128.0+ Private Tab Guide",
+   "metaDescription": "Configure SWEEPR Deepblock v1.4.1 on Waterfox via Mozilla Add-ons. Block video ads, auto-reject GDPR cookie banners, and strip URL link trackers in Private Tabs.",
+   "canonical": "https://sweeprdeepblock.com/setup/waterfox-privacy-browser",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-setup__zen-browser-privacy-tabs",
+   "url": "/setup/zen-browser-privacy-tabs",
+   "file": "website/setup/zen-browser-privacy-tabs.html",
+   "slug": "/setup/zen-browser-privacy-tabs",
+   "title": "Zen Browser Ad Blocker &amp; RAM | Sweepr DeepBlock",
+   "h1": "Zen Browser Ad Blocker Setup: Day-1 Mozilla AMO Split View Guide",
+   "metaDescription": "Does Zen Browser have built-in ad blocking? No. Install SWEEPR Deepblock v1.4.1 from Mozilla Add-ons to block video ads, reject cookie walls, and save RAM.",
+   "canonical": "https://sweeprdeepblock.com/setup/zen-browser-privacy-tabs",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__1337x-torrent-indexer-block-video-ads",
+   "url": "/solutions/1337x-torrent-indexer-block-video-ads",
+   "file": "website/solutions/1337x-torrent-indexer-block-video-ads.html",
+   "slug": "/solutions/1337x-torrent-indexer-block-video-ads",
+   "title": "1337x Ads Blocker (2026): Stop 1337x Popunders &amp; Fake Downloads",
+   "h1": "How to Block 1337x Ads, Pop-Under Redirects Fake Download Overlays (2026)",
+   "metaDescription": "Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners in native C++ DNR.",
+   "canonical": "https://sweeprdeepblock.com/solutions/1337x-torrent-indexer-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "AggregateOffer"
+   ],
+   "protectedWinner": true,
+   "rule": "PROTECTED RANKING WINNER (notes.md section 3): do not change slug, <title>, <h1> or body copy."
+  },
+  {
+   "id": "SEO-solutions__anilist-myanimelist-tracker-block-video-ads",
+   "url": "/solutions/anilist-myanimelist-tracker-block-video-ads",
+   "file": "website/solutions/anilist-myanimelist-tracker-block-video-ads.html",
+   "slug": "/solutions/anilist-myanimelist-tracker-block-video-ads",
+   "title": "MyAnimeList &amp; AniList Ad Blocker (2026) | SWEEPR Deepblock",
+   "h1": "How to Block Video Banner Ads on MyAnimeList AniList",
+   "metaDescription": "Block programmatic display banners, Taboola/Outbrain feeds, and pre-roll video ads on MyAnimeList and AniList web portals with SWEEPR Deepblock v1.4.1.",
+   "canonical": "https://sweeprdeepblock.com/solutions/anilist-myanimelist-tracker-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__anime-streaming-portals-stop-malvertising-popunders",
+   "url": "/solutions/anime-streaming-portals-stop-malvertising-popunders",
+   "file": "website/solutions/anime-streaming-portals-stop-malvertising-popunders.html",
+   "slug": "/solutions/anime-streaming-portals-stop-malvertising-popunders",
+   "title": "Anime Portals: Stop Pop-Unders &amp; Malvertising | Deepblock",
+   "h1": "How to Stop Malvertising Pop-Unders on Anime Web Portals",
+   "metaDescription": "Stop click-triggered popunders, malicious redirects, and cryptomining scripts on anime web portals using DNR rules and POPUNDER_TAB_URL_REGEX.",
+   "canonical": "https://sweeprdeepblock.com/solutions/anime-streaming-portals-stop-malvertising-popunders",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__automotive-car-classifieds-block-video-ads",
+   "url": "/solutions/automotive-car-classifieds-block-video-ads",
+   "file": "website/solutions/automotive-car-classifieds-block-video-ads.html",
+   "slug": "/solutions/automotive-car-classifieds-block-video-ads",
+   "title": "Car Classifieds Ad Blocker: Stop Video &amp; Banner Lag",
+   "h1": "How to Block Video Ads Header-Bidding Lag on Car Classifieds",
+   "metaDescription": "Eliminate Prebid header-bidding lag, Teads outstream video ads, Hotjar/Clarity recorders, and GDPR cookie walls on car classifieds sites.",
+   "canonical": "https://sweeprdeepblock.com/solutions/automotive-car-classifieds-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__bilibili-anime-video-block-video-ads",
+   "url": "/solutions/bilibili-anime-video-block-video-ads",
+   "file": "website/solutions/bilibili-anime-video-block-video-ads.html",
+   "slug": "/solutions/bilibili-anime-video-block-video-ads",
+   "title": "Bilibili Web Ad Blocker (2026): Block Banners &amp; Trackers",
+   "h1": "How to Block Web Banners Trackers on Bilibili Desktop",
+   "metaDescription": "Block third-party ad SDKs, page banners, and analytics trackers on Bilibili desktop web, and tame multi-tab anime queues with Alt+Shift+Z.",
+   "canonical": "https://sweeprdeepblock.com/solutions/bilibili-anime-video-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__bing-copilot-search-reduce-browser-ram-usage",
+   "url": "/solutions/bing-copilot-search-reduce-browser-ram-usage",
+   "file": "website/solutions/bing-copilot-search-reduce-browser-ram-usage.html",
+   "slug": "/solutions/bing-copilot-search-reduce-browser-ram-usage",
+   "title": "Bing Web Ad &amp; Tracker Blocker + Tab RAM Tamer",
+   "h1": "How to Block Bing Tracking Beacons Tame Browser Tab RAM",
+   "metaDescription": "Block Bing bat.bing.com and Clarity beacons, hide Bing SERP ad blocks, strip msclkid parameters, and tame Edge/Chrome tab RAM with Alt+Shift+Z.",
+   "canonical": "https://sweeprdeepblock.com/solutions/bing-copilot-search-reduce-browser-ram-usage",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "url": "/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "file": "website/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders.html",
+   "slug": "/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "title": "CoinMarketCap &amp; CoinGecko Ad Blocker (2026)",
+   "h1": "How to Block Crypto Ad Banners Pop-Unders on CoinMarketCap",
+   "metaDescription": "Block Coinzilla, A-Ads, and popunder networks on CoinMarketCap and CoinGecko, block 18 cryptominers, and protect live watchlists from hibernation.",
+   "canonical": "https://sweeprdeepblock.com/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__crunchyroll-anime-streams-block-video-ads",
+   "url": "/solutions/crunchyroll-anime-streams-block-video-ads",
+   "file": "website/solutions/crunchyroll-anime-streams-block-video-ads.html",
+   "slug": "/solutions/crunchyroll-anime-streams-block-video-ads",
+   "title": "How to Get No Ads on Crunchyroll PC (2026 Browser Guide)",
+   "h1": "How to Get No Ads on Crunchyroll PC Without Black Screens",
+   "metaDescription": "Block Crunchyroll pre-roll and mid-roll video ads on PC (Chrome, Edge, Brave, Firefox) without black screens, and understand mobile/TV app limits.",
+   "canonical": "https://sweeprdeepblock.com/solutions/crunchyroll-anime-streams-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+   "url": "/solutions/curseforge-gaming-mods-stop-malvertising-popunders",
+   "file": "website/solutions/curseforge-gaming-mods-stop-malvertising-popunders.html",
+   "slug": "/solutions/curseforge-gaming-mods-stop-malvertising-popunders",
+   "title": "CurseForge Ad Blocker: Stop Mod Hub Ads &amp; Pop-Unders",
+   "h1": "How to Block Video Ads Pop-Unders on CurseForge",
+   "metaDescription": "Block Venatus, Playwire, sticky video ads, and popunders on CurseForge.com web pages while keeping 20+ mod download tabs light.",
+   "canonical": "https://sweeprdeepblock.com/solutions/curseforge-gaming-mods-stop-malvertising-popunders",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__dailymotion-vimeo-embeds-block-video-ads",
+   "url": "/solutions/dailymotion-vimeo-embeds-block-video-ads",
+   "file": "website/solutions/dailymotion-vimeo-embeds-block-video-ads.html",
+   "slug": "/solutions/dailymotion-vimeo-embeds-block-video-ads",
+   "title": "Dailymotion &amp; Embedded Video Ad Blocker | Deepblock",
+   "h1": "How to Block Pre-Roll Ads on Dailymotion Embedded Video Players",
+   "metaDescription": "Block pre-roll and outstream video ads on Dailymotion and embedded news players using DNR rules and deepstealth-main.js IMA SDK stubs.",
+   "canonical": "https://sweeprdeepblock.com/solutions/dailymotion-vimeo-embeds-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__dex-token-screeners-block-video-ads",
+   "url": "/solutions/dex-token-screeners-block-video-ads",
+   "file": "website/solutions/dex-token-screeners-block-video-ads.html",
+   "slug": "/solutions/dex-token-screeners-block-video-ads",
+   "title": "DEXScreener Ad Blocker (2026): Hide Banners &amp; Save RAM",
+   "h1": "DEXScreener Ad Blocker: Remove Promo Banners Reduce Chart Lag",
+   "metaDescription": "Block Coinzilla, A-Ads, and cryptominer scripts on DEXScreener, hide static banner slots with Element Zapper, and keep live charts awake.",
+   "canonical": "https://sweeprdeepblock.com/solutions/dex-token-screeners-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__espn-sports-streaming-block-video-ads",
+   "url": "/solutions/espn-sports-streaming-block-video-ads",
+   "file": "website/solutions/espn-sports-streaming-block-video-ads.html",
+   "slug": "/solutions/espn-sports-streaming-block-video-ads",
+   "title": "ESPN Ad Blocker (2026): Block Autoplay Clips &amp; Outbrain",
+   "h1": "How to Block Autoplay Video Ads Outbrain Clutter on ESPN.com",
+   "metaDescription": "Block autoplay pre-roll ad tags, Outbrain widgets, and heavy scoreboard trackers on ESPN.com web pages, plus honest ESPN+ SSAI/DRM limits.",
+   "canonical": "https://sweeprdeepblock.com/solutions/espn-sports-streaming-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__f1-motorsport-news-block-video-ads",
+   "url": "/solutions/f1-motorsport-news-block-video-ads",
+   "file": "website/solutions/f1-motorsport-news-block-video-ads.html",
+   "slug": "/solutions/f1-motorsport-news-block-video-ads",
+   "title": "F1 &amp; Motorsport News Ad Blocker | SWEEPR Deepblock",
+   "h1": "How to Block Video Ads Cookie Walls on Motorsport News Sites",
+   "metaDescription": "Block Teads, Primis, Connatix, Taboola, and Outbrain video/banner clutter on Formula 1 and motorsport news portals and auto-reject GDPR walls.",
+   "canonical": "https://sweeprdeepblock.com/solutions/f1-motorsport-news-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "url": "/solutions/fandom-game-wikis-reduce-browser-ram-usage",
+   "file": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html",
+   "slug": "/solutions/fandom-game-wikis-reduce-browser-ram-usage",
+   "title": "Why Does Fandom Use So Much RAM? Fix Wiki Lag (2026)",
+   "h1": "Why Does Fandom Use So Much Memory RAM? (And How to Fix It)",
+   "metaDescription": "Understand why Fandom wiki tabs spike browser RAM (Prebid, Amazon TAM, sticky video) and fix it with v1.4.0 DNR blocking, Alt+Shift+Z, and Indie Wiki Buddy.",
+   "canonical": "https://sweeprdeepblock.com/solutions/fandom-game-wikis-reduce-browser-ram-usage",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": true,
+   "rule": "PROTECTED RANKING WINNER (notes.md section 3): do not change slug, <title>, <h1> or body copy."
+  },
+  {
+   "id": "SEO-solutions__fextralife-game-wikis-stop-malvertising-popunders",
+   "url": "/solutions/fextralife-game-wikis-stop-malvertising-popunders",
+   "file": "website/solutions/fextralife-game-wikis-stop-malvertising-popunders.html",
+   "slug": "/solutions/fextralife-game-wikis-stop-malvertising-popunders",
+   "title": "Fextralife Wiki Ad &amp; Embed Blocker | SWEEPR Deepblock",
+   "h1": "How to Stop Sticky Video Embeds Ad Trackers on Fextralife Wikis",
+   "metaDescription": "Block Prebid/GPT ad auctions and popunders on Fextralife game wikis, hide the embedded Twitch player with Element Zapper, and snooze idle wiki tabs.",
+   "canonical": "https://sweeprdeepblock.com/solutions/fextralife-game-wikis-stop-malvertising-popunders",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "url": "/solutions/geeksforgeeks-dev-portals-block-video-ads",
+   "file": "website/solutions/geeksforgeeks-dev-portals-block-video-ads.html",
+   "slug": "/solutions/geeksforgeeks-dev-portals-block-video-ads",
+   "title": "GeeksforGeeks Ad Blocker (2026): Remove Floating Videos",
+   "h1": "GeeksforGeeks Ad Blocker: Remove Floating Videos Course Popups",
+   "metaDescription": "Block banner ads, floating video players, and course promo overlays on GeeksforGeeks with DNR rules and Element Zapper without breaking code blocks.",
+   "canonical": "https://sweeprdeepblock.com/solutions/geeksforgeeks-dev-portals-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": true,
+   "rule": "PROTECTED RANKING WINNER (notes.md section 3): do not change slug, <title>, <h1> or body copy."
+  },
+  {
+   "id": "SEO-solutions__github-copilot-dev-portals-block-video-ads",
+   "url": "/solutions/github-copilot-dev-portals-block-video-ads",
+   "file": "website/solutions/github-copilot-dev-portals-block-video-ads.html",
+   "slug": "/solutions/github-copilot-dev-portals-block-video-ads",
+   "title": "Developer Docs &amp; Tech Portals Ad &amp; Tracker Shield",
+   "h1": "How to Block Trackers Ads on Developer Documentation Portals",
+   "metaDescription": "Block CarbonAds, analytics beacons, and outbound UTM params across developer docs, StackOverflow, and dev blogs, and tame 30+ open doc tabs.",
+   "canonical": "https://sweeprdeepblock.com/solutions/github-copilot-dev-portals-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__imdb-movie-database-block-video-ads",
+   "url": "/solutions/imdb-movie-database-block-video-ads",
+   "file": "website/solutions/imdb-movie-database-block-video-ads.html",
+   "slug": "/solutions/imdb-movie-database-block-video-ads",
+   "title": "IMDb Ad Blocker (2026): Block Banner &amp; Video Ads",
+   "h1": "How to Block Video Banner Ads on IMDb Web",
+   "metaDescription": "Block Amazon AdSystem, DoubleClick, ScorecardResearch, and IMA trailer pre-rolls on IMDb web pages while auto-rejecting cookie consent banners.",
+   "canonical": "https://sweeprdeepblock.com/solutions/imdb-movie-database-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions",
+   "url": "/solutions",
+   "file": "website/solutions/index.html",
+   "slug": "/solutions",
+   "title": "Streaming &amp; Site Ad-Block Guides | Sweepr DeepBlock",
+   "h1": "Platform Streaming Ad-Block Solutions (38 Verified Platform Solutions)",
+   "metaDescription": "Explore 38 verified SWEEPR Deepblock v1.4.1 platform solutions covering video streaming, game wikis, social feeds, crypto screeners, and UK/EU cookie banners.",
+   "canonical": "https://sweeprdeepblock.com/solutions",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "CollectionPage",
+    "Person",
+    "BreadcrumbList",
+    "ListItem"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "url": "/solutions/investing-tradingview-charts-filter-ai-slop-and-scams",
+   "file": "website/solutions/investing-tradingview-charts-filter-ai-slop-and-scams.html",
+   "slug": "/solutions/investing-tradingview-charts-filter-ai-slop-and-scams",
+   "title": "Investing Charts: Hide Sponsored Clutter &amp; Malvertising Redirects | DeepBlock",
+   "h1": "How to Clean Up Investing.com Financial Market Portals From Sponsored Clutter, Sponsored Junk Malvertising Redirects",
+   "metaDescription": "Hide sponsored clutter, AI slop, and malvertising redirects on Investing.com and TradingView charts. Passes 8/8 MV3 anti-detection checks and auto-rejects cookie banners across 160 CMPs.",
+   "canonical": "https://sweeprdeepblock.com/solutions/investing-tradingview-charts-filter-ai-slop-and-scams",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": true,
+   "rule": "PROTECTED RANKING WINNER (notes.md section 3): do not change slug, <title>, <h1> or body copy."
+  },
+  {
+   "id": "SEO-solutions__linkedin-feed-ads-block-video-ads",
+   "url": "/solutions/linkedin-feed-ads-block-video-ads",
+   "file": "website/solutions/linkedin-feed-ads-block-video-ads.html",
+   "slug": "/solutions/linkedin-feed-ads-block-video-ads",
+   "title": "LinkedIn Ad Blocker Extension (2026): Hide Promoted Ads",
+   "h1": "LinkedIn Ad Blocker Extension for Chrome Firefox",
+   "metaDescription": "Block LinkedIn third-party ad pixels, strip outbound UTM tracking, and hide promoted feed cards on Chrome and Firefox without breaking infinite scroll.",
+   "canonical": "https://sweeprdeepblock.com/solutions/linkedin-feed-ads-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__lyrics-and-chords-tabs-block-video-ads",
+   "url": "/solutions/lyrics-and-chords-tabs-block-video-ads",
+   "file": "website/solutions/lyrics-and-chords-tabs-block-video-ads.html",
+   "slug": "/solutions/lyrics-and-chords-tabs-block-video-ads",
+   "title": "Lyrics &amp; Guitar Tab Ad Blocker (2026) | SWEEPR Deepblock",
+   "h1": "How to Block Video Overlay Ads on Lyrics Guitar Tab Sites",
+   "metaDescription": "Block Mediavine, AdThrive, Teads, and floating video ads on lyrics and guitar tab sites like Ultimate Guitar without breaking chord auto-scroll.",
+   "canonical": "https://sweeprdeepblock.com/solutions/lyrics-and-chords-tabs-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__manga-comic-readers-block-video-ads",
+   "url": "/solutions/manga-comic-readers-block-video-ads",
+   "file": "website/solutions/manga-comic-readers-block-video-ads.html",
+   "slug": "/solutions/manga-comic-readers-block-video-ads",
+   "title": "Manga Reader Ad Blocker: Stop Pop-Unders &amp; Redirects",
+   "h1": "How to Block Ads Pop-Under Redirects on Manga Reader Sites",
+   "metaDescription": "Block PopAds, PopCash, PropellerAds, ExoClick, and cryptominers on manga reader sites without breaking lazy-loaded chapter images.",
+   "canonical": "https://sweeprdeepblock.com/solutions/manga-comic-readers-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__mangadex-web-reader-block-video-ads",
+   "url": "/solutions/mangadex-web-reader-block-video-ads",
+   "file": "website/solutions/mangadex-web-reader-block-video-ads.html",
+   "slug": "/solutions/mangadex-web-reader-block-video-ads",
+   "title": "MangaDex Web Reader Privacy &amp; Tab RAM Guide | Deepblock",
+   "h1": "MangaDex Web Reader: Block Fake Mirror Pop-Unders Tame Tab RAM",
+   "metaDescription": "Official mangadex.org is ad-free, learn how SWEEPR v1.4.1 protects against unofficial MangaDex mirror popunders, strips outbound UTM links, and tames tab RAM.",
+   "canonical": "https://sweeprdeepblock.com/solutions/mangadex-web-reader-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__nexus-mods-community-stop-malvertising-popunders",
+   "url": "/solutions/nexus-mods-community-stop-malvertising-popunders",
+   "file": "website/solutions/nexus-mods-community-stop-malvertising-popunders.html",
+   "slug": "/solutions/nexus-mods-community-stop-malvertising-popunders",
+   "title": "Nexus Mods Ad Blocker: Stop Sticky Video &amp; Banner Ads",
+   "h1": "How to Block Sticky Video Ads Trackers on Nexus Mods",
+   "metaDescription": "Block Venatus, Playwire, GPT, and IMA video ads on Nexus Mods web pages and snooze 20+ mod tabs with Alt+Shift+Z, with honest countdown/speed notes.",
+   "canonical": "https://sweeprdeepblock.com/solutions/nexus-mods-community-stop-malvertising-popunders",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__online-chess-gaming-block-video-ads",
+   "url": "/solutions/online-chess-gaming-block-video-ads",
+   "file": "website/solutions/online-chess-gaming-block-video-ads.html",
+   "slug": "/solutions/online-chess-gaming-block-video-ads",
+   "title": "Online Chess Sites Ad Blocker (Chess.com &amp; Portals)",
+   "h1": "How to Block Sidebar Video Ads on Online Chess Portals",
+   "metaDescription": "Block sidebar banners and between-game video ads on Chess.com and online board portals without touching WebSocket chess boards.",
+   "canonical": "https://sweeprdeepblock.com/solutions/online-chess-gaming-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__quora-digest-answers-stop-malvertising-popunders",
+   "url": "/solutions/quora-digest-answers-stop-malvertising-popunders",
+   "file": "website/solutions/quora-digest-answers-stop-malvertising-popunders.html",
+   "slug": "/solutions/quora-digest-answers-stop-malvertising-popunders",
+   "title": "Quora Ad &amp; Tracker Blocker (2026) | SWEEPR Deepblock",
+   "h1": "How to Block Quora Ad Banners, Trackers Login Clutter",
+   "metaDescription": "Block third-party ad tags on Quora, strip utm/fbclid/gclid parameters from outbound links, and hide login clutter with Element Zapper.",
+   "canonical": "https://sweeprdeepblock.com/solutions/quora-digest-answers-stop-malvertising-popunders",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__roblox-web-community-filter-ai-slop-and-scams",
+   "url": "/solutions/roblox-web-community-filter-ai-slop-and-scams",
+   "file": "website/solutions/roblox-web-community-filter-ai-slop-and-scams.html",
+   "slug": "/solutions/roblox-web-community-filter-ai-slop-and-scams",
+   "title": "Roblox Web Ad &amp; Pop-Up Blocker (2026) | Deepblock",
+   "h1": "How to Block Ads Malvertising Redirects on Roblox Web Wikis",
+   "metaDescription": "Block banner ads and popunder redirects on Roblox web pages and third-party value/wiki sites using v1.4.1 DNR rules, POPUNDER_TAB_URL_REGEX, and Tab RAM Tamer.",
+   "canonical": "https://sweeprdeepblock.com/solutions/roblox-web-community-filter-ai-slop-and-scams",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__rumble-video-streams-block-video-ads",
+   "url": "/solutions/rumble-video-streams-block-video-ads",
+   "file": "website/solutions/rumble-video-streams-block-video-ads.html",
+   "slug": "/solutions/rumble-video-streams-block-video-ads",
+   "title": "Rumble Ad Blocker (2026): Block Pre-Roll &amp; Banner Ads",
+   "h1": "Rumble Ad Blocker: Block Pre-Roll Display Ads on Desktop",
+   "metaDescription": "Block third-party VAST/IMA pre-rolls, GPT/AdSense banners, and Outbrain/Taboola/MGID widgets on Rumble desktop web without player hangs.",
+   "canonical": "https://sweeprdeepblock.com/solutions/rumble-video-streams-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__smart-tv-web-browsers-block-video-ads",
+   "url": "/solutions/smart-tv-web-browsers-block-video-ads",
+   "file": "website/solutions/smart-tv-web-browsers-block-video-ads.html",
+   "slug": "/solutions/smart-tv-web-browsers-block-video-ads",
+   "title": "Desktop &amp; HTPC Streaming Browser Ad Blocker | Deepblock",
+   "h1": "How to Block Video Ads Pop-Unders on HTPC Desktop Streaming Browsers",
+   "metaDescription": "Honest guide: Smart TV OSes cannot run MV3 extensions, use a Windows, macOS, or Linux HTPC desktop browser with SWEEPR v1.4.1 for hands-free ad-free TV.",
+   "canonical": "https://sweeprdeepblock.com/solutions/smart-tv-web-browsers-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__soundcloud-audio-player-block-video-ads",
+   "url": "/solutions/soundcloud-audio-player-block-video-ads",
+   "file": "website/solutions/soundcloud-audio-player-block-video-ads.html",
+   "slug": "/solutions/soundcloud-audio-player-block-video-ads",
+   "title": "SoundCloud Ad Blocker Extension (2026) | Deepblock",
+   "h1": "SoundCloud Ad Blocker Extension: Block Web Audio Ads Banners",
+   "metaDescription": "Block SoundCloud web ad endpoints, Targetspot audio ad servers, and banner overlays in Chrome and Firefox desktop, plus mobile app limitations.",
+   "canonical": "https://sweeprdeepblock.com/solutions/soundcloud-audio-player-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__student-study-hubs-block-video-ads",
+   "url": "/solutions/student-study-hubs-block-video-ads",
+   "file": "website/solutions/student-study-hubs-block-video-ads.html",
+   "slug": "/solutions/student-study-hubs-block-video-ads",
+   "title": "Student Study Hubs Ad Blocker &amp; Tab RAM Tamer",
+   "h1": "How to Block Ads Tame Multi-Tab RAM on Student Study Hubs",
+   "metaDescription": "Block header-bidding ads, floating videos, and GDPR cookie walls on student study portals and tame 25+ open research tabs, plus honest paywall limits.",
+   "canonical": "https://sweeprdeepblock.com/solutions/student-study-hubs-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+   "url": "/solutions/substack-newsletter-blogs-auto-reject-cookie-popups",
+   "file": "website/solutions/substack-newsletter-blogs-auto-reject-cookie-popups.html",
+   "slug": "/solutions/substack-newsletter-blogs-auto-reject-cookie-popups",
+   "title": "Substack Cookie Banner &amp; Tracker Blocker | Deepblock",
+   "h1": "Auto-Reject Cookie Pop-Ups Strip Trackers on Substack",
+   "metaDescription": "Auto-reject Substack GDPR cookie banners, block GA/GTM/Meta/Clarity trackers, strip mc_eid/utm params, and hide subscribe modals cleanly.",
+   "canonical": "https://sweeprdeepblock.com/solutions/substack-newsletter-blogs-auto-reject-cookie-popups",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "url": "/solutions/tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "file": "website/solutions/tech-gadget-review-blogs-auto-reject-cookie-popups.html",
+   "slug": "/solutions/tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "title": "Tech Review Blogs: Auto-Reject Cookies &amp; Block Ads",
+   "h1": "Auto-Reject Cookie Pop-Ups Block Floating Video Ads on Tech Sites",
+   "metaDescription": "Auto-reject OneTrust, Quantcast, Didomi, and Usercentrics cookie walls and block Connatix, Primis, Mediavine, and Teads ads on tech review sites.",
+   "canonical": "https://sweeprdeepblock.com/solutions/tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__threads-web-feed-stop-malvertising-popunders",
+   "url": "/solutions/threads-web-feed-stop-malvertising-popunders",
+   "file": "website/solutions/threads-web-feed-stop-malvertising-popunders.html",
+   "slug": "/solutions/threads-web-feed-stop-malvertising-popunders",
+   "title": "Meta Threads Web Privacy &amp; Tracker Blocker | Deepblock",
+   "h1": "How to Block Outbound Trackers Save RAM on Meta Threads Web",
+   "metaDescription": "Block external Meta Pixel beacons, strip fbclid and igshid URL params on outbound clicks, and tame browser RAM on Meta Threads desktop web.",
+   "canonical": "https://sweeprdeepblock.com/solutions/threads-web-feed-stop-malvertising-popunders",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__tiktok-web-reels-reduce-browser-ram-usage",
+   "url": "/solutions/tiktok-web-reels-reduce-browser-ram-usage",
+   "file": "website/solutions/tiktok-web-reels-reduce-browser-ram-usage.html",
+   "slug": "/solutions/tiktok-web-reels-reduce-browser-ram-usage",
+   "title": "TikTok Web Cookie Blocker &amp; Tab RAM Tamer | Deepblock",
+   "h1": "How to Auto-Reject TikTok Web Cookie Banners Tame Browser RAM",
+   "metaDescription": "Auto-reject TikTok web cookie banners, strip ttclid tracking params, block external pixels, and free video-decoder RAM on background tabs.",
+   "canonical": "https://sweeprdeepblock.com/solutions/tiktok-web-reels-reduce-browser-ram-usage",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__tradingview-charts-web-reduce-browser-ram-usage",
+   "url": "/solutions/tradingview-charts-web-reduce-browser-ram-usage",
+   "file": "website/solutions/tradingview-charts-web-reduce-browser-ram-usage.html",
+   "slug": "/solutions/tradingview-charts-web-reduce-browser-ram-usage",
+   "title": "TradingView Web Ad Blocker &amp; Tab RAM Tamer | Deepblock",
+   "h1": "How to Block Banner Ads Manage Multi-Tab RAM on TradingView",
+   "metaDescription": "Block external TradingView free-tier banner networks, hide sticky ad containers with Element Zapper, and protect active charts with neverSnoozeSites.",
+   "canonical": "https://sweeprdeepblock.com/solutions/tradingview-charts-web-reduce-browser-ram-usage",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__tumblr-blog-feeds-block-video-ads",
+   "url": "/solutions/tumblr-blog-feeds-block-video-ads",
+   "file": "website/solutions/tumblr-blog-feeds-block-video-ads.html",
+   "slug": "/solutions/tumblr-blog-feeds-block-video-ads",
+   "title": "Tumblr Ad Blocker (2026): Block Video &amp; Banner Ads",
+   "h1": "Tumblr Ad Blocker: Block Video Ads Trackers on Tumblr Web",
+   "metaDescription": "Block third-party programmatic SSPs and Outbrain/Taboola slots on Tumblr web, and hide Blaze/dashboard promo cards cleanly with Element Zapper.",
+   "canonical": "https://sweeprdeepblock.com/solutions/tumblr-blog-feeds-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__uk-news-websites-auto-reject-cookie-popups",
+   "url": "/solutions/uk-news-websites-auto-reject-cookie-popups",
+   "file": "website/solutions/uk-news-websites-auto-reject-cookie-popups.html",
+   "slug": "/solutions/uk-news-websites-auto-reject-cookie-popups",
+   "title": "UK &amp; US News Sites: Auto-Reject Cookie Banners &amp; Ads",
+   "h1": "Auto-Reject Cookie Pop-Ups Block Floating Video Ads on UK/US News",
+   "metaDescription": "Auto-reject OneTrust, Quantcast, Didomi, and Usercentrics cookie banners and block Teads, Snigel, Kargo, and Pub.Network ads on UK/US news sites.",
+   "canonical": "https://sweeprdeepblock.com/solutions/uk-news-websites-auto-reject-cookie-popups",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__webtoon-manhwa-readers-block-video-ads",
+   "url": "/solutions/webtoon-manhwa-readers-block-video-ads",
+   "file": "website/solutions/webtoon-manhwa-readers-block-video-ads.html",
+   "slug": "/solutions/webtoon-manhwa-readers-block-video-ads",
+   "title": "Webtoon &amp; Manhwa Ad Blocker (2026) | SWEEPR Deepblock",
+   "h1": "Webtoon Manhwa Ad Blocker: Stop Redirect Pop-Unders Banners",
+   "metaDescription": "Block redirect popunders, PopAds/Adsterra scripts, and sticky banners on Webtoon and manhwa web readers without breaking vertical episode images.",
+   "canonical": "https://sweeprdeepblock.com/solutions/webtoon-manhwa-readers-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-solutions__x-twitter-feed-ads-block-video-ads",
+   "url": "/solutions/x-twitter-feed-ads-block-video-ads",
+   "file": "website/solutions/x-twitter-feed-ads-block-video-ads.html",
+   "slug": "/solutions/x-twitter-feed-ads-block-video-ads",
+   "title": "X (Twitter) Web Tracker &amp; Ad Shield | SWEEPR Deepblock",
+   "h1": "How to Block X/Twitter Ad Trackers Strip twclid Parameters",
+   "metaDescription": "Block ads-twitter.com telemetry, strip twclid/utm tracking parameters, and hide sidebar promo cards on X desktop web, plus first-party GraphQL limits.",
+   "canonical": "https://sweeprdeepblock.com/solutions/x-twitter-feed-ads-block-video-ads",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-support",
+   "url": "/support",
+   "file": "website/support.html",
+   "slug": "/support",
+   "title": "Support, Help Center &amp; Direct Contact | Sweepr DeepBlock",
+   "h1": "How Can I Help You Today?",
+   "metaDescription": "Get fast direct support from Benjamin Cook for Sweepr DeepBlock: manage your subscription, request a 14-day refund, or recover your 6-digit login code.",
+   "canonical": "https://sweeprdeepblock.com/support",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "x-default",
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "ContactPage"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-terms",
+   "url": "/terms",
+   "file": "website/terms.html",
+   "slug": "/terms",
+   "title": "Terms of Service &amp; License Agreement | SWEEPR Deepblock",
+   "h1": "Terms of Service License Agreement",
+   "metaDescription": "SWEEPR Deepblock Terms of Service, End-User License Agreement (EULA), 5-Device License Terms, and Subscription Billing Terms.",
+   "canonical": "https://sweeprdeepblock.com/terms",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "x-default",
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "WebPage"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-tools__browser-ram-calculator",
+   "url": "/tools/browser-ram-calculator",
+   "file": "website/tools/browser-ram-calculator.html",
+   "slug": "/tools/browser-ram-calculator",
+   "title": "Browser RAM &amp; Tab Bloat Calculator (2026) | SWEEPR Deepblock",
+   "h1": "Live Browser RAM Tab Bloat Calculator",
+   "metaDescription": "Estimate Chrome, Edge, or Brave tab RAM usage on ad auctions and background scripts, and see how SWEEPR Deepblock v1.4.1 Tab &amp; RAM Tamer helps.",
+   "canonical": "https://sweeprdeepblock.com/tools/browser-ram-calculator",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "WebApplication"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-tools",
+   "url": "/tools",
+   "file": "website/tools/index.html",
+   "slug": "/tools",
+   "title": "Free Browser Privacy &amp; RAM Tools | Sweepr DeepBlock",
+   "h1": "Free Browser Privacy, Adblock RAM Diagnostic Tools",
+   "metaDescription": "Run client-side browser diagnostics: estimate Chromium tab RAM bloat, launch the Live Anti-Detection Test Lab, and verify v1.4.1 MV3 rules.",
+   "canonical": "https://sweeprdeepblock.com/tools",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "WebApplication"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-tools__test-lab",
+   "url": "/tools/test-lab",
+   "file": "website/tools/test-lab.html",
+   "slug": "/tools/test-lab",
+   "title": "Free Adblock Test &amp; Tracker Check | Sweepr DeepBlock",
+   "h1": "Free Adblock Test Tracker Leak Check (0 to 100 Score)",
+   "metaDescription": "Run a free 0 to 100 adblock test in seconds. Check if your ad blocker stops YouTube video ads, tracking beacons, cookie banners, and anti-adblock walls.",
+   "canonical": "https://sweeprdeepblock.com/tools/test-lab",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "WebApplication",
+    "Offer"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs__adblock-plus",
+   "url": "/vs/adblock-plus",
+   "file": "website/vs/adblock-plus.html",
+   "slug": "/vs/adblock-plus",
+   "title": "SWEEPR Deepblock vs AdBlock Plus (ABP): Acceptable Ads &amp; MV3",
+   "h1": "SWEEPR Deepblock vs AdBlock Plus (ABP): Acceptable Ads MV3",
+   "metaDescription": "Compare SWEEPR Deepblock v1.4.1 vs AdBlock Plus in 2026: Acceptable Ads default whitelist, ABP Premium cookie/annoyances upsells, Chrome MV3 YouTube limits, and RAM.",
+   "canonical": "https://sweeprdeepblock.com/vs/adblock-plus",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs__adguard-extension",
+   "url": "/vs/adguard-extension",
+   "file": "website/vs/adguard-extension.html",
+   "slug": "/vs/adguard-extension",
+   "title": "SWEEPR Deepblock vs AdGuard Extension (MV3 &amp; Desktop App)",
+   "h1": "SWEEPR Deepblock vs AdGuard Browser Extension (MV3 Desktop)",
+   "metaDescription": "Compare SWEEPR Deepblock v1.4.1 vs AdGuard MV3 Browser Extension &amp; AdGuard Desktop App: HTTPS root certificates, VPN conflicts, cookie banners, and RAM taming.",
+   "canonical": "https://sweeprdeepblock.com/vs/adguard-extension",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs__brave-shields",
+   "url": "/vs/brave-shields",
+   "file": "website/vs/brave-shields.html",
+   "slug": "/vs/brave-shields",
+   "title": "SWEEPR Deepblock vs Brave Shields: Should You Stack Them?",
+   "h1": "SWEEPR Deepblock vs Brave Shields: Stacking Rules When Each Fits",
+   "metaDescription": "Using Brave Browser? Read r/brave_browser&#39;s rule on never stacking ad blockers on Brave Aggressive Shields, plus when SWEEPR Deepblock &amp; Tab RAM Tamer add value.",
+   "canonical": "https://sweeprdeepblock.com/vs/brave-shields",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs__ghostery-privacy-ad-blocker",
+   "url": "/vs/ghostery-privacy-ad-blocker",
+   "file": "website/vs/ghostery-privacy-ad-blocker.html",
+   "slug": "/vs/ghostery-privacy-ad-blocker",
+   "title": "SWEEPR Deepblock vs Ghostery: Never-Consent, History &amp; Speed",
+   "h1": "SWEEPR Deepblock vs Ghostery: Cookie Auto-Reject, History Speed",
+   "metaDescription": "Compare SWEEPR Deepblock v1.4.1 vs Ghostery in 2026: Cliqz history vs open-source MPL-2.0, Never-Consent cookie rejection, YouTube lag, and Tab &amp; RAM Tamer.",
+   "canonical": "https://sweeprdeepblock.com/vs/ghostery-privacy-ad-blocker",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs",
+   "url": "/vs",
+   "file": "website/vs/index.html",
+   "slug": "/vs",
+   "title": "Ad Blocker Comparisons (2026): MV3 &amp; Pricing | SWEEPR Deepblock",
+   "h1": "Ad Blocker Comparisons: How SWEEPR Deepblock v1.4.1 Compares",
+   "metaDescription": "Compare SWEEPR Deepblock v1.4.1 against Total Adblock, uBlock Origin Lite, AdBlock Plus, AdGuard, Pie, Ghostery, Brave Shields, and Windscribe R.O.B.E.R.T.",
+   "canonical": "https://sweeprdeepblock.com/vs",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "CollectionPage"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs__pie-adblock",
+   "url": "/vs/pie-adblock",
+   "file": "website/vs/pie-adblock.html",
+   "slug": "/vs/pie-adblock",
+   "title": "SWEEPR Deepblock vs Pie Adblock: Business Model &amp; Permissions",
+   "h1": "SWEEPR Deepblock vs Pie Adblock: Monetization, Trust Permissions",
+   "metaDescription": "Compare Pie Adblock vs SWEEPR Deepblock: Honey-founder background, ad-reward model, and browser permissions vs paid Manifest V3 protection.",
+   "canonical": "https://sweeprdeepblock.com/vs/pie-adblock",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs__total-adblock",
+   "url": "/vs/total-adblock",
+   "file": "website/vs/total-adblock.html",
+   "slug": "/vs/total-adblock",
+   "title": "Sweepr DeepBlock vs Total Adblock [Just Updated]",
+   "h1": "Sweepr DeepBlock vs Total Adblock: Pricing Speed",
+   "metaDescription": "Compare Sweepr DeepBlock (£29.99/yr flat) vs Total Adblock on pricing, YouTube blocking, RAM usage, and step-by-step cancellation.",
+   "canonical": "https://sweeprdeepblock.com/vs/total-adblock",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs__ublock-origin-lite",
+   "url": "/vs/ublock-origin-lite",
+   "file": "website/vs/ublock-origin-lite.html",
+   "slug": "/vs/ublock-origin-lite",
+   "title": "Sweepr DeepBlock vs uBlock Origin Lite: Honest MV3 Test [Just Updated]",
+   "h1": "Sweepr DeepBlock vs uBlock Origin Lite",
+   "metaDescription": "Honest Chrome Manifest V3 comparison: free uBlock Origin Lite vs Sweepr DeepBlock on OTA updates, cookie auto-reject, and RAM hibernation.",
+   "canonical": "https://sweeprdeepblock.com/vs/ublock-origin-lite",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  },
+  {
+   "id": "SEO-vs__windscribe-robert-adblock",
+   "url": "/vs/windscribe-robert-adblock",
+   "file": "website/vs/windscribe-robert-adblock.html",
+   "slug": "/vs/windscribe-robert-adblock",
+   "title": "SWEEPR Deepblock vs Windscribe R.O.B.E.R.T.: DNS vs Browser",
+   "h1": "SWEEPR Deepblock vs Windscribe R.O.B.E.R.T.: Why DNS Can t Block YouTube Ads",
+   "metaDescription": "Why Windscribe R.O.B.E.R.T. &amp; NextDNS cannot block first-party SSAI YouTube ads or click GDPR cookie banners—and how browser-layer blocking complements VPN DNS.",
+   "canonical": "https://sweeprdeepblock.com/vs/windscribe-robert-adblock",
+   "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
+   "hreflang": [
+    "en",
+    "de",
+    "fr",
+    "es"
+   ],
+   "schemaTypes": [
+    "BreadcrumbList",
+    "ListItem",
+    "SoftwareApplication",
+    "Person",
+    "AggregateOffer",
+    "Offer",
+    "TechArticle"
+   ],
+   "protectedWinner": false,
+   "rule": "Indexable URL in sitemap.xml (98). Keep slug; keep the primary keyword in <title>/<h1>; keep schema types and canonical."
+  }
+ ],
+ "crmHooks": [
+  {
+   "id": "CRM-event-extension_install_started",
+   "type": "analytics-event",
+   "name": "extension_install_started",
+   "locations": [
+    "website/download.html:684",
+    "website/nav.js:520"
+   ]
+  },
+  {
+   "id": "CRM-event-demo_step_completed",
+   "type": "analytics-event",
+   "name": "demo_step_completed",
+   "locations": [
+    "website/index.html:429",
+    "website/vs/adblock-plus.html:355",
+    "website/vs/adguard-extension.html:345",
+    "website/vs/brave-shields.html:340",
+    "website/vs/ghostery-privacy-ad-blocker.html:340",
+    "website/vs/index.html:341",
+    "website/vs/pie-adblock.html:341",
+    "website/vs/total-adblock.html:296",
+    "website/vs/ublock-origin-lite.html:293",
+    "website/vs/windscribe-robert-adblock.html:333"
+   ]
+  },
+  {
+   "id": "CRM-event-paywall_ab_impression",
+   "type": "analytics-event",
+   "name": "paywall_ab_impression",
+   "locations": [
+    "website/nav.js:135"
+   ]
+  },
+  {
+   "id": "CRM-event-page_view_verified",
+   "type": "analytics-event",
+   "name": "page_view_verified",
+   "locations": [
+    "website/nav.js:472"
+   ]
+  },
+  {
+   "id": "CRM-event-retargeting_audience_hit",
+   "type": "analytics-event",
+   "name": "retargeting_audience_hit",
+   "locations": [
+    "website/nav.js:496"
+   ]
+  },
+  {
+   "id": "CRM-event-select_item",
+   "type": "analytics-event",
+   "name": "select_item",
+   "locations": [
+    "website/nav.js:527"
+   ]
+  },
+  {
+   "id": "CRM-event-cta_click",
+   "type": "analytics-event",
+   "name": "cta_click",
+   "locations": [
+    "website/nav.js:533"
+   ]
+  },
+  {
+   "id": "CRM-event-order_plan_switched",
+   "type": "analytics-event",
+   "name": "order_plan_switched",
+   "locations": [
+    "website/order.html:1246"
+   ]
+  },
+  {
+   "id": "CRM-event-purchase",
+   "type": "analytics-event",
+   "name": "purchase",
+   "locations": [
+    "website/order.html:1410"
+   ]
+  },
+  {
+   "id": "CRM-event-begin_checkout",
+   "type": "analytics-event",
+   "name": "begin_checkout",
+   "locations": [
+    "website/order.html:1537"
+   ]
+  },
+  {
+   "id": "CRM-event-order_payment_error",
+   "type": "analytics-event",
+   "name": "order_payment_error",
+   "locations": [
+    "website/order.html:2169"
+   ]
+  },
+  {
+   "id": "CRM-event-add_payment_info",
+   "type": "analytics-event",
+   "name": "add_payment_info",
+   "locations": [
+    "website/order.html:2187"
+   ]
+  },
+  {
+   "id": "CRM-event-view_item_list",
+   "type": "analytics-event",
+   "name": "view_item_list",
+   "locations": [
+    "website/pricing.html:87"
+   ]
+  },
+  {
+   "id": "CRM-event-test_lab_benchmark_completed",
+   "type": "analytics-event",
+   "name": "test_lab_benchmark_completed",
+   "locations": [
+    "website/tools/test-lab.html:643"
+   ]
+  },
+  {
+   "id": "CRM-event-test_lab_referral_shared",
+   "type": "analytics-event",
+   "name": "test_lab_referral_shared",
+   "locations": [
+    "website/tools/test-lab.html:699"
+   ]
+  },
+  {
+   "id": "CRM-event-test_lab_embed_badge_copied",
+   "type": "analytics-event",
+   "name": "test_lab_embed_badge_copied",
+   "locations": [
+    "website/tools/test-lab.html:710"
+   ]
+  },
+  {
+   "id": "CRM-event-extension_uninstalled_feedback",
+   "type": "analytics-event",
+   "name": "extension_uninstalled_feedback",
+   "locations": [
+    "website/uninstall.html:185"
+   ]
+  },
+  {
+   "id": "CRM-event-welcome_friction_survey",
+   "type": "analytics-event",
+   "name": "welcome_friction_survey",
+   "locations": [
+    "website/welcome.html:193"
+   ]
+  },
+  {
+   "id": "CRM-ga4-firstparty",
+   "type": "analytics-transport",
+   "name": "GA4 G-01MNBQSL9K via first-party /metrics transport_url",
+   "locations": [
+    "website/nav.js:50-60",
+    "server.js /metrics proxy"
+   ],
+   "rule": "Changelog P0-5: GA4 must stay gated behind !BOT_UA_RE."
+  },
+  {
+   "id": "CRM-analytics-endpoint",
+   "type": "endpoint",
+   "name": "POST /api/analytics/event (sendBeacon)",
+   "locations": [
+    "website/nav.js:39-46"
+   ]
+  },
+  {
+   "id": "CRM-ext-telemetry",
+   "type": "endpoint",
+   "name": "POST /api/telemetry from extension background.js",
+   "locations": [
+    "extension/background.js:679"
+   ]
+  },
+  {
+   "id": "CRM-checkout-plan-param",
+   "type": "funnel-url",
+   "name": "/order?plan=annual|six_month|monthly|suite_annual (~380 links)",
+   "locations": [
+    "website/**/*.html"
+   ],
+   "rule": "Checkout reads ?plan=; renaming breaks plan preselection and begin_checkout attribution."
+  },
+  {
+   "id": "CRM-install-param",
+   "type": "funnel-url",
+   "name": "/download?install=1 (+ store=, direct=) smart install redirect (~470 links)",
+   "locations": [
+    "website/**/*.html",
+    "server.js /download handler"
+   ],
+   "rule": "Cloudflare ruleset bypasses cache for these params (P0-2); keep the parameter names."
+  },
+  {
+   "id": "CRM-referral-ref",
+   "type": "funnel-url",
+   "name": "?ref=<code> referral attribution, suiteDiscountUrl",
+   "locations": [
+    "server.js referral routes"
+   ]
+  },
+  {
+   "id": "CRM-src-param",
+   "type": "funnel-url",
+   "name": "&src=ram_calculator on calculator CTA",
+   "locations": [
+    "website/tools/browser-ram-calculator.html"
+   ]
+  },
+  {
+   "id": "CRM-stripe-coupon",
+   "type": "billing",
+   "name": "STRIPE_COUPON sweepr_intro_gbp_300 / £1.99 intro month",
+   "locations": [
+    "server.js"
+   ]
+  },
+  {
+   "id": "CRM-ab-paywall",
+   "type": "experiment",
+   "name": "Paywall A/B bandit (/api/ab/paywall, paywall_ab_impression)",
+   "locations": [
+    "server.js",
+    "website/nav.js"
+   ]
+  },
+  {
+   "id": "CRM-forms",
+   "type": "form-fields",
+   "name": "Support form (email, subject, message) -> /api/support -> CRM with DLQ; portal login OTP (email, code); order (email, card via Stripe Elements)",
+   "locations": [
+    "website/support.html",
+    "website/login.html",
+    "website/order.html",
+    "server.js:7725"
+   ]
+  },
+  {
+   "id": "CRM-uninstall-url",
+   "type": "lifecycle-hook",
+   "name": "chrome.runtime.setUninstallURL -> /uninstall + extension_uninstalled_feedback",
+   "locations": [
+    "extension/background.js:2200"
+   ]
+  },
+  {
+   "id": "CRM-welcome",
+   "type": "lifecycle-hook",
+   "name": "Install -> extension welcome + /welcome; trial start POST /api/trial/start",
+   "locations": [
+    "extension/welcome.html",
+    "website/welcome.html",
+    "server.js"
+   ]
+  }
+ ]
+}

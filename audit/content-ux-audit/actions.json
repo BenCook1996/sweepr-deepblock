@@ -1,0 +1,1388 @@
+{
+ "actions": [
+  {
+   "id": "P0-1",
+   "priority": "P0",
+   "title": "Charge £1.99 for the first month when /order?plan=monthly is opened",
+   "targets": [
+    "website/order.html",
+    "server.js",
+    "website/pricing.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias; Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-86, TR-92, TR-93, TR-95: ship as one release; first fix server.js:528-530 so a failed coupon creation never returns 'sweepr_intro_gbp_300' for a non-GBP currency; keep all ~380 /order?plan= links, the ?plan= values and begin_checkout name/params; keep the eligibility check at server.js:4937-4942; add 'first month for new customers' next to £1.99 on the pricing card and a line at checkout explaining £4.99 to returning customers; annotate GA4/CRM on deploy day.",
+   "fix": "order.html:1528-1530: when p==='monthly' set isDiscountApplied=true so the request sends applyDiscount:true by default (server still enforces one intro per email). pricing.html monthly card: '£1.99 first month for new customers, then £4.99/month'. Returning customers see above #submitBtn: 'You have used the £1.99 intro month before, so today is £4.99.' Verify in Stripe test mode with a new email (£1.99) and an email in usedIntroDiscountEmails (£4.99).",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-2",
+   "priority": "P0",
+   "title": "Remove the pre-ticked consent boxes and auto-ticking on /order",
+   "targets": [
+    "website/order.html"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention; Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-90: remove the pre-ticked boxes and the wallet auto-tick (order.html:711/718, 1970-1971, 2015-2016) now; replace with one unticked marketing opt-in whose state is sent with the order; keep /api/lead on email blur only with a visible line under the email field saying the address is saved to send a checkout reminder, and send no marketing unless the box is ticked; keep the email and Stripe Elements field contract.",
+   "fix": "Delete `checked` from #termsConsent and #legalConsent and the auto-tick code at 1968-1971 and 2003-2017; replace both boxes with one sentence above #submitBtn: 'By paying you agree to the Terms and Privacy Policy. Your plan renews at £X on <date> until you cancel in 1 click at /login.' Add one unticked checkbox 'Email me tips and offers (optional)'. Under the email field: 'I save this address to send you one reminder if you do not finish.'",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-3",
+   "priority": "P0",
+   "title": "Make the portal cancel fail loudly when Stripe fails",
+   "targets": [
+    "server.js",
+    "website/login.html",
+    "website/faq/how-to-cancel-sweepr-deepblock.html"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": null,
+   "fix": "server.js:6850-6856: capture the Stripe update result; if it throws or cancel_at_period_end !== true return sendJson(res,502,{ok:false,error:'stripe_cancel_failed'}) and do not set cancelAtPeriodEnd. login.html:664: on !ok show 'Cancel did not go through. Email support@sweeprdeepblock.com and I will do it by hand today.' On success show 'Auto-renew is off. You keep Pro until <current_period_end>.' and send the confirmation email.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-4",
+   "priority": "P0",
+   "title": "Stop forwarding full visitor IPs and full URLs to Google; disclose extension telemetry",
+   "targets": [
+    "server.js",
+    "website/privacy.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias; Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-97: keep event names and endpoint; truncate _uip to /24 (IPv4) or /48 (IPv6) at server.js:8389 and allowlist dl query params (plan, ref, src, install, utm_*); disclose in the same release. TR-99: disclose device_id and IP forwarding to the CRM now; next release replace x-sweepr-forwarded-ip with a server-derived country code; update Chrome/Edge/Firefox store privacy fields with each change.",
+   "fix": "server.js:8318-8324 and :8387-8389: replace the full IP with its /24 or /48 prefix before qs.set('_uip'); parse dl and keep only plan, ref, src, install and utm_* params. privacy.html: add 'Extension telemetry sends a random device ID and the event name (install, trial start, key activation) to my server, which passes your IP address to my CRM to set your country.' Verify: a request with ?email=x@y.z&plan=monthly forwards only plan.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-5",
+   "priority": "P0",
+   "title": "Rewrite the privacy policy and every 'zero data' claim to match the code",
+   "targets": [
+    "website/privacy.html",
+    "website/index.html",
+    "website/faq/does-sweepr-deepblock-track-browsing-history.html",
+    "website/glossary/index.html",
+    "website/reddit.html",
+    "website/ai-info.html",
+    "website/tools/index.html",
+    "website/download.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias; Provide Helpful Microcopy at Friction Points",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-101: drop 'full GDPR ... CCPA compliance' and 'zero browsing logs uploaded' from the meta now; full rewrite only after TR-97/99/100 ship and describes only what ships; keep slug, title, h1, canonical, schema, 'Benjamin Cook' and 'Sweepr DeepBlock'. TR-28: disclose local tab snapshots, opt-in sync and device_id at privacy.html:183 and :203 now. TR-79: reword index.html:281 to 'The extension collects no browsing data' and link /privacy; do not remove GA4 from home. TR-29, TR-3, TR-102: GA4 disclosure on glossary, ai-info and reddit.",
+   "fix": "privacy.html: apply AT1-AT13; add a 'What leaves your browser' table (data, when, where, retention) covering GA4 via /metrics, extension telemetry device_id, tab-session snapshots (local, opt-in sync) and support tickets; add lawful basis, retention periods, ICO complaint route and controller address. index.html:281 -> 'The extension collects no browsing data. This site uses Google Analytics through my own server (see Privacy).' faq/does-sweepr-deepblock-track-browsing-history: replace the absolutes with the same table; make tab-session sync opt-in (default off).",
+   "sourcePages": 6
+  },
+  {
+   "id": "P0-6",
+   "priority": "P0",
+   "title": "Set GA4 consent to denied by default and honour Global Privacy Control",
+   "targets": [
+    "website/nav.js",
+    "website/*.html",
+    "website/privacy.html"
+   ],
+   "pillar": "E",
+   "principle": "Fogg Behavior Model; Cognitive Bias",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-100: set gtag consent default denied for ad_storage, ad_user_data, ad_personalization on all pages now; analytics_storage denied until the visitor accepts a plain consent banner (UK at minimum); keep G-01MNBQSL9K, /metrics transport and !BOT_UA_RE; record 14 days of sessions before/after with an annotation. TR-26: when navigator.globalPrivacyControl === true load no /metrics/js and send no GA4 hits; log only a count of Sec-GPC requests for 14 days first; disclose on /privacy. TR-91 and TR-140 rejected removing GA4 from /order and /checkout/success: keep it there under the same consent rule.",
+   "fix": "nav.js (before the gtag config at 50-60): gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'}); if (navigator.globalPrivacyControl) return; render a bottom bar 'Can I count your visit with Google Analytics? [Yes] [No]' with equal-weight buttons, store the choice in localStorage('sweepr_consent') and call gtag('consent','update',{analytics_storage:'granted'}) on Yes.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-7",
+   "priority": "P0",
+   "title": "Remove every claim that AI-slop/scam filtering or fake-shop warnings work",
+   "targets": [
+    "website/index.html",
+    "website/pricing.html",
+    "website/vs/*.html",
+    "website/solutions/*.html (11 pages with the slide-4 figure or AI-slop claims)",
+    "server.js (/api/ab/paywall arms)"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Information Scent; Focus on User Outcomes, Not Features",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-77, TR-68, TR-72: delete demo step 4 on home and all 9 /vs pages now; keep demo_step_completed name and payload, keep original step_index values (1,2,3,5,6), never reuse 4, add demo_version='5step-2026-12'; SEO-home title/h1 unchanged. TR-133/TR-136: on the protected investing-tradingview page reword :190, :208, :256 to what v1.4.1 ships; keep slug, title, h1. TR-58: rewrite Roblox and MangaDex metas; slug changes wait until after the gate with 28 days GSC data (301 only). TR-85: retire any paywall arm that claims unshipped features at once. TR-33: record the correction in notes.md section 1.",
+   "fix": "Delete index.html:340 and steps[3] at :403; delete the 'AI Search Slop Cleansed' step (vs/index.html:317 and the same block on 8 /vs pages); pricing.html:404 -> 'Strips 229 tracking tags from the links you click.' and :403 heading -> 'Clean Links'; delete the slide-4 figure 'Low-quality AI slop ... filtered cleanly' on the 9 /solutions pages and roblox:256; investing-tradingview :190/:208/:256 -> 'Blocks ads, trackers and cookie banners on these sites.' Add to /ai-info: 'Not in v1.4.1: search-result filtering, scam or fake-shop warnings.'",
+   "sourcePages": 23
+  },
+  {
+   "id": "P0-8",
+   "priority": "P0",
+   "title": "Stop presenting the Test Lab '8/8' as neutral proof",
+   "targets": [
+    "website/tools/test-lab.html",
+    "website/nav.js (nav and footer link label)",
+    "website/vs/*.html",
+    "website/benchmarks.html",
+    "website/tools/index.html",
+    "website/solutions/1337x-torrent-indexer-block-video-ads.html",
+    "website/videos/test-lab-8-of-8-walkthrough.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-68: retitle the /vs Next Steps card to 'Run the 8-check Test Lab' with the checks 1 and 7 disclosure; hrefs unchanged. TR-122: on the protected 1337x page remove or reword only the '8/8' phrases at :96, :116, :141. TR-7: drop 'Verified' and '8/8 Test Lab score' from the /benchmarks meta. TR-148/TR-156: /tools meta 'Live Anti-Detection Test Lab' -> 'Adblock Test'; keep 'Free Adblock Test' and 'Tracker' in the Test Lab h1 and drop 'cookie banners' until a cookie check exists.",
+   "fix": "test-lab.html lede (AT2): 'Checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers cannot score 8 of 8 here. For a neutral test, try d3ward toolz.' Nav/footer label '8/8 Adblock Test Lab' -> 'Adblock test' in nav.js; remove the '8/8' row from the /benchmarks table; 1337x '0 Video Ads (8/8 Anti-Detection)' -> '0 video ads in my test'.",
+   "sourcePages": 11
+  },
+  {
+   "id": "P0-9",
+   "priority": "P0",
+   "title": "Delete the scripts that stamp today's date on 'Verified Working' cards",
+   "targets": [
+    "website/setup/brave-macos-apple-silicon.html",
+    "website/setup/thorium-chromium-browser.html",
+    "website/solutions/investing-tradingview-charts-filter-ai-slop-and-scams.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Visibility of System Status",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-109, TR-114: on the protected brave-macos and thorium pages delete only the status script, swap v1.4.0 -> v1.4.1 and remove the 'form-dirty' / 'guaranteed long-term MV2' claims as the smallest sentence-level edits; aiTells rewrites and template moves wait until after the gate with a 14-day GSC CTR baseline; keep slug, title, h1, canonical. TR-132: on investing-tradingview use exactly the static card markup from the 39 CL-2026-12-04 pages in the same position; verify no script writes the visitor's browser or month.",
+   "fix": "Delete brave-macos-apple-silicon.html:168-181, thorium-chromium-browser.html:168-181 and investing-tradingview...html:169-182; replace each with the static card 'Last verified 4 Dec 2026 (v1.4.1 release tests)'. Replace every 'v1.4.0' on these pages with 'v1.4.1'.",
+   "sourcePages": 3
+  },
+  {
+   "id": "P0-10",
+   "priority": "P0",
+   "title": "Rename 'Verified screenshots' captions on store mock-ups",
+   "targets": [
+    "website/solutions/*.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-128: on the protected geeksforgeeks page rename only the h2 at :246 (e.g. 'Store screenshots'); FAQ and CTA rewrites wait until after the gate. On the protected 1337x, Fandom and investing-tradingview pages the caption change is not in their closed lists (TR-120, TR-124, TR-133): log a CL-notes-winners conflict and ship there only after its ruling.",
+   "fix": "Replace the h2 'Verified screenshots' / 'Verified captures' and figcaptions 'Verified' with 'Store screenshots (marketing images)' on every /solutions page; remove the word 'Verified' from any caption whose image is not a dated capture of that site.",
+   "sourcePages": 39
+  },
+  {
+   "id": "P0-11",
+   "priority": "P0",
+   "title": "Delete VideoObject schema and 'recorded' notes from the unrecorded video pages",
+   "targets": [
+    "website/videos/*.html",
+    "website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-64: remove every VideoObject now; keep titles and metas while the pages are held. TR-63: /videos stays out of the sitemap until at least one watch page has a real media file, and a gate check confirms contentUrl returns video/*.",
+   "fix": "Delete the VideoObject node (line 52) on all 5 watch pages and the hub; replace the 'recorded' transcript notes and the 'pending human upload' box with one first line: 'This demo is not recorded yet. Here is the shot list I will film.' Remove the 'Watch the walkthrough' link from the YouTube MV3 guide until a file exists.",
+   "sourcePages": 7
+  },
+  {
+   "id": "P0-12",
+   "priority": "P0",
+   "title": "Correct every claim that Safari is live",
+   "targets": [
+    "website/ios-app.html",
+    "website/vs/pie-adblock.html",
+    "website/vs/brave-shields.html",
+    "website/vs/ghostery-privacy-ad-blocker.html",
+    "website/vs/windscribe-robert-adblock.html",
+    "website/vs/index.html",
+    "website/setup/index.html",
+    "website/setup/*.html",
+    "website/benchmarks.html",
+    "website/terms.html",
+    "website/guides/how-to-automatically-reject-cookie-banners-uk.html",
+    "website/faq/is-safari-supported-yet.html",
+    "website/solutions/1337x-torrent-indexer-block-video-ads.html",
+    "README.md"
+   ],
+   "pillar": "A",
+   "principle": "Information Scent; Mental Model",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-22, TR-47, TR-71, TR-6 approved. TR-33: change only the Safari line at the cookie guide :221. TR-119: on the protected 1337x page replace tokens in place ('150+' -> '160', Safari removed or 'in App Store review'); keep every '1337x' mention, title, h1. TR-25 rejected a new Safari-notify email field: point readers to the support form with a preset 'Safari notify' subject instead.",
+   "fix": "Replace every 'Available Now' / 'ships' / 'verified channel' Safari statement with 'Safari: in App Store review. Not live yet.' ios-app.html:411 -> split into 'Desktop extension (Chrome, Edge, Firefox, Brave, Opera): Live' and 'Safari: In App Store review'; vs/pie-adblock.html:209 -> 'Chrome, Edge, Brave, Opera, Firefox (desktop and Android). Safari in App Store review.'; remove Safari from benchmarks.html:185 and :319; 'Get notified' link -> /support?subject=Safari%20notify.",
+   "sourcePages": 14
+  },
+  {
+   "id": "P0-13",
+   "priority": "P0",
+   "title": "Replace 'free extension' labels with 7-day trial wording",
+   "targets": [
+    "website/solutions/*.html",
+    "website/solutions/index.html",
+    "website/guides/index.html",
+    "website/privacy.html",
+    "website/de/index.html",
+    "website/fr/index.html",
+    "website/es/index.html"
+   ],
+   "pillar": "B",
+   "principle": "Prioritize Action-Oriented Labels; Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-45: locale hero hrefs stay /download?install=1; annotate the label change date because clicks are grouped by cta_text. TR-131: on the protected geeksforgeeks page ship only the CTA label 'Start 7-Day Free Trial' with href unchanged. On the protected Fandom (:295) and 1337x (:76) pages log a CL-notes-winners conflict before changing the label: TR-124 and TR-120 cover only their closed lists.",
+   "fix": "'Install Free Extension' / 'Free Extension' / 'install ... free' -> 'Start 7-day free trial'; privacy.html:191 -> 'Installing the extension and starting the trial needs no account'; de:159 'Kostenlos installieren' -> '7 Tage kostenlos testen'; fr:159 'Installer gratuitement' -> 'Essai gratuit de 7 jours'; es:159 -> 'Prueba gratis 7 días'.",
+   "sourcePages": 9
+  },
+  {
+   "id": "P0-14",
+   "priority": "P0",
+   "title": "State the day-8 gate next to the trial CTA on home and pricing",
+   "targets": [
+    "website/index.html",
+    "website/pricing.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points; Fogg Behavior Model",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-81: SEO-home h1 and title unchanged; only the subhead and body change.",
+   "fix": "index.html:274 -> 'Free for 7 days, no card. On day 8 blocking pauses unless you pick a plan (from £1.99 for the first month).' pricing.html: add the same line under the hero and a 'Day 8 without a key: Paused' column in #compare.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-15",
+   "priority": "P0",
+   "title": "Stop serving an APK from buttons labelled Firefox for Android",
+   "targets": [
+    "website/nav.js",
+    "website/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model; Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-80 rejected replacing the iOS hero href with an email form; this action only changes the Android branch. Keep the /download?platform=android param.",
+   "fix": "nav.js:410 and index.html:552: for Android, targetHref = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/' when the UA is Firefox, else '/download?platform=android' (no &direct=1). Delete the inline script at index.html:542-561 so nav.js owns all CTA rewriting (fixes the sticky 'Install Now' that served the APK on Firefox Android).",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-16",
+   "priority": "P0",
+   "title": "Replace the iPhone /pricing dead end on /download",
+   "targets": [
+    "website/download.html",
+    "website/nav.js"
+   ],
+   "pillar": "E",
+   "principle": "Flow; Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-80 rejected changing the homepage iOS href or adding email capture: keep /download?platform=ios and show the Safari review status there instead. TR-25: no new email field; use a Copy link button.",
+   "fix": "download.html iOS branch (473, 754): replace the '/pricing' button with the status line 'Safari for iPhone: in App Store review. Sweepr DeepBlock runs in desktop Chrome, Edge, Brave, Opera and Firefox.' and a 'Copy desktop install link' button that writes https://sweeprdeepblock.com/download?install=1 to the clipboard (navigator.share where available) and confirms 'Link copied'.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-17",
+   "priority": "P0",
+   "title": "Fix the checkout rule-count ticker, 'C++ DNR' and '4-App Suite' claims",
+   "targets": [
+    "website/nav.js",
+    "website/order.html",
+    "website/pricing.html",
+    "website/index.html",
+    "website/deals.html",
+    "website/setup/google-chrome-manifest-v3.html",
+    "website/solutions/1337x-torrent-indexer-block-video-ads.html",
+    "website/solutions/investing-tradingview-charts-filter-ai-slop-and-scams.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-84: change the source string behind data-live-proof-ticker (nav.js:155) once, to '36,019'; leave paywall_ab_impression untouched; verify grep for '38,231' returns 0. TR-123: on 1337x replace only 'in native C++ DNR' with a true phrase and keep the meta opening. TR-136: remove '4 apps' from the investing CTA; h1 unchanged.",
+   "fix": "nav.js:155 -> el.textContent = '36,019 static rules + 100 daily updates · Cookie auto-reject'; delete 'Verified Live' and 'C++'. '36,019 static C++ DNR rules' -> '36,019 blocking rules that Chrome runs itself'. 'All 4 apps' / '4-App Complete Security Suite' -> 'Complete Suite (DeepBlock Pro, Sweepr VPN, Sweepr Cleaner)' on order.html:321, :1144, :1155, pricing.html:301, index.html:491, deals.html:15; remove the £164.97 strikethrough unless a per-product breakdown is shown.",
+   "sourcePages": 4
+  },
+  {
+   "id": "P0-18",
+   "priority": "P0",
+   "title": "Disable and then delete the checkout exit-intent and inactivity modal",
+   "targets": [
+    "website/order.html"
+   ],
+   "pillar": "D",
+   "principle": "Flow; Cognitive Bias; Error Prevention",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-86/TR-88: keep the modal code behind a disabled flag for one billing cycle, then delete; order_plan_switched still fires from the tabs. Keep URL ?offer=intro handling as a direct monthly-intro selection.",
+   "fix": "Set a const ENABLE_INTRO_MODAL=false guard around order.html:1909-1965 now (no exit-intent, no 90 s timer, no 'Regular £4.99' strikethrough); after one billing cycle delete 770-895 and 1909-1965. Remove activateDiscountOffer's silent plan switch to monthly (1951).",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-19",
+   "priority": "P0",
+   "title": "Remove the direct Google Tag Manager tag and fix Safari status on /ios-app",
+   "targets": [
+    "website/ios-app.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias; Information Scent; Fitts's Law",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-82: keep G-01MNBQSL9K, the /metrics transport_url and the !BOT_UA_RE gate as nav.js:50-60 uses them; delete ios-app.html:329-335 and load nav.js; add a GA4 annotation; verify render thirdPartyHosts no longer lists www.googletagmanager.com.",
+   "fix": "Delete ios-app.html:329-335 and add <script src='/nav.js' defer>; apply AT1-AT3 (Safari row 'In App Store review'); viewport meta at line 5 -> 'width=device-width, initial-scale=1' (remove maximum-scale/user-scalable=no); on network error at :676-679 show 'Could not check your key. Try again.' instead of 'PRO ACTIVE'.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-20",
+   "priority": "P0",
+   "title": "Open the extension welcome tab in front and default it to setup",
+   "targets": [
+    "extension/background.js",
+    "extension/welcome.html",
+    "extension/welcome.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status; Fogg Behavior Model; Goal-Gradient Effect",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-17: POST /api/trial/start must still fire only on the explicit user action (verify in a fresh profile); keep welcome_tab_choice and welcome_friction_survey and annotate the ship date. TR-161: link /welcome from the extension welcome; do not 301; keep noindex.",
+   "fix": "background.js:2207 -> chrome.tabs.create({url: welcome.html, active: details.reason === 'install'}). welcome.js:401/433/461: default tab 'Set up' with 3 tickable steps (Pin the icon; Allow site access -> chrome.permissions.request; Open youtube.com to see it work) and a 'N of 3 done' counter; trial badge 'Your 7-day trial is on. Day 8: blocking pauses unless you subscribe.'; license key collapsed under 'Already paid?'; Buy tab default only from trial day 5.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-21",
+   "priority": "P0",
+   "title": "Fix wrong savings figures and stack popup promo banners",
+   "targets": [
+    "extension/popup.js"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Choice Overload",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-16: change only visible text; every href in A3/A4/A5 (plan=, winback=, utm_source) must be byte-identical. TR-15: ship new refund copy as a new variant id (variant_c_refund_14d), retire variant_b; keep paywall_ab_impression.",
+   "fix": "popup.js:669 'Save 25%' -> '6-month plan: £19.99 (save 33%)' or compute from /api/pricing sixMonthSavings; replace 'Save 45%' Suite text with '£89.99/year for DeepBlock Pro, Sweepr VPN and Sweepr Cleaner'; render only the first eligible banner in order expired-trial > step-up > milestone > review > cross-sell.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-22",
+   "priority": "P0",
+   "title": "Fix the checkout success page key fallback, Copy state and purchase value",
+   "targets": [
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-139: use latest_invoice.amount_paid for value; keep event name purchase, currency and transaction_id; annotate GA4/CRM; verify a test £4.99 and £1.99 purchase report the charged amount.",
+   "fix": "server.js:3190: render the no-key fallback as its own <p>, hide the Copy button when rawKey is empty, and set 'Copied' only after await navigator.clipboard.writeText(rawKey) resolves (else 'Select and copy the key above'); purchase value = latest_invoice.amount_paid / 100.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-23",
+   "priority": "P0",
+   "title": "Make the portal's 'update payment methods' promise true",
+   "targets": [
+    "website/login.html",
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Information Scent; Visibility of System Status",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": null,
+   "fix": "Add POST /api/portal/billing-session that creates a Stripe Billing Portal session for the verified customer and returns its URL; add an 'Update card' button in login.html beside Cancel. Until it ships, change login.html:156 to 'Manage your plan and devices. To change your card, email support@sweeprdeepblock.com.' and meta :12 to match.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-24",
+   "priority": "P0",
+   "title": "Warn on /uninstall that removing the extension does not cancel billing",
+   "targets": [
+    "website/uninstall.html"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention; Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-157: keep extension_uninstalled_feedback and the reason param; remove the free-text 'site' param from the GA4 payload; map new reason values to existing buckets. TR-158: uninstall URL unchanged.",
+   "fix": "Above the buttons (AT3): 'Removing the extension does not cancel your plan. Cancel auto-renew in 1 click at /login.' Remove 'site' from sweeprTrackEvent at uninstall.html:184-186; if the user adds an email, POST reason + domain to /api/support with category 'uninstall'.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-25",
+   "priority": "P0",
+   "title": "Stop the Test Lab results page inventing an A grade and 100 score",
+   "targets": [
+    "server.js",
+    "website/tools/test-lab.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Visibility of System Status",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-141: existing /test-lab?ref= URLs keep resolving and crediting ?ref=; test_lab_referral_shared unchanged; stored /test-lab/results/<id> pages are noindex and out of the sitemap. TR-142: keep the ref param name. TR-154: create the referral code on share click; on failure still share /test-lab without ?ref=.",
+   "fix": "server.js:3314-3321: if grade or score is missing return 404 'This result link is incomplete. Run the test yourself ->' instead of defaulting to A/100; test-lab.html:208 and :341 show '-' before any check runs, not '0 / 100' in green or score=100.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-26",
+   "priority": "P0",
+   "title": "Remove false 'form-dirty' tab protection claims",
+   "targets": [
+    "website/faq/what-is-total-tab-and-ram-tamer.html",
+    "website/setup/thorium-chromium-browser.html",
+    "website/setup/brave-macos-apple-silicon.html",
+    "website/setup/arc-browser-windows-mac.html"
+   ],
+   "pillar": "A",
+   "principle": "Error Prevention; Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-109, TR-114: on the protected thorium and brave-macos pages only the smallest sentence-level edit; slug, title, h1, canonical unchanged.",
+   "fix": "Delete every sentence that says the Tab & RAM Tamer skips tabs with unsaved form input ('form-dirty'); replace with 'It skips tabs that are playing audio or pinned. Save any open form before you leave a tab idle for 10 minutes.' Only state a form guard after one ships in extension code (the RAM Tamer FAQ's proposed unsaved-input guard).",
+   "sourcePages": 4
+  },
+  {
+   "id": "P0-27",
+   "priority": "P0",
+   "title": "Correct page-level factual errors (version, counts, legal references)",
+   "targets": [
+    "website/setup/brave-macos-apple-silicon.html",
+    "website/setup/thorium-chromium-browser.html",
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html",
+    "website/solutions/geeksforgeeks-dev-portals-block-video-ads.html",
+    "website/solutions/investing-tradingview-charts-filter-ai-slop-and-scams.html",
+    "website/solutions/1337x-torrent-indexer-block-video-ads.html",
+    "website/pricing.html",
+    "website/terms.html",
+    "website/fr/index.html",
+    "website/glossary/index.html",
+    "website/guides/how-to-stop-facebook-meta-pixel-tracking.html",
+    "website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html",
+    "website/solutions/index.html",
+    "website/faq/sweepr-deepblock-vs-ublock-origin-lite.html",
+    "website/setup/floorp-browser-firefox-fork.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-108/112/117/125/129: token-only v1.4.0 -> v1.4.1 swaps on protected pages (meta tokens included, titles and h1s unchanged). TR-145: remove the '391 ABP cosmetic/video filters' figure from terms. TR-57: solutions hub h1/meta drop the number.",
+   "fix": "Replace 'v1.4.0' with 'v1.4.1' on the 6 pages in CX9; pricing '100 live daily updates' -> '100 rules updated over the air each day' (AT8); X/Twitter and Meta guides '14'/'18' parameters -> '229'; terms.html: delete the 391 figure and Safari coverage; fr: correct the Article 82 reference per AT draft; glossary: fix the SSAI contradiction and remove the fingerprint-protection implication; glossary 'Plans From £29.99/yr' -> 'Plans from £1.99 for the first month'; solutions hub h1 'Ad-block guides for sites and streaming platforms'; floorp: one Firefox base-version rule.",
+   "sourcePages": 14
+  },
+  {
+   "id": "P0-28",
+   "priority": "P0",
+   "title": "Remove unbacked mechanism and scope claims on guides, solutions and videos",
+   "targets": [
+    "website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html",
+    "website/guides/index.html",
+    "website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html",
+    "website/guides/how-to-stop-temu-shein-scam-popups-and-tracking.html",
+    "website/solutions/crunchyroll-anime-streams-block-video-ads.html",
+    "website/solutions/curseforge-gaming-mods-stop-malvertising-popunders.html",
+    "website/solutions/espn-sports-streaming-block-video-ads.html",
+    "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html",
+    "website/solutions/fextralife-game-wikis-stop-malvertising-popunders.html",
+    "website/setup/arc-browser-windows-mac.html",
+    "website/setup/brave-browser-deepstealth.html",
+    "website/videos/auto-reject-cookie-banners.html",
+    "website/videos/test-lab-8-of-8-walkthrough.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-58: remove 'Playwire' from the CurseForge meta (no rule file contains it). TR-124/TR-127: on the protected Fandom page change only the step 2 sentence at :222 and remove the ABP-protection clauses (:187, :212); intro rewrites wait until after the gate. TR-53: Arc gets no body or hero swap before the gate; source the dates or remove them. TR-54: the Crunchyroll status card must say the release tests were not run on crunchyroll.com.",
+   "fix": "Reddit guide: replace 'hides Reddit promoted posts automatically' and table rows 208-209 with the Zapper path (AT2/AT3); guides hub Twitch card -> AT5; X/Twitter guide :182 -> AT2 (honest limit in the answer box); Temu guide :181 -> temu-AT1 ('it does not judge whether a shop is a scam'); delete the abp_filter_list.txt clauses (crunchyroll :182, :194) and ESPN :175 ABP sentence; CurseForge :169, :175, :200 remove Playwire; Fandom :222 and Fextralife :187/:212/:234-235 -> 'Zaps apply to the wiki you zapped on'; Arc: link The Browser Company announcement beside the first date or delete the dates; Brave DeepStealth :189 -> aiTells final AT5 (keeps 'no shopping-review scanner'); cookie video :162 -> AT9; Test Lab video lines 160-161 -> AT7/AT8 and meta (15/25/30) -> AT10.",
+   "sourcePages": 13
+  },
+  {
+   "id": "P0-29",
+   "priority": "P0",
+   "title": "Disclose that Sweepr's own domains are exempt from link stripping",
+   "targets": [
+    "website/guides/strip-utm-fbclid-gclid-tracking-links.html",
+    "website/faq/how-229-url-tracker-stripping-works.html",
+    "website/privacy.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-34: add the own-domain stripping exemption disclosure on the UTM guide; do not remove the exemption; keep ?ref= and first-party UTMs working.",
+   "fix": "Add after the parameter list (AT2): 'One exception: links to sweeprdeepblock.com, sweeprcleaner.com and sweeprvpn.com keep their tags, so I can see which page sent you. Every other site gets the 229 tags stripped.' Add the same sentence to the 229-tracker FAQ and to /privacy.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P0-30",
+   "priority": "P0",
+   "title": "Correct the cancel FAQ steps and name the 3 cancel traps",
+   "targets": [
+    "website/faq/how-to-cancel-sweepr-deepblock.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points; Error Prevention",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-21: meta fix for the cancel FAQ approved; h1/title keep question phrasing.",
+   "fix": "Replace the lede, paragraphs and Key Facts with AT1-AT5: sign in with the 6-digit email code at /login, press 'Cancel auto-renew', trial users have nothing to cancel, uninstalling does not cancel, the intro month renews at £4.99 unless cancelled.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P0-31",
+   "priority": "P0",
+   "title": "Make the pricing claims true: price lock, 'Most Popular', competitor row and 'offer reserved' banner",
+   "targets": [
+    "website/order.html",
+    "website/pricing.html",
+    "website/terms.html",
+    "website/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-94: plan cards and view_item_list stay unchanged; this edit touches labels and claims only.",
+   "fix": "Delete 'Prices may change with notice.' at order.html:713 and add to terms.html pricing section: 'Your renewal price stays the same as the price you signed up at while your subscription stays active.' (if the owner will not commit, delete 'I never raise prices in Year 2' at pricing.html:491 instead). pricing.html:205 'Most Popular · Best Value' -> 'Lowest monthly cost' (true: £2.50/mo); delete the unnamed 'Typical Competitor' row at :449 until a dated, sourced figure exists. index.html: delete 212-223 and 43-64; if a real unfinished order exists show 'You left an order unfinished. Resume order ->' with no scarcity wording.",
+   "sourcePages": 3
+  },
+  {
+   "id": "P1-1",
+   "priority": "P1",
+   "title": "Handle failed payments and send renewal reminders",
+   "targets": [
+    "server.js",
+    "extension/background.js",
+    "extension/popup.js",
+    "website/login.html"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status; Error Prevention",
+   "effort": "High",
+   "impact": "High",
+   "guardrails": null,
+   "fix": "1) Webhook: handle invoice.payment_failed -> mark account 'payment_issue', keep Pro 7 days. 2) server.js:6153-6154: past_due -> 200 {status:'past_due', graceUntil} instead of 403. 3) background.js:1637-1666: on past_due show popup card 'Your last payment failed. Update your card to keep blocking on. Update card ->' linking /login?action=update_card (Stripe Billing Portal). 4) Turn on Stripe Smart Retries and Stripe failed-payment emails until the CRM sends its own. 5) Handle invoice.upcoming (7 days before annual renewal): email 'Your Sweepr DeepBlock plan renews at £X on <date>. Cancel in 1 click at /login.' and state the reminder on refund.html.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P1-2",
+   "priority": "P1",
+   "title": "Warn before the trial ends and show the block count during the trial",
+   "targets": [
+    "extension/background.js",
+    "extension/popup.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status; Zeigarnik Effect; Peak-End Rule",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": null,
+   "fix": "background.js:991 and :1223: silentMode:false for the first 7 days. Add chrome.alarms 'trialExpiryCheck' at day 6 that sets badge 'D1' and a popup card 'Your trial ends tomorrow. Ads come back on day 8. Plans from £1.99 ->' (/pricing?src=popup). On day 8 (background.js:1744) show 'Blocking is paused. Pick a plan to turn it back on.'",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-3",
+   "priority": "P1",
+   "title": "Show next charge date, amount and plan in the portal; add plan switching and refund requests",
+   "targets": [
+    "website/login.html",
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status; Jakob's Law; Tesler's Law",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-83: ship autocomplete=\"email\" and \"one-time-code\" keeping field names email and code; 'Already have a code' shows the code field without calling requestOtpForSignedUpEmail (login.html:553-561) with a visible 'Send me a new code' link; server.js:6491-6498 returns the same status and text for known and unknown emails plus 'No account? Start a free trial'.",
+   "fix": "verify-otp returns plan name, current_period_end and next amount; render 'Annual plan · renews at £29.99 on 12 Jan 2027' above Cancel. Add 'Switch plan' calling /api/portal/switch-plan. Cancel shows an inline confirm 'Cancel auto-renew? You keep Pro until <date>.' and a 'Resume auto-renew' button afterwards. For orders under 14 days add 'Request refund' that opens a billing ticket with the order ID and confirms 'Refund requested. I will reply within 1 working day.' Add autocomplete='email' and autocomplete='one-time-code' and submit on the 6th digit; device 'Remove' asks 'Remove this browser? It will stop blocking.'",
+   "sourcePages": 3
+  },
+  {
+   "id": "P1-4",
+   "priority": "P1",
+   "title": "Stop paid users creating a second subscription; route upgrades to plan switch",
+   "targets": [
+    "server.js",
+    "extension/popup.js"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention; Fogg Behavior Model",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-16: popup link text may change but plan=, winback= and utm_source values stay byte-identical; only isPro (paid) users are rerouted.",
+   "fix": "server.js:4934-4944 /api/create-subscription: if wasAlreadyActive return {redirect:'/login?switch=<plan>'}; popup.js:659-670 and :707-709: for paid users point upgrade buttons to /login?switch=<plan>; gate Suite cross-sell on paid && days since purchase >= 30 and the trial upsell on trial day >= 5.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-5",
+   "priority": "P1",
+   "title": "Show receipt facts and Suite app links on the success page",
+   "targets": [
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Peak-End Rule; Zeigarnik Effect",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": null,
+   "fix": "server.js:3123-3210: add 'Charged £X today. Renews at £Y on <date>. 14-day refund: email support@sweeprdeepblock.com.'; for plan==='suite_annual' add 'Your Suite includes Sweepr VPN (<download link>) and Sweepr Cleaner (<download link>). Sign in with the same email.'",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-6",
+   "priority": "P1",
+   "title": "Show amount and renewal on the Pay button and map card errors to plain English",
+   "targets": [
+    "website/order.html"
+   ],
+   "pillar": "B",
+   "principle": "Prioritize Action-Oriented Labels; Provide Helpful Microcopy at Friction Points",
+   "effort": "Med",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "#submitBtn 'Complete Secure Order' -> 'Pay £1.99 today' with sub-line 'Then £4.99/month from <date>. Cancel any time.' (AT12/AT13). Map Stripe codes card_declined, insufficient_funds, expired_card, incorrect_cvc to one-line messages that all end 'You have not been charged.'; drop the 'Name On Card' field.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-7",
+   "priority": "P1",
+   "title": "Stop retargeting segments on /order and /tools; rename and disclose the event on /vs",
+   "targets": [
+    "website/nav.js",
+    "website/privacy.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-89: first check CRM jobs reading 'Order_Page_Abandoners' and record the result, then delete the /order and /checkout branch (nav.js:483-499); keep begin_checkout as the abandon signal. TR-147/TR-152: delete only the /tools/* branch (nav.js:487-489); keep test_lab_benchmark_completed and test_lab_referral_shared. TR-73: on /vs rename to audience_segment_seen keeping audience_segment and page_path, disclose on /privacy, update CRM queries in the same release. TR-24/TR-98 rejected a rename-only fix elsewhere.",
+   "fix": "Delete the /order, /checkout and /tools branches in nav.js:483-499; rename the remaining /vs event to audience_segment_seen; add to /privacy: 'On comparison pages I record which page group you viewed (no personal data) to measure interest.'",
+   "sourcePages": 2
+  },
+  {
+   "id": "P1-8",
+   "priority": "P1",
+   "title": "Get the homepage CTA above the 390px fold",
+   "targets": [
+    "website/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Front-Load Information; Selective Attention",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-81: title and h1 unchanged.",
+   "fix": "Add 'hidden sm:block' to #glueStatusCard on index.html and move the device pill under the CTA row so the h1 and 'Add to Chrome' button sit in the first 390x844 screen; verify render/home.json mobile aboveFoldCtas contains the hero CTA.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-9",
+   "priority": "P1",
+   "title": "Use one install CTA label everywhere, filled by browser detection",
+   "targets": [
+    "website/nav.js",
+    "website/*.html"
+   ],
+   "pillar": "B",
+   "principle": "Prioritize Action-Oriented Labels; Information Scent",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-74: on /vs the hero primary is already /download?install=1, so label change only; do not remove any hero /order?plan= link; ship with or after TR-12. TR-45: annotate the label change date (clicks grouped by cta_text).",
+   "fix": "nav.js:243, :290, :427 and the sticky bar (index.html:538 template): 'Add to Chrome' / 'Add to Firefox' / 'Add to Edge' (detected) with sub-label 'Free 7-day trial, no card'; delete 'Download Extension ->' and 'Install Now'.",
+   "sourcePages": 8
+  },
+  {
+   "id": "P1-10",
+   "priority": "P1",
+   "title": "Put the answer first on guides by moving the status card",
+   "targets": [
+    "website/guides/*.html"
+   ],
+   "pillar": "B",
+   "principle": "Front-Load Information",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-31: move #glueStatusCard below the answer box (not to the bottom of <main>) on all 18 guides; keep the id; cut its second sentence; verify h1 and answer box appear in the first 390px viewport. TR-36: TechArticle dateModified = the page's last content commit and the visible card shows the same date; no bulk bump.",
+   "fix": "Move <div id='glueStatusCard'> (guides/*.html:162) to directly after the answer box; delete its second sentence.",
+   "sourcePages": 17
+  },
+  {
+   "id": "P1-11",
+   "priority": "P1",
+   "title": "Add the day-8 line to every guide and /solutions closing CTA",
+   "targets": [
+    "website/guides/*.html",
+    "website/solutions/*.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-32: merge Next Steps into the CTA block with at most 3 buttons; keep other links as text with data-sweepr-related; crawl diff must show internal links to /pricing, /download and /benchmarks unchanged or increased. Protected winners take only the sentence-level edits already ruled.",
+   "fix": "Template closing block: h2 'Try it for 7 days', p 'Free for 7 days, no card. On day 8 blocking pauses unless you pick a plan: £1.99 for the first month, then £4.99, or £29.99 a year.', one primary 'Add to <browser>' and one secondary 'See plans'. Mobile sticky reassurance line on /solutions (fixes the off-by-one '14-Day Money-Back Guarantee' line at :346): 'Free for 7 days. 14-day refund on paid plans.'",
+   "sourcePages": 38
+  },
+  {
+   "id": "P1-12",
+   "priority": "P1",
+   "title": "Move install steps into the first screen on /setup pages",
+   "targets": [
+    "website/setup/*.html (excluding thorium-chromium-browser and brave-macos-apple-silicon)"
+   ],
+   "pillar": "D",
+   "principle": "Paradox of the Active User; Serial Position Effect",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-46: move the static 'Last verified' card below the install steps, keep its id, and keep wording 'v1.4.1 release tests' unless that browser was tested. TR-109/TR-114: template moves on the protected thorium and brave-macos pages wait until after the gate with a GSC baseline.",
+   "fix": "Template: h1 -> one-line answer -> ordered install steps (step 1 'Add to <browser>' button) -> permission note -> status card -> architecture notes in <details>.",
+   "sourcePages": 17
+  },
+  {
+   "id": "P1-13",
+   "priority": "P1",
+   "title": "Explain the permission prompt above every store button",
+   "targets": [
+    "website/setup/*.html",
+    "website/index.html",
+    "website/download.html"
+   ],
+   "pillar": "E",
+   "principle": "Fogg Behavior Model; Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": null,
+   "fix": "Under each store button: '<browser> will ask to read and change site data. That is how blocking works; nothing leaves your browser. Why ->' linking /download#faq. download.html: full permission table generated from extension/manifest.json (permission, why, what it never does) per AT6/AT9.",
+   "sourcePages": 18
+  },
+  {
+   "id": "P1-14",
+   "priority": "P1",
+   "title": "Give phone visitors a copy-link fallback on desktop-only /setup pages",
+   "targets": [
+    "website/setup/*.html (desktop-only browsers)"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model; Zeigarnik Effect",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-50: exclude kiwi-browser-android, mozilla-firefox-desktop-android, any Android-capable browser and the protected setup winners; one body-class switch, mobile only; 'Copy install link' fires a new event install_link_copied, not extension_install_started; template ?install=1 hrefs stay intact.",
+   "fix": "On <768px add body.desktop-only: hide #mobileStickyDownloadBtn and show 'This browser runs on desktop. Copy the install link to open it there.' with a Copy link button (clipboard + navigator.share).",
+   "sourcePages": 15
+  },
+  {
+   "id": "P1-15",
+   "priority": "P1",
+   "title": "Rewrite /setup CTA and Next Steps blocks with the aiTells finals",
+   "targets": [
+    "website/setup/*.html (excluding protected winners)"
+   ],
+   "pillar": "B",
+   "principle": "Eliminate Redundancy; Hick's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-48: on the /setup hub move the /order?plan=suite_annual button below the browser list (do not delete; keep the param) and compare select_item for 14 days. TR-51: TechArticle dateModified = real last-edit date and replace AggregateOffer with one Offer 1.99 GBP 'First month, then £4.99/month'; never add ratings.",
+   "fix": "Replace the template CTA paragraph and the Next Steps grid with the per-page aiTells final copy: one primary install button and one text link to /pricing.",
+   "sourcePages": 18
+  },
+  {
+   "id": "P1-16",
+   "priority": "P1",
+   "title": "Rewrite /solutions hero leads and answer boxes in plain language",
+   "targets": [
+    "website/solutions/*.html (excluding protected winners)"
+   ],
+   "pillar": "B",
+   "principle": "Use Plain, Everyday Language; Cognitive Load; Practice Progressive Disclosure",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-127/TR-128/TR-131/TR-133: intro and answer rewrites on fandom, geeksforgeeks, investing-tradingview and 1337x wait until after the gate with a 14-day GSC CTR baseline.",
+   "fix": "Answer box: 'Yes. Sweepr DeepBlock blocks the video and banner ads on <site>. Install it, open <site>, and the ads are gone.'; move rule IDs, ruleset names and DNR terms into <details><summary>How it works</summary>; replace the rule-count CTA paragraph with the trial and price facts.",
+   "sourcePages": 39
+  },
+  {
+   "id": "P1-17",
+   "priority": "P1",
+   "title": "Capture one real before/after screenshot per /solutions and guide page",
+   "targets": [
+    "website/solutions/*.html",
+    "website/guides/*.html"
+   ],
+   "pillar": "A",
+   "principle": "Aesthetic-Usability Effect; Cognitive Bias",
+   "effort": "High",
+   "impact": "High",
+   "guardrails": null,
+   "fix": "For each page, capture the named site in Chrome v1.4.1 with the extension off and on (same URL, same date), save as /img/proof/<slug>-off.webp and -on.webp, and add a figure with caption 'Captured <date>, Chrome <version>, Sweepr DeepBlock v1.4.1'. Do not label any image 'Verified' unless it is such a capture.",
+   "sourcePages": 48
+  },
+  {
+   "id": "P1-18",
+   "priority": "P1",
+   "title": "Use one brand spelling and one feature name in user-facing copy",
+   "targets": [
+    "website/**/*.html",
+    "extension/*.html",
+    "extension/*.js",
+    "server.js (render templates)"
+   ],
+   "pillar": "B",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context; Information Scent",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-65: confirm the name in the store listings and extension UI first, then rename 'Total Tab & RAM Tamer' to 'Tab & RAM Tamer' in one sweep (site copy, JSON-LD featureList at index.html:42 and vs/total-adblock.html:52, store listings, store creatives); Stripe product ids unchanged. TR-146: terms title/meta casing approved. Store extName (messages.json:3) is a registry item.",
+   "fix": "Replace 'SWEEPR Deepblock', 'SWEEPR DeepBlock' and 'SWEEPR DEEPBLOCK' with 'Sweepr DeepBlock'; 'Total Tab & RAM Tamer', 'Tab & RAM Saver', 'Tab Sleeper', 'Tab Tamer', 'RAM Tamer' with 'Tab & RAM Tamer'; popup.html:1083 'Hibernate Idle Tabs' -> 'Tab & RAM Tamer: sleep idle tabs after 10 min'; terms.html:196 -> 'Benjamin Cook, a UK sole trader trading as Sweepr DeepBlock (\"I\", \"me\", \"my\")'.",
+   "sourcePages": 22
+  },
+  {
+   "id": "P1-19",
+   "priority": "P1",
+   "title": "Source and date every competitor price claim",
+   "targets": [
+    "website/vs/*.html",
+    "website/pricing.html",
+    "website/benchmarks.html",
+    "website/videos/total-adblock-cancel-comparison.html",
+    "website/reddit.html",
+    "server.js:3678"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-66: one GBP figure with its source URL and access date across /vs/total-adblock:179, :208 and the video page; title, h1, slug untouched. TR-69: edits limited to sourcing and price cells plus removing false or unsourced statements; keep FKGL <= 8.5, 'I' voice, title, h1, slug. TR-76: /vs/total-adblock and /vs/ublock-origin-lite titles drop '[Just Updated]' and 'Honest MV3 Test' -> 'Honest MV3 Comparison'.",
+   "fix": "Replace every '£99 / ~$99 / near $100' Year-2 claim with 'about £99 in year 2 (checked <date>, screenshot)' linking a dated checkout screenshot under /img/proof/; if no screenshot exists, delete the figure. Remove all '$' figures on UK pages; source or delete the '$40/yr ABP Premium' claim and the named-individual claims on /vs/pie-adblock.",
+   "sourcePages": 9
+  },
+  {
+   "id": "P1-20",
+   "priority": "P1",
+   "title": "Give cancel, refund, support and legal pages a support ending without sales chrome",
+   "targets": [
+    "website/faq/how-to-cancel-sweepr-deepblock.html",
+    "website/faq/14-day-refund-policy.html",
+    "website/faq/index.html",
+    "website/faq/*.html",
+    "website/support.html",
+    "website/refund.html",
+    "website/privacy.html",
+    "website/terms.html"
+   ],
+   "pillar": "D",
+   "principle": "Peak-End Rule; Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-18: only on the cancel and refund FAQs make the primary CTA 'Email me' or the Customer Portal; trial CTA may stay as a secondary text link; keep the trial primary on how-many-devices; on the /faq hub keep Test Lab and Benchmarks as text links so cta_click still fires. TR-20: other answers get 1 primary + 1 secondary from a per-page config; keep id=nextStepHeading; crawl diff must not lose internal links. TR-27: hide #mobileStickyDownloadBtn by body class only on the cancel and refund FAQs (do not edit the shared sticky template). TR-144: support h1 change keeps the H1 -> H2 -> H3 order, ContactPage schema, title and slug. TR-104: keep '14-day refund' and '1-click cancel at /login' word for word; publish a refund timeline only if 30 days of Stripe records show it is met.",
+   "fix": "Cancel/refund next-step block: h2 'Still stuck?', p 'Email support@sweeprdeepblock.com and I will cancel it for you. I read every message myself.', primary 'Open the Customer Portal' -> /login, text links Refund Policy and Support; add body.support-intent to hide the sticky install bar. Apply the same body class on support.html, refund.html, privacy.html and terms.html; support.html h1 -> 'Get help with Sweepr DeepBlock' and hero 'Cancel in 1 click, find your key, or message me. I reply within 24 hours, 08:00 to 20:00 UK time.'; refund.html: delete the repeated card trio and apply AT1-AT8.",
+   "sourcePages": 6
+  },
+  {
+   "id": "P1-21",
+   "priority": "P1",
+   "title": "Attach browser, OS, version and plan to support tickets; show human errors",
+   "targets": [
+    "website/support.html",
+    "server.js",
+    "extension/welcome.js"
+   ],
+   "pillar": "E",
+   "principle": "Tesler's Law; Provide Helpful Microcopy at Friction Points",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-143: extend ticketPayload (server.js:7728-7736) with browser, os, extension_version, plan_state; until the CRM schema accepts them append them as a block at the end of message; keep email, subject, message, name, category; add a line beside the button listing what is sent.",
+   "fix": "support.html: hidden fields from navigator.userAgentData / nav.js detectedPlatform; extension form attaches chrome.runtime.getManifest().version, browser, os, plan, subscriptionStatus, trialExpiresAt, hostPermissionsGranted in a read-only <details> 'Sent with your message'; map data.error codes at support.html:402-419 to sentences; when data.queued is true show 'Message saved. I will reply within 24 hours.'",
+   "sourcePages": 2
+  },
+  {
+   "id": "P1-22",
+   "priority": "P1",
+   "title": "Fix accessibility blockers: clipped checkout h1, contrast, mobile overflow, tablet nav",
+   "targets": [
+    "website/order.html",
+    "website/solutions/1337x-torrent-indexer-block-video-ads.html",
+    "website/welcome.html",
+    "website/benchmarks.html",
+    "website/solutions/investing-tradingview-charts-filter-ai-slop-and-scams.html",
+    "website/nav.js",
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect; Fitts's Law",
+   "effort": "Low",
+   "impact": "High",
+   "guardrails": "TR-118: on 1337x do the CSS-only link contrast fix (>= 4.5:1) now; the template port waits until after the gate.",
+   "fix": "order.html header: remove the fixed height/overflow-hidden so 'Complete Your Sweepr DeepBlock Order' wraps; fix the 8 order and 13 site contrast pairs to >= 4.5:1; 1337x links color #0f5132 on white; welcome DIV.flex.flex-wrap add min-width:0 and A.btn max-width:100%; benchmarks table wrap in <div class='overflow-x-auto'> or stack rows under 640px; investing-tradingview remove the 83px fixed-width element at tablet; nav link group md:flex -> lg:flex and hamburger md:hidden -> lg:hidden.",
+   "sourcePages": 5
+  },
+  {
+   "id": "P1-23",
+   "priority": "P1",
+   "title": "Publish real measurements on /benchmarks or relabel it",
+   "targets": [
+    "website/benchmarks.html",
+    "server.js (/benchmarks.csv, /api/benchmarks.json)",
+    "website/tools/browser-ram-calculator.html"
+   ],
+   "pillar": "A",
+   "principle": "Information Scent; Cognitive Bias",
+   "effort": "High",
+   "impact": "High",
+   "guardrails": "TR-5: append new columns at the end of the CSV/JSON only; existing headers byte-identical; ship only when every row has harness-measured values (no blanks or estimates). TR-7: keep 'benchmarks' and '36,019 static DNR rules' in the first 120 characters of the meta. TR-151: calculator h1 drops 'Live'.",
+   "fix": "Run the harness (50-tab Chrome profile, extension off/on, same day) and publish RAM MB, requests blocked and page load ms per site with the date and Chrome version; until then rename the page section 'Rule inventory' and label the calculator figures 'Estimate based on <source>'.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P1-24",
+   "priority": "P1",
+   "title": "Rebuild the Test Lab as Blocking and Stealth sub-scores",
+   "targets": [
+    "website/tools/test-lab.html",
+    "server.js"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Error Prevention",
+   "effort": "High",
+   "impact": "High",
+   "guardrails": "TR-153: keep test_lab_benchmark_completed and existing params; add blocking_score and stealth_score. TR-155: disclose the 180-day cap and 14-day referral trial.",
+   "fix": "Split checks into Blocking (ad and tracker requests, no extension DOM flag) and Stealth (anti-adblock detection); drop the dataset.sweeprExtensionActive requirement from check 1 (test-lab.html:448, :598); raise timeouts (IMA 300ms -> 3000ms, GPT 40ms -> 2000ms); publish a dated table of 4 blockers run on the same Chrome version the same day with screenshots; cut the referral card to two actions (Copy link, Share) and create the code on click (TR-154).",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-25",
+   "priority": "P1",
+   "title": "Count installs correctly: one event per click, Edge/Opera stores, src carried",
+   "targets": [
+    "website/download.html",
+    "website/nav.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-12: remove the load-time handleAutoBrowserInstall() event (download.html:788) and the button onclick event (184); keep the single nav.js click event and extension_install_started; add os to the nav.js payload; annotate GA4/CRM; ship before ~24 Dec. TR-13: on ?install=1 or store=chrome only focus #addToBrowserBtn; show #installStartedBanner only after a real click; keep all ~470 inbound ?install=1 links. TR-150: carry src into the event payload. TR-49: add Edge and Opera store hosts to isStore; annotate the ship date as a measurement change.",
+   "fix": "Delete download.html:786-788 auto-call and the onclick tracking at 683-689; keep focus(); show the banner on click only. nav.js:512-517: isStore also matches microsoftedge.microsoft.com and addons.opera.com (TR-49; keep install_method values); read src from location.search into extension_install_started (TR-150; keep the calculator's /order?plan=annual&src=ram_calculator link, TR-149 rejected removing it). Collapse the 5 direct-installer chips into <details> and point 'Android setup guide' to /setup/mozilla-firefox-desktop-android.",
+   "sourcePages": 4
+  },
+  {
+   "id": "P1-26",
+   "priority": "P1",
+   "title": "Make /ai-info a single-source fact sheet before the gate",
+   "targets": [
+    "website/ai-info.html",
+    "server.js:8460-8478"
+   ],
+   "pillar": "A",
+   "principle": "Information Scent; Front-Load Information",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-1: keep 'Sweepr DeepBlock' and 'fact sheet' framing in title/h1; slug and canonical unchanged; dateModified = commit date; ship before ~24 Dec. TR-2: shared FACT_SHEET object only, keep markdown Cache-Control; add a test diffing FACT_SHEET against notes.md section 1. TR-3: remove the duplicate inline gtag block (53-84); add a disclosure line.",
+   "fix": "Create FACT_SHEET in server.js feeding both ai-info.html and the markdown route; add the missing facts (renewal £4.99, day-8 pause, Firefox Android, 160 CMPs vs 36,019 rules, no lifetime plan, 'Not in v1.4.1: search-result filtering, scam or fake-shop warnings').",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-27",
+   "priority": "P1",
+   "title": "Fix the locale pages: translate /de, /es, /fr chrome and hold en-* drafts for Gate 3",
+   "targets": [
+    "website/de/index.html",
+    "website/es/index.html",
+    "website/fr/index.html",
+    "website/en-*/index.html",
+    "website/nav.js"
+   ],
+   "pillar": "B",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context; Jakob's Law",
+   "effort": "Med",
+   "impact": "Med",
+   "guardrails": "TR-43: keep the 5-tag hreflang set and canonicals byte-identical; translated nav/footer keep the CL-P0-6 hrefs; number formatting must not change price values; title and h1 changes in separate releases >= 14 days apart. TR-44 rejected adding &currency= to /order links: do not pin the checkout currency or add currency-pinned buy buttons. TR-41/TR-42: no en-* launch at the ~24 Dec gate; lift noindex and add hreflang only at Gate 3 (>= 90% indexation) with tribunal sign-off; decide rewrite vs merge at Gate 3 using only real regional prices (no Suite for CAD/AUD/NZD).",
+   "fix": "Add per-locale string tables for the nav, mobile drawer, footer and sticky bar; format prices with Intl.NumberFormat('de-DE'|'es-ES'|'fr-FR',{style:'currency',currency:'EUR'}) from PRICING_BY_CURRENCY values; cut the locale hero to 2 CTAs and collapse the technical sections into <details>. en-au/ca/ie/nz: delete the 'Staged Geo Guide' label, fix the h2 grammar, keep noindex and out of the sitemap.",
+   "sourcePages": 7
+  },
+  {
+   "id": "P1-28",
+   "priority": "P1",
+   "title": "Remove adult-network names and add real dates on /releases",
+   "targets": [
+    "website/releases.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Visibility of System Status",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-106: remove '[Just Updated]' from the title; keep slug and canonical; every <time> and dateModified from the real release dates, never the build date; stays out of the sitemap until the gate clears.",
+   "fix": "Replace named adult ad networks with 'adult ad networks'; add <time datetime='YYYY-MM-DD'> per version from store release records; list rule-count diffs per version (before -> after).",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-29",
+   "priority": "P1",
+   "title": "Rebuild /ios-app as a device-aware page with an h1",
+   "targets": [
+    "website/ios-app.html"
+   ],
+   "pillar": "D",
+   "principle": "Mental Model; Jakob's Law",
+   "effort": "Med",
+   "impact": "Med",
+   "guardrails": "TR-80: do not add email capture; TR-82 governs analytics.",
+   "fix": "Add one h1 'Sweepr DeepBlock on iPhone and Android'; iOS branch: 'Safari for iPhone is in App Store review' + Copy desktop link; Android branch: Firefox for Android add-on link; desktop branch: store buttons.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-30",
+   "priority": "P1",
+   "title": "Make the 410 page usable",
+   "targets": [
+    "server.js (410 template)"
+   ],
+   "pillar": "E",
+   "principle": "Jakob's Law; Flow",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-137: status 410, X-Robots-Tag and the 1,645-path list unchanged; new body has a viewport meta and links to /, /download and /support only; no canonical, no index robots, no JSON-LD, no links to held routes; verify with gsc-consolidation-redirect-guard.mjs --check --strict.",
+   "fix": "Add <meta name='viewport' content='width=device-width,initial-scale=1'>, the site stylesheet, h1 'This page has been removed' and three links: Home, Download, Support.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-31",
+   "priority": "P1",
+   "title": "Write the terms in plain English and add the missing consumer clauses",
+   "targets": [
+    "website/terms.html",
+    "website/order.html"
+   ],
+   "pillar": "E",
+   "principle": "Use Plain, Everyday Language; Chunking",
+   "effort": "Med",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "Apply the terms aiTells finals; add a 5-bullet summary box with anchors; add the digital-content consent line at checkout ('You get access straight away. You can still cancel within 14 days for a full refund.') consistent with the 14-day refund; trading name per the brand action.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P1-32",
+   "priority": "P1",
+   "title": "Match demo captures to steps and rewrite the features band on home and /vs",
+   "targets": [
+    "website/index.html",
+    "website/vs/*.html"
+   ],
+   "pillar": "A",
+   "principle": "Mental Model; Aesthetic-Usability Effect",
+   "effort": "Med",
+   "impact": "High",
+   "guardrails": "TR-68: approved for images/copy; moving #interactiveDemo above the explainers was rejected, so keep its position. TR-72/TR-78: keep demo_step_completed name, step_index gaps (never reuse 4), add demo_version and annotate the step_title change date.",
+   "fix": "In each steps array set step 3 img '/store-assets/slide-3-cookie-autoreject.png' and step 5 img '/store-assets/slide-5-ram-tamer-privacy.png'; add an alt per step and set img.alt = s.alt in the click handler; add aria-live='polite' to #demoStepCounter; replace step strings with the aiTells finals; capture new home images for steps 2, 3 and 6 from the v1.4.1 popup. Home features band: apply AT1-AT4 (outcome + mechanism) and delete the per-card badges.",
+   "sourcePages": 9
+  },
+  {
+   "id": "P1-33",
+   "priority": "P1",
+   "title": "Detect the browser on the /setup hub and fix Android and ZIP install targets",
+   "targets": [
+    "website/setup/index.html",
+    "website/setup/kiwi-browser-android.html",
+    "website/setup/ungoogled-chromium-mv3.html",
+    "website/setup/chromium-linux-ubuntu.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model; Information Scent",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-52: hub h1 'Sweepr DeepBlock Setup Guides for 17 Browsers'; titles, slugs, canonicals unchanged. TR-50 excludes kiwi from the copy-link change; template ?install=1 hrefs stay intact.",
+   "fix": "setup/index.html: read detectedPlatform (nav.js:398) and render 'You are on <X>. Install from <store>' with the store button and a link to the matching guide above the list; kiwi hero: 'Get Firefox for Android' (Play Store) then 'Add Sweepr DeepBlock' (AMO); ungoogled and chromium ZIP buttons -> href='/download/sweepr-deepblock-extension.zip' with the SHA-256 printed below and 'This copy does not auto-update. Check /releases monthly.'",
+   "sourcePages": 4
+  },
+  {
+   "id": "P1-34",
+   "priority": "P1",
+   "title": "Fix guide-level copy defects: Mac shortcut, install step, ClickFix warning, em-dashes",
+   "targets": [
+    "website/guides/*.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points; Front-Load Information",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-35: exact href /download?install=1 and label 'Add Sweepr DeepBlock to Chrome'; ship with or after TR-12. TR-38: meta em-dash removal approved.",
+   "fix": "Replace each bare 'Alt+Shift+Z' with 'Alt+Shift+Z (Control+Shift+Z on Mac)' on the 8 guides that cite it; YouTube MV3 guide: insert step 1 'Add Sweepr DeepBlock to Chrome' (.btn-go, /download?install=1); CAPTCHA guide :176 -> AT1 (ClickFix warning first); Meta Pixel guide: remove the 8 em-dashes per AT1, AT2, AT4-AT7; Twitch guide CTA h2 and paragraph -> AT4.",
+   "sourcePages": 10
+  },
+  {
+   "id": "P1-35",
+   "priority": "P1",
+   "title": "Record the 5 demo clips before /videos launches",
+   "targets": [
+    "website/videos/*.html",
+    "website/faq/*.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias; Aesthetic-Usability Effect",
+   "effort": "High",
+   "impact": "High",
+   "guardrails": "TR-63: /videos stays out of the sitemap until at least one watch page has a real media file; add a gate check that each contentUrl returns video/*. TR-64: re-add VideoObject only for a real file. TR-65: state on the page which features are Pro-gated from day 8 after checking the code.",
+   "fix": "Record, in order: Test Lab off/on run, YouTube off/on in Chrome v1.4.1, 3-CMP cookie before/after, 30-tab RAM before/after in Task Manager, Total Adblock vs Sweepr DeepBlock cancel flow; host as MP4/WebM under /media/, embed in a responsive 16:9 frame (aspect-ratio:16/9; width:100%), add VideoObject with the real uploadDate and duration, and link each clip from the matching FAQ.",
+   "sourcePages": 7
+  },
+  {
+   "id": "P1-36",
+   "priority": "P1",
+   "title": "Make the companion apps say what they do and stop spending licence seats",
+   "targets": [
+    "app/android-companion",
+    "app/safari-container"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model; Fogg Behavior Model",
+   "effort": "Med",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "Android companion home headline: 'This app does not block ads. Use Firefox for Android with the Sweepr DeepBlock add-on.' with an AMO button; do not register the companion as one of the 5 device seats; Safari container: add 'Safari asks for access to all websites. That is how blocking works; nothing leaves your device.' at the permission step and a 'What next' line; add privacy and terms links; re-enable zoom.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P1-37",
+   "priority": "P1",
+   "title": "Rewrite extension welcome and popup copy; make Google identity checks user-initiated",
+   "targets": [
+    "extension/welcome.html",
+    "extension/welcome.js",
+    "extension/popup.html",
+    "extension/background.js"
+   ],
+   "pillar": "B",
+   "principle": "Focus on User Outcomes, Not Features; Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "Apply welcome AT1-AT4 (h1, tiles, trial copy) and popup AT10/AT11 (permission and Google identity microcopy); remove the interactive:false identity calls at background.js:2172 and :2240 so verification only runs when the user presses the button; raise popup text to >= 12px (16 rules at 10px, 7 at 11px, 2 at 9px) and delete the dead sr-compat nodes.",
+   "sourcePages": 4
+  },
+  {
+   "id": "P2-1",
+   "priority": "P2",
+   "title": "Cap prose at 68ch and lift tap targets to 24-44px site-wide",
+   "targets": [
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Fitts's Law; Write for Scannability",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "style.css: main p, main li { max-width: 68ch; } ; main a:not(.btn) standalone links { display:inline-block; min-height:24px; padding-block:10px; } ; nav[aria-label='Breadcrumb'] a { display:inline-flex; align-items:center; min-width:24px; min-height:24px; padding:0 4px; } ; .btn { min-height:44px; } ; raise all 9-11px text to >= 12px (433 elements).",
+   "sourcePages": 90
+  },
+  {
+   "id": "P2-2",
+   "priority": "P2",
+   "title": "Remove decorative pills, gradients and blur that carry no information",
+   "targets": [
+    "website/solutions/*.html",
+    "website/*.html",
+    "website/order.html"
+   ],
+   "pillar": "C",
+   "principle": "Occam's Razor; Selective Attention",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "Delete decorative pills on /solutions (19 pages), the 'Verified' badge and glass card on /ai-info, the blur orbs and software-box mock on /order (773-774); cap gradients to the primary button only (mean 3.2 gradient and 3.8 blur elements per page today).",
+   "sourcePages": 21
+  },
+  {
+   "id": "P2-3",
+   "priority": "P2",
+   "title": "Convert PNG images to WebP/AVIF and fix oversized images",
+   "targets": [
+    "website/img/**",
+    "website/*.html"
+   ],
+   "pillar": "E",
+   "principle": "Doherty Threshold",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "Convert the 185 loaded PNGs to WebP (fallback via <picture>), add width/height and srcset with 1x/2x sizes, and fix the 17 images served at > 2.5x their displayed size.",
+   "sourcePages": 8
+  },
+  {
+   "id": "P2-4",
+   "priority": "P2",
+   "title": "Clean up structured data: FAQPage, SoftwareApplication, TechArticle dates",
+   "targets": [
+    "website/faq/*.html",
+    "website/solutions/*.html",
+    "website/setup/*.html",
+    "website/guides/*.html",
+    "website/glossary/index.html",
+    "website/pricing.html"
+   ],
+   "pillar": "E",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "Low",
+   "guardrails": "TR-23: remove FAQPage from the 13 held FAQ pages only, keep BreadcrumbList; not on the 1337x winner. TR-59: SoftwareApplication.url -> https://sweeprdeepblock.com/ and Offer description 'First month £1.99, then £4.99/month' on the 20 non-protected /solutions pages. TR-36/TR-51: dateModified = real last content commit. TR-30: DefinedTerm descriptions only with an approved visible-copy change. TR-96: add monthly ListPrice 4.99 GBP on /pricing.",
+   "fix": "Delete the FAQPage node at faq/*.html:52; edit SoftwareApplication JSON-LD per TR-59; set each TechArticle dateModified from git log -1 for that file; validate every changed page in the Rich Results Test.",
+   "sourcePages": 33
+  },
+  {
+   "id": "P2-5",
+   "priority": "P2",
+   "title": "Remove '[Just Updated]' from titles and give /vs pages real og:images",
+   "targets": [
+    "website/download.html",
+    "website/pricing.html",
+    "website/vs/*.html",
+    "website/ai-info.html",
+    "website/releases.html"
+   ],
+   "pillar": "E",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "Low",
+   "guardrails": "TR-14: keep 'Download Sweepr DeepBlock Extension v1.4.1', slug and canonical; record a 14-day CTR baseline first if GSC shows impressions; ship before the gate. TR-96: keep the pricing h1, slug and canonical. TR-70: per-page og:images at versioned paths (e.g. /og/vs-adblock-plus.v1.png), 1200x630. TR-75: drop 'RAM' from /vs meta until harness data exists.",
+   "fix": "Delete ' [Just Updated]' from <title>, og:title and twitter:title on the listed pages; create a 1200x630 og image per /vs page showing the comparison table.",
+   "sourcePages": 12
+  },
+  {
+   "id": "P2-6",
+   "priority": "P2",
+   "title": "Stack comparison tables into cards under 640px",
+   "targets": [
+    "website/vs/*.html"
+   ],
+   "pillar": "C",
+   "principle": "Law of Prägnanz; Fitts's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "Under 640px render each comparison row as a card (feature name as h3, Sweepr DeepBlock value, competitor value) with CSS grid; keep the table markup for desktop.",
+   "sourcePages": 7
+  },
+  {
+   "id": "P2-7",
+   "priority": "P2",
+   "title": "Use official wallet buttons and price-labelled plan tabs on /order",
+   "targets": [
+    "website/order.html"
+   ],
+   "pillar": "C",
+   "principle": "Law of Similarity; Working Memory",
+   "effort": "Med",
+   "impact": "Med",
+   "guardrails": null,
+   "fix": "Replace hand-drawn wallet logos with the Stripe Payment Request Button; plan tabs as a 2x2 grid (grid-cols-2) with price on each label; order summary expanded by default under 768px; 'More ways to pay' disclosure for Revolut Pay and Amazon Pay.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P2-8",
+   "priority": "P2",
+   "title": "Simplify /pricing to fewer representations of the same plans",
+   "targets": [
+    "website/pricing.html"
+   ],
+   "pillar": "D",
+   "principle": "Law of Prägnanz; Choice Overload",
+   "effort": "Med",
+   "impact": "Med",
+   "guardrails": "TR-94: do not demote the 6-month card until 28 days of select_item share by plan exist; view_item_list must still list monthly, six_month, annual and suite_annual and select_item must still fire for six_month via a text link. TR-96: title edit only removes '[Just Updated]'.",
+   "fix": "Fold the 3-year table into one sentence under the annual card; add under each plan button '<p class=\"text-xs text-gray-600 mt-2\">14-day refund. Cancel in 1 click at /login. Paid via Stripe.</p>'; after 28 days of data, if six_month share < 10%, move it to a text link.",
+   "sourcePages": 1
+  },
+  {
+   "id": "P2-9",
+   "priority": "P2",
+   "title": "Restyle the checkout success and cancel pages to the site theme",
+   "targets": [
+    "server.js (checkout success and cancel templates)"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect; Jakob's Law",
+   "effort": "Low",
+   "impact": "Low",
+   "guardrails": "TR-138: prefer deleting the unreached cancel route (cancel_url goes to /order at server.js:5083/5131); if kept, its return link uses the existing ?plan= values unchanged.",
+   "fix": "Load /style.css, use the light theme and 'Sweepr DeepBlock' spelling, remove em-dashes; delete the /checkout/cancel route if nothing links to it.",
+   "sourcePages": 2
+  },
+  {
+   "id": "P2-10",
+   "priority": "P2",
+   "title": "Plain-English pass on the glossary, /faq hub and /tools hub",
+   "targets": [
+    "website/glossary/index.html",
+    "website/faq/index.html",
+    "website/tools/index.html",
+    "website/guides/index.html"
+   ],
+   "pillar": "B",
+   "principle": "Use Plain, Everyday Language; Hick's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-21: /faq hub retitle and regroup approved; h1/title keep question phrasing and core terms. TR-37: guides hub h1 as drafted, titles unchanged. TR-30: glossary schema only with the visible copy change.",
+   "fix": "Apply the aiTells finals to all 16 glossary entries; group the 12 /faq questions into Billing, Privacy, Browsers, Features (billing first); split /tools into Tools and Articles; regroup guide cards by symptom (Ads, Pop-ups, Tracking, Speed).",
+   "sourcePages": 4
+  },
+  {
+   "id": "P2-11",
+   "priority": "P2",
+   "title": "Uninstall and welcome survey copy that matches what is recorded",
+   "targets": [
+    "website/uninstall.html",
+    "website/welcome.html"
+   ],
+   "pillar": "B",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context; Hick's Law",
+   "effort": "Low",
+   "impact": "Low",
+   "guardrails": "TR-157: keep extension_uninstalled_feedback and reason; map new reasons to existing buckets. TR-160: keep welcome_friction_survey; copy must say the answer is recorded anonymously or also POST to /api/support with category 'welcome_survey'.",
+   "fix": "uninstall.html: add reasons 'Trial ended', 'Broke a site', 'Too many prompts'; make Reinstall an outline button. welcome.html survey: 'Your answer is saved anonymously to help me fix setup.'; fix the 390px overflow (DIV.flex.flex-wrap min-width:0).",
+   "sourcePages": 2
+  },
+  {
+   "id": "P2-12",
+   "priority": "P2",
+   "title": "Trim hub heroes and fix misleading hub cards and deals percentages",
+   "targets": [
+    "website/guides/index.html",
+    "website/solutions/index.html",
+    "website/faq/index.html",
+    "website/deals.html",
+    "website/solutions/linkedin-feed-ads-block-video-ads.html"
+   ],
+   "pillar": "D",
+   "principle": "Choice Overload; Cognitive Bias",
+   "effort": "Low",
+   "impact": "Med",
+   "guardrails": "TR-8: targeted deals edits only (CL-notes-SOT prices), keep CRM 259 structure and 'I' voice, ship before the gate. TR-9: /deals title/h1/meta keep 'deals' and state '£1.99 first month, then £4.99'. TR-10: /order?plan=six_month as a secondary link labelled '£19.99 for 6 months', shipped with the /deals launch.",
+   "fix": "guides/index.html: delete 180-183, keep the trial button and a test-lab text link; solutions/index.html: delete buttons at :172-176, add text link 'Test your current blocker'; faq/index.html: cards at :163 and :183 -> AT3 and AT2; deals.html: show the base for each % (e.g. '£29.99 a year is 50% less than 12 x £4.99') per AT6/AT7/AT13 or delete the %; LinkedIn :174 -> 'Can an extension hide LinkedIn ads?'",
+   "sourcePages": 5
+  },
+  {
+   "id": "P2-13",
+   "priority": "P2",
+   "title": "Settle held FAQ duplicates at the gate review",
+   "targets": [
+    "website/faq/14-day-refund-policy.html",
+    "website/faq/sweepr-deepblock-vs-ublock-origin-lite.html"
+   ],
+   "pillar": "D",
+   "principle": "Eliminate Redundancy; Occam's Razor",
+   "effort": "Low",
+   "impact": "Low",
+   "guardrails": "TR-19: decide at the gate review (~24 Dec), not before; default is to leave both out of the gate sitemap and 301 /faq/14-day-refund-policy -> /refund and /faq/sweepr-deepblock-vs-ublock-origin-lite -> /vs/ublock-origin-lite; never 410; override only if GSC/PAA data shows a query neither target answers.",
+   "fix": "At the gate review apply the default 301s in the server redirect map and remove both URLs from the held set.",
+   "sourcePages": 2
+  }
+ ]
+}

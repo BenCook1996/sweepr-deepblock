@@ -1,0 +1,215 @@
+{
+  "checked": 142,
+  "evidenceSpotChecks": 445,
+  "evidenceCorrected": 29,
+  "gradesLowered": [
+    {
+      "slug": "vs__adblock-plus",
+      "from": "C",
+      "to": "D",
+      "why": "demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D"
+    },
+    {
+      "slug": "vs__adguard-extension",
+      "from": "C",
+      "to": "D",
+      "why": "demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D"
+    },
+    {
+      "slug": "vs__brave-shields",
+      "from": "C",
+      "to": "D",
+      "why": "demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D"
+    },
+    {
+      "slug": "vs__ghostery-privacy-ad-blocker",
+      "from": "C",
+      "to": "D",
+      "why": "demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D"
+    },
+    {
+      "slug": "vs__ublock-origin-lite",
+      "from": "C",
+      "to": "D",
+      "why": "demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D"
+    },
+    {
+      "slug": "vs__windscribe-robert-adblock",
+      "from": "C",
+      "to": "D",
+      "why": "demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D"
+    },
+    {
+      "slug": "home",
+      "from": "C",
+      "to": "D",
+      "why": "the homepage demo (index.html:340, :403) sells AI-slop search filtering that v1.4.1 does not have; a false feature claim on the highest-traffic page is trust-eroding (D), consistent with the /vs pages carrying the same step"
+    },
+    {
+      "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+      "from": "C",
+      "to": "D",
+      "why": "its slide-4 figure (website/solutions/anime-streaming-portals-stop-malvertising-popunders.html:256) claims AI-slop filtering that v1.4.1 does not ship; the six B6/B7 pages with the identical figure (curseforge, fextralife, mangadex, nexus-mods, quora, threads) are D, so a C here was inconsistent"
+    },
+    {
+      "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+      "from": "C",
+      "to": "D",
+      "why": "its slide-4 figure (website/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders.html:256) claims AI-slop filtering that v1.4.1 does not ship; the six B6/B7 pages with the identical figure (curseforge, fextralife, mangadex, nexus-mods, quora, threads) are D, so a C here was inconsistent"
+    },
+    {
+      "slug": "solutions__dex-token-screeners-block-video-ads",
+      "from": "C",
+      "to": "D",
+      "why": "its slide-4 figure (website/solutions/dex-token-screeners-block-video-ads.html:256) claims AI-slop filtering that v1.4.1 does not ship; the six B6/B7 pages with the identical figure (curseforge, fextralife, mangadex, nexus-mods, quora, threads) are D, so a C here was inconsistent"
+    },
+    {
+      "slug": "setup__brave-macos-apple-silicon",
+      "from": "D",
+      "to": "F",
+      "why": "it carries the same date-forging status script (lines 168-181) that makes the investing-tradingview winner F, plus contradictory version facts on the page (v1.4.0 x10 against v1.4.1 in the status card) and a false \"form-dirty\" safety claim; contradictory facts and fabricated freshness meet the F definition, matching 1337x and investing"
+    },
+    {
+      "slug": "setup__thorium-chromium-browser",
+      "from": "D",
+      "to": "F",
+      "why": "same date-forging script (lines 168-181) as the investing-tradingview winner (F), v1.4.0 x11 against v1.4.1 on the same page, and a false \"form-dirty\" claim; contradictory facts plus fabricated freshness meet the F definition"
+    },
+    {
+      "slug": "faq__how-229-url-tracker-stripping-works",
+      "from": "C",
+      "to": "D",
+      "why": "it omits the same undisclosed self-exemption (excludedRequestDomains sweeprdeepblock.com, sweeprcleaner.com, sweeprvpn.com in extension/rules/tracker_params.json) that holds /guides/strip-utm-fbclid-gclid-tracking-links at D; on a privacy explainer that omission is trust-eroding"
+    }
+  ],
+  "gradesRaised": [
+    {
+      "slug": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+      "from": "D",
+      "to": "C",
+      "why": "its D rested on a contradiction with a \"fake-shop warnings\" feature that does not exist (BRIEF correction); the page is accurate, and its remaining defects (slug scent, FKGL 13.65, status card above h1) match the C-graded X/Twitter guide, whose slug also promises protection the body declines"
+    }
+  ],
+  "vagueFixesRewritten": 26,
+  "factCorrections": [
+    {
+      "slug": "home",
+      "field": "proofOfWork[2]",
+      "was": "asked for proof of the AI-slop filter",
+      "now": "proof of a shipped feature; slop filter is not implemented"
+    },
+    {
+      "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+      "field": "gradeRationale",
+      "was": "said the canonical feature list includes fake-shop warnings (popup.js storeSafetyCard)",
+      "now": "fake-shop warnings and AI-slop filtering are not implemented; the page limitation box is accurate, the slug and figure are false"
+    },
+    {
+      "slug": "ai-info",
+      "field": "uxLawIssues[2]",
+      "was": "listed AI-slop filter and fake-shop warnings as missing canonical features (8 features)",
+      "now": "6 implemented features; slop/fake-shop listed as not in v1.4.1"
+    },
+    {
+      "slug": "setup__brave-browser-deepstealth",
+      "field": "gradeRationale/contentIssues[0]/actions[0]",
+      "was": "flagged the accurate \"no shopping-review scanners\" line as contradicting shipped fake-shop/AI-slop features",
+      "now": "line is accurate; finding re-pointed to its jargon only"
+    },
+    {
+      "slug": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+      "field": "gradeRationale/privacyPricing[0]/lifecycle[0]/registryConflicts[0]",
+      "was": "treated fake-shop warnings as a canonical feature this page contradicts",
+      "now": "page is accurate; the feature is not implemented"
+    },
+    {
+      "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+      "field": "gradeRationale/summary/uxLawIssues[0]/registryConflicts[0]/actions[0]",
+      "was": "framed the accurate \"removed from v1.4.1\" line as contradicting a canonical feature",
+      "now": "line is accurate; the homepage and /vs claims are the false ones"
+    }
+  ],
+  "conflictsAdded": 31,
+  "findingsAdded": 31,
+  "pagesEdited": [
+    "ai-info",
+    "app__safari-container",
+    "benchmarks",
+    "deals",
+    "es",
+    "faq__how-229-url-tracker-stripping-works",
+    "faq__is-safari-supported-yet",
+    "guides__how-to-block-sponsored-ads-on-google-search-2026",
+    "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+    "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+    "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+    "home",
+    "login",
+    "order",
+    "pricing",
+    "setup",
+    "setup__brave-browser-deepstealth",
+    "setup__brave-macos-apple-silicon",
+    "setup__thorium-chromium-browser",
+    "solutions",
+    "solutions__1337x-torrent-indexer-block-video-ads",
+    "solutions__anime-streaming-portals-stop-malvertising-popunders",
+    "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+    "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+    "solutions__dex-token-screeners-block-video-ads",
+    "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+    "solutions__geeksforgeeks-dev-portals-block-video-ads",
+    "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+    "solutions__lyrics-and-chords-tabs-block-video-ads",
+    "solutions__manga-comic-readers-block-video-ads",
+    "solutions__mangadex-web-reader-block-video-ads",
+    "solutions__nexus-mods-community-stop-malvertising-popunders",
+    "solutions__online-chess-gaming-block-video-ads",
+    "solutions__quora-digest-answers-stop-malvertising-popunders",
+    "solutions__roblox-web-community-filter-ai-slop-and-scams",
+    "solutions__rumble-video-streams-block-video-ads",
+    "solutions__smart-tv-web-browsers-block-video-ads",
+    "solutions__soundcloud-audio-player-block-video-ads",
+    "solutions__student-study-hubs-block-video-ads",
+    "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+    "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+    "solutions__threads-web-feed-stop-malvertising-popunders",
+    "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+    "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+    "solutions__tumblr-blog-feeds-block-video-ads",
+    "solutions__uk-news-websites-auto-reject-cookie-popups",
+    "solutions__webtoon-manhwa-readers-block-video-ads",
+    "solutions__x-twitter-feed-ads-block-video-ads",
+    "ssr__checkout-success",
+    "terms",
+    "tools__browser-ram-calculator",
+    "tools__test-lab",
+    "videos",
+    "vs",
+    "vs__adblock-plus",
+    "vs__adguard-extension",
+    "vs__brave-shields",
+    "vs__ghostery-privacy-ad-blocker",
+    "vs__pie-adblock",
+    "vs__total-adblock",
+    "vs__ublock-origin-lite",
+    "vs__windscribe-robert-adblock"
+  ],
+  "gradeDistribution": {
+    "before": {
+      "A": 0,
+      "B": 0,
+      "C": 55,
+      "D": 71,
+      "F": 16
+    },
+    "after": {
+      "A": 0,
+      "B": 0,
+      "C": 45,
+      "D": 79,
+      "F": 18
+    }
+  },
+  "verdict": "PASS WITH CORRECTIONS"
+}

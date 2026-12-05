@@ -1,0 +1,329 @@
+{
+ "slug": "setup__orion-browser-macos-ios",
+ "url": "/setup/orion-browser-macos-ios",
+ "viewports": {
+  "desktop": {
+   "title": "Orion Browser Ad Blocker Guide | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Orion Browser Ad Blocker (macOS & iOS): WebKit Extension Reality & Setup Guide"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Orion Browser Ad Blocker (macOS & iOS): WebKit Extension Reality & Setup Guide"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Why Extensions Work on Orion macOS While Orion iOS Breaks Them"
+    },
+    {
+     "l": 2,
+     "t": "Honest Caveats: Orion iOS WKWebView & Built-In Blocker Conflicts"
+    },
+    {
+     "l": 2,
+     "t": "Orion macOS Extension Compatibility (Chrome vs Firefox Store)"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Orion for macOS"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Why do macOS Orion extensions fail or behave differently on Orion iOS?"
+    },
+    {
+     "l": 3,
+     "t": "Should I run Orion built-in Content Blocker alongside SWEEPR Deepblock on macOS?"
+    },
+    {
+     "l": 3,
+     "t": "Is SWEEPR Deepblock available on iOS or as an Apple DNS profile?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 43,
+   "tapUnder24": 3,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "Mozilla Add-ons (AMO) 181x20",
+    "Chrome Web Store 145x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 84,
+   "fontUnder12": 3,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 91,
+   "longLinesOver90ch": 10,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser",
+    "Install via Mozilla AMO (macOS) →",
+    "Verify in Live Test Lab"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 290,
+   "docHeightPx": 3827,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 64,
+   "loadMs": 65,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 108,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "tablet": {
+   "title": "Orion Browser Ad Blocker Guide | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Orion Browser Ad Blocker (macOS & iOS): WebKit Extension Reality & Setup Guide"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Orion Browser Ad Blocker (macOS & iOS): WebKit Extension Reality & Setup Guide"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Why Extensions Work on Orion macOS While Orion iOS Breaks Them"
+    },
+    {
+     "l": 2,
+     "t": "Honest Caveats: Orion iOS WKWebView & Built-In Blocker Conflicts"
+    },
+    {
+     "l": 2,
+     "t": "Orion macOS Extension Compatibility (Chrome vs Firefox Store)"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Orion for macOS"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Why do macOS Orion extensions fail or behave differently on Orion iOS?"
+    },
+    {
+     "l": 3,
+     "t": "Should I run Orion built-in Content Blocker alongside SWEEPR Deepblock on macOS?"
+    },
+    {
+     "l": 3,
+     "t": "Is SWEEPR Deepblock available on iOS or as an Apple DNS profile?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 42,
+   "tapUnder24": 2,
+   "tapUnder44": 1,
+   "tapSamples": [
+    "Mozilla Add-ons (AMO) 181x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 84,
+   "fontUnder12": 3,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 85,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser",
+    "Install via Mozilla AMO (macOS) →",
+    "Verify in Live Test Lab"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 290,
+   "docHeightPx": 4422,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 75,
+   "loadMs": 75,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 0,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "mobile": {
+   "title": "Orion Browser Ad Blocker Guide | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Orion Browser Ad Blocker (macOS & iOS): WebKit Extension Reality & Setup Guide"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Orion Browser Ad Blocker (macOS & iOS): WebKit Extension Reality & Setup Guide"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Why Extensions Work on Orion macOS While Orion iOS Breaks Them"
+    },
+    {
+     "l": 2,
+     "t": "Honest Caveats: Orion iOS WKWebView & Built-In Blocker Conflicts"
+    },
+    {
+     "l": 2,
+     "t": "Orion macOS Extension Compatibility (Chrome vs Firefox Store)"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Orion for macOS"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Why do macOS Orion extensions fail or behave differently on Orion iOS?"
+    },
+    {
+     "l": 3,
+     "t": "Should I run Orion built-in Content Blocker alongside SWEEPR Deepblock on macOS?"
+    },
+    {
+     "l": 3,
+     "t": "Is SWEEPR Deepblock available on iOS or as an Apple DNS profile?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 41,
+   "tapUnder24": 2,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "Mozilla Add-ons (AMO) 181x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 81,
+   "fontUnder12": 3,
+   "fontUnder14": 28,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 45,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "🇬🇧 EN",
+    "Login",
+    "Install via Mozilla AMO (macOS) →",
+    "Verify in Live Test Lab",
+    "Pro Plans (£1.99 Intro)",
+    "Install Now"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 290,
+   "docHeightPx": 6868,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 36,
+   "loadMs": 40,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 76,
+   "consoleErrors": [],
+   "failedRequests": []
+  }
+ }
+}

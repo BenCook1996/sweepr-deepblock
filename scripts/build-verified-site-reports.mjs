@@ -739,7 +739,7 @@ function renderSiteReportPage(pub, idx, allPubs) {
       badge: `${PRODUCT_FACTS.name} v${MANIFEST_VERSION}`,
       heading: `Browse ${pub.domain} Without Ad-Tech Clutter`,
       subtext: `${STATIC_RULE_COUNT} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, URL tracking parameter stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
-      primaryLabel: 'Install Free Extension',
+      primaryLabel: 'Start 7-Day Free Trial',
       primaryHref: '/download?install=1',
       secondaryLabel: 'Compare Pro Plans',
       secondaryHref: '/pricing'
@@ -949,7 +949,7 @@ const campaign1Content = `
     badge: `${PRODUCT_FACTS.name} v${MANIFEST_VERSION}`,
     heading: 'Block Ad-Tech Bloat Across All Listed Categories',
     subtext: `${STATIC_RULE_COUNT} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, URL tracker stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
-    primaryLabel: 'Install Free Extension',
+    primaryLabel: 'Start 7-Day Free Trial',
     primaryHref: '/download?install=1',
     secondaryLabel: 'Open Browser RAM Calculator',
     secondaryHref: '/tools/browser-ram-calculator'

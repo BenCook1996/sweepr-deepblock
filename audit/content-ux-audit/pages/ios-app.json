@@ -1,0 +1,360 @@
+{
+ "slug": "ios-app",
+ "url": "/ios-app",
+ "file": "website/ios-app.html",
+ "grade": "F",
+ "gradeRationale": "The only page on the site that loads googletagmanager.com directly (ios-app.html:329-335; render-digest third-party hosts), which breaks the privacy policy's first-party claim. It has 0 h1, blocks pinch-zoom (user-scalable=no), lists Safari as 'Available Now' on desktop and says the Safari extension 'shipped', and shows non-iOS visitors 'Use Firefox for Android' on a page titled iOS.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "D",
+  "D": "F",
+  "E": "F"
+ },
+ "summary": "A copied Android app shell served as a web page. It contradicts the Safari facts and the privacy policy, and offers iPhone visitors no useful next step.",
+ "aiTells": [
+  {
+   "id": "ios-app-AT1",
+   "location": "website/ios-app.html:412",
+   "element": "coverage row",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Desktop Extension (Chrome / Edge / Firefox / Safari / Brave) Available Now",
+   "draft": "Desktop: Chrome, Edge, Brave, Opera and Firefox. Safari: waiting for App Store approval.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Desktop: Chrome, Edge, Brave, Opera and Firefox. Safari: waiting for App Store approval.",
+     "verdict": "approved",
+     "notes": "Pass: matches canon (Safari in review, not live); removes the false 'Safari Available Now'."
+    }
+   ],
+   "final": "Desktop: Chrome, Edge, Brave, Opera and Firefox. Safari: waiting for App Store approval.",
+   "iterationNote": "R1 approved: removed the false Safari availability claim.",
+   "status": "final"
+  },
+  {
+   "id": "ios-app-AT2",
+   "location": "website/ios-app.html:423",
+   "element": "How mobile protection works: Safari bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Native Safari Web Extension shipped in v1.4.1 (App Store submission in progress), covered under your 5-device Pro license and no-card 7-day full Pro trial.",
+   "draft": "The Safari version is built and waiting for App Store approval. When it goes live, your Pro licence covers it as one of your 5 devices.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The Safari version is built and waiting for App Store approval. When it goes live, your Pro licence covers it as one of your 5 devices.",
+     "verdict": "approved",
+     "notes": "Pass: true status, 5-device fact, no 'shipped' overclaim."
+    }
+   ],
+   "final": "The Safari version is built and waiting for App Store approval. When it goes live, your Pro licence covers it as one of your 5 devices.",
+   "iterationNote": "R1 approved: replaced 'shipped in v1.4.1' with the accurate App Store status.",
+   "status": "final"
+  },
+  {
+   "id": "ios-app-AT3",
+   "location": "website/ios-app.html:551 (JS, iOS branch)",
+   "element": "iOS status message",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.1 ships a native Safari Web Extension for macOS & iOS (App Store submission in progress), plus Chrome/Edge/Firefox on desktop and Firefox for Android.",
+   "draft": "Sweepr DeepBlock for iPhone and iPad is waiting for App Store approval. Today you can use it on a computer in Chrome, Edge, Brave, Opera or Firefox.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock for iPhone and iPad is waiting for App Store approval. Today you can use it on a computer in Chrome, Edge, Brave, Opera or Firefox.",
+     "verdict": "approved",
+     "notes": "Pass: honest iOS status plus the real alternative today. 'Today' is front-loaded enough."
+    }
+   ],
+   "final": "Sweepr DeepBlock for iPhone and iPad is waiting for App Store approval. Today you can use it on a computer in Chrome, Edge, Brave, Opera or Firefox.",
+   "iterationNote": "R1 approved: removed implied iOS availability.",
+   "status": "final"
+  },
+  {
+   "id": "ios-app-AT4",
+   "location": "website/ios-app.html:362-365",
+   "element": "drawer labels",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Power Orb Shield / Protection Overview / System Private DNS / Profile & License",
+   "draft": "Status / Browsers / Private DNS / Licence",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Status / Browsers / Private DNS / Licence",
+     "verdict": "approved",
+     "notes": "Pass: plain nav labels, short; 'Power Orb Shield' jargon gone."
+    }
+   ],
+   "final": "Status / Browsers / Private DNS / Licence",
+   "iterationNote": "R1 approved: drawer labels cut to one word each.",
+   "status": "final"
+  },
+  {
+   "id": "ios-app-AT5",
+   "location": "website/ios-app.html:372-374",
+   "element": "status pill + headline",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "COMPANION APP • MOBILE GUIDE / SWEEPR Deepblock Mobile",
+   "draft": "(h1) Sweepr DeepBlock on your phone",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(h1) Sweepr DeepBlock on your phone",
+     "verdict": "approved",
+     "notes": "Pass: h1 under 70 chars, says what the page is; ios-app has no registry h1 entry."
+    }
+   ],
+   "final": "(h1) Sweepr DeepBlock on your phone",
+   "iterationNote": "R1 approved: replaced the shouty pill and vague title with a plain h1.",
+   "status": "final"
+  },
+  {
+   "id": "ios-app-AT6",
+   "location": "website/ios-app.html:9",
+   "element": "meta description",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Pair your device and manage network protection.",
+   "draft": "See which phones and tablets Sweepr DeepBlock works on today, and add your phone to your Pro licence.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "See which phones and tablets Sweepr DeepBlock works on today, and add your phone to your Pro licence.",
+     "verdict": "rejected",
+     "notes": "C6: 'add your phone to your Pro licence' is only true for Firefox on Android today; iPhone has no version (see AT3). Write: 'See which phones Sweepr DeepBlock works on today, and how to add an Android phone to your Pro licence.' Meta change: add to registryConflicts if a SEO entry exists.",
+     "revised": "See which phones Sweepr DeepBlock works on today, and how to add an Android phone to your Pro licence."
+    },
+    {
+     "round": 2,
+     "proposal": "See which phones Sweepr DeepBlock works on today, and how to add an Android phone to your Pro licence.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "See which phones Sweepr DeepBlock works on today, and how to add an Android phone to your Pro licence.",
+   "iterationNote": "R1 caught an iPhone overclaim in the meta; R2 approved Android-only wording.",
+   "status": "final"
+  },
+  {
+   "id": "ios-app-AT7",
+   "location": "website/ios-app.html:646-651",
+   "element": "detected-browser notes",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Thorium Chromium detected — install the MV3 package below:",
+   "draft": "Thorium found. Install the Chrome package below.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Thorium found. Install the Chrome package below.",
+     "verdict": "approved",
+     "notes": "Pass: em-dash gone, plain 'Chrome package' instead of 'MV3 package'."
+    }
+   ],
+   "final": "Thorium found. Install the Chrome package below.",
+   "iterationNote": "R1 approved: removed the em-dash and the MV3 jargon.",
+   "status": "final"
+  },
+  {
+   "id": "ios-app-AT8",
+   "location": "website/ios-app.html:447",
+   "element": "DNS button",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Open Android Network Settings",
+   "draft": "(remove on web; a web page cannot open Android settings)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(remove on web; a web page cannot open Android settings)",
+     "verdict": "approved",
+     "notes": "Pass: remove. A web page cannot open Android system settings, so the button fails."
+    }
+   ],
+   "final": "(remove on web; a web page cannot open Android settings)",
+   "iterationNote": "R1 approved removal of a button that cannot work on the web.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Show a real screenshot of Firefox for Android with the Sweepr DeepBlock add-on blocking a YouTube or news-site ad, in the Firefox row.",
+  "When the App Store build is approved, add the App Store badge and a screenshot of Safari's Extensions settings with Sweepr DeepBlock on. Until then show the review status with the submission date."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "render/ios-app.json h1 count 0 at all viewports; headline is a div (ios-app.html:373)",
+   "fix": "Make the headline an h1: 'Sweepr DeepBlock on your phone'."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "'Private DNS', 'DoH', 'VpnService', 'MV3', 'ptk_' (ios-app.html:413, 444, 452)",
+   "fix": "Drop DNS/VPN rows; explain pairing as 'a code from your account page'."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "The orb button only re-runs a status check (ios-app.html:378-381)",
+   "fix": "Replace the orb with the next step for the detected device (see Mental Model)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Mental Model",
+   "status": "Fail",
+   "evidence": "screenshots/ios-app.mobile.fold.jpg shows 'Use Firefox for Android' and 'Install' for a non-iOS UA on a page titled 'iOS'; iOS visitors get a status claim and no action",
+   "fix": "Branch on device: iPhone/iPad: 'Waiting for App Store approval' + 'Email me the desktop link'; Android: Firefox add-on; desktop: /download."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Fail",
+   "evidence": "Badge text 'Ready' means nothing (ios-app.html:352); on network error the catch sets 'PRO ACTIVE' even when the key was never verified ('!verifiedAt ||', ios-app.html:676-679)",
+   "fix": "Change the condition to 'verifiedAt && Date.now()-verifiedAt < OFFLINE_GRACE_MS'; replace 'Ready' with 'Free' or 'Pro'."
+  },
+  {
+   "law": "Jakob's Law",
+   "status": "Needs Work",
+   "evidence": "App-style bottom tab bar and drawer on a website with no site header, footer or route back to sweeprdeepblock.com (ios-app.html:341-479)",
+   "fix": "Use the standard site header and footer from support.html."
+  },
+  {
+   "law": "Occam's Razor",
+   "status": "Needs Work",
+   "evidence": "Drawer (ios-app.html:360-367) duplicates the bottom nav (:462-479); theme toggle and power orb add nothing",
+   "fix": "Delete drawer, theme toggle and orb."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Pinch-zoom disabled",
+   "evidence": "ios-app.html:5 'maximum-scale=1,user-scalable=no' (WCAG 1.4.4)",
+   "fix": "Set content='width=device-width, initial-scale=1, viewport-fit=cover'."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Brand text fails contrast; 6 elements under 12px",
+   "evidence": "render/ios-app.json contrastSamples 'Deepblock 3.60:1 @16px', fontUnder12 6",
+   "fix": "Use #047857 for the brand span (CL-P1-2 colour); raise 10-11px labels to 12px minimum."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Phone-shaped layout stretched on 1440px",
+   "evidence": "screenshots/ios-app.desktop.fold.jpg",
+   "fix": "Wrap the app shell in max-width 480px centred, or use the site layout."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Loads Google's tag directly from www.googletagmanager.com with no consent, the only third-party host on the site",
+   "evidence": "ios-app.html:329-335; render-digest.md 'Third-party hosts: www.googletagmanager.com: 1'",
+   "fix": "Delete the inline gtag snippet and load nav.js (first-party /metrics) behind the consent gate, like the rest of the site."
+  },
+  {
+   "issue": "Licence key sent in a GET query string, so it lands in server and CDN logs",
+   "evidence": "ios-app.html:659 fetch('/api/license-verify?key=...')",
+   "fix": "Use POST with a JSON body, as mobile/android/assets/index.html:604 already does."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Mobile visitor to desktop install: no 'send to my computer' or copy-link fallback; the page offers a desktop .zip download on a phone",
+   "evidence": "ios-app.html:436 and :452 '/sweepr-deepblock-extension.zip'",
+   "fix": "Add 'Email me the install link' (single email field, sends /download link) and 'Copy link' buttons; remove .zip links on mobile."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "No h1; lang='en' instead of en-GB; no canonical",
+   "evidence": "ios-app.html:2, 373",
+   "fix": "Add h1, lang='en-GB', canonical https://sweeprdeepblock.com/ios-app (noindex can stay)."
+  }
+ ],
+ "deleteList": [
+  "Inline googletagmanager.com gtag snippet (ios-app.html:329-335): third-party tracker contradicting the privacy policy.",
+  "Power orb (ios-app.html:377-382): decoration posing as a control.",
+  "Drawer menu and theme toggle (ios-app.html:353-367): duplicate navigation.",
+  "'SWEEPR DoH / Android VpnService: Planned' row (ios-app.html:413): roadmap noise.",
+  "Desktop .zip links on a mobile page (ios-app.html:436, 452)."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-ga4-firstparty",
+   "proposedChange": "Remove the direct googletagmanager gtag on /ios-app and use the first-party nav.js path",
+   "why": "The registry rule keeps GA4 on the first-party transport; this page bypasses it",
+   "tribunalId": "TR-82",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep measurement ID G-01MNBQSL9K, the /metrics transport_url and the !BOT_UA_RE gate exactly as nav.js:50-60 uses them; delete ios-app.html:329-335 and load nav.js instead. Add a dated GA4 annotation on deploy day. Verify: render/ios-app thirdPartyHosts no longer lists www.googletagmanager.com and a bot-UA curl of /ios-app sends no /metrics hit. Not a gated route; ship now."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Remove the direct googletagmanager tag",
+   "files": [
+    "website/ios-app.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Delete ios-app.html:329-335; include nav.js."
+  },
+  {
+   "priority": "P0",
+   "title": "Fix Safari status copy",
+   "files": [
+    "website/ios-app.html"
+   ],
+   "pillar": "A",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Apply AT1-AT3."
+  },
+  {
+   "priority": "P0",
+   "title": "Re-enable pinch zoom",
+   "files": [
+    "website/ios-app.html"
+   ],
+   "pillar": "E",
+   "principle": "Fitts's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Fix viewport meta at line 5."
+  },
+  {
+   "priority": "P1",
+   "title": "Rebuild as a device-aware mobile page with an h1 and desktop-link fallback",
+   "files": [
+    "website/ios-app.html"
+   ],
+   "pillar": "D",
+   "principle": "Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "iOS/Android/desktop branches; 'Email me the install link'."
+  },
+  {
+   "priority": "P2",
+   "title": "Fix false PRO ACTIVE on network error and move key to POST",
+   "files": [
+    "website/ios-app.html"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "ios-app.html:659 and :676-679."
+  }
+ ]
+}

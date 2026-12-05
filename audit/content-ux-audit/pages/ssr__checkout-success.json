@@ -1,0 +1,361 @@
+{
+ "slug": "ssr__checkout-success",
+ "url": "/checkout/success",
+ "file": "server.js",
+ "grade": "D",
+ "gradeRationale": "Server-verified success page with key and copy button, but the key slot can show a sentence that the Copy button then copies (server.js:3090, 3190), there is no amount charged, renewal date, receipt or refund line, it says 'Up to 5 Devices — Desktop or Mobile' while iOS is not live, it switches to a dark theme unlike the rest of the site, and GA4 purchase value for monthly is always the intro price (3111). No screenshot or render data exists because the route requires a verified Stripe session.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "D",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "The peak moment of the funnel is a generic dark 'You're Activated!' card with no receipt facts and a copy bug.",
+ "aiTells": [
+  {
+   "id": "ssr__checkout-success-AT1",
+   "location": "server.js:3123",
+   "element": "<title>",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "You're Activated 🎉 — SWEEPR Deepblock Pro",
+   "draft": "Payment received | Sweepr DeepBlock Pro",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Payment received | Sweepr DeepBlock Pro",
+     "verdict": "approved",
+     "notes": "R1 approved: cut the emoji, em-dash and \"Activated\" claim; correct brand casing."
+    }
+   ],
+   "final": "Payment received | Sweepr DeepBlock Pro",
+   "iterationNote": "R1 approved: cut the emoji, em-dash and \"Activated\" claim; correct brand casing.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__checkout-success-AT2",
+   "location": "server.js:3178",
+   "element": "h1",
+   "type": "Hype adjective",
+   "swapTestFail": true,
+   "before": "You're Activated!",
+   "draft": "Thanks. Your key is ready",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Thanks. Your key is ready",
+     "verdict": "rejected",
+     "notes": "C6: when no key is ready the page shows the email fallback (server.js:3090), so \"Your key is ready\" is false in that branch. Use a line that is true in both: \"Payment received\" or branch on rawKey (\"Payment received. Here is your key.\"). Add a full stop.",
+     "revised": "Payment received. Here is your key. (No-key branch: 'Payment received.')"
+    },
+    {
+     "round": 2,
+     "proposal": "Payment received. Here is your key. (No-key branch: 'Payment received.')",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy; final is the clean text. R1 caught \"Your key is ready\" being false in the no-key branch; R2 approved, with \"Payment received.\" when no key exists."
+    }
+   ],
+   "final": "Payment received. Here is your key.",
+   "iterationNote": "R1 caught \"Your key is ready\" being false in the no-key branch; R2 approved, with \"Payment received.\" when no key exists.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__checkout-success-AT3",
+   "location": "server.js:3180",
+   "element": "intro",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Thank you for purchasing SWEEPR Deepblock Pro (email). Your instant activation key is ready below.",
+   "draft": "I have emailed your key and receipt to (email). You paid £X today. Your plan renews on [date] at £X.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I have emailed your key and receipt to (email). You paid £X today. Your plan renews on [date] at £X.",
+     "verdict": "rejected",
+     "notes": "C6: no renewal date is available in this render (server.js:3085-3115 has plan and purchaseValue only), and for Monthly the renewal price is £4.99, not \"£X\" paid today. \"I have emailed your key and receipt\" is not provable from server.js; the existing fallback only says \"confirmation email\". C7: point to the key first. Direction: \"Your key is below. I have also sent it to (email).\" plus a per-plan renewal line from PRICING_BY_CURRENCY, e.g. \"Renews at £4.99 a month from month 2.\"",
+     "revised": "Your key is below. I have also sent it to (email). Renewal line per plan: Annual 'Renews at £29.99 a year.' / 6-month 'Renews at £19.99 every 6 months.' / Monthly 'Renews at £4.99 a month from month 2.' / Suite 'Renews at £89.99 a year.'"
+    },
+    {
+     "round": 2,
+     "proposal": "Your key is below. I have also sent it to (email). Renewal line per plan: Annual 'Renews at £29.99 a year.' / 6-month 'Renews at £19.99 every 6 months.' / Monthly 'Renews at £4.99 a month from month 2.' / Suite 'Renews at £89.99 a year.'",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught an unavailable renewal date and a wrong Monthly renewal price; R2 approved per-plan lines (build from localizedPurchasePricing for non-GBP buyers)."
+    }
+   ],
+   "final": "Your key is below. I have also sent it to (email). Renewal line per plan: Annual 'Renews at £29.99 a year.' / 6-month 'Renews at £19.99 every 6 months.' / Monthly 'Renews at £4.99 a month from month 2.' / Suite 'Renews at £89.99 a year.'",
+   "iterationNote": "R1 caught an unavailable renewal date and a wrong Monthly renewal price; R2 approved per-plan lines (build from localizedPurchasePricing for non-GBP buyers).",
+   "status": "final"
+  },
+  {
+   "id": "ssr__checkout-success-AT4",
+   "location": "server.js:3090",
+   "element": "key fallback",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Check your confirmation email for your SWEEPR-DB key",
+   "draft": "(Do not put text in the key slot.) Show: 'Your key is on its way by email. It can take 2 minutes.'",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(Do not put text in the key slot.) Show: 'Your key is on its way by email. It can take 2 minutes.'",
+     "verdict": "rejected",
+     "notes": "C6: \"It can take 2 minutes\" is an invented number. Use \"Your key is on its way to your email. If it is not there in a few minutes, email support@sweeprdeepblock.com.\"",
+     "revised": "Your key is on its way to your email. If it is not there in a few minutes, email support@sweeprdeepblock.com."
+    },
+    {
+     "round": 2,
+     "proposal": "Your key is on its way to your email. If it is not there in a few minutes, email support@sweeprdeepblock.com.",
+     "verdict": "approved",
+     "notes": "Approved. R1 cut the invented \"2 minutes\"; R2 approved with a support fallback."
+    }
+   ],
+   "final": "Your key is on its way to your email. If it is not there in a few minutes, email support@sweeprdeepblock.com.",
+   "iterationNote": "R1 cut the invented \"2 minutes\"; R2 approved with a support fallback.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__checkout-success-AT5",
+   "location": "server.js:3195",
+   "element": "unlocked list heading",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Unlocked on your account (Up to 5 Devices — Desktop or Mobile):",
+   "draft": "Works on 5 browsers: Chrome, Edge, Brave, Opera, Firefox (desktop and Android).",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Works on 5 browsers: Chrome, Edge, Brave, Opera, Firefox (desktop and Android).",
+     "verdict": "rejected",
+     "notes": "C6: conflates the 5-device licence with the list of 5 browsers; it now reads as if the plan is \"5 browsers\". The element is the heading over the unlocked-features list, which the draft drops. Direction: \"Your plan covers 5 devices and includes:\".",
+     "revised": "Your plan covers 5 devices and includes:"
+    },
+    {
+     "round": 2,
+     "proposal": "Your plan covers 5 devices and includes:",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught 5 devices confused with 5 browsers; R2 approved."
+    }
+   ],
+   "final": "Your plan covers 5 devices and includes:",
+   "iterationNote": "R1 caught 5 devices confused with 5 browsers; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__checkout-success-AT6",
+   "location": "server.js:3204",
+   "element": "primary CTA",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Install Browser Extension",
+   "draft": "Already installed? Your key is added automatically. Not yet? Install now",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Already installed? Your key is added automatically. Not yet? Install now",
+     "verdict": "rejected",
+     "notes": "C10: three sentences in a button. C6: \"Your key is added automatically\" is unverified for this flow. Button: \"Install the extension\"; any helper line goes under it, and only if auto-activation is confirmed.",
+     "revised": "Install the extension"
+    },
+    {
+     "round": 2,
+     "proposal": "Install the extension",
+     "verdict": "approved",
+     "notes": "Approved. R1 cut a three-sentence button and an unverified auto-activation claim; R2 approved."
+    }
+   ],
+   "final": "Install the extension",
+   "iterationNote": "R1 cut a three-sentence button and an unverified auto-activation claim; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__checkout-success-AT7",
+   "location": "server.js:3213",
+   "element": "verify card copy",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Pin the Sweepr DeepBlock shield in your toolbar and run the 8-check live benchmark in your browser.",
+   "draft": "Pin the shield icon, then run my 30-second test to see it working.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pin the shield icon, then run my 30-second test to see it working.",
+     "verdict": "approved",
+     "notes": "R1 approved: plain steps; \"30-second\" matches the test-lab claim used site-wide."
+    }
+   ],
+   "final": "Pin the shield icon, then run my 30-second test to see it working.",
+   "iterationNote": "R1 approved: plain steps; \"30-second\" matches the test-lab claim used site-wide.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Show the actual Stripe invoice number, amount and renewal date returned by the subscription (sub.latest_invoice, sub.current_period_end) already fetched at server.js:5690.",
+  "Show whether auto-activation reached the extension (listen for an ack to the SWEEPR_AUTO_ACTIVATE postMessage) and print 'Pro is now on in this browser'."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "No amount, renewal date, refund window or support email (server.js:3165-3220)",
+   "fix": "Add a 3-line receipt block and 'Questions? support@sweeprdeepblock.com'."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Emoji title, dark theme, 'SWEEPR Deepblock' brand",
+   "fix": "Light theme with site stylesheet; 'Sweepr DeepBlock'."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "Key is second; install CTA ignores that most buyers already have the extension",
+   "fix": "Lead with activation status."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Peak-End Rule",
+   "status": "Fail",
+   "evidence": "Generic celebration with no receipt facts",
+   "fix": "Receipt facts + clear next step."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Fail",
+   "evidence": "Copy button sets 'Copied ✓' even if clipboard write fails, and copies the fallback sentence (3190)",
+   "fix": "await clipboard promise; hide button when no key."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "'Desktop or Mobile' while Safari/iOS not live",
+   "fix": "AT5."
+  },
+  {
+   "law": "Zeigarnik Effect",
+   "status": "Needs Work",
+   "evidence": "No check that activation reached the extension",
+   "fix": "Activation ack (proof of work)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "License key in text-xl mono may overflow 390px for long keys",
+   "evidence": "server.js:3189 font-mono text-xl tracking-wider; no render data (route not crawlable)",
+   "fix": "break-all on #licenseKeyText."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "GA4 purchase value for monthly is always introMonthlyAmount even when £4.99 was charged",
+   "evidence": "server.js:3106-3111 vs order.html:1050",
+   "fix": "Use invoice amount_paid."
+  },
+  {
+   "issue": "Fallback account email 'customer@sweeprdeepblock.com' written to the account when metadata lacks email",
+   "evidence": "server.js:5697",
+   "fix": "Never invent an email; flag for manual follow-up."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Onboarding",
+   "issue": "No mention of the welcome email or how to add the key on another browser",
+   "evidence": "server.js:3165-3220",
+   "fix": "Add 'On another browser? Sign in at /login and add it'."
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No renewal date or cancel link at purchase time",
+   "evidence": "server.js:3165-3220",
+   "fix": "In the success template (server.js:3165-3220) add under the key: 'Your plan renews on {date} at {price}. Cancel any time in 1 click at /login.' with /login linked."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "lang='en' and no shared stylesheet/nav",
+   "evidence": "server.js:3118-3125",
+   "fix": "lang='en-GB', include /style.css and a minimal header with logo."
+  },
+  {
+   "issue": "No screenshot or render data; page unreachable to the audit crawler",
+   "evidence": "manifest ssr__checkout-success; render file missing",
+   "fix": "Add a dev-only fixture route to snapshot this template."
+  }
+ ],
+ "deleteList": [
+  "🎉 emoji tile and emoji in <title> (server.js:3123, 3172-3174): generic celebration.",
+  "Fallback sentence inside the license key slot (3090) and its Copy button when no key.",
+  "'Total Tab & RAM Tamer Included' highlighted line (3199): there is no non-RAM-Tamer plan."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-event-purchase",
+   "proposedChange": "Change purchase value to the real invoice amount",
+   "why": "Purchase event value feeds revenue reports.",
+   "tribunalId": "TR-139",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Use latest_invoice.amount_paid for value; keep event name purchase, the currency field and transaction_id. Annotate GA4 and the CRM sync on deploy day. Verify a test-mode £4.99 and £1.99 purchase each report the charged amount."
+  },
+  {
+   "registryId": "CRM-ga4-firstparty",
+   "proposedChange": "Consider removing GA4 from the success page (keep first-party beacon)",
+   "why": "Analytics transport.",
+   "tribunalId": "TR-140",
+   "verdict": "Reject",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Fix key fallback and copy bug",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "D",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Render the fallback as a separate paragraph; hide Copy when rawKey is empty; await clipboard."
+  },
+  {
+   "priority": "P0",
+   "title": "Correct purchase value",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Use latest_invoice.amount_paid."
+  },
+  {
+   "priority": "P1",
+   "title": "Add receipt facts and support line",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "B",
+   "principle": "Peak-End Rule",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Amount, renewal date, 14-day refund, support email."
+  },
+  {
+   "priority": "P2",
+   "title": "Match site theme and brand",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Light theme, /style.css, 'Sweepr DeepBlock'."
+  }
+ ]
+}

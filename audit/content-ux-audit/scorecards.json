@@ -1,0 +1,978 @@
+{
+ "principles": [
+  {
+   "name": "Front-Load Information",
+   "category": "Clarity & Structure",
+   "status": "Fail",
+   "pagesAffected": 83,
+   "fails": 51,
+   "rationale": "83 pages bury the answer or the CTA under a shared 'Last verified' status card or the site-wide tagline; on a 390px phone the home hero CTA falls below the fold and guides open with template boilerplate before the answer.",
+   "worstExamples": [
+    {
+     "slug": "home",
+     "evidence": "index.html:228-238 glue card and device badge sit above the h1; mobile fold (screenshots/home.mobile.fold.jpg) shows no CTA except the sticky bar"
+    },
+    {
+     "slug": "ext__welcome",
+     "evidence": "h1 (welcome.html:755) is a generic claim; trial state and next step sit in the right column"
+    },
+    {
+     "slug": "deals",
+     "evidence": "website/deals.html:166 h1 'Official ... Offers' does not answer the query this page targets ('sweepr deepblock coupon code')"
+    }
+   ],
+   "fix": "Move #glueStatusCard below the answer box (guides, TR-31) and below install steps (setup, TR-46); on home add 'hidden sm:block' to #glueStatusCard; first sentence of every page answers its slug query in one line."
+  },
+  {
+   "name": "Write for Scannability",
+   "category": "Clarity & Structure",
+   "status": "Needs Work",
+   "pagesAffected": 30,
+   "fails": 3,
+   "rationale": "Mostly passable: pages use h2s and lists, but 30 pages (guides, locale hubs, /faq hub) run long paragraphs past 90ch on desktop (123 pages exceed 90ch, max 184ch) and the /faq hub lists 12 ungrouped questions.",
+   "worstExamples": [
+    {
+     "slug": "faq",
+     "evidence": "index.html:140-189 12 ungrouped cards; render/faq.json mobile docHeightPx 3727 (about 5 screens)"
+    },
+    {
+     "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+     "evidence": "website/solutions/smart-tv-web-browsers-block-video-ads.html:175 answer box is one 71-word sentence; table website/solutions/smart-tv-web-browsers-block-video-ads.html:200 has only two rows."
+    },
+    {
+     "slug": "terms",
+     "evidence": "Renewal bullet at terms.html:218 is one ~90-word sentence"
+    }
+   ],
+   "fix": "style.css: main p, main li { max-width: 68ch; }; group the /faq hub into 4 labelled sections (Billing, Privacy, Browsers, Features) with billing first."
+  },
+  {
+   "name": "Use Plain, Everyday Language",
+   "category": "Clarity & Structure",
+   "status": "Fail",
+   "pagesAffected": 108,
+   "fails": 87,
+   "rationale": "Fails on 87 pages: hero leads and answer boxes are written in rule IDs, 'DNR', 'OTA', 'SSAI', 'C++ DNR rules' and 'CMP frameworks' that the reader does not need to install the product.",
+   "worstExamples": [
+    {
+     "slug": "benchmarks",
+     "evidence": "website/benchmarks.html:203, website/benchmarks.html:259"
+    },
+    {
+     "slug": "ext__popup",
+     "evidence": "'OTA Delta', 'MV3 Shield Active', 'CMP', 'Engines' (popup.js:420, 553; popup.html:1046)"
+    },
+    {
+     "slug": "glossary",
+     "evidence": "computeFkglFromHtml FKGL 16.96 over 1,240 words, 43 sentences (avg 29 words); intro website/glossary/index.html:171 promises \"Plain-English\"."
+    }
+   ],
+   "fix": "Rewrite every hero lead and answer box to FKGL <= 8 using the aiTells finals; move rule IDs, ruleset names and DNR terms into a <details><summary>How it works</summary> block below the CTA."
+  },
+  {
+   "name": "Prioritize Action-Oriented Labels",
+   "category": "Clarity & Structure",
+   "status": "Fail",
+   "pagesAffected": 49,
+   "fails": 5,
+   "rationale": "Only 5 page-level fails, but on the homepage the iPhone/Android CTA labels do not say what happens: 'Install on Firefox for Android' serves an APK to Android Chrome and 'Safari (iOS Status) & Downloads' leads to /pricing. 'Install Free Extension' labels a 7-day trial.",
+   "worstExamples": [
+    {
+     "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "evidence": "Step list at website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:224 has no install step; it assumes the extension is already there."
+    },
+    {
+     "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+     "evidence": "Step list at website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html:227 has no install step; it assumes the extension is already there."
+    },
+    {
+     "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+     "evidence": "Step list at website/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock.html:223 has no install step; it assumes the extension is already there."
+    }
+   ],
+   "fix": "One label per action, filled by detection: 'Add to Chrome' / 'Add to Firefox' / 'Add to Edge' with sub-label 'Free 7-day trial, no card'; 'Install Free Extension' -> 'Start 7-day free trial'; order submit -> 'Pay £X today' (AT12)."
+  },
+  {
+   "name": "Focus on User Outcomes, Not Features",
+   "category": "Relevance & Intent",
+   "status": "Fail",
+   "pagesAffected": 66,
+   "fails": 31,
+   "rationale": "31 page fails; feature cards lead with rule counts instead of what the reader gets, and the outcome most sold on home, /pricing, /vs and 11 /solutions pages (AI-slop and scam filtering) is not implemented in v1.4.1.",
+   "worstExamples": [
+    {
+     "slug": "ext__welcome",
+     "evidence": "Metric tiles show 'Auto' and 'MV3' (welcome.html:763, 767)"
+    },
+    {
+     "slug": "glossary",
+     "evidence": "Every entry ends in \"How SWEEPR Deepblock v1.4.1 Handles It\" (website/glossary/index.html:205, 218, 231 ... 400), 16 product pitches; 3 overstate (canvas website/glossary/index.html:231, AudioContext website/glossary/index.html:296, WebGL website/glossary/index.html:309)."
+    },
+    {
+     "slug": "guides",
+     "evidence": "Category h2s at website/guides/index.html:190, 216, 242, 268 name technologies (\"Anti-Adblock Stealth\", \"Pixels & URL Tracking\")."
+    }
+   ],
+   "fix": "Rewrite feature cards as outcome + mechanism (e.g. 'Videos start without ads. 36,019 browser rules stop the ad requests.'); delete every AI-slop, scam-filter and fake-shop outcome until shipped."
+  },
+  {
+   "name": "Practice Progressive Disclosure",
+   "category": "Relevance & Intent",
+   "status": "Fail",
+   "pagesAffected": 57,
+   "fails": 41,
+   "rationale": "41 fails, concentrated in the 12 FAQ answers and /solutions template, which put ruleset internals and 'Key Facts' lists above or beside a 100-word answer instead of behind a disclosure.",
+   "worstExamples": [
+    {
+     "slug": "vs",
+     "evidence": "website/vs/index.html:169"
+    },
+    {
+     "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+     "evidence": "Internal implementation detail shown at full weight above the fold: answer box website/solutions/anilist-myanimelist-tracker-block-video-ads.html:175"
+    },
+    {
+     "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+     "evidence": "Internal implementation detail shown at full weight above the fold: answer box website/solutions/anime-streaming-portals-stop-malvertising-popunders.html:175"
+    }
+   ],
+   "fix": "Wrap ruleset detail, rule IDs and Key Facts in <details> below the answer; keep the visible answer to 2-3 sentences plus one action."
+  },
+  {
+   "name": "Provide Helpful Microcopy at Friction Points",
+   "category": "Relevance & Intent",
+   "status": "Fail",
+   "pagesAffected": 81,
+   "fails": 71,
+   "rationale": "71 fails, and the worst are at money moments: no CTA says blocking pauses on day 8, /order pre-ticks auto-renew consent, the portal promises card updates it cannot do, uninstall does not warn that billing continues, and support errors are raw codes.",
+   "worstExamples": [
+    {
+     "slug": "pricing",
+     "evidence": "No statement that blocking stops on day 8 anywhere on pricing.html; comparison column says 'Included for 7 Days' (321-336) without saying what happens after"
+    },
+    {
+     "slug": "order",
+     "evidence": "Terms text omits the renewal date (713); no line explains that wallet buttons accept the terms; errors are raw Stripe messages (2102)"
+    },
+    {
+     "slug": "login",
+     "evidence": "Cancel/remove failures show nothing (664-669, 428-435); server sends message strings (server.js:6827-6837) that the client discards"
+    }
+   ],
+   "fix": "Under every trial CTA: 'Free for 7 days, no card. On day 8 blocking pauses unless you subscribe.' Above the order button: unticked consent and 'Today £X, then £Y on <date>'. Uninstall: 'Removing the extension does not cancel your plan. Cancel in 1 click at /login.'"
+  },
+  {
+   "name": "Keep Voice Consistent, Adapt Tone to Context",
+   "category": "Voice, Tone & Empathy",
+   "status": "Fail",
+   "pagesAffected": 115,
+   "fails": 37,
+   "rationale": "115 pages affected: the first-person sole-trader voice switches to 'we'/'SWEEPR' corporate voice in legal, checkout and extension copy; the brand is spelled four ways (CX4); cancel and refund pages close with a sales CTA where a support tone is needed.",
+   "worstExamples": [
+    {
+     "slug": "faq__how-to-cancel-sweepr-deepblock",
+     "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:153 'Try or Compare Sweepr DeepBlock Next', website/faq/how-to-cancel-sweepr-deepblock.html:156 'Start 7-Day Free Trial', mobile sticky bar website/faq/how-to-cancel-sweepr-deepblock.html:197-200 '14-Day Money-Back Guarantee' + '..."
+    },
+    {
+     "slug": "order",
+     "evidence": "Brand 'SWEEPR Deepblock' (307, 398, 474, 788) vs 'Sweepr DeepBlock' in title/h1; uppercase shouting labels (519-527)"
+    },
+    {
+     "slug": "benchmarks",
+     "evidence": "'We publish', 'our counts' (website/benchmarks.html:314) on a sole-trader site"
+    }
+   ],
+   "fix": "Global replace 'SWEEPR Deepblock'/'SWEEPR DeepBlock'/'SWEEPR DEEPBLOCK' -> 'Sweepr DeepBlock' in user-facing copy; terms.html:196 to 'Benjamin Cook, a UK sole trader trading as Sweepr DeepBlock (\"I\", \"me\")'; cancel/refund endings become 'Still stuck? Email me'."
+  },
+  {
+   "name": "Write Conversationally",
+   "category": "Voice, Tone & Empathy",
+   "status": "Needs Work",
+   "pagesAffected": 29,
+   "fails": 5,
+   "rationale": "Mostly second person; 29 pages slip into third-person spec-sheet copy (/solutions answer boxes) or mix 'we' and 'me' in the same flow (welcome.js:890 vs welcome.html:914).",
+   "worstExamples": [
+    {
+     "slug": "videos__auto-reject-cookie-banners",
+     "evidence": "website/videos/auto-reject-cookie-banners.html:159-162; 75 words for a claimed 64 s (1.2 words/s, normal speech is about 2.5)"
+    },
+    {
+     "slug": "videos__block-youtube-ads-chrome-mv3",
+     "evidence": "website/videos/block-youtube-ads-chrome-mv3.html:159-162: no contractions ('I am'), every line is a product claim, no reference to what is on screen; 81 words over a claimed 72 s = 1.1 words/s vs about 2.5 for normal speech"
+    },
+    {
+     "slug": "videos__tab-ram-tamer-demo",
+     "evidence": "website/videos/tab-ram-tamer-demo.html:159-162; 72 words for a claimed 68 s (1.06 words/s)"
+    }
+   ],
+   "fix": "Use 'you' for the reader and 'I' for the maker everywhere; replace 'we'll reply' (welcome.js:890) with 'I'll reply'."
+  },
+  {
+   "name": "Eliminate Redundancy",
+   "category": "Voice, Tone & Empathy",
+   "status": "Fail",
+   "pagesAffected": 107,
+   "fails": 56,
+   "rationale": "107 pages repeat the same status card, tagline, rule counts and Next Steps blocks; template FAQ answers are copied across /solutions pages; /refund repeats the policy three times.",
+   "worstExamples": [
+    {
+     "slug": "en-au",
+     "evidence": "website/en-au/index.html:137, 151-186 are word-for-word the same in en-au, en-ca, en-ie and en-nz (diff output)"
+    },
+    {
+     "slug": "order",
+     "evidence": "'Included' stated 6 times for 3 features (431, 444, 454, 457, 467, 483); refund stated 5 times (363, 519, 737, 807, 840)"
+    },
+    {
+     "slug": "vs__total-adblock",
+     "evidence": "website/vs/total-adblock.html:164 and website/vs/total-adblock.html:175: two different date badges in the first screen"
+    }
+   ],
+   "fix": "Delete the per-page 'Key Facts' list (faq), the duplicated card trio on /refund, the second tagline on locale hubs and the copied /solutions FAQ; keep one statement of each fact per page."
+  }
+ ],
+ "laws": [
+  {
+   "name": "Aesthetic-Usability Effect",
+   "category": "Perception & Grouping",
+   "status": "Fail",
+   "pagesAffected": 45,
+   "fails": 2,
+   "rationale": "The checkout, where trust matters most, is the least polished page: the h1 is clipped at all three widths, wallet logos are hand-drawn, there are blur orbs and a fake software box, and 8 contrast fails (render/order.json). Elsewhere the light template is clean but generic.",
+   "worstExamples": [
+    {
+     "slug": "order",
+     "evidence": "Fake software box, laptop mock, blur orbs (773-774), 8 contrast fails (render/order.json desktop.contrastFails=8)"
+    },
+    {
+     "slug": "ssr__410",
+     "evidence": "Default browser serif text on white"
+    },
+    {
+     "slug": "en-au",
+     "evidence": "website/en-au/index.html:168 uses the Chrome Web Store promo slide as page content"
+    }
+   ],
+   "fix": "order.html: let the h1 wrap (remove the fixed height/overflow on the header block), delete the blur orbs and box mock (773-774), use the Stripe Payment Request Button for wallets, and fix the 8 contrast pairs to >= 4.5:1."
+  },
+  {
+   "name": "Law of Common Region",
+   "category": "Perception & Grouping",
+   "status": "Pass",
+   "pagesAffected": 0,
+   "fails": 0,
+   "rationale": "No page-level findings. Screenshots (pricing.desktop.full.jpg, home.desktop.fold.jpg, order.mobile.full.jpg) show plan cards, the demo panel, the order summary and the payment block each bounded in their own bordered region.",
+   "worstExamples": [
+    {
+     "slug": "pricing",
+     "evidence": "screenshots/pricing.desktop.full.jpg: each plan, the Suite band and the compare table sit in separate bordered containers"
+    },
+    {
+     "slug": "order",
+     "evidence": "screenshots/order.mobile.full.jpg: express checkout, card fields and consents grouped in one card"
+    }
+   ],
+   "fix": "Keep. When the consent sentence replaces the checkboxes on /order, keep it inside the payment card above #submitBtn so it reads as part of the purchase."
+  },
+  {
+   "name": "Law of Proximity",
+   "category": "Perception & Grouping",
+   "status": "Pass",
+   "pagesAffected": 0,
+   "fails": 0,
+   "rationale": "No page-level findings. Labels sit directly above their inputs on /order and /login, and headings sit closer to their own sections than to the next; the hero status card is the one element visually closer to the h1 than its meaning warrants.",
+   "worstExamples": [
+    {
+     "slug": "order",
+     "evidence": "screenshots/order.mobile.full.jpg: 'Email Address', 'Card Number', 'Expiry Date' labels sit directly above their fields"
+    },
+    {
+     "slug": "home",
+     "evidence": "screenshots/home.desktop.fold.jpg: status card sits 16px above the device pill and h1, reading as part of the hero"
+    }
+   ],
+   "fix": "Keep; move #glueStatusCard away from the h1 (below the hero) so the h1 groups with its lead and CTA."
+  },
+  {
+   "name": "Law of Prägnanz",
+   "category": "Perception & Grouping",
+   "status": "Needs Work",
+   "pagesAffected": 3,
+   "fails": 0,
+   "rationale": "No page-level findings, but screenshots show pricing presented three ways on one page (plan cards, the 'What Is Included' table and a 3-year table) plus a Suite band, and /order stacks 4 plan tabs over a collapsed summary on mobile. Plans are not reduced to their simplest form.",
+   "worstExamples": [
+    {
+     "slug": "pricing",
+     "evidence": "screenshots/pricing.desktop.full.jpg: plan cards + Suite band + 'What Is Included' table + 'Flat Pricing vs Renewal Shock' table"
+    },
+    {
+     "slug": "order",
+     "evidence": "screenshots/order.mobile.full.jpg: 4 full-width plan tabs then 'ORDER SUMMARY ... Tap to expand'"
+    },
+    {
+     "slug": "home",
+     "evidence": "screenshots/home.desktop.fold.jpg: 6-tab demo beside the hero, competing with the CTA"
+    }
+   ],
+   "fix": "pricing.html: keep the plan cards and one compare table; fold the 3-year table into a single sentence under the annual card. order.html mobile: 2x2 plan grid with price on each tab and the summary expanded."
+  },
+  {
+   "name": "Law of Similarity",
+   "category": "Perception & Grouping",
+   "status": "Needs Work",
+   "pagesAffected": 11,
+   "fails": 0,
+   "rationale": "11 pages where badges, pills and buttons share styling (green pills that look tappable, 'Save 33%' chips styled like buttons) or where checkout wallet buttons do not look like the real wallet buttons.",
+   "worstExamples": [
+    {
+     "slug": "order",
+     "evidence": "Hand-drawn brand marks: Google letters coloured individually (557), text 'stripe' logo (606), text 'amazon pay' (625)"
+    },
+    {
+     "slug": "pricing",
+     "evidence": "Top 'Save 33%' ribbon and inline 'Save 33%' pill are identical tags; 'Cancel Anytime' tag looks like a savings tag (264)"
+    },
+    {
+     "slug": "vs",
+     "evidence": "website/vs/index.html:200"
+    }
+   ],
+   "fix": "One badge style (no border, no hover, 12px) distinct from buttons (filled or outlined, min-height 44px); replace hand-drawn wallet logos with Stripe's Payment Request Button."
+  },
+  {
+   "name": "Law of Uniform Connectedness",
+   "category": "Perception & Grouping",
+   "status": "Pass",
+   "pagesAffected": 1,
+   "fails": 0,
+   "rationale": "One finding (/releases lists versions with no timeline connecting them). Multi-step flows elsewhere (home demo steps, setup steps) are visually connected.",
+   "worstExamples": [
+    {
+     "slug": "releases",
+     "evidence": "Version cards are separate glass boxes (170, 179, 189) with no timeline link"
+    }
+   ],
+   "fix": "releases.html: vertical timeline with one dated node per version."
+  },
+  {
+   "name": "Von Restorff Effect",
+   "category": "Perception & Grouping",
+   "status": "Pass",
+   "pagesAffected": 2,
+   "fails": 1,
+   "rationale": "Two pages (/tools, /vs/adguard-extension) where the secondary action is the styled primary. On home the nav 'Add to Browser' and hero 'Start 7-Day Chrome Trial' both use the filled green style, so neither stands out.",
+   "worstExamples": [
+    {
+     "slug": "vs__adguard-extension",
+     "evidence": "website/vs/adguard-extension.html:172: the green primary in the hero is the Test Lab, not install"
+    },
+    {
+     "slug": "tools",
+     "evidence": "The RAM calculator card is highlighted (emerald border) over the Test Lab even though the Test Lab is the primary diagnostic"
+    }
+   ],
+   "fix": "Keep only one filled green button per viewport; nav button becomes outlined on pages whose hero already has the primary install CTA."
+  },
+  {
+   "name": "Choice Overload",
+   "category": "Memory, Attention & Decisions",
+   "status": "Needs Work",
+   "pagesAffected": 50,
+   "fails": 9,
+   "rationale": "50 pages: home shows 8 CTAs above the desktop fold, /order puts 4 plan tabs and 6 payment methods above the email field, the popup can show 4 promo banners at once, and the Test Lab referral card has 6 actions.",
+   "worstExamples": [
+    {
+     "slug": "ext__popup",
+     "evidence": "Four promo slots (A3 popup.html:985, A4 :994, A5 :1003, review :1026) can show together under the upgrade CTA"
+    },
+    {
+     "slug": "tools__test-lab",
+     "evidence": "Referral block has 6 buttons/links (website/tools/test-lab.html:319 to website/tools/test-lab.html:334)"
+    },
+    {
+     "slug": "de",
+     "evidence": "website/de/index.html:159-162: 4 hero CTAs (install, annual, suite, Test Lab); render/de.json mobile aboveFoldCtas lists 7"
+    }
+   ],
+   "fix": "Max 1 primary + 1 secondary CTA per viewport; popup renders only the first eligible banner (expired-trial > step-up > milestone > review > cross-sell); /order shows Card + Apple/Google Pay + PayPal and hides the rest behind 'More ways to pay'."
+  },
+  {
+   "name": "Chunking",
+   "category": "Memory, Attention & Decisions",
+   "status": "Needs Work",
+   "pagesAffected": 4,
+   "fails": 0,
+   "rationale": "4 pages (privacy, terms, guides hub, RAM guide) present dense policy or technical text as unbroken blocks.",
+   "worstExamples": [
+    {
+     "slug": "privacy",
+     "evidence": "Section 4 lists five unrelated providers in one list (privacy.html:237-243)"
+    },
+    {
+     "slug": "terms",
+     "evidence": "Licence grant (terms.html:207) mixes feature list, rule counts and Suite pricing"
+    },
+    {
+     "slug": "guides",
+     "evidence": "Category 4 has 5 unrelated guides (RAM, Vivaldi, miners, fake captcha, pop-unders) (website/guides/index.html:268-293)."
+    }
+   ],
+   "fix": "privacy.html: add a 'What leaves your browser' table (data, when, where, retention) generated from ALLOWED_TELEMETRY_EVENTS; terms.html: summary box with 5 bullets and anchor links."
+  },
+  {
+   "name": "Cognitive Bias",
+   "category": "Memory, Attention & Decisions",
+   "status": "Fail",
+   "pagesAffected": 89,
+   "fails": 82,
+   "rationale": "Fails on 82 pages, the most of any law: the 'Run the 8/8 Test Lab' proof only passes with this extension installed, 3 pages forge today's date on a 'Verified' card, store mock-ups are captioned 'Verified screenshots', home shows a fake 'offer is still reserved' banner, and pricing uses an unbacked 'Most Popular' and unnamed '£99' competitor anchor.",
+   "worstExamples": [
+    {
+     "slug": "tools__test-lab",
+     "evidence": "website/tools/test-lab.html:448: pass requires my extension's DOM flag; server.js:3982 probe returns '/* unblocked_live_probe */' unless DeepStealth swaps it for 'deepstealth ok' (extension/content/deepstealth-main.js:658)"
+    },
+    {
+     "slug": "order",
+     "evidence": "Exit-intent and 90 s inactivity modal (1910-1941) presents the standard £1.99 intro as a 'Special Introductory Offer' with 'Regular £4.99' strikethrough (815)"
+    },
+    {
+     "slug": "pricing",
+     "evidence": "'Most Popular · Best Value' (205) has no sales data; 'Typical Competitor' (449) is unnamed; Suite strikethrough £164.97 (296) has no breakdown"
+    }
+   ],
+   "fix": "Remove every unbacked anchor and proof claim: retitle the Test Lab link 'Adblock test' with the checks 1 and 7 disclosure, delete the date-forging scripts, rename 'Verified screenshots' to 'Store screenshots', delete index.html:212-223, and delete or source-and-date every competitor price."
+  },
+  {
+   "name": "Cognitive Load",
+   "category": "Memory, Attention & Decisions",
+   "status": "Fail",
+   "pagesAffected": 42,
+   "fails": 41,
+   "rationale": "41 fails, almost all on the /solutions template: the reader has to parse rule IDs, ruleset names and DNR mechanics before learning whether the site's ads are blocked.",
+   "worstExamples": [
+    {
+     "slug": "vs",
+     "evidence": "render/vs.json desktop: 4-column matrix with 32-35 text nodes under 14px"
+    },
+    {
+     "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+     "evidence": "Mobile page is 9355px tall with 81 text elements; the answer to 'will it work on MyAnimeList?' is buried in rule IDs at website/solutions/anilist-myanimelist-tracker-block-video-ads.html:175"
+    },
+    {
+     "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+     "evidence": "Mobile page is 8343px tall with 82 text elements; the answer to 'will it work on free anime sites?' is buried in rule IDs at website/solutions/anime-streaming-portals-stop-malvertising-popunders.html:175"
+    }
+   ],
+   "fix": "Template change: answer box = 'Yes. Sweepr DeepBlock blocks the video and banner ads on <site>. Install it, open <site>, and the ads are gone.'; move rule detail into <details>."
+  },
+  {
+   "name": "Flow",
+   "category": "Memory, Attention & Decisions",
+   "status": "Fail",
+   "pagesAffected": 8,
+   "fails": 7,
+   "rationale": "7 fails, three on money pages: iPhone visitors go home -> /download?platform=ios -> /pricing (dead loop), and /order interrupts checkout with an exit-intent / 90-second inactivity modal.",
+   "worstExamples": [
+    {
+     "slug": "home",
+     "evidence": "iPhone: hero CTA -> /download?platform=ios (index.html:316) -> primary button href '/pricing' (download.html:473, 754)"
+    },
+    {
+     "slug": "order",
+     "evidence": "Modal interrupts checkout after 90 s idle (1912) or when the cursor leaves the window (1927)"
+    },
+    {
+     "slug": "download",
+     "evidence": "iOS: button href '/pricing' (473, 754); no way to send the link to a desktop"
+    }
+   ],
+   "fix": "download.html iOS branch: replace the /pricing button with 'Safari for iPhone: in App Store review' plus a Copy link button; order.html: disable the modal (1909-1965) behind a flag, then delete it after one billing cycle (TR-86)."
+  },
+  {
+   "name": "Goal-Gradient Effect",
+   "category": "Memory, Attention & Decisions",
+   "status": "Pass",
+   "pagesAffected": 2,
+   "fails": 1,
+   "rationale": "2 findings (extension welcome has no setup progress; website /welcome checklist is orphaned). Checkout is a single page, so progress cues are not needed there.",
+   "worstExamples": [
+    {
+     "slug": "ext__welcome",
+     "evidence": "No checklist or progress; setup steps are absent from the extension welcome"
+    },
+    {
+     "slug": "welcome",
+     "evidence": "Three numbered cards with no completion state (welcome.html:150-161)"
+    }
+   ],
+   "fix": "extension/welcome.html: 'Set up' panel with 3 tickable steps (Pin the icon, Allow site access, Open youtube.com) and a '2 of 3 done' counter."
+  },
+  {
+   "name": "Hick's Law",
+   "category": "Memory, Attention & Decisions",
+   "status": "Needs Work",
+   "pagesAffected": 43,
+   "fails": 2,
+   "rationale": "43 pages, mostly guides whose Next Steps blocks offer 6-8 equal-weight choices, and the guides hub with 17 unsorted cards.",
+   "worstExamples": [
+    {
+     "slug": "guides",
+     "evidence": "Hero has 6 equal buttons (website/guides/index.html:178-183): trial, test lab, RAM calculator, benchmarks, vs Total Adblock, pricing; screenshot shows \"Pricing\" wrapping alone to a second row."
+    },
+    {
+     "slug": "solutions",
+     "evidence": "website/solutions/index.html:171-176 six equal-sized hero buttons (Trial, Test Lab, RAM Calculator, Benchmarks, vs Total Adblock, Pricing); mobile fold shows 4 stacked (screenshots/solutions.mobile.fold.jpg)"
+    },
+    {
+     "slug": "pricing",
+     "evidence": "3 jump links + 4 CTAs per screen"
+    }
+   ],
+   "fix": "Merge Next Steps into the CTA block with at most 3 buttons (TR-32); regroup hub cards by symptom (Ads, Pop-ups, Tracking, Speed)."
+  },
+  {
+   "name": "Mental Model",
+   "category": "Memory, Attention & Decisions",
+   "status": "Fail",
+   "pagesAffected": 50,
+   "fails": 16,
+   "rationale": "16 fails: visitors expect a desktop extension site to detect the browser and send them to the store, but Android Chrome gets an APK, Safari desktop gets a .command script, iPhone gets /pricing, and 'kostenlos' / 'gratuitement' CTAs imply a free tier that does not exist.",
+   "worstExamples": [
+    {
+     "slug": "download",
+     "evidence": "macOS Safari users get a .command script download (506) labelled as a Safari extension (623)"
+    },
+    {
+     "slug": "de",
+     "evidence": "The language switcher (on 130 pages, e.g. ai-info.html:132-134) always lands on this hub, not on a translation of the current page"
+    },
+    {
+     "slug": "app__android-companion",
+     "evidence": "Users installing an ad-blocker app expect it to block ads; the app filters nothing (index.html:398)"
+    }
+   ],
+   "fix": "nav.js:410 / index.html:552: Android non-Firefox -> /download?platform=android (no direct=1); download.html Safari branch -> list Chrome/Edge/Firefox store links; locale CTAs -> '7 Tage kostenlos testen' / 'Essai gratuit de 7 jours'."
+  },
+  {
+   "name": "Miller's Law",
+   "category": "Memory, Attention & Decisions",
+   "status": "Pass",
+   "pagesAffected": 2,
+   "fails": 1,
+   "rationale": "2 findings (/download quick-link list, one /solutions page with 21 cards). Nav holds 11-13 links at desktop (render navLinks max 13) but the visible top bar has 4 items.",
+   "worstExamples": [
+    {
+     "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+     "evidence": "21 'Platform Solution' cards in one grid"
+    },
+    {
+     "slug": "download",
+     "evidence": "11 'Quick Links' (234-244)"
+    }
+   ],
+   "fix": "Cap card grids at 7 per group; on /solutions replace the 21-card grid with a site filter input."
+  },
+  {
+   "name": "Peak-End Rule",
+   "category": "Memory, Attention & Decisions",
+   "status": "Needs Work",
+   "pagesAffected": 32,
+   "fails": 5,
+   "rationale": "32 pages: cancel and refund FAQs end on a sales CTA, the checkout success page shows no amount, renewal date or refund line, and /solutions pages end on rule counts instead of the trial terms.",
+   "worstExamples": [
+    {
+     "slug": "faq__how-to-cancel-sweepr-deepblock",
+     "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:152-162 the page ends on a sales grid; mobile ends on fixed 'Install Now' bar website/faq/how-to-cancel-sweepr-deepblock.html:199"
+    },
+    {
+     "slug": "ssr__checkout-success",
+     "evidence": "Generic celebration with no receipt facts"
+    },
+    {
+     "slug": "faq__14-day-refund-policy",
+     "evidence": "website/faq/14-day-refund-policy.html:152-162 the page ends on a sales grid; mobile ends on fixed 'Install Now' bar website/faq/14-day-refund-policy.html:199"
+    }
+   ],
+   "fix": "Success page: 'Charged £X today. Renews at £Y on <date>. 14-day refund: email support@sweeprdeepblock.com.'; cancel/refund pages end with 'Still stuck? Email me' and the Customer Portal button."
+  },
+  {
+   "name": "Selective Attention",
+   "category": "Memory, Attention & Decisions",
+   "status": "Needs Work",
+   "pagesAffected": 3,
+   "fails": 0,
+   "rationale": "3 pages where the status card, device pill and demo tabs draw the eye above the h1 and CTA (home, download, Yahoo guide).",
+   "worstExamples": [
+    {
+     "slug": "home",
+     "evidence": "Pulse-style status dots at 237, 279 and 215 with no live state"
+    },
+    {
+     "slug": "download",
+     "evidence": "pulse-glow animation on the primary button (184)"
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "evidence": "website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html:204-210 table column \"File / Rule Reference\" takes a third of the width on desktop."
+    }
+   ],
+   "fix": "Remove the status card from the first screen on home and download; keep one accent colour (green) for the primary CTA only."
+  },
+  {
+   "name": "Serial Position Effect",
+   "category": "Memory, Attention & Decisions",
+   "status": "Needs Work",
+   "pagesAffected": 29,
+   "fails": 6,
+   "rationale": "29 pages (mostly /setup) put the install step last and the 'Last verified' card and architecture notes first; the /setup hub lists unavailable browsers first.",
+   "worstExamples": [
+    {
+     "slug": "vs__adblock-plus",
+     "evidence": "#interactiveDemo sits at website/vs/adblock-plus.html:302, after the related-links grid, so the only visual proof on the page is near the end"
+    },
+    {
+     "slug": "vs__adguard-extension",
+     "evidence": "#interactiveDemo sits at website/vs/adguard-extension.html:292, after the related-links grid, so the only visual proof on the page is near the end"
+    },
+    {
+     "slug": "vs__brave-shields",
+     "evidence": "#interactiveDemo sits at website/vs/brave-shields.html:287, after the related-links grid, so the only visual proof on the page is near the end"
+    }
+   ],
+   "fix": "On /setup pages, step 1 'Add to <browser>' is the first item after the h1; hub orders live stores first, forks second, 'not yet available' last."
+  },
+  {
+   "name": "Working Memory",
+   "category": "Memory, Attention & Decisions",
+   "status": "Needs Work",
+   "pagesAffected": 3,
+   "fails": 0,
+   "rationale": "3 pages: /order mobile hides the selected price in a collapsed summary while plan tabs carry no prices, so the buyer must remember prices from /pricing.",
+   "worstExamples": [
+    {
+     "slug": "order",
+     "evidence": "Plan tabs show no price (338-349)"
+    },
+    {
+     "slug": "pricing",
+     "evidence": "Table 'Get Started' CTA always says 'Choose Annual Plan' (347); selectComparePlan() (548) is never called"
+    },
+    {
+     "slug": "solutions",
+     "evidence": "40 cards with 2-3 line descriptions and no filter; render mobile docHeightPx 11751"
+    }
+   ],
+   "fix": "order.html: price on each plan tab and the summary expanded by default on <768px; pricing cards repeat 'Today £X, then £Y'."
+  },
+  {
+   "name": "Zeigarnik Effect",
+   "category": "Memory, Attention & Decisions",
+   "status": "Needs Work",
+   "pagesAffected": 5,
+   "fails": 0,
+   "rationale": "5 pages: no 'finish setup' or 'continue on desktop' prompt after a mobile visit, extension install or purchase; the trial ends silently on day 8.",
+   "worstExamples": [
+    {
+     "slug": "ext__welcome",
+     "evidence": "Incomplete setup (no site access) only shows a banner that is easy to miss"
+    },
+    {
+     "slug": "ssr__checkout-success",
+     "evidence": "No check that activation reached the extension"
+    },
+    {
+     "slug": "download",
+     "evidence": "Install banner pushes 'Upgrade to Pro' (216) before the trial even starts"
+    }
+   ],
+   "fix": "Day-6 trial alarm with popup card 'Your trial ends tomorrow. Ads come back on day 8. Plans from £1.99'; success page shows 'Next: install the extension' until the key is activated."
+  },
+  {
+   "name": "Doherty Threshold",
+   "category": "System & Design Principles",
+   "status": "Pass",
+   "pagesAffected": 0,
+   "fails": 0,
+   "rationale": "No page-level findings and render data supports a Pass: median DOMContentLoaded 65ms desktop / 56ms mobile (max 437ms on /benchmarks), max LCP 576ms, CLS 0 on every page, JS <= 8.5KB and CSS 10.4KB per page. Measured on the local server, so production TTFB through the CDN is not included. The one perceived-response defect is a fake 'Opening store' status on /download (counted under Visibility of System Status).",
+   "worstExamples": [
+    {
+     "slug": "benchmarks",
+     "evidence": "render/benchmarks.json desktop domContentLoadedMs=437, lcpMs=576 (slowest page, still under 600ms)"
+    },
+    {
+     "slug": "home",
+     "evidence": "render/home.json desktop domContentLoadedMs=71, jsBytes=8326, cssBytes=10448, cls=0"
+    }
+   ],
+   "fix": "Keep the budget (JS < 10KB, CSS < 12KB, CLS 0). Convert the 185 PNGs to WebP/AVIF and fix the 17 images served at > 2.5x their shown size; re-measure /benchmarks (437ms DCL) after its table is rebuilt."
+  },
+  {
+   "name": "Fitts's Law",
+   "category": "System & Design Principles",
+   "status": "Fail",
+   "pagesAffected": 104,
+   "fails": 24,
+   "rationale": "24 fails across 104 pages: 326 tap targets under 24px on 117 pages at desktop and 301 on mobile, including order checkboxes at 13x16px and the cancel FAQ breadcrumb at 23px, below the WCAG 2.2 24px minimum.",
+   "worstExamples": [
+    {
+     "slug": "vs__total-adblock",
+     "evidence": "render/vs__total-adblock.json mobile.tapUnder24 = 9: 'Jump to Table 82x16', 'RAM Proof 63x16', 'How to Cancel Total Adblock 168x16'"
+    },
+    {
+     "slug": "glossary",
+     "evidence": "render/glossary.json tapUnder24: 16 desktop / 16 mobile; entry links are 15px tall (e.g. \"Run Browser Test Lab → 141x15\"). These are standalone links, not inline text."
+    },
+    {
+     "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+     "evidence": "render/solutions__lyrics-and-chords-tabs-block-video-ads.json mobile tapSamples: /download 82x20, Inspect Full Benchmarks → 158x16 (under 24px tall, below WCAG 2.2 2.5.8)."
+    }
+   ],
+   "fix": "style.css: main a:not(.btn) { padding-block: 10px; display:inline-block; } for standalone links; .btn, input[type=checkbox] wrappers min-height 44px; breadcrumb links min 24x24px."
+  },
+  {
+   "name": "Jakob's Law",
+   "category": "System & Design Principles",
+   "status": "Needs Work",
+   "pagesAffected": 12,
+   "fails": 2,
+   "rationale": "12 pages: the 410 page has no viewport meta or site chrome, the checkout-success page uses a different dark theme, the portal h1 says 'Login', and the extension welcome opens in a background tab.",
+   "worstExamples": [
+    {
+     "slug": "ssr__410",
+     "evidence": "No header, nav, logo or CSS (server.js:2685)"
+    },
+    {
+     "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+     "evidence": "website/solutions/1337x-torrent-indexer-block-video-ads.html:72-78 bespoke dark header (no Features/Compare nav, no mobile drawer, no sticky install bar) unlike the other 140 pages"
+    },
+    {
+     "slug": "login",
+     "evidence": "No plan switch or upgrade in portal although /api/portal/switch-plan exists (server.js:6880)"
+    }
+   ],
+   "fix": "410 body: viewport meta + links to /, /download, /support only (TR-137); success page uses /style.css light theme; background.js:2207 active:true."
+  },
+  {
+   "name": "Occam's Razor",
+   "category": "System & Design Principles",
+   "status": "Needs Work",
+   "pagesAffected": 20,
+   "fails": 0,
+   "rationale": "20 pages (mostly /setup) carry duplicate link blocks, decorative pills, a status card, an architecture note and a sticky bar around a 4-step install.",
+   "worstExamples": [
+    {
+     "slug": "setup__arc-browser-windows-mac",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/arc-browser-windows-mac.html:260), Next Steps, then an 18-link footer. Mobile doc height 6912px."
+    },
+    {
+     "slug": "ios-app",
+     "evidence": "Drawer (ios-app.html:360-367) duplicates the bottom nav (:462-479); theme toggle and power orb add nothing"
+    },
+    {
+     "slug": "app__android-companion",
+     "evidence": "Power orb, drawer menu duplicating bottom nav, theme toggle"
+    }
+   ],
+   "fix": "Delete duplicate link blocks and decorative pills on /setup/*; one CTA block per page; remove the 19 decorative pills on /solutions/*."
+  },
+  {
+   "name": "Paradox of the Active User",
+   "category": "System & Design Principles",
+   "status": "Fail",
+   "pagesAffected": 19,
+   "fails": 17,
+   "rationale": "17 fails, all /setup pages: users arrive to install and get architecture notes before step 1; install steps sit below the first screen.",
+   "worstExamples": [
+    {
+     "slug": "setup__google-chrome-manifest-v3",
+     "evidence": "Users scan for \"how do I install on Chrome\". The numbered steps start 3.7 mobile screens down (y=3103px). The first screen is a status card plus a 3-line H1."
+    },
+    {
+     "slug": "setup__microsoft-edge-windows-11",
+     "evidence": "Users scan for \"how do I install on Edge\". The numbered steps start 3.4 mobile screens down (y=2896px). The first screen is a status card plus a 3-line H1."
+    },
+    {
+     "slug": "setup__arc-browser-windows-mac",
+     "evidence": "Users scan for \"how do I install on Arc\". The numbered steps start 3.8 mobile screens down (y=3210px). The first screen is a status card plus a 3-line H1."
+    }
+   ],
+   "fix": "Template: move the ordered install steps directly under the h1 on all /setup pages except the protected thorium and brave-macos pages (TR-109, TR-114)."
+  },
+  {
+   "name": "Pareto Principle",
+   "category": "System & Design Principles",
+   "status": "Needs Work",
+   "pagesAffected": 130,
+   "fails": 0,
+   "rationale": "The defects are concentrated in a few shared sources, so a small set of fixes moves most pages. The 20% that drives 80% of the gain: (1) the checkout price, consent and modal fixes in order.html; (2) one nav.js change set (ticker, Android/iOS CTA targets, retargeting segments, GPC/consent); (3) deleting the AI-slop/8-of-8 claims in the home, /vs and /solutions templates; (4) the privacy rewrite plus _uip truncation in server.js; (5) the cancel/Stripe error path. (3) also covers the 'Verified' date-forging cards, 'Verified screenshots' captions and fake VideoObject schema. These 5 fixes touch about 130 of 142 pages (nav.js and the shared templates load on all of them) and remove the main F-grade defect on 14 of the 18 F pages; the other 4 (/setup hub, the RAM Tamer FAQ, /ios-app, the Test Lab results page) need page-specific fixes.",
+   "worstExamples": [
+    {
+     "slug": "order",
+     "evidence": "One file holds 4 of the Top 5 credibility defects: pre-ticked consent (711/718), £1.99 not applied (1528-1530), exit modal (1909-1965), ticker (329 via nav.js:155)"
+    },
+    {
+     "slug": "tools__test-lab",
+     "evidence": "The '8/8' claim is repeated by the nav/footer link on ~130 pages and all 9 /vs pages; one shared-template change fixes all of them"
+    }
+   ],
+   "fix": "Ship actions P0-1 to P0-10 as one release train before the ~24 Dec gate; defer the per-page copy rewrites (P1/P2) until those land."
+  },
+  {
+   "name": "Parkinson's Law",
+   "category": "System & Design Principles",
+   "status": "Needs Work",
+   "pagesAffected": 3,
+   "fails": 0,
+   "rationale": "No page-level findings, but code shows forms longer than the task needs: /order asks for email, card, expiry, CVV, cardholder name and postcode plus two consents for a £1.99 product; the website support form asks the user to type their own browser and OS; the extension welcome opens on a Buy tab during a running trial.",
+   "worstExamples": [
+    {
+     "slug": "order",
+     "evidence": "screenshots/order.mobile.full.jpg: 6 inputs + 2 pre-ticked checkboxes + 4 plan tabs + 6 payment methods"
+    },
+    {
+     "slug": "support",
+     "evidence": "support.html:246 placeholder 'Share your browser, device, or checkout email...' (journeys.json Self-Serve to Support Handoffs)"
+    },
+    {
+     "slug": "ext__welcome",
+     "evidence": "welcome.js:401, 433, 461 open the Buy tab by default in trial and no-trial states"
+    }
+   ],
+   "fix": "order.html: drop 'Name On Card' (Stripe does not need it for UK cards) and the two checkboxes; support.html: fill browser/OS/extension version automatically (TR-143); extension welcome: default to the 3-step setup panel."
+  },
+  {
+   "name": "Postel's Law",
+   "category": "System & Design Principles",
+   "status": "Pass",
+   "pagesAffected": 2,
+   "fails": 1,
+   "rationale": "2 findings: the RAM calculator rejects typed numbers (slider only) and the login OTP field lacks autocomplete='one-time-code'.",
+   "worstExamples": [
+    {
+     "slug": "tools__browser-ram-calculator",
+     "evidence": "website/tools/browser-ram-calculator.html:178: slider only, 5-120 in steps of 1, 16px tall; no number input; anyone with 150 tabs cannot enter it"
+    },
+    {
+     "slug": "login",
+     "evidence": "Email input lacks autocomplete=email; OTP lacks autocomplete=one-time-code (162, 178)"
+    }
+   ],
+   "fix": "browser-ram-calculator: <input type=number min=1 max=300> beside the slider; login.html: autocomplete='email' and 'one-time-code', submit on the 6th digit (TR-83)."
+  },
+  {
+   "name": "Tesler's Law",
+   "category": "System & Design Principles",
+   "status": "Needs Work",
+   "pagesAffected": 5,
+   "fails": 1,
+   "rationale": "5 pages push system knowledge onto the user: the support form makes users type their browser/OS/plan, refunds need an email, and Brave on Mac setup asks users to toggle Shields settings by hand.",
+   "worstExamples": [
+    {
+     "slug": "support",
+     "evidence": "Form fields at support.html:216-254 send only name, email, category, subject, message (:399); server.js:7735 already accepts 'os' but the page never sends it, and the placeholder at :246 asks the user to type browser and device"
+    },
+    {
+     "slug": "refund",
+     "evidence": "Cancel is self-serve but refunds need an email (refund.html:226-232); website/login.html has no refund control"
+    },
+    {
+     "slug": "login",
+     "evidence": "QR pairing explained with 'app' and 'separate device' (210); 120 s expiry"
+    }
+   ],
+   "fix": "Attach browser, os, extension_version and plan_state to every ticket automatically (TR-143); portal 'Request refund' button for orders under 14 days that opens a billing ticket with the order ID."
+  },
+  {
+   "name": "Information Scent",
+   "category": "Interaction Mechanics & Conversion Friction",
+   "status": "Fail",
+   "pagesAffected": 127,
+   "fails": 66,
+   "rationale": "The most widespread issue (127 pages, 66 fails): 'Benchmarks' has no benchmarks, 'Verified' labels sit on unverified content, 'Install on Firefox for Android' serves an APK, the portal promises payment updates it does not offer, and AI-slop slugs promise unshipped features.",
+   "worstExamples": [
+    {
+     "slug": "login",
+     "evidence": "Subtitle promises 'update payment methods' (156) and meta 'update billing in 1 click' (12); no such control"
+    },
+    {
+     "slug": "benchmarks",
+     "evidence": "Page title/H1 'Benchmarks' (website/benchmarks.html:7) but no measured benchmark exists on the page or in /api/benchmarks.csv"
+    },
+    {
+     "slug": "vs__total-adblock",
+     "evidence": "website/vs/total-adblock.html:271 shows /screenshots/devtools-network-blocked-real.png (a DevTools network panel) for the Cookies step and website/vs/total-adblock.html:274 reuses the same image; /store-assets/slide-3-cookie-autoreject.png exists and is unused here"
+    }
+   ],
+   "fix": "Every label must predict its target: rename the 'Benchmarks' nav item 'Rule inventory' until measurements exist (h1 via tribunal), portal subtitle 'Manage your plan, devices and billing' until 'Update card' ships, footer 'Product Facts & AI Info' -> 'Facts and prices'."
+  },
+  {
+   "name": "Visibility of System Status",
+   "category": "Interaction Mechanics & Conversion Friction",
+   "status": "Fail",
+   "pagesAffected": 25,
+   "fails": 6,
+   "rationale": "6 fails, two on money flows: the portal reports 'Auto-Renewal Cancelled' when the Stripe call failed (server.js:6851-6856 catch {}), and the success page shows 'Copied' when the clipboard write failed. /download shows 'Opening Official Chrome Web Store...' when nothing navigates.",
+   "worstExamples": [
+    {
+     "slug": "login",
+     "evidence": "Cancel reports success even if Stripe update failed (server.js:6851-6856 catch {})"
+    },
+    {
+     "slug": "ssr__checkout-success",
+     "evidence": "Copy button sets 'Copied ✓' even if clipboard write fails, and copies the fallback sentence (3190)"
+    },
+    {
+     "slug": "download",
+     "evidence": "?install=1 runs handleAutoBrowserInstall() on load (786-788), showing '✓ Opening Official Chrome Web Store...' although nothing navigates"
+    }
+   ],
+   "fix": "server.js:6850-6856: on Stripe error return 502 {ok:false,error:'stripe_cancel_failed'} and login.html shows 'Cancel did not go through. Email support@sweeprdeepblock.com and I will do it by hand.'; await navigator.clipboard.writeText before showing 'Copied'."
+  },
+  {
+   "name": "Error Prevention",
+   "category": "Interaction Mechanics & Conversion Friction",
+   "status": "Fail",
+   "pagesAffected": 19,
+   "fails": 13,
+   "rationale": "13 fails: /order pre-ticks the auto-renew consent and silently switches an annual buyer to monthly when the intro modal is accepted; uninstall sends free text that can hold emails to GA4; nothing warns that uninstalling does not cancel billing.",
+   "worstExamples": [
+    {
+     "slug": "order",
+     "evidence": "activateDiscountOffer sets selectedPlan='monthly' (1951) so an annual buyer who clicks 'Apply Intro Offer' is moved to monthly without being told"
+    },
+    {
+     "slug": "uninstall",
+     "evidence": "Free text sent to GA4 can contain emails or full URLs (uninstall.html:184-186; server.js:8382-8392 copies params into ep.*)"
+    },
+    {
+     "slug": "faq__how-to-cancel-sweepr-deepblock",
+     "evidence": "No warning anywhere on website/faq/how-to-cancel-sweepr-deepblock.html that removing the extension leaves the subscription running"
+    }
+   ],
+   "fix": "Remove 'checked' from #termsConsent/#legalConsent and the auto-tick code (TR-90); delete activateDiscountOffer's plan switch (1951); drop the free-text 'site' param from the uninstall event (TR-157); add the 'does not cancel your plan' line on /uninstall."
+  },
+  {
+   "name": "Fogg Behavior Model",
+   "category": "Interaction Mechanics & Conversion Friction",
+   "status": "Fail",
+   "pagesAffected": 74,
+   "fails": 22,
+   "rationale": "22 fails: at the install prompt, ability is undercut by an unexplained 'read and change all your data' permission dialog (17 /setup pages, home); at the upgrade prompt, the extension welcome sells before the trial has shown any value.",
+   "worstExamples": [
+    {
+     "slug": "ext__welcome",
+     "evidence": "Buy tab active by default in trial and no-trial states (welcome.js:401, 433, 461)"
+    },
+    {
+     "slug": "setup__google-chrome-manifest-v3",
+     "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/google-chrome-manifest-v3.html:173 and the step list)."
+    },
+    {
+     "slug": "vs__total-adblock",
+     "evidence": "Mobile first screen (screenshots/vs__total-adblock.mobile.fold.jpg) shows two date cards and three 16px-tall text links; the only install prompt is the sticky 'Install Now' bar, which promises nothing about price or trial"
+    }
+   ],
+   "fix": "Under every store button: 'Chrome will ask to read and change site data. That is how blocking works; nothing leaves your browser. Why ->' linking /download#faq; welcome defaults to setup, Buy after day 5."
+  }
+ ]
+}

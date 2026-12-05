@@ -1,0 +1,4819 @@
+{
+ "note": "Each TR cluster groups conflicts with the same registry item kind on the same page (protected/core) or template group. A ruling applies to every item in the cluster.",
+ "clusters": [
+  {
+   "id": "TR-1",
+   "registryKind": "CL-P1-5",
+   "scope": "ai-info",
+   "protectedWinner": false,
+   "pages": [
+    "ai-info"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ai-info",
+     "registryId": "CL-P1-5",
+     "proposedChange": "Change title (ai-info.html:7) and h1 (166) of the held /ai-info page, and add dateModified to its schema (32)",
+     "why": "The page was built and held under CL-P1-5. Title, h1 and schema changes must go to the tribunal."
+    }
+   ]
+  },
+  {
+   "id": "TR-2",
+   "registryKind": "CL-P2",
+   "scope": "ai-info",
+   "protectedWinner": false,
+   "pages": [
+    "ai-info"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ai-info",
+     "registryId": "CL-P2",
+     "proposedChange": "Replace the hard-coded markdown body at server.js:8460-8478 with one shared FACT_SHEET object, and change the markdown Cache-Control",
+     "why": "Markdown negotiation shipped under CL-P2."
+    }
+   ]
+  },
+  {
+   "id": "TR-3",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "ai-info",
+   "protectedWinner": false,
+   "pages": [
+    "ai-info"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ai-info",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose the GA4 /metrics transport on /ai-info and remove the duplicate inline config (ai-info.html:53-84). The transport itself is unchanged.",
+     "why": "This touches the protected first-party GA4 setup. The event stream must stay the same."
+    }
+   ]
+  },
+  {
+   "id": "TR-4",
+   "registryKind": "CL-v141",
+   "scope": "app__safari-container",
+   "protectedWinner": false,
+   "pages": [
+    "app__safari-container"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "app__safari-container",
+     "registryId": "CL-v141",
+     "proposedChange": "Remove 'v1.4.1' from the visible badge only; app version metadata stays at 1.4.1",
+     "why": "Guardrail for v1.4.1 parity"
+    }
+   ]
+  },
+  {
+   "id": "TR-5",
+   "registryKind": "CL-P2",
+   "scope": "benchmarks",
+   "protectedWinner": false,
+   "pages": [
+    "benchmarks"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "benchmarks",
+     "registryId": "CL-P2",
+     "proposedChange": "Extend benchmarks csv/json with measured RAM/request fields",
+     "why": "Changelog shipped the exports; this adds columns."
+    }
+   ]
+  },
+  {
+   "id": "TR-6",
+   "registryKind": "CL-notes-SOT",
+   "scope": "benchmarks",
+   "protectedWinner": false,
+   "pages": [
+    "benchmarks"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "benchmarks",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Safari = in review in lede and methodology",
+     "why": "Same-page contradiction."
+    }
+   ]
+  },
+  {
+   "id": "TR-7",
+   "registryKind": "SEO:meta description",
+   "scope": "benchmarks",
+   "protectedWinner": false,
+   "pages": [
+    "benchmarks"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "benchmarks",
+     "registryId": "SEO-benchmarks",
+     "proposedChange": "Meta description: drop \"Verified\" and \"8/8 Test Lab score\"; add measured figures when published. Dataset schema distribution -> harness JSON",
+     "why": "Meta claims verification of a self-designed test."
+    }
+   ]
+  },
+  {
+   "id": "TR-8",
+   "registryKind": "CL-P1-4",
+   "scope": "deals",
+   "protectedWinner": false,
+   "pages": [
+    "deals"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "deals",
+     "registryId": "CL-P1-4",
+     "proposedChange": "Rewrite the deals body copy (deals.html:165-188), which was rewritten in CRM 259",
+     "why": "This copy was explicitly rewritten under CL-P1-4."
+    }
+   ]
+  },
+  {
+   "id": "TR-9",
+   "registryKind": "CL-P1-5",
+   "scope": "deals",
+   "protectedWinner": false,
+   "pages": [
+    "deals"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "deals",
+     "registryId": "CL-P1-5",
+     "proposedChange": "Change the title, h1 and meta description of held page /deals",
+     "why": "The page was built and held under CL-P1-5."
+    }
+   ]
+  },
+  {
+   "id": "TR-10",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "deals",
+   "protectedWinner": false,
+   "pages": [
+    "deals"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "deals",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Add a new /order?plan=six_month link on /deals",
+     "why": "This adds a funnel link. The param value already exists."
+    }
+   ]
+  },
+  {
+   "id": "TR-11",
+   "registryKind": "CRM-install-param",
+   "scope": "deals",
+   "protectedWinner": false,
+   "pages": [
+    "deals"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "deals",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Change the trial CTA href at deals.html:178 from /download to /download?install=1",
+     "why": "This changes a funnel URL."
+    }
+   ]
+  },
+  {
+   "id": "TR-12",
+   "registryKind": "CRM-event-extension_install_started",
+   "scope": "download",
+   "protectedWinner": false,
+   "pages": [
+    "download"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "download",
+     "registryId": "CRM-event-extension_install_started",
+     "proposedChange": "Stop firing on ?install=1 page load and on the page-level onclick; keep the nav.js click event",
+     "why": "Changes event counts used for install funnel."
+    }
+   ]
+  },
+  {
+   "id": "TR-13",
+   "registryKind": "CRM-install-param",
+   "scope": "download",
+   "protectedWinner": false,
+   "pages": [
+    "download"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "download",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Keep ?install=1 but stop it triggering the banner automatically",
+     "why": "Install param behaviour changes."
+    }
+   ]
+  },
+  {
+   "id": "TR-14",
+   "registryKind": "SEO:title",
+   "scope": "download",
+   "protectedWinner": false,
+   "pages": [
+    "download"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "download",
+     "registryId": "SEO-download",
+     "proposedChange": "Remove '[Just Updated]' from title/og:title",
+     "why": "Title is protected."
+    }
+   ]
+  },
+  {
+   "id": "TR-15",
+   "registryKind": "CRM-ab-paywall",
+   "scope": "ext__popup",
+   "protectedWinner": false,
+   "pages": [
+    "ext__popup"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ext__popup",
+     "registryId": "CRM-ab-paywall",
+     "proposedChange": "Change variant subtitle text '14-Day 100% Risk-Free Guarantee \u00b7 1-Click Portal Cancel' (popup.js:557) to 'Full refund within 14 days. Cancel in 1 click.'",
+     "why": "Copy only; keep variant id variant_b_risk_free_14d and impression event"
+    }
+   ]
+  },
+  {
+   "id": "TR-16",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "ext__popup",
+   "protectedWinner": false,
+   "pages": [
+    "ext__popup"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ext__popup",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Keep order?plan=, winback= and utm_source values in A3/A4/A5 links; change only visible text",
+     "why": "Attribution must survive the copy change"
+    }
+   ]
+  },
+  {
+   "id": "TR-17",
+   "registryKind": "CRM-welcome",
+   "scope": "ext__welcome",
+   "protectedWinner": false,
+   "pages": [
+    "ext__welcome"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ext__welcome",
+     "registryId": "CRM-welcome",
+     "proposedChange": "Change default tab and open the tab active:true; trial start POST /api/trial/start untouched",
+     "why": "Improves activation without touching the trial hook"
+    }
+   ]
+  },
+  {
+   "id": "TR-18",
+   "registryKind": "CL-2026-12-04",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq",
+    "faq__14-day-refund-policy",
+    "faq__how-many-devices-one-license",
+    "faq__how-to-cancel-sweepr-deepblock"
+   ],
+   "count": 4,
+   "items": [
+    {
+     "page": "faq",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Closing block keeps 'Start 7-Day Free Trial' but adds Email me and Customer Portal; removes Test Lab and Benchmarks buttons",
+     "why": "Support route for a support-intent hub."
+    },
+    {
+     "page": "faq__14-day-refund-policy",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Swap the 'Start 7-Day Free Trial' primary CTA at website/faq/14-day-refund-policy.html:156 for a support action on this billing/support page",
+     "why": "Sales CTA on a cancel/refund/billing answer is the wrong tone at the Retention stage."
+    },
+    {
+     "page": "faq__how-many-devices-one-license",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Swap the 'Start 7-Day Free Trial' primary CTA at website/faq/how-many-devices-one-license.html:156 for a support action on this billing/support page",
+     "why": "Sales CTA on a cancel/refund/billing answer is the wrong tone at the Retention stage."
+    },
+    {
+     "page": "faq__how-to-cancel-sweepr-deepblock",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Swap the 'Start 7-Day Free Trial' primary CTA at website/faq/how-to-cancel-sweepr-deepblock.html:156 for a support action on this billing/support page",
+     "why": "Sales CTA on a cancel/refund/billing answer is the wrong tone at the Retention stage."
+    }
+   ]
+  },
+  {
+   "id": "TR-19",
+   "registryKind": "CL-P0-3",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq__14-day-refund-policy",
+    "faq__sweepr-deepblock-vs-ublock-origin-lite"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "faq__14-day-refund-policy",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Drop /faq/14-day-refund-policy from the held set instead of launching it",
+     "why": "Prune-before-launch: thin duplicate."
+    },
+    {
+     "page": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Remove this route from the held /faq/* launch set",
+     "why": "Prune-before-launch applies to duplicates."
+    }
+   ]
+  },
+  {
+   "id": "TR-20",
+   "registryKind": "CL-P1-3",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq__14-day-refund-policy",
+    "faq__does-sweepr-deepblock-track-browsing-history",
+    "faq__does-sweepr-deepblock-work-on-firefox",
+    "faq__does-sweepr-deepblock-work-on-youtube",
+    "faq__how-229-url-tracker-stripping-works",
+    "faq__how-auto-reject-cookie-popups-works",
+    "faq__how-many-devices-one-license",
+    "faq__how-to-cancel-sweepr-deepblock",
+    "faq__is-safari-supported-yet",
+    "faq__is-sweepr-deepblock-free",
+    "faq__sweepr-deepblock-vs-ublock-origin-lite",
+    "faq__what-is-total-tab-and-ram-tamer"
+   ],
+   "count": 12,
+   "items": [
+    {
+     "page": "faq__14-day-refund-policy",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/14-day-refund-policy.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-track-browsing-history",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/does-sweepr-deepblock-track-browsing-history.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-work-on-firefox",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/does-sweepr-deepblock-work-on-firefox.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-work-on-youtube",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/does-sweepr-deepblock-work-on-youtube.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__how-229-url-tracker-stripping-works",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/how-229-url-tracker-stripping-works.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__how-auto-reject-cookie-popups-works",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/how-auto-reject-cookie-popups-works.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__how-many-devices-one-license",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/how-many-devices-one-license.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__how-to-cancel-sweepr-deepblock",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/how-to-cancel-sweepr-deepblock.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__is-safari-supported-yet",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/is-safari-supported-yet.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__is-sweepr-deepblock-free",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/is-sweepr-deepblock-free.html:153-163) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/sweepr-deepblock-vs-ublock-origin-lite.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    },
+    {
+     "page": "faq__what-is-total-tab-and-ram-tamer",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Replace the generic nextStepHeading block (website/faq/what-is-total-tab-and-ram-tamer.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+     "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches."
+    }
+   ]
+  },
+  {
+   "id": "TR-21",
+   "registryKind": "CL-P2",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq",
+    "faq__does-sweepr-deepblock-track-browsing-history",
+    "faq__does-sweepr-deepblock-work-on-youtube",
+    "faq__how-229-url-tracker-stripping-works",
+    "faq__how-auto-reject-cookie-popups-works",
+    "faq__how-to-cancel-sweepr-deepblock",
+    "faq__what-is-total-tab-and-ram-tamer"
+   ],
+   "count": 7,
+   "items": [
+    {
+     "page": "faq",
+     "registryId": "CL-P2",
+     "proposedChange": "Retitle (index.html:7), regroup and rewrite card copy of the staged /faq hub",
+     "why": "Hub was staged under P2-4; copy and structure change before launch."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-track-browsing-history",
+     "registryId": "CL-P2",
+     "proposedChange": "Rewrite meta description at website/faq/does-sweepr-deepblock-track-browsing-history.html:15",
+     "why": "Current meta repeats the absolute claim; new: 'No. Filtering runs in your browser and no web address reaches my server. Here is the full list of what does leave it.'"
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-work-on-youtube",
+     "registryId": "CL-P2",
+     "proposedChange": "Align meta description website/faq/does-sweepr-deepblock-work-on-youtube.html:15 with body",
+     "why": "Internal contradiction (mid-roll)."
+    },
+    {
+     "page": "faq__how-229-url-tracker-stripping-works",
+     "registryId": "CL-P2",
+     "proposedChange": "Change h1 at website/faq/how-229-url-tracker-stripping-works.html:136 and og:image at website/faq/how-229-url-tracker-stripping-works.html:26",
+     "why": "Plain-language question; matching share image."
+    },
+    {
+     "page": "faq__how-auto-reject-cookie-popups-works",
+     "registryId": "CL-P2",
+     "proposedChange": "Change h1 at website/faq/how-auto-reject-cookie-popups-works.html:136",
+     "why": "Grammar ('Auto-Reject Cookie Pop-Ups Work') and plain language."
+    },
+    {
+     "page": "faq__how-to-cancel-sweepr-deepblock",
+     "registryId": "CL-P2",
+     "proposedChange": "Rewrite meta description at website/faq/how-to-cancel-sweepr-deepblock.html:15",
+     "why": "Remove '(/login)' raw path and 'no quizzes'; add trial-user clarification."
+    },
+    {
+     "page": "faq__what-is-total-tab-and-ram-tamer",
+     "registryId": "CL-P2",
+     "proposedChange": "Change h1 (website/faq/what-is-total-tab-and-ram-tamer.html:136), title and meta description (website/faq/what-is-total-tab-and-ram-tamer.html:15) to the canonical feature name and drop 'without losing form text'",
+     "why": "Meta makes a false safety claim; naming drifts from canonical facts (CL-notes-SOT)."
+    }
+   ]
+  },
+  {
+   "id": "TR-22",
+   "registryKind": "CL-notes-SOT",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq__is-safari-supported-yet"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "faq__is-safari-supported-yet",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Correct website/ios-app.html:411 to match 'Safari = App Store review'",
+     "why": "Restores the canonical fact; no change to the fact itself."
+    }
+   ]
+  },
+  {
+   "id": "TR-23",
+   "registryKind": "CL-tech-seo-log",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq",
+    "faq__14-day-refund-policy",
+    "faq__does-sweepr-deepblock-track-browsing-history",
+    "faq__does-sweepr-deepblock-work-on-firefox",
+    "faq__does-sweepr-deepblock-work-on-youtube",
+    "faq__how-229-url-tracker-stripping-works",
+    "faq__how-auto-reject-cookie-popups-works",
+    "faq__how-many-devices-one-license",
+    "faq__how-to-cancel-sweepr-deepblock",
+    "faq__is-safari-supported-yet",
+    "faq__is-sweepr-deepblock-free",
+    "faq__sweepr-deepblock-vs-ublock-origin-lite",
+    "faq__what-is-total-tab-and-ram-tamer"
+   ],
+   "count": 13,
+   "items": [
+    {
+     "page": "faq",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove FAQPage JSON-LD at index.html:52",
+     "why": "Changelog records FAQPage removed site-wide."
+    },
+    {
+     "page": "faq__14-day-refund-policy",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/14-day-refund-policy.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-track-browsing-history",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/does-sweepr-deepblock-track-browsing-history.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-work-on-firefox",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/does-sweepr-deepblock-work-on-firefox.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-work-on-youtube",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/does-sweepr-deepblock-work-on-youtube.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__how-229-url-tracker-stripping-works",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/how-229-url-tracker-stripping-works.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__how-auto-reject-cookie-popups-works",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/how-auto-reject-cookie-popups-works.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__how-many-devices-one-license",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/how-many-devices-one-license.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__how-to-cancel-sweepr-deepblock",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/how-to-cancel-sweepr-deepblock.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__is-safari-supported-yet",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/is-safari-supported-yet.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__is-sweepr-deepblock-free",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/is-sweepr-deepblock-free.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/sweepr-deepblock-vs-ublock-origin-lite.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    },
+    {
+     "page": "faq__what-is-total-tab-and-ram-tamer",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/what-is-total-tab-and-ram-tamer.html:52, keep BreadcrumbList",
+     "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result."
+    }
+   ]
+  },
+  {
+   "id": "TR-24",
+   "registryKind": "CRM-event-retargeting_audience_hit",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq__does-sweepr-deepblock-track-browsing-history"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "faq__does-sweepr-deepblock-track-browsing-history",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Rename event to a neutral name (e.g. audience_segment_seen) or drop it",
+     "why": "A 'retargeting' event on a site claiming zero ad tracking is an irony risk if a reviewer reads nav.js."
+    }
+   ]
+  },
+  {
+   "id": "TR-25",
+   "registryKind": "CRM-forms",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq__is-safari-supported-yet"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "faq__is-safari-supported-yet",
+     "registryId": "CRM-forms",
+     "proposedChange": "Optional 'notify me when Safari ships' email field",
+     "why": "New form field; needs CRM consent wording and DLQ handling."
+    }
+   ]
+  },
+  {
+   "id": "TR-26",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq__does-sweepr-deepblock-track-browsing-history"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "faq__does-sweepr-deepblock-track-browsing-history",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Honour Global Privacy Control / opt-out before loading the first-party GA4 tag",
+     "why": "Routing analytics around blockers contradicts the product's privacy claim."
+    }
+   ]
+  },
+  {
+   "id": "TR-27",
+   "registryKind": "CRM-install-param",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq__14-day-refund-policy",
+    "faq__does-sweepr-deepblock-work-on-firefox",
+    "faq__how-many-devices-one-license",
+    "faq__how-to-cancel-sweepr-deepblock"
+   ],
+   "count": 4,
+   "items": [
+    {
+     "page": "faq__14-day-refund-policy",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Hide #mobileStickyDownloadBtn (/download?install=1, website/faq/14-day-refund-policy.html:199) on this page via a body class, or swap it for a /login link",
+     "why": "Install prompt on a support-intent page; the param stays intact on every other page."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-work-on-firefox",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Change CTA href at website/faq/does-sweepr-deepblock-work-on-firefox.html:156 from /download to /download?install=1&store=firefox",
+     "why": "Adds the install param rather than removing it; logged because it touches the funnel param."
+    },
+    {
+     "page": "faq__how-many-devices-one-license",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Hide #mobileStickyDownloadBtn (/download?install=1, website/faq/how-many-devices-one-license.html:199) on this page via a body class, or swap it for a /login link",
+     "why": "Install prompt on a support-intent page; the param stays intact on every other page."
+    },
+    {
+     "page": "faq__how-to-cancel-sweepr-deepblock",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Hide #mobileStickyDownloadBtn (/download?install=1, website/faq/how-to-cancel-sweepr-deepblock.html:199) on this page via a body class, or swap it for a /login link",
+     "why": "Install prompt on a support-intent page; the param stays intact on every other page."
+    }
+   ]
+  },
+  {
+   "id": "TR-28",
+   "registryKind": "SEO:body copy",
+   "scope": "group:faq",
+   "protectedWinner": false,
+   "pages": [
+    "faq__14-day-refund-policy",
+    "faq__does-sweepr-deepblock-track-browsing-history",
+    "faq__sweepr-deepblock-vs-ublock-origin-lite"
+   ],
+   "count": 3,
+   "items": [
+    {
+     "page": "faq__14-day-refund-policy",
+     "registryId": "SEO-refund",
+     "proposedChange": "Fold this FAQ into /refund with a 301 when the Prune-Before-Launch Gate is reviewed",
+     "why": "Two pages answering the same refund query split signals; /refund is the stronger, protected page."
+    },
+    {
+     "page": "faq__does-sweepr-deepblock-track-browsing-history",
+     "registryId": "SEO-privacy",
+     "proposedChange": "Edit website/privacy.html:183 and :203 to disclose local tab snapshots, opt-in sync and the device_id in pings",
+     "why": "Current body copy is contradicted by the extension code."
+    },
+    {
+     "page": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+     "registryId": "SEO-vs__ublock-origin-lite",
+     "proposedChange": "301 /faq/sweepr-deepblock-vs-ublock-origin-lite -> /vs/ublock-origin-lite at gate",
+     "why": "Same query, weaker page; avoids splitting a protected comparison's signals."
+    }
+   ]
+  },
+  {
+   "id": "TR-29",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "group:glossary",
+   "protectedWinner": false,
+   "pages": [
+    "glossary"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "glossary",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 next to \"All filtering runs on your device\" (website/glossary/index.html:448).",
+     "why": "Unqualified on-device claim on a page with analytics."
+    }
+   ]
+  },
+  {
+   "id": "TR-30",
+   "registryKind": "SEO:schema",
+   "scope": "group:glossary",
+   "protectedWinner": false,
+   "pages": [
+    "glossary"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "glossary",
+     "registryId": "SEO-glossary",
+     "proposedChange": "Update DefinedTerm descriptions in JSON-LD to the plain-English rewrites.",
+     "why": "Schema should match visible text."
+    }
+   ]
+  },
+  {
+   "id": "TR-31",
+   "registryKind": "CL-2026-12-04",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides",
+    "guides__how-to-automatically-reject-cookie-banners-uk",
+    "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+    "guides__how-to-block-sponsored-ads-on-google-search-2026",
+    "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+    "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+    "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+    "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+    "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+    "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+    "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+    "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+    "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+    "guides__how-to-stop-facebook-meta-pixel-tracking",
+    "guides__how-to-stop-fake-robot-captcha-verification-popups",
+    "guides__how-to-stop-malvertising-popunders-and-redirects",
+    "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+    "guides__strip-utm-fbclid-gclid-tracking-links"
+   ],
+   "count": 18,
+   "items": [
+    {
+     "page": "guides",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/index.html:162) to the bottom of <main>.",
+     "why": "It is the first element and pushes the list down."
+    },
+    {
+     "page": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-automatically-reject-cookie-banners-uk.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-block-sponsored-ads-on-google-search-2026.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-block-tab-freeze-crypto-miner-scripts.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-bypass-anti-adblock-inspect-element-blockers.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-fix-high-ram-usage-on-vivaldi-browser.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-reduce-browser-ram-speed-up-slow-tabs.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-stop-facebook-meta-pixel-tracking",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-stop-facebook-meta-pixel-tracking.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-stop-fake-robot-captcha-verification-popups.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-stop-malvertising-popunders-and-redirects",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-stop-malvertising-popunders-and-redirects.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/how-to-stop-temu-shein-scam-popups-and-tracking.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    },
+    {
+     "page": "guides__strip-utm-fbclid-gclid-tracking-links",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move #glueStatusCard (website/guides/strip-utm-fbclid-gclid-tracking-links.html:162) below the answer box and cut its second sentence.",
+     "why": "It sits above the h1 and pushes the answer below the first mobile screen."
+    }
+   ]
+  },
+  {
+   "id": "TR-32",
+   "registryKind": "CL-P1-3",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides",
+    "guides__how-to-automatically-reject-cookie-banners-uk",
+    "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+    "guides__how-to-block-sponsored-ads-on-google-search-2026",
+    "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+    "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+    "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+    "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+    "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+    "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+    "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+    "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+    "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+    "guides__how-to-stop-facebook-meta-pixel-tracking",
+    "guides__how-to-stop-fake-robot-captcha-verification-popups",
+    "guides__how-to-stop-malvertising-popunders-and-redirects",
+    "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+    "guides__strip-utm-fbclid-gclid-tracking-links"
+   ],
+   "count": 18,
+   "items": [
+    {
+     "page": "guides",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete Next Steps (website/guides/index.html:307).",
+     "why": "Duplicate of the CTA block."
+    },
+    {
+     "page": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-automatically-reject-cookie-banners-uk.html:316).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html:286).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-block-sponsored-ads-on-google-search-2026.html:286).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html:285).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html:286).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-block-tab-freeze-crypto-miner-scripts.html:284).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:285).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html:296).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-bypass-anti-adblock-inspect-element-blockers.html:286).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock.html:284).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-fix-high-ram-usage-on-vivaldi-browser.html:293).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-reduce-browser-ram-speed-up-slow-tabs.html:291).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-stop-facebook-meta-pixel-tracking",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-stop-facebook-meta-pixel-tracking.html:284).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-stop-fake-robot-captcha-verification-popups.html:285).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-stop-malvertising-popunders-and-redirects",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-stop-malvertising-popunders-and-redirects.html:285).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-stop-temu-shein-scam-popups-and-tracking.html:285).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    },
+    {
+     "page": "guides__strip-utm-fbclid-gclid-tracking-links",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/strip-utm-fbclid-gclid-tracking-links.html:284).",
+     "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law)."
+    }
+   ]
+  },
+  {
+   "id": "TR-33",
+   "registryKind": "CL-notes-SOT",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides__how-to-automatically-reject-cookie-banners-uk",
+    "guides__how-to-block-sponsored-ads-on-google-search-2026",
+    "guides__how-to-stop-temu-shein-scam-popups-and-tracking"
+   ],
+   "count": 3,
+   "items": [
+    {
+     "page": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Replace the Safari claim at website/guides/how-to-automatically-reject-cookie-banners-uk.html:221 with \"Safari is in App Store review\".",
+     "why": "Page contradicts the canonical fact."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "None for this page; confirm CL-notes-SOT lists no AI-slop/scam filtering for v1.4.1 (BRIEF correction).",
+     "why": "Two pages state opposite product facts."
+    },
+    {
+     "page": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "None for this page. Confirm in CL-notes-SOT that AI-slop/scam filtering and fake-shop warnings are not v1.4.1 features (already corrected in BRIEF, 4 Dec).",
+     "why": "Keeps the source of truth aligned with this guide, which is accurate."
+    }
+   ]
+  },
+  {
+   "id": "TR-34",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides__how-to-stop-facebook-meta-pixel-tracking",
+    "guides__strip-utm-fbclid-gclid-tracking-links"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "guides__how-to-stop-facebook-meta-pixel-tracking",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose (or drop) GA4 on privacy guides.",
+     "why": "Page sells tracker blocking while proxying GA4 to evade tracker blockers."
+    },
+    {
+     "page": "guides__strip-utm-fbclid-gclid-tracking-links",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose that own domains are exempt from param stripping (preserves ?ref= and UTM attribution into sweeprdeepblock.com).",
+     "why": "Likely exists to keep funnel attribution; must be disclosed on a privacy guide."
+    }
+   ]
+  },
+  {
+   "id": "TR-35",
+   "registryKind": "CRM-install-param",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New step 1 button \"Add Sweepr DeepBlock to Chrome\" linking to /download?install=1.",
+     "why": "New install-CTA link target with the registered ?install= parameter; keep the name."
+    }
+   ]
+  },
+  {
+   "id": "TR-36",
+   "registryKind": "SEO:body copy",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides__how-to-automatically-reject-cookie-banners-uk",
+    "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+    "guides__how-to-block-sponsored-ads-on-google-search-2026",
+    "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+    "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+    "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+    "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+    "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+    "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+    "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+    "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+    "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+    "guides__how-to-stop-facebook-meta-pixel-tracking",
+    "guides__how-to-stop-fake-robot-captcha-verification-popups",
+    "guides__how-to-stop-malvertising-popunders-and-redirects",
+    "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+    "guides__strip-utm-fbclid-gclid-tracking-links"
+   ],
+   "count": 17,
+   "items": [
+    {
+     "page": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "registryId": "SEO-guides__how-to-automatically-reject-cookie-banners-uk",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+     "registryId": "SEO-guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+     "registryId": "SEO-guides__how-to-block-sponsored-ads-on-google-search-2026",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "registryId": "SEO-guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "registryId": "SEO-guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+     "registryId": "SEO-guides__how-to-block-tab-freeze-crypto-miner-scripts",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "registryId": "SEO-guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+     "registryId": "SEO-guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+     "registryId": "SEO-guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+     "registryId": "SEO-guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+     "registryId": "SEO-guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+     "registryId": "SEO-guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-stop-facebook-meta-pixel-tracking",
+     "registryId": "SEO-guides__how-to-stop-facebook-meta-pixel-tracking",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+     "registryId": "SEO-guides__how-to-stop-fake-robot-captcha-verification-popups",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-stop-malvertising-popunders-and-redirects",
+     "registryId": "SEO-guides__how-to-stop-malvertising-popunders-and-redirects",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+     "registryId": "SEO-guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    },
+    {
+     "page": "guides__strip-utm-fbclid-gclid-tracking-links",
+     "registryId": "SEO-guides__strip-utm-fbclid-gclid-tracking-links",
+     "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+     "why": "Schema and visible date disagree."
+    }
+   ]
+  },
+  {
+   "id": "TR-37",
+   "registryKind": "SEO:h1",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides",
+    "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "guides",
+     "registryId": "SEO-guides",
+     "proposedChange": "h1 \"Ad-Block, Cookie and RAM Guides: 17 Fixes for Chrome, Edge, Brave, Opera and Firefox\" (drop \"Technical\" and \"Verified\" unless dates are shown).",
+     "why": "\"Verified\" is unbacked on the page; \"Technical\" sets the wrong reader expectation."
+    },
+    {
+     "page": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "registryId": "SEO-guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "proposedChange": "h1 to \"What You Can Block on X / Twitter Web (and What You Can't)\"",
+     "why": "Current h1 promises results the page says it cannot deliver."
+    }
+   ]
+  },
+  {
+   "id": "TR-38",
+   "registryKind": "SEO:meta description",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides__how-to-stop-facebook-meta-pixel-tracking"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "guides__how-to-stop-facebook-meta-pixel-tracking",
+     "registryId": "SEO-guides__how-to-stop-facebook-meta-pixel-tracking",
+     "proposedChange": "Meta description: remove the em-dash (AT7).",
+     "why": "House style; same keywords kept."
+    }
+   ]
+  },
+  {
+   "id": "TR-39",
+   "registryKind": "SEO:schema",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "guides",
+     "registryId": "SEO-guides",
+     "proposedChange": "Add ItemList of the 17 guides to CollectionPage JSON-LD.",
+     "why": "Schema matches the visible list."
+    }
+   ]
+  },
+  {
+   "id": "TR-40",
+   "registryKind": "SEO:title",
+   "scope": "group:guides",
+   "protectedWinner": false,
+   "pages": [
+    "guides__how-to-stop-temu-shein-scam-popups-and-tracking"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+     "registryId": "SEO-guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+     "proposedChange": "Title to \"Block Temu & Shein Retargeting Ads and Tracking Links\" (drop \"Popups\" scam framing).",
+     "why": "Title promises scam protection the body denies."
+    }
+   ]
+  },
+  {
+   "id": "TR-41",
+   "registryKind": "CL-P0-3",
+   "scope": "group:locale",
+   "protectedWinner": false,
+   "pages": [
+    "en-au",
+    "en-ca",
+    "en-ie",
+    "en-nz"
+   ],
+   "count": 4,
+   "items": [
+    {
+     "page": "en-au",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Any decision to launch /en-au (lift noindex, add hreflang)",
+     "why": "It is held by the Prune-Before-Launch Gate until ~24 Dec."
+    },
+    {
+     "page": "en-ca",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Any decision to launch /en-ca (lift noindex, add hreflang)",
+     "why": "It is held by the Prune-Before-Launch Gate until ~24 Dec."
+    },
+    {
+     "page": "en-ie",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Any decision to launch /en-ie (lift noindex, add hreflang)",
+     "why": "It is held by the Prune-Before-Launch Gate until ~24 Dec."
+    },
+    {
+     "page": "en-nz",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Any decision to launch /en-nz (lift noindex, add hreflang)",
+     "why": "It is held by the Prune-Before-Launch Gate until ~24 Dec."
+    }
+   ]
+  },
+  {
+   "id": "TR-42",
+   "registryKind": "CL-P2",
+   "scope": "group:locale",
+   "protectedWinner": false,
+   "pages": [
+    "en-au",
+    "en-ca",
+    "en-ie",
+    "en-nz"
+   ],
+   "count": 4,
+   "items": [
+    {
+     "page": "en-au",
+     "registryId": "CL-P2",
+     "proposedChange": "Rewrite or merge the staged en-au draft (h1, title, body). A merge would 301 /en-au after the gate.",
+     "why": "The en-AU/CA/IE/NZ drafts were staged under CL-P2."
+    },
+    {
+     "page": "en-ca",
+     "registryId": "CL-P2",
+     "proposedChange": "Rewrite or merge the staged en-ca draft (h1, title, body). A merge would 301 /en-ca after the gate.",
+     "why": "The en-AU/CA/IE/NZ drafts were staged under CL-P2."
+    },
+    {
+     "page": "en-ie",
+     "registryId": "CL-P2",
+     "proposedChange": "Rewrite or merge the staged en-ie draft (h1, title, body). A merge would 301 /en-ie after the gate.",
+     "why": "The en-AU/CA/IE/NZ drafts were staged under CL-P2."
+    },
+    {
+     "page": "en-nz",
+     "registryId": "CL-P2",
+     "proposedChange": "Rewrite or merge the staged en-nz draft (h1, title, body). A merge would 301 /en-nz after the gate.",
+     "why": "The en-AU/CA/IE/NZ drafts were staged under CL-P2."
+    }
+   ]
+  },
+  {
+   "id": "TR-43",
+   "registryKind": "CL-tech-seo-log",
+   "scope": "group:locale",
+   "protectedWinner": false,
+   "pages": [
+    "de",
+    "es",
+    "fr"
+   ],
+   "count": 3,
+   "items": [
+    {
+     "page": "de",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Change the h1/title/meta of /de, translate nav/footer, change number formatting (no SEO-de registry entry exists; the hreflang 5-tag set on locale hubs is logged here)",
+     "why": "Locale hub hreflang and metadata were set in TECHNICAL_SEO_AUDIT_LOG.md."
+    },
+    {
+     "page": "es",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Change the h1/title/meta of /es, translate nav/footer, change number formatting (no SEO-es registry entry exists; the hreflang 5-tag set on locale hubs is logged here)",
+     "why": "Locale hub hreflang and metadata were set in TECHNICAL_SEO_AUDIT_LOG.md."
+    },
+    {
+     "page": "fr",
+     "registryId": "CL-tech-seo-log",
+     "proposedChange": "Change the h1/title/meta of /fr, translate nav/footer, change number formatting (no SEO-fr registry entry exists; the hreflang 5-tag set on locale hubs is logged here)",
+     "why": "Locale hub hreflang and metadata were set in TECHNICAL_SEO_AUDIT_LOG.md."
+    }
+   ]
+  },
+  {
+   "id": "TR-44",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "group:locale",
+   "protectedWinner": false,
+   "pages": [
+    "de",
+    "en-au",
+    "en-ca",
+    "en-ie",
+    "en-nz",
+    "es",
+    "fr"
+   ],
+   "count": 7,
+   "items": [
+    {
+     "page": "de",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Add &currency=eur to the /order?plan= links at website/de/index.html:160-161, 248, 256, 264, 272",
+     "why": "This changes funnel URLs read by checkout."
+    },
+    {
+     "page": "en-au",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Add /order?plan=...&currency=aud links on the plan cards",
+     "why": "These are new funnel URLs."
+    },
+    {
+     "page": "en-ca",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Add /order?plan=...&currency=cad links on the plan cards",
+     "why": "These are new funnel URLs."
+    },
+    {
+     "page": "en-ie",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Add /order?plan=...&currency=eur links on the plan cards",
+     "why": "These are new funnel URLs."
+    },
+    {
+     "page": "en-nz",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Add /order?plan=...&currency=nzd links on the plan cards",
+     "why": "These are new funnel URLs."
+    },
+    {
+     "page": "es",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Add &currency=eur to the /order?plan= links at website/es/index.html:160-161, 248, 256, 264, 272",
+     "why": "This changes funnel URLs read by checkout."
+    },
+    {
+     "page": "fr",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Add &currency=eur to the /order?plan= links at website/fr/index.html:160-161, 248, 256, 264, 272",
+     "why": "This changes funnel URLs read by checkout."
+    }
+   ]
+  },
+  {
+   "id": "TR-45",
+   "registryKind": "CRM-install-param",
+   "scope": "group:locale",
+   "protectedWinner": false,
+   "pages": [
+    "de",
+    "es",
+    "fr"
+   ],
+   "count": 3,
+   "items": [
+    {
+     "page": "de",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Hero CTA text change at website/de/index.html:159 (href /download?install=1 unchanged)",
+     "why": "The CTA is a funnel entry. The href and the cta_click event (nav.js:533) must stay."
+    },
+    {
+     "page": "es",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Hero CTA text change at website/es/index.html:159 (href /download?install=1 unchanged)",
+     "why": "The CTA is a funnel entry. The href and the cta_click event (nav.js:533) must stay."
+    },
+    {
+     "page": "fr",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Hero CTA text change at website/fr/index.html:159 (href /download?install=1 unchanged)",
+     "why": "The CTA is a funnel entry. The href and the cta_click event (nav.js:533) must stay."
+    }
+   ]
+  },
+  {
+   "id": "TR-46",
+   "registryKind": "CL-2026-12-04",
+   "scope": "group:setup",
+   "protectedWinner": false,
+   "pages": [
+    "setup",
+    "setup__arc-browser-windows-mac",
+    "setup__brave-browser-deepstealth",
+    "setup__chromium-linux-ubuntu",
+    "setup__floorp-browser-firefox-fork",
+    "setup__google-chrome-manifest-v3",
+    "setup__kiwi-browser-android",
+    "setup__librewolf-hardened-firefox",
+    "setup__microsoft-edge-windows-11",
+    "setup__mozilla-firefox-desktop-android",
+    "setup__opera-gx-gaming-browser",
+    "setup__orion-browser-macos-ios",
+    "setup__ungoogled-chromium-mv3",
+    "setup__vivaldi-power-user-browser",
+    "setup__waterfox-privacy-browser",
+    "setup__zen-browser-privacy-tabs"
+   ],
+   "count": 16,
+   "items": [
+    {
+     "page": "setup",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Move the static \"Last verified\" card below the browser list on the hub.",
+     "why": "Pushes H1 down; adds nothing to browser choice."
+    },
+    {
+     "page": "setup__arc-browser-windows-mac",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Arc-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__brave-browser-deepstealth",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Brave-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__chromium-linux-ubuntu",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Linux Chromium-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__floorp-browser-firefox-fork",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Floorp-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__google-chrome-manifest-v3",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Chrome-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__kiwi-browser-android",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Firefox for Android-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__librewolf-hardened-firefox",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a LibreWolf-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__microsoft-edge-windows-11",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Edge-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__mozilla-firefox-desktop-android",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Firefox-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__opera-gx-gaming-browser",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Opera GX-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__orion-browser-macos-ios",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Orion for Mac-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__ungoogled-chromium-mv3",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Ungoogled Chromium-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__vivaldi-power-user-browser",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Vivaldi-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__waterfox-privacy-browser",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Waterfox-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    },
+    {
+     "page": "setup__zen-browser-privacy-tabs",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Zen-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    }
+   ]
+  },
+  {
+   "id": "TR-47",
+   "registryKind": "CL-notes-SOT",
+   "scope": "group:setup",
+   "protectedWinner": false,
+   "pages": [
+    "setup",
+    "setup__mozilla-firefox-desktop-android",
+    "setup__orion-browser-macos-ios",
+    "setup__zen-browser-privacy-tabs"
+   ],
+   "count": 4,
+   "items": [
+    {
+     "page": "setup",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Rewrite four Safari/iOS availability statements to \"in App Store review\".",
+     "why": "Canonical: Safari not live."
+    },
+    {
+     "page": "setup__mozilla-firefox-desktop-android",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Replace the two Safari availability statements with \"in App Store review\".",
+     "why": "Canonical fact: Safari not live."
+    },
+    {
+     "page": "setup__orion-browser-macos-ios",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Replace both Safari availability statements with \"in App Store review\".",
+     "why": "Canonical: Safari not live."
+    },
+    {
+     "page": "setup__zen-browser-privacy-tabs",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Remove Safari from the licence-sharing list.",
+     "why": "Canonical: Safari not live."
+    }
+   ]
+  },
+  {
+   "id": "TR-48",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "group:setup",
+   "protectedWinner": false,
+   "pages": [
+    "setup"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "setup",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Remove the hero /order?plan=suite_annual button from this page (link elsewhere unchanged).",
+     "why": "Upsell before install; does not rename the param."
+    }
+   ]
+  },
+  {
+   "id": "TR-49",
+   "registryKind": "CRM-event-extension_install_started",
+   "scope": "group:setup",
+   "protectedWinner": false,
+   "pages": [
+    "setup__microsoft-edge-windows-11",
+    "setup__opera-gx-gaming-browser"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "setup__microsoft-edge-windows-11",
+     "registryId": "CRM-event-extension_install_started",
+     "proposedChange": "Treat microsoftedge.microsoft.com links as official_store installs in nav.js:512-517.",
+     "why": "The Edge page primary CTA is invisible in install attribution."
+    },
+    {
+     "page": "setup__opera-gx-gaming-browser",
+     "registryId": "CRM-event-extension_install_started",
+     "proposedChange": "Treat addons.opera.com links as official_store installs.",
+     "why": "Primary CTA on this page is unattributed."
+    }
+   ]
+  },
+  {
+   "id": "TR-50",
+   "registryKind": "CRM-install-param",
+   "scope": "group:setup",
+   "protectedWinner": false,
+   "pages": [
+    "setup__arc-browser-windows-mac",
+    "setup__brave-browser-deepstealth",
+    "setup__chromium-linux-ubuntu",
+    "setup__floorp-browser-firefox-fork",
+    "setup__google-chrome-manifest-v3",
+    "setup__kiwi-browser-android",
+    "setup__librewolf-hardened-firefox",
+    "setup__microsoft-edge-windows-11",
+    "setup__mozilla-firefox-desktop-android",
+    "setup__opera-gx-gaming-browser",
+    "setup__orion-browser-macos-ios",
+    "setup__ungoogled-chromium-mv3",
+    "setup__vivaldi-power-user-browser",
+    "setup__waterfox-privacy-browser",
+    "setup__zen-browser-privacy-tabs"
+   ],
+   "count": 31,
+   "items": [
+    {
+     "page": "setup__arc-browser-windows-mac",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__arc-browser-windows-mac",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__brave-browser-deepstealth",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__brave-browser-deepstealth",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__chromium-linux-ubuntu",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__chromium-linux-ubuntu",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__floorp-browser-firefox-fork",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__floorp-browser-firefox-fork",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__google-chrome-manifest-v3",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__google-chrome-manifest-v3",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__kiwi-browser-android",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Point the mobile sticky button at the store this page is about, keeping ?install=1 attribution via /download?install=1&store=...",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__kiwi-browser-android",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with 'Add to Firefox' -> https://addons.mozilla.org/firefox/addon/sweepr-deepblock/ (add a src/utm param to keep install attribution).",
+     "why": "Phone visitors here are on Android and install from Firefox Add-ons; the copy-iteration final (sticky aiTell) changes this funnel link."
+    },
+    {
+     "page": "setup__librewolf-hardened-firefox",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__librewolf-hardened-firefox",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__microsoft-edge-windows-11",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__microsoft-edge-windows-11",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__mozilla-firefox-desktop-android",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Point the mobile sticky button at the store this page is about, keeping ?install=1 attribution via /download?install=1&store=...",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__mozilla-firefox-desktop-android",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with 'Add to Firefox' -> https://addons.mozilla.org/firefox/addon/sweepr-deepblock/ (add a src/utm param to keep install attribution).",
+     "why": "Phone visitors here are on Android and install from Firefox Add-ons; the copy-iteration final (sticky aiTell) changes this funnel link."
+    },
+    {
+     "page": "setup__opera-gx-gaming-browser",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__opera-gx-gaming-browser",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__orion-browser-macos-ios",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__orion-browser-macos-ios",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__ungoogled-chromium-mv3",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Hero link from /download to /download/sweepr-deepblock-extension.zip (direct file).",
+     "why": "Label promises a file. Check whether install attribution relies on /download page view; nav.js:512-517 still counts href.startsWith(\"/download\")."
+    },
+    {
+     "page": "setup__ungoogled-chromium-mv3",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__ungoogled-chromium-mv3",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__vivaldi-power-user-browser",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__vivaldi-power-user-browser",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__waterfox-privacy-browser",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__waterfox-privacy-browser",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    },
+    {
+     "page": "setup__zen-browser-privacy-tabs",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__zen-browser-privacy-tabs",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    }
+   ]
+  },
+  {
+   "id": "TR-51",
+   "registryKind": "SEO:body copy",
+   "scope": "group:setup",
+   "protectedWinner": false,
+   "pages": [
+    "setup__arc-browser-windows-mac",
+    "setup__brave-browser-deepstealth",
+    "setup__chromium-linux-ubuntu",
+    "setup__floorp-browser-firefox-fork",
+    "setup__google-chrome-manifest-v3",
+    "setup__kiwi-browser-android",
+    "setup__librewolf-hardened-firefox",
+    "setup__microsoft-edge-windows-11",
+    "setup__mozilla-firefox-desktop-android",
+    "setup__opera-gx-gaming-browser",
+    "setup__orion-browser-macos-ios",
+    "setup__ungoogled-chromium-mv3",
+    "setup__vivaldi-power-user-browser",
+    "setup__waterfox-privacy-browser",
+    "setup__zen-browser-privacy-tabs"
+   ],
+   "count": 15,
+   "items": [
+    {
+     "page": "setup__arc-browser-windows-mac",
+     "registryId": "SEO-setup__arc-browser-windows-mac",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__brave-browser-deepstealth",
+     "registryId": "SEO-setup__brave-browser-deepstealth",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__chromium-linux-ubuntu",
+     "registryId": "SEO-setup__chromium-linux-ubuntu",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__floorp-browser-firefox-fork",
+     "registryId": "SEO-setup__floorp-browser-firefox-fork",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__google-chrome-manifest-v3",
+     "registryId": "SEO-setup__google-chrome-manifest-v3",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__kiwi-browser-android",
+     "registryId": "SEO-setup__kiwi-browser-android",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__librewolf-hardened-firefox",
+     "registryId": "SEO-setup__librewolf-hardened-firefox",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__microsoft-edge-windows-11",
+     "registryId": "SEO-setup__microsoft-edge-windows-11",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__mozilla-firefox-desktop-android",
+     "registryId": "SEO-setup__mozilla-firefox-desktop-android",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__opera-gx-gaming-browser",
+     "registryId": "SEO-setup__opera-gx-gaming-browser",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__orion-browser-macos-ios",
+     "registryId": "SEO-setup__orion-browser-macos-ios",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__ungoogled-chromium-mv3",
+     "registryId": "SEO-setup__ungoogled-chromium-mv3",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__vivaldi-power-user-browser",
+     "registryId": "SEO-setup__vivaldi-power-user-browser",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__waterfox-privacy-browser",
+     "registryId": "SEO-setup__waterfox-privacy-browser",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    },
+    {
+     "page": "setup__zen-browser-privacy-tabs",
+     "registryId": "SEO-setup__zen-browser-privacy-tabs",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    }
+   ]
+  },
+  {
+   "id": "TR-52",
+   "registryKind": "SEO:h1",
+   "scope": "group:setup",
+   "protectedWinner": false,
+   "pages": [
+    "setup",
+    "setup__orion-browser-macos-ios"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "setup",
+     "registryId": "SEO-setup",
+     "proposedChange": "H1 \"Browser & OS Setup Guides for SWEEPR Deepblock (17 Verified Guides)\" to \"Sweepr DeepBlock Setup Guides for 17 Browsers\" (keeps \"Setup Guides\" keyword).",
+     "why": "\"Verified\" is unproven; brand spelling."
+    },
+    {
+     "page": "setup__orion-browser-macos-ios",
+     "registryId": "SEO-setup__orion-browser-macos-ios",
+     "proposedChange": "H1 to \"Orion Browser Ad Blocker for macOS: Setup Guide (iOS limits explained)\"; meta description keeps \"Kagi Orion\".",
+     "why": "H1 promises iOS support that does not exist."
+    }
+   ]
+  },
+  {
+   "id": "TR-53",
+   "registryKind": "SEO:title",
+   "scope": "group:setup",
+   "protectedWinner": false,
+   "pages": [
+    "setup__arc-browser-windows-mac",
+    "setup__vivaldi-power-user-browser"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "setup__arc-browser-windows-mac",
+     "registryId": "SEO-setup__arc-browser-windows-mac",
+     "proposedChange": "Post-22-Dec body and hero swap to a migration page; slug kept, title/h1 reviewed by tribunal.",
+     "why": "Install-on-Arc content expires."
+    },
+    {
+     "page": "setup__vivaldi-power-user-browser",
+     "registryId": "SEO-setup__vivaldi-power-user-browser",
+     "proposedChange": "If unverified, change title/H1/meta from \"Disable Partner Ads\" to \"Fix YouTube Detection\".",
+     "why": "Unsourced competitor claim in the ranking keywords."
+    }
+   ]
+  },
+  {
+   "id": "TR-54",
+   "registryKind": "CL-2026-12-04",
+   "scope": "group:solutions",
+   "protectedWinner": false,
+   "pages": [
+    "solutions__crunchyroll-anime-streams-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__crunchyroll-anime-streams-block-video-ads",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static 'Last verified 4 Dec 2026 (v1.4.1 release tests)' card to say the release tests were not run on crunchyroll.com",
+     "why": "The card implies a Crunchyroll-specific check that the page does not evidence"
+    }
+   ]
+  },
+  {
+   "id": "TR-55",
+   "registryKind": "CL-notes-SOT",
+   "scope": "group:solutions",
+   "protectedWinner": false,
+   "pages": [
+    "solutions__roblox-web-community-filter-ai-slop-and-scams"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Confirm whether 'fake-shop warnings' and 'AI-slop/scam search filtering' ship in v1.4.1; this page says they do not.",
+     "why": "Canonical fact conflict."
+    }
+   ]
+  },
+  {
+   "id": "TR-56",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "group:solutions",
+   "protectedWinner": false,
+   "pages": [
+    "solutions__anilist-myanimelist-tracker-block-video-ads",
+    "solutions__anime-streaming-portals-stop-malvertising-popunders",
+    "solutions__automotive-car-classifieds-block-video-ads",
+    "solutions__bilibili-anime-video-block-video-ads",
+    "solutions__bing-copilot-search-reduce-browser-ram-usage",
+    "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+    "solutions__crunchyroll-anime-streams-block-video-ads",
+    "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+    "solutions__dailymotion-vimeo-embeds-block-video-ads",
+    "solutions__dex-token-screeners-block-video-ads",
+    "solutions__espn-sports-streaming-block-video-ads",
+    "solutions__f1-motorsport-news-block-video-ads",
+    "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+    "solutions__github-copilot-dev-portals-block-video-ads",
+    "solutions__imdb-movie-database-block-video-ads",
+    "solutions__linkedin-feed-ads-block-video-ads"
+   ],
+   "count": 16,
+   "items": [
+    {
+     "page": "solutions__anilist-myanimelist-tracker-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__automotive-car-classifieds-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__bilibili-anime-video-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__crunchyroll-anime-streams-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__dailymotion-vimeo-embeds-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__dex-token-screeners-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__espn-sports-streaming-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__f1-motorsport-news-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__github-copilot-dev-portals-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__imdb-movie-database-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    },
+    {
+     "page": "solutions__linkedin-feed-ads-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    }
+   ]
+  },
+  {
+   "id": "TR-57",
+   "registryKind": "SEO:h1",
+   "scope": "group:solutions",
+   "protectedWinner": false,
+   "pages": [
+    "solutions",
+    "solutions__automotive-car-classifieds-block-video-ads",
+    "solutions__smart-tv-web-browsers-block-video-ads"
+   ],
+   "count": 3,
+   "items": [
+    {
+     "page": "solutions",
+     "registryId": "SEO-solutions",
+     "proposedChange": "h1 and meta: '38' -> '40' (or remove number); h1 draft 'Ad-block guides for 40 sites and streaming platforms'",
+     "why": "Current count is false; keep 'Ad-Block' keyword, slug, CollectionPage schema"
+    },
+    {
+     "page": "solutions__automotive-car-classifieds-block-video-ads",
+     "registryId": "SEO-solutions__automotive-car-classifieds-block-video-ads",
+     "proposedChange": "h1 'Header-Bidding Lag' -> 'slow ad auctions'",
+     "why": "Plain language; keeps 'Car Classifieds' keyword"
+    },
+    {
+     "page": "solutions__smart-tv-web-browsers-block-video-ads",
+     "registryId": "SEO-solutions__smart-tv-web-browsers-block-video-ads",
+     "proposedChange": "Make the h1 answer the slug query, e.g. 'Can You Block Ads on a Smart TV Browser?'",
+     "why": "Searchers arrive with a smart-TV question; the current h1 is about HTPCs."
+    }
+   ]
+  },
+  {
+   "id": "TR-58",
+   "registryKind": "SEO:meta description",
+   "scope": "group:solutions",
+   "protectedWinner": false,
+   "pages": [
+    "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+    "solutions__mangadex-web-reader-block-video-ads",
+    "solutions__roblox-web-community-filter-ai-slop-and-scams",
+    "solutions__soundcloud-audio-player-block-video-ads"
+   ],
+   "count": 4,
+   "items": [
+    {
+     "page": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+     "registryId": "SEO-solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+     "proposedChange": "Meta description: remove 'Playwire'",
+     "why": "Claims a network with no blocking rule"
+    },
+    {
+     "page": "solutions__mangadex-web-reader-block-video-ads",
+     "registryId": "SEO-solutions__mangadex-web-reader-block-video-ads",
+     "proposedChange": "Slug and meta promise video-ad blocking on a site the page says has no ads; propose a slug about copy sites and pop-ups after the prune gate.",
+     "why": "Slug, h2 and content disagree."
+    },
+    {
+     "page": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+     "registryId": "SEO-solutions__roblox-web-community-filter-ai-slop-and-scams",
+     "proposedChange": "Either add genuine scam/fake-shop content matching the slug, or 301 to a pop-under/ads slug after the prune gate; update meta description to match.",
+     "why": "Slug and body contradict each other."
+    },
+    {
+     "page": "solutions__soundcloud-audio-player-block-video-ads",
+     "registryId": "SEO-solutions__soundcloud-audio-player-block-video-ads",
+     "proposedChange": "Slug says 'block-video-ads' for an audio player page; leave slug, but align meta description to say outside ad servers only.",
+     "why": "Meta description promises more than the product does."
+    }
+   ]
+  },
+  {
+   "id": "TR-59",
+   "registryKind": "SEO:schema",
+   "scope": "group:solutions",
+   "protectedWinner": false,
+   "pages": [
+    "solutions__lyrics-and-chords-tabs-block-video-ads",
+    "solutions__manga-comic-readers-block-video-ads",
+    "solutions__mangadex-web-reader-block-video-ads",
+    "solutions__nexus-mods-community-stop-malvertising-popunders",
+    "solutions__online-chess-gaming-block-video-ads",
+    "solutions__quora-digest-answers-stop-malvertising-popunders",
+    "solutions__roblox-web-community-filter-ai-slop-and-scams",
+    "solutions__rumble-video-streams-block-video-ads",
+    "solutions__smart-tv-web-browsers-block-video-ads",
+    "solutions__soundcloud-audio-player-block-video-ads",
+    "solutions__student-study-hubs-block-video-ads",
+    "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+    "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+    "solutions__threads-web-feed-stop-malvertising-popunders",
+    "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+    "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+    "solutions__tumblr-blog-feeds-block-video-ads",
+    "solutions__uk-news-websites-auto-reject-cookie-popups",
+    "solutions__webtoon-manhwa-readers-block-video-ads",
+    "solutions__x-twitter-feed-ads-block-video-ads"
+   ],
+   "count": 20,
+   "items": [
+    {
+     "page": "solutions__lyrics-and-chords-tabs-block-video-ads",
+     "registryId": "SEO-solutions__lyrics-and-chords-tabs-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__manga-comic-readers-block-video-ads",
+     "registryId": "SEO-solutions__manga-comic-readers-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__mangadex-web-reader-block-video-ads",
+     "registryId": "SEO-solutions__mangadex-web-reader-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__nexus-mods-community-stop-malvertising-popunders",
+     "registryId": "SEO-solutions__nexus-mods-community-stop-malvertising-popunders",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__online-chess-gaming-block-video-ads",
+     "registryId": "SEO-solutions__online-chess-gaming-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__quora-digest-answers-stop-malvertising-popunders",
+     "registryId": "SEO-solutions__quora-digest-answers-stop-malvertising-popunders",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+     "registryId": "SEO-solutions__roblox-web-community-filter-ai-slop-and-scams",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__rumble-video-streams-block-video-ads",
+     "registryId": "SEO-solutions__rumble-video-streams-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__smart-tv-web-browsers-block-video-ads",
+     "registryId": "SEO-solutions__smart-tv-web-browsers-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__soundcloud-audio-player-block-video-ads",
+     "registryId": "SEO-solutions__soundcloud-audio-player-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__student-study-hubs-block-video-ads",
+     "registryId": "SEO-solutions__student-study-hubs-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+     "registryId": "SEO-solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+     "registryId": "SEO-solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__threads-web-feed-stop-malvertising-popunders",
+     "registryId": "SEO-solutions__threads-web-feed-stop-malvertising-popunders",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+     "registryId": "SEO-solutions__tiktok-web-reels-reduce-browser-ram-usage",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+     "registryId": "SEO-solutions__tradingview-charts-web-reduce-browser-ram-usage",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__tumblr-blog-feeds-block-video-ads",
+     "registryId": "SEO-solutions__tumblr-blog-feeds-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__uk-news-websites-auto-reject-cookie-popups",
+     "registryId": "SEO-solutions__uk-news-websites-auto-reject-cookie-popups",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__webtoon-manhwa-readers-block-video-ads",
+     "registryId": "SEO-solutions__webtoon-manhwa-readers-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    },
+    {
+     "page": "solutions__x-twitter-feed-ads-block-video-ads",
+     "registryId": "SEO-solutions__x-twitter-feed-ads-block-video-ads",
+     "proposedChange": "Change SoftwareApplication.url in JSON-LD to the homepage and add a description to the \u00a31.99 Offer.",
+     "why": "Fixes entity conflation across 98 pages and makes the price in rich results honest. Schema types unchanged."
+    }
+   ]
+  },
+  {
+   "id": "TR-60",
+   "registryKind": "SEO:slug/URL",
+   "scope": "group:solutions",
+   "protectedWinner": false,
+   "pages": [
+    "solutions__manga-comic-readers-block-video-ads",
+    "solutions__nexus-mods-community-stop-malvertising-popunders",
+    "solutions__threads-web-feed-stop-malvertising-popunders",
+    "solutions__x-twitter-feed-ads-block-video-ads"
+   ],
+   "count": 4,
+   "items": [
+    {
+     "page": "solutions__manga-comic-readers-block-video-ads",
+     "registryId": "SEO-solutions__manga-comic-readers-block-video-ads",
+     "proposedChange": "Slug says 'block-video-ads' but the page is about pop-unders; consider a 301 to a '-stop-popunders' slug after the prune gate.",
+     "why": "Information scent: the slug promises video ads that the page never covers. Defender should weigh the existing ranking for the current slug."
+    },
+    {
+     "page": "solutions__nexus-mods-community-stop-malvertising-popunders",
+     "registryId": "SEO-solutions__nexus-mods-community-stop-malvertising-popunders",
+     "proposedChange": "Slug promises pop-unders; page is about sticky ads and tab RAM. Either add real pop-under content or 301 to an ads/RAM slug after the prune gate.",
+     "why": "Information scent; current title/h1 already say 'Sticky Video & Banner Ads'."
+    },
+    {
+     "page": "solutions__threads-web-feed-stop-malvertising-popunders",
+     "registryId": "SEO-solutions__threads-web-feed-stop-malvertising-popunders",
+     "proposedChange": "Align slug with tracker content after the prune gate (301).",
+     "why": "Slug promises pop-unders; title/h1 are about trackers and RAM."
+    },
+    {
+     "page": "solutions__x-twitter-feed-ads-block-video-ads",
+     "registryId": "SEO-solutions__x-twitter-feed-ads-block-video-ads",
+     "proposedChange": "Slug promises video ads; align after the prune gate (301) or add tested video-ad content.",
+     "why": "Information scent; title/h1 already say trackers."
+    }
+   ]
+  },
+  {
+   "id": "TR-61",
+   "registryKind": "SEO:title",
+   "scope": "group:solutions",
+   "protectedWinner": false,
+   "pages": [
+    "solutions__quora-digest-answers-stop-malvertising-popunders"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__quora-digest-answers-stop-malvertising-popunders",
+     "registryId": "SEO-solutions__quora-digest-answers-stop-malvertising-popunders",
+     "proposedChange": "Slug promises malvertising/pop-unders; title/h1 already say 'Ad & Tracker Blocker'. Align slug after the prune gate (301).",
+     "why": "Information scent."
+    }
+   ]
+  },
+  {
+   "id": "TR-62",
+   "registryKind": "CL-2026-12-04",
+   "scope": "group:videos",
+   "protectedWinner": false,
+   "pages": [
+    "videos__test-lab-8-of-8-walkthrough"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "videos__test-lab-8-of-8-walkthrough",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Swap button styles so 'Run 8/8 Live Test Lab' is btn-go and 'Start 7-Day Free Trial' is secondary on this page only. Hrefs unchanged.",
+     "why": "'Start 7-Day Free Trial' CTA was introduced in that session; changing its prominence touches it."
+    }
+   ]
+  },
+  {
+   "id": "TR-63",
+   "registryKind": "CL-P0-3",
+   "scope": "group:videos",
+   "protectedWinner": false,
+   "pages": [
+    "videos",
+    "videos__block-youtube-ads-chrome-mv3"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "videos",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Gate rule: /videos stays out of the sitemap until at least one watch page has a real media file.",
+     "why": "Prevents shipping fake VideoObjects on gate day."
+    },
+    {
+     "page": "videos__block-youtube-ads-chrome-mv3",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Add a gate check that /videos/* contentUrl returns video/* before these URLs enter the sitemap.",
+     "why": "Stops fake VideoObjects being submitted on gate day."
+    }
+   ]
+  },
+  {
+   "id": "TR-64",
+   "registryKind": "CL-P2",
+   "scope": "group:videos",
+   "protectedWinner": false,
+   "pages": [
+    "videos",
+    "videos__auto-reject-cookie-banners",
+    "videos__block-youtube-ads-chrome-mv3",
+    "videos__tab-ram-tamer-demo",
+    "videos__test-lab-8-of-8-walkthrough",
+    "videos__total-adblock-cancel-comparison"
+   ],
+   "count": 7,
+   "items": [
+    {
+     "page": "videos",
+     "registryId": "CL-P2",
+     "proposedChange": "Remove hub VideoObject; replace later with CollectionPage + ItemList. Meta description and H1 to 'Demos (Coming Soon)' wording until recorded.",
+     "why": "Schema and meta claim videos that do not exist."
+    },
+    {
+     "page": "videos__auto-reject-cookie-banners",
+     "registryId": "CL-P2",
+     "proposedChange": "Remove VideoObject (line 52) until a real file exists; meta description to 'Script and screenshots' wording.",
+     "why": "Schema and meta describe a video that is not on the page."
+    },
+    {
+     "page": "videos__block-youtube-ads-chrome-mv3",
+     "registryId": "CL-P2",
+     "proposedChange": "Remove VideoObject from line 52 until a real media file exists; later re-add with real contentUrl/embedUrl/uploadDate/duration.",
+     "why": "Current schema describes a non-existent video; CL-P2 staged these pages including their schema."
+    },
+    {
+     "page": "videos__block-youtube-ads-chrome-mv3",
+     "registryId": "CL-P2",
+     "proposedChange": "Title '(Demo)' and meta 'Watch how...' changed to 'Script and screenshots' wording until recorded.",
+     "why": "Information scent: the page does not contain a demo."
+    },
+    {
+     "page": "videos__tab-ram-tamer-demo",
+     "registryId": "CL-P2",
+     "proposedChange": "Remove VideoObject; title/H1 'Total Tab & RAM Tamer...' -> 'Tab & RAM Tamer: Idle Tabs Sleep After 10 Minutes'.",
+     "why": "Missing video; 'Total' collides with competitor brand and with the canonical feature name."
+    },
+    {
+     "page": "videos__test-lab-8-of-8-walkthrough",
+     "registryId": "CL-P2",
+     "proposedChange": "Remove VideoObject; meta to AT10.",
+     "why": "Schema describes a missing video; meta lists tests that do not exist."
+    },
+    {
+     "page": "videos__total-adblock-cancel-comparison",
+     "registryId": "CL-P2",
+     "proposedChange": "Remove VideoObject; H1 to AT11; meta to 'Script and screenshots' wording.",
+     "why": "Page does not contain a video; H1 'Keep Pricing Flat' is unclear."
+    }
+   ]
+  },
+  {
+   "id": "TR-65",
+   "registryKind": "CL-notes-SOT",
+   "scope": "group:videos",
+   "protectedWinner": false,
+   "pages": [
+    "videos__auto-reject-cookie-banners",
+    "videos__tab-ram-tamer-demo"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "videos__auto-reject-cookie-banners",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Add trial/Pro line to the page; confirm whether cookie auto-reject and scroll unlock are Pro-gated from day 8.",
+     "why": "Touches canonical pricing/trial facts."
+    },
+    {
+     "page": "videos__tab-ram-tamer-demo",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Rename feature to 'Tab & RAM Tamer' across site and JSON-LD featureList (index.html:42, vs/total-adblock.html:52).",
+     "why": "Canonical facts list 'Tab & RAM Tamer'; site uses 'Total Tab & RAM Tamer'."
+    }
+   ]
+  },
+  {
+   "id": "TR-66",
+   "registryKind": "SEO:body copy",
+   "scope": "group:videos",
+   "protectedWinner": false,
+   "pages": [
+    "videos__total-adblock-cancel-comparison"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "videos__total-adblock-cancel-comparison",
+     "registryId": "SEO-vs__total-adblock",
+     "proposedChange": "Align the Total Adblock year-2 price and currency across /vs/total-adblock:179, :208 and this page to one dated, sourced figure.",
+     "why": "Cross-page contradiction (\u00a3 vs $) on a comparative claim. Also touches CL-P1-4 (rewritten /vs/total-adblock copy)."
+    }
+   ]
+  },
+  {
+   "id": "TR-67",
+   "registryKind": "CL-2026-12-04",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs__total-adblock"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "vs__total-adblock",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Remove #glueStatusCard on this page (or merge with the Updated badge)",
+     "why": "Two date stamps in one screen."
+    }
+   ]
+  },
+  {
+   "id": "TR-68",
+   "registryKind": "CL-P1-3",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs",
+    "vs__adblock-plus",
+    "vs__adguard-extension",
+    "vs__brave-shields",
+    "vs__ghostery-privacy-ad-blocker",
+    "vs__pie-adblock",
+    "vs__total-adblock",
+    "vs__ublock-origin-lite",
+    "vs__windscribe-robert-adblock"
+   ],
+   "count": 18,
+   "items": [
+    {
+     "page": "vs",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Fix demo images/copy",
+     "why": "Logged demo."
+    },
+    {
+     "page": "vs",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/index.html:317); Next Steps card 1 retitled per aiTells final vs-AT15 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/index.html:352), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    },
+    {
+     "page": "vs__adblock-plus",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Move #interactiveDemo above the explainers and swap step 3/5/6 images and copy; keep demo_step_completed event name and payload",
+     "why": "The 6-step demo is a logged CRM change; position and images change, tracking does not."
+    },
+    {
+     "page": "vs__adblock-plus",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/adblock-plus.html:331); Next Steps card 1 retitled per aiTells final vs__adblock-plus-AT15 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/adblock-plus.html:366), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    },
+    {
+     "page": "vs__adguard-extension",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Move #interactiveDemo above the explainers and swap step 3/5/6 images and copy; keep demo_step_completed event name and payload",
+     "why": "The 6-step demo is a logged CRM change; position and images change, tracking does not."
+    },
+    {
+     "page": "vs__adguard-extension",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/adguard-extension.html:321); Next Steps card 1 retitled per aiTells final vs__adguard-extension-AT14 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/adguard-extension.html:356), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    },
+    {
+     "page": "vs__brave-shields",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Move #interactiveDemo above the explainers and swap step 3/5/6 images and copy; keep demo_step_completed event name and payload",
+     "why": "The 6-step demo is a logged CRM change; position and images change, tracking does not."
+    },
+    {
+     "page": "vs__brave-shields",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/brave-shields.html:316); Next Steps card 1 retitled per aiTells final vs__brave-shields-AT14 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/brave-shields.html:351), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    },
+    {
+     "page": "vs__ghostery-privacy-ad-blocker",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Move #interactiveDemo above the explainers and swap step 3/5/6 images and copy; keep demo_step_completed event name and payload",
+     "why": "The 6-step demo is a logged CRM change; position and images change, tracking does not."
+    },
+    {
+     "page": "vs__ghostery-privacy-ad-blocker",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/ghostery-privacy-ad-blocker.html:316); Next Steps card 1 retitled per aiTells final vs__ghostery-privacy-ad-blocker-AT13 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/ghostery-privacy-ad-blocker.html:351), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    },
+    {
+     "page": "vs__pie-adblock",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Move #interactiveDemo above the explainers and swap step 3/5/6 images and copy; keep demo_step_completed event name and payload",
+     "why": "The 6-step demo is a logged CRM change; position and images change, tracking does not."
+    },
+    {
+     "page": "vs__pie-adblock",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/pie-adblock.html:317); Next Steps card 1 retitled per aiTells final vs__pie-adblock-AT15 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/pie-adblock.html:352), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    },
+    {
+     "page": "vs__total-adblock",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Fix demo images/copy; keep demo_step_completed",
+     "why": "Demo is a logged change."
+    },
+    {
+     "page": "vs__total-adblock",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/total-adblock.html:272); Next Steps card 1 retitled per aiTells final vs__total-adblock-AT16 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/total-adblock.html:325), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    },
+    {
+     "page": "vs__ublock-origin-lite",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Fix demo images/copy",
+     "why": "Logged demo."
+    },
+    {
+     "page": "vs__ublock-origin-lite",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/ublock-origin-lite.html:269); Next Steps card 1 retitled per aiTells final vs__ublock-origin-lite-AT12 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/ublock-origin-lite.html:310), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    },
+    {
+     "page": "vs__windscribe-robert-adblock",
+     "registryId": "CL-P1-3",
+     "proposedChange": "Move #interactiveDemo above the explainers and swap step 3/5/6 images and copy; keep demo_step_completed event name and payload",
+     "why": "The 6-step demo is a logged CRM change; position and images change, tracking does not."
+    },
+    {
+     "page": "vs__windscribe-robert-adblock",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/windscribe-robert-adblock.html:309); Next Steps card 1 retitled per aiTells final vs__windscribe-robert-adblock-AT14 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/windscribe-robert-adblock.html:344), href unchanged.",
+     "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass."
+    }
+   ]
+  },
+  {
+   "id": "TR-69",
+   "registryKind": "CL-P1-4",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs__total-adblock",
+    "vs__ublock-origin-lite"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "vs__total-adblock",
+     "registryId": "CL-P1-4",
+     "proposedChange": "Rewrite hero lede and table cells (already rewritten once to FKGL 8.5 / I voice)",
+     "why": "Sourcing fix, not a voice change; keep FKGL and first person."
+    },
+    {
+     "page": "vs__ublock-origin-lite",
+     "registryId": "CL-P1-4",
+     "proposedChange": "Small copy edits to an already rewritten page",
+     "why": "Keep FKGL and I voice."
+    }
+   ]
+  },
+  {
+   "id": "TR-70",
+   "registryKind": "CL-P1-6",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs__adblock-plus",
+    "vs__adguard-extension",
+    "vs__brave-shields",
+    "vs__ghostery-privacy-ad-blocker",
+    "vs__pie-adblock",
+    "vs__windscribe-robert-adblock"
+   ],
+   "count": 6,
+   "items": [
+    {
+     "page": "vs__adblock-plus",
+     "registryId": "CL-P1-6",
+     "proposedChange": "Replace hashed-pool og:image with a real per-page image at /og/vs-adblock-plus.png",
+     "why": "Changelog says unique og:image shipped; in practice it is a hashed store asset."
+    },
+    {
+     "page": "vs__adguard-extension",
+     "registryId": "CL-P1-6",
+     "proposedChange": "Replace hashed-pool og:image with a real per-page image at /og/vs-adguard-extension.png",
+     "why": "Changelog says unique og:image shipped; in practice it is a hashed store asset."
+    },
+    {
+     "page": "vs__brave-shields",
+     "registryId": "CL-P1-6",
+     "proposedChange": "Replace hashed-pool og:image with a real per-page image at /og/vs-brave-shields.png",
+     "why": "Changelog says unique og:image shipped; in practice it is a hashed store asset."
+    },
+    {
+     "page": "vs__ghostery-privacy-ad-blocker",
+     "registryId": "CL-P1-6",
+     "proposedChange": "Replace hashed-pool og:image with a real per-page image at /og/vs-ghostery-privacy-ad-blocker.png",
+     "why": "Changelog says unique og:image shipped; in practice it is a hashed store asset."
+    },
+    {
+     "page": "vs__pie-adblock",
+     "registryId": "CL-P1-6",
+     "proposedChange": "Replace hashed-pool og:image with a real per-page image at /og/vs-pie-adblock.png",
+     "why": "Changelog says unique og:image shipped; in practice it is a hashed store asset."
+    },
+    {
+     "page": "vs__windscribe-robert-adblock",
+     "registryId": "CL-P1-6",
+     "proposedChange": "Replace hashed-pool og:image with a real per-page image at /og/vs-windscribe-robert-adblock.png",
+     "why": "Changelog says unique og:image shipped; in practice it is a hashed store asset."
+    }
+   ]
+  },
+  {
+   "id": "TR-71",
+   "registryKind": "CL-notes-SOT",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs",
+    "vs__brave-shields",
+    "vs__ghostery-privacy-ad-blocker",
+    "vs__pie-adblock",
+    "vs__windscribe-robert-adblock"
+   ],
+   "count": 5,
+   "items": [
+    {
+     "page": "vs",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Remove Safari from live-browser lists",
+     "why": "Contradicts canonical fact."
+    },
+    {
+     "page": "vs__brave-shields",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Align browser list with canonical facts (Safari = in review)",
+     "why": "Page contradicts the single source of truth."
+    },
+    {
+     "page": "vs__ghostery-privacy-ad-blocker",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Align browser list with canonical facts (Safari = in review)",
+     "why": "Page contradicts the single source of truth."
+    },
+    {
+     "page": "vs__pie-adblock",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Align browser list with canonical facts (Safari = in review)",
+     "why": "Page contradicts the single source of truth."
+    },
+    {
+     "page": "vs__windscribe-robert-adblock",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Align browser list with canonical facts (Safari = in review)",
+     "why": "Page contradicts the single source of truth."
+    }
+   ]
+  },
+  {
+   "id": "TR-72",
+   "registryKind": "CRM-event-demo_step_completed",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs",
+    "vs__adblock-plus",
+    "vs__adguard-extension",
+    "vs__brave-shields",
+    "vs__ghostery-privacy-ad-blocker",
+    "vs__pie-adblock",
+    "vs__total-adblock",
+    "vs__ublock-origin-lite",
+    "vs__windscribe-robert-adblock"
+   ],
+   "count": 9,
+   "items": [
+    {
+     "page": "vs",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    },
+    {
+     "page": "vs__adblock-plus",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    },
+    {
+     "page": "vs__adguard-extension",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    },
+    {
+     "page": "vs__brave-shields",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    },
+    {
+     "page": "vs__ghostery-privacy-ad-blocker",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    },
+    {
+     "page": "vs__pie-adblock",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    },
+    {
+     "page": "vs__total-adblock",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    },
+    {
+     "page": "vs__ublock-origin-lite",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    },
+    {
+     "page": "vs__windscribe-robert-adblock",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+     "why": "Dashboards keyed on step 4-6 will shift by one."
+    }
+   ]
+  },
+  {
+   "id": "TR-73",
+   "registryKind": "CRM-event-retargeting_audience_hit",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs__adblock-plus",
+    "vs__adguard-extension",
+    "vs__brave-shields",
+    "vs__ghostery-privacy-ad-blocker",
+    "vs__pie-adblock",
+    "vs__total-adblock",
+    "vs__windscribe-robert-adblock"
+   ],
+   "count": 7,
+   "items": [
+    {
+     "page": "vs__adblock-plus",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop firing on /vs/* (or disclose it)",
+     "why": "Fires on this page while the page promises no browsing history is logged."
+    },
+    {
+     "page": "vs__adguard-extension",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop firing on /vs/* (or disclose it)",
+     "why": "Fires on this page while the page promises no browsing history is logged."
+    },
+    {
+     "page": "vs__brave-shields",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop firing on /vs/* (or disclose it)",
+     "why": "Fires on this page while the page promises no browsing history is logged."
+    },
+    {
+     "page": "vs__ghostery-privacy-ad-blocker",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop firing on /vs/* (or disclose it)",
+     "why": "Fires on this page while the page promises no browsing history is logged."
+    },
+    {
+     "page": "vs__pie-adblock",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop firing on /vs/* (or disclose it)",
+     "why": "Fires on this page while the page promises no browsing history is logged."
+    },
+    {
+     "page": "vs__total-adblock",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop firing on /vs/*",
+     "why": "Contradicts the privacy pitch."
+    },
+    {
+     "page": "vs__windscribe-robert-adblock",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop firing on /vs/* (or disclose it)",
+     "why": "Fires on this page while the page promises no browsing history is logged."
+    }
+   ]
+  },
+  {
+   "id": "TR-74",
+   "registryKind": "CRM-install-param",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs__adblock-plus",
+    "vs__adguard-extension",
+    "vs__brave-shields",
+    "vs__ghostery-privacy-ad-blocker",
+    "vs__pie-adblock",
+    "vs__total-adblock",
+    "vs__ublock-origin-lite",
+    "vs__windscribe-robert-adblock"
+   ],
+   "count": 8,
+   "items": [
+    {
+     "page": "vs__adblock-plus",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New primary hero install button linking to /download?install=1 (replaces the current hero primary).",
+     "why": "Adds an install-CTA link target carrying the registered ?install= funnel parameter; keep the parameter name."
+    },
+    {
+     "page": "vs__adguard-extension",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New primary hero install button linking to /download?install=1 (replaces the current hero primary).",
+     "why": "Adds an install-CTA link target carrying the registered ?install= funnel parameter; keep the parameter name."
+    },
+    {
+     "page": "vs__brave-shields",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New primary hero install button linking to /download?install=1 (replaces the current hero primary).",
+     "why": "Adds an install-CTA link target carrying the registered ?install= funnel parameter; keep the parameter name."
+    },
+    {
+     "page": "vs__ghostery-privacy-ad-blocker",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New primary hero install button linking to /download?install=1 (replaces the current hero primary).",
+     "why": "Adds an install-CTA link target carrying the registered ?install= funnel parameter; keep the parameter name."
+    },
+    {
+     "page": "vs__pie-adblock",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New primary hero install button linking to /download?install=1 (replaces the current hero primary).",
+     "why": "Adds an install-CTA link target carrying the registered ?install= funnel parameter; keep the parameter name."
+    },
+    {
+     "page": "vs__total-adblock",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New primary hero install button linking to /download?install=1 (replaces the current hero primary).",
+     "why": "Adds an install-CTA link target carrying the registered ?install= funnel parameter; keep the parameter name."
+    },
+    {
+     "page": "vs__ublock-origin-lite",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New hero install button linking to /download?install=1.",
+     "why": "New install-CTA link target with the registered ?install= parameter."
+    },
+    {
+     "page": "vs__windscribe-robert-adblock",
+     "registryId": "CRM-install-param",
+     "proposedChange": "New primary hero install button linking to /download?install=1 (replaces the current hero primary).",
+     "why": "Adds an install-CTA link target carrying the registered ?install= funnel parameter; keep the parameter name."
+    }
+   ]
+  },
+  {
+   "id": "TR-75",
+   "registryKind": "SEO:meta description",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs__adblock-plus",
+    "vs__pie-adblock",
+    "vs__windscribe-robert-adblock"
+   ],
+   "count": 3,
+   "items": [
+    {
+     "page": "vs__adblock-plus",
+     "registryId": "SEO-vs__adblock-plus",
+     "proposedChange": "Meta description mentions \"RAM\" with no RAM data on page; change to drop RAM until harness data exists",
+     "why": "Meta promises a comparison the page does not contain."
+    },
+    {
+     "page": "vs__pie-adblock",
+     "registryId": "SEO-vs__pie-adblock",
+     "proposedChange": "Meta description: replace \"Honey-founder background\" with \"how it makes money\"",
+     "why": "Removes unsourced personal framing from the SERP snippet."
+    },
+    {
+     "page": "vs__windscribe-robert-adblock",
+     "registryId": "SEO-vs__windscribe-robert-adblock",
+     "proposedChange": "Remove em-dash from meta description (wording otherwise unchanged)",
+     "why": "House style; zero keyword impact."
+    }
+   ]
+  },
+  {
+   "id": "TR-76",
+   "registryKind": "SEO:title",
+   "scope": "group:vs",
+   "protectedWinner": false,
+   "pages": [
+    "vs__total-adblock",
+    "vs__ublock-origin-lite"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "vs__total-adblock",
+     "registryId": "SEO-vs__total-adblock",
+     "proposedChange": "H1 \"Pricing & Speed\" -> \"Renewal Price and How to Cancel\"; title drop \"[Just Updated]\"",
+     "why": "No speed data on page; bracket bait erodes trust."
+    },
+    {
+     "page": "vs__ublock-origin-lite",
+     "registryId": "SEO-vs__ublock-origin-lite",
+     "proposedChange": "Drop \"Honest MV3 Test [Just Updated]\" from title unless the test is published",
+     "why": "Title promises an artifact that does not exist."
+    }
+   ]
+  },
+  {
+   "id": "TR-77",
+   "registryKind": "CL-P1-3",
+   "scope": "home",
+   "protectedWinner": false,
+   "pages": [
+    "home"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "home",
+     "registryId": "CL-P1-3",
+     "proposedChange": "6-step homepage demo becomes 5 steps (delete step 4, website/index.html:340 and :403).",
+     "why": "Step 4 sells unimplemented AI-slop filtering."
+    }
+   ]
+  },
+  {
+   "id": "TR-78",
+   "registryKind": "CRM-event-demo_step_completed",
+   "scope": "home",
+   "protectedWinner": false,
+   "pages": [
+    "home"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "home",
+     "registryId": "CRM-event-demo_step_completed",
+     "proposedChange": "Swap demo images per step; keep the event name and step_index/step_title params, but step_title strings will change",
+     "why": "Event params feed demo funnel reports."
+    }
+   ]
+  },
+  {
+   "id": "TR-79",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "home",
+   "protectedWinner": false,
+   "pages": [
+    "home"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "home",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Reword 'Zero browsing data collected' and document GA4 proxy, or remove GA4 from the homepage",
+     "why": "Changelog P0-5 requires GA4 stay gated behind BOT_UA_RE; removal touches the transport."
+    }
+   ]
+  },
+  {
+   "id": "TR-80",
+   "registryKind": "CRM-install-param",
+   "scope": "home",
+   "protectedWinner": false,
+   "pages": [
+    "home"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "home",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On iOS replace the /download?platform=ios hero href with an 'Email me the link' action",
+     "why": "CRM-install-param says keep /download?install= names; this removes one entry path for iOS only."
+    }
+   ]
+  },
+  {
+   "id": "TR-81",
+   "registryKind": "SEO:title",
+   "scope": "home",
+   "protectedWinner": false,
+   "pages": [
+    "home"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "home",
+     "registryId": "SEO-home",
+     "proposedChange": "Keep h1 and title unchanged; only subhead and body copy change. Logged because the subhead is the canonical SVO sentence from notes.md",
+     "why": "CL-notes-SOT defines the unified SVO sentence; adding numbers to it changes a canonical fact string."
+    }
+   ]
+  },
+  {
+   "id": "TR-82",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "ios-app",
+   "protectedWinner": false,
+   "pages": [
+    "ios-app"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ios-app",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Remove the direct googletagmanager gtag on /ios-app and use the first-party nav.js path",
+     "why": "The registry rule keeps GA4 on the first-party transport; this page bypasses it"
+    }
+   ]
+  },
+  {
+   "id": "TR-83",
+   "registryKind": "CRM-forms",
+   "scope": "login",
+   "protectedWinner": false,
+   "pages": [
+    "login"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "login",
+     "registryId": "CRM-forms",
+     "proposedChange": "Add autocomplete attributes; change 'have a code' behaviour; generic no-account response",
+     "why": "Portal login OTP fields are protected."
+    }
+   ]
+  },
+  {
+   "id": "TR-84",
+   "registryKind": "CL-notes-SOT",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Ticker must show 36,019 not 38,231+",
+     "why": "Canonical rule count."
+    }
+   ]
+  },
+  {
+   "id": "TR-85",
+   "registryKind": "CRM-ab-paywall",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CRM-ab-paywall",
+     "proposedChange": "Replace data-ab-paywall-headline/subheadline copy with AT1/AT2 for all variants",
+     "why": "A/B bandit owns these slots."
+    }
+   ]
+  },
+  {
+   "id": "TR-86",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "order.html:1528-1530: apply the \u00a31.99 intro by default when /order?plan=monthly is opened by a first-time buyer; delete the plan-switch modal.",
+     "why": "Changes what the ?plan=monthly funnel URL charges and shows."
+    }
+   ]
+  },
+  {
+   "id": "TR-87",
+   "registryKind": "CRM-event-add_payment_info",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CRM-event-add_payment_info",
+     "proposedChange": "Fire on Pay click instead of email blur",
+     "why": "Event timing changes."
+    }
+   ]
+  },
+  {
+   "id": "TR-88",
+   "registryKind": "CRM-event-order_plan_switched",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CRM-event-order_plan_switched",
+     "proposedChange": "Plan switching via modal removed; event still fires from tabs",
+     "why": "Event volume changes."
+    }
+   ]
+  },
+  {
+   "id": "TR-89",
+   "registryKind": "CRM-event-retargeting_audience_hit",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop firing on /order",
+     "why": "Analytics event."
+    }
+   ]
+  },
+  {
+   "id": "TR-90",
+   "registryKind": "CRM-forms",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CRM-forms",
+     "proposedChange": "Remove the two consent checkboxes; replace with consent sentence; stop /api/lead on blur",
+     "why": "Order form fields are protected."
+    }
+   ]
+  },
+  {
+   "id": "TR-91",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Remove GA4 /metrics script from /order",
+     "why": "Analytics transport."
+    }
+   ]
+  },
+  {
+   "id": "TR-92",
+   "registryKind": "CRM-stripe-coupon",
+   "scope": "order",
+   "protectedWinner": false,
+   "pages": [
+    "order"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "order",
+     "registryId": "CRM-stripe-coupon",
+     "proposedChange": "Apply intro coupon by default on plan=monthly; remove modal path",
+     "why": "Billing hook."
+    }
+   ]
+  },
+  {
+   "id": "TR-93",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "pricing",
+   "protectedWinner": false,
+   "pages": [
+    "pricing"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "pricing",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Keep ?plan= values; change /order handling so plan=monthly applies the intro coupon",
+     "why": "Changes what plan=monthly charges; touches begin_checkout value."
+    }
+   ]
+  },
+  {
+   "id": "TR-94",
+   "registryKind": "CRM-event-view_item_list",
+   "scope": "pricing",
+   "protectedWinner": false,
+   "pages": [
+    "pricing"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "pricing",
+     "registryId": "CRM-event-view_item_list",
+     "proposedChange": "No change to event; flagged because cards and plan list change if 6-month is demoted",
+     "why": "Item list composition changes."
+    }
+   ]
+  },
+  {
+   "id": "TR-95",
+   "registryKind": "CRM-stripe-coupon",
+   "scope": "pricing",
+   "protectedWinner": false,
+   "pages": [
+    "pricing"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "pricing",
+     "registryId": "CRM-stripe-coupon",
+     "proposedChange": "Apply sweepr_intro_gbp_300 by default for first-time monthly buyers",
+     "why": "Billing hook."
+    }
+   ]
+  },
+  {
+   "id": "TR-96",
+   "registryKind": "SEO:title",
+   "scope": "pricing",
+   "protectedWinner": false,
+   "pages": [
+    "pricing"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "pricing",
+     "registryId": "SEO-pricing",
+     "proposedChange": "Remove '[Just Updated]' from <title>; keep h1; add schema ListPrice for monthly",
+     "why": "Title and schema are registry-protected."
+    }
+   ]
+  },
+  {
+   "id": "TR-97",
+   "registryKind": "CRM-analytics-endpoint",
+   "scope": "privacy",
+   "protectedWinner": false,
+   "pages": [
+    "privacy"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "privacy",
+     "registryId": "CRM-analytics-endpoint",
+     "proposedChange": "Stop setting _uip and full dl URL query strings in /api/analytics/event",
+     "why": "Removes undisclosed IP sharing; event names stay"
+    }
+   ]
+  },
+  {
+   "id": "TR-98",
+   "registryKind": "CRM-event-retargeting_audience_hit",
+   "scope": "privacy",
+   "protectedWinner": false,
+   "pages": [
+    "privacy"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "privacy",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Rename event to audience_segment_hit",
+     "why": "Name contradicts 'zero advertising' positioning"
+    }
+   ]
+  },
+  {
+   "id": "TR-99",
+   "registryKind": "CRM-ext-telemetry",
+   "scope": "privacy",
+   "protectedWinner": false,
+   "pages": [
+    "privacy"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "privacy",
+     "registryId": "CRM-ext-telemetry",
+     "proposedChange": "Either disclose device_id/IP forwarding or drop x-sweepr-forwarded-ip",
+     "why": "Policy must match payload"
+    }
+   ]
+  },
+  {
+   "id": "TR-100",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "privacy",
+   "protectedWinner": false,
+   "pages": [
+    "privacy"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "privacy",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Add consent default 'denied' and stop forwarding _uip in the /metrics proxy",
+     "why": "PECR consent and honest disclosure; keeps the measurement ID and first-party path"
+    }
+   ]
+  },
+  {
+   "id": "TR-101",
+   "registryKind": "SEO:meta description",
+   "scope": "privacy",
+   "protectedWinner": false,
+   "pages": [
+    "privacy"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "privacy",
+     "registryId": "SEO-privacy",
+     "proposedChange": "Rewrite meta description to drop 'full GDPR ... CCPA compliance' and 'zero browsing logs uploaded'",
+     "why": "The claims are unbacked or contradicted by code"
+    }
+   ]
+  },
+  {
+   "id": "TR-102",
+   "registryKind": "CL-P1-4",
+   "scope": "reddit",
+   "protectedWinner": false,
+   "pages": [
+    "reddit"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "reddit",
+     "registryId": "CL-P1-4",
+     "proposedChange": "Rewrite the reddit body copy (165-200)",
+     "why": "The reddit copy was rewritten under CL-P1-4."
+    }
+   ]
+  },
+  {
+   "id": "TR-103",
+   "registryKind": "CL-P1-5",
+   "scope": "reddit",
+   "protectedWinner": false,
+   "pages": [
+    "reddit"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "reddit",
+     "registryId": "CL-P1-5",
+     "proposedChange": "Change the title and h1 of the held page /reddit",
+     "why": "Built and held under CL-P1-5."
+    }
+   ]
+  },
+  {
+   "id": "TR-104",
+   "registryKind": "CL-P1-4",
+   "scope": "refund",
+   "protectedWinner": false,
+   "pages": [
+    "refund"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "refund",
+     "registryId": "CL-P1-4",
+     "proposedChange": "Edit refund body copy (AT1-AT8) that was rewritten in CRM changelog 259",
+     "why": "Removes repetition and a vague clause without touching price facts"
+    }
+   ]
+  },
+  {
+   "id": "TR-105",
+   "registryKind": "SEO:title",
+   "scope": "refund",
+   "protectedWinner": false,
+   "pages": [
+    "refund"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "refund",
+     "registryId": "SEO-refund",
+     "proposedChange": "Optional h1 change 'Cancel Policy' to 'Cancellation Policy' to match title",
+     "why": "Consistency only; low priority"
+    }
+   ]
+  },
+  {
+   "id": "TR-106",
+   "registryKind": "CL-P1-5",
+   "scope": "releases",
+   "protectedWinner": false,
+   "pages": [
+    "releases"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "releases",
+     "registryId": "CL-P1-5",
+     "proposedChange": "Change the title and add dates and schema dateModified on held /releases",
+     "why": "Built and held under CL-P1-5."
+    }
+   ]
+  },
+  {
+   "id": "TR-107",
+   "registryKind": "CL-2026-12-04",
+   "scope": "setup__brave-macos-apple-silicon",
+   "protectedWinner": true,
+   "pages": [
+    "setup__brave-macos-apple-silicon"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "setup__brave-macos-apple-silicon",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Brave on Mac-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    }
+   ]
+  },
+  {
+   "id": "TR-108",
+   "registryKind": "CL-notes-SOT",
+   "scope": "setup__brave-macos-apple-silicon",
+   "protectedWinner": true,
+   "pages": [
+    "setup__brave-macos-apple-silicon"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "setup__brave-macos-apple-silicon",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Align version string with canonical v1.4.1.",
+     "why": "Cross-page consistency."
+    }
+   ]
+  },
+  {
+   "id": "TR-109",
+   "registryKind": "CL-notes-winners",
+   "scope": "setup__brave-macos-apple-silicon",
+   "protectedWinner": true,
+   "pages": [
+    "setup__brave-macos-apple-silicon"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "setup__brave-macos-apple-silicon",
+     "registryId": "CL-notes-winners",
+     "proposedChange": "Body copy edits on this protected page: aiTells drafts (subhead, Direct Answer, tips bullet, architecture paragraph, step 1, FAQ 3), v1.4.0 to v1.4.1, and removal of the date-forging script.",
+     "why": "False freshness signal, wrong version, a feature claim the code does not support, and contradictory Shields advice."
+    },
+    {
+     "page": "setup__brave-macos-apple-silicon",
+     "registryId": "CL-notes-winners",
+     "proposedChange": "Template copy drafts on this page (status card body, CTA block, Next Steps, sticky bar, step reordering) also touch protected body copy and layout.",
+     "why": "Protected ranking winner: every body change needs a tribunal ruling; title, h1 and slug untouched."
+    }
+   ]
+  },
+  {
+   "id": "TR-110",
+   "registryKind": "CRM-install-param",
+   "scope": "setup__brave-macos-apple-silicon",
+   "protectedWinner": true,
+   "pages": [
+    "setup__brave-macos-apple-silicon"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "setup__brave-macos-apple-silicon",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__brave-macos-apple-silicon",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    }
+   ]
+  },
+  {
+   "id": "TR-111",
+   "registryKind": "SEO:body copy",
+   "scope": "setup__brave-macos-apple-silicon",
+   "protectedWinner": true,
+   "pages": [
+    "setup__brave-macos-apple-silicon"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "setup__brave-macos-apple-silicon",
+     "registryId": "SEO-setup__brave-macos-apple-silicon",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    }
+   ]
+  },
+  {
+   "id": "TR-112",
+   "registryKind": "SEO:title",
+   "scope": "setup__brave-macos-apple-silicon",
+   "protectedWinner": true,
+   "pages": [
+    "setup__brave-macos-apple-silicon"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "setup__brave-macos-apple-silicon",
+     "registryId": "SEO-setup__brave-macos-apple-silicon",
+     "proposedChange": "Meta description \"Configure SWEEPR Deepblock v1.4.0\" to \"v1.4.1\"; title/h1 unchanged.",
+     "why": "Canonical version is 1.4.1 (CL-v141)."
+    }
+   ]
+  },
+  {
+   "id": "TR-113",
+   "registryKind": "CL-2026-12-04",
+   "scope": "setup__thorium-chromium-browser",
+   "protectedWinner": true,
+   "pages": [
+    "setup__thorium-chromium-browser"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "setup__thorium-chromium-browser",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Change the static \"Last verified\" card body on this page to a Thorium-specific line and move the card below the install steps.",
+     "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages."
+    }
+   ]
+  },
+  {
+   "id": "TR-114",
+   "registryKind": "CL-notes-winners",
+   "scope": "setup__thorium-chromium-browser",
+   "protectedWinner": true,
+   "pages": [
+    "setup__thorium-chromium-browser"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "setup__thorium-chromium-browser",
+     "registryId": "CL-notes-winners",
+     "proposedChange": "Body copy edits: all aiTells drafts, v1.4.0 to v1.4.1, delete the status script, remove \"form-dirty\" and \"guaranteed\" claims.",
+     "why": "Fabricated freshness, wrong version, two false claims."
+    },
+    {
+     "page": "setup__thorium-chromium-browser",
+     "registryId": "CL-notes-winners",
+     "proposedChange": "Template copy drafts on this page (status card body, CTA block, Next Steps, sticky bar, step reordering) also touch protected body copy and layout.",
+     "why": "Protected ranking winner: every body change needs a tribunal ruling; title, h1 and slug untouched."
+    }
+   ]
+  },
+  {
+   "id": "TR-115",
+   "registryKind": "CRM-install-param",
+   "scope": "setup__thorium-chromium-browser",
+   "protectedWinner": true,
+   "pages": [
+    "setup__thorium-chromium-browser"
+   ],
+   "count": 2,
+   "items": [
+    {
+     "page": "setup__thorium-chromium-browser",
+     "registryId": "CRM-install-param",
+     "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+     "why": "The sticky button sends phone visitors to a store they cannot install from."
+    },
+    {
+     "page": "setup__thorium-chromium-browser",
+     "registryId": "CRM-install-param",
+     "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+     "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use."
+    }
+   ]
+  },
+  {
+   "id": "TR-116",
+   "registryKind": "SEO:body copy",
+   "scope": "setup__thorium-chromium-browser",
+   "protectedWinner": true,
+   "pages": [
+    "setup__thorium-chromium-browser"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "setup__thorium-chromium-browser",
+     "registryId": "SEO-setup__thorium-chromium-browser",
+     "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+     "why": "Visible date and schema date disagree; offers duplicate /pricing."
+    }
+   ]
+  },
+  {
+   "id": "TR-117",
+   "registryKind": "SEO:title",
+   "scope": "setup__thorium-chromium-browser",
+   "protectedWinner": true,
+   "pages": [
+    "setup__thorium-chromium-browser"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "setup__thorium-chromium-browser",
+     "registryId": "SEO-setup__thorium-chromium-browser",
+     "proposedChange": "Meta description \"run SWEEPR Deepblock v1.4.0\" to \"v1.4.1\"; title and h1 unchanged.",
+     "why": "Canonical version (CL-v141)."
+    }
+   ]
+  },
+  {
+   "id": "TR-118",
+   "registryKind": "CL-P0-3",
+   "scope": "solutions__1337x-torrent-indexer-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__1337x-torrent-indexer-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__1337x-torrent-indexer-block-video-ads",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Keep 1337x indexed (no change), but port to shared template",
+     "why": "Page was deliberately restored to index; template change only"
+    }
+   ]
+  },
+  {
+   "id": "TR-119",
+   "registryKind": "CL-notes-SOT",
+   "scope": "solutions__1337x-torrent-indexer-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__1337x-torrent-indexer-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__1337x-torrent-indexer-block-video-ads",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Align '150+' CMP and Safari claims with canonical facts",
+     "why": "Canonical: 160 CMPs; Safari not live"
+    }
+   ]
+  },
+  {
+   "id": "TR-120",
+   "registryKind": "CL-notes-winners",
+   "scope": "solutions__1337x-torrent-indexer-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__1337x-torrent-indexer-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__1337x-torrent-indexer-block-video-ads",
+     "registryId": "CL-notes-winners",
+     "proposedChange": "Permit factual corrections on this winner",
+     "why": "Contradictions harm credibility more than a copy edit risks rank"
+    }
+   ]
+  },
+  {
+   "id": "TR-121",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "solutions__1337x-torrent-indexer-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__1337x-torrent-indexer-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__1337x-torrent-indexer-block-video-ads",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Demote /order?plan=annual links at :77 and :153",
+     "why": "Trial-first matches the no-card offer"
+    }
+   ]
+  },
+  {
+   "id": "TR-122",
+   "registryKind": "SEO:body copy",
+   "scope": "solutions__1337x-torrent-indexer-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__1337x-torrent-indexer-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__1337x-torrent-indexer-block-video-ads",
+     "registryId": "SEO-solutions__1337x-torrent-indexer-block-video-ads",
+     "proposedChange": "Remove \"8/8\" claims at website/solutions/1337x-torrent-indexer-block-video-ads.html:96, :116, :141 (body copy on protected winner).",
+     "why": "The 8/8 score comes from a test that requires the extension's own page flag."
+    }
+   ]
+  },
+  {
+   "id": "TR-123",
+   "registryKind": "SEO:meta description",
+   "scope": "solutions__1337x-torrent-indexer-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__1337x-torrent-indexer-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__1337x-torrent-indexer-block-video-ads",
+     "registryId": "SEO-solutions__1337x-torrent-indexer-block-video-ads",
+     "proposedChange": "Body: remove 'native C++ DNR', unsourced numbers, Safari, '150+', '4 apps', v1.4.0; meta description rewrite; JSON-LD operatingSystem drop iOS/Safari",
+     "why": "Protected winner; copy and schema contradict canonical facts. Keep title, h1, slug."
+    }
+   ]
+  },
+  {
+   "id": "TR-124",
+   "registryKind": "CL-notes-winners",
+   "scope": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__fandom-game-wikis-reduce-browser-ram-usage"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+     "registryId": "CL-notes-winners",
+     "proposedChange": "Permit factual-correction edits on this winner",
+     "why": "False zapper claim will generate support tickets"
+    }
+   ]
+  },
+  {
+   "id": "TR-125",
+   "registryKind": "CL-v141",
+   "scope": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__fandom-game-wikis-reduce-browser-ram-usage"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+     "registryId": "CL-v141",
+     "proposedChange": "Apply v1.4.1 parity to this frozen page",
+     "why": "Changelog says v1.4.1 parity everywhere; winner freeze left v1.4.0 in body"
+    }
+   ]
+  },
+  {
+   "id": "TR-126",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__fandom-game-wikis-reduce-browser-ram-usage"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    }
+   ]
+  },
+  {
+   "id": "TR-127",
+   "registryKind": "SEO:body copy",
+   "scope": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__fandom-game-wikis-reduce-browser-ram-usage"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+     "registryId": "SEO-solutions__fandom-game-wikis-reduce-browser-ram-usage",
+     "proposedChange": "Body edits: v1.4.0 -> v1.4.1, fix step 2 zap scope, remove ABP clauses, intro/answer drafts",
+     "why": "Protected winner; edits correct false claims without touching title, h1 or slug"
+    }
+   ]
+  },
+  {
+   "id": "TR-128",
+   "registryKind": "CL-notes-winners",
+   "scope": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__geeksforgeeks-dev-portals-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+     "registryId": "CL-notes-winners",
+     "proposedChange": "Body edits on this protected winner: v1.4.0 -> v1.4.1, FAQ rewrites at :234-235 and :239, captures h2 rename at :246, CTA paragraph at :285.",
+     "why": "Every other protected winner logs CL-notes-winners for body edits; this one did not."
+    }
+   ]
+  },
+  {
+   "id": "TR-129",
+   "registryKind": "CL-v141",
+   "scope": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__geeksforgeeks-dev-portals-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+     "registryId": "CL-v141",
+     "proposedChange": "v1.4.1 parity on this frozen page",
+     "why": "Body contradicts schema"
+    }
+   ]
+  },
+  {
+   "id": "TR-130",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__geeksforgeeks-dev-portals-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    }
+   ]
+  },
+  {
+   "id": "TR-131",
+   "registryKind": "SEO:body copy",
+   "scope": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__geeksforgeeks-dev-portals-block-video-ads"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+     "registryId": "SEO-solutions__geeksforgeeks-dev-portals-block-video-ads",
+     "proposedChange": "Body edits: v1.4.1, plainer answer box, FAQ rewrite, CTA label",
+     "why": "Protected winner; keep title, h1, slug and 'GeeksforGeeks Ad Blocker' keyword"
+    }
+   ]
+  },
+  {
+   "id": "TR-132",
+   "registryKind": "CL-2026-12-04",
+   "scope": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__investing-tradingview-charts-filter-ai-slop-and-scams"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+     "registryId": "CL-2026-12-04",
+     "proposedChange": "Replace the dynamic 'Verified Working as of' card with the static 'Last verified' card the changelog says was shipped",
+     "why": "This page diverged from the changelog's static card"
+    }
+   ]
+  },
+  {
+   "id": "TR-133",
+   "registryKind": "CL-notes-winners",
+   "scope": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__investing-tradingview-charts-filter-ai-slop-and-scams"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+     "registryId": "CL-notes-winners",
+     "proposedChange": "Allow trust-fix edits on this winner (date script, version, unshipped feature)",
+     "why": "Credibility risk outweighs ranking-freeze risk; keep title, slug and keyword 'Investing.com'"
+    }
+   ]
+  },
+  {
+   "id": "TR-134",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__investing-tradingview-charts-filter-ai-slop-and-scams"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Demote /order?plan=annual button to secondary; make /download?install=1 primary",
+     "why": "Trial-first matches the no-card offer"
+    }
+   ]
+  },
+  {
+   "id": "TR-135",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__investing-tradingview-charts-filter-ai-slop-and-scams"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Disclose GA4 via /metrics on the page footer, or drop GA4 from /solutions/* pages",
+     "why": "A tracker-blocking guide that routes analytics around blockers undermines the privacy claim"
+    }
+   ]
+  },
+  {
+   "id": "TR-136",
+   "registryKind": "SEO:h1",
+   "scope": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "protectedWinner": true,
+   "pages": [
+    "solutions__investing-tradingview-charts-filter-ai-slop-and-scams"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+     "registryId": "SEO-solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+     "proposedChange": "Body copy: remove AI-slop claims, v1.4.0 -> v1.4.1, delete the date script, rewrite CTA; h1 drop 'Sponsored Junk'",
+     "why": "Protected winner (no body/h1 change without tribunal); current copy fabricates a verification date and claims an unshipped feature"
+    }
+   ]
+  },
+  {
+   "id": "TR-137",
+   "registryKind": "CL-P0-3",
+   "scope": "ssr__410",
+   "protectedWinner": false,
+   "pages": [
+    "ssr__410"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ssr__410",
+     "registryId": "CL-P0-3",
+     "proposedChange": "Change the 410 body HTML only; status code, X-Robots-Tag and the retired path list stay",
+     "why": "Guardrail: the purge decision is protected; the page experience is not"
+    }
+   ]
+  },
+  {
+   "id": "TR-138",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "ssr__checkout-cancel",
+   "protectedWinner": false,
+   "pages": [
+    "ssr__checkout-cancel"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ssr__checkout-cancel",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Return link would carry ?plan=",
+     "why": "Funnel URL param."
+    }
+   ]
+  },
+  {
+   "id": "TR-139",
+   "registryKind": "CRM-event-purchase",
+   "scope": "ssr__checkout-success",
+   "protectedWinner": false,
+   "pages": [
+    "ssr__checkout-success"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ssr__checkout-success",
+     "registryId": "CRM-event-purchase",
+     "proposedChange": "Change purchase value to the real invoice amount",
+     "why": "Purchase event value feeds revenue reports."
+    }
+   ]
+  },
+  {
+   "id": "TR-140",
+   "registryKind": "CRM-ga4-firstparty",
+   "scope": "ssr__checkout-success",
+   "protectedWinner": false,
+   "pages": [
+    "ssr__checkout-success"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ssr__checkout-success",
+     "registryId": "CRM-ga4-firstparty",
+     "proposedChange": "Consider removing GA4 from the success page (keep first-party beacon)",
+     "why": "Analytics transport."
+    }
+   ]
+  },
+  {
+   "id": "TR-141",
+   "registryKind": "CRM-event-test_lab_referral_shared",
+   "scope": "ssr__test-lab-results",
+   "protectedWinner": false,
+   "pages": [
+    "ssr__test-lab-results"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ssr__test-lab-results",
+     "registryId": "CRM-event-test_lab_referral_shared",
+     "proposedChange": "Share action would point to /test-lab/results/<id> (stored) instead of /test-lab?ref=; keep ?ref= on the CTA",
+     "why": "Funnel URL and referral attribution touch."
+    }
+   ]
+  },
+  {
+   "id": "TR-142",
+   "registryKind": "CRM-referral-ref",
+   "scope": "ssr__test-lab-results",
+   "protectedWinner": false,
+   "pages": [
+    "ssr__test-lab-results"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "ssr__test-lab-results",
+     "registryId": "CRM-referral-ref",
+     "proposedChange": "Carry ?ref=<code> on the \"Run your own free test\" button",
+     "why": "Keep attribution when results pages are shared."
+    }
+   ]
+  },
+  {
+   "id": "TR-143",
+   "registryKind": "CRM-forms",
+   "scope": "support",
+   "protectedWinner": false,
+   "pages": [
+    "support"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "support",
+     "registryId": "CRM-forms",
+     "proposedChange": "Add browser, os, extension_version and plan_state fields to the support form payload; keep email, subject, message names unchanged",
+     "why": "Context capture removes a back-and-forth on most tickets; server already accepts os"
+    }
+   ]
+  },
+  {
+   "id": "TR-144",
+   "registryKind": "SEO:h1",
+   "scope": "support",
+   "protectedWinner": false,
+   "pages": [
+    "support"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "support",
+     "registryId": "SEO-support",
+     "proposedChange": "Change h1 'How Can I Help You Today?' to 'Get help with Sweepr DeepBlock'",
+     "why": "Front-loads the task and the brand; current h1 is a generic help-centre phrase"
+    }
+   ]
+  },
+  {
+   "id": "TR-145",
+   "registryKind": "CL-notes-SOT",
+   "scope": "terms",
+   "protectedWinner": false,
+   "pages": [
+    "terms"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "terms",
+     "registryId": "CL-notes-SOT",
+     "proposedChange": "Remove '391 ABP cosmetic/video filters' figure",
+     "why": "Not part of the source-of-truth facts"
+    }
+   ]
+  },
+  {
+   "id": "TR-146",
+   "registryKind": "SEO:title",
+   "scope": "terms",
+   "protectedWinner": false,
+   "pages": [
+    "terms"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "terms",
+     "registryId": "SEO-terms",
+     "proposedChange": "Title/meta casing 'SWEEPR Deepblock' to 'Sweepr DeepBlock'",
+     "why": "Brand consistency (house style rule 7)"
+    }
+   ]
+  },
+  {
+   "id": "TR-147",
+   "registryKind": "CRM-event-retargeting_audience_hit",
+   "scope": "tools",
+   "protectedWinner": false,
+   "pages": [
+    "tools"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Stop tagging /tools/* visitors as TestLab_Runners_NoPurchase, or disclose it",
+     "why": "Contradicts the page's privacy promise."
+    }
+   ]
+  },
+  {
+   "id": "TR-148",
+   "registryKind": "SEO:meta description",
+   "scope": "tools",
+   "protectedWinner": false,
+   "pages": [
+    "tools"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools",
+     "registryId": "SEO-tools",
+     "proposedChange": "Meta description: \"Live Anti-Detection Test Lab\" -> \"Adblock Test\"",
+     "why": "One name per tool."
+    }
+   ]
+  },
+  {
+   "id": "TR-149",
+   "registryKind": "CRM-checkout-plan-param",
+   "scope": "tools__browser-ram-calculator",
+   "protectedWinner": false,
+   "pages": [
+    "tools__browser-ram-calculator"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools__browser-ram-calculator",
+     "registryId": "CRM-checkout-plan-param",
+     "proposedChange": "Remove /order?plan=annual link from calculator",
+     "why": "Trial before paywall."
+    }
+   ]
+  },
+  {
+   "id": "TR-150",
+   "registryKind": "CRM-src-param",
+   "scope": "tools__browser-ram-calculator",
+   "protectedWinner": false,
+   "pages": [
+    "tools__browser-ram-calculator"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools__browser-ram-calculator",
+     "registryId": "CRM-src-param",
+     "proposedChange": "Keep &src=ram_calculator but move it to /download?install=1&src=ram_calculator",
+     "why": "Trial-first CTA; attribution kept."
+    }
+   ]
+  },
+  {
+   "id": "TR-151",
+   "registryKind": "SEO:h1",
+   "scope": "tools__browser-ram-calculator",
+   "protectedWinner": false,
+   "pages": [
+    "tools__browser-ram-calculator"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools__browser-ram-calculator",
+     "registryId": "SEO-tools__browser-ram-calculator",
+     "proposedChange": "H1 drop \"Live\"; meta keep keywords",
+     "why": "\"Live\" is false."
+    }
+   ]
+  },
+  {
+   "id": "TR-152",
+   "registryKind": "CRM-event-retargeting_audience_hit",
+   "scope": "tools__test-lab",
+   "protectedWinner": false,
+   "pages": [
+    "tools__test-lab"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools__test-lab",
+     "registryId": "CRM-event-retargeting_audience_hit",
+     "proposedChange": "Remove TestLab_Runners_NoPurchase segment",
+     "why": "Privacy contradiction."
+    }
+   ]
+  },
+  {
+   "id": "TR-153",
+   "registryKind": "CRM-event-test_lab_benchmark_completed",
+   "scope": "tools__test-lab",
+   "protectedWinner": false,
+   "pages": [
+    "tools__test-lab"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools__test-lab",
+     "registryId": "CRM-event-test_lab_benchmark_completed",
+     "proposedChange": "Keep event name; add blocking_score and stealth_score fields when checks are split",
+     "why": "Payload meaning changes."
+    }
+   ]
+  },
+  {
+   "id": "TR-154",
+   "registryKind": "CRM-event-test_lab_referral_shared",
+   "scope": "tools__test-lab",
+   "protectedWinner": false,
+   "pages": [
+    "tools__test-lab"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools__test-lab",
+     "registryId": "CRM-event-test_lab_referral_shared",
+     "proposedChange": "Create referral code on click, not on page load",
+     "why": "Event timing unchanged; API call moves."
+    }
+   ]
+  },
+  {
+   "id": "TR-155",
+   "registryKind": "CRM-referral-ref",
+   "scope": "tools__test-lab",
+   "protectedWinner": false,
+   "pages": [
+    "tools__test-lab"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools__test-lab",
+     "registryId": "CRM-referral-ref",
+     "proposedChange": "Disclose 180-day cap and 14-day referral trial",
+     "why": "Funnel copy change."
+    }
+   ]
+  },
+  {
+   "id": "TR-156",
+   "registryKind": "SEO:h1",
+   "scope": "tools__test-lab",
+   "protectedWinner": false,
+   "pages": [
+    "tools__test-lab"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "tools__test-lab",
+     "registryId": "SEO-tools__test-lab",
+     "proposedChange": "H1 and meta: describe a detection test, drop \"cookie banners\" until a cookie check exists",
+     "why": "H1/meta promise checks that do not exist."
+    }
+   ]
+  },
+  {
+   "id": "TR-157",
+   "registryKind": "CRM-event-extension_uninstalled_feedback",
+   "scope": "uninstall",
+   "protectedWinner": false,
+   "pages": [
+    "uninstall"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "uninstall",
+     "registryId": "CRM-event-extension_uninstalled_feedback",
+     "proposedChange": "Keep the event and reason param; drop the free-text 'site' param; add new reason values",
+     "why": "Stops personal data reaching GA4; new values widen the reason taxonomy"
+    }
+   ]
+  },
+  {
+   "id": "TR-158",
+   "registryKind": "CRM-uninstall-url",
+   "scope": "uninstall",
+   "protectedWinner": false,
+   "pages": [
+    "uninstall"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "uninstall",
+     "registryId": "CRM-uninstall-url",
+     "proposedChange": "No URL change",
+     "why": "Guardrail only: chrome.runtime.setUninstallURL target stays /uninstall"
+    }
+   ]
+  },
+  {
+   "id": "TR-159",
+   "registryKind": "CL-P1-5",
+   "scope": "welcome",
+   "protectedWinner": false,
+   "pages": [
+    "welcome"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "welcome",
+     "registryId": "CL-P1-5",
+     "proposedChange": "No change to noindex",
+     "why": "Guardrail only"
+    }
+   ]
+  },
+  {
+   "id": "TR-160",
+   "registryKind": "CRM-event-welcome_friction_survey",
+   "scope": "welcome",
+   "protectedWinner": false,
+   "pages": [
+    "welcome"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "welcome",
+     "registryId": "CRM-event-welcome_friction_survey",
+     "proposedChange": "Keep the event name; change the visible survey copy and optionally also POST the answer to /api/support",
+     "why": "Copy currently misdescribes where the answer goes"
+    }
+   ]
+  },
+  {
+   "id": "TR-161",
+   "registryKind": "CRM-welcome",
+   "scope": "welcome",
+   "protectedWinner": false,
+   "pages": [
+    "welcome"
+   ],
+   "count": 1,
+   "items": [
+    {
+     "page": "welcome",
+     "registryId": "CRM-welcome",
+     "proposedChange": "Link /welcome from the extension welcome, or retire it with a 301",
+     "why": "The page is orphaned from the install hook"
+    }
+   ]
+  }
+ ]
+}

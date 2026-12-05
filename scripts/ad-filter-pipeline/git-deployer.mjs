@@ -491,6 +491,7 @@ export function appendPipelineAuditLog({
   timestamp,
   sitesSampled,
   sitesScanned,
+  sitesUnreachable = 0,
   leaksDetected,
   autoPatchedCount,
   manualReviewCount,
@@ -501,15 +502,16 @@ export function appendPipelineAuditLog({
   const headerExists = fs.existsSync(PIPELINE_LOG_PATH);
   const lines = [];
   if (!headerExists) {
-    lines.push('# SWEEPR DeepBlock — Daily 1,000-Site Ad-Filter Pipeline Audit Log\n');
+    lines.push('# SWEEPR DeepBlock — Daily Ad-Filter Pipeline Audit Log\n');
     lines.push(
-      'Automated daily 24-hour pipeline (`00:00 UTC`) sampling 1,000 unique ad-heavy domains (30-day rolling deduplication), detecting unblocked network/DOM/script ads, synthesizing & self-healing verifying MV3 + ABP rules, and syncing to the SWEEPR CRM.\n'
+      'Automated daily 24-hour pipeline (`00:00 UTC`) sampling up to 1,000 real ad-heavy domains per day (curated publishers + public top-domains feed, 30-day rolling deduplication), detecting unblocked network/DOM/script ads, synthesizing & self-healing verifying MV3 + ABP rules, and syncing to the SWEEPR CRM.\n'
     );
   }
 
   lines.push(`## Run \`${runId}\` — ${timestamp}`);
   lines.push(`- **Sites Sampled (30-Day Deduplicated):** ${sitesSampled}`);
-  lines.push(`- **Sites Evaluated:** ${sitesScanned}`);
+  lines.push(`- **Sites Evaluated (Loaded Live):** ${sitesScanned}`);
+  lines.push(`- **Sites Unreachable (Excluded From Results):** ${sitesUnreachable}`);
   lines.push(`- **Ad Leaks Detected:** ${leaksDetected}`);
   lines.push(`- **Rules Auto-Patched (Verified Self-Healing):** ${autoPatchedCount}`);
   lines.push(`- **Flagged for Manual Review:** ${manualReviewCount}`);

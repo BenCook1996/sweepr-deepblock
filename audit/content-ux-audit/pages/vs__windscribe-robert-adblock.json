@@ -1,0 +1,628 @@
+{
+ "slug": "vs__windscribe-robert-adblock",
+ "url": "/vs/windscribe-robert-adblock",
+ "file": "website/vs/windscribe-robert-adblock.html",
+ "grade": "D",
+ "gradeRationale": "Clear, correct DNS-vs-browser mechanism and a sensible 'use both' stance. But it contradicts itself (R.O.B.E.R.T. is 'server-side' in the table yet 'drops domains before packets leave your machine' in the body), overclaims that Sweepr DeepBlock 'blocks' SSAI YouTube ads, lists Safari as live and carries 9 em-dashes. [Verifier: lowered from C because demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D]",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "The best mechanism explainer in the set, weakened by an internal contradiction and an SSAI overclaim.",
+ "aiTells": [
+  {
+   "id": "vs__windscribe-robert-adblock-AT1",
+   "location": "website/vs/windscribe-robert-adblock.html:168",
+   "element": "hero lede",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Windscribe's R.O.B.E.R.T. (like NextDNS or Pi-hole) is a server-side DNS sinkhole built into Windscribe VPN. It excels at blocking third-party ad, malware, and telemetry domains across every app on your operating system—and you can run it alongside one browser ad blocker without conflict.",
+   "draft": "R.O.B.E.R.T. blocks bad domains for every app while Windscribe VPN is on. It only sees domain names. Keep it, and add one browser blocker for what it cannot see.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "R.O.B.E.R.T. blocks bad domains for every app while Windscribe VPN is on. It only sees domain names. Keep it, and add one browser blocker for what it cannot see.",
+     "verdict": "approved",
+     "notes": "Pass. Fair and opinionated: tells the reader to keep the rival. Mechanism ('only sees domain names')."
+    }
+   ],
+   "final": "R.O.B.E.R.T. blocks bad domains for every app while Windscribe VPN is on. It only sees domain names. Keep it, and add one browser blocker for what it cannot see.",
+   "iterationNote": "R1 approved: removed the em-dash and 'excels'; kept the fair 'keep it' stance.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT2",
+   "location": "website/vs/windscribe-robert-adblock.html:169",
+   "element": "hero sub",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.1 handles that browser and DOM layer cleanly.",
+   "draft": "Sweepr DeepBlock works inside the page: it hides empty ad boxes, clicks Reject All on cookie pop-ups and strips tracking tags from links.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock works inside the page: it hides empty ad boxes, clicks Reject All on cookie pop-ups and strips tracking tags from links.",
+     "verdict": "rejected",
+     "notes": "C2/C3: uBlock Origin Lite also hides empty ad boxes and strips some tags; add the numbers that make it ours. 'strips tags from links' is not 'inside the page'. Rewrite: 'Sweepr DeepBlock works in your browser: it hides empty ad boxes, clicks Reject All on 160 cookie pop-up systems and strips 229 tracking tags from links.'",
+     "revised": "Sweepr DeepBlock works in your browser: it hides empty ad boxes, clicks Reject All on 160 cookie pop-up systems and strips 229 tracking tags from links."
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock works in your browser: it hides empty ad boxes, clicks Reject All on 160 cookie pop-up systems and strips 229 tracking tags from links.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Sweepr DeepBlock works in your browser: it hides empty ad boxes, clicks Reject All on 160 cookie pop-up systems and strips 229 tracking tags from links.",
+   "iterationNote": "R1 added the 160 and 229 counts to pass the swap test; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT3",
+   "location": "website/vs/windscribe-robert-adblock.html:205",
+   "element": "table cell: YouTube SSAI",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Blocks & hides (youtubeAdShield + DNR + surrogates)",
+   "draft": "Blocks YouTube ads loaded as separate requests. Ads stitched into the video stream (SSAI) are harder; see my Test Lab notes.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Blocks YouTube ads loaded as separate requests. Ads stitched into the video stream (SSAI) are harder; see my Test Lab notes.",
+     "verdict": "rejected",
+     "notes": "C6: describes the wrong mechanism. initYouTubeAdShield (deepblock-content.js:847-916) mutes and skips when the player flags an ad, and hides feed/banner ads with CSS. 'see my Test Lab notes' points to notes about Twitch/Prime, not YouTube. Rewrite: 'Mutes and skips video ads when the YouTube player flags one, and hides feed ads. Not yet tested on ads stitched into the stream (SSAI).'",
+     "revised": "Mutes and skips video ads when the YouTube player flags one, and hides feed ads. Not yet tested on ads stitched into the stream (SSAI)."
+    },
+    {
+     "round": 2,
+     "proposal": "Mutes and skips video ads when the YouTube player flags one, and hides feed ads. Not yet tested on ads stitched into the stream (SSAI).",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Mutes and skips video ads when the YouTube player flags one, and hides feed ads. Not yet tested on ads stitched into the stream (SSAI).",
+   "iterationNote": "R1 replaced a wrong YouTube mechanism with mute-and-skip and an honest SSAI caveat; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT4",
+   "location": "website/vs/windscribe-robert-adblock.html:243",
+   "element": "explainer body",
+   "type": "Swap Test fail",
+   "swapTestFail": false,
+   "before": "R.O.B.E.R.T. drops OS-level tracking domains before packets leave your machine, while SWEEPR Deepblock handles YouTube ads...",
+   "draft": "R.O.B.E.R.T. refuses to look up tracking domains on Windscribe's servers. Sweepr DeepBlock handles YouTube ads, link tags, cookie pop-ups and idle tabs inside your browser.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "R.O.B.E.R.T. refuses to look up tracking domains on Windscribe's servers. Sweepr DeepBlock handles YouTube ads, link tags, cookie pop-ups and idle tabs inside your browser.",
+     "verdict": "approved",
+     "notes": "Pass. 'refuses to look up' is a precise mechanism; fair split of jobs."
+    }
+   ],
+   "final": "R.O.B.E.R.T. refuses to look up tracking domains on Windscribe's servers. Sweepr DeepBlock handles YouTube ads, link tags, cookie pop-ups and idle tabs inside your browser.",
+   "iterationNote": "R1 approved: replaced 'before packets leave your machine' (wrong for server DNS) with the real mechanism.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT5",
+   "location": "website/vs/windscribe-robert-adblock.html:209",
+   "element": "table cell",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Yes — DNS + 1 browser extension is the cleanest layered stack",
+   "draft": "Yes. DNS filtering plus one browser blocker do not clash.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Yes. DNS filtering plus one browser blocker do not clash.",
+     "verdict": "approved",
+     "notes": "Pass. Short, plain, em-dash gone."
+    }
+   ],
+   "final": "Yes. DNS filtering plus one browser blocker do not clash.",
+   "iterationNote": "R1 approved: removed the em-dash and 'cleanest' superlative.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT6",
+   "location": "website/vs/windscribe-robert-adblock.html:250",
+   "element": "CTA band h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Complete the Browser Layer Behind Windscribe R.O.B.E.R.T.",
+   "draft": "Keep R.O.B.E.R.T. on. Add the part DNS cannot do.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Keep R.O.B.E.R.T. on. Add the part DNS cannot do.",
+     "verdict": "rejected",
+     "notes": "C2 swap fail: 'the part DNS cannot do' is vague and any browser blocker fits. Name it. Rewrite: 'Keep R.O.B.E.R.T. on. Add cookie Reject All and YouTube ad skipping.'",
+     "revised": "Keep R.O.B.E.R.T. on. Add cookie Reject All and YouTube ad skipping."
+    },
+    {
+     "round": 2,
+     "proposal": "Keep R.O.B.E.R.T. on. Add cookie Reject All and YouTube ad skipping.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Keep R.O.B.E.R.T. on. Add cookie Reject All and YouTube ad skipping.",
+   "iterationNote": "R1 named the browser-only features in place of 'the part DNS cannot do'; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT7",
+   "location": "website/vs/windscribe-robert-adblock.html:208",
+   "element": "table cell",
+   "type": "Swap Test fail",
+   "swapTestFail": false,
+   "before": "Browser only (Chrome, Edge, Firefox, Safari macOS & iOS, Brave, Opera; no-card 7-day full Pro trial)",
+   "draft": "Browser only: Chrome, Edge, Brave, Opera, Firefox (desktop and Android). Safari is in App Store review.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Browser only: Chrome, Edge, Brave, Opera, Firefox (desktop and Android). Safari is in App Store review.",
+     "verdict": "approved",
+     "notes": "Pass. Matches the BRIEF live list; removes the false live-Safari claim; 'Browser only' keeps the contrast with DNS."
+    }
+   ],
+   "final": "Browser only: Chrome, Edge, Brave, Opera, Firefox (desktop and Android). Safari is in App Store review.",
+   "iterationNote": "R1 approved: removed the false live-Safari claim.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT8",
+   "location": "website/vs/windscribe-robert-adblock.html:306",
+   "element": "demo step 1 desc",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Install in Chrome or Edge with no credit card needed.",
+   "draft": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+     "verdict": "approved",
+     "notes": "Pass. Facts match BRIEF (5 live browsers, 7-day no-card Pro trial). Fixes the understated 'Chrome or Edge' only. Front-loaded verb, plain, second person. Swap test passes on the no-card 7-day Pro trial. Step title above ('1. Pin & Start Your 7-Day Trial') does not clash."
+    }
+   ],
+   "final": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+   "iterationNote": "R1 approved: replaced 'Install in Chrome or Edge' (2 of 5 live browsers) with the full live list and the no-card Pro trial.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT9",
+   "location": "website/vs/windscribe-robert-adblock.html:307",
+   "element": "demo step 2 title",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "2. YouTube Ads Blocked Native",
+   "draft": "2. YouTube ads stopped before the video plays",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "2. YouTube ads stopped before the video plays",
+     "verdict": "rejected",
+     "notes": "C6/C3 fail: 'stopped before the video plays' is false for v1.4.1. extension/content/deepblock-content.js:847-916 (initYouTubeAdShield) waits for the player's 'ad-showing' class, then mutes the ad, jumps to its end and clicks Skip. It does not stop the ad before playback. Rewrite: '2. YouTube video ads muted and skipped'. Also fix the matching desc in the same steps array ('Pre-roll video ads are blocked before playback starts.') to 'When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.' Registry: demo step titles are sent as step_name in demo_step_completed (CRM-event-demo_step_completed); log a registryConflicts entry or add a stable step_id before renaming.",
+     "revised": "2. YouTube video ads muted and skipped / matching desc: When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal)."
+    },
+    {
+     "round": 2,
+     "proposal": "2. YouTube video ads muted and skipped / matching desc: When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal).",
+     "verdict": "approved",
+     "notes": "Pass. Matches initYouTubeAdShield (deepblock-content.js:847-916: mute, jump to end, click Skip). Registry note stays out of the copy: CRM-event-demo_step_completed step_name change goes to tribunal."
+    }
+   ],
+   "final": "2. YouTube video ads muted and skipped / When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.",
+   "iterationNote": "R1 caught the false 'stopped before the video plays' (code mutes and skips); R2 approved the real mechanism, registry note moved out of the copy.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT10",
+   "location": "website/vs/windscribe-robert-adblock.html:308",
+   "element": "demo step 3 desc",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "The extension rejects tracking cookies across 160 frameworks.",
+   "draft": "Sweepr DeepBlock clicks Reject All on 160 named cookie pop-up systems, plus 5 generic ones, so you never tap through a banner.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock clicks Reject All on 160 named cookie pop-up systems, plus 5 generic ones, so you never tap through a banner.",
+     "verdict": "rejected",
+     "notes": "C6/C3 fail: 'so you never tap through a banner' is an absolute you cannot back. The 160 entries are CSS-selector matches (extension/content/deepblock-content.js:9 CMP_FRAMEWORKS) and will miss redesigned banners. '5 generic ones' are generic matchers, not 'cookie pop-up systems' (BRIEF: '160 named CMP frameworks + 5 generic matchers'). Rewrite: 'Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch many others.'",
+     "revised": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name."
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name.",
+   "iterationNote": "R1 cut the 'never tap through a banner' absolute and separated 160 named systems from 5 generic matchers; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT11",
+   "location": "website/vs/windscribe-robert-adblock.html:309",
+   "element": "demo step 4 title + desc",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "4. AI Search Slop Cleansed / Low-quality spam domains are stripped from Google results.",
+   "draft": "4. AI spam and fake shops flagged in search / Sweepr DeepBlock filters AI-written spam and warns you about fake shops in your results.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "4. AI spam and fake shops flagged in search / Sweepr DeepBlock filters AI-written spam and warns you about fake shops in your results.",
+     "verdict": "rejected",
+     "notes": "C6 automatic reject (invented feature; coordinator fact correction, BRIEF updated): AI-slop/scam search filtering and fake-shop warnings are NOT implemented in v1.4.1. background.js:290-300 only stores an unused extraSlopDomains list; no content script touches search results. Title and desc also disagree ('flagged' vs 'filters'). Fix: delete step 4 and its /store-assets/slide-4-scam-shop-search.png image and renumber (update the 'Step N of 6' counter), or replace with a shipped feature plus a matching real screenshot, e.g. '4. \"Turn off your ad blocker\" walls removed / DeepStealth hides Sweepr DeepBlock from anti-adblock scripts, so the article stays open.' Registry: demo step titles are sent as step_name in demo_step_completed (CRM-event-demo_step_completed); log a registryConflicts entry or add a stable step_id before renaming.",
+     "revised": "[DELETE] AI-slop search filtering and fake-shop warnings are not in v1.4.1 (BRIEF correction; background.js:290-300 only stores a list). Remove step 4, its '4. AI Slop' button and /store-assets/slide-4-scam-shop-search.png; renumber to 5 steps and set the counter to 'Step N of 5'. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal)."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] AI-slop search filtering and fake-shop warnings are not in v1.4.1 (BRIEF correction; background.js:290-300 only stores a list). Remove step 4, its '4. AI Slop' button and /store-assets/slide-4-scam-shop-search.png; renumber to 5 steps and set the counter to 'Step N of 5'. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal).",
+     "verdict": "approved",
+     "notes": "Pass. Deletion is the honest fix: the feature is not in v1.4.1 (BRIEF correction). Registry: demo_step_completed step_name/step_index change (CRM-event-demo_step_completed) must go to tribunal; add a stable step_id first."
+    }
+   ],
+   "final": "[DELETE] Step 4 sells AI-slop search filtering and fake-shop warnings, which v1.4.1 does not have. Remove the step, its button and image, and renumber to 5 steps.",
+   "iterationNote": "R1 rejected the AI-slop/fake-shop step as an invented feature (not in v1.4.1); R2 approved deleting the step.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT12",
+   "location": "website/vs/windscribe-robert-adblock.html:311",
+   "element": "demo step 6 desc",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Over 229 UTM and fbclid tags are removed automatically.",
+   "draft": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+     "verdict": "approved",
+     "notes": "Pass. 229 matches BRIEF; utm_source and fbclid are in extension/rules/tracker_params.json:13-17. 'Before the page loads' is true: it is a DNR redirect/queryTransform rule on main_frame and sub_frame (tracker_params.json:254-257), so the URL is rewritten before the request leaves. Cuts the wrong 'Over' (229 is exact)."
+    }
+   ],
+   "final": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+   "iterationNote": "R1 approved: cut the wrong 'Over 229', named two real tags and said when stripping happens (DNR redirect on navigation).",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT13",
+   "location": "website/vs/windscribe-robert-adblock.html:350",
+   "element": "next-step card 2 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Install in 1 click with no credit card needed.",
+   "draft": "Add it from your browser store. No card needed for the 7-day Pro trial.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from your browser store. No card needed for the 7-day Pro trial.",
+     "verdict": "rejected",
+     "notes": "C10 redundancy: the card title is already 'Start 7-Day Trial →', so 'for the 7-day Pro trial' repeats it. Spend the words on the one fact a trial-taker is never told here: what happens on day 8 (BRIEF: 'day 8 gates Pro features'). Rewrite: 'Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.'",
+     "revised": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.",
+   "iterationNote": "R1 cut the repeated '7-day' and added the day-8 lock from BRIEF; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__windscribe-robert-adblock-AT14",
+   "location": "website/vs/windscribe-robert-adblock.html:344",
+   "element": "next-step card 1 title",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Run 8/8 Adblock Test Lab →",
+   "draft": "See what your current blocker lets through →",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "See what your current blocker lets through →",
+     "verdict": "rejected",
+     "notes": "Batch fairness rule fail: the Test Lab is not a fair test of 'your current blocker'. Checks 1 and 7 need Sweepr DeepBlock's own page flag (website/tools/test-lab.html:448 and :596-598, dataset.sweeprExtensionActive), so every rival fails at least 2 of 8 whatever it blocks. This label turns those built-in fails into competitive proof. Rewrite title: 'Run the 8-check Test Lab →'. Rewrite the card body: 'Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.' Revisit once checks 1 and 7 are blocker-neutral.",
+     "revised": "Run the 8-check Test Lab → / card body: Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz."
+    },
+    {
+     "round": 2,
+     "proposal": "Run the 8-check Test Lab → / card body: Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts)."
+    }
+   ],
+   "final": "Run the 8-check Test Lab → / Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.",
+   "iterationNote": "R1 caught the Test Lab being sold as a fair test of rivals (checks 1 and 7 need Sweepr DeepBlock); R2 approved a label and body that disclose it.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "DevTools Network capture of one YouTube watch page with Windscribe R.O.B.E.R.T. only vs with Sweepr DeepBlock: show which ad requests each stopped. Date it and note Chrome version.",
+  "Screenshot of a cookie banner still showing with R.O.B.E.R.T. on, then auto-rejected with Sweepr DeepBlock."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "website/vs/windscribe-robert-adblock.html:168",
+   "fix": "Lead with \"Keep it, add one browser blocker\" (AT1)."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Fail",
+   "evidence": "website/vs/windscribe-robert-adblock.html:180 eyebrow 'Pick X when' repeats the h2 'Choose X if' directly below it; same at website/vs/windscribe-robert-adblock.html:187",
+   "fix": "Delete both `div.text-xs.font-semibold` eyebrows inside the two 'Choose' cards."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Brand written 'SWEEPR Deepblock' throughout website/vs/windscribe-robert-adblock.html while the footer, sticky bar and demo say 'Sweepr DeepBlock'; body copy switches between 'we/our' and the sole-trader 'I'",
+   "fix": "Replace every visible 'SWEEPR Deepblock' with 'Sweepr DeepBlock' and every 'our rule engine'/'we block' with 'my rule engine'/'I block'. Leave title/h1 to the tribunal (registry)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "website/vs/windscribe-robert-adblock.html:308 shows /screenshots/devtools-network-blocked-real.png (a DevTools network panel) for the Cookies step and website/vs/windscribe-robert-adblock.html:311 reuses the same image; /store-assets/slide-3-cookie-autoreject.png exists and is unused here",
+   "fix": "In the steps array set step 3 img to '/store-assets/slide-3-cookie-autoreject.png' and step 5 to '/store-assets/slide-5-ram-tamer-privacy.png'. For step 6 capture a real before/after of a link with ?utm_source=x&fbclid=y being cleaned (address bar crop) and save as /screenshots/param-strip-real.webp."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "website/vs/windscribe-robert-adblock.html:323: on step change only src/title/desc change; the img alt stays 'Sweepr DeepBlock popup...', #demoStepCounter has no aria-live and buttons have no aria-pressed",
+   "fix": "Add `alt` to each steps[] entry and set `img.alt = s.alt`; add aria-live=\"polite\" to #demoStepCounter; set aria-pressed=\"true\"/\"false\" on .demo-step-btn in the same loop that swaps className."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Fail",
+   "evidence": "#interactiveDemo sits at website/vs/windscribe-robert-adblock.html:280, after the related-links grid, so the only visual proof on the page is near the end",
+   "fix": "Move `#interactiveDemo` (and its script) to directly after `#comparison-table`, before the first explainer section."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Needs Work",
+   "evidence": "Hero CTAs at website/vs/windscribe-robert-adblock.html:171: three equal-weight buttons; the rival-specific reader (high motivation, BOFU) gets no line on the trial at the prompt itself, and the next-step 'Start 7-Day Trial' card at website/vs/windscribe-robert-adblock.html:349 links to /download without the install param",
+   "fix": "Primary hero button: 'Add to my browser: 7 days free, no card' -> /download?install=1. Put a 1-line ability cue under it: 'Cancel in 1 click at /login. 14-day refund.' Demote the guide link to a text link."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "Rival claims in the table at website/vs/windscribe-robert-adblock.html:196 carry no source link and no check date; the header eyebrow says 'Verified November 2026' but nothing is cited",
+   "fix": "Add a final table row or `<tfoot>`: 'Sources: [rival pricing page], [rival store listing], checked DD Mon 2026 by Benjamin Cook.' Link each rival claim cell to its source with a superscript number."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Fail",
+   "evidence": "website/vs/windscribe-robert-adblock.html:204 vs website/vs/windscribe-robert-adblock.html:243",
+   "fix": "Make both say server-side lookup refusal (AT4)."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "website/vs/windscribe-robert-adblock.html:344 Next Steps card \"Run 8/8 Adblock Test Lab\" invites a rival comparison on a test DeepBlock wins by construction: website/tools/test-lab.html:448 (and :598) only pass when document.documentElement.dataset.sweeprExtensionActive === '1', a flag only this extension sets, so any rival scores below 8/8.",
+   "fix": "At website/vs/windscribe-robert-adblock.html:344 apply aiTells final vs__windscribe-robert-adblock-AT14: card title and body become \"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\" Keep href=\"/tools/test-lab\". Use \"8/8\" again only after the extension-flag checks are removed from scoring (see tools__test-lab actions)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Lead paragraph and explainer text run past 90 characters per line",
+   "evidence": "render/vs__windscribe-robert-adblock.json desktop.longLinesOver90ch>0, maxLineCh 91",
+   "fix": "On `header .max-w-3xl` and `section .space-y-3` set `max-width: 68ch` (Tailwind `max-w-[68ch]`)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")",
+   "evidence": "screenshots/vs__total-adblock.mobile.fold.jpg (same template); render fontUnder14 > 30",
+   "fix": "Below 640px render each `tbody tr` as a card: `@media (max-width:639px){#comparison-table thead{display:none}#comparison-table tr{display:block;padding:12px 16px}#comparison-table td{display:block;padding:2px 0}#comparison-table td:first-child{font-weight:700}#comparison-table td:not(:first-child)::before{content:attr(data-label)\": \";font-weight:600}}` and add data-label to each td."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Small text: badges and card labels at 11px",
+   "evidence": "render/vs__windscribe-robert-adblock.json mobile.fontUnder12 / fontUnder14",
+   "fix": "Change `text-[11px]` badges to `text-xs` (12px) and table body `text-sm` to `text-[15px]` on mobile."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Page claims or implies no browsing data leaves the browser, but the site tags every /vs/ reader into a retargeting audience",
+   "evidence": "website/nav.js:488-499 (retargeting_audience_hit fires with audience_segment \"Competitor_VS_Readers\" and page_path on every /vs/ page for visitors without a licence key)",
+   "fix": "Either stop firing retargeting_audience_hit on /vs/ and /tools/ pages, or add one plain line in the footer: 'This site counts page visits with first-party analytics. The extension itself sends no browsing history.' Log the change to CRM-event-retargeting_audience_hit."
+  },
+  {
+   "issue": "Safari listed as live",
+   "evidence": "website/vs/windscribe-robert-adblock.html:208",
+   "fix": "Canonical list (AT7)."
+  },
+  {
+   "issue": "False feature claim: demo step 4 sells AI-slop search filtering (\"4. AI Search Slop Cleansed: Low-quality spam domains are stripped from Google results.\"), which v1.4.1 does not have. A reader comparing blockers is told about a feature they will not get.",
+   "evidence": "website/vs/windscribe-robert-adblock.html:289 (step button \"4. AI Slop\"), website/vs/windscribe-robert-adblock.html:309 (steps[3] title/desc, slide-4-scam-shop-search.png); BRIEF correction (4 Dec): AI-slop/scam search filtering and fake-shop warnings are not implemented in v1.4.1; extension/background.js:290-300 only stores a remote extraSlopDomains list and no content script filters results or warns about shops.",
+   "fix": "Delete the step-4 button at website/vs/windscribe-robert-adblock.html:289 and the steps[3] object at website/vs/windscribe-robert-adblock.html:309; renumber the remaining buttons \"1.\"-\"5.\" and set #demoStepCounter to \"of 5\". Do not reuse slide-4-scam-shop-search.png anywhere on the page."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Reader arrives comparing Windscribe R.O.B.E.R.T.; no falsifiable proof (dated rival screenshot, side-by-side test run) is shown before the install ask",
+   "evidence": "website/vs/windscribe-robert-adblock.html has no <img> of Windscribe R.O.B.E.R.T. at all",
+   "fix": "Add one dated screenshot pair: the same page loaded with Windscribe R.O.B.E.R.T. and with Sweepr DeepBlock, captioned with browser, version and date."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "og:image is not page-specific: /og/ slug falls back to a hashed pick from 8 store assets",
+   "evidence": "server.js:3383-3405 (/og/<slug>.png has no static file in website/og/, so the server picks one of 8 store assets by slug hash and only appends a tEXt chunk)",
+   "fix": "Render a real 1200x630 PNG per comparison (rival name + 3 table rows) into website/og/vs-windscribe-robert-adblock.png so the static branch at server.js:3380 serves it."
+  },
+  {
+   "issue": "TechArticle dateModified is 2026-11-23 while the visible eyebrow says \"Verified November 2026\"; no rival-data date",
+   "evidence": "website/vs/windscribe-robert-adblock.html:36",
+   "fix": "When rival facts are re-checked, update dateModified and show \"Rival prices checked DD Mon 2026\" next to the table."
+  },
+  {
+   "issue": "Meta, og and twitter descriptions contain an em-dash; JSON-LD repeats it",
+   "evidence": "website/vs/windscribe-robert-adblock.html:15, :25, :30, :36",
+   "fix": "Replace \"banners—and how\" with \"banners, and how\" (registry: SEO-vs__windscribe-robert-adblock)."
+  }
+ ],
+ "deleteList": [
+  "Eyebrows 'Pick Windscribe R.O.B.E.R.T. when' and 'Pick SWEEPR Deepblock when' (website/vs/windscribe-robert-adblock.html:180): repeat the h2 underneath.",
+  "Topic pill badges on each explainer h2 (`span.rounded-full` beside each h2, e.g. website/vs/windscribe-robert-adblock.html:219): decoration that restates the heading.",
+  "`hover:bg-emerald-50/30` row hover on the comparison table (website/vs/windscribe-robert-adblock.html:204): implies rows are clickable when they are not."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Move #interactiveDemo above the explainers and swap step 3/5/6 images and copy; keep demo_step_completed event name and payload",
+   "why": "The 6-step demo is a logged CRM change; position and images change, tracking does not.",
+   "tribunalId": "TR-68",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Delete step 4 'AI Search Slop Cleansed' on all 9 /vs pages now, before the gate. Approve the Test Lab card retitle with the checks 1 and 7 disclosure (hrefs unchanged). Reject moving #interactiveDemo above the explainers. demo_step_completed keeps its name and payload, with indices per TR-72."
+  },
+  {
+   "registryId": "CRM-event-retargeting_audience_hit",
+   "proposedChange": "Stop firing on /vs/* (or disclose it)",
+   "why": "Fires on this page while the page promises no browsing history is logged.",
+   "tribunalId": "TR-73",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Rename the event to a neutral name (e.g. audience_segment_seen); keep the audience_segment and page_path payload and the segment values. Disclose it on /privacy. Update CRM queries in the same release."
+  },
+  {
+   "registryId": "CL-P1-6",
+   "proposedChange": "Replace hashed-pool og:image with a real per-page image at /og/vs-windscribe-robert-adblock.png",
+   "why": "Changelog says unique og:image shipped; in practice it is a hashed store asset.",
+   "tribunalId": "TR-70",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "New per-page images at versioned paths (e.g. /og/vs-adblock-plus.v1.png), 1200x630, unique per page."
+  },
+  {
+   "registryId": "SEO-vs__windscribe-robert-adblock",
+   "proposedChange": "Remove em-dash from meta description (wording otherwise unchanged)",
+   "why": "House style; zero keyword impact.",
+   "tribunalId": "TR-75",
+   "verdict": "Approve",
+   "guardrails": null
+  },
+  {
+   "registryId": "CL-notes-SOT",
+   "proposedChange": "Align browser list with canonical facts (Safari = in review)",
+   "why": "Page contradicts the single source of truth.",
+   "tribunalId": "TR-71",
+   "verdict": "Approve",
+   "guardrails": null
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "New primary hero install button linking to /download?install=1 (replaces the current hero primary).",
+   "why": "Adds an install-CTA link target carrying the registered ?install= funnel parameter; keep the parameter name.",
+   "tribunalId": "TR-74",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Verified that the hero primary is already /download?install=1 (e.g. vs/adblock-plus.html:172), so this is a label change only. Do not remove any hero /order?plan= link. Ship with or after TR-12."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/windscribe-robert-adblock.html:309); Next Steps card 1 retitled per aiTells final vs__windscribe-robert-adblock-AT14 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/windscribe-robert-adblock.html:344), href unchanged.",
+   "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass.",
+   "tribunalId": "TR-68",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Delete step 4 'AI Search Slop Cleansed' on all 9 /vs pages now, before the gate. Approve the Test Lab card retitle with the checks 1 and 7 disclosure (hrefs unchanged). Reject moving #interactiveDemo above the explainers. demo_step_completed keeps its name and payload, with indices per TR-72."
+  },
+  {
+   "registryId": "CRM-event-demo_step_completed",
+   "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+   "why": "Dashboards keyed on step 4-6 will shift by one.",
+   "tribunalId": "TR-72",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the original step_index values (1,2,3,5,6); never reuse 4. Add demo_version='5step-2026-12' to the payload. Annotate the dashboards on ship day."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Fix the server-side contradiction, SSAI overclaim and Safari claim",
+   "files": [
+    "website/vs/windscribe-robert-adblock.html"
+   ],
+   "pillar": "A",
+   "principle": "Mental Model",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Apply AT3, AT4, AT7 drafts."
+  },
+  {
+   "priority": "P0",
+   "title": "Fix the 6-step demo images, alt text and copy",
+   "files": [
+    "website/vs/windscribe-robert-adblock.html"
+   ],
+   "pillar": "C",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "steps[2].img -> /store-assets/slide-3-cookie-autoreject.png; steps[4].img -> /store-assets/slide-5-ram-tamer-privacy.png; add alt per step and set img.alt in the click handler; replace the 5 step strings with the drafts in aiTells."
+  },
+  {
+   "priority": "P1",
+   "title": "Source and date every rival claim",
+   "files": [
+    "website/vs/windscribe-robert-adblock.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Add a sources tfoot with links to the rival's own pricing/store pages and a 'checked DD Mon 2026' date; re-check quarterly."
+  },
+  {
+   "priority": "P1",
+   "title": "One primary BOFU install prompt with ability cue",
+   "files": [
+    "website/vs/windscribe-robert-adblock.html"
+   ],
+   "pillar": "D",
+   "principle": "Fogg Behavior Model",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Hero: single btn-go 'Add to my browser: 7 days free, no card' -> /download?install=1; secondary actions become text links; add 'Cancel in 1 click at /login. 14-day refund.' under it."
+  },
+  {
+   "priority": "P2",
+   "title": "Stack comparison table into cards under 640px",
+   "files": [
+    "website/vs/windscribe-robert-adblock.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Load",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Use the media query in the responsive section with data-label attributes."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove the AI-slop demo step and the 8/8 framing",
+   "files": [
+    "website/vs/windscribe-robert-adblock.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "1) Delete website/vs/windscribe-robert-adblock.html:289 and the steps[3] entry at website/vs/windscribe-robert-adblock.html:309; renumber to 5 steps. 2) At website/vs/windscribe-robert-adblock.html:344 apply aiTells final vs__windscribe-robert-adblock-AT14 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
+  }
+ ]
+}

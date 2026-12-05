@@ -115,7 +115,14 @@ export async function runDailyAdFilterPipeline(options = {}) {
     });
     const scanDurationMs = Date.now() - scanStartMs;
     const avgMsPerSite = Math.round(scanDurationMs / Math.max(1, scanResults.length));
-    const liveReachableCount = scanResults.filter((r) => r && r.liveReachable !== false && r.status !== 'unreachable').length;
+    // Only sites that actually loaded count as evaluated. Failed fetches ('unreachable' and
+    // 'unreachable_fallback_analyzed') are reported separately and never as clean results.
+    const isLiveResult = (r) => r && r.liveReachable !== false && r.status !== 'unreachable' && r.status !== 'unreachable_fallback_analyzed';
+    const liveReachableCount = scanResults.filter(isLiveResult).length;
+    const unreachableCount = scanResults.length - liveReachableCount;
+    if (selected.length < sampleSize) {
+      console.log(`[Stage 1/5 — Target Selection] Real-domain pool supplied ${selected.length}/${sampleSize} requested sites (no synthetic domains are generated).`);
+    }
     console.log(
       `[Stage 2/5 — Telemetry Check] Duration: ${(scanDurationMs / 1000).toFixed(2)}s | Avg: ${avgMsPerSite}ms/site | Live HTTP Reachable: ${liveReachableCount}/${scanResults.length}`
     );
@@ -188,7 +195,8 @@ export async function runDailyAdFilterPipeline(options = {}) {
       runId,
       timestamp: new Date().toISOString(),
       sitesSampled: selected.length,
-      sitesScanned: scanResults.length,
+      sitesScanned: liveReachableCount,
+      sitesUnreachable: unreachableCount,
       leaksDetected: allEvaluatedLeaks.length,
       autoPatchedCount: autoPatched.length,
       manualReviewCount: manualReview.length,
@@ -234,7 +242,8 @@ export async function runDailyAdFilterPipeline(options = {}) {
       scannedSites: scanResults,
       summary: {
         sitesSampled: selected.length,
-        sitesScanned: scanResults.length,
+        sitesScanned: liveReachableCount,
+      sitesUnreachable: unreachableCount,
         leaksDetected: allEvaluatedLeaks.length,
         rulesAutoPatched: autoPatched.length,
         manualReviewCount: manualReview.length
@@ -247,7 +256,8 @@ export async function runDailyAdFilterPipeline(options = {}) {
       startedAt,
       completedAt: new Date().toISOString(),
       sitesSampled: selected.length,
-      sitesScanned: scanResults.length,
+      sitesScanned: liveReachableCount,
+      sitesUnreachable: unreachableCount,
       leaksDetected: allEvaluatedLeaks.length,
       rulesAutoPatched: autoPatched.length,
       manualReviewCount: manualReview.length,
@@ -269,7 +279,8 @@ export async function runDailyAdFilterPipeline(options = {}) {
             runId,
             completedAt: new Date().toISOString(),
             sitesSampled: selected.length,
-            sitesScanned: scanResults.length,
+            sitesScanned: liveReachableCount,
+      sitesUnreachable: unreachableCount,
             leaksDetected: allEvaluatedLeaks.length,
             rulesAutoPatched: autoPatched.length,
             manualReviewCount: manualReview.length,
@@ -292,7 +303,8 @@ export async function runDailyAdFilterPipeline(options = {}) {
       ok: true,
       runId,
       sitesSampled: selected.length,
-      sitesScanned: scanResults.length,
+      sitesScanned: liveReachableCount,
+      sitesUnreachable: unreachableCount,
       leaksDetected: allEvaluatedLeaks.length,
       rulesAutoPatched: autoPatched.length,
       manualReviewCount: manualReview.length,

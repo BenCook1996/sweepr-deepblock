@@ -1,0 +1,651 @@
+{
+ "slug": "setup__orion-browser-macos-ios",
+ "url": "/setup/orion-browser-macos-ios",
+ "file": "website/setup/orion-browser-macos-ios.html",
+ "grade": "D",
+ "gradeRationale": "States twice that \"SWEEPR Deepblock v1.4.1 ships a native Apple Safari Web Extension for macOS & iOS\" (Safari is in App Store review, not live), claims \"Testing on WebKit shows...\" with no test published, and the H1 promises iOS while the body says iOS is unsupported. Orion's extension support is partial, yet the page asserts full rule and cookie support with no caveat on tab sleep.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Honest about WKWebView limits, dishonest about Safari, and unproven on Orion itself.",
+ "aiTells": [
+  {
+   "id": "setup__orion-browser-macos-ios-AT1",
+   "location": "website/setup/orion-browser-macos-ios.html:184",
+   "element": "Direct Answer paragraph",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.1 ships a native Apple Safari Web Extension for macOS & iOS, while Orion browser itself remains unsupported on iOS/WKWebView.",
+   "draft": "The Safari version of Sweepr DeepBlock is in App Store review. Until it is live there is nothing to install on iPhone or iPad.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The Safari version of Sweepr DeepBlock is in App Store review. Until it is live there is nothing to install on iPhone or iPad.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: removed the false 'ships a native Safari Web Extension'; Safari correctly in App Store review."
+    }
+   ],
+   "final": "The Safari version of Sweepr DeepBlock is in App Store review. Until it is live there is nothing to install on iPhone or iPad.",
+   "iterationNote": "R1 approved: removed the false 'ships a native Safari Web Extension'; Safari correctly in App Store review.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT2",
+   "location": "website/setup/orion-browser-macos-ios.html:184",
+   "element": "Direct Answer paragraph",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "On macOS, Orion includes an experimental Chrome/Firefox extension bridge that runs SWEEPR Deepblock v1.4.1 (36,019 static rules, GDPR cookie auto-rejection, URL tracking parameter stripping) on top of WebKit’s battery-efficient engine.",
+   "draft": "On a Mac, Orion can install Firefox and Chrome add-ons. Its support is still marked experimental, so test the 8-point lab after you install.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "On a Mac, Orion can install Firefox and Chrome add-ons. Its support is still marked experimental, so test the 8-point lab after you install.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: honest 'experimental' caveat plus a check step; 'battery-efficient' adjective and rule dump cut."
+    }
+   ],
+   "final": "On a Mac, Orion can install Firefox and Chrome add-ons. Its support is still marked experimental, so test the 8-point lab after you install.",
+   "iterationNote": "R1 approved: honest 'experimental' caveat plus a check step; 'battery-efficient' adjective and rule dump cut.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT3",
+   "location": "website/setup/orion-browser-macos-ios.html:197",
+   "element": "architecture paragraph",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Testing on WebKit shows Firefox Add-ons builds often integrate more predictably with Orion’s WebExtension shim",
+   "draft": "(publish the test with date and Orion version, or delete this sentence)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(publish the test with date and Orion version, or delete this sentence)",
+     "verdict": "rejected",
+     "notes": "No published Orion test exists in the repo, so choose: delete. Final = remove 'Testing on WebKit shows ... shim' from :197 (deleteList owner to add it).",
+     "revised": "[DELETE] No Orion test is published; remove the sentence 'Testing on WebKit shows ... WebExtension shim' from the architecture paragraph."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] No Orion test is published; remove the sentence 'Testing on WebKit shows ... WebExtension shim' from the architecture paragraph.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "[DELETE] No Orion test is published; remove the sentence 'Testing on WebKit shows ... WebExtension shim' from the architecture paragraph.",
+   "iterationNote": "R1 forced a choice on an unpublished test; R2 approved deleting it.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT4",
+   "location": "website/setup/orion-browser-macos-ios.html:197",
+   "element": "architecture paragraph",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Your single Pro license covers up to 5 desktop/Android Firefox installs.",
+   "draft": "One Pro licence covers 5 devices in any supported browser.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One Pro licence covers 5 devices in any supported browser.",
+     "verdict": "rejected",
+     "notes": "'in any supported browser' is ambiguous on a page about a browser that is only experimental. \"One Pro licence covers 5 devices, Orion on your Mac included.\"",
+     "revised": "One Pro licence covers 5 devices, Orion on your Mac included."
+    },
+    {
+     "round": 2,
+     "proposal": "One Pro licence covers 5 devices, Orion on your Mac included.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "One Pro licence covers 5 devices, Orion on your Mac included.",
+   "iterationNote": "R1 fixed 'any supported browser' on an experimental browser; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT5",
+   "location": "website/setup/orion-browser-macos-ios.html:189",
+   "element": "caveat bullet 1",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "As confirmed across r/OrionBrowser, desktop adblockers synced or installed on Orion iOS cannot reliably execute background filter updates inside WKWebView.",
+   "draft": "On iPhone and iPad, Orion cannot run desktop add-ons fully. Use Orion's own Content Blocker there.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "On iPhone and iPad, Orion cannot run desktop add-ons fully. Use Orion's own Content Blocker there.",
+     "verdict": "rejected",
+     "notes": "'cannot run desktop add-ons fully' is vague. Say the support fact: \"Sweepr DeepBlock does not support Orion on iPhone or iPad. Use Orion's built-in content blocker there.\"",
+     "revised": "Sweepr DeepBlock does not support Orion on iPhone or iPad. Use Orion's built-in content blocker there."
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock does not support Orion on iPhone or iPad. Use Orion's built-in content blocker there.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Sweepr DeepBlock does not support Orion on iPhone or iPad. Use Orion's built-in content blocker there.",
+   "iterationNote": "R1 replaced the vague 'cannot run fully' with a clear support statement; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT6",
+   "location": "website/setup/orion-browser-macos-ios.html:188",
+   "element": "callout h2",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Honest Caveats: Orion iOS WKWebView & Built-In Blocker Conflicts",
+   "draft": "What does not work on Orion",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What does not work on Orion",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: 'Honest Caveats' and WKWebView jargon cut to a plain, direct h2."
+    }
+   ],
+   "final": "What does not work on Orion",
+   "iterationNote": "R1 approved: 'Honest Caveats' and WKWebView jargon cut to a plain, direct h2.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT7",
+   "location": "website/setup/orion-browser-macos-ios.html:241",
+   "element": "FAQ 3 answer",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.1 ships a native Apple Safari Web Extension for macOS & iOS (alongside Chromium 116+ desktop and Gecko 128.0+ desktop/Android browsers)",
+   "draft": "Not yet. The Safari version is in App Store review. Today it runs on Chrome, Edge, Brave, Opera and Firefox (desktop and Android).",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Not yet. The Safari version is in App Store review. Today it runs on Chrome, Edge, Brave, Opera and Firefox (desktop and Android).",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: false Safari availability removed; lists the five live browsers."
+    }
+   ],
+   "final": "Not yet. The Safari version is in App Store review. Today it runs on Chrome, Edge, Brave, Opera and Firefox (desktop and Android).",
+   "iterationNote": "R1 approved: false Safari availability removed; lists the five live browsers.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT8",
+   "location": "website/setup/orion-browser-macos-ios.html:166",
+   "element": "#glueStatusCard p (above h1)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Tested against live ad scripts, cookie pop-ups, and tab memory limits.",
+   "draft": "Check it on your own Orion for Mac: the 8-point test lab takes 30 seconds.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check it on your own Orion for Mac: the 8-point test lab takes 30 seconds.",
+     "verdict": "rejected",
+     "notes": "Criterion 2 + Browser Swap Test FAIL: swap 'Orion' for any other browser and \"Check it on your own Orion for Mac: the 8-point test lab takes 30 seconds.\" still works. Criterion 10 FAIL: the same <p> already ends 'Run the 8-point adblock test lab in 30 seconds', so the card now names the lab twice. Replace the whole <p> (keep the /tools/test-lab link on 'test lab') with one line that carries a Orion fact, e.g. \"Orion's add-on support is marked experimental. Run the 8-point test lab on your Mac after you install.\"",
+     "revised": "Orion's add-on support is marked experimental. Run the 8-point test lab on your Mac after you install."
+    },
+    {
+     "round": 2,
+     "proposal": "Orion's add-on support is marked experimental. Run the 8-point test lab on your Mac after you install.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Orion's add-on support is marked experimental. Run the 8-point test lab on your Mac after you install.",
+   "iterationNote": "R1 caught a browser-swappable status line that named the test lab twice; R2 approved with a browser-specific step as the whole <p>.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT9",
+   "location": "website/setup/orion-browser-macos-ios.html:249",
+   "element": "closing CTA block h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Block Ads, Cookie Banners & Trackers Across 5 Devices",
+   "draft": "One licence covers Orion for Mac and 4 more devices",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One licence covers Orion for Mac and 4 more devices",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: \"One licence covers Orion for Mac and 4 more devices\" works on all 17 guides by changing one word; only the browser name is specific. Criterion 4: no stance. Use a Orion-only fact and keep under ~60 chars, e.g. \"Orion on Mac: experimental, but one licence covers 5 devices\"",
+     "revised": "Orion on Mac: experimental, but one licence covers 5 devices"
+    },
+    {
+     "round": 2,
+     "proposal": "Orion on Mac: experimental, but one licence covers 5 devices",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Orion on Mac: experimental, but one licence covers 5 devices",
+   "iterationNote": "R1 caught a browser-swappable h2; R2 approved with a browser-only fact.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT10",
+   "location": "website/setup/orion-browser-macos-ios.html:250",
+   "element": "closing CTA block paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 static declarativeNetRequest rules (20,000 EasyList ads & trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 queryTransform stripping 229 tracking parameters) plus 100 OTA delta rules and 10-minute background tab hibernation.",
+   "draft": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+     "verdict": "rejected",
+     "notes": "Facts check out against BRIEF (7 days, no card, £1.99/£4.99/£29.99, 14-day refund). But Browser Swap Test FAIL: the paragraph is identical on all 17 guides and never says how to get it onto Orion. Criterion 7: front-load the Orion install route (Firefox Add-ons or the Chrome Web Store), then the price. Suggest: \"Add it to Orion on your Mac from Firefox Add-ons and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.\"",
+     "revised": "Add it to Orion on your Mac from Firefox Add-ons and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it to Orion on your Mac from Firefox Add-ons and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Add it to Orion on your Mac from Firefox Add-ons and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+   "iterationNote": "R1 caught a paragraph identical on all guides; R2 approved with the browser's install route first, prices per BRIEF.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT11",
+   "location": "website/setup/orion-browser-macos-ios.html:290",
+   "element": "Next Steps card 2 body",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Install in 1 click with no credit card needed.",
+   "draft": "Add it from the Firefox Add-ons (AMO) or Chrome Web Store. The 7-day trial needs no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from the Firefox Add-ons (AMO) or Chrome Web Store. The 7-day trial needs no card.",
+     "verdict": "rejected",
+     "notes": "Criterion 8: 'from the Firefox Add-ons (AMO)'-style wording is ungrammatical and 'AMO' is jargon; store names take no 'the'. Card title already says 'Start 7-Day Trial', so shorten the repeat. Suggest: \"Add it from Firefox Add-ons or Chrome Web Store. No card for 7 days.\"",
+     "revised": "Add it from Firefox Add-ons or Chrome Web Store. No card for 7 days."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it from Firefox Add-ons or Chrome Web Store. No card for 7 days.",
+     "verdict": "rejected",
+     "notes": "Grammar: 'or the Chrome Web Store' (my R1 note was wrong to drop every 'the'). Use: \"Add it from Firefox Add-ons or the Chrome Web Store. No card for 7 days.\"",
+     "revised": "Add it from Firefox Add-ons or the Chrome Web Store. No card for 7 days."
+    },
+    {
+     "round": 3,
+     "proposal": "Add it from Firefox Add-ons or the Chrome Web Store. No card for 7 days.",
+     "verdict": "approved",
+     "notes": "Approved: R2 notes addressed exactly; A-grade on CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Add it from Firefox Add-ons or the Chrome Web Store. No card for 7 days.",
+   "iterationNote": "R1 fixed 'the Firefox Add-ons (AMO)'; R2 restored 'the Chrome Web Store'; R3 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT12",
+   "location": "website/setup/orion-browser-macos-ios.html:295",
+   "element": "Next Steps card 3 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Keep renewals flat with 1-click portal cancellation.",
+   "draft": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: identical on every guide, no Orion fact. Criterion 8: '/login' is a URL path, not words; write 'from your account' and link it to /login. Card title is 'See Flat Pricing', so keep the price first. Suggest: \"£1.99 for month one, then £4.99 a month for your Mac and 4 more devices. Cancel in 1 click from your account.\"",
+     "revised": "£1.99 for month one, then £4.99 a month for your Mac and 4 more devices. Cancel in 1 click from your account."
+    },
+    {
+     "round": 2,
+     "proposal": "£1.99 for month one, then £4.99 a month for your Mac and 4 more devices. Cancel in 1 click from your account.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "£1.99 for month one, then £4.99 a month for your Mac and 4 more devices. Cancel in 1 click from your account.",
+   "iterationNote": "R1 replaced the raw '/login' path and added a browser fact; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__orion-browser-macos-ios-AT13",
+   "location": "website/setup/orion-browser-macos-ios.html:331",
+   "element": "mobile sticky bar subline + \"Install Now\" button",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "14-Day Money-Back Guarantee",
+   "draft": "Orion for Mac is a desktop browser. Copy the link for your computer.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Orion for Mac is a desktop browser. Copy the link for your computer.",
+     "verdict": "rejected",
+     "notes": "Orion does run on iPhone, so 'Orion for Mac is a desktop browser' invites the wrong install; send them to the Mac. Criterion 10 FAIL (fit): the subline is a 11px .truncate div beside the 44px button; at 390px about 40 characters fit, and \"Orion for Mac is a desktop browser. Copy the link for your computer.\" is 68 so it gets cut mid-sentence. Use a short Orion-specific subline, e.g. \"Open this page on your Mac\" (26 chars), and rename the button 'Copy install link' so the label says what happens (criterion 9). The href change is already logged as CRM-install-param.",
+     "revised": "Subline: \"Open this page on your Mac\". Button: \"Copy install link\"."
+    },
+    {
+     "round": 2,
+     "proposal": "Subline: \"Open this page on your Mac\". Button: \"Copy install link\".",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Subline: \"Open this page on your Mac\". Button: \"Copy install link\".",
+   "iterationNote": "R1 caught a false or cut-off subline; R2 approved (measured fit at 390px beside 'Copy install link'). New button is a proposal under CRM-install-param.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Dated test lab result screenshot from Orion for Mac (Orion version shown) with Sweepr DeepBlock installed from AMO; list which of the 8 checks pass.",
+  "Annotated screenshot of the real Firefox Add-ons (AMO) or Chrome Web Store listing and its permission dialog on Orion for Mac (WebP, 1200px wide, alt text) placed inside step 1.",
+  "A 10-second screen recording (WebM/MP4, muted, poster frame) of a clean Orion for Mac profile: install, pin icon, open a cookie-banner site, banner rejected. Place after the steps."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "Tab & RAM Tamer relies on chrome.tabs.discard (extension/background.js:39 checks support); the page only says behaviours \"differ\" (website/setup/orion-browser-macos-ios.html:189). | No sentence on this page explains the permissions the Firefox Add-ons (AMO) or Chrome Web Store prompt will show. extension/manifest.json:16-32 requests host_permissions <all_urls>, tabs, scripting, identity and identity.email.",
+   "fix": "\"Tab sleep may not work in Orion. Ad and cookie blocking are the parts to check in the test lab.\" | Add above the install step: \"Firefox Add-ons (AMO) or Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\" Link to /privacy."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "Install steps <ol> at website/setup/orion-browser-macos-ios.html:221 start at y=3262px of 6868px on mobile 390 (3.9 screens down) and y=1863px on desktop 1440 (measured with headless Chrome against localhost:3456). Glue card, header, Direct Answer, caveats, architecture card and table all come first.",
+   "fix": "Move the <ol> section directly under </header> and rename it \"Install on Orion for Mac in 3 steps\". Push the architecture card and table below the FAQ."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "FKGL 12.47 on main prose (computeFkglFromHtml, target <= 8). Jargon in body: \"declarativeNetRequest\", \"queryTransform\", \"Shadow-DOM\", \"OTA delta rules\", \"scriptlet\". CTA block paragraph website/setup/orion-browser-macos-ios.html:250 is one 50-word sentence.",
+   "fix": "Keep one plain sentence per mechanism (\"It blocks ad requests before they load\"). Move rule counts and API names into a <details> \"Technical detail\" block. Re-run computeFkglFromHtml until <= 8."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "The 36,019-rule breakdown appears in the Direct Answer or architecture card and again in the CTA block (website/setup/orion-browser-macos-ios.html:250). Three CTA zones close the page: CTA block, \"Related Browser Setups\" (website/setup/orion-browser-macos-ios.html:259), \"Next Steps\" (website/setup/orion-browser-macos-ios.html:280).",
+   "fix": "State the rule count once, in the technical <details>. Keep one closing block: the Next Steps grid, with the install card first."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Body says \"SWEEPR Deepblock\" while nav (website/setup/orion-browser-macos-ios.html:91) and sticky bar say \"Sweepr DeepBlock\". The page speaks as a faceless brand; no first-person maker voice. 1 em-dashes in main prose (countEmDashes).",
+   "fix": "Replace every \"SWEEPR Deepblock\" with \"Sweepr DeepBlock\". Write tips as the maker: \"I tested this on ...\" only where a test exists. Replace each em-dash with a full stop or comma."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "H1 \"Orion Browser Ad Blocker (macOS & iOS)\" (website/setup/orion-browser-macos-ios.html:173) but step heading says \"macOS Only\" and iOS is unsupported. | One tool, four names on this page: \"8-point adblock test lab\" (website/setup/orion-browser-macos-ios.html:166), \"Verify in Live Test Lab\", \"Live Anti-Detection Test Lab\", \"Run 8/8 Adblock Test Lab\".",
+   "fix": "H1 should say macOS; iOS answer goes in one FAQ (registry SEO-setup__orion-browser-macos-ios). | Use one label everywhere: \"8-point test lab\"."
+  },
+  {
+   "law": "Paradox of the Active User",
+   "status": "Fail",
+   "evidence": "Users scan for \"how do I install on Orion for Mac\". The numbered steps start 3.9 mobile screens down (y=3262px). The first screen is a status card plus a 3-line H1.",
+   "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "Mobile first screen CTAs (render/setup__orion-browser-macos-ios.json mobile.aboveFoldCtas): ['🇬🇧 EN', 'Login', 'Install via Mozilla AMO (macOS) →', 'Verify in Live Test Lab', 'Pro Plans (£1.99 Intro)', 'Install Now']. Hero row website/setup/orion-browser-macos-ios.html:176 offers install, test lab and \"Pro Plans (£1.99 Intro)\" side by side.",
+   "fix": "One primary button (store install). Demote the test lab to a text link after the steps. Delete the pricing button from the hero."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/setup__orion-browser-macos-ios.json mobile.tapUnder24=2, tapUnder44=2; samples ['Mozilla Add-ons (AMO) 181x20', 'Live Anti-Detection Test Lab 219x20']. Inline store links inside steps are 20px tall.",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; } and make the in-step store link a full .btn (min-height:48px)."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "nav.js:398 already detects the browser (detectedPlatform) but this page never uses it. No official store badge, no screenshot of the Firefox Add-ons (AMO) or Chrome Web Store listing.",
+   "fix": "If detectedPlatform does not match Orion for Mac, show a one-line note above step 1: \"You are on X. Use the X guide instead.\" Add the official Firefox Add-ons (AMO) or Chrome Web Store badge as the step-1 button."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Needs Work",
+   "evidence": "Next Steps grid (website/setup/orion-browser-macos-ios.html:283) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+   "fix": "Order: 1. Install on Orion for Mac, 2. Run the test lab, 3. See prices."
+  },
+  {
+   "law": "Occam's Razor",
+   "status": "Needs Work",
+   "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/orion-browser-macos-ios.html:259), Next Steps, then an 18-link footer. Mobile doc height 6868px.",
+   "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Orion for Mac users."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Fail",
+   "evidence": "Ability is lowered at the moment of the prompt: the Firefox Add-ons (AMO) or Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/orion-browser-macos-ios.html:173 and the step list).",
+   "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+   "evidence": "render/setup__orion-browser-macos-ios.json desktop.maxLineCh=91, longLinesOver90ch=10",
+   "fix": "main p, main li { max-width: 72ch; } (the callout <div> and .glass-card sections have no max-width on their text)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "2 inline links under 24px tall, below WCAG 2.2 target size.",
+   "evidence": "render/setup__orion-browser-macos-ios.json mobile.tapSamples=['Mozilla Add-ons (AMO) 181x20', 'Live Anti-Detection Test Lab 219x20']",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "3 text elements under 12px (text-[10px]/text-[11px] badge pills) and 28 under 14px.",
+   "evidence": "render/setup__orion-browser-macos-ios.json mobile.fontUnder12=3, fontUnder14=28",
+   "fix": "Replace text-[10px] and text-[11px] with text-xs (12px) on badges; set table cells to text-[15px] on < 640px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Page is 6868px tall on a 844px screen and the install steps sit at y=3262px.",
+   "evidence": "headless Chrome 390x844 measurement; render/setup__orion-browser-macos-ios.json mobile.docHeightPx=6868",
+   "fix": "Move the steps under the header (see Front-Load fix). Collapse the table and architecture card into <details> on < 768px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Orion for Mac extensions cannot be installed from a phone, yet the hero button and the sticky \"Install Now\" are the same as on desktop. Mobile Chrome/Safari users hit a store page they cannot use.",
+   "evidence": "website/setup/orion-browser-macos-ios.html:333 links /download?install=1; server.js /download handler only redirects desktop Chromium/Firefox UAs.",
+   "fix": "On < 768px swap the sticky button for \"Copy link for desktop\" (navigator.share with clipboard fallback). Keep the href for desktop."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "The page sells tracker blocking but loads GA4 (G-01MNBQSL9K) through a first-party /metrics proxy, and never says so.",
+   "evidence": "website/setup/orion-browser-macos-ios.html:37-68 (gtag config with transport_url /metrics, lazy /metrics/js loader)",
+   "fix": "Add one line in the footer of setup pages: \"This site counts visits with Google Analytics, sent through my own server. No ad pixels.\" Link /privacy. (GA4 transport itself is registry CRM-ga4-firstparty; do not change it here.)"
+  },
+  {
+   "issue": "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable.",
+   "evidence": "extension/manifest.json:24-25 (identity, identity.email); extension/background.js:1354-1372 getProfileUserInfo",
+   "fix": "In the permission explainer add: \"It can read your browser account email only to restore your licence. It is not used for ads.\""
+  },
+  {
+   "issue": "\"See Flat Pricing\" and \"Keep renewals flat\" contradict the real price step from £1.99 to £4.99 a month.",
+   "evidence": "website/setup/orion-browser-macos-ios.html:294, website/setup/orion-browser-macos-ios.html:295",
+   "fix": "\"See what you pay after the trial\" / \"£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.\""
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "iPhone visitors (likely, given \"iOS\" in H1) get a hero button to AMO they cannot use and no honest fallback.",
+   "evidence": "website/setup/orion-browser-macos-ios.html:176",
+   "fix": "On iOS UA show: \"No iPhone version yet. The Safari version is in App Store review.\" and hide the AMO button."
+  },
+  {
+   "stage": "Discovery",
+   "issue": "Time to Value: a visitor scrolls 3.9 mobile screens past 5 blocks before the first install step.",
+   "evidence": "steps at y=3262px (mobile), y=1863px (desktop)",
+   "fix": "Steps first, explanation after."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "No \"what happens after you click Add\" block: the welcome tab, the toolbar pin, the trial start and the day-8 Pro lock are not shown in order.",
+   "evidence": "steps website/setup/orion-browser-macos-ios.html:221 mention the trial in a parenthetical only",
+   "fix": "Add a 3-line \"After install\" list: \"A welcome tab opens. Pin the icon from the puzzle menu. Your 7-day Pro trial starts now; on day 8 Pro features lock unless you pick a plan.\""
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No troubleshooting or support exit: nothing for \"the store button does nothing\" or \"YouTube still shows ads\".",
+   "evidence": "no link to /support between the steps and the FAQ",
+   "fix": "Add after the steps: \"Stuck? Email support@sweeprdeepblock.com with your Orion for Mac version. A person replies, not a bot.\""
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "TechArticle dateModified is 2026-11-23 but the visible card says verified 4 Dec 2026.",
+   "evidence": "website/setup/orion-browser-macos-ios.html:36 JSON-LD dateModified vs website/setup/orion-browser-macos-ios.html:163",
+   "fix": "Set dateModified to the date of the last real content change on this page; keep the two in sync from one build value. (Schema change: registry conflict.)"
+  },
+  {
+   "issue": "Setup article carries a SoftwareApplication with a 4-offer AggregateOffer that duplicates /pricing; it adds pricing noise to a how-to result.",
+   "evidence": "website/setup/orion-browser-macos-ios.html:36 offers AggregateOffer lowPrice 1.99 highPrice 89.99",
+   "fix": "Keep SoftwareApplication @id reference only; let /pricing own offers. (Schema change: registry conflict.)"
+  }
+ ],
+ "deleteList": [
+  "Sentence \"Testing on WebKit shows ...\" (website/setup/orion-browser-macos-ios.html:197): unpublished test presented as evidence.",
+  "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/orion-browser-macos-ios.html:178): pricing before install splits attention; pricing is 1 click away in the nav.",
+  "Closing CTA block section (website/setup/orion-browser-macos-ios.html:250): repeats the rule breakdown and duplicates Next Steps.",
+  "\"Related Browser Setups & Guides\" grid (website/setup/orion-browser-macos-ios.html:259): third link farm before an 18-link footer; keep at most 2 links inside the FAQ instead."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-setup__orion-browser-macos-ios",
+   "proposedChange": "H1 to \"Orion Browser Ad Blocker for macOS: Setup Guide (iOS limits explained)\"; meta description keeps \"Kagi Orion\".",
+   "why": "H1 promises iOS support that does not exist.",
+   "tribunalId": "TR-52",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Hub h1: 'Sweepr DeepBlock Setup Guides for 17 Browsers' (keeps 'Setup Guides'). Orion h1 keeps 'Orion' and 'iOS'. Titles, slugs and canonicals unchanged."
+  },
+  {
+   "registryId": "CL-notes-SOT",
+   "proposedChange": "Replace both Safari availability statements with \"in App Store review\".",
+   "why": "Canonical: Safari not live.",
+   "tribunalId": "TR-47",
+   "verdict": "Approve",
+   "guardrails": null
+  },
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Change the static \"Last verified\" card body on this page to a Orion for Mac-specific line and move the card below the install steps.",
+   "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages.",
+   "tribunalId": "TR-46",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Move the card below the install steps; keep its id. Wording must stay true: 'v1.4.1 release tests' unless that browser was actually tested, never 'tested on <browser>' without a test record. Exclude the protected /setup/thorium-chromium-browser and /setup/brave-macos-apple-silicon."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+   "why": "The sticky button sends phone visitors to a store they cannot install from.",
+   "tribunalId": "TR-50",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Exclude kiwi-browser-android and mozilla-firefox-desktop-android (and any browser that installs extensions on Android); also exclude the protected setup winners. Implement as one body-class switch, mobile only. 'Copy install link' fires a new event install_link_copied, not extension_install_started. Template ?install=1 hrefs stay intact."
+  },
+  {
+   "registryId": "SEO-setup__orion-browser-macos-ios",
+   "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+   "why": "Visible date and schema date disagree; offers duplicate /pricing.",
+   "tribunalId": "TR-51",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Set each page's TechArticle dateModified to the real last-edit date (git). Replace the AggregateOffer with one Offer: price 1.99 GBP, description 'First month, then £4.99/month', matching CL-notes-SOT. Never add ratings or reviews to make the page eligible. Exclude thorium and brave-macos-apple-silicon. Verify with Rich Results Test."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+   "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use.",
+   "tribunalId": "TR-50",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Exclude kiwi-browser-android and mozilla-firefox-desktop-android (and any browser that installs extensions on Android); also exclude the protected setup winners. Implement as one body-class switch, mobile only. 'Copy install link' fires a new event install_link_copied, not extension_install_started. Template ?install=1 hrefs stay intact."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Remove false Safari availability and unproven test claim",
+   "files": [
+    "website/setup/orion-browser-macos-ios.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "aiTells drafts for Direct Answer, architecture paragraph and FAQ 3."
+  },
+  {
+   "priority": "P0",
+   "title": "Move the Orion for Mac install steps into the first screen",
+   "files": [
+    "website/setup/orion-browser-macos-ios.html"
+   ],
+   "pillar": "D",
+   "principle": "Paradox of the Active User",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Cut the <section> containing <ol> (website/setup/orion-browser-macos-ios.html:221) and paste it directly after </header>. Put the store button inside step 1."
+  },
+  {
+   "priority": "P1",
+   "title": "Add a permission explainer above the store button",
+   "files": [
+    "website/setup/orion-browser-macos-ios.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Insert a <p class=\"text-sm\"> with: \"Firefox Add-ons (AMO) or Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\""
+  },
+  {
+   "priority": "P1",
+   "title": "Replace template CTA and Next Steps copy with the drafts in aiTells",
+   "files": [
+    "website/setup/orion-browser-macos-ios.html"
+   ],
+   "pillar": "A",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete the CTA block; reorder Next Steps to install, test lab, prices; replace \"1 click\" and \"flat\" claims."
+  },
+  {
+   "priority": "P2",
+   "title": "Cap line length and fix tap targets",
+   "files": [
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Fitts's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "main p, main li { max-width:72ch } and main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px }; badges text-xs."
+  },
+  {
+   "priority": "P1",
+   "title": "Mobile fallback for a desktop-only browser",
+   "files": [
+    "website/setup/orion-browser-macos-ios.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "At < 768px show: \"Orion for Mac add-ons install on a computer. Copy this page link and open it there.\" with a navigator.share/clipboard button; hide the store button."
+  }
+ ]
+}

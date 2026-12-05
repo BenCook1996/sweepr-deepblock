@@ -1,0 +1,730 @@
+{
+ "slug": "setup__thorium-chromium-browser",
+ "url": "/setup/thorium-chromium-browser",
+ "file": "website/setup/thorium-chromium-browser.html",
+ "grade": "F",
+ "gradeRationale": "Protected ranking winner, audited in full. Same date-forging status script as the Brave Mac page (lines 168-181), v1.4.0 eleven times against canonical v1.4.1, a false \"form-dirty\" tab claim, and an overclaim that Firefox offers \"guaranteed long-term MV2/WebRequest support\". FKGL 12.96, the worst of the batch bar Firefox. The security-lag stance is a real opinion but it is unsourced. [Verifier: lowered from D because same date-forging script (lines 168-181) as the investing-tradingview winner (F), v1.4.0 x11 against v1.4.1 on the same page, and a false \"form-dirty\" claim; contradictory facts plus fabricated freshness meet the F definition]",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "F"
+ },
+ "summary": "Useful contrarian advice about Thorium patch lag, delivered with a fake freshness badge, a stale version and two overclaims.",
+ "aiTells": [
+  {
+   "id": "setup__thorium-chromium-browser-AT1",
+   "location": "website/setup/thorium-chromium-browser.html:163",
+   "element": "#glueVerifiedText (rewritten by script at lines 168-181)",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Verified Working as of Dec 2026 / Chrome v131",
+   "draft": "Last tested by me on Thorium, v1.4.1: <real test date>",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Last tested by me on Thorium, v1.4.1: <real test date>",
+     "verdict": "rejected",
+     "notes": "Placeholder ok, but Browser Swap Test FAIL: only the date varies. Name the build: \"Tested [date] on Thorium [version] (Chromium [n]), extension v1.4.1\". Cut 'by me'. Delete the date-forging script at :168-181. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Tested [date] on Thorium [version] (Chromium [n]), extension v1.4.1"
+    },
+    {
+     "round": 2,
+     "proposal": "Tested [date] on Thorium [version] (Chromium [n]), extension v1.4.1",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Tested [date] on Thorium [version] (Chromium [n]), extension v1.4.1",
+   "iterationNote": "R1 asked the stamp to name the Thorium build, not only the date; R2 approved. Owner fills each [ ] from a real test, and the date script at :168-181 is deleted. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT2",
+   "location": "website/setup/thorium-chromium-browser.html:188",
+   "element": "hero subhead p",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Honest setup guide for Thorium (AVX2 / SSE4 / LTO Chromium builds): understand Manifest V2 limits, single-maintainer Chromium patch lag, and how to configure SWEEPR Deepblock v1.4.0 cleanly.",
+   "draft": "Thorium is fast, but one person maintains it and security fixes can arrive late. Here is how to run Sweepr DeepBlock v1.4.1 on it, and when to pick another browser.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Thorium is fast, but one person maintains it and security fixes can arrive late. Here is how to run Sweepr DeepBlock v1.4.1 on it, and when to pick another browser.",
+     "verdict": "rejected",
+     "notes": "Criterion 3 FAIL: 'Thorium is fast' is an unbacked adjective. Say why: \"Thorium is Chromium tuned for newer CPUs, kept by one person, so security fixes can arrive late. Here is how to run Sweepr DeepBlock v1.4.1 on it, and when to use another browser.\" Keeps 'Thorium' and 'Chromium' (primary keyword). Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Thorium is Chromium tuned for newer CPUs, kept by one person, so security fixes can arrive late. Here is how to run Sweepr DeepBlock v1.4.1 on it, and when to use another browser."
+    },
+    {
+     "round": 2,
+     "proposal": "Thorium is Chromium tuned for newer CPUs, kept by one person, so security fixes can arrive late. Here is how to run Sweepr DeepBlock v1.4.1 on it, and when to use another browser.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Thorium is Chromium tuned for newer CPUs, kept by one person, so security fixes can arrive late. Here is how to run Sweepr DeepBlock v1.4.1 on it, and when to use another browser.",
+   "iterationNote": "R1 cut the unbacked 'fast' for the CPU-tuning fact; R2 approved, keeps the Thorium/Chromium keyword. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT3",
+   "location": "website/setup/thorium-chromium-browser.html:198",
+   "element": "Direct Answer paragraph",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "However, Thorium is maintained by a single developer (Alex313031) and frequently trails upstream Chromium security releases.",
+   "draft": "Thorium has one maintainer, so its Chromium version can trail Chrome. Compare its release page with Chrome's before you bank in it.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Thorium has one maintainer, so its Chromium version can trail Chrome. Compare its release page with Chrome's before you bank in it.",
+     "verdict": "rejected",
+     "notes": "'bank in it' reads as a typo; write 'before you use it for banking'. Otherwise good. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Thorium has one maintainer, so its Chromium version can trail Chrome. Compare its release page with Chrome's before you use it for banking."
+    },
+    {
+     "round": 2,
+     "proposal": "Thorium has one maintainer, so its Chromium version can trail Chrome. Compare its release page with Chrome's before you use it for banking.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Thorium has one maintainer, so its Chromium version can trail Chrome. Compare its release page with Chrome's before you use it for banking.",
+   "iterationNote": "R1 fixed 'bank in it'; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT4",
+   "location": "website/setup/thorium-chromium-browser.html:202",
+   "element": "callout h2",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Honest Trade-Offs: Security Patch Lag & Anti-Stacking",
+   "draft": "Before you use Thorium: patch lag and one-blocker rule",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Before you use Thorium: patch lag and one-blocker rule",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: 'Honest Trade-Offs' hedge cut; keeps the Thorium patch-lag stance. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "Before you use Thorium: patch lag and one-blocker rule",
+   "iterationNote": "R1 approved: 'Honest Trade-Offs' hedge cut; keeps the Thorium patch-lag stance. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT5",
+   "location": "website/setup/thorium-chromium-browser.html:203",
+   "element": "callout bullet 1",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Community discussions on r/browsers note that Thorium builds often lag behind upstream Chromium zero-day security fixes.",
+   "draft": "Check Thorium's Chromium version against Chrome's. If it is behind, keep banking in Chrome or LibreWolf.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check Thorium's Chromium version against Chrome's. If it is behind, keep banking in Chrome or LibreWolf.",
+     "verdict": "rejected",
+     "notes": "Criterion 10 FAIL: repeats AT3 ('Compare its release page with Chrome's'). Make this bullet the how-to: \"Open chrome://settings/help and compare the Chromium number with Chrome's latest. If Thorium is behind, do your banking in Chrome or LibreWolf.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Open chrome://settings/help and compare the Chromium number with Chrome's latest. If Thorium is behind, do your banking in Chrome or LibreWolf."
+    },
+    {
+     "round": 2,
+     "proposal": "Open chrome://settings/help and compare the Chromium number with Chrome's latest. If Thorium is behind, do your banking in Chrome or LibreWolf.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Open chrome://settings/help and compare the Chromium number with Chrome's latest. If Thorium is behind, do your banking in Chrome or LibreWolf.",
+   "iterationNote": "R1 caught a repeat of AT3 and made it the chrome://settings/help how-to; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT6",
+   "location": "website/setup/thorium-chromium-browser.html:211",
+   "element": "architecture paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Total Tab & RAM Tamer uses chrome.tabs.discard after 10 minutes idle (exempting active, pinned, audio, and form-dirty tabs).",
+   "draft": "Tab sleep puts tabs you have not used for 10 minutes to sleep. It skips the tab you are on, pinned tabs and tabs playing sound.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Tab sleep puts tabs you have not used for 10 minutes to sleep. It skips the tab you are on, pinned tabs and tabs playing sound.",
+     "verdict": "rejected",
+     "notes": "Good: false 'form-dirty' claim removed. Thorium inherits Chromium's Memory Saver, so two timers can fight. Add: \"Turn off Memory Saver in chrome://settings/performance if you use this.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Tab sleep puts tabs you have not used for 10 minutes to sleep. It skips the tab you are on, pinned tabs and tabs playing sound. If you use it, turn off Memory Saver in chrome://settings/performance so two timers do not fight."
+    },
+    {
+     "round": 2,
+     "proposal": "Tab sleep puts tabs you have not used for 10 minutes to sleep. It skips the tab you are on, pinned tabs and tabs playing sound. If you use it, turn off Memory Saver in chrome://settings/performance so two timers do not fight.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Tab sleep puts tabs you have not used for 10 minutes to sleep. It skips the tab you are on, pinned tabs and tabs playing sound. If you use it, turn off Memory Saver in chrome://settings/performance so two timers do not fight.",
+   "iterationNote": "R1 added the Memory Saver clash and its settings path; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT7",
+   "location": "website/setup/thorium-chromium-browser.html:211",
+   "element": "architecture paragraph (trial note)",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Note: installation is free and automatically starts a no-card 7-day full Pro trial (all blocking, cookie auto-rejection, OTA delta, and RAM Tamer modules active); after 7 days, Pro modules gate until you activate a Pro license key.",
+   "draft": "Install is free and starts a 7-day Pro trial, no card. On day 8 the Pro features lock unless you pick a plan.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Install is free and starts a 7-day Pro trial, no card. On day 8 the Pro features lock unless you pick a plan.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: canonical trial facts (7 days, no card, day 8 locks Pro) in plain words; module list cut. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "Install is free and starts a 7-day Pro trial, no card. On day 8 the Pro features lock unless you pick a plan.",
+   "iterationNote": "R1 approved: canonical trial facts (7 days, no card, day 8 locks Pro) in plain words; module list cut. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT8",
+   "location": "website/setup/thorium-chromium-browser.html:247",
+   "element": "FAQ 1 answer",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "If you want guaranteed long-term MV2/WebRequest support, Mozilla Gecko 128.0+ browsers (Firefox or LibreWolf) are natively maintained.",
+   "draft": "Firefox and LibreWolf still run classic uBlock Origin today. No one can promise it will last.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Firefox and LibreWolf still run classic uBlock Origin today. No one can promise it will last.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: false 'guaranteed long-term MV2 support' replaced with an honest, testable statement. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "Firefox and LibreWolf still run classic uBlock Origin today. No one can promise it will last.",
+   "iterationNote": "R1 approved: false 'guaranteed long-term MV2 support' replaced with an honest, testable statement. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT9",
+   "location": "website/setup/thorium-chromium-browser.html:236",
+   "element": "install step 1",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Open chrome://settings/help in Thorium and confirm your Chromium base is 116 or newer (manifest.json minimum_chrome_version: 116).",
+   "draft": "Open chrome://settings/help and check the Chromium version is 116 or newer.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Open chrome://settings/help and check the Chromium version is 116 or newer.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: 'manifest.json minimum_chrome_version' jargon cut; real Thorium menu path kept. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "Open chrome://settings/help and check the Chromium version is 116 or newer.",
+   "iterationNote": "R1 approved: 'manifest.json minimum_chrome_version' jargon cut; real Thorium menu path kept. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT10",
+   "location": "website/setup/thorium-chromium-browser.html:166",
+   "element": "#glueStatusCard p (above h1)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Tested against live ad scripts, cookie pop-ups, and tab memory limits.",
+   "draft": "Check it on your own Thorium: the 8-point test lab takes 30 seconds.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check it on your own Thorium: the 8-point test lab takes 30 seconds.",
+     "verdict": "rejected",
+     "notes": "Criterion 2 + Browser Swap Test FAIL: swap 'Thorium' for any other browser and \"Check it on your own Thorium: the 8-point test lab takes 30 seconds.\" still works. Criterion 10 FAIL: the same <p> already ends 'Run the 8-point adblock test lab in 30 seconds', so the card now names the lab twice. Replace the whole <p> (keep the /tools/test-lab link on 'test lab') with one line that carries a Thorium fact, e.g. \"Check chrome://settings/help shows Chromium 116 or newer, then run the 8-point test lab in Thorium.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Check chrome://settings/help shows Chromium 116 or newer, then run the 8-point test lab in Thorium."
+    },
+    {
+     "round": 2,
+     "proposal": "Check chrome://settings/help shows Chromium 116 or newer, then run the 8-point test lab in Thorium.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Check chrome://settings/help shows Chromium 116 or newer, then run the 8-point test lab in Thorium.",
+   "iterationNote": "R1 caught a browser-swappable status line that named the test lab twice; R2 approved with a browser-specific step as the whole <p>. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT11",
+   "location": "website/setup/thorium-chromium-browser.html:263",
+   "element": "closing CTA block h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Block Ads, Cookie Banners & Trackers Across 5 Devices",
+   "draft": "One licence covers Thorium and 4 more devices",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One licence covers Thorium and 4 more devices",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: \"One licence covers Thorium and 4 more devices\" works on all 17 guides by changing one word; only the browser name is specific. Criterion 4: no stance. Use a Thorium-only fact and keep under ~60 chars, e.g. \"Thorium on Chromium 116+: one licence, 5 devices\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Thorium on Chromium 116+: one licence, 5 devices"
+    },
+    {
+     "round": 2,
+     "proposal": "Thorium on Chromium 116+: one licence, 5 devices",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Thorium on Chromium 116+: one licence, 5 devices",
+   "iterationNote": "R1 caught a browser-swappable h2; R2 approved with a browser-only fact. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT12",
+   "location": "website/setup/thorium-chromium-browser.html:264",
+   "element": "closing CTA block paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 static declarativeNetRequest rules (20,000 EasyList ads & trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 queryTransform stripping 229 tracking parameters) plus 100 OTA delta rules and 10-minute background tab hibernation.",
+   "draft": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+     "verdict": "rejected",
+     "notes": "Facts check out against BRIEF (7 days, no card, £1.99/£4.99/£29.99, 14-day refund). But Browser Swap Test FAIL: the paragraph is identical on all 17 guides and never says how to get it onto Thorium. Criterion 7: front-load the Thorium install route (the Chrome Web Store), then the price. Suggest: \"Add it to Thorium from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Add it to Thorium from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it to Thorium from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Add it to Thorium from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+   "iterationNote": "R1 caught a paragraph identical on all guides; R2 approved with the browser's install route first, prices per BRIEF. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT13",
+   "location": "website/setup/thorium-chromium-browser.html:304",
+   "element": "Next Steps card 2 body",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Install in 1 click with no credit card needed.",
+   "draft": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: vague '1 click' claim replaced with Thorium's real store (Chrome Web Store); no-card trial kept. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+   "iterationNote": "R1 approved: vague '1 click' claim replaced with Thorium's real store (Chrome Web Store); no-card trial kept. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT14",
+   "location": "website/setup/thorium-chromium-browser.html:309",
+   "element": "Next Steps card 3 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Keep renewals flat with 1-click portal cancellation.",
+   "draft": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: identical on every guide, no Thorium fact. Criterion 8: '/login' is a URL path, not words; write 'from your account' and link it to /login. Card title is 'See Flat Pricing', so keep the price first. Suggest: \"£1.99 for month one, then £4.99 a month for Thorium and 4 more devices. Cancel in 1 click from your account.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "£1.99 for month one, then £4.99 a month for Thorium and 4 more devices. Cancel in 1 click from your account."
+    },
+    {
+     "round": 2,
+     "proposal": "£1.99 for month one, then £4.99 a month for Thorium and 4 more devices. Cancel in 1 click from your account.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "£1.99 for month one, then £4.99 a month for Thorium and 4 more devices. Cancel in 1 click from your account.",
+   "iterationNote": "R1 replaced the raw '/login' path and added a browser fact; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__thorium-chromium-browser-AT15",
+   "location": "website/setup/thorium-chromium-browser.html:345",
+   "element": "mobile sticky bar subline + \"Install Now\" button",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "14-Day Money-Back Guarantee",
+   "draft": "Thorium is a desktop browser. Copy the link for your computer.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Thorium is a desktop browser. Copy the link for your computer.",
+     "verdict": "rejected",
+     "notes": "Criterion 10 FAIL (fit): the subline is a 11px .truncate div beside the 44px button; at 390px about 40 characters fit, and \"Thorium is a desktop browser. Copy the link for your computer.\" is 62 so it gets cut mid-sentence. Use a short Thorium-specific subline, e.g. \"Open this page on your computer\" (31 chars), and rename the button 'Copy install link' so the label says what happens (criterion 9). The href change is already logged as CRM-install-param. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Subline: \"Open this page on your computer\". Button: \"Copy install link\"."
+    },
+    {
+     "round": 2,
+     "proposal": "Subline: \"Open this page on your computer\". Button: \"Copy install link\".",
+     "verdict": "rejected",
+     "notes": "Measured at 390px with Playwright (fallback fonts): with the proposed 'Copy install link' button the .truncate subline gets 171px. 'Open this page on your computer' needs 177px. Use: Subline: \"Thorium: install on desktop\" (145px). Button: \"Copy install link\". Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+     "revised": "Subline: \"Thorium: install on desktop\". Button: \"Copy install link\"."
+    },
+    {
+     "round": 3,
+     "proposal": "Subline: \"Thorium: install on desktop\". Button: \"Copy install link\".",
+     "verdict": "approved",
+     "notes": "Approved: R2 notes addressed exactly; A-grade on CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Subline: \"Thorium: install on desktop\". Button: \"Copy install link\".",
+   "iterationNote": "R1 caught a false or cut-off 'desktop browser' subline; R2 caught truncation beside 'Copy install link' (Playwright, 390px); R3 approved, fits within the 171px subline. Copy-link button is a proposal (CRM-install-param). Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Table of Thorium release version vs Chrome stable version on the test date, linked to both release pages (source for the patch-lag claim).",
+  "Screenshot of chrome://extensions in Thorium showing Sweepr DeepBlock v1.4.1 installed from the Chrome Web Store.",
+  "Annotated screenshot of the real Chrome Web Store listing and its permission dialog on Thorium (WebP, 1200px wide, alt text) placed inside step 1.",
+  "A 10-second screen recording (WebM/MP4, muted, poster frame) of a clean Thorium profile: install, pin icon, open a cookie-banner site, banner rejected. Place after the steps."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "\"v1.4.0\" 11 times (e.g. website/setup/thorium-chromium-browser.html:164, website/setup/thorium-chromium-browser.html:208) vs schema softwareVersion 1.4.1 at line 36. | Body says \"SWEEPR Deepblock\" while nav (website/setup/thorium-chromium-browser.html:91) and sticky bar say \"Sweepr DeepBlock\". The page speaks as a faceless brand; no first-person maker voice. 0 em-dashes in main prose (countEmDashes).",
+   "fix": "v1.4.1 everywhere (tribunal). | Replace every \"SWEEPR Deepblock\" with \"Sweepr DeepBlock\". Write tips as the maker: \"I tested this on ...\" only where a test exists. Replace each em-dash with a full stop or comma."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "Trial terms appear inside the architecture card (website/setup/thorium-chromium-browser.html:211), far from the install step. | No sentence on this page explains the permissions the Chrome Web Store prompt will show. extension/manifest.json:16-32 requests host_permissions <all_urls>, tabs, scripting, identity and identity.email.",
+   "fix": "Move the one-line trial note into step 3. | Add above the install step: \"Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\" Link to /privacy."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "Install steps <ol> at website/setup/thorium-chromium-browser.html:235 start at y=3642px of 7326px on mobile 390 (4.3 screens down) and y=1991px on desktop 1440 (measured with headless Chrome against localhost:3456). Glue card, header, Direct Answer, caveats, architecture card and table all come first.",
+   "fix": "Move the <ol> section directly under </header> and rename it \"Install on Thorium in 3 steps\". Push the architecture card and table below the FAQ."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "FKGL 12.96 on main prose (computeFkglFromHtml, target <= 8). Jargon in body: \"declarativeNetRequest\", \"queryTransform\", \"Shadow-DOM\", \"OTA delta rules\", \"scriptlet\". CTA block paragraph website/setup/thorium-chromium-browser.html:264 is one 50-word sentence.",
+   "fix": "Keep one plain sentence per mechanism (\"It blocks ad requests before they load\"). Move rule counts and API names into a <details> \"Technical detail\" block. Re-run computeFkglFromHtml until <= 8."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "The 36,019-rule breakdown appears in the Direct Answer or architecture card and again in the CTA block (website/setup/thorium-chromium-browser.html:264). Three CTA zones close the page: CTA block, \"Related Browser Setups\" (website/setup/thorium-chromium-browser.html:273), \"Next Steps\" (website/setup/thorium-chromium-browser.html:294).",
+   "fix": "State the rule count once, in the technical <details>. Keep one closing block: the Next Steps grid, with the install card first."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "Lines 168-181 rewrite #glueVerifiedText with the visitor's date and browser; headless Chrome rendered \"Verified Working as of 4 Dec 2026 / Chrome v158\".",
+   "fix": "Delete the script; show a static, real test date."
+  },
+  {
+   "law": "Paradox of the Active User",
+   "status": "Fail",
+   "evidence": "Users scan for \"how do I install on Thorium\". The numbered steps start 4.3 mobile screens down (y=3642px). The first screen is a status card plus a 3-line H1.",
+   "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "Mobile first screen CTAs (render/setup__thorium-chromium-browser.json mobile.aboveFoldCtas): ['🇬🇧 EN', 'Login', 'Install from Chrome Web Store →', 'Verify in Live Test Lab', 'Pro Plans (£1.99 Intro)', 'Install Now']. Hero row website/setup/thorium-chromium-browser.html:190 offers install, test lab and \"Pro Plans (£1.99 Intro)\" side by side.",
+   "fix": "One primary button (store install). Demote the test lab to a text link after the steps. Delete the pricing button from the hero."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/setup__thorium-chromium-browser.json mobile.tapUnder24=7, tapUnder44=2; samples ['LibreWolf 74x20', 'Chrome MV3 102x20', 'Chrome Web Store 145x20', '/download 82x20']. Inline store links inside steps are 20px tall.",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; } and make the in-step store link a full .btn (min-height:48px)."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "nav.js:398 already detects the browser (detectedPlatform) but this page never uses it. No official store badge, no screenshot of the Chrome Web Store listing.",
+   "fix": "If detectedPlatform does not match Thorium, show a one-line note above step 1: \"You are on X. Use the X guide instead.\" Add the official Chrome Web Store badge as the step-1 button."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "One tool, four names on this page: \"8-point adblock test lab\" (website/setup/thorium-chromium-browser.html:166), \"Verify in Live Test Lab\", \"Live Anti-Detection Test Lab\", \"Run 8/8 Adblock Test Lab\".",
+   "fix": "Use one label everywhere: \"8-point test lab\"."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Needs Work",
+   "evidence": "Next Steps grid (website/setup/thorium-chromium-browser.html:297) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+   "fix": "Order: 1. Install on Thorium, 2. Run the test lab, 3. See prices."
+  },
+  {
+   "law": "Occam's Razor",
+   "status": "Needs Work",
+   "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/thorium-chromium-browser.html:273), Next Steps, then an 18-link footer. Mobile doc height 7326px.",
+   "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Thorium users."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Fail",
+   "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/thorium-chromium-browser.html:187 and the step list).",
+   "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+   "evidence": "render/setup__thorium-chromium-browser.json desktop.maxLineCh=91, longLinesOver90ch=10",
+   "fix": "main p, main li { max-width: 72ch; } (the callout <div> and .glass-card sections have no max-width on their text)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "7 inline links under 24px tall, below WCAG 2.2 target size.",
+   "evidence": "render/setup__thorium-chromium-browser.json mobile.tapSamples=['LibreWolf 74x20', 'Chrome MV3 102x20', 'Chrome Web Store 145x20', '/download 82x20', 'Live Anti-Detection Test Lab 219x20']",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "3 text elements under 12px (text-[10px]/text-[11px] badge pills) and 28 under 14px.",
+   "evidence": "render/setup__thorium-chromium-browser.json mobile.fontUnder12=3, fontUnder14=28",
+   "fix": "Replace text-[10px] and text-[11px] with text-xs (12px) on badges; set table cells to text-[15px] on < 640px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Page is 7326px tall on a 844px screen and the install steps sit at y=3642px.",
+   "evidence": "headless Chrome 390x844 measurement; render/setup__thorium-chromium-browser.json mobile.docHeightPx=7326",
+   "fix": "Move the steps under the header (see Front-Load fix). Collapse the table and architecture card into <details> on < 768px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Thorium extensions cannot be installed from a phone, yet the hero button and the sticky \"Install Now\" are the same as on desktop. Mobile Chrome/Safari users hit a store page they cannot use.",
+   "evidence": "website/setup/thorium-chromium-browser.html:347 links /download?install=1; server.js /download handler only redirects desktop Chromium/Firefox UAs.",
+   "fix": "On < 768px swap the sticky button for \"Copy link for desktop\" (navigator.share with clipboard fallback). Keep the href for desktop."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "False \"form-dirty\" sleep exemption: users could lose unsaved form input.",
+   "evidence": "website/setup/thorium-chromium-browser.html:211; extension/background.js:2549",
+   "fix": "Remove the claim (tribunal)."
+  },
+  {
+   "issue": "The page sells tracker blocking but loads GA4 (G-01MNBQSL9K) through a first-party /metrics proxy, and never says so.",
+   "evidence": "website/setup/thorium-chromium-browser.html:37-68 (gtag config with transport_url /metrics, lazy /metrics/js loader)",
+   "fix": "Add one line in the footer of setup pages: \"This site counts visits with Google Analytics, sent through my own server. No ad pixels.\" Link /privacy. (GA4 transport itself is registry CRM-ga4-firstparty; do not change it here.)"
+  },
+  {
+   "issue": "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable.",
+   "evidence": "extension/manifest.json:24-25 (identity, identity.email); extension/background.js:1354-1372 getProfileUserInfo",
+   "fix": "In the permission explainer add: \"It can read your browser account email only to restore your licence. It is not used for ads.\""
+  },
+  {
+   "issue": "\"See Flat Pricing\" and \"Keep renewals flat\" contradict the real price step from £1.99 to £4.99 a month.",
+   "evidence": "website/setup/thorium-chromium-browser.html:308, website/setup/thorium-chromium-browser.html:309",
+   "fix": "\"See what you pay after the trial\" / \"£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.\""
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Time to Value: a visitor scrolls 4.3 mobile screens past 5 blocks before the first install step.",
+   "evidence": "steps at y=3642px (mobile), y=1991px (desktop)",
+   "fix": "Steps first, explanation after."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "No \"what happens after you click Add\" block: the welcome tab, the toolbar pin, the trial start and the day-8 Pro lock are not shown in order.",
+   "evidence": "steps website/setup/thorium-chromium-browser.html:235 mention the trial in a parenthetical only",
+   "fix": "Add a 3-line \"After install\" list: \"A welcome tab opens. Pin the icon from the puzzle menu. Your 7-day Pro trial starts now; on day 8 Pro features lock unless you pick a plan.\""
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No troubleshooting or support exit: nothing for \"the store button does nothing\" or \"YouTube still shows ads\".",
+   "evidence": "no link to /support between the steps and the FAQ",
+   "fix": "Add after the steps: \"Stuck? Email support@sweeprdeepblock.com with your Thorium version. A person replies, not a bot.\""
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Meta description says v1.4.0.",
+   "evidence": "website/setup/thorium-chromium-browser.html:15",
+   "fix": "v1.4.1 (registry SEO-setup__thorium-chromium-browser)."
+  },
+  {
+   "issue": "TechArticle dateModified is 2026-11-23 but the visible card says verified 4 Dec 2026.",
+   "evidence": "website/setup/thorium-chromium-browser.html:36 JSON-LD dateModified vs website/setup/thorium-chromium-browser.html:163",
+   "fix": "Set dateModified to the date of the last real content change on this page; keep the two in sync from one build value. (Schema change: registry conflict.)"
+  },
+  {
+   "issue": "Setup article carries a SoftwareApplication with a 4-offer AggregateOffer that duplicates /pricing; it adds pricing noise to a how-to result.",
+   "evidence": "website/setup/thorium-chromium-browser.html:36 offers AggregateOffer lowPrice 1.99 highPrice 89.99",
+   "fix": "Keep SoftwareApplication @id reference only; let /pricing own offers. (Schema change: registry conflict.)"
+  }
+ ],
+ "deleteList": [
+  "Inline script lines 168-181 (date and browser forging).",
+  "\"AVX2 / SSE4 / LTO\" jargon in the hero subhead (website/setup/thorium-chromium-browser.html:188): irrelevant to installing an extension.",
+  "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/thorium-chromium-browser.html:192): pricing before install splits attention; pricing is 1 click away in the nav.",
+  "Closing CTA block section (website/setup/thorium-chromium-browser.html:264): repeats the rule breakdown and duplicates Next Steps.",
+  "\"Related Browser Setups & Guides\" grid (website/setup/thorium-chromium-browser.html:273): third link farm before an 18-link footer; keep at most 2 links inside the FAQ instead."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-notes-winners",
+   "proposedChange": "Body copy edits: all aiTells drafts, v1.4.0 to v1.4.1, delete the status script, remove \"form-dirty\" and \"guaranteed\" claims.",
+   "why": "Fabricated freshness, wrong version, two false claims.",
+   "tribunalId": "TR-114",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve now: delete the status script (lines 168-181), swap v1.4.0 to v1.4.1, and remove the 'form-dirty' and 'guaranteed long-term MV2' claims with the smallest sentence-level edits. Reject aiTells rewrites and template moves until thorium is Indexed and the P2-4 title test has a 14-28 day result. Keep slug, <title>, h1, canonical."
+  },
+  {
+   "registryId": "SEO-setup__thorium-chromium-browser",
+   "proposedChange": "Meta description \"run SWEEPR Deepblock v1.4.0\" to \"v1.4.1\"; title and h1 unchanged.",
+   "why": "Canonical version (CL-v141).",
+   "tribunalId": "TR-117",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Change only the token 'v1.4.0' to 'v1.4.1' in the meta description now; nothing else. The page is 'Crawled - currently not indexed', so no CTR baseline exists to protect; the P2-4 meta test starts after Indexed and must keep v1.4.1. The P2-4 test title must not use '[Just Updated]'."
+  },
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Change the static \"Last verified\" card body on this page to a Thorium-specific line and move the card below the install steps.",
+   "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages.",
+   "tribunalId": "TR-113",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Replace the card text with a Thorium-specific line (Thorium version and Chromium base tested, extension v1.4.1, real test date) now. Do not move the card until thorium is Indexed in GSC and a 14-day CTR baseline exists, and not before the P2-4 title test finishes. Keep slug, <title>, h1, canonical."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+   "why": "The sticky button sends phone visitors to a store they cannot install from.",
+   "tribunalId": "TR-115",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Same as TR-110: keep the /download?install=1 sticky link and extension_install_started; add copy-link as a secondary action with event install_link_copied; review after 28 days of mobile click data."
+  },
+  {
+   "registryId": "SEO-setup__thorium-chromium-browser",
+   "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+   "why": "Visible date and schema date disagree; offers duplicate /pricing.",
+   "tribunalId": "TR-116",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Set dateModified to the real last-edit date now. Keep AggregateOffer until thorium is Indexed and P2-4 is finished."
+  },
+  {
+   "registryId": "CL-notes-winners",
+   "proposedChange": "Template copy drafts on this page (status card body, CTA block, Next Steps, sticky bar, step reordering) also touch protected body copy and layout.",
+   "why": "Protected ranking winner: every body change needs a tribunal ruling; title, h1 and slug untouched.",
+   "tribunalId": "TR-114",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve now: delete the status script (lines 168-181), swap v1.4.0 to v1.4.1, and remove the 'form-dirty' and 'guaranteed long-term MV2' claims with the smallest sentence-level edits. Reject aiTells rewrites and template moves until thorium is Indexed and the P2-4 title test has a 14-28 day result. Keep slug, <title>, h1, canonical."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+   "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use.",
+   "tribunalId": "TR-115",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Same as TR-110: keep the /download?install=1 sticky link and extension_install_started; add copy-link as a secondary action with event install_link_copied; review after 28 days of mobile click data."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Delete the date-forging status script and fix the version",
+   "files": [
+    "website/setup/thorium-chromium-browser.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove lines 168-181; replace 11 \"v1.4.0\" strings (tribunal CL-notes-winners)."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove \"form-dirty\" and \"guaranteed long-term MV2\" claims",
+   "files": [
+    "website/setup/thorium-chromium-browser.html"
+   ],
+   "pillar": "A",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Use aiTells drafts (tribunal CL-notes-winners)."
+  },
+  {
+   "priority": "P0",
+   "title": "Move the Thorium install steps into the first screen",
+   "files": [
+    "website/setup/thorium-chromium-browser.html"
+   ],
+   "pillar": "D",
+   "principle": "Paradox of the Active User",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Cut the <section> containing <ol> (website/setup/thorium-chromium-browser.html:235) and paste it directly after </header>. Put the store button inside step 1."
+  },
+  {
+   "priority": "P1",
+   "title": "Add a permission explainer above the store button",
+   "files": [
+    "website/setup/thorium-chromium-browser.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Insert a <p class=\"text-sm\"> with: \"Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\""
+  },
+  {
+   "priority": "P1",
+   "title": "Replace template CTA and Next Steps copy with the drafts in aiTells",
+   "files": [
+    "website/setup/thorium-chromium-browser.html"
+   ],
+   "pillar": "A",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete the CTA block; reorder Next Steps to install, test lab, prices; replace \"1 click\" and \"flat\" claims."
+  },
+  {
+   "priority": "P2",
+   "title": "Cap line length and fix tap targets",
+   "files": [
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Fitts's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "main p, main li { max-width:72ch } and main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px }; badges text-xs."
+  },
+  {
+   "priority": "P1",
+   "title": "Mobile fallback for a desktop-only browser",
+   "files": [
+    "website/setup/thorium-chromium-browser.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "At < 768px show: \"Thorium add-ons install on a computer. Copy this page link and open it there.\" with a navigator.share/clipboard button; hide the store button."
+  }
+ ]
+}

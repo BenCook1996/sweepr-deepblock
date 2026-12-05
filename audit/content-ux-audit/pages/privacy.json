@@ -1,0 +1,586 @@
+{
+ "slug": "privacy",
+ "url": "/privacy",
+ "file": "website/privacy.html",
+ "grade": "F",
+ "gradeRationale": "The policy makes specific claims that the code contradicts: 'Cookieless Site Analytics' while gtag.js is served through /metrics/js and the server reads the _ga cookie; 'None contain URLs, hostnames, IPs, or personal IDs' while every extension ping carries a persistent ext_db_ device ID and the server forwards the IP to the CRM; no mention that the visitor IP is passed to Google as _uip. A 'GDPR, UK DPA 2018 & CCPA Compliant' badge tops a page that has no lawful basis, no ICO complaint right and no international transfer section. For a privacy product this harms credibility.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "F"
+ },
+ "summary": "Readable (FKGL 6.74) and unusually specific about events and permissions, but several statements are false against the code. It must be rewritten to match what actually leaves the browser before the extension's store listing is reviewed again.",
+ "aiTells": [
+  {
+   "id": "privacy-AT1",
+   "location": "website/privacy.html:171",
+   "element": "hero badge",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "GDPR, UK DPA 2018 & CCPA Compliant",
+   "draft": "Data controller: Benjamin Cook, UK sole trader",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Data controller: Benjamin Cook, UK sole trader",
+     "verdict": "rejected",
+     "notes": "C10 redundancy: the hero line (privacy.html:177) already says 'Benjamin Cook, UK sole trader'. Deleting the false 'Compliant' badge is right; replace it with nothing, or with the last-updated date only if you then remove the date from the hero line.",
+     "revised": "[DELETE] The badge's compliance claim is unbacked, and the hero line at privacy.html:177 already names Benjamin Cook, UK sole trader. Remove the badge and put nothing in its place."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] The badge's compliance claim is unbacked, and the hero line at privacy.html:177 already names Benjamin Cook, UK sole trader. Remove the badge and put nothing in its place.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "[DELETE] The badge's compliance claim is unbacked, and the hero line at privacy.html:177 already names Benjamin Cook, UK sole trader. Remove the badge and put nothing in its place.",
+   "iterationNote": "R1 caught a duplicate of the hero line; R2 approved removing the unbacked compliance badge.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT2",
+   "location": "website/privacy.html:181",
+   "element": "summary card h2",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "100% Local On-Device Blocking Guarantee",
+   "draft": "What stays in your browser",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What stays in your browser",
+     "verdict": "approved",
+     "notes": "Pass: drops the false '100% ... Guarantee'. Neutral heading; the body (AT3) must carry the exceptions."
+    }
+   ],
+   "final": "What stays in your browser",
+   "iterationNote": "R1 approved: removed the unbacked guarantee from the heading.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT3",
+   "location": "website/privacy.html:183",
+   "element": "summary card body",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "The extension never uploads, reads, stores, or sells your web history, searches, forms, or passwords.",
+   "draft": "Blocking happens inside your browser. The extension does not send the pages you visit, your searches, what you type in forms, or your passwords to me or anyone else.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Blocking happens inside your browser. The extension does not send the pages you visit, your searches, what you type in forms, or your passwords to me or anyone else.",
+     "verdict": "rejected",
+     "notes": "C6 literal truth: 'does not send the pages you visit ... to me or anyone else' is false. background.js:993 sets cloudTabSyncEnabled:true for every trial install and syncSessionsToChromeSync (background.js:2500-2517) copies up to 2 saved sessions x 15 tab titles and links to Chrome Sync (Google's servers). Keep 'to me' and disclose Sync: 'Blocking happens inside your browser. The extension never sends me the pages you visit, your searches, form text or passwords. One exception goes to Google, not me: during the trial it copies your last 2 tab sessions (up to 15 titles and links each) to your Chrome Sync account. Turn this off in the popup under Sync Saved Tab Sessions.'",
+     "revised": "Blocking happens inside your browser. The extension never sends me the pages you visit, your searches, form text or passwords. One thing goes to Google, not me: during the trial, it copies your last 2 saved tab sessions (up to 15 titles and links each) to your Chrome Sync account. Turn this off in the popup under Sync Saved Tab Sessions."
+    },
+    {
+     "round": 2,
+     "proposal": "Blocking happens inside your browser. The extension never sends me the pages you visit, your searches, form text or passwords. One thing goes to Google, not me: during the trial, it copies your last 2 saved tab sessions (up to 15 titles and links each) to your Chrome Sync account. Turn this off in the popup under Sync Saved Tab Sessions.",
+     "verdict": "rejected",
+     "notes": "C6 literal truth: 'during the trial' is too narrow. background.js:1225-1228 keeps cloudTabSyncEnabled on when you buy Pro (and switches it on if the trial had expired), so it is not trial-only. Write: '... One thing goes to Google, not me: from the trial onward, including after you buy Pro, it copies your last 2 saved tab sessions (up to 15 titles and links each) to your Chrome Sync account. Turn this off in the popup under Sync Saved Tab Sessions.' Rest verified.",
+     "revised": "Blocking happens inside your browser. The extension never sends me the pages you visit, your searches, form text or passwords. One thing goes to Google, not me: from the trial onwards, and after you buy Pro, it copies your last 2 saved tab sessions (up to 15 titles and links each) to your Chrome Sync account. Turn this off in the popup under Sync Saved Tab Sessions."
+    },
+    {
+     "round": 3,
+     "proposal": "Blocking happens inside your browser. The extension never sends me the pages you visit, your searches, form text or passwords. One thing goes to Google, not me: from the trial onwards, and after you buy Pro, it copies your last 2 saved tab sessions (up to 15 titles and links each) to your Chrome Sync account. Turn this off in the popup under Sync Saved Tab Sessions.",
+     "verdict": "approved",
+     "notes": "Pass: literally true against background.js:993, 1225-1228, 2500-2517; toggle location matches popup.html:1090; plain and front-loaded."
+    }
+   ],
+   "final": "Blocking happens inside your browser. The extension never sends me the pages you visit, your searches, form text or passwords. One thing goes to Google, not me: from the trial onwards, and after you buy Pro, it copies your last 2 saved tab sessions (up to 15 titles and links each) to your Chrome Sync account. Turn this off in the popup under Sync Saved Tab Sessions.",
+   "iterationNote": "R1 caught a false 'sent to no one' claim (Chrome Sync); R2 caught 'trial-only' when sync stays on after purchase; R3 approved.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT4",
+   "location": "website/privacy.html:196",
+   "element": "Cookieless Site Analytics bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Cookieless Site Analytics: This site uses session-only IDs (sessionStorage) and zero ad cookies. It counts page visits and plan clicks.",
+   "draft": "Site analytics (Google Analytics 4): I count page visits and button clicks. Google Analytics sets first-party _ga cookies. My server sends your IP address to Google with each hit so it can guess your country. Google does not get your name or email.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Site analytics (Google Analytics 4): I count page visits and button clicks. Google Analytics sets first-party _ga cookies. My server sends your IP address to Google with each hit so it can guess your country. Google does not get your name or email.",
+     "verdict": "approved",
+     "notes": "Pass: literally true against code: GA4 G-01MNBQSL9K via /metrics, first-party _ga cookies, server forwards IP as _uip (server.js:8319, 8389). No email or name in any gtag/sweeprTrackEvent payload (grep). Heading must drop 'Cookieless' (it does)."
+    }
+   ],
+   "final": "Site analytics (Google Analytics 4): I count page visits and button clicks. Google Analytics sets first-party _ga cookies. My server sends your IP address to Google with each hit so it can guess your country. Google does not get your name or email.",
+   "iterationNote": "R1 approved: replaced the false 'Cookieless' claim with what GA4, _ga and the _uip IP forward actually do.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT5",
+   "location": "website/privacy.html:203",
+   "element": "1A telemetry intro",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "The extension sends 6 anonymous lifecycle pings to /api/telemetry to verify install health. None contain URLs, hostnames, IPs, or personal IDs:",
+   "draft": "The extension sends 6 kinds of status ping to /api/telemetry. Each carries a random install ID (ext_db_ plus 16 characters), your browser, OS, language, and a country guess from your time zone. My server passes your IP address to my support system with the ping. No ping includes a page address or anything you typed.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The extension sends 6 kinds of status ping to /api/telemetry. Each carries a random install ID (ext_db_ plus 16 characters), your browser, OS, language, and a country guess from your time zone. My server passes your IP address to my support system with the ping. No ping includes a page address or anything you typed.",
+     "verdict": "rejected",
+     "notes": "C6 accuracy, two fixes. 1) 'random install ID' hides that it is persistent: getOrCreateDeviceId (background.js:533-544) stores ext_db_ + 16 hex chars and reuses it until you uninstall; the same ID goes to /api/ab/paywall (background.js:2827) and licence checks. Say 'a random install ID that stays the same until you uninstall'. 2) 'my support system' is wrong: server.js forwards the IP as x-sweepr-forwarded-ip to the CRM (requestSweeprCrm, server.js:7929). Say 'my customer records system'. Rest verified (browser, OS, locale, time-zone country hint; URL keys stripped at background.js:671 and server.js:7883).",
+     "revised": "The extension sends 6 kinds of status ping to /api/telemetry. Each carries a random install ID that stays the same until you uninstall, plus your browser, OS, language and a country guess from your time zone. My server passes your IP address to my customer records system with each ping. No ping includes a page address or anything you typed."
+    },
+    {
+     "round": 2,
+     "proposal": "The extension sends 6 kinds of status ping to /api/telemetry. Each carries a random install ID that stays the same until you uninstall, plus your browser, OS, language and a country guess from your time zone. My server passes your IP address to my customer records system with each ping. No ping includes a page address or anything you typed.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "The extension sends 6 kinds of status ping to /api/telemetry. Each carries a random install ID that stays the same until you uninstall, plus your browser, OS, language and a country guess from your time zone. My server passes your IP address to my customer records system with each ping. No ping includes a page address or anything you typed.",
+   "iterationNote": "R1 caught a hidden persistent ID and wrong IP recipient; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT6",
+   "location": "website/privacy.html:205",
+   "element": "extension_installed bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "extension_installed: sent once at install with browser family and version.",
+   "draft": "extension_installed: sent once at install and after each update, with the version and whether site access was granted.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "extension_installed: sent once at install and after each update, with the version and whether site access was granted.",
+     "verdict": "rejected",
+     "notes": "C6 false: 'and after each update' is wrong. sendAnonymousTelemetry is called with onceStorageKey 'telemetrySent_extension_installed' (background.js:2219), so it fires once per install and never again. Write: 'extension_installed: sent once, with the version, whether it was a new install or an update, and whether site access was granted.'",
+     "revised": "extension_installed: sent once, with the version, whether it was a new install or an update, and whether site access was granted."
+    },
+    {
+     "round": 2,
+     "proposal": "extension_installed: sent once, with the version, whether it was a new install or an update, and whether site access was granted.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "extension_installed: sent once, with the version, whether it was a new install or an update, and whether site access was granted.",
+   "iterationNote": "R1 caught the false 'after each update' (once-only key); R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT7",
+   "location": "website/privacy.html:210",
+   "element": "heartbeat bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "heartbeat: weekly version check with zero user data.",
+   "draft": "heartbeat: sent once a week, with whether you are on Free or Pro and whether site access is granted.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "heartbeat: sent once a week, with whether you are on Free or Pro and whether site access is granted.",
+     "verdict": "approved",
+     "notes": "Pass: verified background.js:2644-2650 (tier pro/free, host_permissions) on a 10080-minute alarm. Device ID is covered by the 1A intro."
+    }
+   ],
+   "final": "heartbeat: sent once a week, with whether you are on Free or Pro and whether site access is granted.",
+   "iterationNote": "R1 approved: replaced the false 'zero user data' with the two fields the heartbeat actually sends.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT8",
+   "location": "website/privacy.html:253",
+   "element": "identity permission bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "identity & identity.email: Unlocks paid Chrome customer keys automatically. Free users' emails are never saved.",
+   "draft": "identity and identity.email: When you install, the extension asks Chrome for a Google sign-in token and sends it to my licence server to check whether your Google email already has a paid plan.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "identity and identity.email: When you install, the extension asks Chrome for a Google sign-in token and sends it to my licence server to check whether your Google email already has a paid plan.",
+     "verdict": "rejected",
+     "notes": "C6 incomplete: attemptChromeProfileAutoActivation runs on install (background.js:2172) AND on every browser start when Pro is off (background.js:2240), and posts the Google token with your device ID to /api/license/chrome-auto-activate and a Railway CRM endpoint (background.js:6-9, 1460-1472). It only runs if you are signed into Chrome. Try: 'identity and identity.email: When you install, and each time the browser starts without Pro, the extension asks Chrome for a Google sign-in token. It sends the token and your install ID to my licence server to check whether your Google email has a paid plan.' Add what happens to the email when there is no plan.",
+     "revised": "identity and identity.email: When you install, and each time the browser starts without Pro, the extension asks Chrome for a Google sign-in token. It sends the token and your install ID to my licence server, which checks whether your Google email has a paid plan. This only happens if you are signed into Chrome."
+    },
+    {
+     "round": 2,
+     "proposal": "identity and identity.email: When you install, and each time the browser starts without Pro, the extension asks Chrome for a Google sign-in token. It sends the token and your install ID to my licence server, which checks whether your Google email has a paid plan. This only happens if you are signed into Chrome.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "identity and identity.email: When you install, and each time the browser starts without Pro, the extension asks Chrome for a Google sign-in token. It sends the token and your install ID to my licence server, which checks whether your Google email has a paid plan. This only happens if you are signed into Chrome.",
+   "iterationNote": "R1 added the browser-start check and install ID; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT9",
+   "location": "website/privacy.html:229",
+   "element": "AI disclosure: support tools",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Support Tools: I may use helper tools internally to sort bug notes faster.",
+   "draft": "I read every support message myself.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I read every support message myself.",
+     "verdict": "rejected",
+     "notes": "C6 unverified: tickets go to the external CRM (server.js:7715 'Support Ticket Submission -> Central CRM'). Nothing in this repo shows whether it sorts or summarises tickets automatically. Do not swap a disclosure for a denial. Either the owner confirms no automated sorting and the line reads 'I read every support message myself. No tool sorts or summarises them first.', or keep a disclosure that names the tool. iterationNote must record which.",
+     "revised": "Support messages are stored in my customer records system, hosted on Railway. I answer every message myself."
+    },
+    {
+     "round": 2,
+     "proposal": "Support messages are stored in my customer records system, hosted on Railway. I answer every message myself.",
+     "verdict": "approved",
+     "notes": "Pass: literally true (CRM on Railway, background.js:8; human replies). Owner should still confirm no automated triage before relying on it."
+    }
+   ],
+   "final": "Support messages are stored in my customer records system, hosted on Railway. I answer every message myself.",
+   "iterationNote": "R1 blocked an unverified denial of support tooling; R2 approved a literally true storage and reply statement.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT10",
+   "location": "website/privacy.html:238",
+   "element": "GA4 provider bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "First-party transport counts page visits. It sets no cross-site ad cookies.",
+   "draft": "Requests go to my own domain first (/metrics), then on to Google with your IP address. I do this so analytics still loads when a browser blocks Google domains.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Requests go to my own domain first (/metrics), then on to Google with your IP address. I do this so analytics still loads when a browser blocks Google domains.",
+     "verdict": "approved",
+     "notes": "Pass: literally true (server.js:8310-8325 proxies /metrics/g/collect to region1.google-analytics.com with _uip; nav.js comment confirms the blocker-bypass purpose). Plain, first person, no spin."
+    }
+   ],
+   "final": "Requests go to my own domain first (/metrics), then on to Google with your IP address. I do this so analytics still loads when a browser blocks Google domains.",
+   "iterationNote": "R1 approved: replaced 'First-party transport ... no cross-site ad cookies' with an honest account of the /metrics proxy and IP forward.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT11",
+   "location": "website/privacy.html:240",
+   "element": "zero pixels bullet",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "First-party UX checks never share data with ad networks.",
+   "draft": "I group some visits into segments inside Google Analytics, such as 'viewed the order page but did not buy'. I do not link Google Analytics to Google Ads or any ad network.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I group some visits into segments inside Google Analytics, such as 'viewed the order page but did not buy'. I do not link Google Analytics to Google Ads or any ad network.",
+     "verdict": "rejected",
+     "notes": "C6 unverifiable: nav.js:484-499 fires an event literally named retargeting_audience_hit with segments like 'Order_Page_Abandoners', and the CSP at server.js:2873 allows stats.g.doubleclick.net (Google Signals/Ads). 'I do not link Google Analytics to Google Ads or any ad network' cannot be checked from code. Owner must confirm in GA4 admin (no Ads link, Google Signals off) before this ships, or the event must be renamed/removed. If confirmed: 'I tag some visits by stage, such as reaching the order page without buying, to see where people stop. Google Analytics is not linked to Google Ads or any ad network.'",
+     "revised": "I tag some visits by stage, such as reaching the order page without buying, to see where people stop. These tags are stored in Google Analytics with the rest of my site stats."
+    },
+    {
+     "round": 2,
+     "proposal": "I tag some visits by stage, such as reaching the order page without buying, to see where people stop. These tags are stored in Google Analytics with the rest of my site stats.",
+     "verdict": "approved",
+     "notes": "Pass: literally true and no longer denies an Ads link. Dev: rename retargeting_audience_hit (nav.js:496) to match this description."
+    }
+   ],
+   "final": "I tag some visits by stage, such as reaching the order page without buying, to see where people stop. These tags are stored in Google Analytics with the rest of my site stats.",
+   "iterationNote": "R1 blocked an unverifiable 'no Ads link' claim; R2 approved a literally true description.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT12",
+   "location": "website/privacy.html:242",
+   "element": "Country.is & GeoJS bullet",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Country.is & GeoJS: Check country currency (GBP, USD, EUR) without saving IP logs.",
+   "draft": "(delete, unless a live script calls these services)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(delete, unless a live script calls these services)",
+     "verdict": "approved",
+     "notes": "Pass: delete. Verified no live script calls country.is or GeoJS (grep of website/ and extension/); they appear only in CSP connect-src at server.js:2726 and :2873, which should also be removed."
+    }
+   ],
+   "final": "(delete)",
+   "iterationNote": "R1 approved deletion after confirming no caller exists; flagged the stale CSP entries.",
+   "status": "final"
+  },
+  {
+   "id": "privacy-AT13",
+   "location": "website/privacy.html:263",
+   "element": "retention",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "All license API traffic uses TLS 1.3 encryption and Ed25519 signed keys. I keep billing records only while your plan stays active or as UK tax law requires.",
+   "draft": "I keep billing records for at least 5 years after the 31 January tax-return deadline for that year, as HMRC requires. I delete support messages after a set period, stated here.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I keep billing records for at least 5 years after the 31 January tax-return deadline for that year, as HMRC requires. I delete support messages after a set period, stated here.",
+     "verdict": "rejected",
+     "notes": "C6/C10: 'I delete support messages after a set period, stated here.' is a placeholder, not copy. The owner must give the real period, e.g. 'I delete support messages 24 months after the ticket closes.' The HMRC line is correct (5 years after the 31 January deadline). Also keep one true security fact the draft dropped: licence tokens are Ed25519-signed.",
+     "revised": "I keep billing records for at least 5 years after the 31 January tax-return deadline for that year, as HMRC requires. Licence keys are signed with Ed25519, so the extension can check they came from me."
+    },
+    {
+     "round": 2,
+     "proposal": "I keep billing records for at least 5 years after the 31 January tax-return deadline for that year, as HMRC requires. Licence keys are signed with Ed25519, so the extension can check they came from me.",
+     "verdict": "approved",
+     "notes": "Pass: HMRC rule correct, Ed25519 true. Gap: the policy still needs a support-message retention period from the owner (separate action, not invented copy)."
+    }
+   ],
+   "final": "I keep billing records for at least 5 years after the 31 January tax-return deadline for that year, as HMRC requires. Licence keys are signed with Ed25519, so the extension can check they came from me.",
+   "iterationNote": "R1 removed a placeholder; R2 approved with the Ed25519 fact restored.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Add a 'What leaves your browser' table at the top (columns: What, When, Sent to, Kept for) generated from ALLOWED_TELEMETRY_EVENTS (extension/background.js:585-592) and the payload at :679-690, with a real example JSON ping (device ID redacted).",
+  "Link to the exact manifest.json v1.4.1 permissions list (extension/manifest.json:16-32) and a one-line reason for each, like 1Password's permissions page.",
+  "Publish the GA4 data-retention setting and a screenshot of 'Google Ads links: none' from the GA4 admin, once true."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "No lawful basis, no geographic contact address, no right to complain to the ICO, no section on transfers to US processors (Google, Stripe, Railway, Cloudflare), no retention periods for support or analytics (privacy.html:262-275)",
+   "fix": "Add sections: 'Why I am allowed to use your data' (contract for purchases, legitimate interest for security, consent for analytics), 'Where your data goes' (US processors under UK IDTA / adequacy), 'How long I keep it' (numbers), and 'Complain to the ICO' with ico.org.uk/make-a-complaint."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "The first block (privacy.html:180-185) is a marketing guarantee, not a summary of what is collected",
+   "fix": "Replace it with the 'What leaves your browser' table."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "'OTA', 'declarativeNetRequest', 'Ed25519', 'CMP', 'first-party transport' unexplained (privacy.html:238, 249-256, 263)",
+   "fix": "Give each a plain gloss on first use, e.g. 'over-the-air (OTA) rule updates, downloaded every 12 hours'."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Compliance badge and 'Zero ...' headings (privacy.html:171, 181, 198, 236, 240) read as sales copy on a legal page",
+   "fix": "Neutral headings: 'Analytics', 'Extension pings', 'Service providers'."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "Authority framing ('Compliant' badge, '100% Guarantee') sits above claims that server.js:8318 (_uip), :8376 (_ga cookie read) and background.js:540/686 (device_id) contradict",
+   "fix": "Remove the badge and guarantee wording; state facts only."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "Users of privacy tools expect a split between website, extension and purchases (Proton, 1Password pattern); section 1 mixes all three (privacy.html:189-199)",
+   "fix": "Split into three h2 sections: 'On this website', 'In the extension', 'When you buy'."
+  },
+  {
+   "law": "Chunking",
+   "status": "Needs Work",
+   "evidence": "Section 4 lists five unrelated providers in one list (privacy.html:237-243)",
+   "fix": "Turn it into a table: Provider, What it gets, Why, Where."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "14 lines exceed 90 characters (max 91ch)",
+   "evidence": "render/privacy.json desktop longLinesOver90ch 14",
+   "fix": "Add 'max-w-[72ch]' to section p and li inside main (privacy.html:187 onwards)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Sales sticky bar on the privacy page",
+   "evidence": "privacy.html:311; render/privacy.json mobile aboveFoldCtas 'Install Now'",
+   "fix": "Remove the sticky bar on /privacy."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Visitor IP is forwarded to Google Analytics as _uip and X-Forwarded-For, undisclosed",
+   "evidence": "server.js:8316-8325 (/metrics/g/collect) and server.js:8379-8390 (/api/analytics/event sets _uip: clientIp)",
+   "fix": "Either stop setting _uip (Google then sees only your server's IP) or disclose it with AT4/AT10 copy. Prefer removal."
+  },
+  {
+   "issue": "'Cookieless' claim is false: gtag.js is proxied from googletagmanager.com and sets _ga cookies; the server reads them",
+   "evidence": "server.js:8277-8290 (/metrics/js fetches gtag/js); server.js:8376 gaCookieMatch on req.headers.cookie; privacy.html:196",
+   "fix": "Rewrite with AT4, and add a consent step (below)."
+  },
+  {
+   "issue": "GA4 loads before any consent on every page, which UK PECR requires for analytics cookies, on a site that sells cookie-banner rejection",
+   "evidence": "privacy.html:55-75; nav.js:50-60 comment 'works even in Brave ... strict tracker-blocking browsers'",
+   "fix": "Set gtag('consent','default',{analytics_storage:'denied'}) before config and offer a one-line, equal-weight Accept / Reject bar, or replace GA4 with cookieless server-side counts (no IP, no _ga)."
+  },
+  {
+   "issue": "Extension telemetry claims 'no IPs or personal IDs' but sends a persistent device_id, locale and country_hint, and the server forwards the IP to the CRM",
+   "evidence": "extension/background.js:533-543, 652-657, 679-690; server.js (/api/telemetry) extraHeaders x-sweepr-forwarded-ip",
+   "fix": "Use AT5 copy, or drop x-sweepr-forwarded-ip and rotate device_id monthly to match the current text."
+  },
+  {
+   "issue": "Install-time Google identity check sends an OAuth token to sweeprdeepblock.com and a railway.app fallback without a user click",
+   "evidence": "extension/background.js:6-9, 2172 (interactive:false), 1360 (getProfileUserInfo), 1458-1470 (POST google_access_token)",
+   "fix": "Make the check run only after the user presses 'Verify with Chrome Google account', name Railway as a processor, and update the Chrome Web Store privacy-practices form (PII: email; Authentication info: token)."
+  },
+  {
+   "issue": "Event named retargeting_audience_hit with segments like 'Order_Page_Abandoners' contradicts 'Zero Third-Party Advertising Pixels' framing",
+   "evidence": "website/nav.js:483-499; privacy.html:240",
+   "fix": "Rename to audience_segment_hit (tribunal CRM-event-retargeting_audience_hit) and disclose segments with AT11; confirm no Google Ads link."
+  },
+  {
+   "issue": "Country.is and GeoJS are listed but no code calls them",
+   "evidence": "grep 'country.is|geojs' across website/*.js, server.js, extension/*.js returns 0 hits; privacy.html:242",
+   "fix": "Delete the line, or name the file that calls them."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Privacy-literate evaluators (the core audience) check this page before installing; mismatches found by any reviewer with DevTools end the evaluation",
+   "evidence": "nav.js:51 comment; Network tab shows /metrics/g/collect",
+   "fix": "Fix the copy and code mismatches before any launch push."
+  },
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Chrome Web Store reviewers compare this policy with the extension's data use; undisclosed device ID, IP forwarding and Google token use risk a takedown",
+   "evidence": "extension/manifest.json:24-25 identity, identity.email",
+   "fix": "Align the policy and the CWS privacy-practices disclosures in the same release."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Meta description claims 'zero browsing logs uploaded, and full GDPR, UK DPA 2018, and CCPA compliance'",
+   "evidence": "privacy.html meta description (registry SEO-privacy)",
+   "fix": "Change to 'What Sweepr DeepBlock and sweeprdeepblock.com collect, why, who gets it and how long I keep it. By Benjamin Cook, UK sole trader.' (tribunal)."
+  }
+ ],
+ "deleteList": [
+  "Compliance badge (privacy.html:171): an unbacked legal claim.",
+  "'TLS 1.3 ... Ed25519' sentence (privacy.html:263): security marketing inside the retention section.",
+  "Country.is & GeoJS bullet (privacy.html:242): no code uses them.",
+  "'Support Tools: I may use helper tools' (privacy.html:229): vague; replace with a definite statement or delete."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-privacy",
+   "proposedChange": "Rewrite meta description to drop 'full GDPR ... CCPA compliance' and 'zero browsing logs uploaded'",
+   "why": "The claims are unbacked or contradicted by code",
+   "tribunalId": "TR-101",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Rewrite only after TR-97/99/100 ship, and describe only what ships (e.g. filtering runs on your device; this site uses Google Analytics through my own server after you agree). Keep 'Benjamin Cook' and 'Sweepr DeepBlock'. Drop 'full GDPR ... CCPA compliance' and 'zero browsing logs uploaded' now, even if the full rewrite waits. Slug, title, h1, canonical and schema unchanged."
+  },
+  {
+   "registryId": "CRM-ga4-firstparty",
+   "proposedChange": "Add consent default 'denied' and stop forwarding _uip in the /metrics proxy",
+   "why": "PECR consent and honest disclosure; keeps the measurement ID and first-party path",
+   "tribunalId": "TR-100",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Set gtag consent default to denied for ad_storage, ad_user_data and ad_personalization on all pages now. Set analytics_storage to denied until the visitor accepts a plain consent banner (UK users at minimum). Keep G-01MNBQSL9K, /metrics transport and !BOT_UA_RE. Truncate _uip at server.js:8319 as in TR-97. Record 14 days of GA4 sessions before and after with a dated annotation. Verify: a fresh session with no consent sets no _ga cookie."
+  },
+  {
+   "registryId": "CRM-analytics-endpoint",
+   "proposedChange": "Stop setting _uip and full dl URL query strings in /api/analytics/event",
+   "why": "Removes undisclosed IP sharing; event names stay",
+   "tribunalId": "TR-97",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep event names and the endpoint. Before forwarding, truncate _uip to /24 (IPv4) or /48 (IPv6) at server.js:8389, and filter dl to an allowlist of query params: plan, ref, src, install and utm_*; drop all others. Disclose IP-based location and the GA4 forwarding in privacy.html in the same release. Verify with a request carrying ?email=x@y.z&plan=monthly that only plan reaches the forwarded payload."
+  },
+  {
+   "registryId": "CRM-ext-telemetry",
+   "proposedChange": "Either disclose device_id/IP forwarding or drop x-sweepr-forwarded-ip",
+   "why": "Policy must match payload",
+   "tribunalId": "TR-99",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Ship the disclosure now: privacy.html must state that extension telemetry sends a persistent device_id and that the server forwards the IP to the CRM. In the next release replace x-sweepr-forwarded-ip with a server-derived country code, then drop the raw IP. Update the Chrome/Edge/Firefox store privacy fields in the same release as each change. Verify payload with a captured /api/telemetry request."
+  },
+  {
+   "registryId": "CRM-event-retargeting_audience_hit",
+   "proposedChange": "Rename event to audience_segment_hit",
+   "why": "Name contradicts 'zero advertising' positioning",
+   "tribunalId": "TR-98",
+   "verdict": "Reject",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Rewrite the privacy policy to match the code",
+   "files": [
+    "website/privacy.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Apply AT1-AT13; add lawful basis, transfers, retention numbers, ICO complaint, controller address."
+  },
+  {
+   "priority": "P0",
+   "title": "Stop forwarding visitor IPs to Google",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove qs.set('_uip',...) and X-Forwarded-For at server.js:8318-8324 and _uip at ~:8387."
+  },
+  {
+   "priority": "P0",
+   "title": "Gate GA4 behind consent on all pages",
+   "files": [
+    "website/nav.js",
+    "website/*.html"
+   ],
+   "pillar": "E",
+   "principle": "Fogg Behavior Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Consent default denied; equal-weight Accept/Reject bar; persist choice in localStorage."
+  },
+  {
+   "priority": "P1",
+   "title": "Make Chrome identity verification user-initiated only",
+   "files": [
+    "extension/background.js"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove the interactive:false calls at background.js:2172 and :2240; keep the button flow."
+  },
+  {
+   "priority": "P1",
+   "title": "Rename retargeting_audience_hit (tribunal)",
+   "files": [
+    "website/nav.js"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Rename event; map old name in GA4 for continuity."
+  },
+  {
+   "priority": "P2",
+   "title": "Add 'What leaves your browser' table",
+   "files": [
+    "website/privacy.html"
+   ],
+   "pillar": "A",
+   "principle": "Chunking",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "Generate from ALLOWED_TELEMETRY_EVENTS; add example payload."
+  }
+ ]
+}

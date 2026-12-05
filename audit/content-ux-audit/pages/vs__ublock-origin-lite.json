@@ -1,0 +1,520 @@
+{
+ "slug": "vs__ublock-origin-lite",
+ "url": "/vs/ublock-origin-lite",
+ "file": "website/vs/ublock-origin-lite.html",
+ "grade": "D",
+ "gradeRationale": "Short, honest and in my own voice ('works well if you only want basic rules'); the clearest copy in the batch. But the title sells an 'Honest MV3 Test' and there is no test on the page, 'Daily OTA rule updates' is asserted without a changelog, and the screenshots are generic. [Verifier: lowered from C because demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D]",
+ "pillarGrades": {
+  "A": "C",
+  "B": "B",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "Good honest tone; no evidence behind 'test' or 'daily'.",
+ "aiTells": [
+  {
+   "id": "vs__ublock-origin-lite-AT1",
+   "location": "website/vs/ublock-origin-lite.html:204",
+   "element": "table row label",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Daily OTA Rule Updates",
+   "draft": "Rule fixes between store releases",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Rule fixes between store releases",
+     "verdict": "approved",
+     "notes": "Pass. Drops the false 'Daily' (OTA is on demand, not daily); plain."
+    }
+   ],
+   "final": "Rule fixes between store releases",
+   "iterationNote": "R1 approved: removed the unbacked 'Daily'.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT2",
+   "location": "website/vs/ublock-origin-lite.html:205",
+   "element": "table cell",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Yes, 100 live rules push fixes between store reviews",
+   "draft": "Yes. I can push up to 100 extra rules without waiting for a store review, so a broken YouTube fix reaches you in [hours/days, from the OTA log].",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Yes. I can push up to 100 extra rules without waiting for a store review, so a broken YouTube fix reaches you in [hours/days, from the OTA log].",
+     "verdict": "rejected",
+     "notes": "Batch rule: '[hours/days, from the OTA log]' placeholder. 'a broken YouTube fix' is also garbled (a fix for broken YouTube). Rewrite: 'Yes. I can push up to 100 rules without waiting for a store review.'",
+     "revised": "Yes. I can push up to 100 rules without waiting for a store review."
+    },
+    {
+     "round": 2,
+     "proposal": "Yes. I can push up to 100 rules without waiting for a store review.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Yes. I can push up to 100 rules without waiting for a store review.",
+   "iterationNote": "R1 removed an OTA speed placeholder and the garbled 'broken YouTube fix'; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT3",
+   "location": "website/vs/ublock-origin-lite.html:221",
+   "element": "screenshot caption",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Chrome stops ad scripts natively before page layout starts.",
+   "draft": "DevTools shows outbrain.js and two other ad scripts blocked before they load. uBlock Origin Lite does this too; the difference is on cookie pop-ups, next.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "DevTools shows outbrain.js and two other ad scripts blocked before they load. uBlock Origin Lite does this too; the difference is on cookie pop-ups, next.",
+     "verdict": "rejected",
+     "notes": "C6 accuracy: the screenshot (website/screenshots/devtools-network-blocked-real.png) is a local test page on v1.4.0 and the other two blocked files are 'ld.js' and 'test.js', not named ad scripts. Fair concession to uBOL is good; keep it. 'next' is a dangling pointer. Rewrite: 'On my v1.4.0 test page, DevTools shows outbrain.js and two other scripts blocked before they load. uBlock Origin Lite does this too. The difference is cookie pop-ups.'",
+     "revised": "On my v1.4.0 test page, DevTools shows outbrain.js and two other scripts blocked before they load. uBlock Origin Lite does this too. The difference is cookie pop-ups."
+    },
+    {
+     "round": 2,
+     "proposal": "On my v1.4.0 test page, DevTools shows outbrain.js and two other scripts blocked before they load. uBlock Origin Lite does this too. The difference is cookie pop-ups.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "On my v1.4.0 test page, DevTools shows outbrain.js and two other scripts blocked before they load. uBlock Origin Lite does this too. The difference is cookie pop-ups.",
+   "iterationNote": "R1 matched the caption to the screenshot (v1.4.0 test page) and kept the fair concession to uBOL; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT4",
+   "location": "website/vs/ublock-origin-lite.html:236",
+   "element": "When to pick card",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Pick Sweepr DeepBlock if you want automatic Reject All on cookie pop-ups, fast OTA YouTube fixes, idle tab RAM saving, and direct email support from me.",
+   "draft": "Pick Sweepr DeepBlock if you are tired of clicking cookie pop-ups, want YouTube fixes between store releases, want idle tabs to sleep, and want to email the person who wrote it.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pick Sweepr DeepBlock if you are tired of clicking cookie pop-ups, want YouTube fixes between store releases, want idle tabs to sleep, and want to email the person who wrote it.",
+     "verdict": "approved",
+     "notes": "Pass. Second person, each reason maps to a shipped feature, fair framing."
+    }
+   ],
+   "final": "Pick Sweepr DeepBlock if you are tired of clicking cookie pop-ups, want YouTube fixes between store releases, want idle tabs to sleep, and want to email the person who wrote it.",
+   "iterationNote": "R1 approved: replaced feature nouns with what the reader is tired of.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT5",
+   "location": "website/vs/ublock-origin-lite.html:321",
+   "element": "next-step card 3",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Check flat plans covered by a 14-day refund promise.",
+   "draft": "See all plans. Every plan has a 14-day refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "See all plans. Every plan has a 14-day refund.",
+     "verdict": "rejected",
+     "notes": "C10: card title is 'See Flat Pricing →'; body opening 'See all plans.' repeats it. Rewrite: 'Every plan has a 14-day refund and 1-click cancel.'",
+     "revised": "Every plan has a 14-day refund and 1-click cancel."
+    },
+    {
+     "round": 2,
+     "proposal": "Every plan has a 14-day refund and 1-click cancel.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Every plan has a 14-day refund and 1-click cancel.",
+   "iterationNote": "R1 cut body text that repeated the card title; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT6",
+   "location": "website/vs/ublock-origin-lite.html:266",
+   "element": "demo step 1 desc",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Install in Chrome or Edge with no card needed.",
+   "draft": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+     "verdict": "approved",
+     "notes": "Pass. Facts match BRIEF (5 live browsers, 7-day no-card Pro trial). Fixes the understated 'Chrome or Edge' only. Front-loaded verb, plain, second person. Swap test passes on the no-card 7-day Pro trial. Step title above ('1. Pin & Start Your 7-Day Trial') does not clash."
+    }
+   ],
+   "final": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+   "iterationNote": "R1 approved: replaced 'Install in Chrome or Edge' (2 of 5 live browsers) with the full live list and the no-card Pro trial.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT7",
+   "location": "website/vs/ublock-origin-lite.html:267",
+   "element": "demo step 2 title",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "2. YouTube Ads Blocked Native",
+   "draft": "2. YouTube ads stopped before the video plays",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "2. YouTube ads stopped before the video plays",
+     "verdict": "rejected",
+     "notes": "C6/C3 fail: 'stopped before the video plays' is false for v1.4.1. extension/content/deepblock-content.js:847-916 (initYouTubeAdShield) waits for the player's 'ad-showing' class, then mutes the ad, jumps to its end and clicks Skip. It does not stop the ad before playback. Rewrite: '2. YouTube video ads muted and skipped'. Also fix the matching desc in the same steps array ('Pre-roll video ads are blocked before playback starts.') to 'When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.' Registry: demo step titles are sent as step_name in demo_step_completed (CRM-event-demo_step_completed); log a registryConflicts entry or add a stable step_id before renaming.",
+     "revised": "2. YouTube video ads muted and skipped / matching desc: When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal)."
+    },
+    {
+     "round": 2,
+     "proposal": "2. YouTube video ads muted and skipped / matching desc: When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal).",
+     "verdict": "approved",
+     "notes": "Pass. Matches initYouTubeAdShield (deepblock-content.js:847-916: mute, jump to end, click Skip). Registry note stays out of the copy: CRM-event-demo_step_completed step_name change goes to tribunal."
+    }
+   ],
+   "final": "2. YouTube video ads muted and skipped / When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.",
+   "iterationNote": "R1 caught the false 'stopped before the video plays' (code mutes and skips); R2 approved the real mechanism, registry note moved out of the copy.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT8",
+   "location": "website/vs/ublock-origin-lite.html:268",
+   "element": "demo step 3 desc",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "The extension rejects tracking cookies across 160 frameworks.",
+   "draft": "Sweepr DeepBlock clicks Reject All on 160 named cookie pop-up systems, plus 5 generic ones, so you never tap through a banner.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock clicks Reject All on 160 named cookie pop-up systems, plus 5 generic ones, so you never tap through a banner.",
+     "verdict": "rejected",
+     "notes": "C6/C3 fail: 'so you never tap through a banner' is an absolute you cannot back. The 160 entries are CSS-selector matches (extension/content/deepblock-content.js:9 CMP_FRAMEWORKS) and will miss redesigned banners. '5 generic ones' are generic matchers, not 'cookie pop-up systems' (BRIEF: '160 named CMP frameworks + 5 generic matchers'). Rewrite: 'Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch many others.'",
+     "revised": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name."
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name.",
+   "iterationNote": "R1 cut the 'never tap through a banner' absolute and separated 160 named systems from 5 generic matchers; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT9",
+   "location": "website/vs/ublock-origin-lite.html:269",
+   "element": "demo step 4 title + desc",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "4. AI Search Slop Cleansed / Low-quality spam domains are stripped from Google results.",
+   "draft": "4. AI spam and fake shops flagged in search / Sweepr DeepBlock filters AI-written spam and warns you about fake shops in your results.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "4. AI spam and fake shops flagged in search / Sweepr DeepBlock filters AI-written spam and warns you about fake shops in your results.",
+     "verdict": "rejected",
+     "notes": "C6 automatic reject (invented feature; coordinator fact correction, BRIEF updated): AI-slop/scam search filtering and fake-shop warnings are NOT implemented in v1.4.1. background.js:290-300 only stores an unused extraSlopDomains list; no content script touches search results. Title and desc also disagree ('flagged' vs 'filters'). Fix: delete step 4 and its /store-assets/slide-4-scam-shop-search.png image and renumber (update the 'Step N of 6' counter), or replace with a shipped feature plus a matching real screenshot, e.g. '4. \"Turn off your ad blocker\" walls removed / DeepStealth hides Sweepr DeepBlock from anti-adblock scripts, so the article stays open.' Registry: demo step titles are sent as step_name in demo_step_completed (CRM-event-demo_step_completed); log a registryConflicts entry or add a stable step_id before renaming.",
+     "revised": "[DELETE] AI-slop search filtering and fake-shop warnings are not in v1.4.1 (BRIEF correction; background.js:290-300 only stores a list). Remove step 4, its '4. AI Slop' button and /store-assets/slide-4-scam-shop-search.png; renumber to 5 steps and set the counter to 'Step N of 5'. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal)."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] AI-slop search filtering and fake-shop warnings are not in v1.4.1 (BRIEF correction; background.js:290-300 only stores a list). Remove step 4, its '4. AI Slop' button and /store-assets/slide-4-scam-shop-search.png; renumber to 5 steps and set the counter to 'Step N of 5'. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal).",
+     "verdict": "approved",
+     "notes": "Pass. Deletion is the honest fix: the feature is not in v1.4.1 (BRIEF correction). Registry: demo_step_completed step_name/step_index change (CRM-event-demo_step_completed) must go to tribunal; add a stable step_id first."
+    }
+   ],
+   "final": "[DELETE] Step 4 sells AI-slop search filtering and fake-shop warnings, which v1.4.1 does not have. Remove the step, its button and image, and renumber to 5 steps.",
+   "iterationNote": "R1 rejected the AI-slop/fake-shop step as an invented feature (not in v1.4.1); R2 approved deleting the step.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT10",
+   "location": "website/vs/ublock-origin-lite.html:271",
+   "element": "demo step 6 desc",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Over 229 UTM and fbclid tags are removed automatically.",
+   "draft": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+     "verdict": "approved",
+     "notes": "Pass. 229 matches BRIEF; utm_source and fbclid are in extension/rules/tracker_params.json:13-17. 'Before the page loads' is true: it is a DNR redirect/queryTransform rule on main_frame and sub_frame (tracker_params.json:254-257), so the URL is rewritten before the request leaves. Cuts the wrong 'Over' (229 is exact)."
+    }
+   ],
+   "final": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+   "iterationNote": "R1 approved: cut the wrong 'Over 229', named two real tags and said when stripping happens (DNR redirect on navigation).",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT11",
+   "location": "website/vs/ublock-origin-lite.html:316",
+   "element": "next-step card 2 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Install in 1 click with no credit card required.",
+   "draft": "Add it from your browser store. No card needed for the 7-day Pro trial.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from your browser store. No card needed for the 7-day Pro trial.",
+     "verdict": "rejected",
+     "notes": "C10 redundancy: the card title is already 'Start 7-Day Trial →', so 'for the 7-day Pro trial' repeats it. Spend the words on the one fact a trial-taker is never told here: what happens on day 8 (BRIEF: 'day 8 gates Pro features'). Rewrite: 'Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.'",
+     "revised": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.",
+   "iterationNote": "R1 cut the repeated '7-day' and added the day-8 lock from BRIEF; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs__ublock-origin-lite-AT12",
+   "location": "website/vs/ublock-origin-lite.html:310",
+   "element": "next-step card 1 title",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Run 8/8 Adblock Test Lab →",
+   "draft": "See what your current blocker lets through →",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "See what your current blocker lets through →",
+     "verdict": "rejected",
+     "notes": "Batch fairness rule fail: the Test Lab is not a fair test of 'your current blocker'. Checks 1 and 7 need Sweepr DeepBlock's own page flag (website/tools/test-lab.html:448 and :596-598, dataset.sweeprExtensionActive), so every rival fails at least 2 of 8 whatever it blocks. This label turns those built-in fails into competitive proof. Rewrite title: 'Run the 8-check Test Lab →'. Rewrite the card body: 'Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.' Revisit once checks 1 and 7 are blocker-neutral.",
+     "revised": "Run the 8-check Test Lab → / card body: Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz."
+    },
+    {
+     "round": 2,
+     "proposal": "Run the 8-check Test Lab → / card body: Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts)."
+    }
+   ],
+   "final": "Run the 8-check Test Lab → / Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.",
+   "iterationNote": "R1 caught the Test Lab being sold as a fair test of rivals (checks 1 and 7 need Sweepr DeepBlock); R2 approved a label and body that disclose it.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "The \"test\" the title promises: run d3ward toolz and my Test Lab (after it is made fair) with uBOL only and with Sweepr DeepBlock only, same Chrome version, same date; publish both score screenshots side by side under #compare-ubol.",
+  "Public OTA changelog: date and reason for each of the 100 dynamic rules pushed via /api/filters/delta (e.g. /benchmarks/ota-log.json), linked from the \"Rule fixes between store releases\" row. This makes \"daily\" falsifiable."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Write for Scannability",
+   "status": "Needs Work",
+   "evidence": "website/vs/ublock-origin-lite.html:231",
+   "fix": "The two \"When to pick\" cards are single paragraphs; convert each to 3 bullets with bold lead-ins."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "website/vs/ublock-origin-lite.html:268 shows /screenshots/devtools-network-blocked-real.png (a DevTools network panel) for the Cookies step and website/vs/ublock-origin-lite.html:271 reuses the same image; /store-assets/slide-3-cookie-autoreject.png exists and is unused here",
+   "fix": "In the steps array set step 3 img to '/store-assets/slide-3-cookie-autoreject.png' and step 5 to '/store-assets/slide-5-ram-tamer-privacy.png'. For step 6 capture a real before/after of a link with ?utm_source=x&fbclid=y being cleaned (address bar crop) and save as /screenshots/param-strip-real.webp."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "website/vs/ublock-origin-lite.html:283: on step change only src/title/desc change; the img alt stays 'Sweepr DeepBlock popup...', #demoStepCounter has no aria-live and buttons have no aria-pressed",
+   "fix": "Add `alt` to each steps[] entry and set `img.alt = s.alt`; add aria-live=\"polite\" to #demoStepCounter; set aria-pressed=\"true\"/\"false\" on .demo-step-btn in the same loop that swaps className."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "website/vs/ublock-origin-lite.html:7 title 'Honest MV3 Test' and /vs card at website/vs/index.html:225 promising 'what uBOL kept vs classic uBO, ... element picker support': neither exists on this page",
+   "fix": "Either add the test (proofOfWork) or retitle (tribunal) and rewrite the /vs card."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Fail",
+   "evidence": "render/vs__ublock-origin-lite.json mobile.tapUnder24 = 6 (Compare Features 108x16, When to Pick uBOL 111x16)",
+   "fix": "Jump links min-height:44px."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Needs Work",
+   "evidence": "No install button in the hero (website/vs/ublock-origin-lite.html:175 area has only jump links)",
+   "fix": "Add btn-go \"Try it free for 7 days\" -> /download?install=1 under the lede."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "website/vs/ublock-origin-lite.html:310 Next Steps card \"Run 8/8 Adblock Test Lab\" invites a rival comparison on a test DeepBlock wins by construction: website/tools/test-lab.html:448 (and :598) only pass when document.documentElement.dataset.sweeprExtensionActive === '1', a flag only this extension sets, so any rival scores below 8/8.",
+   "fix": "At website/vs/ublock-origin-lite.html:310 apply aiTells final vs__ublock-origin-lite-AT12: card title and body become \"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\" Keep href=\"/tools/test-lab\". Use \"8/8\" again only after the extension-flag checks are removed from scoring (see tools__test-lab actions)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Jump links 16px tall",
+   "evidence": "render mobile.tapSamples",
+   "fix": "`header a{min-height:44px;display:inline-flex;align-items:center}`"
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Images oversized for slot",
+   "evidence": "render desktop.imgOversized = 2",
+   "fix": "Add sizes/srcset."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Retargeting segment fires on this page",
+   "evidence": "website/nav.js:488-499 (retargeting_audience_hit fires with audience_segment \"Competitor_VS_Readers\" and page_path on every /vs/ page for visitors without a licence key)",
+   "fix": "website/nav.js:488-499: delete the branch that sends retargeting_audience_hit for page_path starting \"/vs/\" and \"/tools/\" (audience_segment \"Competitor_VS_Readers\" / \"TestLab_Runners_NoPurchase\"). If the owner keeps it, add this line to the footer of /vs/* and /tools/*: \"This site counts visits with first-party analytics and groups visitors who read comparison pages. The extension sends no browsing history.\" Tribunal: CRM-event-retargeting_audience_hit."
+  },
+  {
+   "issue": "False feature claim: demo step 4 sells AI-slop search filtering (\"4. AI Search Slop Cleansed: Low-quality spam domains are stripped from Google results.\"), which v1.4.1 does not have. A reader comparing blockers is told about a feature they will not get.",
+   "evidence": "website/vs/ublock-origin-lite.html:249 (step button \"4. AI Slop\"), website/vs/ublock-origin-lite.html:269 (steps[3] title/desc, slide-4-scam-shop-search.png); BRIEF correction (4 Dec): AI-slop/scam search filtering and fake-shop warnings are not implemented in v1.4.1; extension/background.js:290-300 only stores a remote extraSlopDomains list and no content script filters results or warns about shops.",
+   "fix": "Delete the step-4 button at website/vs/ublock-origin-lite.html:249 and the steps[3] object at website/vs/ublock-origin-lite.html:269; renumber the remaining buttons \"1.\"-\"5.\" and set #demoStepCounter to \"of 5\". Do not reuse slide-4-scam-shop-search.png anywhere on the page."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Adoption",
+   "issue": "\"Direct email support from me\" is the strongest human differentiator but has no link",
+   "evidence": "website/vs/ublock-origin-lite.html:236",
+   "fix": "Link to mailto:support@sweeprdeepblock.com or /support."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Title has \"[Just Updated]\" and \"Honest MV3 Test\" with no test",
+   "evidence": "website/vs/ublock-origin-lite.html:7",
+   "fix": "Title: \"Sweepr DeepBlock vs uBlock Origin Lite: What You Get for £29.99\" (tribunal)."
+  }
+ ],
+ "deleteList": [
+  "The DevTools screenshot card (website/vs/ublock-origin-lite.html:220): both blockers do this, so it does not help the reader choose. Replace with the cookie pop-up before/after only."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-vs__ublock-origin-lite",
+   "proposedChange": "Drop \"Honest MV3 Test [Just Updated]\" from title unless the test is published",
+   "why": "Title promises an artifact that does not exist.",
+   "tribunalId": "TR-76",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Change the h1s now, keeping the prefix 'Sweepr DeepBlock vs Total Adblock:'. Titles: remove '[Just Updated]' from both and change 'Honest MV3 Test' to 'Honest MV3 Comparison' (no test is published on the page, verified). Keep 'Sweepr DeepBlock vs Total Adblock' / 'vs uBlock Origin Lite', the slugs and canonicals. Ship titles in a separate commit at least 7 days after the h1s and before ~24 Dec. If GSC shows impressions, first capture a 14-day CTR baseline."
+  },
+  {
+   "registryId": "CL-P1-4",
+   "proposedChange": "Small copy edits to an already rewritten page",
+   "why": "Keep FKGL and I voice.",
+   "tribunalId": "TR-69",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Edits limited to sourcing and the price cells, plus removing any statement that is false or unsourced. No restructure of the lede. Keep FKGL <= 8.5, the 'I' voice, title, h1 and slug."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Fix demo images/copy",
+   "why": "Logged demo.",
+   "tribunalId": "TR-68",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Delete step 4 'AI Search Slop Cleansed' on all 9 /vs pages now, before the gate. Approve the Test Lab card retitle with the checks 1 and 7 disclosure (hrefs unchanged). Reject moving #interactiveDemo above the explainers. demo_step_completed keeps its name and payload, with indices per TR-72."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "New hero install button linking to /download?install=1.",
+   "why": "New install-CTA link target with the registered ?install= parameter.",
+   "tribunalId": "TR-74",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Verified that the hero primary is already /download?install=1 (e.g. vs/adblock-plus.html:172), so this is a label change only. Do not remove any hero /order?plan= link. Ship with or after TR-12."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/ublock-origin-lite.html:269); Next Steps card 1 retitled per aiTells final vs__ublock-origin-lite-AT12 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/ublock-origin-lite.html:310), href unchanged.",
+   "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass.",
+   "tribunalId": "TR-68",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Delete step 4 'AI Search Slop Cleansed' on all 9 /vs pages now, before the gate. Approve the Test Lab card retitle with the checks 1 and 7 disclosure (hrefs unchanged). Reject moving #interactiveDemo above the explainers. demo_step_completed keeps its name and payload, with indices per TR-72."
+  },
+  {
+   "registryId": "CRM-event-demo_step_completed",
+   "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+   "why": "Dashboards keyed on step 4-6 will shift by one.",
+   "tribunalId": "TR-72",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the original step_index values (1,2,3,5,6); never reuse 4. Add demo_version='5step-2026-12' to the payload. Annotate the dashboards on ship day."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P1",
+   "title": "Publish the uBOL vs Sweepr DeepBlock test, or retitle",
+   "files": [
+    "website/vs/ublock-origin-lite.html"
+   ],
+   "pillar": "A",
+   "principle": "Information Scent",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "See proofOfWork; tribunal for title."
+  },
+  {
+   "priority": "P1",
+   "title": "Publish the OTA rule log to back \"daily\"",
+   "files": [
+    "website/vs/ublock-origin-lite.html",
+    "server.js"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "Serve /benchmarks/ota-log.json from the delta pipeline and link it."
+  },
+  {
+   "priority": "P0",
+   "title": "Fix demo images/copy",
+   "files": [
+    "website/vs/ublock-origin-lite.html"
+   ],
+   "pillar": "C",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Demo steps array in website/vs/ublock-origin-lite.html (steps start near :265): set step 3 img to '/store-assets/slide-3-cookie-autoreject.png' and step 5 to '/store-assets/slide-5-ram-tamer-privacy.png'; add an alt to each step and set img.alt = s.alt in the click handler; add aria-live=\"polite\" to #demoStepCounter."
+  },
+  {
+   "priority": "P2",
+   "title": "44px jump links + hero install button",
+   "files": [
+    "website/vs/ublock-origin-lite.html"
+   ],
+   "pillar": "D",
+   "principle": "Fogg Behavior Model",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Jump links at website/vs/ublock-origin-lite.html:175-177: add class 'inline-flex items-center min-h-[44px] px-3'. Hero: add one btn-go 'Add to my browser: 7 days free, no card' -> /download?install=1 with 'Cancel in 1 click at /login. 14-day refund.' under it (tribunal CRM-install-param)."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove the AI-slop demo step and the 8/8 framing",
+   "files": [
+    "website/vs/ublock-origin-lite.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "1) Delete website/vs/ublock-origin-lite.html:249 and the steps[3] entry at website/vs/ublock-origin-lite.html:269; renumber to 5 steps. 2) At website/vs/ublock-origin-lite.html:310 apply aiTells final vs__ublock-origin-lite-AT12 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
+  }
+ ]
+}

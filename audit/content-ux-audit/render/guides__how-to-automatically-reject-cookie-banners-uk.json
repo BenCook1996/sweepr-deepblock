@@ -1,0 +1,330 @@
+{
+ "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+ "url": "/guides/how-to-automatically-reject-cookie-banners-uk",
+ "viewports": {
+  "desktop": {
+   "title": "Automatically Reject Cookies (2026): Auto-Decline Popups",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Automatically Reject Cookie Banners Without Breaking Page Scroll"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Automatically Reject Cookie Banners Without Breaking Page Scroll"
+    },
+    {
+     "l": 2,
+     "t": "How can I automatically reject cookie banners on websites without breaking scrolling?"
+    },
+    {
+     "l": 2,
+     "t": "How Active CMP Rejection Works vs CSS Banner Hiding"
+    },
+    {
+     "l": 2,
+     "t": "Honest Limitations: Hiders vs Rejectors & Pay-or-Consent (\"Pur Abo\")"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "Why do Redditors prefer Consent-O-Matic or active auto-rejectors over Avast-owned \"I Don't"
+    },
+    {
+     "l": 3,
+     "t": "Why do some German and UK news sites still block access with a Pay-or-Consent (\"Pur Abo\") "
+    },
+    {
+     "l": 3,
+     "t": "Does enabling uBlock Origin Annoyances alongside SWEEPR help or hurt?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 43,
+   "tapUnder24": 1,
+   "tapUnder44": 3,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 88,
+   "fontUnder12": 5,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 91,
+   "longLinesOver90ch": 15,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 339,
+   "docHeightPx": 4495,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 51,
+   "loadMs": 51,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 84,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+   ],
+   "failedRequests": [
+    "429 /api/analytics/event"
+   ]
+  },
+  "tablet": {
+   "title": "Automatically Reject Cookies (2026): Auto-Decline Popups",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Automatically Reject Cookie Banners Without Breaking Page Scroll"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Automatically Reject Cookie Banners Without Breaking Page Scroll"
+    },
+    {
+     "l": 2,
+     "t": "How can I automatically reject cookie banners on websites without breaking scrolling?"
+    },
+    {
+     "l": 2,
+     "t": "How Active CMP Rejection Works vs CSS Banner Hiding"
+    },
+    {
+     "l": 2,
+     "t": "Honest Limitations: Hiders vs Rejectors & Pay-or-Consent (\"Pur Abo\")"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "Why do Redditors prefer Consent-O-Matic or active auto-rejectors over Avast-owned \"I Don't"
+    },
+    {
+     "l": 3,
+     "t": "Why do some German and UK news sites still block access with a Pay-or-Consent (\"Pur Abo\") "
+    },
+    {
+     "l": 3,
+     "t": "Does enabling uBlock Origin Annoyances alongside SWEEPR help or hurt?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 42,
+   "tapUnder24": 1,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 88,
+   "fontUnder12": 5,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 84,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 339,
+   "docHeightPx": 5223,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 90,
+   "loadMs": 101,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 176,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+   ],
+   "failedRequests": [
+    "429 /api/analytics/event"
+   ]
+  },
+  "mobile": {
+   "title": "Automatically Reject Cookies (2026): Auto-Decline Popups",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Automatically Reject Cookie Banners Without Breaking Page Scroll"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Automatically Reject Cookie Banners Without Breaking Page Scroll"
+    },
+    {
+     "l": 2,
+     "t": "How can I automatically reject cookie banners on websites without breaking scrolling?"
+    },
+    {
+     "l": 2,
+     "t": "How Active CMP Rejection Works vs CSS Banner Hiding"
+    },
+    {
+     "l": 2,
+     "t": "Honest Limitations: Hiders vs Rejectors & Pay-or-Consent (\"Pur Abo\")"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "Why do Redditors prefer Consent-O-Matic or active auto-rejectors over Avast-owned \"I Don't"
+    },
+    {
+     "l": 3,
+     "t": "Why do some German and UK news sites still block access with a Pay-or-Consent (\"Pur Abo\") "
+    },
+    {
+     "l": 3,
+     "t": "Does enabling uBlock Origin Annoyances alongside SWEEPR help or hurt?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 41,
+   "tapUnder24": 1,
+   "tapUnder44": 3,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 85,
+   "fontUnder12": 5,
+   "fontUnder14": 28,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 45,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "🇬🇧 EN",
+    "Login",
+    "Install Now"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 339,
+   "docHeightPx": 8158,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 123,
+   "loadMs": 124,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 164,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+   ],
+   "failedRequests": [
+    "429 /api/analytics/event"
+   ]
+  }
+ }
+}

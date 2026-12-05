@@ -292,7 +292,7 @@ function renderHubHtml(hub, items) {
       badge: `SWEEPR Deepblock v${PRODUCT_FACTS.version}`,
       heading: `Zero Ads. Automated Cookie Rejection. ${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} Static MV3 Rules.`,
       subtext: 'Protect up to 5 browsers/devices with SWEEPR Deepblock Pro (£29.99/yr) or add Total Tab & RAM Tamer + VPN + Cleaner in the Complete Security Suite (£89.99/yr).',
-      primaryLabel: 'Install Free Extension',
+      primaryLabel: 'Start 7-Day Free Trial',
       primaryHref: '/download?install=1',
       secondaryLabel: 'Compare Plans',
       secondaryHref: '/pricing'

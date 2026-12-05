@@ -1,0 +1,186 @@
+{
+ "overallGrade": "F",
+ "overallRationale": "Across 142 pages the mean page grade is 1.19 on A=4..F=0 (D territory: 79 D, 45 C, 18 F, no A or B), and the pillar grades are F, D, C, D, F. The overall grade is F, not D, because the failures sit on the pages that take money and promise privacy, which the rubric defines as credibility-harming: checkout pre-ticks auto-renew consent and does not honour the advertised £1.99 first month, the privacy policy contradicts the code, the cancel flow can report success when Stripe failed, the main competitive proof (Test Lab 8/8) is rigged, 'Verified' cards forge their date, and 22 pages sell features v1.4.1 does not have. The defects come from a few shared sources (order.html, nav.js, server.js, 3 templates), so the 31 P0 actions can lift the site to C before the ~24 Dec gate; B needs real measured proof and recorded demos.",
+ "pillars": [
+  {
+   "id": "A",
+   "name": "De-AI, Brand Authenticity & High-Effort Proof of Work",
+   "grade": "F",
+   "rationale": "Page grades average 1.49 (D) with A 0, B 6, C 67, D 59, F 10, and 758 of 1,698 flagged copy pieces fail the Competitor Swap Test. The grade drops to F because the proof itself is manufactured: the '8/8' Test Lab only passes with this extension installed (test-lab.html:448, server.js:3982) yet is cited as competitive proof on ~130 pages, 3 protected pages stamp today's date on a 'Verified Working' card, store mock-ups are captioned 'Verified screenshots' on ~38 /solutions pages, 5 video pages carry VideoObject schema for videos that do not exist, and 22 pages sell AI-slop/scam filtering and fake-shop warnings that v1.4.1 does not implement.",
+   "systemicPatterns": [
+    "Fake or self-serving proof: rigged '8/8' Test Lab, date-forging status scripts, 'Verified' captions on marketing slides, VideoObject without media, '38,231+ ... C++ DNR Rules' ticker at checkout.",
+    "Unimplemented features sold as working: AI-slop/scam search filtering and fake-shop warnings on home, /pricing, all 9 /vs pages and 11 /solutions pages (BRIEF correction; background.js:290-300 only stores a list).",
+    "16 cross-page contradictions (CX1-CX16): Safari live vs in review, 'free' vs day-8 pause, Suite '4 apps' vs 3 products, v1.4.0 vs v1.4.1, 25% vs 33% savings, £ vs $ competitor prices.",
+    "Templated copy at scale: the same status card, tagline, rule-count paragraph and Next Steps block repeat across ~130 pages; most hero and feature blocks would read the same with 'uBlock' swapped in.",
+    "Where proof exists it is raw material, not evidence: rule counts, CSV exports and a methodology on /benchmarks, but no measured RAM, CPU or load-time figure anywhere on the site."
+   ]
+  },
+  {
+   "id": "B",
+   "name": "Content Quality & UX Writing",
+   "grade": "D",
+   "rationale": "Page grades average 1.55 (D) with A 0, B 4, C 71, D 66, F 1. Plain language fails on 87 pages and microcopy at friction points on 71: rule IDs and DNR jargon lead the /solutions answers, no trial CTA says blocking pauses on day 8, 'Install Free Extension' labels a 7-day trial, and the cancel, uninstall and support flows lack the one sentence that prevents a mistake. Voice is mostly second person and the first-person maker voice is a real asset where it appears, but the brand is spelled four ways and legal and checkout copy switch to a corporate 'we'.",
+   "systemicPatterns": [
+    "Jargon-first answers: 'DNR', 'OTA', 'CMP frameworks', 'SSAI' and rule IDs in hero leads and answer boxes (Use Plain, Everyday Language fails on 87 pages).",
+    "Missing friction microcopy: day-8 pause, renewal amount and date, 'uninstalling does not cancel', permission prompt explanation (71 fails).",
+    "Answers buried under template chrome: status card and tagline above the h1 answer on guides, setup and locale pages (Front-Load Information fails on 51 pages).",
+    "Inconsistent naming: 4 brand spellings (CX4), 8 names for Tab & RAM Tamer (CX5), 9 labels for the one install action (CX10).",
+    "Redundancy: the same facts restated in status card, lede, Key Facts list and CTA paragraph on 107 pages."
+   ]
+  },
+  {
+   "id": "C",
+   "name": "Visual Design, Signal-to-Noise & Polish",
+   "grade": "C",
+   "rationale": "The most even pillar: A 0, B 1, C 128, D 12, F 1 (mean 1.91). The light, single-accent template is clean, CLS is 0 everywhere and there is no dark-neon bento bloat, but it is visibly templated (3.2 gradient and 3.8 blur elements per page, decorative pills, marketing slides where real UI captures belong). Craft slips where trust peaks: the /order h1 is clipped at all widths with hand-drawn wallet logos and 8 contrast fails, 326 tap targets are under 24px on 117 pages, and 123 pages run lines past 90ch on desktop.",
+   "systemicPatterns": [
+    "Generic template polish: gradients, blur and decorative pills on nearly every page; marketing slides reused as 'screenshots'.",
+    "Checkout is the least polished page: clipped h1, blur orbs and box mock (order.html:773-774), hand-drawn wallet logos, 8 contrast fails.",
+    "Small targets and long lines: 326 tap targets < 24px on 117 pages (desktop), 301 on mobile; 123 pages with lines > 90ch (max 184ch).",
+    "Image hygiene: 185 PNG vs 21 WebP loaded, 17 images served at > 2.5x their displayed size.",
+    "Layout defects: horizontal overflow on /welcome and /benchmarks (390px) and investing-tradingview (768px); tablet nav collision on /pricing."
+   ]
+  },
+  {
+   "id": "D",
+   "name": "UI/UX Laws, Heuristics & Conversion Psychology",
+   "grade": "D",
+   "rationale": "Page grades average 1.54 (D) with A 0, B 0, C 78, D 62, F 2; 828 law violations, led by Information Scent (127 pages) and Cognitive Bias (82 fails). Conversion psychology leans on manipulation rather than clarity: a fake 'offer is still reserved' banner, an exit-intent and 90-second inactivity modal on checkout, an unbacked 'Most Popular' badge and an unnamed '£99' competitor anchor, and up to 4 stacked promo banners in the popup. On the 34-law scorecard 11 Fail, 15 Need Work and 8 Pass; the clearest passes are near-instant page loads (Doherty Threshold) and well-bounded regions (Law of Common Region).",
+   "systemicPatterns": [
+    "Labels that do not predict their target: 'Benchmarks' without benchmarks, 'Install on Firefox for Android' that serves an APK, portal 'update payment methods' with no control (Information Scent, 66 fails).",
+    "Manipulative framing: scarcity banner, exit-intent modal, unbacked badges and anchors, wrong savings maths (Cognitive Bias, 82 fails).",
+    "Choice and CTA overload: 8 CTAs above the desktop fold on home, 4 plan tabs plus 6 payment methods before the email field, 6 actions in the Test Lab referral card.",
+    "Install friction at the permission prompt: no explanation before 'read and change all your data' on 17 /setup pages and the home CTA (Fogg Behavior Model, 22 fails).",
+    "Doing before reading is blocked on /setup: install steps sit below architecture notes (Paradox of the Active User, 17 fails)."
+   ]
+  },
+  {
+   "id": "E",
+   "name": "SaaS Lifecycle, Technical UX, Responsiveness & Trust",
+   "grade": "F",
+   "rationale": "The weakest pillar: mean 1.2 with A 0, B 0, C 46, D 79, F 17. The trust layer contradicts itself in code: the privacy page promises zero data collection while server.js:8318 forwards visitor IPs to Google and the extension sends a persistent device_id; /order pre-ticks auto-renew consent and does not apply the £1.99 first month the site advertises on /order?plan=monthly; the portal reports a cancel as done when the Stripe call failed (server.js:6851-6856); there is no failed-payment handling at all; and Android Chrome visitors get an APK from a button labelled Firefox. Time to value on desktop (4 actions, no card) is a genuine strength.",
+   "systemicPatterns": [
+    "Privacy irony: proxied GA4 with no consent default, full IP and URL forwarding (_uip), device_id telemetry, googletagmanager.com loaded directly on /ios-app, and a policy that denies all of it.",
+    "Checkout and billing defects: pre-ticked consent (order.html:711/718), £1.99 not applied (order.html:1528-1530), 'Prices may change' vs 'I never raise prices', no guard against a second subscription.",
+    "Retention is unsupported: cancel can falsely report success, no dunning or card update, no renewal reminder, uninstall does not warn that billing continues (Involuntary Churn Prevention: F).",
+    "Mobile journey is broken (Journey 3: F): APK served under a Firefox label, iPhone loop to /pricing, no send-to-desktop path.",
+    "Onboarding hides value: welcome tab opens in the background on a Buy tab, silent badge during the trial, no warning before blocking stops on day 8."
+   ]
+  }
+ ],
+ "metrics": {
+  "pagesAudited": 142,
+  "aiTellsFound": 1698,
+  "swapTestFailures": 758,
+  "contentPiecesIterated": 1698,
+  "uxLawViolations": 828,
+  "contentPrincipleIssues": 725,
+  "changelogConflictsResolved": 439,
+  "tribunalClusters": 161,
+  "copyDeletes": 95,
+  "roundsDistribution": {
+   "1": 686,
+   "2": 968,
+   "3": 44
+  },
+  "inconsistencies": 16,
+  "tribunalVerdicts": {
+   "Approve": 17,
+   "Approve with Guardrails": 132,
+   "Reject": 12
+  },
+  "meanPageGpa": 1.19,
+  "pillarMeans": {
+   "A": 1.49,
+   "B": 1.55,
+   "C": 1.91,
+   "D": 1.54,
+   "E": 1.2
+  },
+  "roadmapActions": {
+   "total": 81,
+   "P0": 31,
+   "P1": 37,
+   "P2": 13
+  }
+ },
+ "top5": [
+  {
+   "rank": 1,
+   "title": "Make checkout honour the advertised price and stop pre-ticking auto-renew consent",
+   "why": "Every /order?plan=monthly link promises a £1.99 first month that checkout does not apply, and the auto-renew consent is ticked for the buyer, which breaks the site's core 'no renewal shock' promise at the moment of payment and creates consumer-law exposure.",
+   "pages": [
+    "order",
+    "pricing"
+   ],
+   "fix": "order.html:1528-1530 set isDiscountApplied=true for first-time monthly buyers after fixing the server.js:528-530 coupon fallback (TR-86/92/93/95); delete `checked` from #termsConsent/#legalConsent and the auto-tick code, replace with a consent sentence above the Pay button and one unticked marketing opt-in (TR-90, action P0-2).",
+   "actionId": "P0-1"
+  },
+  {
+   "rank": 2,
+   "title": "Make the privacy policy and 'zero data' claims match what the code sends",
+   "why": "A privacy product whose own site forwards full visitor IPs and URLs to Google, sends a persistent device_id and loads GA4 without consent while its policy says nothing leaves the browser is the most credibility-harming fact on the site.",
+   "pages": [
+    "privacy",
+    "home",
+    "faq__does-sweepr-deepblock-track-browsing-history",
+    "ios-app",
+    "reddit",
+    "ai-info",
+    "glossary"
+   ],
+   "fix": "Truncate _uip to /24 or /48 and allowlist dl params (server.js:8318-8389, TR-97, action P0-4); set GA4 consent default denied and honour GPC (TR-100, TR-26, action P0-6); rewrite privacy.html with a 'What leaves your browser' table and reword index.html:281 to 'The extension collects no browsing data' (TR-101, TR-28, TR-79).",
+   "actionId": "P0-5"
+  },
+  {
+   "rank": 3,
+   "title": "Delete every claim that AI-slop, scam filtering or fake-shop warnings work",
+   "why": "22 pages, including home, /pricing and all 9 /vs pages, sell features that v1.4.1 does not implement, so a reviewer who tests one claim can discredit the whole site.",
+   "pages": [
+    "home",
+    "pricing",
+    "vs",
+    "vs__*",
+    "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+    "solutions__roblox-web-community-filter-ai-slop-and-scams",
+    "solutions__* (9 slide-4 pages)"
+   ],
+   "fix": "Delete demo step 4 on home and /vs keeping step_index gaps and adding demo_version (TR-77, TR-68, TR-72); pricing.html:404 -> 'Strips 229 tracking tags from the links you click.'; delete the slide-4 'AI slop ... filtered' figure on 9 /solutions pages and roblox:256; reword investing-tradingview :190/:208/:256 (TR-133).",
+   "actionId": "P0-7"
+  },
+  {
+   "rank": 4,
+   "title": "Stop using the rigged '8/8' Test Lab and forged 'Verified' labels as proof",
+   "why": "The Test Lab only scores 8/8 with this extension installed, yet it is the site's main competitive proof on ~130 pages, alongside date-forging 'Verified Working' cards and marketing slides captioned 'Verified screenshots'.",
+   "pages": [
+    "tools__test-lab",
+    "vs__*",
+    "benchmarks",
+    "solutions__1337x-torrent-indexer-block-video-ads",
+    "setup__brave-macos-apple-silicon",
+    "setup__thorium-chromium-browser",
+    "solutions__*"
+   ],
+   "fix": "Add the disclosure 'Checks 1 and 7 look for Sweepr DeepBlock itself' to the Test Lab, rename the nav/footer link 'Adblock test', remove '8/8' from /benchmarks and /vs cards (TR-68, TR-122, TR-7); delete the status scripts at brave-macos:168-181, thorium:168-181, investing:169-182 (TR-109, TR-114, TR-132, action P0-9); rename 'Verified screenshots' captions (action P0-10).",
+   "actionId": "P0-8"
+  },
+  {
+   "rank": 5,
+   "title": "Make the portal cancel fail loudly when Stripe fails",
+   "why": "server.js:6850-6856 swallows Stripe errors and tells the customer 'Auto-Renewal Cancelled', so a user who did everything right can be charged again, which turns the site's best retention promise (1-click cancel) into a chargeback risk.",
+   "pages": [
+    "login",
+    "faq__how-to-cancel-sweepr-deepblock"
+   ],
+   "fix": "On a Stripe error or cancel_at_period_end !== true return 502 {ok:false,error:'stripe_cancel_failed'}; login.html:664 shows 'Cancel did not go through. Email support@sweeprdeepblock.com and I will do it by hand today.'; on success show the end date and send a confirmation email.",
+   "actionId": "P0-3"
+  }
+ ],
+ "gradeDistribution": {
+  "A": 0,
+  "B": 0,
+  "C": 45,
+  "D": 79,
+  "F": 18
+ }
+}

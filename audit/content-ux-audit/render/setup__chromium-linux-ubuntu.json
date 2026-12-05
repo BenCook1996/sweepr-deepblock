@@ -1,0 +1,348 @@
+{
+ "slug": "setup__chromium-linux-ubuntu",
+ "url": "/setup/chromium-linux-ubuntu",
+ "viewports": {
+  "desktop": {
+   "title": "Chromium Linux Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Chromium on Linux Setup: Ubuntu Snap, Flatpak, Arch & Raspberry Pi"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Chromium on Linux Setup: Ubuntu Snap, Flatpak, Arch & Raspberry Pi"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Does SWEEPR Deepblock Work Inside Ubuntu Snap & Flatpak Chromium?"
+    },
+    {
+     "l": 2,
+     "t": "Distro Store Access & Low-RAM Raspberry Pi Tips"
+    },
+    {
+     "l": 2,
+     "t": "Sandboxed Linux & ARM64 Compatibility"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Linux Chromium"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Does Ubuntu Snap or Flatpak AppArmor block SWEEPR Deepblock?"
+    },
+    {
+     "l": 3,
+     "t": "Can I use this on Arch, CachyOS, or Raspberry Pi OS Chromium?"
+    },
+    {
+     "l": 3,
+     "t": "What if my Linux Chromium build disables Chrome Web Store access?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 45,
+   "tapUnder24": 5,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "/download 82x20",
+    "Chrome Web Store 145x20",
+    "/download 82x20",
+    "Browser RAM Calculator 188x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 86,
+   "fontUnder12": 3,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 91,
+   "longLinesOver90ch": 10,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser",
+    "Install from Chrome Web Store →",
+    "Verify in Live Test Lab"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 296,
+   "docHeightPx": 3673,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 72,
+   "loadMs": 72,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 120,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+   ],
+   "failedRequests": [
+    "429 /api/analytics/event"
+   ]
+  },
+  "tablet": {
+   "title": "Chromium Linux Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Chromium on Linux Setup: Ubuntu Snap, Flatpak, Arch & Raspberry Pi"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Chromium on Linux Setup: Ubuntu Snap, Flatpak, Arch & Raspberry Pi"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Does SWEEPR Deepblock Work Inside Ubuntu Snap & Flatpak Chromium?"
+    },
+    {
+     "l": 2,
+     "t": "Distro Store Access & Low-RAM Raspberry Pi Tips"
+    },
+    {
+     "l": 2,
+     "t": "Sandboxed Linux & ARM64 Compatibility"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Linux Chromium"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Does Ubuntu Snap or Flatpak AppArmor block SWEEPR Deepblock?"
+    },
+    {
+     "l": 3,
+     "t": "Can I use this on Arch, CachyOS, or Raspberry Pi OS Chromium?"
+    },
+    {
+     "l": 3,
+     "t": "What if my Linux Chromium build disables Chrome Web Store access?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 44,
+   "tapUnder24": 4,
+   "tapUnder44": 1,
+   "tapSamples": [
+    "/download 82x20",
+    "Chrome Web Store 145x20",
+    "/download 82x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 86,
+   "fontUnder12": 3,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 85,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser",
+    "Install from Chrome Web Store →",
+    "Verify in Live Test Lab"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 296,
+   "docHeightPx": 4208,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 78,
+   "loadMs": 85,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 0,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+   ],
+   "failedRequests": [
+    "429 /api/analytics/event"
+   ]
+  },
+  "mobile": {
+   "title": "Chromium Linux Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Chromium on Linux Setup: Ubuntu Snap, Flatpak, Arch & Raspberry Pi"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Chromium on Linux Setup: Ubuntu Snap, Flatpak, Arch & Raspberry Pi"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Does SWEEPR Deepblock Work Inside Ubuntu Snap & Flatpak Chromium?"
+    },
+    {
+     "l": 2,
+     "t": "Distro Store Access & Low-RAM Raspberry Pi Tips"
+    },
+    {
+     "l": 2,
+     "t": "Sandboxed Linux & ARM64 Compatibility"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Linux Chromium"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Does Ubuntu Snap or Flatpak AppArmor block SWEEPR Deepblock?"
+    },
+    {
+     "l": 3,
+     "t": "Can I use this on Arch, CachyOS, or Raspberry Pi OS Chromium?"
+    },
+    {
+     "l": 3,
+     "t": "What if my Linux Chromium build disables Chrome Web Store access?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 43,
+   "tapUnder24": 5,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "/download 82x20",
+    "Chrome Web Store 145x20",
+    "/download 82x20",
+    "Browser RAM Calculator 188x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 83,
+   "fontUnder12": 3,
+   "fontUnder14": 28,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 45,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "🇬🇧 EN",
+    "Login",
+    "Install from Chrome Web Store →",
+    "Verify in Live Test Lab",
+    "Pro Plans (£1.99 Intro)",
+    "Install Now"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 296,
+   "docHeightPx": 6372,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 83,
+   "loadMs": 83,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 120,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+   ],
+   "failedRequests": [
+    "429 /api/analytics/event"
+   ]
+  }
+ }
+}

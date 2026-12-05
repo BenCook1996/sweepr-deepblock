@@ -1,0 +1,441 @@
+{
+ "slug": "tools__browser-ram-calculator",
+ "url": "/tools/browser-ram-calculator",
+ "file": "website/tools/browser-ram-calculator.html",
+ "grade": "D",
+ "gradeRationale": "Called 'Live', it reads nothing from the browser: it multiplies tabs by an uncalibrated 125/165/210 MB, applies a fixed 55% saving to every tab regardless of workload, and invents '140 RTB calls per tab per hour' (lines 228-232). scripts/ram-benchmark-harness.mjs now exists to produce real constants but has not been run (no data/benchmarks/). On mobile the sticky install bar covers the result.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "A lead-gen widget dressed as a measurement tool; the honest fix is to run the harness and say so.",
+ "aiTells": [
+  {
+   "id": "tools__browser-ram-calculator-AT1",
+   "location": "website/tools/browser-ram-calculator.html:167",
+   "element": "h1",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Live Browser RAM & Tab Bloat Calculator",
+   "draft": "Browser RAM Estimator: How Much Memory Your Tabs Use",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Browser RAM Estimator: How Much Memory Your Tabs Use",
+     "verdict": "rejected",
+     "notes": "C12 protected: h1 is registry-listed (SEO-tools__browser-ram-calculator, h1 'Live Browser RAM Tab Bloat Calculator'). 'Estimator' drops the primary keyword 'calculator' that the title, breadcrumb and slug use. Rewrite: 'Browser RAM Calculator: How Much Memory Your Tabs Use' (52 chars) and log a registryConflicts entry for the h1 change.",
+     "revised": "Browser RAM Calculator: How Much Memory Your Tabs Use (registry: SEO-tools__browser-ram-calculator h1 change, already logged for tribunal)"
+    },
+    {
+     "round": 2,
+     "proposal": "Browser RAM Calculator: How Much Memory Your Tabs Use (registry: SEO-tools__browser-ram-calculator h1 change, already logged for tribunal)",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts). Primary keyword kept; h1 change logged for tribunal."
+    }
+   ],
+   "final": "Browser RAM Calculator: How Much Memory Your Tabs Use",
+   "iterationNote": "R1 restored the protected keyword 'Browser RAM Calculator' that 'Estimator' dropped; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__browser-ram-calculator-AT2",
+   "location": "website/tools/browser-ram-calculator.html:168",
+   "element": "hero lede",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Adjust your open tab count and typical browsing mix below to estimate system RAM consumed by Chromium per-site renderer processes, Prebid/OpenRTB ad iframes, and idle background tabs.",
+   "draft": "Set how many tabs you keep open and what kind of sites they are. You get a rough estimate of the memory they use, and how much Sweepr DeepBlock could free up.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Set how many tabs you keep open and what kind of sites they are. You get a rough estimate of the memory they use, and how much Sweepr DeepBlock could free up.",
+     "verdict": "rejected",
+     "notes": "C6 fairness: 'how much Sweepr DeepBlock could free up' presents the saving tile as a result, but it is a fixed 55% multiplier (browser-ram-calculator.html:229, savedMb = totalMb * 0.55), not a measurement. Say so. Rewrite: 'Set your tab count and the kind of sites you keep open to get a rough memory estimate. The saving shown is a fixed guess until I publish measured test runs.'",
+     "revised": "Set your tab count and the kind of sites you keep open to get a rough memory estimate. The saving shown is a fixed guess until I publish measured test runs."
+    },
+    {
+     "round": 2,
+     "proposal": "Set your tab count and the kind of sites you keep open to get a rough memory estimate. The saving shown is a fixed guess until I publish measured test runs.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Set your tab count and the kind of sites you keep open to get a rough memory estimate. The saving shown is a fixed guess until I publish measured test runs.",
+   "iterationNote": "R1 caught the fixed 55% saving shown as a result; R2 approved copy that calls it a guess.",
+   "status": "final"
+  },
+  {
+   "id": "tools__browser-ram-calculator-AT3",
+   "location": "website/tools/browser-ram-calculator.html:198",
+   "element": "result label",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Estimated Unshielded RAM",
+   "draft": "Memory your tabs use now (estimate)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Memory your tabs use now (estimate)",
+     "verdict": "approved",
+     "notes": "Pass. Plain, front-loaded, flags it as an estimate, drops 'Unshielded' jargon. Fits the tile."
+    }
+   ],
+   "final": "Memory your tabs use now (estimate)",
+   "iterationNote": "R1 approved: swapped 'Unshielded RAM' jargon for plain words and kept the estimate flag.",
+   "status": "final"
+  },
+  {
+   "id": "tools__browser-ram-calculator-AT4",
+   "location": "website/tools/browser-ram-calculator.html:206",
+   "element": "result label",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Estimated Background Ad Calls / Hr",
+   "draft": "Ad requests blocked per page load (measured median: [n] from harness run [date])",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Ad requests blocked per page load (measured median: [n] from harness run [date])",
+     "verdict": "rejected",
+     "notes": "C6/C10: the label no longer matches the number under it. The tile shows tabs * 140 'RTB calls' per hour (browser-ram-calculator.html:230); the draft relabels it as a measured per-page median that does not exist, with unfilled [n]/[date] placeholders. A placeholder cannot ship and 140 per tab is not in the canonical facts. Fix: delete the tile (#ramAuctionsVal block, lines 205-208) until the harness data exists; final copy '(delete tile)'.",
+     "revised": "(delete tile) Remove the #ramAuctionsVal block until harness data exists."
+    },
+    {
+     "round": 2,
+     "proposal": "(delete tile) Remove the #ramAuctionsVal block until harness data exists.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "[DELETE] The tile shows a made-up ad-calls figure (tabs × 140). Remove it until measured data exists.",
+   "iterationNote": "R1 caught a label that no longer matched its number (tabs × 140) plus placeholders; R2 approved deleting the tile.",
+   "status": "final"
+  },
+  {
+   "id": "tools__browser-ram-calculator-AT5",
+   "location": "website/tools/browser-ram-calculator.html:219",
+   "element": "upsell h",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Total Tab & RAM Tamer Included FREE with Pro",
+   "draft": "Tab & RAM Tamer is part of Pro",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Tab & RAM Tamer is part of Pro",
+     "verdict": "rejected",
+     "notes": "C3/C2: 'is part of Pro' is a bare fact with no mechanism or outcome; the eyebrow above already says Pro. Add the rule from the code (background.js: idle 10 min, chrome.tabs.discard). Rewrite: 'Pro puts idle tabs to sleep after 10 minutes'.",
+     "revised": "Pro puts idle tabs to sleep after 10 minutes"
+    },
+    {
+     "round": 2,
+     "proposal": "Pro puts idle tabs to sleep after 10 minutes",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Pro puts idle tabs to sleep after 10 minutes",
+   "iterationNote": "R1 added the 10-minute mechanism to a bare 'part of Pro'; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__browser-ram-calculator-AT6",
+   "location": "website/tools/browser-ram-calculator.html:222",
+   "element": "upsell CTA",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Get Deepblock Pro (£29.99/yr) →",
+   "draft": "Try it free for 7 days →",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try it free for 7 days →",
+     "verdict": "rejected",
+     "notes": "C9 label lies about the destination: the link is /order?plan=annual&src=ram_calculator (browser-ram-calculator.html:222), which opens annual checkout, not a free trial. Either keep the href and label it 'Get Pro for £29.99 a year →', or point it at /download?install=1 and keep 'Try it free for 7 days →' (funnel URL change: log CRM-src-param in registryConflicts). Pick one; label and href must match.",
+     "revised": "Try it free for 7 days → (href changes to /download?install=1&src=ram_calculator so label and destination match; CRM-src-param and CRM-checkout-plan-param already logged)"
+    },
+    {
+     "round": 2,
+     "proposal": "Try it free for 7 days → (href changes to /download?install=1&src=ram_calculator so label and destination match; CRM-src-param and CRM-checkout-plan-param already logged)",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts). href becomes /download?install=1&src=ram_calculator (CRM-src-param logged); label and destination now match."
+    }
+   ],
+   "final": "Try it free for 7 days →",
+   "iterationNote": "R1 caught a trial label on an annual-checkout link; R2 approved after the href moved to /download.",
+   "status": "final"
+  },
+  {
+   "id": "tools__browser-ram-calculator-AT7",
+   "location": "website/tools/browser-ram-calculator.html:213",
+   "element": "methodology body",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "...autoRamTamer calls native chrome.tabs.discard after 10 minutes of inactivity—automatically protecting active, pinned, audible, and neverSnoozeSites tabs (manual trigger: Alt+Shift+Z).",
+   "draft": "Tab & RAM Tamer puts a tab to sleep after 10 minutes unused. It never sleeps the tab you are on, pinned tabs, tabs playing sound, or sites you add to your keep-awake list. Press Alt+Shift+Z to sleep tabs now.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Tab & RAM Tamer puts a tab to sleep after 10 minutes unused. It never sleeps the tab you are on, pinned tabs, tabs playing sound, or sites you add to your keep-awake list. Press Alt+Shift+Z to sleep tabs now.",
+     "verdict": "rejected",
+     "notes": "C6/C3, mostly good: background.js:2549 confirms active, pinned and audible tabs are skipped and neverSnoozeSites is honoured. Two fixes. 1) 'your keep-awake list' is not a UI name; the popup button is 'Keep Site Awake' (popup.js:383). 2) This is the methodology box, so keep the mechanism the draft cut: Chrome's own tab discard. Also say it is desktop only (background.js:2532). Rewrite: 'Tab & RAM Tamer uses Chrome's own tab discard to sleep a tab after 10 minutes unused. It skips the tab you are on, pinned tabs, tabs playing sound and sites you mark Keep Site Awake. Press Alt+Shift+Z to sleep tabs now. Desktop only.'",
+     "revised": "Tab & RAM Tamer uses Chrome's own tab discard to sleep a tab after 10 minutes unused. It skips the tab you are on, pinned tabs, tabs playing sound and sites you mark Keep Site Awake. Press Alt+Shift+Z to sleep tabs now. Desktop only."
+    },
+    {
+     "round": 2,
+     "proposal": "Tab & RAM Tamer uses Chrome's own tab discard to sleep a tab after 10 minutes unused. It skips the tab you are on, pinned tabs, tabs playing sound and sites you mark Keep Site Awake. Press Alt+Shift+Z to sleep tabs now. Desktop only.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Tab & RAM Tamer uses Chrome's own tab discard to sleep a tab after 10 minutes unused. It skips the tab you are on, pinned tabs, tabs playing sound and sites you mark Keep Site Awake. Press Alt+Shift+Z to sleep tabs now. Desktop only.",
+   "iterationNote": "R1 restored Chrome's tab discard mechanism, the real 'Keep Site Awake' label and 'desktop only'; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__browser-ram-calculator-AT8",
+   "location": "website/tools/browser-ram-calculator.html:244",
+   "element": "CTA band h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Block Ads, Trackers & Idle Tab Bloat Automatically",
+   "draft": "Get this memory back",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Get this memory back",
+     "verdict": "rejected",
+     "notes": "C2/C6: 'Get this memory back' fails the swap test and promises the 55%-guess figure as a result. Rewrite with the mechanism: 'Put idle tabs to sleep after 10 minutes'.",
+     "revised": "Put idle tabs to sleep after 10 minutes"
+    },
+    {
+     "round": 2,
+     "proposal": "Put idle tabs to sleep after 10 minutes",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Put idle tabs to sleep after 10 minutes",
+   "iterationNote": "R1 replaced a swap-test headline that promised the guessed saving with the 10-minute rule; R2 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Run `node scripts/ram-benchmark-harness.mjs --tabs=10 --runs=5` (and again with --tabs=30) on a named machine; commit data/benchmarks/ram-benchmark-<stamp>.json + .csv and publish them at /benchmarks/ram-<date>.json. Replace the constants: option values 125/165/210 -> suggestedCalculatorConstants.perTabMb per workload (run once per URL list: news/video, mixed, dev docs); 0.55 -> suggestedCalculatorConstants.ramSavingFraction; 140 -> blockedRequestsPerTab (and relabel per page load, not per hour, because the harness counts requests over the settle window, not per hour).",
+  "The harness measures blocking only, with all tabs active. The calculator's 55% implicitly includes Tab & RAM Tamer discards, which the harness does not measure. Add a 'discard' mode (open N tabs, wait, call chrome.tabs.discard on all but one, re-measure) or split the calculator output into 'saved by blocking' (harness) and 'saved by sleeping idle tabs' (separate measured figure).",
+  "Under the result cards, print the source line: 'Based on [n] runs, Chrome [version], [OS], [date]. Raw data: link.' Until the harness has run, label every figure 'illustrative' in the card itself, not only in the methodology box."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "website/tools/browser-ram-calculator.html:168; website/tools/browser-ram-calculator.html:213; 'Unshielded', 'RTB Calls'",
+   "fix": "Plain labels (AT2-AT4)."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "website/tools/browser-ram-calculator.html:213: the only caveat is inside the methodology box below the results",
+   "fix": "Under the three result cards: \"Estimate. Not read from your browser. Real figures: [link].\""
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "website/tools/browser-ram-calculator.html:202",
+   "fix": "Translate GB into an outcome the reader feels: \"About [n] more tabs before your laptop slows\" only if a measured basis exists; otherwise just GB."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Postel's Law",
+   "status": "Fail",
+   "evidence": "website/tools/browser-ram-calculator.html:178: slider only, 5-120 in steps of 1, 16px tall; no number input; anyone with 150 tabs cannot enter it",
+   "fix": "Add `<input type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"500\">` bound to the slider; clamp and accept pasted values like \"40 tabs\" via parseInt."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "website/tools/browser-ram-calculator.html:226",
+   "fix": "Results update silently; add aria-live=\"polite\" to the results grid and a brief highlight on change."
+  },
+  {
+   "law": "Error Prevention",
+   "status": "Needs Work",
+   "evidence": "website/tools/browser-ram-calculator.html:231",
+   "fix": "Saving is 55% of all tabs even at 5 tabs; cap the \"sleeping\" share by the number of tabs idle > 10 min (add an input \"Tabs you have not looked at for 10+ minutes\")."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Fail",
+   "evidence": "website/tools/browser-ram-calculator.html:222: the calculator's main CTA asks for £29.99 straight to checkout, skipping the free trial the page mentions one line above",
+   "fix": "CTA -> /download?install=1&src=ram_calculator, label \"Try it free for 7 days\" (tribunal: CRM-src-param, CRM-install-param)."
+  },
+  {
+   "law": "Peak-End Rule",
+   "status": "Needs Work",
+   "evidence": "No share or copy of the result",
+   "fix": "Add \"Copy my result\" that copies a URL with ?tabs=40&mix=165 and read those params on load."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Fail",
+   "evidence": "render/tools__browser-ram-calculator.json mobile.tapSamples \"INPUT 308x16\"",
+   "fix": "Range input: `height:44px` with a 24px thumb (`input[type=range]::-webkit-slider-thumb{width:24px;height:24px}`)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Fixed sticky \"Install Now\" bar covers the \"Estimated RAM Reclaimed\" result card",
+   "evidence": "screenshots/tools__browser-ram-calculator.mobile.full.jpg (bar over the second result card)",
+   "fix": "Hide the sticky bar while #ramSavedVal is in view (IntersectionObserver), or add `scroll-margin-bottom:80px` and `padding-bottom:88px` to the results section."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Select option text truncated (\"Mixed SaaS, Social Feeds, Shoppir\")",
+   "evidence": "screenshots/tools__browser-ram-calculator.mobile.full.jpg",
+   "fix": "Shorten options: \"Video, wikis and news\", \"Mixed: social, shopping, docs\", \"Docs and research\"."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "1 text node under 12px, 28 under 14px",
+   "evidence": "render mobile.fontUnder12/14",
+   "fix": "Result labels `text-xs` -> `text-sm`."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "\"£2.50/mo eq.\" beside a CTA that charges £29.99 today",
+   "evidence": "website/tools/browser-ram-calculator.html:218",
+   "fix": "Keep per-month framing only with \"billed £29.99 yearly\"."
+  },
+  {
+   "issue": "\"Privacy Policy (zero browsing history logged)\" on a page tagged TestLab_Runners_NoPurchase",
+   "evidence": "website/tools/browser-ram-calculator.html:220; website/nav.js:488-499 (retargeting_audience_hit with audience_segment \"TestLab_Runners_NoPurchase\" and page_path fires on /tools/* for visitors without a licence key)",
+   "fix": "Either remove /tools/ from the retargeting branch at website/nav.js:488-499 (tribunal CRM-event-retargeting_audience_hit), or change website/tools/browser-ram-calculator.html:220 'Privacy Policy (zero browsing history logged)' to 'Privacy Policy'."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Calculator sends warm visitors to paid checkout before any trial",
+   "evidence": "website/tools/browser-ram-calculator.html:222",
+   "fix": "Route to trial install (tribunal)."
+  },
+  {
+   "stage": "Adoption",
+   "issue": "No link from the result to how to turn on/adjust Tab & RAM Tamer after install",
+   "evidence": "website/tools/browser-ram-calculator.html",
+   "fix": "Add \"After install: open the popup > Settings & Tabs to set your keep-awake sites\"."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "H1 \"Live\" is false and the title says \"Calculator\"",
+   "evidence": "website/tools/browser-ram-calculator.html:7, website/tools/browser-ram-calculator.html:167",
+   "fix": "Tribunal SEO-tools__browser-ram-calculator."
+  },
+  {
+   "issue": "Initial HTML hard-codes results (4.03 GB, 2.22 GB, ~3,500) that crawlers index as facts",
+   "evidence": "website/tools/browser-ram-calculator.html:199, website/tools/browser-ram-calculator.html:203",
+   "fix": "Render \"-\" placeholders server-side; compute on load."
+  }
+ ],
+ "deleteList": [
+  "Duplicate CTA band 'Block Ads, Trackers & Idle Tab Bloat Automatically' (website/tools/browser-ram-calculator.html:244): the upsell box 20 lines above already asks; two asks back to back.",
+  "'Also see the Complete Security Suite' link inside the upsell (website/tools/browser-ram-calculator.html:220): a third offer at the decision point."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-src-param",
+   "proposedChange": "Keep &src=ram_calculator but move it to /download?install=1&src=ram_calculator",
+   "why": "Trial-first CTA; attribution kept.",
+   "tribunalId": "TR-150",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Add /download?install=1&src=ram_calculator as a secondary trial link; keep the existing /order?plan=annual&src=ram_calculator link. /download currently does not read src, so carry src into the extension_install_started payload before shipping. Verify in DebugView that src=ram_calculator appears on extension_install_started."
+  },
+  {
+   "registryId": "CRM-checkout-plan-param",
+   "proposedChange": "Remove /order?plan=annual link from calculator",
+   "why": "Trial before paywall.",
+   "tribunalId": "TR-149",
+   "verdict": "Reject",
+   "guardrails": null
+  },
+  {
+   "registryId": "SEO-tools__browser-ram-calculator",
+   "proposedChange": "H1 drop \"Live\"; meta keep keywords",
+   "why": "\"Live\" is false.",
+   "tribunalId": "TR-151",
+   "verdict": "Approve",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Label figures as estimates in the result cards",
+   "files": [
+    "website/tools/browser-ram-calculator.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Under the grid: \"Estimate. Not read from your browser.\" until harness data lands."
+  },
+  {
+   "priority": "P1",
+   "title": "Run the harness and replace 165 / 0.55 / 140",
+   "files": [
+    "website/tools/browser-ram-calculator.html",
+    "scripts/ram-benchmark-harness.mjs",
+    "website/benchmarks.html"
+   ],
+   "pillar": "A",
+   "principle": "Pareto Principle",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "See proofOfWork; publish JSON/CSV and cite it under the cards."
+  },
+  {
+   "priority": "P1",
+   "title": "Trial-first CTA",
+   "files": [
+    "website/tools/browser-ram-calculator.html"
+   ],
+   "pillar": "D",
+   "principle": "Fogg Behavior Model",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "/download?install=1&src=ram_calculator, \"Try it free for 7 days\"."
+  },
+  {
+   "priority": "P1",
+   "title": "Number input + idle-tab input + shareable URL",
+   "files": [
+    "website/tools/browser-ram-calculator.html"
+   ],
+   "pillar": "D",
+   "principle": "Postel's Law",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "website/tools/browser-ram-calculator.html:178: add <input type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"500\"> bound both ways to the slider (parseInt on paste); add a second number input 'Tabs idle for 10+ minutes'; write both values to location.search (?tabs=40&idle=25) with history.replaceState and read them on load. Keep the existing &src=ram_calculator CTA param unchanged."
+  },
+  {
+   "priority": "P2",
+   "title": "Stop sticky bar covering results on mobile",
+   "files": [
+    "website/tools/browser-ram-calculator.html"
+   ],
+   "pillar": "E",
+   "principle": "Selective Attention",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "IntersectionObserver hide."
+  }
+ ]
+}

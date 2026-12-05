@@ -1,0 +1,800 @@
+{
+ "slug": "home",
+ "url": "/",
+ "file": "website/index.html",
+ "grade": "D",
+ "gradeRationale": "Real proof exists (Chrome Task Manager 41,924K capture, DevTools blocked-request capture, named sole trader), but the hero, features band and suite card fail the Competitor Swap Test, the 6-step demo pairs captions with the wrong screenshots, the trial copy hides that blocking stops on day 8, and iPhone visitors are routed into a loop that ends on /pricing. Templated 3-card icon grid and an obsidian gradient upsell card keep it at C. [Verifier: lowered from C because the homepage demo (index.html:340, :403) sells AI-slop search filtering that v1.4.1 does not have; a false feature claim on the highest-traffic page is trust-eroding (D), consistent with the /vs pages carrying the same step]",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "A credible skeleton with genuine screenshots, undermined by generic feature copy, a mismatched demo, a fake 'offer reserved' banner and no working path for phone visitors.",
+ "aiTells": [
+  {
+   "id": "home-AT1",
+   "location": "website/index.html:444",
+   "element": "#features h2",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "Everything You Need for a Cleaner, Safer Web",
+   "draft": "Four jobs, one extension: ads, cookie banners, link trackers, idle tabs",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Four jobs, one extension: ads, cookie banners, link trackers, idle tabs",
+     "verdict": "rejected",
+     "notes": "C10 redundancy: the h2 repeats the hero subhead at index.html:245 item for item (ads, cookie banners, link trackers, idle tabs), so the reader meets the same list twice in one scroll. C5: \"Four jobs, one extension\" is the formulaic \"X, one Y\" cadence. C4: no stance. Use this h2 for the one thing the hero does not say: where the work happens. Direction: \"Your browser does the blocking. Nothing goes through my servers.\" (keep under 70 chars).",
+     "revised": "Your browser does the blocking. Your pages never pass through my servers."
+    },
+    {
+     "round": 2,
+     "proposal": "Your browser does the blocking. Your pages never pass through my servers.",
+     "verdict": "rejected",
+     "notes": "C2 swap-test fail (my R1 direction was at fault): \"Your browser does the blocking. Your pages never pass through my servers.\" is true of uBlock Origin Lite and AdGuard MV3 too. Add the DeepBlock number and keep under 70 chars: \"Your browser runs all 36,019 rules. Your pages never reach my servers.\"",
+     "revised": "Your browser runs all 36,019 rules. Your pages never reach my servers."
+    },
+    {
+     "round": 3,
+     "proposal": "Your browser runs all 36,019 rules. Your pages never reach my servers.",
+     "verdict": "approved",
+     "notes": "Approved. Passes the swap test with the 36,019-rule count, states the on-device stance, 69 chars fits the h2."
+    }
+   ],
+   "final": "Your browser runs all 36,019 rules. Your pages never reach my servers.",
+   "iterationNote": "R1 cut a repeat of the hero list and the \"X, one Y\" cadence; R2 caught a swap-test fail; R3 approved with the 36,019-rule count.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT2",
+   "location": "website/index.html:445",
+   "element": "#features subhead",
+   "type": "Hype adjective",
+   "swapTestFail": true,
+   "before": "Works quietly in the background without slowing down your computer, keeping your browsing fast and private across all your devices.",
+   "draft": "The extension itself used 41,924K of memory in my Chrome Task Manager test. Filtering runs inside your browser, so your pages are not sent to me.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The extension itself used 41,924K of memory in my Chrome Task Manager test. Filtering runs inside your browser, so your pages are not sent to me.",
+     "verdict": "rejected",
+     "notes": "C8: \"41,924K\" is Task Manager jargon; say \"about 41 MB\". C6: the figure is real (index.html:376 capture) but that capture is from v1.4.0 (content-effort-audit.html:1497), so say \"in my Chrome Task Manager test\" without implying v1.4.1, and link the capture (#verified-captures-home). C7: front-load the privacy point the h2 is about, memory second. Direction: \"Filtering runs inside your browser, so your pages are never sent to me. In my Chrome Task Manager test it used about 41 MB.\"",
+     "revised": "Filtering runs inside your browser, so your pages are never sent to me. In my Chrome Task Manager test it used about 41 MB (see the capture above)."
+    },
+    {
+     "round": 2,
+     "proposal": "Filtering runs inside your browser, so your pages are never sent to me. In my Chrome Task Manager test it used about 41 MB (see the capture above).",
+     "verdict": "approved",
+     "notes": "Approved. R1 cut the \"41,924K\" jargon and the implied v1.4.1 capture, front-loaded the on-device point; R2 approved with the link to the capture above."
+    }
+   ],
+   "final": "Filtering runs inside your browser, so your pages are never sent to me. In my Chrome Task Manager test it used about 41 MB (see the capture above).",
+   "iterationNote": "R1 cut the \"41,924K\" jargon and the implied v1.4.1 capture, front-loaded the on-device point; R2 approved with the link to the capture above.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT3",
+   "location": "website/index.html:456",
+   "element": "features card 1 body",
+   "type": "Hype adjective",
+   "swapTestFail": true,
+   "before": "Stops annoying video ads and flashing banners while automatically closing cookie pop-ups for you so pages never freeze.",
+   "draft": "Blocks ad requests with 36,019 built-in browser rules before they load. Clicks Reject All on 160 named cookie banner tools.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Blocks ad requests with 36,019 built-in browser rules before they load. Clicks Reject All on 160 named cookie banner tools.",
+     "verdict": "rejected",
+     "notes": "C6/C3: card h3 is \"Ad, Video & Cookie Pop-Up Blocker\" (index.html:455) but the draft never mentions video ads; add them. \"36,019 built-in browser rules\" misleads: the rules ship in the extension and the browser runs them; say \"36,019 rules that your browser runs itself\". Also 36,019 covers ads, trackers and regional lists, not only ads: say \"ad and tracker requests\". C8: \"named cookie banner tools\" is vague; \"160 cookie banner systems\" is plainer. Keep two sentences.",
+     "revised": "Blocks ad and tracker requests, including YouTube and other video ads, with 36,019 rules that your browser runs itself. Clicks Reject All on 160 cookie banner systems."
+    },
+    {
+     "round": 2,
+     "proposal": "Blocks ad and tracker requests, including YouTube and other video ads, with 36,019 rules that your browser runs itself. Clicks Reject All on 160 cookie banner systems.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught missing video ads and the misleading \"built-in browser rules\"; R2 approved with the rules-run-by-your-browser mechanism and 160 cookie banner systems."
+    }
+   ],
+   "final": "Blocks ad and tracker requests, including YouTube and other video ads, with 36,019 rules that your browser runs itself. Clicks Reject All on 160 cookie banner systems.",
+   "iterationNote": "R1 caught missing video ads and the misleading \"built-in browser rules\"; R2 approved with the rules-run-by-your-browser mechanism and 160 cookie banner systems.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT4",
+   "location": "website/index.html:478",
+   "element": "features card 3 body",
+   "type": "Feature-not-outcome",
+   "swapTestFail": true,
+   "before": "Keeps playback smooth against anti-adblock overlays, hides stubborn page distractions with 1-click Element Zapper, and automatically hibernates idle background tabs to save memory.",
+   "draft": "Hides 'turn off your ad blocker' walls. Right-click anything to zap it. Tabs you have not touched for 10 minutes go to sleep and free their memory.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Hides 'turn off your ad blocker' walls. Right-click anything to zap it. Tabs you have not touched for 10 minutes go to sleep and free their memory.",
+     "verdict": "rejected",
+     "notes": "C8: \"zap\" is internal jargon (context menu at background.js:2120 says \"Hide distracting element\"); write \"Right-click any box to hide it.\" C3: \"Hides 'turn off your ad blocker' walls\" names no mechanism; DeepStealth stops the page detecting the blocker, so say \"Stops sites spotting the blocker, so 'turn off your ad blocker' walls do not load.\" (check against deepstealth-main.js wording). Tab sentence is good: keep.",
+     "revised": "Stops sites spotting the blocker, so 'turn off your ad blocker' walls do not load. Right-click any box to hide it. Tabs you have not touched for 10 minutes go to sleep and free their memory."
+    },
+    {
+     "round": 2,
+     "proposal": "Stops sites spotting the blocker, so 'turn off your ad blocker' walls do not load. Right-click any box to hide it. Tabs you have not touched for 10 minutes go to sleep and free their memory.",
+     "verdict": "approved",
+     "notes": "Approved. R1 replaced \"zap\" jargon and added the DeepStealth mechanism (deepstealth-main.js runs before anti-adblock scripts); R2 approved."
+    }
+   ],
+   "final": "Stops sites spotting the blocker, so 'turn off your ad blocker' walls do not load. Right-click any box to hide it. Tabs you have not touched for 10 minutes go to sleep and free their memory.",
+   "iterationNote": "R1 replaced \"zap\" jargon and added the DeepStealth mechanism (deepstealth-main.js runs before anti-adblock scripts); R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT5",
+   "location": "website/index.html:233",
+   "element": "glue status card body",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "I test Sweepr DeepBlock v1.4.1 against YouTube, Google search, and cookie banners. Run the 8-point adblock test lab in under 30 seconds.",
+   "draft": "I test every release on YouTube, Google search and real cookie banners. Check your own browser in my 8-point test lab. It takes 30 seconds.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I test every release on YouTube, Google search and real cookie banners. Check your own browser in my 8-point test lab. It takes 30 seconds.",
+     "verdict": "approved",
+     "notes": "R1 approved: dropped the version string (one capture is v1.4.0), kept the 8-point lab as the specific proof; keep the /tools/test-lab link on \"8-point test lab\"."
+    }
+   ],
+   "final": "I test every release on YouTube, Google search and real cookie banners. Check your own browser in my 8-point test lab. It takes 30 seconds.",
+   "iterationNote": "R1 approved: dropped the version string (one capture is v1.4.0), kept the 8-point lab as the specific proof; keep the /tools/test-lab link on \"8-point test lab\".",
+   "status": "final"
+  },
+  {
+   "id": "home-AT6",
+   "location": "website/index.html:241",
+   "element": "hero h1",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Watch YouTube & Browse Without Ads or Cookie Pop-Ups.",
+   "draft": "Watch YouTube & Browse Without Ads or Cookie Pop-Ups. (keep h1, registry SEO-home; carry specificity in the subhead below instead)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Watch YouTube & Browse Without Ads or Cookie Pop-Ups. (keep h1, registry SEO-home; carry specificity in the subhead below instead)",
+     "verdict": "approved",
+     "notes": "Approved with critic edit: R1 kept the protected h1 unchanged (registry SEO-home, primary keyword \"YouTube ... Without Ads\"); specificity moves to the subhead."
+    }
+   ],
+   "final": "Watch YouTube & Browse Without Ads or Cookie Pop-Ups.",
+   "iterationNote": "R1 kept the protected h1 unchanged (registry SEO-home, primary keyword \"YouTube ... Without Ads\"); specificity moves to the subhead.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT7",
+   "location": "website/index.html:245",
+   "element": "hero subhead",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.",
+   "draft": "Sweepr DeepBlock blocks YouTube and web ads, clicks Reject All on cookie banners for you, strips 229 tracking tags from links and puts tabs to sleep after 10 idle minutes.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock blocks YouTube and web ads, clicks Reject All on cookie banners for you, strips 229 tracking tags from links and puts tabs to sleep after 10 idle minutes.",
+     "verdict": "rejected",
+     "notes": "C8: one 30-word sentence pushes FKGL well past 8; split into two. C12/registry: this line is the canonical \"Unified SVO Sentence\" (notes.md section 1, CL-notes-SOT) also used in download/pricing JSON-LD; any change must be logged in registryConflicts for the tribunal. Direction: \"Sweepr DeepBlock blocks YouTube and web ads and clicks Reject All on cookie banners. It also strips 229 tracking tags from links and sleeps tabs left idle for 10 minutes.\"",
+     "revised": "Sweepr DeepBlock blocks YouTube and web ads and clicks Reject All on cookie banners. It also strips 229 tracking tags from links and sleeps tabs left idle for 10 minutes. (Changes the canonical SVO sentence: log under CL-notes-SOT / SEO-home for the tribunal.)"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock blocks YouTube and web ads and clicks Reject All on cookie banners. It also strips 229 tracking tags from links and sleeps tabs left idle for 10 minutes. (Changes the canonical SVO sentence: log under CL-notes-SOT / SEO-home for the tribunal.)",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy; final is the clean text. R1 split a 30-word sentence for FKGL and flagged the canonical SVO sentence; R2 approved, pending tribunal under CL-notes-SOT / SEO-home."
+    }
+   ],
+   "final": "Sweepr DeepBlock blocks YouTube and web ads and clicks Reject All on cookie banners. It also strips 229 tracking tags from links and sleeps tabs left idle for 10 minutes.",
+   "iterationNote": "R1 split a 30-word sentence for FKGL and flagged the canonical SVO sentence; R2 approved, pending tribunal under CL-notes-SOT / SEO-home.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT8",
+   "location": "website/index.html:274",
+   "element": "trial microcopy under CTA",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Every fresh install gives you 7 days of full Pro tools with no credit card needed. After 7 days, you can view Pro plans from £1.99 with a 14-day refund promise.",
+   "draft": "You get every Pro tool free for 7 days. No card, no email. On day 8 blocking pauses until you add a key. Plans start at £1.99 for the first month.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "You get every Pro tool free for 7 days. No card, no email. On day 8 blocking pauses until you add a key. Plans start at £1.99 for the first month.",
+     "verdict": "rejected",
+     "notes": "C6: \"no email\" is not a canonical fact and the extension holds identity.email (manifest.json:25, used to restore paid keys); cut it. C6/C11 UK drip pricing: \"Plans start at £1.99 for the first month\" must say \"then £4.99 a month\". The draft drops the 14-day refund and the /pricing link (\"view Pro plans\" anchor at index.html:274); keep a link. Direction: \"Every Pro tool is free for 7 days, no card. On day 8 blocking pauses until you add a key. <a>Plans</a> start at £1.99 for month 1, then £4.99. 14-day refund.\"",
+     "revised": "Every Pro tool is free for 7 days, no card. On day 8 blocking pauses until you add a key. <a href=\"/pricing\">Plans</a> start at £1.99 for month 1, then £4.99 a month. 14-day refund."
+    },
+    {
+     "round": 2,
+     "proposal": "Every Pro tool is free for 7 days, no card. On day 8 blocking pauses until you add a key. <a href=\"/pricing\">Plans</a> start at £1.99 for month 1, then £4.99 a month. 14-day refund.",
+     "verdict": "approved",
+     "notes": "Approved. R1 cut the unverified \"no email\", added \"then £4.99\" against UK drip pricing and kept the /pricing link and 14-day refund; R2 approved."
+    }
+   ],
+   "final": "Every Pro tool is free for 7 days, no card. On day 8 blocking pauses until you add a key. <a href=\"/pricing\">Plans</a> start at £1.99 for month 1, then £4.99 a month. 14-day refund.",
+   "iterationNote": "R1 cut the unverified \"no email\", added \"then £4.99\" against UK drip pricing and kept the /pricing link and 14-day refund; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT9",
+   "location": "website/index.html:216",
+   "element": "#resumeOrderBanner",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Your 50% Off Sweepr DeepBlock Pro offer is still reserved.",
+   "draft": "You started an order earlier. Pick up where you left off?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "You started an order earlier. Pick up where you left off?",
+     "verdict": "approved",
+     "notes": "R1 approved: removed the unbacked \"50% off reserved\" claim; calm, true for the 30-minute order draft (order.html:920)."
+    }
+   ],
+   "final": "You started an order earlier. Pick up where you left off?",
+   "iterationNote": "R1 approved: removed the unbacked \"50% off reserved\" claim; calm, true for the 30-minute order draft (order.html:920).",
+   "status": "final"
+  },
+  {
+   "id": "home-AT10",
+   "location": "website/index.html:401",
+   "element": "demo step 2 title",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "2. YouTube Ads Blocked Native",
+   "draft": "2. YouTube ads blocked before the video starts",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "2. YouTube ads blocked before the video starts",
+     "verdict": "rejected",
+     "notes": "C10: the title now repeats its own description (\"stripped before video playback begins\", index.html:401). Keep the title short and let the desc carry the detail: \"2. YouTube ads blocked\".",
+     "revised": "2. YouTube ads blocked"
+    },
+    {
+     "round": 2,
+     "proposal": "2. YouTube ads blocked",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the title repeating its own description; R2 approved the short title."
+    }
+   ],
+   "final": "2. YouTube ads blocked",
+   "iterationNote": "R1 caught the title repeating its own description; R2 approved the short title.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT11",
+   "location": "website/index.html:402",
+   "element": "demo step 3 desc",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "The extension picks Reject All across 160 cookie pop-up frameworks without clicking.",
+   "draft": "It finds the Reject All button on 160 named cookie banner tools and clicks it for you.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "It finds the Reject All button on 160 named cookie banner tools and clicks it for you.",
+     "verdict": "approved",
+     "notes": "R1 approved: matches content script (rejectBtn.click(), deepblock-content.js:788) and the 160 CMP fact; removed the false \"without clicking\"."
+    }
+   ],
+   "final": "It finds the Reject All button on 160 named cookie banner tools and clicks it for you.",
+   "iterationNote": "R1 approved: matches content script (rejectBtn.click(), deepblock-content.js:788) and the 160 CMP fact; removed the false \"without clicking\".",
+   "status": "final"
+  },
+  {
+   "id": "home-AT12",
+   "location": "website/index.html:403",
+   "element": "demo step 4 title",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "4. AI Search Slop Cleansed",
+   "draft": "4. AI spam sites hidden from Google results",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "4. AI spam sites hidden from Google results",
+     "verdict": "rejected",
+     "notes": "C6 automatic reject: the draft claims AI spam sites are hidden from Google results, but v1.4.1 has no search-result filtering (BRIEF.md correction: background.js:290-300 only stores an unused extraSlopDomains list; no content script filters results). The original title and desc (index.html:403) make the same false claim. Do not rewrite this step: delete demo step 4 (title, desc, slide-4-scam-shop-search.png) and renumber steps 5-6, or replace it with a feature that ships (e.g. Element Zapper: right-click to hide). Also log in contentIssues as a credibility issue.",
+     "revised": "[DELETE] v1.4.1 has no search-result filtering (BRIEF correction, background.js:290-300); remove demo step 4 and slide-4 image, renumber steps 5-6 to 4-5."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] v1.4.1 has no search-result filtering (BRIEF correction, background.js:290-300); remove demo step 4 and slide-4 image, renumber steps 5-6 to 4-5.",
+     "verdict": "approved",
+     "notes": "Approved. R1 rejected a rewrite that claimed search filtering v1.4.1 does not have (BRIEF correction); R2 approved deleting demo step 4 and renumbering."
+    }
+   ],
+   "final": "[DELETE] v1.4.1 has no search-result filtering (BRIEF correction, background.js:290-300); remove demo step 4 and slide-4 image, renumber steps 5-6 to 4-5.",
+   "iterationNote": "R1 rejected a rewrite that claimed search filtering v1.4.1 does not have (BRIEF correction); R2 approved deleting demo step 4 and renumbering.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT13",
+   "location": "website/index.html:404",
+   "element": "demo step 5 desc",
+   "type": "Hype adjective",
+   "swapTestFail": true,
+   "before": "Idle background tabs sleep cleanly so your laptop stays fast and cool.",
+   "draft": "Tabs you leave alone for 10 minutes are put to sleep with Chrome's own tab discard, so they stop using memory.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Tabs you leave alone for 10 minutes are put to sleep with Chrome's own tab discard, so they stop using memory.",
+     "verdict": "rejected",
+     "notes": "C6: \"Chrome's own tab discard\" is wrong on Firefox, Edge, Opera; say \"your browser's own tab discard\". C8: passive \"are put to sleep\"; use active: \"Leave a tab alone for 10 minutes and Sweepr DeepBlock puts it to sleep with your browser's own tab discard, so it stops using memory.\"",
+     "revised": "Leave a tab alone for 10 minutes and Sweepr DeepBlock puts it to sleep with your browser's own tab discard, so it stops using memory."
+    },
+    {
+     "round": 2,
+     "proposal": "Leave a tab alone for 10 minutes and Sweepr DeepBlock puts it to sleep with your browser's own tab discard, so it stops using memory.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught \"Chrome's own\" (wrong on Firefox/Edge/Opera) and passive voice; R2 approved."
+    }
+   ],
+   "final": "Leave a tab alone for 10 minutes and Sweepr DeepBlock puts it to sleep with your browser's own tab discard, so it stops using memory.",
+   "iterationNote": "R1 caught \"Chrome's own\" (wrong on Firefox/Edge/Opera) and passive voice; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT14",
+   "location": "website/index.html:405",
+   "element": "demo step 6 desc",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Over 229 UTM and fbclid tracking parameters are removed before requests leave your device.",
+   "draft": "229 tracking tags such as utm_source, fbclid and gclid are cut from links before the request leaves your browser.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "229 tracking tags such as utm_source, fbclid and gclid are cut from links before the request leaves your browser.",
+     "verdict": "approved",
+     "notes": "R1 approved: replaced \"Over 229\" (false, it is exactly 229) and checked utm_source, fbclid, gclid are in rules/tracker_params.json."
+    }
+   ],
+   "final": "229 tracking tags such as utm_source, fbclid and gclid are cut from links before the request leaves your browser.",
+   "iterationNote": "R1 approved: replaced \"Over 229\" (false, it is exactly 229) and checked utm_source, fbclid, gclid are in rules/tracker_params.json.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT15",
+   "location": "website/index.html:487-491",
+   "element": "suite upsell card",
+   "type": "Feature-not-outcome",
+   "swapTestFail": true,
+   "before": "Sweepr DeepBlock Pro (incl. Tab & RAM Tamer) + VPN + Cleaner ... All 4 apps across 5 devices for £89.99/yr",
+   "draft": "Complete Suite: Sweepr DeepBlock Pro, Sweepr VPN and Sweepr Cleaner on 5 devices for £89.99 a year.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Complete Suite: Sweepr DeepBlock Pro, Sweepr VPN and Sweepr Cleaner on 5 devices for £89.99 a year.",
+     "verdict": "approved",
+     "notes": "R1 approved: dropped the unverifiable £164.97 standalone anchor and \"4 apps\" count; matches canonical Suite fact. Put \"Complete Suite\" in the h3 and the rest in the p."
+    }
+   ],
+   "final": "Complete Suite: Sweepr DeepBlock Pro, Sweepr VPN and Sweepr Cleaner on 5 devices for £89.99 a year.",
+   "iterationNote": "R1 approved: dropped the unverifiable £164.97 standalone anchor and \"4 apps\" count; matches canonical Suite fact. Put \"Complete Suite\" in the h3 and the rest in the p.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT16",
+   "location": "website/index.html:285",
+   "element": "hero scanner link",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "Run Live Shield Benchmark →",
+   "draft": "Test your browser in 30 seconds →",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Test your browser in 30 seconds →",
+     "verdict": "approved",
+     "notes": "R1 approved: \"Live Shield Benchmark\" jargon replaced with what the link does and how long it takes."
+    }
+   ],
+   "final": "Test your browser in 30 seconds →",
+   "iterationNote": "R1 approved: \"Live Shield Benchmark\" jargon replaced with what the link does and how long it takes.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT17",
+   "location": "website/index.html:265 + nav.js:418 + index.html:313",
+   "element": "hero CTA label on iPhone",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Safari (iOS Status) & Downloads",
+   "draft": "Send me the desktop link",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Send me the desktop link",
+     "verdict": "rejected",
+     "notes": "C6/C9 invented feature: the button goes to /download?platform=ios (index.html:316, nav.js:411); nothing emails a link. The label must say what happens. Direction: \"Safari is in review: see your options\" or \"iPhone: see install options\" (button length).",
+     "revised": "iPhone: see install options"
+    },
+    {
+     "round": 2,
+     "proposal": "iPhone: see install options",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught an invented \"send me the link\" feature; R2 approved a label that matches the /download?platform=ios target."
+    }
+   ],
+   "final": "iPhone: see install options",
+   "iterationNote": "R1 caught an invented \"send me the link\" feature; R2 approved a label that matches the /download?platform=ios target.",
+   "status": "final"
+  },
+  {
+   "id": "home-AT18",
+   "location": "website/index.html:364",
+   "element": "captures section h2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Verified v1.4.1 Product & Browser Captures",
+   "draft": "Screenshots from my own test machine",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Screenshots from my own test machine",
+     "verdict": "approved",
+     "notes": "R1 approved: dropped the \"Verified v1.4.1\" claim, which was wrong for the v1.4.0 Task Manager capture."
+    }
+   ],
+   "final": "Screenshots from my own test machine",
+   "iterationNote": "R1 approved: dropped the \"Verified v1.4.1\" claim, which was wrong for the v1.4.0 Task Manager capture.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Replace the 6-step demo images (index.html:400-405) with one capture per step: step 3 currently shows the DevTools network panel for 'Cookie banners', step 6 reuses the same DevTools image. Capture a real BBC or Guardian cookie banner before/after, and an address bar before/after with utm_source and fbclid stripped.",
+  "Add a dated 50-tab RAM test to the 'Clean Links and Less RAM' bullet: Chrome Task Manager total memory with Tab & RAM Tamer off vs on after 10 idle minutes, same machine, linked to /benchmarks.csv.",
+  "Replace the store slide-4 graphic with a dated before/after of a feature v1.4.1 ships (for example the cookie banner on bbc.co.uk with the extension off, then on). Do not show search filtering: v1.4.1 has none (BRIEF correction).",
+  "Link the Chrome Web Store reviews page and show the real star count and review count next to the founder block (do not invent; pull the live figure on the day you publish)."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "index.html:228-238 glue card and device badge sit above the h1; mobile fold (screenshots/home.mobile.fold.jpg) shows no CTA except the sticky bar",
+   "fix": "Move #glueStatusCard below the CTA row (after line 275) and shorten it to one line."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "index.html:274 never says that blocking stops on day 8 (faq/is-sweepr-deepblock-free.html:142 confirms 'ad blocking and Pro tools pause')",
+   "fix": "Use AT8 draft so the day-8 gate is stated before install."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "index.html:455-478 cards list feature names; features h2 is generic",
+   "fix": "Rewrite cards per AT3/AT4, lead each with the user result and the mechanism."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "First-person 'I' at 233 and 393, but features band 444-478 switches to faceless marketing voice; brand rendered 'SWEEPR Deepblock' in nav.js:155 ticker elsewhere",
+   "fix": "Keep the 'I' voice in the features band and use 'Sweepr DeepBlock' everywhere."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "Trial stated 4 times above the fold area (badge 238, CTA 265, microcopy 274, demo step 1 400); 'Included in Pro' badge on all 3 cards 453/464/475",
+   "fix": "Keep the trial in the CTA and one microcopy line; delete the per-card 'Included in Pro' badges."
+  },
+  {
+   "principle": "Prioritize Action-Oriented Labels",
+   "status": "Needs Work",
+   "evidence": "iPhone label 'Safari (iOS Status) & Downloads' (index.html:313, nav.js:418); 'Run Live Shield Benchmark' (285)",
+   "fix": "Use AT16/AT17 drafts."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "Above fold desktop: 8 CTAs (render/home.json desktop.aboveFoldCtas) plus 4 text links at 281-290",
+   "fix": "Keep 'Add to browser' + 'Compare plans'; move benchmark, uBO and test-lab links into one 'Proof' row under the captures section."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Fail",
+   "evidence": "Demo step 3 'Cookie Banners Auto-Rejected' shows a DevTools network image (index.html:402); step 6 reuses it (405)",
+   "fix": "One accurate image per step (see proof of work)."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "index.html:216 'offer is still reserved' implies scarcity; the annual price is always £29.99 and banner also shows after any /order visit (index.html:59)",
+   "fix": "Replace with neutral resume copy (AT9) and drop the 'deepblock_visited_order' trigger."
+  },
+  {
+   "law": "Flow",
+   "status": "Fail",
+   "evidence": "iPhone: hero CTA -> /download?platform=ios (index.html:316) -> primary button href '/pricing' (download.html:473, 754)",
+   "fix": "Give iOS/Android-without-Firefox visitors a 'Send me the desktop link' email or copy-link action instead of a loop."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "Nav dropdown item 'Total Tab & RAM Tamer' links to /pricing (index.html:151-163)",
+   "fix": "Point it to the RAM Tamer section of a feature page or rename it 'Pricing'."
+  },
+  {
+   "law": "Selective Attention",
+   "status": "Needs Work",
+   "evidence": "Pulse-style status dots at 237, 279 and 215 with no live state",
+   "fix": "Remove the decorative dots."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/home.json desktop.tapUnder24=9 (e.g. '14-day money-back guarantee 176x15')",
+   "fix": "Add py-3 inline-flex min-h-[44px] to #heroScannerStatusText links and the 289-290 links."
+  },
+  {
+   "law": "Peak-End Rule",
+   "status": "Needs Work",
+   "evidence": "Page ends on a dark obsidian upsell (482-499) then a 18-link SEO footer",
+   "fix": "End with a plain install CTA block repeating the trial and day-8 terms."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Hero CTA is below the fold; first screen is the glue card, badge, h1 and bullets",
+   "evidence": "screenshots/home.mobile.fold.jpg; render/home.json mobile.aboveFoldCtas = EN, Login, Install Now",
+   "fix": "Hide #glueStatusCard below sm (class 'hidden sm:block') and move the device badge under the CTA."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Sticky 'Install Now' bar on a phone promises an install that cannot happen on iOS",
+   "evidence": "index.html:537 + nav.js:410",
+   "fix": "On iOS change the sticky label to 'Email me the link' and open a mailto or a /api endpoint that sends the /download URL."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Hero h1 wraps to 4 lines and splits 'Pop-Ups' across lines",
+   "evidence": "screenshots/home.desktop.fold.jpg; class lg:text-[46px] at index.html:240",
+   "fix": "Set lg:col-span-6 on the text column (line 227) and lg:text-[42px] so the h1 fits 3 lines."
+  },
+  {
+   "viewport": "tablet",
+   "issue": "4 small text links under 24px tall",
+   "evidence": "render/home.json tablet.tapUnder24=9",
+   "fix": "Same min-h-[44px] fix as Fitts's Law."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "'Zero browsing data collected' sits next to a GA4 tag proxied through /metrics so it works even in Brave and strict blockers",
+   "evidence": "index.html:85-115, nav.js:51, nav.js:472 page_view_verified sends referrer, utm and AI-referrer",
+   "fix": "State exactly what the site measures on /privacy and change the link text to 'The extension sends me none of your browsing'. Consider dropping GA4 for the first-party /api/analytics/event beacon only."
+  },
+  {
+   "issue": "Suite card says 'All 4 apps' but the canonical suite is 3 products (Pro + VPN + Cleaner)",
+   "evidence": "index.html:491",
+   "fix": "Use AT15 draft; never count RAM Tamer as an app."
+  },
+  {
+   "issue": "Day-8 gate not disclosed before install",
+   "evidence": "index.html:274",
+   "fix": "AT8 draft."
+  },
+  {
+   "issue": "Strikethrough '£164.97/yr standalone' has no breakdown of VPN and Cleaner prices",
+   "evidence": "index.html:491",
+   "fix": "Show the three standalone prices or remove the strikethrough."
+  },
+  {
+   "issue": "False feature claim on the homepage: demo step 4 \"AI Search Slop Cleansed\" says \"Low-quality AI spam domains are filtered out of Google search results.\" v1.4.1 has no search-result filtering.",
+   "evidence": "website/index.html:340 (button \"4. AI Slop\"), website/index.html:403 (steps[3]); BRIEF correction (4 Dec): AI-slop/scam search filtering and fake-shop warnings are not implemented in v1.4.1; extension/background.js:290-300 only stores a remote extraSlopDomains list and no content script filters results or warns about shops.",
+   "fix": "Delete the button at website/index.html:340 and steps[3] at website/index.html:403 (aiTells home-AT12 final); renumber to 5 steps and update #demoStepCounter to \"of 5\"."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Hero does not say what happens on day 8, so the first gate surprises users",
+   "evidence": "index.html:274",
+   "fix": "AT8."
+  },
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Suite upsell shown before the visitor has seen DeepBlock work",
+   "evidence": "index.html:482-499",
+   "fix": "Move the suite card to /pricing only."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "No mobile fallback: phone visitors cannot carry the install to a desktop",
+   "evidence": "index.html:306-318",
+   "fix": "Add 'Email me the link' capture with explicit consent text, or a copy-link button with the URL sweeprdeepblock.com/download."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Two near-identical inline UA/mobile scripts plus nav.js do the same CTA rewrite three times, with conflicting labels ('Install for Firefox on Android' vs 'Install on Firefox for Android')",
+   "evidence": "index.html:293-327, 542-561, nav.js:409-419",
+   "fix": "Delete both inline scripts; keep the nav.js branch as the single source."
+  },
+  {
+   "issue": "og:image is a generic og-image.png, not a product capture",
+   "evidence": "index.html:35",
+   "fix": "Use a 1200x630 crop of the before/after capture."
+  },
+  {
+   "issue": "Dropdown icon set mixes a lightning bolt for a comparison and a shield-check for RAM Tamer",
+   "evidence": "index.html:139-155",
+   "fix": "Drop icons from the dropdown items; text labels are enough."
+  }
+ ],
+ "deleteList": [
+  "#resumeOrderBanner false-scarcity copy (index.html:212-223) and its 'deepblock_visited_order' trigger (59-61): manipulative and fires without a real draft.",
+  "Per-card 'Included in Pro' badges (index.html:453, 464, 475): every feature is Pro, so the badge says nothing.",
+  "Decorative status dots (index.html:237, 279): fake live indicators.",
+  "Inline duplicate UA scripts (index.html:293-327 and 542-561): nav.js already does this.",
+  "Suite obsidian gradient card (index.html:482-499): off-brand dark gradient, premature upsell; keep it on /pricing only.",
+  "Second link row 'v1.4.1 MV3 Benchmarks / Compare vs uBlock Origin Lite' (index.html:288-291): fourth row of links under the CTA."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-home",
+   "proposedChange": "Keep h1 and title unchanged; only subhead and body copy change. Logged because the subhead is the canonical SVO sentence from notes.md",
+   "why": "CL-notes-SOT defines the unified SVO sentence; adding numbers to it changes a canonical fact string.",
+   "tribunalId": "TR-81",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the notes.md SVO sentence verbatim as the subhead. Add '36,019 rules' and '160 cookie-banner frameworks' in a separate following sentence. h1 and title unchanged."
+  },
+  {
+   "registryId": "CRM-event-demo_step_completed",
+   "proposedChange": "Swap demo images per step; keep the event name and step_index/step_title params, but step_title strings will change",
+   "why": "Event params feed demo funnel reports.",
+   "tribunalId": "TR-78",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the event name, step_index gaps (no reuse of 4) and add demo_version; annotate the step_title change date."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "On iOS replace the /download?platform=ios hero href with an 'Email me the link' action",
+   "why": "CRM-install-param says keep /download?install= names; this removes one entry path for iOS only.",
+   "tribunalId": "TR-80",
+   "verdict": "Reject",
+   "guardrails": null
+  },
+  {
+   "registryId": "CRM-ga4-firstparty",
+   "proposedChange": "Reword 'Zero browsing data collected' and document GA4 proxy, or remove GA4 from the homepage",
+   "why": "Changelog P0-5 requires GA4 stay gated behind BOT_UA_RE; removal touches the transport.",
+   "tribunalId": "TR-79",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Reword index.html:281 to 'The extension collects no browsing data' and link the /privacy note about site analytics. Do not remove GA4 from the homepage; keep the P0-5 !BOT_UA_RE gate. Title and h1 unchanged."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "6-step homepage demo becomes 5 steps (delete step 4, website/index.html:340 and :403).",
+   "why": "Step 4 sells unimplemented AI-slop filtering.",
+   "tribunalId": "TR-77",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Delete step 4 (index.html:340, :403) now. Keep step indices per TR-72/TR-78. SEO-home title and h1 unchanged."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "State the day-8 gate in hero microcopy",
+   "files": [
+    "website/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Replace index.html:274 text with AT8 draft."
+  },
+  {
+   "priority": "P0",
+   "title": "Fix the iPhone dead loop",
+   "files": [
+    "website/index.html",
+    "website/nav.js",
+    "website/download.html"
+   ],
+   "pillar": "E",
+   "principle": "Flow",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "On iOS set hero and sticky CTA to 'Send me the desktop link' opening a small form (email field + 'I want one email with the link' checkbox, unticked) or a copy-link button; never point to /pricing."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove fake 'offer reserved' banner",
+   "files": [
+    "website/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete lines 212-223 and 43-64, or show AT9 copy only when a real draft exists."
+  },
+  {
+   "priority": "P1",
+   "title": "Match each demo step to the right capture",
+   "files": [
+    "website/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "New captures for steps 2,3,4,6; update the steps array at 399-406."
+  },
+  {
+   "priority": "P1",
+   "title": "Rewrite features band with mechanism-first copy",
+   "files": [
+    "website/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Focus on User Outcomes, Not Features",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Apply AT1-AT4; delete per-card badges."
+  },
+  {
+   "priority": "P1",
+   "title": "Get the CTA above the mobile fold",
+   "files": [
+    "website/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Front-Load Information",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Add 'hidden sm:block' to #glueStatusCard and move the device badge under the CTA row."
+  },
+  {
+   "priority": "P2",
+   "title": "Collapse duplicate UA scripts",
+   "files": [
+    "website/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Occam's Razor",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Delete index.html:293-327 and 542-561."
+  },
+  {
+   "priority": "P2",
+   "title": "Correct suite app count",
+   "files": [
+    "website/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Use AT15; remove or break down the £164.97 anchor."
+  },
+  {
+   "priority": "P0",
+   "title": "Delete the AI-slop demo step",
+   "files": [
+    "website/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove website/index.html:340 and the steps[3] object at website/index.html:403; renumber steps 5-6 to 4-5. demo_step_completed step indexes shift: tribunal CL-P1-3 and CRM-event-demo_step_completed."
+  }
+ ]
+}

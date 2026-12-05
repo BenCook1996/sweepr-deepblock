@@ -1,0 +1,4309 @@
+{
+ "pages": [
+  {
+   "slug": "ai-info",
+   "url": "/ai-info",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "The <dl> layout is the right idea, but a fact sheet with missing or wrong facts is worse than none, because LLMs will repeat it. Rebuild it from one data source that also feeds the markdown, add the missing facts, and disclose the site's own analytics."
+  },
+  {
+   "slug": "app__android-companion",
+   "url": "Android companion app",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "A status shell whose main job should be: 'This app does not block ads. Use Firefox with the add-on.' Say that first and stop spending licence seats."
+  },
+  {
+   "slug": "app__safari-container",
+   "url": "Safari container app",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "B",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Fine as a template; needs one reassurance line at the scary permission step and a clear 'what next'."
+  },
+  {
+   "slug": "benchmarks",
+   "url": "/benchmarks",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Good raw material (file names, counts, CSV/JSON exports, a methodology) presented as benchmarks it does not contain."
+  },
+  {
+   "slug": "de",
+   "url": "/de",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "The content work is the best of the locale set, but it ships as a half-translated page with a misleading 'kostenlos' CTA. Translate the template strings and fix the numbers before the noindex is lifted."
+  },
+  {
+   "slug": "deals",
+   "url": "/deals",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "The anti-fake-coupon stance (167) is the one strong idea here. Make that the page: 'these are my only prices, they do not change on a timer, any coupon elsewhere is fake'. Drop the deal costume."
+  },
+  {
+   "slug": "download",
+   "url": "/download",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Good desktop store routing, but the mobile, Safari and permission stories are misleading on the page whose only job is a trusted install."
+  },
+  {
+   "slug": "en-au",
+   "url": "/en-au",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "It fails a Swap Test against its 3 siblings: swap 'Australia' for 'Canada' and it still reads the same. Either give it local proof that only Australia can have, or fold the 4 drafts into one currency section on /pricing after the gate."
+  },
+  {
+   "slug": "en-ca",
+   "url": "/en-ca",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "It fails a Swap Test against its 3 siblings: swap 'Canada' for 'Canada' and it still reads the same. Either give it local proof that only Canada can have, or fold the 4 drafts into one currency section on /pricing after the gate."
+  },
+  {
+   "slug": "en-ie",
+   "url": "/en-ie",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "It fails a Swap Test against its 3 siblings: swap 'Ireland' for 'Canada' and it still reads the same. Either give it local proof that only Ireland can have, or fold the 4 drafts into one currency section on /pricing after the gate."
+  },
+  {
+   "slug": "en-nz",
+   "url": "/en-nz",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "It fails a Swap Test against its 3 siblings: swap 'New Zealand' for 'Canada' and it still reads the same. Either give it local proof that only New Zealand can have, or fold the 4 drafts into one currency section on /pricing after the gate."
+  },
+  {
+   "slug": "es",
+   "url": "/es",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Narrow it to Spain, fix the currency promise, and translate the template strings. The AEPD/TCF content is useful but too technical for a hub."
+  },
+  {
+   "slug": "ext__popup",
+   "url": "chrome-extension://…/popup.html",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "D",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "The core controls (site switch, Pause 5m, Hide Element) are well chosen, but the popup is turned into an ad slot for the product's own upsells, which is a poor look for an ad blocker."
+  },
+  {
+   "slug": "ext__welcome",
+   "url": "chrome-extension://…/welcome.html",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Onboarding that sells before it shows. Swap the buy panel for a 3-step checklist that ends with the user seeing an ad blocked."
+  },
+  {
+   "slug": "faq",
+   "url": "/faq",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "A tidy but templated index that republishes two credibility problems. Group it, add a support route, and fix the two cards."
+  },
+  {
+   "slug": "faq__14-day-refund-policy",
+   "url": "/faq/14-day-refund-policy",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Accurate but thinner than /refund, which it duplicates; either enrich it with the renewal and key rules or fold it into /refund at the gate."
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+   "url": "/faq/does-sweepr-deepblock-track-browsing-history",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "The headline \"No\" is broadly right (no URLs reach the Sweepr server) but the supporting claims are false or incomplete. Replace absolutes with a precise list of what leaves the browser."
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+   "url": "/faq/does-sweepr-deepblock-work-on-firefox",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Accurate core; add the Android exception and send Firefox readers straight to the Firefox install route."
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-work-on-youtube",
+   "url": "/faq/does-sweepr-deepblock-work-on-youtube",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Plausible but unproven; add a dated proof clip and a real cadence number."
+  },
+  {
+   "slug": "faq__how-229-url-tracker-stripping-works",
+   "url": "/faq/how-229-url-tracker-stripping-works",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Specific and true, but hides a self-exemption and does not show the list it counts."
+  },
+  {
+   "slug": "faq__how-auto-reject-cookie-popups-works",
+   "url": "/faq/how-auto-reject-cookie-popups-works",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "B",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "One of the better answers: a real mechanism and a stance. Add the missing facts and the edge case."
+  },
+  {
+   "slug": "faq__how-many-devices-one-license",
+   "url": "/faq/how-many-devices-one-license",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Right number, ambiguous unit. Say \"5 browsers\" and show what counts as one."
+  },
+  {
+   "slug": "faq__how-to-cancel-sweepr-deepblock",
+   "url": "/faq/how-to-cancel-sweepr-deepblock",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Correct, calm one-line answer wrapped in a sales template. Fix the sign-in detail, add the three traps, and replace upsells with a support ending."
+  },
+  {
+   "slug": "faq__is-safari-supported-yet",
+   "url": "/faq/is-safari-supported-yet",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Truthful page undermined by a contradiction elsewhere and a dead-end CTA for the exact audience it serves."
+  },
+  {
+   "slug": "faq__is-sweepr-deepblock-free",
+   "url": "/faq/is-sweepr-deepblock-free",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "B",
+    "B": "B",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Honest, front-loaded, fact-correct answer; strip the template and it is close to B."
+  },
+  {
+   "slug": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+   "url": "/faq/sweepr-deepblock-vs-ublock-origin-lite",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "The \"pick uBOL if\" opening is a good, honest stance, but the supporting facts tilt the comparison. Fix the facts or fold into /vs/ublock-origin-lite."
+  },
+  {
+   "slug": "faq__what-is-total-tab-and-ram-tamer",
+   "url": "/faq/what-is-total-tab-and-ram-tamer",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "Mechanism is real and specific (10 min, chrome.tabs.discard, Alt+Shift+Z), but the form-safety claim is false and could cost users their work. Correct it or build the feature before launch."
+  },
+  {
+   "slug": "fr",
+   "url": "/fr",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Correct the legal reference and the copied German term first, then translate the template strings. Until a French speaker reviews it, keep noindex."
+  },
+  {
+   "slug": "glossary",
+   "url": "/glossary",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "F",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "A 16-term SEO glossary written at graduate reading level, with every definition ending in a product pitch, two of which overstate what v1.4.1 does."
+  },
+  {
+   "slug": "guides",
+   "url": "/guides",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Works as a list, fails as a router: a reader with \"YouTube keeps lagging\" has to parse 17 technical titles and 6 hero buttons to find their fix."
+  },
+  {
+   "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+   "url": "/guides/how-to-automatically-reject-cookie-banners-uk",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "The strongest problem-fit guide in the batch (scroll lock, pay-or-consent) undermined by a false Safari claim and selector-level jargon in the first answer."
+  },
+  {
+   "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "url": "/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Promises automatic hiding of Reddit Promoted posts that the shipped extension does not appear to do; only the Element Zapper path is real."
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+   "url": "/guides/how-to-block-sponsored-ads-on-google-search-2026",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "One of the more useful guides (udm=14 is a real fix) and honest about what v1.4.1 does not do, but it hides the answer behind selectors."
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+   "url": "/guides/how-to-block-sponsored-ads-on-yahoo-finance",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Real, Yahoo-specific engineering written for the developer, not the investor who just wants the autoplay video to stop."
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "url": "/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Honest body, over-promising headline: readers searching to hide promoted tweets learn halfway down that the product does not."
+  },
+  {
+   "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+   "url": "/guides/how-to-block-tab-freeze-crypto-miner-scripts",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Transparent rule list, but it presents a list of mostly dead miner domains as current protection without saying so."
+  },
+  {
+   "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+   "url": "/guides/how-to-block-twitch-midroll-commercials-without-black-screen",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "B",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Honest answer, wrong ending: the reader learns the product does not fix Twitch, then gets a generic trial pitch."
+  },
+  {
+   "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "url": "/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Answers the right question (run one blocker) but buries it under a status card and jargon, and promises a video walkthrough that is a single screenshot."
+  },
+  {
+   "slug": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+   "url": "/guides/how-to-bypass-anti-adblock-inspect-element-blockers",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Correct mechanism, developer voice; the reader who wants \"how do I read this page\" gets a list of JavaScript prototypes first."
+  },
+  {
+   "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "url": "/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Useful troubleshooting with no proof: a CPU guide with no CPU numbers."
+  },
+  {
+   "slug": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "url": "/guides/how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "The best-structured RAM answer (diagnose, then fix), weakened by unverified Vivaldi UI paths."
+  },
+  {
+   "slug": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "url": "/guides/how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Honest mechanism, no measurement: the page argues against fake numbers but never shows a real one."
+  },
+  {
+   "slug": "guides__how-to-stop-facebook-meta-pixel-tracking",
+   "url": "/guides/how-to-stop-facebook-meta-pixel-tracking",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Good honest boundary (client pixel vs server CAPI) let down by a wrong parameter count, em-dash heavy copy, and a privacy irony on the site itself."
+  },
+  {
+   "slug": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+   "url": "/guides/how-to-stop-fake-robot-captcha-verification-popups",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Correct priorities in the steps, wrong priorities in the intro: the malware-grade ClickFix warning is buried."
+  },
+  {
+   "slug": "guides__how-to-stop-malvertising-popunders-and-redirects",
+   "url": "/guides/how-to-stop-malvertising-popunders-and-redirects",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Strong diagnosis buried under a network list; the most useful sentence (check your extensions) is in an amber box halfway down."
+  },
+  {
+   "slug": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+   "url": "/guides/how-to-stop-temu-shein-scam-popups-and-tracking",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Accurate, honest body under a slug that over-promises scam protection; the false claims sit on other pages (/, /pricing, /vs/*), not here."
+  },
+  {
+   "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+   "url": "/guides/strip-utm-fbclid-gclid-tracking-links",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "A good, testable guide with one undisclosed exception that hits trust hardest: the maker's own domains keep their tracking tags."
+  },
+  {
+   "slug": "home",
+   "url": "/",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "A credible skeleton with genuine screenshots, undermined by generic feature copy, a mismatched demo, a fake 'offer reserved' banner and no working path for phone visitors."
+  },
+  {
+   "slug": "ios-app",
+   "url": "/ios-app",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "D",
+    "D": "F",
+    "E": "F"
+   },
+   "summary": "A copied Android app shell served as a web page. It contradicts the Safari facts and the privacy policy, and offers iPhone visitors no useful next step."
+  },
+  {
+   "slug": "login",
+   "url": "/login",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "A tidy OTP form in front of a thin portal that cannot update billing, switch plans or show a renewal date, and can report a cancel that never reached Stripe."
+  },
+  {
+   "slug": "order",
+   "url": "/order",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "D",
+    "D": "F",
+    "E": "F"
+   },
+   "summary": "A Stripe Elements checkout with real wallets wrapped in pre-ticked consent, a fake intro-offer modal, contradictory price promises and wrong product numbers; fix before any paid traffic."
+  },
+  {
+   "slug": "pricing",
+   "url": "/pricing",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Clean three-card layout with honest renewal maths, let down by a hidden day-8 gate, unverifiable anchors and social proof, and a monthly promise the checkout breaks."
+  },
+  {
+   "slug": "privacy",
+   "url": "/privacy",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "Readable (FKGL 6.74) and unusually specific about events and permissions, but several statements are false against the code. It must be rewritten to match what actually leaves the browser before the extension's store listing is reviewed again."
+  },
+  {
+   "slug": "reddit",
+   "url": "/reddit",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "B",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "It reads as calm rather than defensive in the Q&A, but the frame ('Honest', 'zero marketing spin', 'Tier 1-3') is marketing. Let the answers carry it, link real threads, and add the questions Reddit actually asks about permissions and telemetry."
+  },
+  {
+   "slug": "refund",
+   "url": "/refund",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "B",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Honest and specific, but it repeats the 14-day promise four times, and refunds still need an email because the portal has no refund button."
+  },
+  {
+   "slug": "releases",
+   "url": "/releases",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "This page should be the strongest proof of a living product. Right now it is three undated cards. Add dates, version-to-version diffs and store links, and remove the adult-site names."
+  },
+  {
+   "slug": "setup",
+   "url": "/setup",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "A link list that gives a false answer to the one question the hub exists to answer: will it work on my device today."
+  },
+  {
+   "slug": "setup__arc-browser-windows-mac",
+   "url": "/setup/arc-browser-windows-mac",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "A timely, specific migration page that will lose trust fast if its unsourced shutdown dates or feature claims are wrong."
+  },
+  {
+   "slug": "setup__brave-browser-deepstealth",
+   "url": "/setup/brave-browser-deepstealth",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "The most honest Brave advice on the site, undercut by a sync overclaim and a slug that promises DeepStealth content the page does not have."
+  },
+  {
+   "slug": "setup__brave-macos-apple-silicon",
+   "url": "/setup/brave-macos-apple-silicon",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "Ranks well, but its freshness badge is generated from the visitor's own clock and browser, and three product facts are wrong."
+  },
+  {
+   "slug": "setup__chromium-linux-ubuntu",
+   "url": "/setup/chromium-linux-ubuntu",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Good distro coverage with absolute claims that need a test to back them and a missing update warning for the offline path."
+  },
+  {
+   "slug": "setup__floorp-browser-firefox-fork",
+   "url": "/setup/floorp-browser-firefox-fork",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Short, correct store path, broken by a self-contradicting version rule at the exact point users decide whether they can install."
+  },
+  {
+   "slug": "setup__google-chrome-manifest-v3",
+   "url": "/setup/google-chrome-manifest-v3",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Accurate Chrome facts buried under spec-sheet copy; a visitor who just wants to install has to scroll past five blocks to find step 1."
+  },
+  {
+   "slug": "setup__kiwi-browser-android",
+   "url": "/setup/kiwi-browser-android",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "The right migration advice in the wrong button order for the phone it is read on."
+  },
+  {
+   "slug": "setup__librewolf-hardened-firefox",
+   "url": "/setup/librewolf-hardened-firefox",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "B",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Genuinely useful, opinionated LibreWolf advice; needs network disclosure and less template padding."
+  },
+  {
+   "slug": "setup__microsoft-edge-windows-11",
+   "url": "/setup/microsoft-edge-windows-11",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Good Edge-specific advice, standard template friction, and a silent analytics gap on the one button that matters."
+  },
+  {
+   "slug": "setup__mozilla-firefox-desktop-android",
+   "url": "/setup/mozilla-firefox-desktop-android",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "The live Android path is right; the iOS advice points people at a product they cannot get."
+  },
+  {
+   "slug": "setup__opera-gx-gaming-browser",
+   "url": "/setup/opera-gx-gaming-browser",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Specific GX advice and a fair Twitch caveat; unsourced claims about Opera's blocker and an analytics blind spot."
+  },
+  {
+   "slug": "setup__orion-browser-macos-ios",
+   "url": "/setup/orion-browser-macos-ios",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Honest about WKWebView limits, dishonest about Safari, and unproven on Orion itself."
+  },
+  {
+   "slug": "setup__thorium-chromium-browser",
+   "url": "/setup/thorium-chromium-browser",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "Useful contrarian advice about Thorium patch lag, delivered with a fake freshness badge, a stale version and two overclaims."
+  },
+  {
+   "slug": "setup__ungoogled-chromium-mv3",
+   "url": "/setup/ungoogled-chromium-mv3",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "B",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Real expertise for a niche audience; fix the ZIP link and say plainly what network calls remain."
+  },
+  {
+   "slug": "setup__vivaldi-power-user-browser",
+   "url": "/setup/vivaldi-power-user-browser",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Useful steps wrapped around an unverified claim about Vivaldi that the page's SEO depends on."
+  },
+  {
+   "slug": "setup__waterfox-privacy-browser",
+   "url": "/setup/waterfox-privacy-browser",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Closest to a good setup page; needs a sourced version rule and plain language."
+  },
+  {
+   "slug": "setup__zen-browser-privacy-tabs",
+   "url": "/setup/zen-browser-privacy-tabs",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "A solid Zen guide with one Safari slip and a permission ask that needs a reason."
+  },
+  {
+   "slug": "solutions",
+   "url": "/solutions",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "A usable index undermined by wrong counts, jargon and a crowded hero."
+  },
+  {
+   "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+   "url": "/solutions/1337x-torrent-indexer-block-video-ads",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "D",
+    "C": "D",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "Protected ranking winner that is the least credible page in the batch. Every copy fix needs the tribunal, but the trust breaks justify it."
+  },
+  {
+   "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+   "url": "/solutions/anilist-myanimelist-tracker-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Templated page with a copied FAQ and the heaviest link sprawl in the set."
+  },
+  {
+   "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+   "url": "/solutions/anime-streaming-portals-stop-malvertising-popunders",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Accurate and specific, but unreadable for the audience it targets."
+  },
+  {
+   "slug": "solutions__automotive-car-classifieds-block-video-ads",
+   "url": "/solutions/automotive-car-classifieds-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Generic vertical page with jargon h1 and a copied FAQ."
+  },
+  {
+   "slug": "solutions__bilibili-anime-video-block-video-ads",
+   "url": "/solutions/bilibili-anime-video-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Promises video-ad blocking it cannot deliver, backed by rules unrelated to the site."
+  },
+  {
+   "slug": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+   "url": "/solutions/bing-copilot-search-reduce-browser-ram-usage",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Real mechanisms, mismatched promises and a copied FAQ."
+  },
+  {
+   "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "url": "/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Good safety stance; sibling-swappable copy and unverified site claims."
+  },
+  {
+   "slug": "solutions__crunchyroll-anime-streams-block-video-ads",
+   "url": "/solutions/crunchyroll-anime-streams-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "The best-written of the template pages, but one false mechanism claim and fake 'verified' imagery cap it at D."
+  },
+  {
+   "slug": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+   "url": "/solutions/curseforge-gaming-mods-stop-malvertising-popunders",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "One false network claim and a copied FAQ around some genuinely useful CurseForge detail."
+  },
+  {
+   "slug": "solutions__dailymotion-vimeo-embeds-block-video-ads",
+   "url": "/solutions/dailymotion-vimeo-embeds-block-video-ads",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "One of the better pages; needs plain language and real proof."
+  },
+  {
+   "slug": "solutions__dex-token-screeners-block-video-ads",
+   "url": "/solutions/dex-token-screeners-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Useful caution, sibling-swappable copy."
+  },
+  {
+   "slug": "solutions__espn-sports-streaming-block-video-ads",
+   "url": "/solutions/espn-sports-streaming-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Good limits section; false ABP mechanism claim."
+  },
+  {
+   "slug": "solutions__f1-motorsport-news-block-video-ads",
+   "url": "/solutions/f1-motorsport-news-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Vertical template with no site named and duplicate FAQs."
+  },
+  {
+   "slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "url": "/solutions/fandom-game-wikis-reduce-browser-ram-usage",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Protected winner with good instincts and three factual errors; fixes must go through the tribunal."
+  },
+  {
+   "slug": "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+   "url": "/solutions/fextralife-game-wikis-stop-malvertising-popunders",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Specific subject, wrong instruction on how the zap persists."
+  },
+  {
+   "slug": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "url": "/solutions/geeksforgeeks-dev-portals-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Useful structure buried under rule IDs and an outdated version string on a protected winner."
+  },
+  {
+   "slug": "solutions__github-copilot-dev-portals-block-video-ads",
+   "url": "/solutions/github-copilot-dev-portals-block-video-ads",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "C"
+   },
+   "summary": "Honest content inside an SEO premise that contradicts it."
+  },
+  {
+   "slug": "solutions__imdb-movie-database-block-video-ads",
+   "url": "/solutions/imdb-movie-database-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Correct mechanisms, template voice, no IMDb proof."
+  },
+  {
+   "slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "url": "/solutions/investing-tradingview-charts-filter-ai-slop-and-scams",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "Protected ranking winner that currently fakes its verification date. Fix the trust breaks via the tribunal before anything else."
+  },
+  {
+   "slug": "solutions__linkedin-feed-ads-block-video-ads",
+   "url": "/solutions/linkedin-feed-ads-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Honest substance hidden behind a keyword-stuffed heading."
+  },
+  {
+   "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+   "url": "/solutions/lyrics-and-chords-tabs-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Accurate network list wrapped in templated, jargon-heavy copy that a guitarist cannot use; the proof shown is not from a tab site."
+  },
+  {
+   "slug": "solutions__manga-comic-readers-block-video-ads",
+   "url": "/solutions/manga-comic-readers-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "The popunder tab-killer is a genuine differentiator, but it is buried under rule numbers and template blocks shared with the MangaDex and Webtoon pages."
+  },
+  {
+   "slug": "solutions__mangadex-web-reader-block-video-ads",
+   "url": "/solutions/mangadex-web-reader-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "A good idea for a page (check the domain) let down by unsourced claims and a mismatched slug, h2 and screenshots."
+  },
+  {
+   "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+   "url": "/solutions/nexus-mods-community-stop-malvertising-popunders",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "The modlist-tabs angle is real and specific; the malvertising promise, the Playwire claim and the off-topic FAQ undo it."
+  },
+  {
+   "slug": "solutions__online-chess-gaming-block-video-ads",
+   "url": "/solutions/online-chess-gaming-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "A clear stance (WebSockets untouched) let down by unmeasured speed claims and a broken setup step."
+  },
+  {
+   "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+   "url": "/solutions/quora-digest-answers-stop-malvertising-popunders",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Specific, honest content about Quora's gates is hidden behind a mismatched promise and template blocks."
+  },
+  {
+   "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+   "url": "/solutions/roblox-web-community-filter-ai-slop-and-scams",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "F"
+   },
+   "summary": "The page contradicts the product's own feature list and its own URL; fix the fact first, then the copy."
+  },
+  {
+   "slug": "solutions__rumble-video-streams-block-video-ads",
+   "url": "/solutions/rumble-video-streams-block-video-ads",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "One of the better pages in the set; cut the template and show one real Rumble capture to reach B."
+  },
+  {
+   "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+   "url": "/solutions/smart-tv-web-browsers-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Honest answer, weak page: tell TV users plainly it will not work on the TV, then give the one setup that does."
+  },
+  {
+   "slug": "solutions__soundcloud-audio-player-block-video-ads",
+   "url": "/solutions/soundcloud-audio-player-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Overpromises in the hero, then walks it back; the 'daily maintained' ABP list is not shipped."
+  },
+  {
+   "slug": "solutions__student-study-hubs-block-video-ads",
+   "url": "/solutions/student-study-hubs-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "A generic page that would work for any category with the noun swapped; give it one real study-session test."
+  },
+  {
+   "slug": "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+   "url": "/solutions/substack-newsletter-blogs-auto-reject-cookie-popups",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "The point of view is right; strip the template and show one real Substack email link before and after."
+  },
+  {
+   "slug": "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "url": "/solutions/tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Would read the same for any blog category; needs one named site and one measured result."
+  },
+  {
+   "slug": "solutions__threads-web-feed-stop-malvertising-popunders",
+   "url": "/solutions/threads-web-feed-stop-malvertising-popunders",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Useful outbound-tracking angle, but a self-contradicting parameter count and a mismatched promise."
+  },
+  {
+   "slug": "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+   "url": "/solutions/tiktok-web-reels-reduce-browser-ram-usage",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "The RAM angle fits; the cookie claim is not shipped and the screenshots are not of TikTok."
+  },
+  {
+   "slug": "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+   "url": "/solutions/tradingview-charts-web-reduce-browser-ram-usage",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Right stance on where the RAM goes; unbacked ad-network claims and a wrong setting name."
+  },
+  {
+   "slug": "solutions__tumblr-blog-feeds-block-video-ads",
+   "url": "/solutions/tumblr-blog-feeds-block-video-ads",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Honest and specific about Blaze; needs one real dashboard capture and less template."
+  },
+  {
+   "slug": "solutions__uk-news-websites-auto-reject-cookie-popups",
+   "url": "/solutions/uk-news-websites-auto-reject-cookie-popups",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Right topic for a UK maker; name the papers you tested and drop the claims about the ABP list."
+  },
+  {
+   "slug": "solutions__webtoon-manhwa-readers-block-video-ads",
+   "url": "/solutions/webtoon-manhwa-readers-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Duplicate of the manga page with an unbacked claim about the official Webtoon site."
+  },
+  {
+   "slug": "solutions__x-twitter-feed-ads-block-video-ads",
+   "url": "/solutions/x-twitter-feed-ads-block-video-ads",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Good honesty about promoted posts undone by a self-contradicting number and a video-ads promise."
+  },
+  {
+   "slug": "ssr__404",
+   "url": "(any unknown URL)",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "A tidy generic 404. It needs useful exits (guides, setup, pricing, support) and a way to log which URLs fail."
+  },
+  {
+   "slug": "ssr__410",
+   "url": "(retired URLs, 1,645)",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "D",
+    "C": "F",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Correct status code, failed page. Keep the 410, but give it the site design and topic-aware exits."
+  },
+  {
+   "slug": "ssr__checkout-cancel",
+   "url": "/checkout/cancel",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "C"
+   },
+   "summary": "Harmless but dead: either delete it or make it the real cancel_url with plan-preserving recovery."
+  },
+  {
+   "slug": "ssr__checkout-success",
+   "url": "/checkout/success",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "D",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "The peak moment of the funnel is a generic dark 'You're Activated!' card with no receipt facts and a copy bug."
+  },
+  {
+   "slug": "ssr__test-lab-results",
+   "url": "/test-lab/results/:slug",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "D",
+    "C": "D",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "A fabricated certificate generator: delete it or make it render stored results only."
+  },
+  {
+   "slug": "support",
+   "url": "/support",
+   "grade": "C",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "A usable help page with honest sole-trader tone. It falls down on the support handoff: it captures no context, shows raw error codes, and runs a sales sticky bar on a support page."
+  },
+  {
+   "slug": "terms",
+   "url": "/terms",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Jurisdiction (England and Wales) and the liability carve-out are right, but the page reads like generated legalese with marketing copy pasted into the licence grant."
+  },
+  {
+   "slug": "tools",
+   "url": "/tools",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "A thin hub whose privacy promise is contradicted by the site's own tracking code."
+  },
+  {
+   "slug": "tools__browser-ram-calculator",
+   "url": "/tools/browser-ram-calculator",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "A lead-gen widget dressed as a measurement tool; the honest fix is to run the harness and say so."
+  },
+  {
+   "slug": "tools__test-lab",
+   "url": "/tools/test-lab",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "A self-certifying test presented as a neutral benchmark: it harms credibility more than having no test."
+  },
+  {
+   "slug": "uninstall",
+   "url": "/uninstall",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "A good idea with a privacy leak and a billing trap: users who uninstall may think they have cancelled."
+  },
+  {
+   "slug": "videos",
+   "url": "/videos",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "A tidy two-column hub of five cards that link to pages with no video. Clean layout (0 overflow, 0 contrast fails), but the metadata and 'Reviews' framing promise more than exists."
+  },
+  {
+   "slug": "videos__auto-reject-cookie-banners",
+   "url": "/videos/auto-reject-cookie-banners",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "C",
+    "C": "D",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "The mechanism is real and specific in the code (13 named scroll-lock classes), but the page shows none of it and claims a recording that does not exist."
+  },
+  {
+   "slug": "videos__block-youtube-ads-chrome-mv3",
+   "url": "/videos/block-youtube-ads-chrome-mv3",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "C",
+    "C": "D",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "A watch page with no video, a transcript for a recording that does not exist, and schema that claims one does. Honest amber note, but the rest of the page argues against it."
+  },
+  {
+   "slug": "videos__tab-ram-tamer-demo",
+   "url": "/videos/tab-ram-tamer-demo",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "C",
+    "C": "D",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "Accurate mechanism, zero evidence of the outcome. The feature name 'Total Tab & RAM Tamer' also shares a word with the competitor 'Total Adblock'."
+  },
+  {
+   "slug": "videos__test-lab-8-of-8-walkthrough",
+   "url": "/videos/test-lab-8-of-8-walkthrough",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "C",
+    "C": "D",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "The best proof asset on the site (a live test anyone can rerun) is misdescribed here, and the claimed 100/100 is asserted, not shown."
+  },
+  {
+   "slug": "videos__total-adblock-cancel-comparison",
+   "url": "/videos/total-adblock-cancel-comparison",
+   "grade": "F",
+   "pillarGrades": {
+    "A": "F",
+    "B": "C",
+    "C": "D",
+    "D": "D",
+    "E": "F"
+   },
+   "summary": "Strong idea (show both cancel flows side by side), but nothing is shown, the competitor price is unsourced, and the thumbnail is an unrelated hero slide."
+  },
+  {
+   "slug": "vs",
+   "url": "/vs",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "D",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "A useful 8-row matrix buried under a spec paragraph and undermined by cross-page contradictions."
+  },
+  {
+   "slug": "vs__adblock-plus",
+   "url": "/vs/adblock-plus",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Best-argued of the templated /vs pages, but it asks readers to trust unsourced US-dollar rival prices and offers no side-by-side evidence."
+  },
+  {
+   "slug": "vs__adguard-extension",
+   "url": "/vs/adguard-extension",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Honest framing undercut by an unrelated Avast tangent, internal jargon and zero evidence."
+  },
+  {
+   "slug": "vs__brave-shields",
+   "url": "/vs/brave-shields",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "B",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Strong, honest POV undermined by a false Safari availability claim and em-dash-heavy template copy."
+  },
+  {
+   "slug": "vs__ghostery-privacy-ad-blocker",
+   "url": "/vs/ghostery-privacy-ad-blocker",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Fair to the rival, specific on mechanism, but its one differentiator has no demo and it repeats the Safari error."
+  },
+  {
+   "slug": "vs__pie-adblock",
+   "url": "/vs/pie-adblock",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "The business-model argument is sound, but unsourced claims about a named founder and an incomplete permission list make this page trust-eroding."
+  },
+  {
+   "slug": "vs__total-adblock",
+   "url": "/vs/total-adblock",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "D",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Clean, short, first-person and the cancel guide is genuinely useful, but the core pricing claim is unsourced and inconsistent and the 'proof' compares nothing."
+  },
+  {
+   "slug": "vs__ublock-origin-lite",
+   "url": "/vs/ublock-origin-lite",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "B",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "Good honest tone; no evidence behind 'test' or 'daily'."
+  },
+  {
+   "slug": "vs__windscribe-robert-adblock",
+   "url": "/vs/windscribe-robert-adblock",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "C",
+    "D": "C",
+    "E": "D"
+   },
+   "summary": "The best mechanism explainer in the set, weakened by an internal contradiction and an SSAI overclaim."
+  },
+  {
+   "slug": "welcome",
+   "url": "/welcome",
+   "grade": "D",
+   "pillarGrades": {
+    "A": "C",
+    "B": "C",
+    "C": "D",
+    "D": "D",
+    "E": "D"
+   },
+   "summary": "Short and plain (FKGL 4.48), but it is a dead lifecycle touchpoint with a broken mobile layout and a survey that misdescribes where the answer goes."
+  }
+ ],
+ "gradeCounts": {
+  "D": 79,
+  "C": 45,
+  "F": 18
+ },
+ "pillarMeans": {
+  "A": 1.49,
+  "B": 1.55,
+  "C": 1.91,
+  "D": 1.54,
+  "E": 1.2
+ },
+ "meanPageGpa": 1.19,
+ "metrics": {
+  "pagesAudited": 142,
+  "aiTellsFound": 1698,
+  "swapTestFailures": 758,
+  "contentPiecesIterated": 1698,
+  "uxLawViolations": 828,
+  "contentPrincipleIssues": 725,
+  "changelogConflictsResolved": 439,
+  "tribunalClusters": 161,
+  "copyDeletes": 95,
+  "roundsDistribution": {
+   "1": 686,
+   "2": 968,
+   "3": 44
+  }
+ },
+ "principles": {
+  "Front-Load Information": {
+   "pagesAffected": 83,
+   "fail": 51,
+   "needsWork": 32,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Needs Work",
+     "evidence": "website/ai-info.html:167 lede is the site-wide tagline, also used at releases.html:167 and en-au/index.html:137",
+     "fix": "Open with who makes it, what it is and the price, as in the AT4 draft."
+    },
+    {
+     "slug": "app__android-companion",
+     "status": "Needs Work",
+     "evidence": "The key fact ('does not run a local VPN') is on the Firefox tab (index.html:398) and DNS tab (:404), not on the home screen",
+     "fix": "Use AT2 as the home headline."
+    },
+    {
+     "slug": "benchmarks",
+     "status": "Needs Work",
+     "evidence": "website/benchmarks.html:185",
+     "fix": "AT1."
+    },
+    {
+     "slug": "deals",
+     "status": "Fail",
+     "evidence": "website/deals.html:166 h1 'Official ... Offers' does not answer the query this page targets ('sweepr deepblock coupon code')",
+     "fix": "Use the AT4 draft: answer 'there is no code' in the h1."
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "Glue card sits above the h1 (163-169); mobile fold shows the CTA only at the bottom edge (screenshots/download.mobile.fold.jpg)",
+     "fix": "Move glue card under the install card."
+    },
+    {
+     "slug": "en-au",
+     "status": "Needs Work",
+     "evidence": "website/en-au/index.html:137 opens with the sitewide tagline; the local reason to be here (prices in AUD) is at 138",
+     "fix": "Use the AT3 draft."
+    },
+    {
+     "slug": "en-ca",
+     "status": "Needs Work",
+     "evidence": "website/en-ca/index.html:137 opens with the sitewide tagline; the local reason to be here (prices in CAD) is at 138",
+     "fix": "Use the AT3 draft."
+    },
+    {
+     "slug": "en-ie",
+     "status": "Needs Work",
+     "evidence": "website/en-ie/index.html:137 opens with the sitewide tagline; the local reason to be here (prices in EUR) is at 138",
+     "fix": "Use the AT3 draft."
+    },
+    {
+     "slug": "en-nz",
+     "status": "Needs Work",
+     "evidence": "website/en-nz/index.html:137 opens with the sitewide tagline; the local reason to be here (prices in NZD) is at 138",
+     "fix": "Use the AT3 draft."
+    },
+    {
+     "slug": "ext__welcome",
+     "status": "Fail",
+     "evidence": "h1 (welcome.html:755) is a generic claim; trial state and next step sit in the right column",
+     "fix": "Use AT1 and put the 3-step checklist directly under it."
+    },
+    {
+     "slug": "faq",
+     "status": "Needs Work",
+     "evidence": "index.html:137 'check the proof' promises evidence no answer page shows",
+     "fix": "AT1 draft."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "status": "Fail",
+     "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:137 first sentence makes an absolute claim ('stores zero web history') that background.js:2576-2611 contradicts, then switches subject to the website's pixels",
+     "fix": "AT1 draft: answer only the extension question in sentence 1, precisely."
+    }
+   ]
+  },
+  "Write for Scannability": {
+   "pagesAffected": 30,
+   "fail": 3,
+   "needsWork": 27,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Needs Work",
+     "evidence": "website/ai-info.html:171-179 puts 7 mixed facts in one <dl> under one h2",
+     "fix": "Split into 4 <section>s, each with an h2 (What it does, Prices and trial, Privacy, Who makes it) and 3-6 <dt>/<dd> pairs. Start each <dd> with the brand name or the noun, so it still makes sense when an LLM quotes it on its own."
+    },
+    {
+     "slug": "de",
+     "status": "Needs Work",
+     "evidence": "render/de.json mobile docHeightPx=7692; 3 technical h2 sections come before pricing",
+     "fix": "Order: hero, how cookie rejection works (1 card), prices, FAQ, then technical details collapsed."
+    },
+    {
+     "slug": "es",
+     "status": "Needs Work",
+     "evidence": "render/es.json mobile docHeightPx=7315; 3 technical h2 sections come before pricing",
+     "fix": "Order: hero, how cookie rejection works (1 card), prices, FAQ, then technical details collapsed."
+    },
+    {
+     "slug": "faq",
+     "status": "Fail",
+     "evidence": "index.html:140-189 12 ungrouped cards; render/faq.json mobile docHeightPx 3727 (about 5 screens)",
+     "fix": "Group under 4 h2s: Price and trial (free, devices), Billing (cancel, refund), Browsers (Firefox, Safari, YouTube), Privacy and features (history, 229 tags, cookies, RAM Tamer, vs uBOL). Demote question titles to h3."
+    },
+    {
+     "slug": "fr",
+     "status": "Needs Work",
+     "evidence": "render/fr.json mobile docHeightPx=7403; 3 technical h2 sections come before pricing",
+     "fix": "Order: hero, how cookie rejection works (1 card), prices, FAQ, then technical details collapsed."
+    },
+    {
+     "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "status": "Needs Work",
+     "evidence": "render/guides__how-to-automatically-reject-cookie-banners-uk.json desktop: longLinesOver90ch=15, maxLineCh=91; main has max-w-5xl with text-sm body copy.",
+     "fix": "Cap prose width: main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+    },
+    {
+     "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+     "status": "Needs Work",
+     "evidence": "render/guides__how-to-block-reddit-sponsored-promoted-posts-in-feed.json desktop: longLinesOver90ch=12, maxLineCh=91; main has max-w-5xl with text-sm body copy.",
+     "fix": "Cap prose width: main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+     "status": "Needs Work",
+     "evidence": "render/guides__how-to-block-sponsored-ads-on-google-search-2026.json desktop: longLinesOver90ch=13, maxLineCh=91; main has max-w-5xl with text-sm body copy.",
+     "fix": "Cap prose width: main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "status": "Needs Work",
+     "evidence": "render/guides__how-to-block-sponsored-ads-on-yahoo-finance.json desktop: longLinesOver90ch=12, maxLineCh=91; main has max-w-5xl with text-sm body copy.",
+     "fix": "Cap prose width: main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "status": "Needs Work",
+     "evidence": "render/guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.json desktop: longLinesOver90ch=12, maxLineCh=91; main has max-w-5xl with text-sm body copy.",
+     "fix": "Cap prose width: main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+    },
+    {
+     "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+     "status": "Needs Work",
+     "evidence": "render/guides__how-to-block-tab-freeze-crypto-miner-scripts.json desktop: longLinesOver90ch=10, maxLineCh=91; main has max-w-5xl with text-sm body copy.",
+     "fix": "Cap prose width: main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+    },
+    {
+     "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "status": "Needs Work",
+     "evidence": "render/guides__how-to-block-twitch-midroll-commercials-without-black-screen.json desktop: longLinesOver90ch=12, maxLineCh=91; main has max-w-5xl with text-sm body copy.",
+     "fix": "Cap prose width: main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+    }
+   ]
+  },
+  "Provide Helpful Microcopy at Friction Points": {
+   "pagesAffected": 81,
+   "fail": 71,
+   "needsWork": 10,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Fail",
+     "evidence": "website/ai-info.html:176 leaves out '£4.99 a month after month one' and 'day 8 locks Pro', both canonical (notes.md:10)",
+     "fix": "Use the AT10 draft."
+    },
+    {
+     "slug": "app__safari-container",
+     "status": "Needs Work",
+     "evidence": "No reassurance at the all-websites permission (Main.html:34)",
+     "fix": "AT3."
+    },
+    {
+     "slug": "de",
+     "status": "Fail",
+     "evidence": "website/de/index.html:159 'free' install CTA; /reddit:172 says blocking and Pro pause on day 8",
+     "fix": "Name the 7-day trial in the CTA (AT4), and add one line under the CTAs explaining what happens on day 8."
+    },
+    {
+     "slug": "deals",
+     "status": "Fail",
+     "evidence": "website/deals.html:177 trial card does not say what happens on day 8; the 6-month plan (£19.99) is missing from the page",
+     "fix": "Use the AT9 draft, and add a 6-month card linking /order?plan=six_month."
+    },
+    {
+     "slug": "download",
+     "status": "Fail",
+     "evidence": "Permissions list at 348-353 omits identity, identity.email and optional clipboardRead declared in extension/manifest.json",
+     "fix": "List every permission with its reason; explain identity.email in plain words or remove it from the manifest."
+    },
+    {
+     "slug": "es",
+     "status": "Fail",
+     "evidence": "website/es/index.html:159 'free' install CTA; /reddit:172 says blocking and Pro pause on day 8",
+     "fix": "Name the 7-day trial in the CTA (AT4), and add one line under the CTAs explaining what happens on day 8."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Fail",
+     "evidence": "Host-permission banner and Google identity button give no reason or data statement (popup.html:883, 965)",
+     "fix": "Apply AT10 and AT11; add a sub-line under AT11: 'Sends your Google email to my licence server once.'"
+    },
+    {
+     "slug": "faq",
+     "status": "Needs Work",
+     "evidence": "No support, email or /login link in main (index.html:128-200); only footer",
+     "fix": "Closing block AT7-AT8: 'Still have a question?' with Email me, Start trial, Customer Portal."
+    },
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Fail",
+     "evidence": "website/faq/14-day-refund-policy.html:137-143 omits accidental renewals (website/refund.html:221) and that the key stops on refund (website/refund.html:236)",
+     "fix": "Add AT3 and AT5 drafts."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "status": "Fail",
+     "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:143 'only checks your key status' omits telemetry with a persistent device_id (background.js:668,686) and default-on tab sync (background.js:993)",
+     "fix": "AT2 draft listing the 3 outbound flows and the off switch (popup.html:1088 'Sync Saved Tab Sessions')."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-firefox.html:142 'full ... tools' vs extension/background.js:2527-2532 'Tab hibernation is not supported on this mobile browser'",
+     "fix": "AT1 draft."
+    },
+    {
+     "slug": "faq__how-auto-reject-cookie-popups-works",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:137-148 no answer for banners without a Reject All button or sites that break",
+     "fix": "Add: 'If a site breaks, press Alt+Shift+S to pause Sweepr DeepBlock on that site.' (manifest.json:55-59). State the no-button behaviour once confirmed in code."
+    }
+   ]
+  },
+  "Use Plain, Everyday Language": {
+   "pagesAffected": 108,
+   "fail": 87,
+   "needsWork": 21,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Needs Work",
+     "evidence": "website/ai-info.html:174 'OTA rules', 'URL tracking tags stripped'; 175 '41,924K'",
+     "fix": "Spell out 'over the air' once, and write the memory figure as '41,924K (about 41 MB)'."
+    },
+    {
+     "slug": "app__android-companion",
+     "status": "Fail",
+     "evidence": "'Private DNS', 'DoT', 'DoH', 'AMO', 'MV3', 'ptk_' (index.html:357-414)",
+     "fix": "Explain once or drop: 'Private DNS (a phone setting some people use to block ads system-wide)'."
+    },
+    {
+     "slug": "benchmarks",
+     "status": "Fail",
+     "evidence": "website/benchmarks.html:203, website/benchmarks.html:259",
+     "fix": "Rules are JSON evaluated by the browser; drop \"C++\" and \"MAIN Surrogates\"."
+    },
+    {
+     "slug": "de",
+     "status": "Needs Work",
+     "evidence": "website/de/index.html:157, 173-177 'C++', 'DNR', 'OTA', CSS selectors and API names in body copy",
+     "fix": "Keep one plain sentence per card. Move selectors and API names into a <details> block ('Technische Details' / 'Détails techniques' / 'Detalles técnicos')."
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "'Minimum Engine', 'Chromium 116+', 'Gecko 128.0+', 'WebKit MV3', 'OTA rules'",
+     "fix": "Put engine versions behind a 'Technical details' <details>; table shows browser + store link + 'works' only."
+    },
+    {
+     "slug": "es",
+     "status": "Needs Work",
+     "evidence": "website/es/index.html:157, 173-177 'C++', 'DNR', 'OTA', CSS selectors and API names in body copy",
+     "fix": "Keep one plain sentence per card. Move selectors and API names into a <details> block ('Technische Details' / 'Détails techniques' / 'Detalles técnicos')."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Fail",
+     "evidence": "'OTA Delta', 'MV3 Shield Active', 'CMP', 'Engines' (popup.js:420, 553; popup.html:1046)",
+     "fix": "Apply AT4; rename 'Engines' tab to 'Features'."
+    },
+    {
+     "slug": "ext__welcome",
+     "status": "Needs Work",
+     "evidence": "'OTA Delta', 'CMP', 'Scroll Unlock', 'ptk_' (welcome.js:388; welcome.html:830)",
+     "fix": "AT3; explain pairing codes as 'a code from your account page'."
+    },
+    {
+     "slug": "faq__what-is-total-tab-and-ram-tamer",
+     "status": "Needs Work",
+     "evidence": "website/faq/what-is-total-tab-and-ram-tamer.html:137 'native browser discard'",
+     "fix": "'puts a tab to sleep ... reloads when you click it' (AT2)."
+    },
+    {
+     "slug": "fr",
+     "status": "Needs Work",
+     "evidence": "website/fr/index.html:157, 173-177 'C++', 'DNR', 'OTA', CSS selectors and API names in body copy",
+     "fix": "Keep one plain sentence per card. Move selectors and API names into a <details> block ('Technische Details' / 'Détails techniques' / 'Detalles técnicos')."
+    },
+    {
+     "slug": "glossary",
+     "status": "Fail",
+     "evidence": "computeFkglFromHtml FKGL 16.96 over 1,240 words, 43 sentences (avg 29 words); intro website/glossary/index.html:171 promises \"Plain-English\".",
+     "fix": "Max 2 sentences per definition, max 15 words each; AT3 pattern for all 16."
+    },
+    {
+     "slug": "guides",
+     "status": "Fail",
+     "evidence": "computeFkglFromHtml FKGL 11.98 over 524 words; card blurbs reuse meta descriptions (\"Next.js Ad-Shield anti-adblock containers\", website/guides/index.html:227).",
+     "fix": "Write card blurbs as the reader's symptom (AT5, AT9) rather than reusing meta descriptions."
+    }
+   ]
+  },
+  "Keep Voice Consistent, Adapt Tone to Context": {
+   "pagesAffected": 115,
+   "fail": 37,
+   "needsWork": 78,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Needs Work",
+     "evidence": "HTML h1 'Facts & Specs' (166) vs markdown 'Brand Fact Sheet & Specs' (server.js:8463). The feature is called 'Tab & RAM Tamer' in the brief, 'Total Tab and RAM Tamer' in server.js:8471 and 'Tab Sleeper' at 175.",
+     "fix": "Use 'Tab & RAM Tamer' everywhere, and one heading for both formats."
+    },
+    {
+     "slug": "app__safari-container",
+     "status": "Needs Work",
+     "evidence": "'Preferences' at :23 vs 'Settings' at :24; Script.js switches the button text but not the paragraph",
+     "fix": "Use 'Settings' everywhere (current macOS naming)."
+    },
+    {
+     "slug": "benchmarks",
+     "status": "Fail",
+     "evidence": "'We publish', 'our counts' (website/benchmarks.html:314) on a sole-trader site",
+     "fix": "First person singular."
+    },
+    {
+     "slug": "de",
+     "status": "Fail",
+     "evidence": "Rendered page mixes languages: render/de.json desktop aboveFoldCtas 'Features','Pricing','Compare & Guides','Login','Add to Browser'; sticky bar website/de/index.html:355-358 in English; footer website/de/index.html:327",
+     "fix": "Translate the nav, drawer, footer and sticky bar strings (AT1-AT3). Better: drive them from i18n.js so every hub uses one string table."
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "JS banners say 'SWEEPR Deepblock' (703, 712, 721, 730, 738) while the page says 'Sweepr DeepBlock'",
+     "fix": "Use 'Sweepr DeepBlock'."
+    },
+    {
+     "slug": "es",
+     "status": "Fail",
+     "evidence": "Rendered page mixes languages: render/es.json desktop aboveFoldCtas 'Features','Pricing','Compare & Guides','Login','Add to Browser'; sticky bar website/es/index.html:355-358 in English; footer website/es/index.html:327",
+     "fix": "Translate the nav, drawer, footer and sticky bar strings (AT1-AT3). Better: drive them from i18n.js so every hub uses one string table."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Needs Work",
+     "evidence": "Emoji and urgency (🔥 ⚡ 🛡️ 🎉) in upsells (popup.js:574, 622-623, 664-672) vs calm sole-trader voice on the site",
+     "fix": "Remove emoji; plain sentences."
+    },
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Needs Work",
+     "evidence": "website/faq/14-day-refund-policy.html:142 'business day' and website/faq/14-day-refund-policy.html:143 'bank card' vs website/refund.html:230 'working day' and PayPal refunds going to a PayPal balance",
+     "fix": "Use 'working day' and 'Your bank or PayPal' (AT2, AT3)."
+    },
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Fail",
+     "evidence": "website/faq/14-day-refund-policy.html:153 'Try or Compare Sweepr DeepBlock Next', website/faq/14-day-refund-policy.html:156 'Start 7-Day Free Trial', mobile sticky bar website/faq/14-day-refund-policy.html:197-200 '14-Day Money-Back Guarantee' + 'Install Now', drawer badge website/faq/14-day-refund-",
+     "fix": "On billing and support answers the tone must be calm and done-for-you. Swap the sales block for a support block (portal, refund policy, email) and hide the sticky install bar (see actions)."
+    },
+    {
+     "slug": "faq__how-many-devices-one-license",
+     "status": "Fail",
+     "evidence": "website/faq/how-many-devices-one-license.html:153 'Try or Compare Sweepr DeepBlock Next', website/faq/how-many-devices-one-license.html:156 'Start 7-Day Free Trial', mobile sticky bar website/faq/how-many-devices-one-license.html:197-200 '14-Day Money-Back Guarantee' + 'Install Now', drawer badge we",
+     "fix": "On billing and support answers the tone must be calm and done-for-you. Swap the sales block for a support block (portal, refund policy, email) and hide the sticky install bar (see actions)."
+    },
+    {
+     "slug": "faq__how-to-cancel-sweepr-deepblock",
+     "status": "Fail",
+     "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:153 'Try or Compare Sweepr DeepBlock Next', website/faq/how-to-cancel-sweepr-deepblock.html:156 'Start 7-Day Free Trial', mobile sticky bar website/faq/how-to-cancel-sweepr-deepblock.html:197-200 '14-Day Money-Back Guarantee' + 'Install Now', drawer ba",
+     "fix": "On billing and support answers the tone must be calm and done-for-you. Swap the sales block for a support block (portal, refund policy, email) and hide the sticky install bar (see actions)."
+    },
+    {
+     "slug": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+     "status": "Needs Work",
+     "evidence": "website/faq/sweepr-deepblock-vs-ublock-origin-lite.html:148 bare 'Sweepr'; website/faq/sweepr-deepblock-vs-ublock-origin-lite.html:143 'Tab RAM Tamer' vs canonical 'Tab & RAM Tamer'",
+     "fix": "Use 'Sweepr DeepBlock' and 'Tab & RAM Tamer'."
+    }
+   ]
+  },
+  "Focus on User Outcomes, Not Features": {
+   "pagesAffected": 66,
+   "fail": 31,
+   "needsWork": 35,
+   "examples": [
+    {
+     "slug": "app__safari-container",
+     "status": "Needs Work",
+     "evidence": "Subtitle is a spec list (Main.html:15-18)",
+     "fix": "AT1."
+    },
+    {
+     "slug": "en-au",
+     "status": "Needs Work",
+     "evidence": "website/en-au/index.html:148",
+     "fix": "Use the AT5 draft, backed by Test Lab results."
+    },
+    {
+     "slug": "en-ca",
+     "status": "Needs Work",
+     "evidence": "website/en-ca/index.html:148",
+     "fix": "Use the AT5 draft, backed by Test Lab results."
+    },
+    {
+     "slug": "en-ie",
+     "status": "Needs Work",
+     "evidence": "website/en-ie/index.html:148",
+     "fix": "Use the AT5 draft, backed by Test Lab results."
+    },
+    {
+     "slug": "en-nz",
+     "status": "Needs Work",
+     "evidence": "website/en-nz/index.html:148",
+     "fix": "Use the AT5 draft, backed by Test Lab results."
+    },
+    {
+     "slug": "ext__welcome",
+     "status": "Fail",
+     "evidence": "Metric tiles show 'Auto' and 'MV3' (welcome.html:763, 767)",
+     "fix": "Use AT2 numbers from the canonical facts, or delete the tiles."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-youtube",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-youtube.html:142 rule counts instead of what the user sees",
+     "fix": "AT2 draft."
+    },
+    {
+     "slug": "faq__what-is-total-tab-and-ram-tamer",
+     "status": "Needs Work",
+     "evidence": "website/faq/what-is-total-tab-and-ram-tamer.html:143 quotes the extension's own memory, not the memory the user gets back",
+     "fix": "AT4 draft plus the before/after proof."
+    },
+    {
+     "slug": "glossary",
+     "status": "Fail",
+     "evidence": "Every entry ends in \"How SWEEPR Deepblock v1.4.1 Handles It\" (website/glossary/index.html:205, 218, 231 ... 400), 16 product pitches; 3 overstate (canvas website/glossary/index.html:231, AudioContext website/glossary/index.html:296, WebGL website/glossary/index.html:309).",
+     "fix": "Rename to \"What Sweepr DeepBlock does (and doesn't)\"; add the limit to each."
+    },
+    {
+     "slug": "guides",
+     "status": "Fail",
+     "evidence": "Category h2s at website/guides/index.html:190, 216, 242, 268 name technologies (\"Anti-Adblock Stealth\", \"Pixels & URL Tracking\").",
+     "fix": "AT3, AT6 rewrites; group by symptom."
+    },
+    {
+     "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "status": "Fail",
+     "evidence": "website/guides/how-to-automatically-reject-cookie-banners-uk.html:193-196 four bullets open with selector lists before the benefit.",
+     "fix": "Lead each bullet with the outcome (\"Banner gone, page scrolls\"), push the selectors into a <details> block."
+    },
+    {
+     "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+     "status": "Fail",
+     "evidence": "website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html:182 and website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html:208-209 present automatic hiding as shipped; extension/rules/abp_filter_list.txt:357-358 hold the selectors but no extension code loads that file ",
+     "fix": "Rewrite the answer around Element Zapper (AT2) until the selectors ship; then restore the automatic claim with a changelog link."
+    }
+   ]
+  },
+  "Eliminate Redundancy": {
+   "pagesAffected": 107,
+   "fail": 56,
+   "needsWork": 51,
+   "examples": [
+    {
+     "slug": "de",
+     "status": "Needs Work",
+     "evidence": "website/de/index.html:173-177, 225 and 287 repeat the 36,019 breakdown 3 times",
+     "fix": "Give the breakdown once, in the technical <details> block."
+    },
+    {
+     "slug": "deals",
+     "status": "Needs Work",
+     "evidence": "website/deals.html:167 'flat Year-2 renewals' and 172 'renewal stays £29.99 flat in Year 2' repeat each other",
+     "fix": "Say it once, in the annual card."
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "Two Pro CTAs (216, 228), two portal links (215, 229), 11 Quick Links (233-245) on an install page",
+     "fix": "Keep one Install CTA, one 'Already paid? Open portal' link."
+    },
+    {
+     "slug": "en-au",
+     "status": "Fail",
+     "evidence": "website/en-au/index.html:137, 151-186 are word-for-word the same in en-au, en-ca, en-ie and en-nz (diff output)",
+     "fix": "Keep only the local paragraph and prices, or merge the 4 pages (see actions)."
+    },
+    {
+     "slug": "en-ca",
+     "status": "Fail",
+     "evidence": "website/en-ca/index.html:137, 151-186 are word-for-word the same in en-au, en-ca, en-ie and en-nz (diff output)",
+     "fix": "Keep only the local paragraph and prices, or merge the 4 pages (see actions)."
+    },
+    {
+     "slug": "en-ie",
+     "status": "Fail",
+     "evidence": "website/en-ie/index.html:137, 151-186 are word-for-word the same in en-au, en-ca, en-ie and en-nz (diff output)",
+     "fix": "Keep only the local paragraph and prices, or merge the 4 pages (see actions)."
+    },
+    {
+     "slug": "en-nz",
+     "status": "Fail",
+     "evidence": "website/en-nz/index.html:137, 151-186 are word-for-word the same in en-au, en-ca, en-ie and en-nz (diff output)",
+     "fix": "Keep only the local paragraph and prices, or merge the 4 pages (see actions)."
+    },
+    {
+     "slug": "es",
+     "status": "Needs Work",
+     "evidence": "website/es/index.html:157, 176, 225 and 287 repeat '36,019 ... C++'",
+     "fix": "Keep the rule count once, in the hero (website/es/index.html:157), as '36.019 reglas'; delete the repeats at :176, :225 and :287 and drop 'C++' everywhere."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Needs Work",
+     "evidence": "Hidden 'sr-compat' nodes (popup.html:925-933, 950, 1036-1037) are display:none dead markup (popup.html:765-767)",
+     "fix": "Delete them and their JS references."
+    },
+    {
+     "slug": "faq",
+     "status": "Needs Work",
+     "evidence": "index.html:143,147,155,159,163,167,175,179,183,187 are verbatim copies of each answer page's lede (e.g. faq/is-sweepr-deepblock-free.html:137)",
+     "fix": "On the hub show only the question as a link plus a one-line answer of 12 words or fewer; keep the full lede on the answer page."
+    },
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Needs Work",
+     "evidence": "website/faq/14-day-refund-policy.html:144-148 'Key Facts at a Glance' bullets restate website/faq/14-day-refund-policy.html:137-143; JSON-LD at website/faq/14-day-refund-policy.html:52 repeats the whole answer a third time",
+     "fix": "Delete the h3 and ul at website/faq/14-day-refund-policy.html:144-148. Keep the answer once in visible copy (JSON-LD may mirror it)."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:144-148 'Key Facts at a Glance' bullets restate website/faq/does-sweepr-deepblock-track-browsing-history.html:137-143; JSON-LD at website/faq/does-sweepr-deepblock-track-browsing-history.html:52 repeats the whole answer a third time",
+     "fix": "Delete the h3 and ul at website/faq/does-sweepr-deepblock-track-browsing-history.html:144-148. Keep the answer once in visible copy (JSON-LD may mirror it)."
+    }
+   ]
+  },
+  "Prioritize Action-Oriented Labels": {
+   "pagesAffected": 49,
+   "fail": 5,
+   "needsWork": 44,
+   "examples": [
+    {
+     "slug": "deals",
+     "status": "Needs Work",
+     "evidence": "website/deals.html:173, 178, 183, 188 'Get Annual Offer', 'Pick Monthly Intro' name a promotion, not the action",
+     "fix": "Use AT8, AT10 and AT12, and for the suite 'Pay £89.99 for the Suite'."
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "iOS label 'Safari Web Extension (iOS App Store Review)' is a status, not an action, and links to /pricing",
+     "fix": "AT10."
+    },
+    {
+     "slug": "en-au",
+     "status": "Needs Work",
+     "evidence": "website/en-au/index.html:141 'Compare Plans' goes to /pricing, which server-renders £ prices (curl with cf-ipcountry returned £29.99)",
+     "fix": "Change it to 'See AUD plans', linking to the in-page price grid (#prices)."
+    },
+    {
+     "slug": "en-ca",
+     "status": "Needs Work",
+     "evidence": "website/en-ca/index.html:141 'Compare Plans' goes to /pricing, which server-renders £ prices (curl with cf-ipcountry returned £29.99)",
+     "fix": "Change it to 'See CAD plans', linking to the in-page price grid (#prices)."
+    },
+    {
+     "slug": "en-ie",
+     "status": "Needs Work",
+     "evidence": "website/en-ie/index.html:141 'Compare Plans' goes to /pricing, which server-renders £ prices (curl with cf-ipcountry returned £29.99)",
+     "fix": "Change it to 'See EUR plans', linking to the in-page price grid (#prices)."
+    },
+    {
+     "slug": "en-nz",
+     "status": "Needs Work",
+     "evidence": "website/en-nz/index.html:141 'Compare Plans' goes to /pricing, which server-renders £ prices (curl with cf-ipcountry returned £29.99)",
+     "fix": "Change it to 'See NZD plans', linking to the in-page price grid (#prices)."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-firefox.html:156 'Start 7-Day Free Trial' -> /download, a generic chooser",
+     "fix": "'Add to Firefox (free 7-day trial)' -> /download?install=1&store=firefox (store param handled at server.js:8548)."
+    },
+    {
+     "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-automatically-reject-cookie-banners-uk.html:230 the install link text is the raw path \"/download\" (82x20px, render tapSamples).",
+     "fix": "Link text: \"Add Sweepr DeepBlock to your browser\", pointing to /download?install=1, styled as .btn.btn-go inside the step."
+    },
+    {
+     "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html:229 the install link text is the raw path \"/download\" (82x20px, render tapSamples).",
+     "fix": "Link text: \"Add Sweepr DeepBlock to your browser\", pointing to /download?install=1, styled as .btn.btn-go inside the step."
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-block-sponsored-ads-on-google-search-2026.html:229 the install link text is the raw path \"/download\" (82x20px, render tapSamples).",
+     "fix": "Link text: \"Add Sweepr DeepBlock to your browser\", pointing to /download?install=1, styled as .btn.btn-go inside the step."
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html:228 the install link text is the raw path \"/download\" (82x20px, render tapSamples).",
+     "fix": "Link text: \"Add Sweepr DeepBlock to your browser\", pointing to /download?install=1, styled as .btn.btn-go inside the step."
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html:229 the install link text is the raw path \"/download\" (82x20px, render tapSamples).",
+     "fix": "Link text: \"Add Sweepr DeepBlock to your browser\", pointing to /download?install=1, styled as .btn.btn-go inside the step."
+    }
+   ]
+  },
+  "Write Conversationally": {
+   "pagesAffected": 29,
+   "fail": 5,
+   "needsWork": 24,
+   "examples": [
+    {
+     "slug": "ext__welcome",
+     "status": "Needs Work",
+     "evidence": "'we'll reply' (welcome.js:890) vs 'directly to me' (welcome.html:914)",
+     "fix": "Use 'I'."
+    },
+    {
+     "slug": "faq__how-229-url-tracker-stripping-works",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-229-url-tracker-stripping-works.html:136 '229-Parameter URL Tracker Stripping' is jargon in a question",
+     "fix": "AT1 draft."
+    },
+    {
+     "slug": "faq__how-auto-reject-cookie-popups-works",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:142 'your mouse wheel stops scrolling'",
+     "fix": "'the page will not scroll'."
+    },
+    {
+     "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/lyrics-and-chords-tabs-block-video-ads.html:169, website/solutions/lyrics-and-chords-tabs-block-video-ads.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    },
+    {
+     "slug": "solutions__manga-comic-readers-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/manga-comic-readers-block-video-ads.html:169, website/solutions/manga-comic-readers-block-video-ads.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    },
+    {
+     "slug": "solutions__mangadex-web-reader-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/mangadex-web-reader-block-video-ads.html:169, website/solutions/mangadex-web-reader-block-video-ads.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    },
+    {
+     "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/nexus-mods-community-stop-malvertising-popunders.html:169, website/solutions/nexus-mods-community-stop-malvertising-popunders.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    },
+    {
+     "slug": "solutions__online-chess-gaming-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/online-chess-gaming-block-video-ads.html:169, website/solutions/online-chess-gaming-block-video-ads.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    },
+    {
+     "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/quora-digest-answers-stop-malvertising-popunders.html:169, website/solutions/quora-digest-answers-stop-malvertising-popunders.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    },
+    {
+     "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/roblox-web-community-filter-ai-slop-and-scams.html:169, website/solutions/roblox-web-community-filter-ai-slop-and-scams.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    },
+    {
+     "slug": "solutions__rumble-video-streams-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/rumble-video-streams-block-video-ads.html:169, website/solutions/rumble-video-streams-block-video-ads.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    },
+    {
+     "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Hero lead and answer box are third-person spec sentences (website/solutions/smart-tv-web-browsers-block-video-ads.html:169, website/solutions/smart-tv-web-browsers-block-video-ads.html:175).",
+     "fix": "Use 'you' and short sentences, as in the aiTells drafts."
+    }
+   ]
+  },
+  "Practice Progressive Disclosure": {
+   "pagesAffected": 57,
+   "fail": 41,
+   "needsWork": 16,
+   "examples": [
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Needs Work",
+     "evidence": "website/faq/14-day-refund-policy.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-firefox.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-youtube",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-youtube.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__how-229-url-tracker-stripping-works",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-229-url-tracker-stripping-works.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__how-auto-reject-cookie-popups-works",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__how-many-devices-one-license",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-many-devices-one-license.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__how-to-cancel-sweepr-deepblock",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__is-safari-supported-yet",
+     "status": "Needs Work",
+     "evidence": "website/faq/is-safari-supported-yet.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__is-sweepr-deepblock-free",
+     "status": "Needs Work",
+     "evidence": "website/faq/is-sweepr-deepblock-free.html:157-163: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+     "status": "Needs Work",
+     "evidence": "website/faq/sweepr-deepblock-vs-ublock-origin-lite.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    },
+    {
+     "slug": "faq__what-is-total-tab-and-ram-tamer",
+     "status": "Needs Work",
+     "evidence": "website/faq/what-is-total-tab-and-ram-tamer.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+     "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+    }
+   ]
+  }
+ },
+ "laws": {
+  "Information Scent": {
+   "pagesAffected": 127,
+   "fail": 66,
+   "needsWork": 61,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Needs Work",
+     "evidence": "Footer link 'Product Facts & AI Info' (ai-info.html:201, on 129 pages) and breadcrumb (162) say 'AI Info', which tells a human reader nothing",
+     "fix": "Rename the footer link and breadcrumb to 'Facts and prices'."
+    },
+    {
+     "slug": "benchmarks",
+     "status": "Fail",
+     "evidence": "Page title/H1 'Benchmarks' (website/benchmarks.html:7) but no measured benchmark exists on the page or in /api/benchmarks.csv",
+     "fix": "Add measured results or rename section to \"Rule inventory\" (tribunal for H1)."
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "'Android setup guide' links to /setup/kiwi-browser-android while the answer says use Firefox (370)",
+     "fix": "Link /setup/mozilla-firefox-desktop-android."
+    },
+    {
+     "slug": "en-au",
+     "status": "Needs Work",
+     "evidence": "website/en-au/index.html:92-94: the language switcher shows the 🇬🇧 EN flag on a Australia page",
+     "fix": "Show the current locale (e.g. 'EN-AU'), or hide the flag."
+    },
+    {
+     "slug": "en-ca",
+     "status": "Needs Work",
+     "evidence": "website/en-ca/index.html:92-94: the language switcher shows the 🇬🇧 EN flag on a Canada page",
+     "fix": "Show the current locale (e.g. 'EN-CA'), or hide the flag."
+    },
+    {
+     "slug": "en-ie",
+     "status": "Needs Work",
+     "evidence": "website/en-ie/index.html:92-94: the language switcher shows the 🇬🇧 EN flag on a Ireland page",
+     "fix": "Show the current locale (e.g. 'EN-IE'), or hide the flag."
+    },
+    {
+     "slug": "en-nz",
+     "status": "Needs Work",
+     "evidence": "website/en-nz/index.html:92-94: the language switcher shows the 🇬🇧 EN flag on a New Zealand page",
+     "fix": "Show the current locale (e.g. 'EN-NZ'), or hide the flag."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Needs Work",
+     "evidence": "Footer 'Settings & Tabs' (popup.html:1036) opens 'Engines' / 'Lists & Tabs'",
+     "fix": "Label 'Settings' and tabs 'Features' / 'Site lists'."
+    },
+    {
+     "slug": "faq",
+     "status": "Needs Work",
+     "evidence": "Cards are whole-block <a> links with only a hover border (hover:border-emerald-400); no arrow or underline, so touch users get no cue (screenshot faq.mobile.fold.jpg)",
+     "fix": ".faq-card h2::after { content: ' \\2192'; color:#047857; } or a visible 'Read answer' text link."
+    },
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Needs Work",
+     "evidence": "website/faq/14-day-refund-policy.html:141 h2 'Full Answer and Verified Details' is identical on all 12 answer pages and nothing on the page is shown being verified",
+     "fix": "Use an h2 that names what the section answers (drafts in aiTells)."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:141 h2 'Full Answer and Verified Details' is identical on all 12 answer pages and nothing on the page is shown being verified",
+     "fix": "Use an h2 that names what the section answers (drafts in aiTells)."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-firefox.html:141 h2 'Full Answer and Verified Details' is identical on all 12 answer pages and nothing on the page is shown being verified",
+     "fix": "Use an h2 that names what the section answers (drafts in aiTells)."
+    }
+   ]
+  },
+  "Cognitive Bias": {
+   "pagesAffected": 89,
+   "fail": 82,
+   "needsWork": 7,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Fail",
+     "evidence": "website/ai-info.html:165 'Verified' badge with no named verifier and 177 'Zero ... pixels' framing that hides GA4",
+     "fix": "Drop 'Verified'. Disclose GA4 (AT11). Authority framing that has nothing behind it reads as manipulation once someone checks."
+    },
+    {
+     "slug": "benchmarks",
+     "status": "Fail",
+     "evidence": "website/benchmarks.html:229 presents a self-designed test as an engineering metric; website/benchmarks.html:295 is unsourced",
+     "fix": "Remove 8/8 row; source rival cells with dates."
+    },
+    {
+     "slug": "deals",
+     "status": "Fail",
+     "evidence": "'Save 50%' (171) and 'Save 45%' (186) have no visible base. The suite anchor £164.97 relies on VPN and Cleaner prices that appear nowhere on the page. The meta (15) says '4 apps', the card (187) lists 3, and pricing.html:301 says 'all 4 apps'.",
+     "fix": "Show the base next to each %: '£59.88 if paid monthly' and the 3 standalone prices. Settle on 3 products sitewide."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Fail",
+     "evidence": "'threats spotted' totals include adsSpotted (ads not blocked) (popup.js:611-616); 'Save 25%' for 6-month (popup.js:669) is wrong: £19.99 vs £29.94 is 33%; 'Save 45%' Suite claim has no basis on the site",
+     "fix": "Say 'ads and cookie banners'; compute savings from PRICING_BY_CURRENCY or state the per-month price instead (AT6)."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "status": "Fail",
+     "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:147 'Zero ... ad pixels on site' frames the site as tracker-free while nav.js:51 comments that GA4 is proxied to work 'even in Brave ... strict tracker-blocking browsers' and nav.js:496 fires 'retargeting_audience_hit'",
+     "fix": "Disclose GA4 by name (AT3) and stop routing analytics around the visitor's blocker, or honour Global Privacy Control before loading /metrics/js."
+    },
+    {
+     "slug": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+     "status": "Fail",
+     "evidence": "website/faq/sweepr-deepblock-vs-ublock-origin-lite.html:148 frames a 5-device cap as a feature against an unlimited free tool",
+     "fix": "Delete the bullet (AT4)."
+    },
+    {
+     "slug": "glossary",
+     "status": "Fail",
+     "evidence": "Fingerprinting entries (website/glossary/index.html:231, 296, 309) frame script blocking as protection against fingerprinting; no spoofing code exists (0 matches for toDataURL/getImageData/OfflineAudioContext/WEBGL_debug_renderer_info in extension/content/*.js).",
+     "fix": "AT4, AT7 and the same for WebGL."
+    },
+    {
+     "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-block-tab-freeze-crypto-miner-scripts.html:176 \"stops them before a single hash runs\" framed against a list led by coinhive.com (website/guides/how-to-block-tab-freeze-crypto-miner-scripts.html:194).",
+     "fix": "AT1 + AT4 rewrites."
+    },
+    {
+     "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html:222 \"communities repeatedly confirm the #1 cause\" with no link; website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html:220,244 \"330,000 rule cap\" with no source.",
+     "fix": "Link the Chrome declarativeNetRequest docs for the rule limit and 2 named Reddit threads, or cut the claims."
+    },
+    {
+     "slug": "guides__how-to-stop-facebook-meta-pixel-tracking",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-stop-facebook-meta-pixel-tracking.html:241 \"stops it completely\" while the site itself loads GA4 via /metrics first-party proxy (website/guides/how-to-stop-facebook-meta-pixel-tracking.html:37-67), designed to work even in tracker-blocking browsers (nav.js:50-60).",
+     "fix": "Drop \"completely\". Separately, disclose the site's own analytics on this page: \"This site uses Google Analytics through its own domain. Details in the privacy policy.\""
+    },
+    {
+     "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+     "status": "Fail",
+     "evidence": "Undisclosed self-exemption on a privacy feature reads as self-serving if found.",
+     "fix": "Disclose (AT2) or remove the exemption in the next release and say so."
+    },
+    {
+     "slug": "home",
+     "status": "Fail",
+     "evidence": "index.html:216 'offer is still reserved' implies scarcity; the annual price is always £29.99 and banner also shows after any /order visit (index.html:59)",
+     "fix": "Replace with neutral resume copy (AT9) and drop the 'deepblock_visited_order' trigger."
+    }
+   ]
+  },
+  "Mental Model": {
+   "pagesAffected": 50,
+   "fail": 16,
+   "needsWork": 34,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Needs Work",
+     "evidence": "A fact sheet is expected to be complete. DeepStealth anti-adblock and the element zapper, both shipped in v1.4.1, are missing from website/ai-info.html:172-178.",
+     "fix": "Add a 'Features' <dt> listing the 6 implemented features, one clause each: ad and video-ad blocking; cookie-banner auto-reject (160 CMPs + 5 generic matchers, 9 locales); tracker param stripping (229 params); anti-adblock (DeepStealth); element zapper; Tab & RAM Tamer (sleeps idle tabs after 10 min)"
+    },
+    {
+     "slug": "app__android-companion",
+     "status": "Fail",
+     "evidence": "Users installing an ad-blocker app expect it to block ads; the app filters nothing (index.html:398)",
+     "fix": "Lead with AT2 and a single Firefox button."
+    },
+    {
+     "slug": "benchmarks",
+     "status": "Needs Work",
+     "evidence": "website/benchmarks.html:323",
+     "fix": "\"Inspect our unpacked extension ZIP\" links to /download; give a direct ZIP link or say where on /download it is."
+    },
+    {
+     "slug": "de",
+     "status": "Fail",
+     "evidence": "The language switcher (on 130 pages, e.g. ai-info.html:132-134) always lands on this hub, not on a translation of the current page",
+     "fix": "Label the switcher entries 'Deutsch (Übersicht)' etc., or hide the switcher on pages that have no translation."
+    },
+    {
+     "slug": "deals",
+     "status": "Fail",
+     "evidence": "A /deals URL plus 'Official Offers' and a date badge (165) tells visitors the price is temporary. render/deals.json desktop aboveFoldCtas include 'Get Annual Offer →'.",
+     "fix": "Reframe it as a 'no coupons, real prices' page (AT4, AT5). Keep the slug for search intent."
+    },
+    {
+     "slug": "download",
+     "status": "Fail",
+     "evidence": "macOS Safari users get a .command script download (506) labelled as a Safari extension (623)",
+     "fix": "For Safari UA, show store links for Chrome/Edge/Brave/Firefox and an 'Email me when Safari is live' option. Never auto-offer .command."
+    },
+    {
+     "slug": "es",
+     "status": "Fail",
+     "evidence": "The language switcher (on 130 pages, e.g. ai-info.html:132-134) always lands on this hub, not on a translation of the current page",
+     "fix": "Label the switcher entries 'Deutsch (Übersicht)' etc., or hide the switcher on pages that have no translation."
+    },
+    {
+     "slug": "faq__how-many-devices-one-license",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-many-devices-one-license.html:137 'device' vs per-browser device_id (extension/background.js getOrCreateDeviceId)",
+     "fix": "Define a slot as one browser install."
+    },
+    {
+     "slug": "faq__is-safari-supported-yet",
+     "status": "Needs Work",
+     "evidence": "website/ios-app.html:411 'Desktop Extension (Chrome / Edge / Firefox / Safari / Brave) Available Now'",
+     "fix": "ios-app.html:411 remove 'Safari' from the Available Now row."
+    },
+    {
+     "slug": "faq__what-is-total-tab-and-ram-tamer",
+     "status": "Needs Work",
+     "evidence": "extension/manifest.json:63-65 Mac shortcut is MacCtrl+Shift+Z; page says only Alt+Shift+Z",
+     "fix": "Give both shortcuts."
+    },
+    {
+     "slug": "fr",
+     "status": "Fail",
+     "evidence": "The language switcher (on 130 pages, e.g. ai-info.html:132-134) always lands on this hub, not on a translation of the current page",
+     "fix": "Label the switcher entries 'Deutsch (Übersicht)' etc., or hide the switcher on pages that have no translation."
+    },
+    {
+     "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-automatically-reject-cookie-banners-uk.html:221 promises Safari on iOS; a reader on an iPhone will look for it in the App Store and fail.",
+     "fix": "Use the AT3 rewrite and link /download for the live browser list."
+    }
+   ]
+  },
+  "Fogg Behavior Model": {
+   "pagesAffected": 74,
+   "fail": 22,
+   "needsWork": 52,
+   "examples": [
+    {
+     "slug": "ai-info",
+     "status": "Needs Work",
+     "evidence": "render/ai-info.json mobile aboveFoldCtas = ['🇬🇧 EN','Login'] and there is no install link anywhere in <main>",
+     "fix": "Add one text link after the <dl>: 'Add Sweepr DeepBlock to your browser' -> /download?install=1."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Needs Work",
+     "evidence": "Suite cross-sell fires for trial users after 150 blocks (popup.js:705 uses isPro, which is true in trial); milestone upsell at 100 for free users",
+     "fix": "Gate A5 to paid users after 30 days; gate A3 to day 5+ of trial or post-trial."
+    },
+    {
+     "slug": "ext__welcome",
+     "status": "Fail",
+     "evidence": "Buy tab active by default in trial and no-trial states (welcome.js:401, 433, 461)",
+     "fix": "Default to the setup checklist; show Buy only after day 5 or when the trial has ended."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-firefox.html:156 prompt does not match the motivated reader's browser",
+     "fix": "Browser-specific prompt as above."
+    },
+    {
+     "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "status": "Fail",
+     "evidence": "CTA website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:258 \"Start 7-Day Free Trial\" after the page says the product cannot do the job (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:207).",
+     "fix": "Tailored CTA (AT4 + cta_p draft) aimed at wiki and portal ads, or a soft link \"See what it does block\"."
+    },
+    {
+     "slug": "pricing",
+     "status": "Needs Work",
+     "evidence": "No refund/cancel/Stripe line inside the plan cards; trust content sits 2 screens lower (473-483)",
+     "fix": "Add one line under each card button: '14-day refund. Cancel in 1 click at /login.'"
+    },
+    {
+     "slug": "setup__arc-browser-windows-mac",
+     "status": "Fail",
+     "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/arc-browser-windows-mac.html:173 and the step list).",
+     "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+    },
+    {
+     "slug": "setup__brave-browser-deepstealth",
+     "status": "Fail",
+     "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/brave-browser-deepstealth.html:173 and the step list).",
+     "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+    },
+    {
+     "slug": "setup__brave-macos-apple-silicon",
+     "status": "Fail",
+     "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/brave-macos-apple-silicon.html:187 and the step list).",
+     "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+    },
+    {
+     "slug": "setup__chromium-linux-ubuntu",
+     "status": "Fail",
+     "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/chromium-linux-ubuntu.html:173 and the step list).",
+     "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+    },
+    {
+     "slug": "setup__floorp-browser-firefox-fork",
+     "status": "Fail",
+     "evidence": "Ability is lowered at the moment of the prompt: the Firefox Add-ons (AMO) dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/floorp-browser-firefox-fork.html:173 and the step list).",
+     "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+    },
+    {
+     "slug": "setup__google-chrome-manifest-v3",
+     "status": "Fail",
+     "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/google-chrome-manifest-v3.html:173 and the step list).",
+     "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+    }
+   ]
+  },
+  "Visibility of System Status": {
+   "pagesAffected": 25,
+   "fail": 6,
+   "needsWork": 19,
+   "examples": [
+    {
+     "slug": "app__android-companion",
+     "status": "Needs Work",
+     "evidence": "proBadge set to 'PRO ACTIVE' from stored key before verification, and up to 12 hours stale (index.html:597-601, SESSION_RECHECK_MS)",
+     "fix": "Show 'Checking...' until verify returns; then Pro or Free."
+    },
+    {
+     "slug": "app__safari-container",
+     "status": "Needs Work",
+     "evidence": "'Checking Safari extension status…' stays forever if the message handler is missing (Main.html:22; Script.js only posts)",
+     "fix": "After 3 seconds show 'Could not check. Open Safari Settings to see if Sweepr DeepBlock is on.'"
+    },
+    {
+     "slug": "download",
+     "status": "Fail",
+     "evidence": "?install=1 runs handleAutoBrowserInstall() on load (786-788), showing '✓ Opening Official Chrome Web Store...' although nothing navigates",
+     "fix": "Show the banner only after a click; title 'Store opened in this tab'."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Needs Work",
+     "evidence": "Engine rows show the word 'PRO' in place of a switch state for locked features (popup.html:1058-1094)",
+     "fix": "Show the switch state (on/off) with a small lock icon and 'Pro' label beside it."
+    },
+    {
+     "slug": "faq__how-to-cancel-sweepr-deepblock",
+     "status": "Needs Work",
+     "evidence": "server.js:6850-6856 swallows any Stripe error (catch {}) then still sets cancelAtPeriodEnd and returns ok:true at server.js:6874, so the portal can show 'Auto-Renewal Cancelled' when Stripe was never updated; the FAQ promises the renewal 'stops in one click'",
+     "fix": "In server.js only return ok:true after Stripe confirms cancel_at_period_end=true; on failure return 502 and show 'Cancel did not go through. Email support@sweeprdeepblock.com and I will do it by hand.' Send a cancel confirmation email either way."
+    },
+    {
+     "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+     "status": "Needs Work",
+     "evidence": "Step 2 (website/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock.html:228) says \"confirm ... stay calm\" with no number to compare.",
+     "fix": "Give a target: \"The YouTube tab should sit under 30% CPU while a 1080p video plays.\" (only after measuring it; see proofOfWork)."
+    },
+    {
+     "slug": "ios-app",
+     "status": "Fail",
+     "evidence": "Badge text 'Ready' means nothing (ios-app.html:352); on network error the catch sets 'PRO ACTIVE' even when the key was never verified ('!verifiedAt ||', ios-app.html:676-679)",
+     "fix": "Change the condition to 'verifiedAt && Date.now()-verifiedAt < OFFLINE_GRACE_MS'; replace 'Ready' with 'Free' or 'Pro'."
+    },
+    {
+     "slug": "login",
+     "status": "Fail",
+     "evidence": "Cancel reports success even if Stripe update failed (server.js:6851-6856 catch {})",
+     "fix": "Return ok:false when the Stripe call fails; show renewal date after success."
+    },
+    {
+     "slug": "order",
+     "status": "Needs Work",
+     "evidence": "Card fields have no inline validation messages; errors appear in a single box that scrolls (2167)",
+     "fix": "Use Stripe Element 'change' events to show per-field errors under each field with aria-live=polite."
+    },
+    {
+     "slug": "releases",
+     "status": "Fail",
+     "evidence": "There is no way to tell how recent the latest release is, or whether the product is maintained",
+     "fix": "Dates (AT3), plus 'Next: Safari, waiting on App Store review' as a status line under the h1."
+    },
+    {
+     "slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+     "status": "Fail",
+     "evidence": "Script at :169-182 sets glueVerifiedText to 'Verified Working as of <today> / <your browser> v<your version>'",
+     "fix": "Remove the script; a status line must reflect a real test, not the reader's clock."
+    },
+    {
+     "slug": "ssr__checkout-success",
+     "status": "Fail",
+     "evidence": "Copy button sets 'Copied ✓' even if clipboard write fails, and copies the fallback sentence (3190)",
+     "fix": "await clipboard promise; hide button when no key."
+    }
+   ]
+  },
+  "Occam's Razor": {
+   "pagesAffected": 20,
+   "fail": 0,
+   "needsWork": 20,
+   "examples": [
+    {
+     "slug": "app__android-companion",
+     "status": "Needs Work",
+     "evidence": "Power orb, drawer menu duplicating bottom nav, theme toggle",
+     "fix": "Delete all three; 2 tabs are enough (Status, Licence)."
+    },
+    {
+     "slug": "ios-app",
+     "status": "Needs Work",
+     "evidence": "Drawer (ios-app.html:360-367) duplicates the bottom nav (:462-479); theme toggle and power orb add nothing",
+     "fix": "Delete drawer, theme toggle and orb."
+    },
+    {
+     "slug": "setup__arc-browser-windows-mac",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/arc-browser-windows-mac.html:260), Next Steps, then an 18-link footer. Mobile doc height 6912px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Arc users."
+    },
+    {
+     "slug": "setup__brave-browser-deepstealth",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/brave-browser-deepstealth.html:259), Next Steps, then an 18-link footer. Mobile doc height 6809px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Brave users."
+    },
+    {
+     "slug": "setup__brave-macos-apple-silicon",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/brave-macos-apple-silicon.html:274), Next Steps, then an 18-link footer. Mobile doc height 6518px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Brave on Mac users."
+    },
+    {
+     "slug": "setup__chromium-linux-ubuntu",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/chromium-linux-ubuntu.html:259), Next Steps, then an 18-link footer. Mobile doc height 6372px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Linux Chromium users."
+    },
+    {
+     "slug": "setup__floorp-browser-firefox-fork",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/floorp-browser-firefox-fork.html:260), Next Steps, then an 18-link footer. Mobile doc height 6252px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Floorp users."
+    },
+    {
+     "slug": "setup__google-chrome-manifest-v3",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/google-chrome-manifest-v3.html:260), Next Steps, then an 18-link footer. Mobile doc height 6744px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Chrome users."
+    },
+    {
+     "slug": "setup__kiwi-browser-android",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/kiwi-browser-android.html:259), Next Steps, then an 18-link footer. Mobile doc height 6465px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Firefox for Android users."
+    },
+    {
+     "slug": "setup__librewolf-hardened-firefox",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/librewolf-hardened-firefox.html:259), Next Steps, then an 18-link footer. Mobile doc height 6537px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for LibreWolf users."
+    },
+    {
+     "slug": "setup__microsoft-edge-windows-11",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/microsoft-edge-windows-11.html:259), Next Steps, then an 18-link footer. Mobile doc height 6435px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Edge users."
+    },
+    {
+     "slug": "setup__mozilla-firefox-desktop-android",
+     "status": "Needs Work",
+     "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/mozilla-firefox-desktop-android.html:259), Next Steps, then an 18-link footer. Mobile doc height 6556px.",
+     "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Firefox users."
+    }
+   ]
+  },
+  "Zeigarnik Effect": {
+   "pagesAffected": 5,
+   "fail": 0,
+   "needsWork": 5,
+   "examples": [
+    {
+     "slug": "app__safari-container",
+     "status": "Needs Work",
+     "evidence": "After the extension is on, nothing tells the user what to do next (no Pro key, no test, no /login link)",
+     "fix": "Add in the enabled state: 'Next: open a news site in Safari. Have a Pro key? Add it from the Sweepr DeepBlock button in Safari's toolbar.'"
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "Install banner pushes 'Upgrade to Pro' (216) before the trial even starts",
+     "fix": "Replace with 'Next: pin the shield icon'."
+    },
+    {
+     "slug": "ext__welcome",
+     "status": "Needs Work",
+     "evidence": "Incomplete setup (no site access) only shows a banner that is easy to miss",
+     "fix": "Keep the checklist item open with 'Not done yet' until access is granted."
+    },
+    {
+     "slug": "setup__arc-browser-windows-mac",
+     "status": "Needs Work",
+     "evidence": "Migration is a 2-browser task, but the page only gives Arc steps; Zen steps are a link in step 4 (website/setup/arc-browser-windows-mac.html:225).",
+     "fix": "Add a 3-item checklist: \"1 Install in Arc, 2 Export Spaces before 15 Dec, 3 Install in Zen with the same key\"."
+    },
+    {
+     "slug": "ssr__checkout-success",
+     "status": "Needs Work",
+     "evidence": "No check that activation reached the extension",
+     "fix": "Activation ack (proof of work)."
+    }
+   ]
+  },
+  "Choice Overload": {
+   "pagesAffected": 50,
+   "fail": 9,
+   "needsWork": 41,
+   "examples": [
+    {
+     "slug": "de",
+     "status": "Fail",
+     "evidence": "website/de/index.html:159-162: 4 hero CTAs (install, annual, suite, Test Lab); render/de.json mobile aboveFoldCtas lists 7",
+     "fix": "Keep 2: the trial install (primary) and 'Preise ansehen / Voir les tarifs / Ver precios' scrolling to the price section. Remove the suite and Test Lab buttons from the hero."
+    },
+    {
+     "slug": "deals",
+     "status": "Needs Work",
+     "evidence": "4 cards at equal weight except the annual border (170 border-2)",
+     "fix": "Order the cards: trial first (no-risk), then annual (highlighted), then 6 months, then monthly. Put the suite under a divider ('If you also want a VPN')."
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "5 direct installer chips (196-200) right under the primary button",
+     "fix": "Collapse into <details><summary>Other ways to install</summary>."
+    },
+    {
+     "slug": "es",
+     "status": "Fail",
+     "evidence": "website/es/index.html:159-162: 4 hero CTAs (install, annual, suite, Test Lab); render/es.json mobile aboveFoldCtas lists 7",
+     "fix": "Keep 2: the trial install (primary) and 'Preise ansehen / Voir les tarifs / Ver precios' scrolling to the price section. Remove the suite and Test Lab buttons from the hero."
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Fail",
+     "evidence": "Four promo slots (A3 popup.html:985, A4 :994, A5 :1003, review :1026) can show together under the upgrade CTA",
+     "fix": "Show at most one promo at a time, chosen by priority, and never while the user is on a site they just paused."
+    },
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Needs Work",
+     "evidence": "website/faq/14-day-refund-policy.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+     "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+     "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-firefox.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+     "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-youtube",
+     "status": "Needs Work",
+     "evidence": "website/faq/does-sweepr-deepblock-work-on-youtube.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+     "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+    },
+    {
+     "slug": "faq__how-229-url-tracker-stripping-works",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-229-url-tracker-stripping-works.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+     "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+    },
+    {
+     "slug": "faq__how-auto-reject-cookie-popups-works",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+     "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+    },
+    {
+     "slug": "faq__how-many-devices-one-license",
+     "status": "Needs Work",
+     "evidence": "website/faq/how-many-devices-one-license.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+     "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+    }
+   ]
+  },
+  "Jakob's Law": {
+   "pagesAffected": 12,
+   "fail": 2,
+   "needsWork": 10,
+   "examples": [
+    {
+     "slug": "de",
+     "status": "Needs Work",
+     "evidence": "Numbers in English format inside a de page: '36,019', '20,000' (website/de/index.html:157, 173, 176, 225, 287)",
+     "fix": "Write 36.019 / 20.000 / 12.000 / 4.000 (German thousands separator)."
+    },
+    {
+     "slug": "es",
+     "status": "Needs Work",
+     "evidence": "Numbers in English format inside a es page: '36,019', '20,000' (website/es/index.html:157, 173, 176, 225, 287)",
+     "fix": "Write 36.019 / 20.000 (Spanish thousands separator)."
+    },
+    {
+     "slug": "faq",
+     "status": "Needs Work",
+     "evidence": "FAQ hubs conventionally use grouped question lists or accordions; this uses marketing cards with h2 inside anchors",
+     "fix": "Grouped list of question links (or <details>) per group."
+    },
+    {
+     "slug": "fr",
+     "status": "Needs Work",
+     "evidence": "Numbers in English format inside a fr page: '36,019', '20,000' (website/fr/index.html:157, 173, 176, 225, 287)",
+     "fix": "Write 36 019 / 20 000 (narrow no-break space, &#8239;)."
+    },
+    {
+     "slug": "guides__how-to-stop-malvertising-popunders-and-redirects",
+     "status": "Needs Work",
+     "evidence": "FAQ question at website/guides/how-to-stop-malvertising-popunders-and-redirects.html:241 is identical to the captcha guide (guides/how-to-stop-fake-robot-captcha-verification-popups.html:241).",
+     "fix": "Keep it on one page; use AT5 here."
+    },
+    {
+     "slug": "ios-app",
+     "status": "Needs Work",
+     "evidence": "App-style bottom tab bar and drawer on a website with no site header, footer or route back to sweeprdeepblock.com (ios-app.html:341-479)",
+     "fix": "Use the standard site header and footer from support.html."
+    },
+    {
+     "slug": "login",
+     "status": "Needs Work",
+     "evidence": "No plan switch or upgrade in portal although /api/portal/switch-plan exists (server.js:6880)",
+     "fix": "Add 'Switch to annual (£29.99/yr)' for monthly users."
+    },
+    {
+     "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+     "status": "Fail",
+     "evidence": "website/solutions/1337x-torrent-indexer-block-video-ads.html:72-78 bespoke dark header (no Features/Compare nav, no mobile drawer, no sticky install bar) unlike the other 140 pages",
+     "fix": "Port the page body into the shared light template (nav, #mobileNavDrawer, footer). Copy unchanged until tribunal rules."
+    },
+    {
+     "slug": "ssr__410",
+     "status": "Fail",
+     "evidence": "No header, nav, logo or CSS (server.js:2685)",
+     "fix": "Reuse the 404 template from sendNotFoundPage (server.js:2621-2660) with 410 copy."
+    },
+    {
+     "slug": "ssr__checkout-cancel",
+     "status": "Needs Work",
+     "evidence": "No header or logo, no way home except the order button",
+     "fix": "Add logo linking to /."
+    },
+    {
+     "slug": "ssr__test-lab-results",
+     "status": "Needs Work",
+     "evidence": "server.js:3340-3377: no site nav, no footer, no way home except two buttons",
+     "fix": "Wrap in the standard site shell."
+    },
+    {
+     "slug": "terms",
+     "status": "Needs Work",
+     "evidence": "Users expect standard headings (Changes, Ending your subscription, Contact); only 6 sections exist",
+     "fix": "Add the missing clauses as numbered sections."
+    }
+   ]
+  },
+  "Fitts's Law": {
+   "pagesAffected": 104,
+   "fail": 24,
+   "needsWork": 80,
+   "examples": [
+    {
+     "slug": "de",
+     "status": "Needs Work",
+     "evidence": "render/de.json desktop tapUnder24 inline links 20px tall",
+     "fix": "main p a { display:inline-block; padding-block:10px }"
+    },
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "render/download.json desktop.tapUnder24=17 ('Browser matrix 88x15')",
+     "fix": "min-h-[44px] on inline links or remove them."
+    },
+    {
+     "slug": "en-au",
+     "status": "Needs Work",
+     "evidence": "render/en-au.json tapUnder24=3: 'See v1.4.1 Benchmarks → 173x20', 'Compare vs Total Adblock → 196x20', 'Read 14-Day Refund Policy → 200x20' (website/en-au/index.html:183-185)",
+     "fix": "Turn them into a 48px list: main section:last-of-type a { display:flex; min-height:48px; align-items:center }"
+    },
+    {
+     "slug": "en-ca",
+     "status": "Needs Work",
+     "evidence": "render/en-ca.json tapUnder24=3: 'See v1.4.1 Benchmarks → 173x20', 'Compare vs Total Adblock → 196x20', 'Read 14-Day Refund Policy → 200x20' (website/en-ca/index.html:183-185)",
+     "fix": "Turn them into a 48px list: main section:last-of-type a { display:flex; min-height:48px; align-items:center }"
+    },
+    {
+     "slug": "en-ie",
+     "status": "Needs Work",
+     "evidence": "render/en-ie.json tapUnder24=3: 'See v1.4.1 Benchmarks → 173x20', 'Compare vs Total Adblock → 196x20', 'Read 14-Day Refund Policy → 200x20' (website/en-ie/index.html:183-185)",
+     "fix": "Turn them into a 48px list: main section:last-of-type a { display:flex; min-height:48px; align-items:center }"
+    },
+    {
+     "slug": "en-nz",
+     "status": "Needs Work",
+     "evidence": "render/en-nz.json tapUnder24=3: 'See v1.4.1 Benchmarks → 173x20', 'Compare vs Total Adblock → 196x20', 'Read 14-Day Refund Policy → 200x20' (website/en-nz/index.html:183-185)",
+     "fix": "Turn them into a 48px list: main section:last-of-type a { display:flex; min-height:48px; align-items:center }"
+    },
+    {
+     "slug": "es",
+     "status": "Needs Work",
+     "evidence": "render/es.json desktop tapUnder24 inline links 20px tall",
+     "fix": "main p a { display:inline-block; padding-block:10px }"
+    },
+    {
+     "slug": "ext__popup",
+     "status": "Needs Work",
+     "evidence": "popup.html CSS has 16 rules at 10px, 7 at 11px, 2 at 9px; banner dismiss buttons are '✕' glyphs",
+     "fix": "Minimum 12px text; 32px minimum dismiss targets with aria-label='Dismiss'."
+    },
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Needs Work",
+     "evidence": "render/faq__14-day-refund-policy.json tapSamples ['FAQ 23x48'] at all 3 viewports (breadcrumb link website/faq/14-day-refund-policy.html:130) is under the WCAG 2.2 24px minimum width",
+     "fix": "nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; min-width:24px; min-height:24px; padding:0 4px; }"
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "status": "Needs Work",
+     "evidence": "render/faq__does-sweepr-deepblock-track-browsing-history.json tapSamples ['FAQ 23x48'] at all 3 viewports (breadcrumb link website/faq/does-sweepr-deepblock-track-browsing-history.html:130) is under the WCAG 2.2 24px minimum width",
+     "fix": "nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; min-width:24px; min-height:24px; padding:0 4px; }"
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+     "status": "Needs Work",
+     "evidence": "render/faq__does-sweepr-deepblock-work-on-firefox.json tapSamples ['FAQ 23x48'] at all 3 viewports (breadcrumb link website/faq/does-sweepr-deepblock-work-on-firefox.html:130) is under the WCAG 2.2 24px minimum width",
+     "fix": "nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; min-width:24px; min-height:24px; padding:0 4px; }"
+    },
+    {
+     "slug": "faq__does-sweepr-deepblock-work-on-youtube",
+     "status": "Needs Work",
+     "evidence": "render/faq__does-sweepr-deepblock-work-on-youtube.json tapSamples ['FAQ 23x48'] at all 3 viewports (breadcrumb link website/faq/does-sweepr-deepblock-work-on-youtube.html:130) is under the WCAG 2.2 24px minimum width",
+     "fix": "nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; min-width:24px; min-height:24px; padding:0 4px; }"
+    }
+   ]
+  },
+  "Serial Position Effect": {
+   "pagesAffected": 29,
+   "fail": 6,
+   "needsWork": 23,
+   "examples": [
+    {
+     "slug": "deals",
+     "status": "Needs Work",
+     "evidence": "The trial, which is the lowest-friction start, sits second (175-179)",
+     "fix": "Move the trial card to first position."
+    },
+    {
+     "slug": "faq",
+     "status": "Needs Work",
+     "evidence": "Cancel and refund are cards 4 and 5 (index.html:153-160), mid-grid, where scanning is weakest",
+     "fix": "Put the Billing group first or last."
+    },
+    {
+     "slug": "guides",
+     "status": "Needs Work",
+     "evidence": "The cookie guide, the only UK-specific one and the footer's 2nd guide link, sits 9th in the list (website/guides/index.html:247).",
+     "fix": "Order categories by search demand: YouTube, cookies, slow browser, search/social, scams."
+    },
+    {
+     "slug": "setup",
+     "status": "Needs Work",
+     "evidence": "Next Steps (website/setup/index.html:274) puts the test lab before install.",
+     "fix": "Reorder the Next Steps cards at website/setup/index.html:274 to: 1. Install (href /download?install=1, unchanged), 2. Run the adblock test (/tools/test-lab), 3. See prices (/pricing)."
+    },
+    {
+     "slug": "setup__arc-browser-windows-mac",
+     "status": "Needs Work",
+     "evidence": "Next Steps grid (website/setup/arc-browser-windows-mac.html:294) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+     "fix": "Order: 1. Install on Arc, 2. Run the test lab, 3. See prices."
+    },
+    {
+     "slug": "setup__brave-browser-deepstealth",
+     "status": "Needs Work",
+     "evidence": "Next Steps grid (website/setup/brave-browser-deepstealth.html:283) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+     "fix": "Order: 1. Install on Brave, 2. Run the test lab, 3. See prices."
+    },
+    {
+     "slug": "setup__brave-macos-apple-silicon",
+     "status": "Needs Work",
+     "evidence": "Next Steps grid (website/setup/brave-macos-apple-silicon.html:298) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+     "fix": "Order: 1. Install on Brave on Mac, 2. Run the test lab, 3. See prices."
+    },
+    {
+     "slug": "setup__chromium-linux-ubuntu",
+     "status": "Needs Work",
+     "evidence": "Next Steps grid (website/setup/chromium-linux-ubuntu.html:283) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+     "fix": "Order: 1. Install on Linux Chromium, 2. Run the test lab, 3. See prices."
+    },
+    {
+     "slug": "setup__floorp-browser-firefox-fork",
+     "status": "Needs Work",
+     "evidence": "Next Steps grid (website/setup/floorp-browser-firefox-fork.html:284) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+     "fix": "Order: 1. Install on Floorp, 2. Run the test lab, 3. See prices."
+    },
+    {
+     "slug": "setup__google-chrome-manifest-v3",
+     "status": "Needs Work",
+     "evidence": "Next Steps grid (website/setup/google-chrome-manifest-v3.html:284) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+     "fix": "Order: 1. Install on Chrome, 2. Run the test lab, 3. See prices."
+    },
+    {
+     "slug": "setup__kiwi-browser-android",
+     "status": "Needs Work",
+     "evidence": "Next Steps grid (website/setup/kiwi-browser-android.html:283) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+     "fix": "Order: 1. Install on Firefox for Android, 2. Run the test lab, 3. See prices."
+    },
+    {
+     "slug": "setup__librewolf-hardened-firefox",
+     "status": "Needs Work",
+     "evidence": "Next Steps grid (website/setup/librewolf-hardened-firefox.html:283) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+     "fix": "Order: 1. Install on LibreWolf, 2. Run the test lab, 3. See prices."
+    }
+   ]
+  },
+  "Flow": {
+   "pagesAffected": 8,
+   "fail": 7,
+   "needsWork": 1,
+   "examples": [
+    {
+     "slug": "download",
+     "status": "Fail",
+     "evidence": "iOS: button href '/pricing' (473, 754); no way to send the link to a desktop",
+     "fix": "Replace with 'Email me the desktop link' (consented, single email) or 'Copy link' with toast."
+    },
+    {
+     "slug": "faq__is-safari-supported-yet",
+     "status": "Fail",
+     "evidence": "Mobile sticky website/faq/is-safari-supported-yet.html:200 'Install Now' -> /download?install=1 on a page read by iPhone Safari users; server.js:8524 already redirects iOS config requests to /download?ios=coming-soon",
+     "fix": "For iOS Safari user agents on this page, swap the sticky bar for 'Send this to my computer' or hide it."
+    },
+    {
+     "slug": "home",
+     "status": "Fail",
+     "evidence": "iPhone: hero CTA -> /download?platform=ios (index.html:316) -> primary button href '/pricing' (download.html:473, 754)",
+     "fix": "Give iOS/Android-without-Firefox visitors a 'Send me the desktop link' email or copy-link action instead of a loop."
+    },
+    {
+     "slug": "order",
+     "status": "Fail",
+     "evidence": "Modal interrupts checkout after 90 s idle (1912) or when the cursor leaves the window (1927)",
+     "fix": "Remove both triggers."
+    },
+    {
+     "slug": "setup__kiwi-browser-android",
+     "status": "Fail",
+     "evidence": "Mobile sticky website/setup/kiwi-browser-android.html:333 links /download?install=1. In server.js the Firefox redirect only fires for Firefox UAs; a Kiwi or Chrome Android UA falls through to the generic /download page.",
+     "fix": "On this page point the sticky button to the Firefox Play listing with label \"Get Firefox for Android\" (registry CRM-install-param)."
+    },
+    {
+     "slug": "ssr__410",
+     "status": "Fail",
+     "evidence": "Dead end for 1,645 retired URLs (manifest url field; server.js:2276-2295 and :2439-2452)",
+     "fix": "Prefix-aware links as above."
+    },
+    {
+     "slug": "ssr__checkout-cancel",
+     "status": "Needs Work",
+     "evidence": "Return link '/order' loses ?plan (3083)",
+     "fix": "Link /order?plan=<plan> or rely on stored draft."
+    },
+    {
+     "slug": "welcome",
+     "status": "Fail",
+     "evidence": "No inbound link: background.js:2207 opens chrome-extension welcome.html; grep for '/welcome' links finds only welcome.html itself",
+     "fix": "Either link it from extension/welcome.html ('Open the setup guide') or merge its steps into the extension welcome and 301 /welcome to /download."
+    }
+   ]
+  },
+  "Miller's Law": {
+   "pagesAffected": 2,
+   "fail": 1,
+   "needsWork": 1,
+   "examples": [
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "11 'Quick Links' (234-244)",
+     "fix": "Cut to 3: Test lab, Pricing, Privacy."
+    },
+    {
+     "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+     "status": "Fail",
+     "evidence": "21 'Platform Solution' cards in one grid",
+     "fix": "Max 4-6 related links."
+    }
+   ]
+  },
+  "Selective Attention": {
+   "pagesAffected": 3,
+   "fail": 0,
+   "needsWork": 3,
+   "examples": [
+    {
+     "slug": "download",
+     "status": "Needs Work",
+     "evidence": "pulse-glow animation on the primary button (184)",
+     "fix": "Remove pulse-glow; the button is already the only green block."
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "status": "Needs Work",
+     "evidence": "website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html:204-210 table column \"File / Rule Reference\" takes a third of the width on desktop.",
+     "fix": "Drop the third column; move file refs to a footnote line under the table."
+    },
+    {
+     "slug": "home",
+     "status": "Needs Work",
+     "evidence": "Pulse-style status dots at 237, 279 and 215 with no live state",
+     "fix": "Remove the decorative dots."
+    }
+   ]
+  },
+  "Law of Similarity": {
+   "pagesAffected": 11,
+   "fail": 0,
+   "needsWork": 11,
+   "examples": [
+    {
+     "slug": "en-au",
+     "status": "Needs Work",
+     "evidence": "website/en-au/index.html:150-164: the 3 plan cards look like the clickable cards elsewhere but have no link",
+     "fix": "Add one button per card: /order?plan=annual|six_month|monthly&currency=aud."
+    },
+    {
+     "slug": "en-ca",
+     "status": "Needs Work",
+     "evidence": "website/en-ca/index.html:150-164: the 3 plan cards look like the clickable cards elsewhere but have no link",
+     "fix": "Add one button per card: /order?plan=annual|six_month|monthly&currency=cad."
+    },
+    {
+     "slug": "en-ie",
+     "status": "Needs Work",
+     "evidence": "website/en-ie/index.html:150-164: the 3 plan cards look like the clickable cards elsewhere but have no link",
+     "fix": "Add one button per card: /order?plan=annual|six_month|monthly&currency=eur."
+    },
+    {
+     "slug": "en-nz",
+     "status": "Needs Work",
+     "evidence": "website/en-nz/index.html:150-164: the 3 plan cards look like the clickable cards elsewhere but have no link",
+     "fix": "Add one button per card: /order?plan=annual|six_month|monthly&currency=nzd."
+    },
+    {
+     "slug": "order",
+     "status": "Needs Work",
+     "evidence": "Hand-drawn brand marks: Google letters coloured individually (557), text 'stripe' logo (606), text 'amazon pay' (625)",
+     "fix": "Use the official Google Pay / Apple Pay buttons from the Payment Request API and official logo assets."
+    },
+    {
+     "slug": "pricing",
+     "status": "Needs Work",
+     "evidence": "Top 'Save 33%' ribbon and inline 'Save 33%' pill are identical tags; 'Cancel Anytime' tag looks like a savings tag (264)",
+     "fix": "One tag style for savings only."
+    },
+    {
+     "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "website/solutions/1337x-torrent-indexer-block-video-ads.html:76 'Free Extension' and :155 'Install Browser Extension' both go to /download with different labels and weights",
+     "fix": "One label site-wide: 'Start 7-day free trial'."
+    },
+    {
+     "slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+     "status": "Needs Work",
+     "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:295 'Install Free Extension' where sibling pages use 'Start 7-Day Free Trial' for the same /download target",
+     "fix": "Use 'Start 7-day free trial' on every solutions page."
+    },
+    {
+     "slug": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "website/solutions/geeksforgeeks-dev-portals-block-video-ads.html:288 'Install Free Extension' vs 'Start 7-Day Free Trial' on siblings",
+     "fix": "Use 'Start 7-day free trial'."
+    },
+    {
+     "slug": "tools",
+     "status": "Needs Work",
+     "evidence": "website/tools/index.html:173: 4 cards look identical but 2 are tools and 2 are articles (benchmarks, param guide)",
+     "fix": "Split into \"Tools\" (2 cards) and \"Read more\" (text links)."
+    },
+    {
+     "slug": "vs",
+     "status": "Needs Work",
+     "evidence": "website/vs/index.html:200",
+     "fix": "AdGuard (free extension) sits under \"Paid & Mainstream\"; regroup as \"Paid blockers\", \"Free blockers\", \"Built into a browser or VPN\"."
+    }
+   ]
+  },
+  "Aesthetic-Usability Effect": {
+   "pagesAffected": 45,
+   "fail": 2,
+   "needsWork": 43,
+   "examples": [
+    {
+     "slug": "en-au",
+     "status": "Needs Work",
+     "evidence": "website/en-au/index.html:168 uses the Chrome Web Store promo slide as page content",
+     "fix": "Use a real extension screenshot."
+    },
+    {
+     "slug": "en-ca",
+     "status": "Needs Work",
+     "evidence": "website/en-ca/index.html:168 uses the Chrome Web Store promo slide as page content",
+     "fix": "Use a real extension screenshot."
+    },
+    {
+     "slug": "en-ie",
+     "status": "Needs Work",
+     "evidence": "website/en-ie/index.html:168 uses the Chrome Web Store promo slide as page content",
+     "fix": "Use a real extension screenshot."
+    },
+    {
+     "slug": "en-nz",
+     "status": "Needs Work",
+     "evidence": "website/en-nz/index.html:168 uses the Chrome Web Store promo slide as page content",
+     "fix": "Use a real extension screenshot."
+    },
+    {
+     "slug": "order",
+     "status": "Fail",
+     "evidence": "Fake software box, laptop mock, blur orbs (773-774), 8 contrast fails (render/order.json desktop.contrastFails=8)",
+     "fix": "Delete decoration; fix contrast to 4.5:1."
+    },
+    {
+     "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "8 stacked bordered .glass-card sections each with an uppercase 11px pill (render fontUnder12=5); reads as a template, not a hand-made guide",
+     "fix": "Remove the pills, drop the border on prose sections (keep it only on the table and CTA), and use spacing (mt-12) to separate sections."
+    },
+    {
+     "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+     "status": "Needs Work",
+     "evidence": "8 stacked bordered .glass-card sections each with an uppercase 11px pill (render fontUnder12=5); reads as a template, not a hand-made guide",
+     "fix": "Remove the pills, drop the border on prose sections (keep it only on the table and CTA), and use spacing (mt-12) to separate sections."
+    },
+    {
+     "slug": "solutions__automotive-car-classifieds-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "8 stacked bordered .glass-card sections each with an uppercase 11px pill (render fontUnder12=5); reads as a template, not a hand-made guide",
+     "fix": "Remove the pills, drop the border on prose sections (keep it only on the table and CTA), and use spacing (mt-12) to separate sections."
+    },
+    {
+     "slug": "solutions__bilibili-anime-video-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "8 stacked bordered .glass-card sections each with an uppercase 11px pill (render fontUnder12=5); reads as a template, not a hand-made guide",
+     "fix": "Remove the pills, drop the border on prose sections (keep it only on the table and CTA), and use spacing (mt-12) to separate sections."
+    },
+    {
+     "slug": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+     "status": "Needs Work",
+     "evidence": "8 stacked bordered .glass-card sections each with an uppercase 11px pill (render fontUnder12=5); reads as a template, not a hand-made guide",
+     "fix": "Remove the pills, drop the border on prose sections (keep it only on the table and CTA), and use spacing (mt-12) to separate sections."
+    },
+    {
+     "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+     "status": "Needs Work",
+     "evidence": "8 stacked bordered .glass-card sections each with an uppercase 11px pill (render fontUnder12=5); reads as a template, not a hand-made guide",
+     "fix": "Remove the pills, drop the border on prose sections (keep it only on the table and CTA), and use spacing (mt-12) to separate sections."
+    },
+    {
+     "slug": "solutions__crunchyroll-anime-streams-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "8 stacked bordered .glass-card sections each with an uppercase 11px pill (render fontUnder12=5); reads as a template, not a hand-made guide",
+     "fix": "Remove the pills, drop the border on prose sections (keep it only on the table and CTA), and use spacing (mt-12) to separate sections."
+    }
+   ]
+  },
+  "Goal-Gradient Effect": {
+   "pagesAffected": 2,
+   "fail": 1,
+   "needsWork": 1,
+   "examples": [
+    {
+     "slug": "ext__welcome",
+     "status": "Fail",
+     "evidence": "No checklist or progress; setup steps are absent from the extension welcome",
+     "fix": "Checklist with ticks: site access granted (from checkHostPermissionsAndProtection), icon pinned (chrome.action.getUserSettings().isOnToolbar), first block seen (stats > 0)."
+    },
+    {
+     "slug": "welcome",
+     "status": "Needs Work",
+     "evidence": "Three numbered cards with no completion state (welcome.html:150-161)",
+     "fix": "Make them checkboxes that tick on click and show '2 of 3 done'."
+    }
+   ]
+  },
+  "Tesler's Law": {
+   "pagesAffected": 5,
+   "fail": 1,
+   "needsWork": 4,
+   "examples": [
+    {
+     "slug": "ext__welcome",
+     "status": "Needs Work",
+     "evidence": "Support payload hardcodes os:'browser_extension' and sends no version or plan (welcome.js:847-854)",
+     "fix": "Add browser, os_platform from detectExtensionEnvironment, app_version from the manifest, and plan/trial state from storage."
+    },
+    {
+     "slug": "login",
+     "status": "Needs Work",
+     "evidence": "QR pairing explained with 'app' and 'separate device' (210); 120 s expiry",
+     "fix": "Say 'browser'; extend expiry or auto-refresh."
+    },
+    {
+     "slug": "refund",
+     "status": "Needs Work",
+     "evidence": "Cancel is self-serve but refunds need an email (refund.html:226-232); website/login.html has no refund control",
+     "fix": "Add a 'Request refund' button in the portal for orders under 14 days that opens a pre-filled billing ticket with the order ID."
+    },
+    {
+     "slug": "setup__brave-macos-apple-silicon",
+     "status": "Needs Work",
+     "evidence": "Step 1 website/setup/brave-macos-apple-silicon.html:236 asks the user to check CPU architecture although the page itself says the extension has no binaries.",
+     "fix": "Make it optional or delete it."
+    },
+    {
+     "slug": "support",
+     "status": "Fail",
+     "evidence": "Form fields at support.html:216-254 send only name, email, category, subject, message (:399); server.js:7735 already accepts 'os' but the page never sends it, and the placeholder at :246 asks the user to type browser and device",
+     "fix": "Add hidden fields filled on load: browser + version and OS from navigator.userAgentData (fallback UA parse already in nav.js detectedPlatform), extension installed yes/no (data attribute the extension content script sets), and plan state from the portal session if present. Send them as os, browser, "
+    }
+   ]
+  },
+  "Hick's Law": {
+   "pagesAffected": 43,
+   "fail": 2,
+   "needsWork": 41,
+   "examples": [
+    {
+     "slug": "faq",
+     "status": "Needs Work",
+     "evidence": "12 equal-weight choices in one grid (index.html:140-189)",
+     "fix": "4 labelled groups as above."
+    },
+    {
+     "slug": "guides",
+     "status": "Fail",
+     "evidence": "Hero has 6 equal buttons (website/guides/index.html:178-183): trial, test lab, RAM calculator, benchmarks, vs Total Adblock, pricing; screenshot shows \"Pricing\" wrapping alone to a second row.",
+     "fix": "Keep \"Start 7-Day Free Trial\" (.btn-go) and one text link \"Test your browser first\". Delete the other 4."
+    },
+    {
+     "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-automatically-reject-cookie-banners-uk.html:260, 2 buttons), Related cards (website/guides/how-to-automatically-reject-cookie-banners-uk.html:269, 6 cards) and Next Steps (website/guides/how-to-automatically-reject-cookie-banners-uk",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html:255, 2 buttons), Related cards (website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html:264, 6 cards) and Next Steps (website/guides/how-to-block-reddit-sponsored-p",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-block-sponsored-ads-on-google-search-2026.html:255, 2 buttons), Related cards (website/guides/how-to-block-sponsored-ads-on-google-search-2026.html:264, 6 cards) and Next Steps (website/guides/how-to-block-sponsored-ads-on-google-se",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html:254, 2 buttons), Related cards (website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html:263, 6 cards) and Next Steps (website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html:",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html:255, 2 buttons), Related cards (website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html:264, 6 cards) and Next Steps (website/guides/how-to-block-sponsore",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-block-tab-freeze-crypto-miner-scripts.html:253, 2 buttons), Related cards (website/guides/how-to-block-tab-freeze-crypto-miner-scripts.html:262, 6 cards) and Next Steps (website/guides/how-to-block-tab-freeze-crypto-miner-scripts.ht",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:254, 2 buttons), Related cards (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:263, 6 cards) and Next Steps (website/guides/how-to-block-tw",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html:257, 2 buttons), Related cards (website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html:266, 6 cards) and Next Steps (website/guides/how-to-block-youtube-ads-chrome-manifes",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-bypass-anti-adblock-inspect-element-blockers.html:255, 2 buttons), Related cards (website/guides/how-to-bypass-anti-adblock-inspect-element-blockers.html:264, 6 cards) and Next Steps (website/guides/how-to-bypass-anti-adblock-inspec",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    },
+    {
+     "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+     "status": "Needs Work",
+     "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock.html:253, 2 buttons), Related cards (website/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock.html:262, 6 cards) and Next Steps (website/guides/how-to-fix-high-cpu-usage-from-yo",
+     "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+    }
+   ]
+  },
+  "Peak-End Rule": {
+   "pagesAffected": 32,
+   "fail": 5,
+   "needsWork": 27,
+   "examples": [
+    {
+     "slug": "faq__14-day-refund-policy",
+     "status": "Fail",
+     "evidence": "website/faq/14-day-refund-policy.html:152-162 the page ends on a sales grid; mobile ends on fixed 'Install Now' bar website/faq/14-day-refund-policy.html:199",
+     "fix": "End support pages on the support action (portal link, refund policy, email) and nothing else."
+    },
+    {
+     "slug": "faq__how-to-cancel-sweepr-deepblock",
+     "status": "Fail",
+     "evidence": "website/faq/how-to-cancel-sweepr-deepblock.html:152-162 the page ends on a sales grid; mobile ends on fixed 'Install Now' bar website/faq/how-to-cancel-sweepr-deepblock.html:199",
+     "fix": "End support pages on the support action (portal link, refund policy, email) and nothing else."
+    },
+    {
+     "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+     "status": "Needs Work",
+     "evidence": "Page ends on a generic 36,019-rule pitch (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:255).",
+     "fix": "End with the comparison table recap and the wiki use case."
+    },
+    {
+     "slug": "home",
+     "status": "Needs Work",
+     "evidence": "Page ends on a dark obsidian upsell (482-499) then a 18-link SEO footer",
+     "fix": "End with a plain install CTA block repeating the trial and day-8 terms."
+    },
+    {
+     "slug": "order",
+     "status": "Needs Work",
+     "evidence": "Last thing before paying is a stack of uppercase trust badges",
+     "fix": "End with the amount, renewal date and refund line."
+    },
+    {
+     "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Page ends on the 18-link footer list (website/solutions/lyrics-and-chords-tabs-block-video-ads.html:315) and a sticky bar that says '14-Day Money-Back Guarantee' (website/solutions/lyrics-and-chords-tabs-block-video-ads.html:345), not on a clear next step.",
+     "fix": "End <main> with the rewritten CTA block (price stated) and change the sticky line to 'Free for 7 days. No card needed.'"
+    },
+    {
+     "slug": "solutions__manga-comic-readers-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Page ends on the 18-link footer list (website/solutions/manga-comic-readers-block-video-ads.html:316) and a sticky bar that says '14-Day Money-Back Guarantee' (website/solutions/manga-comic-readers-block-video-ads.html:346), not on a clear next step.",
+     "fix": "End <main> with the rewritten CTA block (price stated) and change the sticky line to 'Free for 7 days. No card needed.'"
+    },
+    {
+     "slug": "solutions__mangadex-web-reader-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Page ends on the 18-link footer list (website/solutions/mangadex-web-reader-block-video-ads.html:315) and a sticky bar that says '14-Day Money-Back Guarantee' (website/solutions/mangadex-web-reader-block-video-ads.html:345), not on a clear next step.",
+     "fix": "End <main> with the rewritten CTA block (price stated) and change the sticky line to 'Free for 7 days. No card needed.'"
+    },
+    {
+     "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+     "status": "Needs Work",
+     "evidence": "Page ends on the 18-link footer list (website/solutions/nexus-mods-community-stop-malvertising-popunders.html:315) and a sticky bar that says '14-Day Money-Back Guarantee' (website/solutions/nexus-mods-community-stop-malvertising-popunders.html:345), not on a clear next step.",
+     "fix": "End <main> with the rewritten CTA block (price stated) and change the sticky line to 'Free for 7 days. No card needed.'"
+    },
+    {
+     "slug": "solutions__online-chess-gaming-block-video-ads",
+     "status": "Needs Work",
+     "evidence": "Page ends on the 18-link footer list (website/solutions/online-chess-gaming-block-video-ads.html:315) and a sticky bar that says '14-Day Money-Back Guarantee' (website/solutions/online-chess-gaming-block-video-ads.html:345), not on a clear next step.",
+     "fix": "End <main> with the rewritten CTA block (price stated) and change the sticky line to 'Free for 7 days. No card needed.'"
+    },
+    {
+     "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+     "status": "Needs Work",
+     "evidence": "Page ends on the 18-link footer list (website/solutions/quora-digest-answers-stop-malvertising-popunders.html:315) and a sticky bar that says '14-Day Money-Back Guarantee' (website/solutions/quora-digest-answers-stop-malvertising-popunders.html:345), not on a clear next step.",
+     "fix": "End <main> with the rewritten CTA block (price stated) and change the sticky line to 'Free for 7 days. No card needed.'"
+    },
+    {
+     "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+     "status": "Needs Work",
+     "evidence": "Page ends on the 18-link footer list (website/solutions/roblox-web-community-filter-ai-slop-and-scams.html:316) and a sticky bar that says '14-Day Money-Back Guarantee' (website/solutions/roblox-web-community-filter-ai-slop-and-scams.html:346), not on a clear next step.",
+     "fix": "End <main> with the rewritten CTA block (price stated) and change the sticky line to 'Free for 7 days. No card needed.'"
+    }
+   ]
+  },
+  "Error Prevention": {
+   "pagesAffected": 19,
+   "fail": 13,
+   "needsWork": 6,
+   "examples": [
+    {
+     "slug": "faq__how-to-cancel-sweepr-deepblock",
+     "status": "Fail",
+     "evidence": "No warning anywhere on website/faq/how-to-cancel-sweepr-deepblock.html that removing the extension leaves the subscription running",
+     "fix": "Add the bullet 'Removing the extension does not stop billing. Cancel in the portal first.' and mirror it on /uninstall."
+    },
+    {
+     "slug": "faq__what-is-total-tab-and-ram-tamer",
+     "status": "Fail",
+     "evidence": "Auto-sleep defaults on in trial (extension/background.js:992 autoRamTamer) with no unsaved-input check (background.js:2549-2570)",
+     "fix": "Before discarding, skip tabs where the content script reports a non-empty, unsent input; until built, change the copy."
+    },
+    {
+     "slug": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+     "status": "Needs Work",
+     "evidence": "No visual of a fake prompt; readers must match text descriptions (website/guides/how-to-stop-fake-robot-captcha-verification-popups.html:176,191).",
+     "fix": "proofOfWork item 1."
+    },
+    {
+     "slug": "login",
+     "status": "Needs Work",
+     "evidence": "Device 'Remove' acts on one tap with no confirm and no undo (412-436)",
+     "fix": "Inline confirm: 'Remove Chrome on Windows? It will stop blocking until re-added.'"
+    },
+    {
+     "slug": "order",
+     "status": "Fail",
+     "evidence": "activateDiscountOffer sets selectedPlan='monthly' (1951) so an annual buyer who clicks 'Apply Intro Offer' is moved to monthly without being told",
+     "fix": "Never change the plan from a modal."
+    },
+    {
+     "slug": "setup__brave-macos-apple-silicon",
+     "status": "Needs Work",
+     "evidence": "Two conflicting Shields settings (website/setup/brave-macos-apple-silicon.html:198 vs website/setup/brave-macos-apple-silicon.html:238).",
+     "fix": "Single setting, as above."
+    },
+    {
+     "slug": "setup__floorp-browser-firefox-fork",
+     "status": "Fail",
+     "evidence": "website/setup/floorp-browser-firefox-fork.html:189 and table row website/setup/floorp-browser-firefox-fork.html:209 say ESR 128 is below the 128.0 minimum.",
+     "fix": "Replace with the aiTells drafts."
+    },
+    {
+     "slug": "setup__waterfox-privacy-browser",
+     "status": "Needs Work",
+     "evidence": "\"Waterfox 6.6+\" (website/setup/waterfox-privacy-browser.html:189) is unsourced; a reader on an earlier ESR 128 based Waterfox may think they cannot install.",
+     "fix": "Use the Firefox base version, not the Waterfox release number."
+    },
+    {
+     "slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+     "status": "Fail",
+     "evidence": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html:222 says one zap hides the box 'across all Fandom wikis'; Element Zapper saves selectors per exact hostname (extension/content/deepblock-content.js:434-438, customMap[currentHost]), and each wiki is its own subdomain (e.g. eldenring.f",
+     "fix": "Use the step 2 draft so readers expect to zap once per wiki."
+    },
+    {
+     "slug": "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+     "status": "Fail",
+     "evidence": "website/solutions/fextralife-game-wikis-stop-malvertising-popunders.html:187 'save a domain-wide selector on fextralife.com' and :212 'remove that container permanently'; Element Zapper saves selectors per exact hostname (extension/content/deepblock-content.js:434-438, customMap[currentHost])",
+     "fix": "Use the drafts that say 'once per wiki'."
+    },
+    {
+     "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+     "status": "Fail",
+     "evidence": "website/solutions/lyrics-and-chords-tabs-block-video-ads.html:223 sends users to 'Never Snooze'. The popup control is labelled 'Keep Site Awake' (extension/popup.js:383); there is no 'Never Snooze' setting or 'Settings > Never Snooze' path in extension/popup.html.",
+     "fix": "Name the real control: 'Open the Sweepr DeepBlock popup on this site and click Keep Site Awake.'"
+    },
+    {
+     "slug": "solutions__online-chess-gaming-block-video-ads",
+     "status": "Fail",
+     "evidence": "website/solutions/online-chess-gaming-block-video-ads.html:222 sends users to 'Never Snooze'. The popup control is labelled 'Keep Site Awake' (extension/popup.js:383); there is no 'Never Snooze' setting or 'Settings > Never Snooze' path in extension/popup.html.",
+     "fix": "Name the real control: 'Open the Sweepr DeepBlock popup on this site and click Keep Site Awake.'"
+    }
+   ]
+  },
+  "Chunking": {
+   "pagesAffected": 4,
+   "fail": 0,
+   "needsWork": 4,
+   "examples": [
+    {
+     "slug": "guides",
+     "status": "Needs Work",
+     "evidence": "Category 4 has 5 unrelated guides (RAM, Vivaldi, miners, fake captcha, pop-unders) (website/guides/index.html:268-293).",
+     "fix": "Split into \"Slow browser\" (RAM, Vivaldi, miners) and \"Scam pages and pop-ups\" (captcha, pop-unders)."
+    },
+    {
+     "slug": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+     "status": "Needs Work",
+     "evidence": "Section h2 \"Three-Step Memory Diagnosis\" (website/guides/how-to-reduce-browser-ram-speed-up-slow-tabs.html:187) lists 4 numbered items (website/guides/how-to-reduce-browser-ram-speed-up-slow-tabs.html:193-196).",
+     "fix": "Rename to \"Four steps\" or merge items 1 and 2."
+    },
+    {
+     "slug": "privacy",
+     "status": "Needs Work",
+     "evidence": "Section 4 lists five unrelated providers in one list (privacy.html:237-243)",
+     "fix": "Turn it into a table: Provider, What it gets, Why, Where."
+    },
+    {
+     "slug": "terms",
+     "status": "Needs Work",
+     "evidence": "Licence grant (terms.html:207) mixes feature list, rule counts and Suite pricing",
+     "fix": "Move features to /pricing; keep the grant to licence scope and device limit."
+    }
+   ]
+  },
+  "Paradox of the Active User": {
+   "pagesAffected": 19,
+   "fail": 17,
+   "needsWork": 2,
+   "examples": [
+    {
+     "slug": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+     "status": "Needs Work",
+     "evidence": "The one action the reader needs (right-click, Hide) is at the end of a 90-word answer (website/guides/how-to-bypass-anti-adblock-inspect-element-blockers.html:182).",
+     "fix": "AT2 rewrite puts it in sentence 3."
+    },
+    {
+     "slug": "setup__arc-browser-windows-mac",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Arc\". The numbered steps start 3.8 mobile screens down (y=3210px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__brave-browser-deepstealth",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Brave\". The numbered steps start 3.9 mobile screens down (y=3254px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__brave-macos-apple-silicon",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Brave on Mac\". The numbered steps start 3.6 mobile screens down (y=3028px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__chromium-linux-ubuntu",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Linux Chromium\". The numbered steps start 3.5 mobile screens down (y=2969px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__floorp-browser-firefox-fork",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Floorp\". The numbered steps start 3.5 mobile screens down (y=2942px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__google-chrome-manifest-v3",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Chrome\". The numbered steps start 3.7 mobile screens down (y=3103px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__kiwi-browser-android",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Firefox for Android\". The numbered steps start 3.6 mobile screens down (y=3011px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__librewolf-hardened-firefox",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on LibreWolf\". The numbered steps start 3.7 mobile screens down (y=3084px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__microsoft-edge-windows-11",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Edge\". The numbered steps start 3.4 mobile screens down (y=2896px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__mozilla-firefox-desktop-android",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Firefox\". The numbered steps start 3.6 mobile screens down (y=3078px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    },
+    {
+     "slug": "setup__opera-gx-gaming-browser",
+     "status": "Fail",
+     "evidence": "Users scan for \"how do I install on Opera GX\". The numbered steps start 3.8 mobile screens down (y=3240px). The first screen is a status card plus a 3-line H1.",
+     "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+    }
+   ]
+  },
+  "Cognitive Load": {
+   "pagesAffected": 42,
+   "fail": 41,
+   "needsWork": 1,
+   "examples": [
+    {
+     "slug": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+     "status": "Needs Work",
+     "evidence": "Table at website/guides/how-to-fix-high-ram-usage-on-vivaldi-browser.html:204-210 mixes Vivaldi controls and product features in one grid.",
+     "fix": "Split into \"Do this in Vivaldi\" (3 bullets) and \"What Sweepr DeepBlock adds\" (2 bullets)."
+    },
+    {
+     "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+     "status": "Fail",
+     "evidence": "Mobile page is 9355px tall with 81 text elements; the answer to 'will it work on MyAnimeList?' is buried in rule IDs at website/solutions/anilist-myanimelist-tracker-block-video-ads.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+     "status": "Fail",
+     "evidence": "Mobile page is 8343px tall with 82 text elements; the answer to 'will it work on free anime sites?' is buried in rule IDs at website/solutions/anime-streaming-portals-stop-malvertising-popunders.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__automotive-car-classifieds-block-video-ads",
+     "status": "Fail",
+     "evidence": "Mobile page is 6994px tall with 80 text elements; the answer to 'will it work on car listing sites?' is buried in rule IDs at website/solutions/automotive-car-classifieds-block-video-ads.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__bilibili-anime-video-block-video-ads",
+     "status": "Fail",
+     "evidence": "Mobile page is 6815px tall with 79 text elements; the answer to 'will it work on Bilibili?' is buried in rule IDs at website/solutions/bilibili-anime-video-block-video-ads.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+     "status": "Fail",
+     "evidence": "Mobile page is 7160px tall with 83 text elements; the answer to 'will it work on Bing?' is buried in rule IDs at website/solutions/bing-copilot-search-reduce-browser-ram-usage.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+     "status": "Fail",
+     "evidence": "Mobile page is 7119px tall with 80 text elements; the answer to 'will it work on CoinMarketCap?' is buried in rule IDs at website/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__crunchyroll-anime-streams-block-video-ads",
+     "status": "Fail",
+     "evidence": "Mobile page is 8534px tall with 88 text elements; the answer to 'will it work on Crunchyroll?' is buried in rule IDs at website/solutions/crunchyroll-anime-streams-block-video-ads.html:182",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+     "status": "Fail",
+     "evidence": "Mobile page is 6734px tall with 79 text elements; the answer to 'will it work on CurseForge?' is buried in rule IDs at website/solutions/curseforge-gaming-mods-stop-malvertising-popunders.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__dailymotion-vimeo-embeds-block-video-ads",
+     "status": "Fail",
+     "evidence": "Mobile page is 6820px tall with 80 text elements; the answer to 'will it work on Dailymotion?' is buried in rule IDs at website/solutions/dailymotion-vimeo-embeds-block-video-ads.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__dex-token-screeners-block-video-ads",
+     "status": "Fail",
+     "evidence": "Mobile page is 6930px tall with 80 text elements; the answer to 'will it work on DEX Screener?' is buried in rule IDs at website/solutions/dex-token-screeners-block-video-ads.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    },
+    {
+     "slug": "solutions__espn-sports-streaming-block-video-ads",
+     "status": "Fail",
+     "evidence": "Mobile page is 6961px tall with 79 text elements; the answer to 'will it work on ESPN.com?' is buried in rule IDs at website/solutions/espn-sports-streaming-block-video-ads.html:175",
+     "fix": "Answer box: 2 sentences max, plain words, then the install button. Technical detail behind <details>."
+    }
+   ]
+  },
+  "Postel's Law": {
+   "pagesAffected": 2,
+   "fail": 1,
+   "needsWork": 1,
+   "examples": [
+    {
+     "slug": "login",
+     "status": "Needs Work",
+     "evidence": "Email input lacks autocomplete=email; OTP lacks autocomplete=one-time-code (162, 178)",
+     "fix": "Add both attributes; accept pasted codes with spaces (already stripped) and auto-submit at 6 digits."
+    },
+    {
+     "slug": "tools__browser-ram-calculator",
+     "status": "Fail",
+     "evidence": "website/tools/browser-ram-calculator.html:178: slider only, 5-120 in steps of 1, 16px tall; no number input; anyone with 150 tabs cannot enter it",
+     "fix": "Add `<input type=\"number\" inputmode=\"numeric\" min=\"1\" max=\"500\">` bound to the slider; clamp and accept pasted values like \"40 tabs\" via parseInt."
+    }
+   ]
+  },
+  "Working Memory": {
+   "pagesAffected": 3,
+   "fail": 0,
+   "needsWork": 3,
+   "examples": [
+    {
+     "slug": "order",
+     "status": "Needs Work",
+     "evidence": "Plan tabs show no price (338-349)",
+     "fix": "Tab labels 'Annual £29.99', 'Monthly £1.99 then £4.99', '6 months £19.99', 'Suite £89.99'."
+    },
+    {
+     "slug": "pricing",
+     "status": "Needs Work",
+     "evidence": "Table 'Get Started' CTA always says 'Choose Annual Plan' (347); selectComparePlan() (548) is never called",
+     "fix": "Either wire plan-card clicks to selectComparePlan or remove the dead function."
+    },
+    {
+     "slug": "solutions",
+     "status": "Needs Work",
+     "evidence": "40 cards with 2-3 line descriptions and no filter; render mobile docHeightPx 11751",
+     "fix": "Add a client-side filter input (by site name) and shorten descriptions to one line."
+    }
+   ]
+  },
+  "Law of Uniform Connectedness": {
+   "pagesAffected": 1,
+   "fail": 0,
+   "needsWork": 1,
+   "examples": [
+    {
+     "slug": "releases",
+     "status": "Needs Work",
+     "evidence": "Version cards are separate glass boxes (170, 179, 189) with no timeline link",
+     "fix": "Use one <ol> with a 2px left border (border-l-2 border-gray-200) and a dot per version. Drop the cards."
+    }
+   ]
+  },
+  "Von Restorff Effect": {
+   "pagesAffected": 2,
+   "fail": 1,
+   "needsWork": 1,
+   "examples": [
+    {
+     "slug": "tools",
+     "status": "Needs Work",
+     "evidence": "The RAM calculator card is highlighted (emerald border) over the Test Lab even though the Test Lab is the primary diagnostic",
+     "fix": "Highlight none until the tools are fixed; then highlight the one with real data."
+    },
+    {
+     "slug": "vs__adguard-extension",
+     "status": "Fail",
+     "evidence": "website/vs/adguard-extension.html:172: the green primary in the hero is the Test Lab, not install",
+     "fix": "Swap: Install is btn-go; Test Lab becomes a text link (and only after the Test Lab is made fair, see tools__test-lab)."
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,432 @@
+{
+ "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+ "url": "/guides/how-to-block-twitch-midroll-commercials-without-black-screen",
+ "file": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html",
+ "grade": "C",
+ "gradeRationale": "The most honest page in the batch: it says the product ships zero Twitch SSAI rules and names the tools that work. But the closing CTA sells a trial to readers just told it will not solve their problem, it omits that static rule #13923 blocks edge.ads.twitch.tv on twitch.tv itself, and the glossary says SSAI is handled cleanly.",
+ "pillarGrades": {
+  "A": "B",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Honest answer, wrong ending: the reader learns the product does not fix Twitch, then gets a generic trial pitch.",
+ "aiTells": [
+  {
+   "id": "twitch-AT1",
+   "location": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:176",
+   "element": "hero intro",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Twitch injects commercials directly into live HLS video playlists (Server-Side Ad Insertion). Here is the honest engineering breakdown of why static MV3 rules cannot strip Twitch SSAI natively—and what actually works.",
+   "draft": "Short answer: Sweepr DeepBlock can't block Twitch's mid-roll ads, and neither can most Chrome ad blockers. Twitch puts the ads inside the live video. Below are the tools that do work and what each costs you.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Short answer: Sweepr DeepBlock can't block Twitch's mid-roll ads, and neither can most Chrome ad blockers. Twitch puts the ads inside the live video. Below are the tools that do work and what each costs you.",
+     "verdict": "rejected",
+     "notes": "C7 front-load / C10: cut 'Short answer:' and 'Below are the tools...'. The first sentence should answer 'how to block Twitch mid-rolls without a black screen', not lead with what DeepBlock can't do. Rewrite: \"To skip Twitch mid-rolls without a purple screen, you need a tool that swaps the stream during ads (VAFT or TTV LOL PRO) or Twitch Turbo. Sweepr DeepBlock can't do it, because Twitch puts the ads inside the live video.\"",
+     "revised": "To skip Twitch mid-rolls without a purple screen, you need Twitch Turbo or a tool that gets around the ads in the stream (VAFT or TTV LOL PRO). Sweepr DeepBlock can't do it, because Twitch puts the ads inside the live video."
+    },
+    {
+     "round": 2,
+     "proposal": "To skip Twitch mid-rolls without a purple screen, you need Twitch Turbo or a tool that gets around the ads in the stream (VAFT or TTV LOL PRO). Sweepr DeepBlock can't do it, because Twitch puts the ads inside the live video.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "To skip Twitch mid-rolls without a purple screen, you need Twitch Turbo or a tool that gets around the ads in the stream (VAFT or TTV LOL PRO). Sweepr DeepBlock can't do it, because Twitch puts the ads inside the live video.",
+   "iterationNote": "R1 caught: cut 'Short answer:' and 'Below are the tools...'; R2 fixed it and was approved.",
+   "status": "final"
+  },
+  {
+   "id": "twitch-AT2",
+   "location": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:182",
+   "element": "answer box",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Live Twitch pre-roll and mid-roll commercials are stitched server-side into the HLS stream via usher.ttvnw.net, not loaded from third-party ad networks like DoubleClick. SWEEPR Deepblock v1.4.1 ships zero Twitch HLS SSAI proxy rules; it blocks third-party display/VAST banners and popunders on embedded wikis, while live Twitch stream mid-rolls require community-maintained scriptlets like ryanbr/TwitchAdSolutions (VAFT) or a proxy like TTV LOL PRO.",
+   "draft": "Twitch adds its ads to the live video itself, so blocking ad servers does nothing. Your options: Twitch Turbo or a channel sub (no ads at all), TTV LOL PRO (keeps quality, can stutter) or the VAFT script (drops to 360p during ads). Sweepr DeepBlock does not fix this.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Twitch adds its ads to the live video itself, so blocking ad servers does nothing. Your options: Twitch Turbo or a channel sub (no ads at all), TTV LOL PRO (keeps quality, can stutter) or the VAFT script (drops to 360p during ads). Sweepr DeepBlock does not fix this.",
+     "verdict": "rejected",
+     "notes": "C6 accuracy: 'a channel sub (no ads at all)' is wrong; a sub removes ads on that channel only. Turbo covers all channels. Rewrite the options as: \"Twitch Turbo (no ads anywhere) or a channel sub (no ads on that channel), TTV LOL PRO (keeps quality, can stutter) or the VAFT script (drops to 360p during ads).\" Keep the first and last sentences.",
+     "revised": "Twitch adds its ads to the live video itself, so blocking ad servers does nothing. Your options: Twitch Turbo (no ads anywhere) or a channel sub (no ads on that channel), TTV LOL PRO (keeps quality, can stutter) or the VAFT script (drops to 360p during ads). Sweepr DeepBlock does not fix this."
+    },
+    {
+     "round": 2,
+     "proposal": "Twitch adds its ads to the live video itself, so blocking ad servers does nothing. Your options: Twitch Turbo (no ads anywhere) or a channel sub (no ads on that channel), TTV LOL PRO (keeps quality, can stutter) or the VAFT script (drops to 360p during ads). Sweepr DeepBlock does not fix this.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "Twitch adds its ads to the live video itself, so blocking ad servers does nothing. Your options: Twitch Turbo (no ads anywhere) or a channel sub (no ads on that channel), TTV LOL PRO (keeps quality, can stutter) or the VAFT script (drops to 360p during ads). Sweepr DeepBlock does not fix this.",
+   "iterationNote": "R1 caught: 'a channel sub (no ads at all)' is wrong; a sub removes ads on that channel only; R2 fixed it and was approved.",
+   "status": "final"
+  },
+  {
+   "id": "twitch-AT3",
+   "location": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:195",
+   "element": "architecture bullet",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "What live Twitch streams require: Dedicated HLS-playlist manipulators—specifically video-swap-new or VAFT from github.com/ryanbr/TwitchAdSolutions (typically loaded via uBlock Origin on Firefox or Violentmonkey userscripts) or TTV LOL PRO proxy routing.",
+   "draft": "What works on live streams: a tool that swaps the video during ads. VAFT (a userscript) or TTV LOL PRO (a proxy).",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What works on live streams: a tool that swaps the video during ads. VAFT (a userscript) or TTV LOL PRO (a proxy).",
+     "verdict": "rejected",
+     "notes": "C6 accuracy: TTV LOL PRO does not 'swap the video'; it proxies the playlist through an ad-free region (table at line ~205). Rewrite: \"What works on live streams: VAFT, a userscript that switches to a backup stream during ads, or TTV LOL PRO, a proxy that fetches the stream from an ad-free region.\"",
+     "revised": "What works on live streams: VAFT, a userscript that switches to a backup stream during ads, or TTV LOL PRO, a proxy that fetches the stream from an ad-free region."
+    },
+    {
+     "round": 2,
+     "proposal": "What works on live streams: VAFT, a userscript that switches to a backup stream during ads, or TTV LOL PRO, a proxy that fetches the stream from an ad-free region.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "What works on live streams: VAFT, a userscript that switches to a backup stream during ads, or TTV LOL PRO, a proxy that fetches the stream from an ad-free region.",
+   "iterationNote": "R1 caught: TTV LOL PRO does not 'swap the video'; it proxies the playlist through an ad-free region (table at line ~205); R2 fixed it and was approved.",
+   "status": "final"
+  },
+  {
+   "id": "twitch-AT4",
+   "location": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:254",
+   "element": "CTA h2 (page tailored)",
+   "type": "Feature-not-outcome",
+   "swapTestFail": true,
+   "before": "Run Clean, Light Manifest V3 Filtering Across 5 Devices",
+   "draft": "Block ads on game wikis and stream portals on up to 5 devices",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Block ads on game wikis and stream portals on up to 5 devices",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: makes the CTA honest by naming what DeepBlock does help with around Twitch (wikis, portals)."
+    }
+   ],
+   "final": "Block ads on game wikis and stream portals on up to 5 devices",
+   "iterationNote": "R1 approved: makes the CTA honest by naming what DeepBlock does help with around Twitch (wikis, portals).",
+   "status": "final"
+  },
+  {
+   "id": "twitch-AT5",
+   "location": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:241",
+   "element": "FAQ question",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Why do generic MV3 adblockers show Twitch purple screens or 360p drops without VAFT/TTV LOL PRO workarounds?",
+   "draft": "Why do I get a purple screen on Twitch?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Why do I get a purple screen on Twitch?",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: the reader's literal symptom as the question."
+    }
+   ],
+   "final": "Why do I get a purple screen on Twitch?",
+   "iterationNote": "R1 approved: the reader's literal symptom as the question.",
+   "status": "final"
+  },
+  {
+   "id": "twitch-AT6",
+   "location": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:255",
+   "element": "closing CTA block paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 static declarativeNetRequest rules (20,000 EasyList ads/trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 tracking-param stripper (229 params)), automatic cookie banner rejection, Element Zapper, and Total Tab & RAM Tamer.",
+   "draft": "Sweepr DeepBlock can't remove Twitch's own mid-rolls. It does block video ads and pop-unders on Fandom, Fextralife and other wikis. Free for 7 days, no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock can't remove Twitch's own mid-rolls. It does block video ads and pop-unders on Fandom, Fextralife and other wikis. Free for 7 days, no card.",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: honest lead plus two named wikis from the page's own steps; passes the Swap Test."
+    }
+   ],
+   "final": "Sweepr DeepBlock can't remove Twitch's own mid-rolls. It does block video ads and pop-unders on Fandom, Fextralife and other wikis. Free for 7 days, no card.",
+   "iterationNote": "R1 approved: honest lead plus two named wikis from the page's own steps; passes the Swap Test.",
+   "status": "final"
+  },
+  {
+   "id": "twitch-AT7",
+   "location": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:237",
+   "element": "FAQ section badge",
+   "type": "Hype adjective",
+   "swapTestFail": true,
+   "before": "Verified Research",
+   "draft": "Delete the badge. The answers under it cite no sources.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete the badge. The answers under it cite no sources.",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved the deletion: the 'Verified Research' label sits over uncited answers, so cutting it removes an unbacked trust claim."
+    }
+   ],
+   "final": "Delete the badge. The answers under it cite no sources.",
+   "iterationNote": "R1 approved the deletion: the 'Verified Research' label sits over uncited answers, so cutting it removes an unbacked trust claim.",
+   "status": "final"
+  },
+  {
+   "id": "twitch-AT8",
+   "location": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:300",
+   "element": "Next Steps card 3 microcopy",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Keep renewals flat with 1-click portal cancellation.",
+   "draft": "Cancel in one click from your account page.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Cancel in one click from your account page.",
+     "verdict": "rejected",
+     "notes": "C2 Swap Test fail and C9: 'Cancel in one click from your account page' works for any subscription product, and this card links to /pricing under 'Compare Plans', so the reader wants the price. Replace with: \"£1.99 for your first month, then £4.99. Cancel in one click.\" (canonical pricing; keeps the cancel reassurance).",
+     "revised": "£1.99 for your first month, then £4.99 a month or £29.99 a year to keep ad blocking on game wikis after day 7. Cancel in one click."
+    },
+    {
+     "round": 2,
+     "proposal": "£1.99 for your first month, then £4.99 a month or £29.99 a year to keep ad blocking on game wikis after day 7. Cancel in one click.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "£1.99 for your first month, then £4.99 a month or £29.99 a year to keep ad blocking on game wikis after day 7. Cancel in one click.",
+   "iterationNote": "R1 caught a generic cancel line that would fit any product; R2 leads with canonical pricing (£1.99, £4.99, £29.99) and names the feature that is locked after day 7.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Disclose rule #13923 (||edge.ads.twitch.tv^ in extension/rules/static_ads_and_trackers.json:13239) and test whether it causes the purple screen; publish the result with a screenshot.",
+  "Screenshot of the popup site toggle paused on twitch.tv (Alt+Shift+S), in step 1."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:182 \"ships zero Twitch HLS SSAI proxy rules\" vs website/glossary/index.html:270 \"cleans residual pre-roll containers without tripping player warnings\" under the SSAI definition.",
+   "fix": "Glossary SSAI entry must say Twitch is not covered (see glossary audit)."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:162-168 #glueStatusCard sits above the breadcrumb and h1 (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:175); the direct answer box is at website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:181. Mobile doc height 7066px; at 390px the first screen is status card + breadcrumb + top of h1 (same markup as screenshots/guides__how-to-block-youtube-ads-chrome-manifest-v3-2026.mobile.fold.jpg).",
+   "fix": "Move the answer box (line 181) to sit directly under the h1, above the intro paragraph. Move #glueStatusCard below the answer box and cut it to one line: \"Checked on v1.4.1, 4 Dec 2026\"."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "computeFkglFromHtml: FKGL 12.55 over 542 words (target <= 8). website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:182 \"stitched server-side into the HLS stream via usher.ttvnw.net\"; website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:195 \"HLS-playlist manipulators\".",
+   "fix": "Lead each section with one plain sentence (what you will see, what to click). Move file names, rule IDs and API names into a collapsed <details><summary>How it works under the hood</summary> block at the end of each section."
+  },
+  {
+   "principle": "Write for Scannability",
+   "status": "Needs Work",
+   "evidence": "render/guides__how-to-block-twitch-midroll-commercials-without-black-screen.json desktop: longLinesOver90ch=12, maxLineCh=91; main has max-w-5xl with text-sm body copy.",
+   "fix": "Cap prose width: main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "countEmDashes: 2 em-dashes in website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html (house style: zero).",
+   "fix": "Replace each em-dash with a full stop or a colon; see the em-dash rewrites in aiTells."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:219, website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:228 tells Mac users to press Alt+Shift+S; extension/manifest.json:62-66 sets the Mac shortcut to MacCtrl+Shift+S (Control, not Option).",
+   "fix": "Write the shortcut as \"Alt+Shift+S (Windows, Linux) or Control+Shift+S (Mac)\" everywhere on the page."
+  },
+  {
+   "principle": "Prioritize Action-Oriented Labels",
+   "status": "Fail",
+   "evidence": "Step list at website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:224 has no install step; it assumes the extension is already there.",
+   "fix": "Add step 1: \"Add Sweepr DeepBlock to your browser\" as a button to /download?install=1, then the existing steps."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Fail",
+   "evidence": "CTA website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:258 \"Start 7-Day Free Trial\" after the page says the product cannot do the job (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:207).",
+   "fix": "Tailored CTA (AT4 + cta_p draft) aimed at wiki and portal ads, or a soft link \"See what it does block\"."
+  },
+  {
+   "law": "Peak-End Rule",
+   "status": "Needs Work",
+   "evidence": "Page ends on a generic 36,019-rule pitch (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:255).",
+   "fix": "End with the comparison table recap and the wiki use case."
+  },
+  {
+   "law": "Hick's Law",
+   "status": "Needs Work",
+   "evidence": "After the FAQ the reader meets the CTA block (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:254, 2 buttons), Related cards (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:263, 6 cards) and Next Steps (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:285, 3 cards): 11 choices in a row, two of them the same trial link.",
+   "fix": "Keep the CTA block and the Related cards. Delete the Next Steps section; it repeats the CTA block."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "12 prose lines exceed 90 characters (max 91ch).",
+   "evidence": "render/guides__how-to-block-twitch-midroll-commercials-without-black-screen.json desktop.longLinesOver90ch / maxLineCh",
+   "fix": "main .glass-card p, main .glass-card li { max-width: 68ch; }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Page is 7066px tall at 390px and the answer box starts below the first screen because the status card is first.",
+   "evidence": "render/guides__how-to-block-twitch-midroll-commercials-without-black-screen.json mobile.docHeightPx; website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:162-168",
+   "fix": "Move #glueStatusCard below the answer box; on mobile hide its second sentence: #glueStatusCard p { display:none } @media (max-width:640px)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels).",
+   "evidence": "render/guides__how-to-block-twitch-midroll-commercials-without-black-screen.json mobile.fontUnder12=5",
+   "fix": "Raise .text-[11px] and .text-[10px] badges to 12px (text-xs) or delete the decorative badges (see deleteList)."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "The steps rely on Video & Page Ad Blocking and Element Zapper (for wiki embeds only), which are Pro entitlements that stop on day 8. The page never says so; Next Steps says only \"Install in 1 click with no credit card needed.\"",
+   "evidence": "extension/background.js:854-862 (buildFullProEntitlementsList: pro_ad_and_video_shield, pro_cookie_autoreject, pro_tracker_param_stripping, pro_element_zapper, pro_tab_and_ram_tamer); website/pricing.html:360 \"After 7 days, pick a Pro plan to keep all filters active.\"; website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:295",
+   "fix": "Add one line under the step list: \"These steps use Pro features. They are free for 7 days with no card. After day 7 you need a plan: £1.99 for the first month, then £4.99 a month, or £29.99 a year. Cancel in one click at /login.\""
+  },
+  {
+   "issue": "Mobile sticky bar sells a \"14-Day Money-Back Guarantee\" next to \"Install Now\" on a page whose CTA is a free no-card trial. Two different offers on one screen.",
+   "evidence": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:336-339",
+   "fix": "Sticky bar copy: title \"Sweepr DeepBlock\", sub-line \"Free for 7 days. No card.\", button \"Start free trial\"."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Wrong-stage CTA: trial pitch for a problem it does not solve risks refunds and churn on day 8.",
+   "evidence": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:258",
+   "fix": "See uxLawIssues Fogg fix."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "TechArticle dateModified is 2026-11-23 but the visible card says \"Last verified 4 Dec 2026\". Search engines and readers see two dates.",
+   "evidence": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:36 (JSON-LD dateModified) vs website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:164",
+   "fix": "Set dateModified to the date in the visible card whenever the card date changes (one build-time constant for both)."
+  },
+  {
+   "issue": "No image inside <main>, so no image result, no ImageObject and nothing to show the step working.",
+   "evidence": "render/guides__how-to-block-twitch-midroll-commercials-without-black-screen.json desktop.images=0",
+   "fix": "Add the screenshots listed in proofOfWork as <img width height alt loading=\"lazy\"> WebP files, one per step."
+  }
+ ],
+ "deleteList": [
+  "\"v1.4.1 Architecture\" pill (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:188): decorative.",
+  "\"Verified Research\" badge (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:237): unbacked label; the answers cite no sources.",
+  "Next Steps section (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:285-304): repeats the CTA block trial and pricing links (registry CL-P1-3, tribunal needed).",
+  "Status card sentence \"Tested against live ad scripts, cookie pop-ups, and tab memory limits...\" (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:167): generic, pushes the h1 down; keep only the date line."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Move #glueStatusCard (website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:162) below the answer box and cut its second sentence.",
+   "why": "It sits above the h1 and pushes the answer below the first mobile screen.",
+   "tribunalId": "TR-31",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Move #glueStatusCard below the answer box (not to the bottom of <main>) on all 18 guides; keep the id; cut its second sentence. Verify with render data: the h1 and answer box appear in the first 390px mobile viewport."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Delete the Next Steps section (nextStepHeading, website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:285).",
+   "why": "Duplicates the CTA block; 11 end-of-page choices (Hick's Law).",
+   "tribunalId": "TR-32",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Merge Next Steps into the CTA block instead of deleting it: at most 3 buttons, other links kept as text with data-sweepr-related. Verify by crawl diff that each guide's internal links to /pricing, /download and /benchmarks stay the same or increase. With links preserved, the edit can ship before the gate."
+  },
+  {
+   "registryId": "SEO-guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+   "proposedChange": "Update TechArticle dateModified to match the visible verified date.",
+   "why": "Schema and visible date disagree.",
+   "tribunalId": "TR-36",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Set each TechArticle dateModified to that page's last substantive content commit (git log), and change the visible 'Last verified' card to the same date. No bulk bump to 4 Dec 2026 on pages whose body did not change. Verify: per page, schema date == card date == git date of last body edit."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Tailor the Twitch CTA",
+   "files": [
+    "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html"
+   ],
+   "pillar": "E",
+   "principle": "Fogg Behavior Model",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Replace CTA h2 and paragraph with AT4 and the tailored paragraph."
+  },
+  {
+   "priority": "P0",
+   "title": "Put the answer first",
+   "files": [
+    "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html"
+   ],
+   "pillar": "B",
+   "principle": "Front-Load Information",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Move the answer box (line 181) directly under the h1; move #glueStatusCard (line 162) below it as a one-line date."
+  },
+  {
+   "priority": "P0",
+   "title": "Say what happens on day 8",
+   "files": [
+    "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Add under the step list: \"These steps use Pro features. They are free for 7 days with no card. After day 7 you need a plan: £1.99 for the first month, then £4.99 a month, or £29.99 a year. Cancel in one click at /login.\""
+  },
+  {
+   "priority": "P0",
+   "title": "Fix the Mac shortcut",
+   "files": [
+    "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html"
+   ],
+   "pillar": "B",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Replace each bare \"Alt+Shift+S\" with \"Alt+Shift+S (Control+Shift+S on Mac)\"."
+  },
+  {
+   "priority": "P1",
+   "title": "Disclose and test rule #13923 on twitch.tv",
+   "files": [
+    "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html",
+    "extension/rules/static_ads_and_trackers.json"
+   ],
+   "pillar": "A",
+   "principle": "Error Prevention",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "proofOfWork item 1."
+  },
+  {
+   "priority": "P2",
+   "title": "Cap prose width at 68ch",
+   "files": [
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Write for Scannability",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "main .glass-card p, main .glass-card li, main header p { max-width: 68ch; }"
+  }
+ ]
+}

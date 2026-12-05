@@ -1,0 +1,411 @@
+{
+ "slug": "en-au",
+ "url": "/en-au",
+ "file": "website/en-au/index.html",
+ "grade": "D",
+ "gradeRationale": "A thin near-duplicate of the other en-* drafts (main-text similarity 1.000 (reference); per `diff`, only the h1, one paragraph at 148 and the price strings differ). It leaks an internal label ('Staged Geo Guide', 134) and has an ungrammatical h2 ('Built for Australia Browsers', 147). '10-minute tab sleep saves laptop battery on long commutes' (148) is an unproven claim. Prices match server.js PRICING_BY_CURRENCY.aud, which is the one thing it gets right.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "It fails a Swap Test against its 3 siblings: swap 'Australia' for 'Canada' and it still reads the same. Either give it local proof that only Australia can have, or fold the 4 drafts into one currency section on /pricing after the gate.",
+ "aiTells": [
+  {
+   "id": "en-au-AT1",
+   "location": "website/en-au/index.html:134",
+   "element": "badge",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Australia (AUD) · Staged Geo Guide · By Benjamin Cook",
+   "draft": "Prices in AUD · By Benjamin Cook, who makes Sweepr DeepBlock",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Prices in AUD · By Benjamin Cook, who makes Sweepr DeepBlock",
+     "verdict": "rejected",
+     "notes": "Crit 10: 'Prices in AUD' repeats the h1, h2 and the price paragraph at line 138; 'who makes Sweepr DeepBlock' makes the badge too long. Use 'Made by Benjamin Cook, UK sole trader'.",
+     "revised": "Made by Benjamin Cook, UK sole trader"
+    },
+    {
+     "round": 2,
+     "proposal": "Made by Benjamin Cook, UK sole trader",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Made by Benjamin Cook, UK sole trader",
+   "iterationNote": "R1 cut a badge that repeated the currency 4 times; R2 is the sole-trader byline.",
+   "status": "final"
+  },
+  {
+   "id": "en-au-AT2",
+   "location": "website/en-au/index.html:136",
+   "element": "h1",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Block YouTube Ads and Cookie Pop-Ups in Australia",
+   "draft": "Sweepr DeepBlock in Australia: prices in AUD",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock in Australia: prices in AUD",
+     "verdict": "rejected",
+     "notes": "Crit 4/10: the draft drops the page's only search intent ('Block YouTube Ads and Cookie Pop-Ups') and says nothing about what the product does, while 'prices in AUD' is repeated four times on the page (badge, lede, line 138, h2). Keep the keyword and make it DeepBlock-specific: 'Sweepr DeepBlock: Block YouTube Ads and Cookie Pop-Ups in Australia'. Keep under 70 chars. Title/h1/meta change: log to registryConflicts for tribunal (held page, not a protected winner; no keyword lock).",
+     "revised": "Sweepr DeepBlock: Block YouTube Ads and Cookie Pop-Ups in Australia"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock: Block YouTube Ads and Cookie Pop-Ups in Australia",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Sweepr DeepBlock: Block YouTube Ads and Cookie Pop-Ups in Australia",
+   "iterationNote": "R1 caught the h1 dropping the page's search intent; R2 keeps the keyword and the brand.",
+   "status": "final"
+  },
+  {
+   "id": "en-au-AT3",
+   "location": "website/en-au/index.html:137",
+   "element": "lede (shared tagline)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.",
+   "draft": "When you pay from Australia, checkout bills you in AUD. The prices below are what you pay.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "When you pay from Australia, checkout bills you in AUD. The prices below are what you pay.",
+     "verdict": "rejected",
+     "notes": "Crit 10: duplicates line 138, which already lists every AUD price and says checkout bills in AUD. The lede should say what it does, with a mechanism: 'It blocks ads with 36,019 built-in rules and clicks Reject All on 160 named cookie tools, then unlocks scrolling.' (keep line 138 as is).",
+     "revised": "Sweepr DeepBlock blocks ads with 36,019 built-in rules and clicks Reject All on 160 named cookie tools, then unlocks scrolling."
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock blocks ads with 36,019 built-in rules and clicks Reject All on 160 named cookie tools, then unlocks scrolling.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Sweepr DeepBlock blocks ads with 36,019 built-in rules and clicks Reject All on 160 named cookie tools, then unlocks scrolling.",
+   "iterationNote": "R1 caught a lede duplicating the price paragraph; R2 states the rule and CMP mechanism.",
+   "status": "final"
+  },
+  {
+   "id": "en-au-AT4",
+   "location": "website/en-au/index.html:147",
+   "element": "h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Built for Australia Browsers and Local Pricing",
+   "draft": "Prices in AUD",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Prices in AUD",
+     "verdict": "approved",
+     "notes": "Pass, provided AT2 drops 'AUD' from the h1: the h2 then labels the price cards plainly."
+    }
+   ],
+   "final": "Prices in AUD",
+   "iterationNote": "R1 approved: replaced the swappable 'Built for Australia Browsers' with a label that says what the section holds.",
+   "status": "final"
+  },
+  {
+   "id": "en-au-AT5",
+   "location": "website/en-au/index.html:148",
+   "element": "local paragraph",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Australian news sites and retail stores stack heavy header ads and tracking tags. 36,019 local rules block ad scripts before pages draw, and 10-minute tab sleep saves laptop battery on long commutes.",
+   "draft": "On [3 named Australian news or shopping sites], Sweepr DeepBlock blocked [n] ad and tracker requests in my Test Lab run. [Fill in from a real run before launch.]",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "On [3 named Australian news or shopping sites], Sweepr DeepBlock blocked [n] ad and tracker requests in my Test Lab run. [Fill in from a real run before launch.]",
+     "verdict": "rejected",
+     "notes": "Crit 10/6: the draft is a placeholder ('[...]'), unshippable, and no local test data exists in the repo. Until a real run exists, cut this paragraph (add to deleteList) and log the named-site Test Lab run as proof-of-work. Do not ship generic 'local sites are heavy' copy.",
+     "revised": "[DELETE] No local test data exists in the repo, so any 'local sites' claim here is unproven. Restore the paragraph only after a Test Lab run on named local sites (logged as proof of work)."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] No local test data exists in the repo, so any 'local sites' claim here is unproven. Restore the paragraph only after a Test Lab run on named local sites (logged as proof of work).",
+     "verdict": "approved",
+     "notes": "Pass. Removal is the honest fix: no local test data exists. Add the paragraph to deleteList and the named-site Test Lab run to proofOfWork."
+    }
+   ],
+   "final": "[DELETE] No local test data exists in the repo, so any 'local sites' claim here is unproven. Restore the paragraph only after a Test Lab run on named local sites (logged as proof of work).",
+   "iterationNote": "R1 rejected placeholder local claims; R2 deletes the paragraph until a real named-site Test Lab run exists.",
+   "status": "final"
+  },
+  {
+   "id": "en-au-AT6",
+   "location": "website/en-au/index.html:161-162",
+   "element": "monthly card",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Monthly Intro Plan / A$2.99 1st month (then A$8.99/mo)",
+   "draft": "Monthly / A$2.99 for month one, then A$8.99 every month until you cancel",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Monthly / A$2.99 for month one, then A$8.99 every month until you cancel",
+     "verdict": "approved",
+     "notes": "Pass. A$2.99 then A$8.99 matches PRICING_BY_CURRENCY; 'Intro Plan' jargon gone."
+    }
+   ],
+   "final": "Monthly / A$2.99 for month one, then A$8.99 every month until you cancel",
+   "iterationNote": "R1 approved: spelled out the A$8.99 that follows the intro month and the 'until you cancel' term.",
+   "status": "final"
+  },
+  {
+   "id": "en-au-AT7",
+   "location": "website/en-au/index.html:175",
+   "element": "image caption",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Extension memory sits at 41,924K while sleeping idle tabs.",
+   "draft": "Chrome Task Manager in my test: the extension used 41,924K.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Chrome Task Manager in my test: the extension used 41,924K.",
+     "verdict": "approved",
+     "notes": "Pass. Sourced, specific, and drops the unproven link between 41,924K and 'sleeping idle tabs'."
+    }
+   ],
+   "final": "Chrome Task Manager in my test: the extension used 41,924K.",
+   "iterationNote": "R1 approved: removed the false causal claim ('while sleeping idle tabs') and said where the number came from.",
+   "status": "final"
+  },
+  {
+   "id": "en-au-AT8",
+   "location": "website/en-au/index.html:180",
+   "element": "h2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Supported Browsers and Sole-Trader Guarantee",
+   "draft": "Where it works, and who you deal with",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Where it works, and who you deal with",
+     "verdict": "rejected",
+     "notes": "Crit 2/3: 'Where it works, and who you deal with' is vague and swappable. Use 'Live on 5 browsers, with a 14-day refund from me' (carries the browser count and the refund window).",
+     "revised": "Live on 5 browsers, with a 14-day refund from me"
+    },
+    {
+     "round": 2,
+     "proposal": "Live on 5 browsers, with a 14-day refund from me",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Live on 5 browsers, with a 14-day refund from me",
+   "iterationNote": "R1 caught a vague, swappable h2; R2 carries the browser count and 14-day refund.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Test Lab results (/tools/test-lab) on 3 named Australia news or shopping sites, with screenshots before and after cookie rejection. That is the only content a sibling page could not copy.",
+  "A screenshot of the Stripe checkout showing the AUD total for the annual plan (A$54.99).",
+  "Replace the store promo graphic (store-assets/slide-1-hero-before-after.png at line 168, also the og:image) with a real screenshot of the extension popup."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "website/en-au/index.html:137 opens with the sitewide tagline; the local reason to be here (prices in AUD) is at 138",
+   "fix": "Use the AT3 draft."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "website/en-au/index.html:148",
+   "fix": "Use the AT5 draft, backed by Test Lab results."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Fail",
+   "evidence": "website/en-au/index.html:137, 151-186 are word-for-word the same in en-au, en-ca, en-ie and en-nz (diff output)",
+   "fix": "Keep only the local paragraph and prices, or merge the 4 pages (see actions)."
+  },
+  {
+   "principle": "Prioritize Action-Oriented Labels",
+   "status": "Needs Work",
+   "evidence": "website/en-au/index.html:141 'Compare Plans' goes to /pricing, which server-renders £ prices (curl with cf-ipcountry returned £29.99)",
+   "fix": "Change it to 'See AUD plans', linking to the in-page price grid (#prices)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Law of Similarity",
+   "status": "Needs Work",
+   "evidence": "website/en-au/index.html:150-164: the 3 plan cards look like the clickable cards elsewhere but have no link",
+   "fix": "Add one button per card: /order?plan=annual|six_month|monthly&currency=aud."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "website/en-au/index.html:92-94: the language switcher shows the 🇬🇧 EN flag on a Australia page",
+   "fix": "Show the current locale (e.g. 'EN-AU'), or hide the flag."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/en-au.json tapUnder24=3: 'See v1.4.1 Benchmarks → 173x20', 'Compare vs Total Adblock → 196x20', 'Read 14-Day Refund Policy → 200x20' (website/en-au/index.html:183-185)",
+   "fix": "Turn them into a 48px list: main section:last-of-type a { display:flex; min-height:48px; align-items:center }"
+  },
+  {
+   "law": "Aesthetic-Usability Effect",
+   "status": "Needs Work",
+   "evidence": "website/en-au/index.html:168 uses the Chrome Web Store promo slide as page content",
+   "fix": "Use a real extension screenshot."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "3 lines over 90ch",
+   "evidence": "render/en-au.json desktop longLinesOver90ch=3",
+   "fix": "main :where(p, li, h1) { max-width:68ch }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Text under 14px in the footer and captions",
+   "evidence": "render/en-au.json mobile fontUnder14=24",
+   "fix": "footer .text-xs { font-size:14px }"
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "The AUD prices only apply if the visitor's IP is in Australia",
+   "evidence": "server.js:263-268 COUNTRY_TO_CURRENCY; a visitor from elsewhere reading this page is charged in their own currency",
+   "fix": "Add &currency=aud to the checkout links (server.js:368 reads it), or add: 'Checkout uses your local currency.'"
+  },
+  {
+   "issue": "The plan cards give no way to buy",
+   "evidence": "website/en-au/index.html:150-164",
+   "fix": "See Law of Similarity fix."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "A Australia searcher lands on a page that only differs from 3 siblings by the country name",
+   "evidence": "diff en-au vs en-* (h1, 148, prices only)",
+   "fix": "Add local proof before the gate lifts, or do not launch it."
+  },
+  {
+   "stage": "Signup/Checkout",
+   "issue": "The hero trial CTA works, but paid intent has no direct route in local currency",
+   "evidence": "website/en-au/index.html:140-142",
+   "fix": "Add the per-card checkout buttons."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "No hreflang annotations, and not part of the de/fr/es cluster",
+   "evidence": "website/en-au/index.html head has no <link rel=alternate hreflang>; de/index.html:20-24 omit en-*",
+   "fix": "Keep noindex until the page passes a Swap Test. If launched, add hreflang en-AU with return tags on / and on the siblings."
+  },
+  {
+   "issue": "og:image is a store promo slide shared by all 4 drafts",
+   "evidence": "website/en-au/index.html og:image /store-assets/slide-1-hero-before-after.png",
+   "fix": "Make /og/en-au.png with the AUD prices on it."
+  },
+  {
+   "issue": "A thin near-duplicate set risks a sitewide quality signal once indexed",
+   "evidence": "4 drafts with 0.74-0.82 text similarity",
+   "fix": "Do not lift noindex on all 4 together. Ship one page with local proof, measure it, then decide."
+  }
+ ],
+ "deleteList": [
+  "website/en-au/index.html:134 'Staged Geo Guide': an internal planning label shown to users.",
+  "website/en-au/index.html:137 sitewide tagline: it repeats ai-info.html:167 and releases.html:167 and says nothing local.",
+  "website/en-au/index.html:168-171 store promo slide card: marketing art, not proof."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-P2",
+   "proposedChange": "Rewrite or merge the staged en-au draft (h1, title, body). A merge would 301 /en-au after the gate.",
+   "why": "The en-AU/CA/IE/NZ drafts were staged under CL-P2.",
+   "tribunalId": "TR-42",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the drafts noindex and out of the sitemap; decide rewrite vs merge at Gate 3. Any rewrite uses only real regional facts (prices from PRICING_BY_CURRENCY; no Suite offer for CAD/AUD/NZD, which have no suiteAnnualAmount). If merged, remove the draft and every hreflang reference to it; a 301 is optional since it was never indexed."
+  },
+  {
+   "registryId": "CL-P0-3",
+   "proposedChange": "Any decision to launch /en-au (lift noindex, add hreflang)",
+   "why": "It is held by the Prune-Before-Launch Gate until ~24 Dec.",
+   "tribunalId": "TR-41",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "No en-au/ca/ie/nz launch at the ~24 Dec 85% gate. Lift noindex and add hreflang only at OPERATOR_CHECKLIST Gate 3 (>= 90% indexation) with tribunal sign-off."
+  },
+  {
+   "registryId": "CRM-checkout-plan-param",
+   "proposedChange": "Add /order?plan=...&currency=aud links on the plan cards",
+   "why": "These are new funnel URLs.",
+   "tribunalId": "TR-44",
+   "verdict": "Reject",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Remove the internal 'Staged Geo Guide' label and fix the h2 grammar",
+   "files": [
+    "website/en-au/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Apply AT1 and AT4."
+  },
+  {
+   "priority": "P1",
+   "title": "Decide: give each draft local proof, or merge all 4 into one currency section",
+   "files": [
+    "website/en-au/index.html",
+    "website/en-ca/index.html",
+    "website/en-ie/index.html",
+    "website/en-nz/index.html",
+    "website/pricing.html"
+   ],
+   "pillar": "A",
+   "principle": "Eliminate Redundancy",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Recommended: build a 'Prices in your currency' table on /pricing (GBP/EUR/USD/CAD/AUD/NZD/CHF/JPY from PRICING_BY_CURRENCY). Keep only drafts with Test Lab results on named local sites."
+  },
+  {
+   "priority": "P1",
+   "title": "Add buy buttons on the plan cards with a pinned currency",
+   "files": [
+    "website/en-au/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Law of Similarity",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Use /order?plan=annual&currency=aud and the same for six_month and monthly."
+  },
+  {
+   "priority": "P2",
+   "title": "Replace the promo slide and og:image with real UI",
+   "files": [
+    "website/en-au/index.html"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Use the popup screenshot and a per-locale og image."
+  }
+ ]
+}
