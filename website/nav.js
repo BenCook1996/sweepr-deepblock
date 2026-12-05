@@ -546,6 +546,12 @@ document.addEventListener('DOMContentLoaded', () => {
       try { fromHref = new URL(href, window.location.origin).searchParams.get('src') || ''; } catch (e) {}
       return cleanSrc(new URLSearchParams(window.location.search || '').get('src')) || cleanSrc(fromHref) || '(none)';
     };
+    const ctaBrowserName = (isBot || isIos) ? '' : isAndroid ? (/firefox\//.test(ua) ? 'Firefox' : '') : isFirefox ? 'Firefox' : /edg\//.test(ua) ? 'Edge' : /opr\//.test(ua) ? 'Opera' : (navigator.brave ? 'Brave' : (/chrome\/|chromium\//.test(ua) ? 'Chrome' : ''));
+    if (ctaBrowserName) {
+      document.querySelectorAll('[data-cta-browser-label]').forEach((el) => {
+        el.textContent = 'Add to ' + ctaBrowserName;
+      });
+    }
 
     if (!isBot && isFirefox && currentPath !== '/download' && currentPath !== '/download.html') {
       const amoUrl = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';

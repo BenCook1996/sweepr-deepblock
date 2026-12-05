@@ -168,31 +168,17 @@
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
     <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Verified Working as of Dec 2026 / Chrome v131</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.0 Live</span>
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
       </div>
       <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
     </div>
-    <script>
-      (function(){
-        try {
-          var d = new Date();
-          var m = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
-          var ua = navigator.userAgent || '';
-          var cm = ua.match(/Edg\/(\d+)/) || ua.match(/Firefox\/(\d+)/) || ua.match(/Chrom(?:e|ium)\/(\d+)/) || ua.match(/Version\/(\d+)/);
-          var bName = ua.indexOf('Firefox/') !== -1 ? 'Firefox' : ua.indexOf('Edg/') !== -1 ? 'Edge' : (ua.indexOf('Safari/') !== -1 && ua.indexOf('Chrom') === -1) ? 'Safari' : 'Chrome';
-          var bVer = cm ? cm[1] : '131';
-          var el = document.getElementById('glueVerifiedText');
-          if (el) el.textContent = 'Verified Working as of ' + m + ' / ' + bName + ' v' + bVer;
-        } catch (e) {}
-      })();
-    </script>
     <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
         <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/solutions" class="text-emerald-700 hover:underline font-medium">Solutions</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Investing &amp; TradingView Charts</span>
       </nav>
       <div class="space-y-3">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.0 • Investing &amp; TradingView Clean Charts Guide</span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.1 • Investing &amp; TradingView Clean Charts Guide</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">How to Clean Up Investing.com &amp; Financial Market Portals From Sponsored Clutter, Sponsored Junk &amp; Malvertising Redirects</h1>
         <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Looking for a reliable way to stop intrusive broker ad takeovers, floating video widgets, and high-frequency ad auction loops on Investing.com and TradingView market portals? SWEEPR Deepblock v1.4.1 neutralizes video and display ad injections with 36,019 static Manifest V3 declarativeNetRequest rules, auto-rejects cookie consent banners across 160 CMP frameworks, and passes 8/8 anti-detection checks.</p>
       </div>
@@ -201,13 +187,13 @@
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Why Legacy Ad Blockers Struggle on Investing.com &amp; Financial Market Portals in 2026</h2>
       <div class="space-y-2"><p class="leading-relaxed">Across <strong>Investing.com and Financial Market Portals</strong>, traders encounter broker ad takeovers, sticky video players, sponsored recommendation boxes, and continuous real-time bidding (RTB) ad refresh loops. Basic static lists often trigger client-side anti-adblock checks, freeze page scrolling after cookie overlays, or leave empty ad frames around live charts.</p>
-      <p class="leading-relaxed"><strong>SWEEPR Deepblock v1.4.0</strong> pairs Chromium and Firefox Manifest V3 <code>declarativeNetRequest</code> rules (<code>#1</code>, <code>#2</code>, <code>#10</code>, <code>#11</code>, <code>#214 coinzilla.com</code>, <code>#223 a-ads.com</code>, <code>#43-#46</code>) with local-first DeepStealth scriptlets and Element Zapper so market charts load cleanly without storing browsing history.</p></div>
+      <p class="leading-relaxed"><strong>SWEEPR Deepblock v1.4.1</strong> pairs Chromium and Firefox Manifest V3 <code>declarativeNetRequest</code> rules (<code>#1</code>, <code>#2</code>, <code>#10</code>, <code>#11</code>, <code>#214 coinzilla.com</code>, <code>#223 a-ads.com</code>, <code>#43-#46</code>) with local-first DeepStealth scriptlets and Element Zapper so market charts load cleanly without storing browsing history.</p></div>
     </div>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">How SWEEPR Deepblock Optimizes Investing.com &amp; TradingView Workflows</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">v1.4.0 Architecture</span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">v1.4.1 Architecture</span>
       </div>
       <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
         <ul class="list-disc pl-5 space-y-1.5">
@@ -225,7 +211,7 @@
         <table class="w-full text-left border-collapse text-sm">
           <caption class="sr-only">2026 Benchmark: Standard Browser vs. SWEEPR Deepblock on Investing Charts</caption>
           <thead class="bg-gray-50 border-b border-gray-200">
-            <tr><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Protection Metric</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Unprotected / Basic Blocker</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">SWEEPR Deepblock v1.4.0</th></tr>
+            <tr><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Protection Metric</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Unprotected / Basic Blocker</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">SWEEPR Deepblock v1.4.1</th></tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
             <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Sponsored Clutter &amp; Malvertising Redirects</td><td class="px-4 py-3.5 text-gray-700">Broker takeovers &amp; sticky video</td><td class="px-4 py-3.5 text-emerald-800 font-semibold">Clean Verified Chart View (36,019 Static DNR Rules)</td></tr>
@@ -243,7 +229,7 @@
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Chrome • Edge • Brave • Opera • Firefox</span>
       </div>
       <ol class="list-decimal pl-5 space-y-3 text-sm text-gray-700 leading-relaxed">
-        <li><strong class="text-gray-900">Install the Extension:</strong> Add <a href="/download" class="text-emerald-700 font-semibold hover:underline">SWEEPR Deepblock v1.4.0</a> to Chrome, Microsoft Edge, Brave, Opera, or Firefox (desktop &amp; Firefox Android; Safari package is currently in App Store review).</li>
+        <li><strong class="text-gray-900">Install the Extension:</strong> Add <a href="/download" class="text-emerald-700 font-semibold hover:underline">SWEEPR Deepblock v1.4.1</a> to Chrome, Microsoft Edge, Brave, Opera, or Firefox (desktop &amp; Firefox Android; Safari package is currently in App Store review).</li>
         <li><strong class="text-gray-900">Enable Protection Modules &amp; Never Snooze:</strong> Turn on Video &amp; Page Ad Blocking, Auto-Decline Cookie Pop-Ups, and Tracker-Free Links. Add primary live chart hosts to <strong>Never Snooze</strong> while letting secondary research tabs sleep after 10 minutes idle.</li>
         <li><strong class="text-gray-900">Reload Investing Charts &amp; Verify:</strong> Open Investing.com or TradingView, hide any first-party promo banner with Element Zapper, and confirm protection in the <a href="/tools/test-lab" class="text-emerald-700 font-semibold hover:underline">8/8 Live Test Lab</a>.</li>
       </ol>
@@ -251,7 +237,7 @@
 
     <section aria-labelledby="verifiedCapturesHeading" class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified v1.4.0 Screenshots on Financial &amp; Chart Tabs</h2>
+        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified Screenshots on Financial &amp; Chart Tabs</h2>
         <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline">Inspect Benchmarks &rarr;</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -272,7 +258,7 @@
         <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <picture>
             <source srcset="/screenshots/chrome-task-manager-ram-real.webp" type="image/webp">
-            <img src="/screenshots/chrome-task-manager-ram-real.png" alt="Chrome Shift+Esc Task Manager showing Sweepr DeepBlock v1.4.0 running at 41,924K" width="1120" height="640" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
+            <img src="/screenshots/chrome-task-manager-ram-real.png" alt="Chrome Shift+Esc Task Manager showing Sweepr DeepBlock running at 41,924K" width="1120" height="640" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
           </picture>
           <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome Task Manager (Shift+Esc) verifying low extension memory while idle symbol tabs hibernate.</figcaption>
         </figure>
@@ -286,9 +272,9 @@
         <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2 md:col-span-2">
           <picture>
             <source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp">
-            <img src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock v1.4.0 extension popup showing live module toggles and protection status" width="840" height="642" loading="lazy" decoding="async" class="w-full max-w-xl mx-auto h-auto rounded-xl border border-gray-200 shadow-sm">
+            <img src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock extension popup showing live module toggles and protection status" width="840" height="642" loading="lazy" decoding="async" class="w-full max-w-xl mx-auto h-auto rounded-xl border border-gray-200 shadow-sm">
           </picture>
-          <figcaption class="text-xs text-gray-600 leading-relaxed text-center">Sweepr DeepBlock v1.4.0 popup controls for DNR shields, cookie auto-rejection, and Never Snooze exclusions.</figcaption>
+          <figcaption class="text-xs text-gray-600 leading-relaxed text-center">Sweepr DeepBlock popup controls for DNR shields, cookie auto-rejection, and Never Snooze exclusions.</figcaption>
         </figure>
       </div>
     </section>
@@ -301,7 +287,7 @@
       <div class="space-y-4">
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock work on Investing.com &amp; Financial Market Portals after Chrome's Manifest V3 update?</h3>
-          <p class="text-sm text-gray-700 leading-relaxed">Yes. SWEEPR Deepblock v1.4.0 is purpose-built for Manifest V3 across Chrome, Edge, Brave, Opera, and Firefox (desktop and Firefox Android), passing all 8/8 anti-detection checks without blocking live chart data WebSockets.</p>
+          <p class="text-sm text-gray-700 leading-relaxed">Yes. SWEEPR Deepblock v1.4.1 is purpose-built for Manifest V3 across Chrome, Edge, Brave, Opera, and Firefox (desktop and Firefox Android), passing all 8/8 anti-detection checks without blocking live chart data WebSockets.</p>
         </div>
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
           <h3 class="text-base font-bold text-gray-900">Will SWEEPR Deepblock automatically reject cookie consent pop-ups on Investing.com &amp; Financial Market Portals?</h3>
@@ -316,7 +302,7 @@
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
       <div class="space-y-2 max-w-2xl">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.0</span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.1</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Run Clean, Light Manifest V3 Filtering Across 5 Devices</h2>
         <p class="text-sm text-gray-600 leading-relaxed">Unlock all 6 Pro protection modules across 5 devices with <strong>SWEEPR Deepblock Pro</strong> (£1.99 1st mo intro, £4.99/mo, or £29.99/yr Annual Plan, or get the £89.99/yr Complete Suite with DeepBlock Pro, Sweepr VPN and Sweepr Cleaner). Backed by our 14-day money-back guarantee.</p>
       </div>

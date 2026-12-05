@@ -70,7 +70,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/tools/test-lab',
     ctaLabel: 'Run Browser Test Lab',
     definition: 'HTML5 Canvas Fingerprinting is a stateless tracking technique that instructs your browser to draw hidden 2D text and shapes on a canvas element and hashes the resulting pixel array via toDataURL() to generate a hardware-correlated identifier.',
-    mechanism: `Slight differences in GPU shaders, graphics drivers, and OS font rasterization produce consistent signatures across sessions even in Incognito mode. SWEEPR Deepblock v${VERSION} blocks known third-party fingerprinting and analytics scripts at the DNR network layer before they execute.`
+    mechanism: `Your graphics card draws text a little differently from other machines, so the result can follow you, even in Incognito. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party tracking scripts, including some that run this check. It does not change what your canvas returns, so a site's own script can still read it.`
   },
   {
     slug: 'dns-over-https-doh',
@@ -130,7 +130,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026',
     ctaLabel: 'YouTube MV3 Ad-Block Guide',
     definition: 'Server-Side Ad Injection (SSAI) stitches video advertisements directly into the primary media stream or player state object so simple domain blocking alone cannot separate the ad from the video.',
-    mechanism: `SWEEPR Deepblock v${VERSION} combines MV3 network rules with a document_start MAIN-world content script that strips ad-slot configurations and cleans residual pre-roll containers without tripping player warnings.`
+    mechanism: `When YouTube sends its ads as a separate list, Sweepr DeepBlock deletes that list before the player starts. When ads are stitched into the video itself, as on Twitch, it can't. The Twitch guide lists what works there.`
   },
   {
     slug: 'acceptable-ads-program',
@@ -154,7 +154,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/vs/ublock-origin-lite',
     ctaLabel: 'Compare MV3 Content Blockers',
     definition: 'AudioContext fingerprinting uses the browser OfflineAudioContext API to generate a silent mathematical oscillator signal and pass it through a DynamicsCompressorNode, hashing the floating-point output.',
-    mechanism: `Because CPU floating-point implementations and OS audio stacks process DSP math slightly differently, the resulting hash can contribute to a device fingerprint. Blocking third-party telemetry scripts in v${VERSION} prevents those scripts from running.`
+    mechanism: `Your device does the maths a little differently from other devices, so the result can help identify you. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party scripts that do this. It does not disguise the result.`
   },
   {
     slug: 'webgl-hardware-fingerprinting',
@@ -166,7 +166,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/benchmarks',
     ctaLabel: `Review v${VERSION} Benchmarks`,
     definition: 'WebGL hardware fingerprinting queries the browser WebGLRenderingContext and the WEBGL_debug_renderer_info extension to extract unmasked GPU vendor strings, graphics card models, and shader precision.',
-    mechanism: `Combined with screen resolution and hardware concurrency, WebGL renderer strings narrow down browser uniqueness. SWEEPR Deepblock v${VERSION} blocks third-party analytics and ad-tech scripts before they query WebGL context attributes.`
+    mechanism: `Your graphics card reports its name, and with your screen size that can help pick out your browser. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party scripts that collect this. It does not hide what your graphics card reports.`
   },
   {
     slug: 'url-tracking-parameters-utm-fbclid-gclid',

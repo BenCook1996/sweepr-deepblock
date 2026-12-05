@@ -1,0 +1,523 @@
+{
+  "_readme": [
+    "P1-17 proof captures. For each page: open captureUrl in a desktop browser with Sweepr DeepBlock v1.4.1 turned off, screenshot; turn it on, reload the same URL the same day, screenshot.",
+    "Save both as WebP, same size: website/img/proof/<slug>-off.webp and website/img/proof/<slug>-on.webp. Blur any personal data first.",
+    "Then replace \"captured\": null with {\"date\":\"YYYY-MM-DD\",\"browser\":\"Chrome\",\"browserVersion\":\"<chrome://version>\",\"url\":\"<exact page URL>\",\"width\":<px>,\"height\":<px>} and fill siteLabel if empty.",
+    "Run: node scripts/insert-proof-captures.mjs --check, then node scripts/insert-proof-captures.mjs. Never fill a record for a capture you did not take."
+  ],
+  "pages": [
+    {
+      "slug": "anilist-myanimelist-tracker-block-video-ads",
+      "file": "website/solutions/anilist-myanimelist-tracker-block-video-ads.html",
+      "siteLabel": "MyAnimeList",
+      "captureUrl": "https://myanimelist.net/anime/season",
+      "whatToShow": "Seasonal chart page: which ad slots load, which are gone.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "anime-streaming-portals-stop-malvertising-popunders",
+      "file": "website/solutions/anime-streaming-portals-stop-malvertising-popunders.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one free anime streaming site. Show an episode page; a pop-under tab opening (off) and closing (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "automotive-car-classifieds-block-video-ads",
+      "file": "website/solutions/automotive-car-classifieds-block-video-ads.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named car listing site and one listing page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "bilibili-anime-video-block-video-ads",
+      "file": "website/solutions/bilibili-anime-video-block-video-ads.html",
+      "siteLabel": "Bilibili",
+      "captureUrl": "",
+      "whatToShow": "One bilibili.tv video page. Pick the video.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "bing-copilot-search-reduce-browser-ram-usage",
+      "file": "website/solutions/bing-copilot-search-reduce-browser-ram-usage.html",
+      "siteLabel": "Bing",
+      "captureUrl": "https://www.bing.com/search?q=wireless+headphones",
+      "whatToShow": "Shopping query results: ad blocks visible (off), gone (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "coinmarketcap-crypto-prices-stop-malvertising-popunders",
+      "file": "website/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders.html",
+      "siteLabel": "CoinMarketCap",
+      "captureUrl": "https://coinmarketcap.com/",
+      "whatToShow": "Home price table with banner slots.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "crunchyroll-anime-streams-block-video-ads",
+      "file": "website/solutions/crunchyroll-anime-streams-block-video-ads.html",
+      "siteLabel": "Crunchyroll",
+      "captureUrl": "",
+      "whatToShow": "One free-tier episode page: ad break (off), episode starts (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "curseforge-gaming-mods-stop-malvertising-popunders",
+      "file": "website/solutions/curseforge-gaming-mods-stop-malvertising-popunders.html",
+      "siteLabel": "CurseForge",
+      "captureUrl": "",
+      "whatToShow": "One mod page (for example a popular Minecraft mod).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "dailymotion-vimeo-embeds-block-video-ads",
+      "file": "website/solutions/dailymotion-vimeo-embeds-block-video-ads.html",
+      "siteLabel": "Dailymotion",
+      "captureUrl": "",
+      "whatToShow": "One Dailymotion video page or a news article with a Dailymotion embed.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "dex-token-screeners-block-video-ads",
+      "file": "website/solutions/dex-token-screeners-block-video-ads.html",
+      "siteLabel": "DEX Screener",
+      "captureUrl": "https://dexscreener.com/",
+      "whatToShow": "Banners visible (off), gone (on). Do not zap Boosted rows.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "espn-sports-streaming-block-video-ads",
+      "file": "website/solutions/espn-sports-streaming-block-video-ads.html",
+      "siteLabel": "ESPN",
+      "captureUrl": "",
+      "whatToShow": "One espn.com highlight clip page: pre-roll (off), clip starts (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "f1-motorsport-news-block-video-ads",
+      "file": "website/solutions/f1-motorsport-news-block-video-ads.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named motorsport news site and one article or live blog.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "fextralife-game-wikis-stop-malvertising-popunders",
+      "file": "website/solutions/fextralife-game-wikis-stop-malvertising-popunders.html",
+      "siteLabel": "Fextralife",
+      "captureUrl": "",
+      "whatToShow": "One Elden Ring wiki page: stream box visible (off), gone (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "github-copilot-dev-portals-block-video-ads",
+      "file": "website/solutions/github-copilot-dev-portals-block-video-ads.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one developer docs site that shows Carbon Ads.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "imdb-movie-database-block-video-ads",
+      "file": "website/solutions/imdb-movie-database-block-video-ads.html",
+      "siteLabel": "IMDb",
+      "captureUrl": "https://www.imdb.com/title/tt0111161/",
+      "whatToShow": "Title page cast and trailer area.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "linkedin-feed-ads-block-video-ads",
+      "file": "website/solutions/linkedin-feed-ads-block-video-ads.html",
+      "siteLabel": "LinkedIn",
+      "captureUrl": "https://www.linkedin.com/feed/",
+      "whatToShow": "Right rail and promoted posts. Blur names, photos and messages before saving.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "lyrics-and-chords-tabs-block-video-ads",
+      "file": "website/solutions/lyrics-and-chords-tabs-block-video-ads.html",
+      "siteLabel": "Ultimate Guitar",
+      "captureUrl": "",
+      "whatToShow": "One tab page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "manga-comic-readers-block-video-ads",
+      "file": "website/solutions/manga-comic-readers-block-video-ads.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one manga reader site and one chapter page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "mangadex-web-reader-block-video-ads",
+      "file": "website/solutions/mangadex-web-reader-block-video-ads.html",
+      "siteLabel": "MangaDex",
+      "captureUrl": "",
+      "whatToShow": "One chapter page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "nexus-mods-community-stop-malvertising-popunders",
+      "file": "website/solutions/nexus-mods-community-stop-malvertising-popunders.html",
+      "siteLabel": "Nexus Mods",
+      "captureUrl": "https://www.nexusmods.com/skyrimspecialedition",
+      "whatToShow": "Game mods home page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "online-chess-gaming-block-video-ads",
+      "file": "website/solutions/online-chess-gaming-block-video-ads.html",
+      "siteLabel": "Chess.com",
+      "captureUrl": "https://www.chess.com/",
+      "whatToShow": "Home or play page with banner slots.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "quora-digest-answers-stop-malvertising-popunders",
+      "file": "website/solutions/quora-digest-answers-stop-malvertising-popunders.html",
+      "siteLabel": "Quora",
+      "captureUrl": "",
+      "whatToShow": "One answer page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "roblox-web-community-filter-ai-slop-and-scams",
+      "file": "website/solutions/roblox-web-community-filter-ai-slop-and-scams.html",
+      "siteLabel": "Roblox Wiki on Fandom",
+      "captureUrl": "https://roblox.fandom.com/wiki/Roblox_Wiki",
+      "whatToShow": "Ad and video slots. Say nothing about scam filtering (not in v1.4.1).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "rumble-video-streams-block-video-ads",
+      "file": "website/solutions/rumble-video-streams-block-video-ads.html",
+      "siteLabel": "Rumble",
+      "captureUrl": "",
+      "whatToShow": "One video page: pre-roll (off), video starts (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "smart-tv-web-browsers-block-video-ads",
+      "file": "website/solutions/smart-tv-web-browsers-block-video-ads.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one video site viewed on a TV-connected PC; name the site.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "soundcloud-audio-player-block-video-ads",
+      "file": "website/solutions/soundcloud-audio-player-block-video-ads.html",
+      "siteLabel": "SoundCloud",
+      "captureUrl": "https://soundcloud.com/discover",
+      "whatToShow": "Discover page with audio ad slots.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "student-study-hubs-block-video-ads",
+      "file": "website/solutions/student-study-hubs-block-video-ads.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named study site and one page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "substack-newsletter-blogs-auto-reject-cookie-popups",
+      "file": "website/solutions/substack-newsletter-blogs-auto-reject-cookie-popups.html",
+      "siteLabel": "Substack",
+      "captureUrl": "",
+      "whatToShow": "One Substack post page: cookie banner (off), auto-rejected (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "tech-gadget-review-blogs-auto-reject-cookie-popups",
+      "file": "website/solutions/tech-gadget-review-blogs-auto-reject-cookie-popups.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named review site that uses a OneTrust banner.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "threads-web-feed-stop-malvertising-popunders",
+      "file": "website/solutions/threads-web-feed-stop-malvertising-popunders.html",
+      "siteLabel": "Threads",
+      "captureUrl": "https://www.threads.net/",
+      "whatToShow": "Feed page. Blur other people's names and photos.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "tiktok-web-reels-reduce-browser-ram-usage",
+      "file": "website/solutions/tiktok-web-reels-reduce-browser-ram-usage.html",
+      "siteLabel": "TikTok",
+      "captureUrl": "https://www.tiktok.com/explore",
+      "whatToShow": "Explore page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "tradingview-charts-web-reduce-browser-ram-usage",
+      "file": "website/solutions/tradingview-charts-web-reduce-browser-ram-usage.html",
+      "siteLabel": "TradingView",
+      "captureUrl": "https://www.tradingview.com/chart/",
+      "whatToShow": "Free-tier chart page with ad slots.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "tumblr-blog-feeds-block-video-ads",
+      "file": "website/solutions/tumblr-blog-feeds-block-video-ads.html",
+      "siteLabel": "Tumblr",
+      "captureUrl": "https://www.tumblr.com/dashboard",
+      "whatToShow": "Dashboard with one sponsored post. Blur other people's names and photos.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "uk-news-websites-auto-reject-cookie-popups",
+      "file": "website/solutions/uk-news-websites-auto-reject-cookie-popups.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named UK news site that shows a cookie banner.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "webtoon-manhwa-readers-block-video-ads",
+      "file": "website/solutions/webtoon-manhwa-readers-block-video-ads.html",
+      "siteLabel": "Webtoon",
+      "captureUrl": "",
+      "whatToShow": "One webtoons.com episode page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "x-twitter-feed-ads-block-video-ads",
+      "file": "website/solutions/x-twitter-feed-ads-block-video-ads.html",
+      "siteLabel": "X",
+      "captureUrl": "https://x.com/home",
+      "whatToShow": "Home feed with a promoted post. Blur other people's names and photos.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "1337x-torrent-indexer-block-video-ads",
+      "file": "website/solutions/1337x-torrent-indexer-block-video-ads.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Protected ranking page: TR-120 closed list does not cover adding a figure. Capture now if you like, but the figure needs a new tribunal ruling first.",
+      "protected": true,
+      "captured": null
+    },
+    {
+      "slug": "fandom-game-wikis-reduce-browser-ram-usage",
+      "file": "website/solutions/fandom-game-wikis-reduce-browser-ram-usage.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Protected ranking page: TR-124 allows only the step 2 sentence. Capture now if you like, but the figure needs a new tribunal ruling first.",
+      "protected": true,
+      "captured": null
+    },
+    {
+      "slug": "geeksforgeeks-dev-portals-block-video-ads",
+      "file": "website/solutions/geeksforgeeks-dev-portals-block-video-ads.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Protected ranking page: TR-128 allows only v1.4.1 tokens and the captures h2 rename. Capture now if you like, but the figure needs a new tribunal ruling first.",
+      "protected": true,
+      "captured": null
+    },
+    {
+      "slug": "investing-tradingview-charts-filter-ai-slop-and-scams",
+      "file": "website/solutions/investing-tradingview-charts-filter-ai-slop-and-scams.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Protected ranking page: TR-133 allows only the listed trust fixes. Capture now if you like, but the figure needs a new tribunal ruling first.",
+      "protected": true,
+      "captured": null
+    },
+    {
+      "slug": "how-to-automatically-reject-cookie-banners-uk",
+      "file": "website/guides/how-to-automatically-reject-cookie-banners-uk.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named UK news site using OneTrust: banner (off), auto-rejected with the page scrolling (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-block-reddit-sponsored-promoted-posts-in-feed",
+      "file": "website/guides/how-to-block-reddit-sponsored-promoted-posts-in-feed.html",
+      "siteLabel": "Reddit",
+      "captureUrl": "https://www.reddit.com/",
+      "whatToShow": "Feed with a Promoted card (off), hidden (on). Blur usernames.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-block-sponsored-ads-on-google-search-2026",
+      "file": "website/guides/how-to-block-sponsored-ads-on-google-search-2026.html",
+      "siteLabel": "Google Search",
+      "captureUrl": "https://www.google.com/search?q=cheap+flights+london",
+      "whatToShow": "Sponsored rows visible (off), hidden (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-block-sponsored-ads-on-yahoo-finance",
+      "file": "website/guides/how-to-block-sponsored-ads-on-yahoo-finance.html",
+      "siteLabel": "Yahoo Finance",
+      "captureUrl": "",
+      "whatToShow": "One finance.yahoo.com quote page (for example a FTSE 100 stock).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+      "file": "website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html",
+      "siteLabel": "X",
+      "captureUrl": "https://x.com/home",
+      "whatToShow": "Who to follow and Premium boxes visible (off), hidden (on). Blur other people's names and photos.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-block-tab-freeze-crypto-miner-scripts",
+      "file": "website/guides/how-to-block-tab-freeze-crypto-miner-scripts.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "No safe public miner page: owner decides the site, or drops this page from P1-17.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-block-twitch-midroll-commercials-without-black-screen",
+      "file": "website/guides/how-to-block-twitch-midroll-commercials-without-black-screen.html",
+      "siteLabel": "Twitch",
+      "captureUrl": "",
+      "whatToShow": "One live channel page.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-block-youtube-ads-chrome-manifest-v3-2026",
+      "file": "website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html",
+      "siteLabel": "YouTube",
+      "captureUrl": "",
+      "whatToShow": "One youtube.com watch page: pre-roll (off), video starts (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-bypass-anti-adblock-inspect-element-blockers",
+      "file": "website/guides/how-to-bypass-anti-adblock-inspect-element-blockers.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named site that shows a Google Funding Choices adblock wall.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+      "file": "website/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock.html",
+      "siteLabel": "YouTube",
+      "captureUrl": "",
+      "whatToShow": "One 1080p watch page; include Chrome Task Manager with the CPU column.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-fix-high-ram-usage-on-vivaldi-browser",
+      "file": "website/guides/how-to-fix-high-ram-usage-on-vivaldi-browser.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Vivaldi page: capture in Vivaldi (set captured.browser to Vivaldi); owner picks the site.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-reduce-browser-ram-speed-up-slow-tabs",
+      "file": "website/guides/how-to-reduce-browser-ram-speed-up-slow-tabs.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Owner picks the named site; Task Manager before and 15 minutes after.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-stop-facebook-meta-pixel-tracking",
+      "file": "website/guides/how-to-stop-facebook-meta-pixel-tracking.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named UK shop; DevTools Network showing fbevents.js loaded (off), blocked (on).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-stop-fake-robot-captcha-verification-popups",
+      "file": "website/guides/how-to-stop-fake-robot-captcha-verification-popups.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "No safe public fake-captcha page: owner decides, or drops this page from P1-17.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-stop-malvertising-popunders-and-redirects",
+      "file": "website/guides/how-to-stop-malvertising-popunders-and-redirects.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named site that fires a pop-under.",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "how-to-stop-temu-shein-scam-popups-and-tracking",
+      "file": "website/guides/how-to-stop-temu-shein-scam-popups-and-tracking.html",
+      "siteLabel": "",
+      "captureUrl": "",
+      "whatToShow": "Pick one named UK news page showing a Temu or Shein ad. Say nothing about scam warnings (not in v1.4.1).",
+      "protected": false,
+      "captured": null
+    },
+    {
+      "slug": "strip-utm-fbclid-gclid-tracking-links",
+      "file": "website/guides/strip-utm-fbclid-gclid-tracking-links.html",
+      "siteLabel": "example.com",
+      "captureUrl": "https://example.com/?utm_source=test&fbclid=123",
+      "whatToShow": "Address bar: link typed with tracking params (off), clean URL after load (on).",
+      "protected": false,
+      "captured": null
+    }
+  ]
+}

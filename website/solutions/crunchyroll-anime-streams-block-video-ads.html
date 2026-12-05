@@ -180,13 +180,14 @@
     <div class="space-y-3">
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.1 • Crunchyroll Desktop Web Guide</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">How to Get No Ads on Crunchyroll PC Without Black Screens</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Searching for the best adblocker for Crunchyroll on PC (including legacy Funimation catalog redirects)? Here is how MV3 IMA SDK surrogates and Crunchyroll filter rules prevent ad stalls, and why apps behave differently.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">If Crunchyroll's player asks Google's ad service for an ad, Sweepr DeepBlock blocks it and tells the player the ad has finished. That avoids the black screen other blockers can leave. It cannot help in the phone or TV apps.</p>
     </div>
   </header>
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
-      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How do I block Crunchyroll pre-roll and mid-roll video ads on PC (Chrome/Firefox) without black screens?</h2>
-      <div><p class="leading-relaxed">On desktop browsers, Crunchyroll video ad breaks fail into black screens when an adblocker blocks Google IMA / DoubleClick without returning a clean resume signal. SWEEPR Deepblock v1.4.1 blocks <code>imasdk.googleapis.com</code> (<code>#40</code>) and <code>doubleclick.net</code> (<code>#1</code>) while injecting a MAIN-world <code>window.google.ima</code> surrogate (<code>CONTENT_RESUME_REQUESTED</code>) in <code>deepstealth-main.js</code> so episodes start and resume without hanging, alongside Crunchyroll rules in <code>abp_filter_list.txt</code>.</p></div>
+      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Can I block Crunchyroll ads without a black screen?</h2>
+      <div><p class="leading-relaxed">Yes, in a desktop browser, when the player uses Google's ad service. Many blockers just cut the ad call, so the player waits for an ad that never ends and shows black. Sweepr DeepBlock blocks the call, then tells the player the ad has finished, so the episode starts. I have not yet logged a test on a Crunchyroll episode.</p>
+      <div class="mt-3 border-t border-emerald-200 pt-3"><p class="font-semibold text-emerald-900">How it works</p><p class="mt-1 leading-relaxed text-gray-700">On desktop browsers, Crunchyroll video ad breaks fail into black screens when an adblocker blocks Google IMA / DoubleClick without returning a clean resume signal. Sweepr DeepBlock v1.4.1 blocks <code>imasdk.googleapis.com</code> (<code>#40</code>) and <code>doubleclick.net</code> (<code>#1</code>) while injecting a MAIN-world <code>window.google.ima</code> surrogate (<code>CONTENT_RESUME_REQUESTED</code>) in <code>deepstealth-main.js</code> so episodes start and resume without hanging.</p></div></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -257,7 +258,7 @@
 
 <section aria-labelledby="verifiedCapturesHeading" class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm space-y-4">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Verified v1.4.1 Screenshots on Desktop Streaming Browsers</h2>
+        <h2 id="verifiedCapturesHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Mock-ups and captures (none taken on Crunchyroll)</h2>
         <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline">Inspect Benchmarks &rarr;</a>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -266,14 +267,14 @@
             <source srcset="/store-assets/slide-2-video-streaming.webp" type="image/webp">
             <img src="/store-assets/slide-2-video-streaming.png" alt="Sweepr DeepBlock v1.4.1 blocking pre-roll and mid-roll video ads on desktop streaming browsers" width="1280" height="800" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
           </picture>
-          <figcaption class="text-xs text-gray-600 leading-relaxed">Pre-roll and mid-roll video ad tags blocked cleanly on desktop browsers without black-screen stalls.</figcaption>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Store mock-up: Pre-roll and mid-roll video ad tags blocked cleanly on desktop browsers without black-screen stalls.</figcaption>
         </figure>
         <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <picture>
             <source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp">
             <img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools Network panel showing video ad and tracker requests blocked pre-DOM" width="1360" height="920" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
           </picture>
-          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome DevTools Network verification of static DNR rules intercepting ad and tracker scripts.</figcaption>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Chrome DevTools Network panel showing static DNR rules blocking ad and tracker scripts.</figcaption>
         </figure>
         <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <picture>
@@ -294,20 +295,21 @@
             <source srcset="/store-assets/slide-3-cookie-autoreject.webp" type="image/webp">
             <img src="/store-assets/slide-3-cookie-autoreject.png" alt="Sweepr DeepBlock automatic GDPR cookie consent Reject All across 160 CMPs" width="1280" height="800" loading="lazy" decoding="async" class="w-full max-w-xl mx-auto h-auto rounded-xl border border-gray-200 shadow-sm">
           </picture>
-          <figcaption class="text-xs text-gray-600 leading-relaxed text-center">Automatic Reject All cookie consent dismissal across 160 CMP frameworks with smooth scroll preserved.</figcaption>
+          <figcaption class="text-xs text-gray-600 leading-relaxed text-center">Store mock-up: Automatic Reject All cookie consent dismissal across 160 CMP frameworks with smooth scroll preserved.</figcaption>
         </figure>
       </div>
     </section>
 
-<section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+<section aria-labelledby="nextStepHeading" class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
       <div class="space-y-2 max-w-2xl">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.1</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Run Clean, Light Manifest V3 Filtering Across 5 Devices</h2>
-        <p class="text-sm text-gray-600 leading-relaxed">36,019 static declarativeNetRequest rules (20,000 EasyList ads/trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 tracking-param stripper (229 params)), automatic cookie banner rejection, Element Zapper, and Total Tab &amp; RAM Tamer.</p>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">Sweepr DeepBlock v1.4.1</span>
+        <h2 id="nextStepHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Test it on your next Crunchyroll episode</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">For 7 days, the ad-finished stand-in runs on Crunchyroll, with no card. On day 8 the Pro features, blocking included, stop unless you pick a plan: £1.99 for the first month, then £4.99 a month, or £29.99 a year. One plan covers 5 devices, and you can cancel in one click.</p>
+        <p data-sweepr-related="1" class="text-sm text-gray-600 leading-relaxed">Not ready yet? <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Test your browser for leaks</a>, <a href="/download" class="text-emerald-700 underline font-semibold">read the install steps</a> or <a href="/pricing" class="text-emerald-700 underline font-semibold">compare every plan</a>.</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
-        <a href="/download?install=1" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Start 7-Day Free Trial</a>
-        <a href="/pricing" class="btn px-5 py-3 rounded-xl font-bold text-sm bg-gray-100 hover:bg-gray-200 text-gray-800 justify-center no-underline">Compare Pro Plans</a>
+        <a href="/download?install=1" data-cta-browser-label class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Add to your browser</a>
+        <a href="/pricing" class="btn px-5 py-3 rounded-xl font-bold text-sm bg-gray-100 hover:bg-gray-200 text-gray-800 justify-center no-underline">See plans</a>
       </div>
     </section>
 
@@ -330,26 +332,6 @@
         <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Guide</div>
         <div class="text-sm font-bold text-slate-900 leading-snug">Block YouTube Ads on Chrome MV3</div>
       </a>
-      </div>
-    </section>
-    <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
-      <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a href="/tools/test-lab" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">1. Verify Now</div>
-          <div class="text-base font-bold text-gray-900">Run the 8-check Test Lab &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">4 blocking and 4 stealth checks. None look for Sweepr DeepBlock itself. For a second opinion, try d3ward toolz.</p>
-        </a>
-        <a href="/download" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">2. Try Free</div>
-          <div class="text-base font-bold text-gray-900">Start 7-Day Trial &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Install in 1 click with no credit card needed.</p>
-        </a>
-        <a href="/pricing" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Compare Plans</div>
-          <div class="text-base font-bold text-gray-900">See Flat Pricing &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Keep renewals flat with 1-click portal cancellation.</p>
-        </a>
       </div>
     </section>
   </main>
@@ -384,7 +366,7 @@
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
       <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
-      <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div class="text-[11px] font-semibold text-emerald-700 leading-tight">Free for 7 days. 14-day refund on paid plans.</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
       <span>Install Now</span>

@@ -2520,7 +2520,10 @@ const MIME_TYPES = {
   '.mobileconfig': 'application/x-apple-aspen-config',
   '.xpi': 'application/x-xpinstall',
   '.apk': 'application/vnd.android.package-archive',
-  '.idsig': 'application/octet-stream'
+  '.idsig': 'application/octet-stream',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.vtt': 'text/vtt; charset=utf-8'
 };
 
 const CLEAN_ROUTES = {
@@ -3316,6 +3319,7 @@ function serveStaticOptimized(req, res, fullPath) {
     const isInstallerBinary = ['.exe', '.zip', '.command', '.xpi', '.mobileconfig', '.apk'].includes(ext);
     const isStaticAsset = ['.svg', '.png', '.webp', '.jpg', '.jpeg', '.ico', '.css', '.js', '.woff2', '.woff', '.ttf', '.webmanifest'].includes(ext);
     const isSeoMetaFile = ['.xml', '.txt'].includes(ext);
+    const isVideoMedia = ext === '.mp4' || ext === '.webm';
 
     let cachedSeo = null;
     let isConsolidatedNoIndex = false;
@@ -3404,6 +3408,9 @@ function serveStaticOptimized(req, res, fullPath) {
         : 'public, max-age=86400, stale-while-revalidate=604800';
     } else if (isSeoMetaFile) {
       cacheControl = 'public, max-age=3600, stale-while-revalidate=86400';
+    } else if (isVideoMedia || ext === '.vtt') {
+      // Not immutable: a re-recorded clip may keep its file name (P1-35).
+      cacheControl = 'public, max-age=86400, stale-while-revalidate=604800';
     } else if (isStaticAsset) {
       cacheControl = 'public, max-age=31536000, immutable';
     }
@@ -3491,6 +3498,58 @@ function serveStaticOptimized(req, res, fullPath) {
           ? (headers['Vary'].includes('User-Agent') ? headers['Vary'] : `${headers['Vary']}, User-Agent`)
           : 'User-Agent';
       }
+    }
+
+    // HTTP Range (206) for self-hosted demo clips (P1-35). Safari will not play an MP4 without it.
+    // Only a single "bytes=start-end" / "bytes=start-" / "bytes=-suffix" range is accepted; anything
+    // else that is sent as a Range header (other units, multiple ranges, junk, out of range) gets 416.
+    // fullPath has already passed the traversal, dotfile and realpath checks before this function runs.
+    if (isVideoMedia) {
+      headers['Accept-Ranges'] = 'bytes';
+      const hasRange = Object.prototype.hasOwnProperty.call(req.headers, 'range');
+      if (hasRange) {
+        const rangeHeader = String(req.headers.range || '').trim();
+        const m = /^bytes=(\d{0,15})-(\d{0,15})$/.exec(rangeHeader);
+        let start = NaN;
+        let end = NaN;
+        if (m && (m[1] !== '' || m[2] !== '')) {
+          if (m[1] === '') {
+            const suffix = Number(m[2]);
+            if (suffix > 0) {
+              start = Math.max(0, stats.size - suffix);
+              end = stats.size - 1;
+            }
+          } else {
+            start = Number(m[1]);
+            end = m[2] === '' ? stats.size - 1 : Math.min(Number(m[2]), stats.size - 1);
+            if (m[2] !== '' && Number(m[2]) < start) end = NaN;
+          }
+        }
+        if (
+          !Number.isSafeInteger(start) ||
+          !Number.isSafeInteger(end) ||
+          start < 0 ||
+          start > end ||
+          start >= stats.size
+        ) {
+          res.writeHead(416, {
+            'Content-Range': `bytes */${stats.size}`,
+            'Content-Length': '0',
+            'Accept-Ranges': 'bytes',
+            'X-Content-Type-Options': 'nosniff'
+          });
+          return res.end();
+        }
+        headers['Content-Range'] = `bytes ${start}-${end}/${stats.size}`;
+        headers['Content-Length'] = String(end - start + 1);
+        res.writeHead(206, headers);
+        if (req.method === 'HEAD') return res.end();
+        const rangeStream = fs.createReadStream(fullPath, { start, end });
+        req.on('close', () => { rangeStream.destroy(); });
+        rangeStream.on('error', () => { if (!res.headersSent) res.writeHead(500); res.end(); });
+        return rangeStream.pipe(res);
+      }
+      headers['Content-Length'] = String(stats.size);
     }
 
     if (req.method === 'HEAD') {
@@ -9303,7 +9362,7 @@ function getCachedDynamicDelta() {
   }
 
   // Single-pass canonical URL & consolidation normalizer (prevents 2-hop/3-hop chains, /<dir>/index duplicates, and SWEEPR case bypasses)
-  const STATIC_ASSET_EXT_RE = /\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?|ttf|eot|xml|txt|json|webmanifest|exe|apk|command|zip|xpi|mobileconfig|idsig|nupkg)$/i;
+  const STATIC_ASSET_EXT_RE = /\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?|ttf|eot|xml|txt|json|webmanifest|exe|apk|command|zip|xpi|mobileconfig|idsig|nupkg|mp4|webm|vtt)$/i;
   if (
     (req.method === 'GET' || req.method === 'HEAD') &&
     !parsedUrl.pathname.startsWith('/api/') &&

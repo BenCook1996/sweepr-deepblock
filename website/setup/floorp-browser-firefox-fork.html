@@ -193,7 +193,7 @@
 
     <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Important Floorp Version Requirement (Gecko 128.0+)</h2>
-      <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Floorp 12+ / ESR 128+ required:</strong> Legacy Floorp 11 builds (based on Firefox ESR 128) will reject signed extensions requiring Gecko 128.0+. Check <code>about:support</code> and update Floorp before installing from AMO.</li><li><strong>Single-blocker rule across Workspaces:</strong> Do not stack multiple adblock extensions across Floorp Workspaces—one active blocker avoids YouTube anti-adblock warnings.</li></ul></div>
+      <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Firefox 128 or newer required:</strong> You need Floorp built on Firefox 128 or newer. Check <code>about:support</code>. If it shows an older Firefox version, update Floorp first.</li><li><strong>Single-blocker rule across Workspaces:</strong> Do not stack multiple adblock extensions across Floorp Workspaces—one active blocker avoids YouTube anti-adblock warnings.</li></ul></div>
     </div>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -213,8 +213,8 @@
           </thead>
           <tbody class="divide-y divide-gray-200">
             <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Stock Floorp (No Extension)</td><td class="px-4 py-3.5 text-gray-700">All Floorp releases</td><td class="px-4 py-3.5 text-gray-700">No ad blocking or cookie banner dismissal</td></tr>
-          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Floorp 11 (ESR 128)</td><td class="px-4 py-3.5 text-gray-700">Below strict_min_version 128.0</td><td class="px-4 py-3.5 text-gray-700">Must update to Floorp 12+ / Gecko 128.0+ for v1.4.1 AMO install</td></tr>
-          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Floorp 12+ (Gecko 128.0+) + SWEEPR v1.4.1</td><td class="px-4 py-3.5 text-gray-700">Full Mozilla AMO .xpi support</td><td class="px-4 py-3.5 text-gray-700">36,019 static + 100 OTA rules, CMP auto-reject in Split View, Alt+Shift+Z tab sleep</td></tr>
+          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Floorp on Firefox 127 or older</td><td class="px-4 py-3.5 text-gray-700">Below strict_min_version 128.0</td><td class="px-4 py-3.5 text-gray-700">Update Floorp to a Firefox 128 or newer build before you install v1.4.1 from AMO</td></tr>
+          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Floorp on Firefox 128 or newer, with Sweepr DeepBlock v1.4.1</td><td class="px-4 py-3.5 text-gray-700">Full Mozilla AMO .xpi support</td><td class="px-4 py-3.5 text-gray-700">36,019 static + 100 OTA rules, CMP auto-reject in Split View, Alt+Shift+Z tab sleep</td></tr>
           </tbody>
         </table>
       </div>
@@ -226,7 +226,7 @@
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">4 Steps</span>
       </div>
       <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open <code>about:support</code> in Floorp and confirm <em>Application Basics &rarr; Version</em> is on a <strong>Gecko 128.0+</strong> release (Floorp 12+ / ESR 128+).</li>
+        <li>Open <code>about:support</code> in Floorp and confirm Floorp is built on <strong>Firefox 128 or newer</strong> (Gecko 128.0+).</li>
         <li>Open <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Mozilla Add-ons (AMO)</a> inside Floorp and click <strong>Add to Firefox</strong>.</li>
         <li>Grant host permissions and confirm no competing adblock extension is enabled in <code>about:addons</code>.</li>
         <li>Use <code>Alt+Shift+Z</code> (<code>MacCtrl+Shift+Z</code> on macOS) to sleep idle Split View tabs and verify protection at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
@@ -246,7 +246,7 @@
         </div>
       <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
           <h3 class="text-base font-bold text-gray-900">Which Floorp version is required for SWEEPR Deepblock v1.4.1?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Gecko 128.0 or newer (Floorp 12+ / ESR 128 builds), matching extension/manifest.json strict_min_version 128.0.</p>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Floorp built on Firefox 128 or newer (Gecko 128.0+), matching extension/manifest.json strict_min_version 128.0.</p>
         </div>
       </div>
     </section>
