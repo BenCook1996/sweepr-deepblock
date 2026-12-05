@@ -3144,7 +3144,7 @@ function sendNotFoundPage(req, res) {
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <link rel="stylesheet" href="/style.css?v=20261122">
+  <link rel="stylesheet" href="/style.css?v=20261205">
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col">
   <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between">
@@ -3198,7 +3198,7 @@ const GONE_410_HTML = `<!DOCTYPE html>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <link rel="stylesheet" href="/style.css?v=20261122">
+  <link rel="stylesheet" href="/style.css?v=20261205">
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col">
   <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between" aria-label="Main">
@@ -3851,7 +3851,7 @@ function renderCheckoutSuccessPage(acc, paidInvoice = null, billing = null) {
   <title>Payment received | Sweepr DeepBlock Pro</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <link rel="stylesheet" href="/style.css?v=20261122">
+  <link rel="stylesheet" href="/style.css?v=20261205">
   <style>
     #licenseKeyText { overflow-wrap: anywhere; }
     #sweeprAutoUnlockedPill { color: #065f46 !important; background: #ecfdf5 !important; border-color: #a7f3d0 !important; }

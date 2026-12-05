@@ -25,6 +25,7 @@ export {
 
 export const SITE_ORIGIN = 'https://sweeprdeepblock.com';
 export const ASSET_VERSION = '20261122';
+export const STYLE_CSS_VERSION = '20261205';
 export const NAV_JS_VERSION = '20261205';
 
 export const PRODUCT_FACTS = Object.freeze({
@@ -423,7 +424,7 @@ ${hreflangLinks}  <meta property="og:type" content="${safeOgType}">
   <meta name="twitter:description" content="${safeDesc}">
   <meta name="twitter:image" content="${safeOgImage}">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=${escapeHtml(assetVersion)}">
-  <link rel="stylesheet" href="/style.css?v=${escapeHtml(assetVersion)}">
+  <link rel="stylesheet" href="/style.css?v=${STYLE_CSS_VERSION}">
   <script src="/nav.js?v=${escapeHtml(NAV_JS_VERSION)}" defer></script>
   <script src="/i18n.js" defer></script>
 ${speculationScript}${jsonLdBlock}  <script>

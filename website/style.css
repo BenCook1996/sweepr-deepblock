@@ -386,7 +386,7 @@ button.btn-go:disabled,
   transform: translateX(-50%) translateY(4px);
   background: #0f172a;
   color: #f8fafc;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 5px 9px;
   border-radius: 8px;
@@ -416,7 +416,7 @@ button.btn-go:disabled,
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   color: #a7f3d0;
   line-height: 1.25;
@@ -483,7 +483,7 @@ button.btn-go:disabled,
 
 /* P1-2 Ergonomics: Body copy sizing, line-height, line-width, and tap targets */
 main p, main li, main p[class], main li[class] {
-  max-width: 72ch;
+  max-width: 68ch;
 }
 
 main p, main li,
@@ -496,7 +496,9 @@ main li[class]:not(.text-lg):not(.sm\:text-lg):not(.md\:text-lg):not(.text-xl) {
 footer a, nav[aria-label="Breadcrumb"] a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 48px;
+  min-width: 24px;
 }
 
 /* P1-20 (TR-27): support, cancel, refund and legal pages hide the mobile install bar.
@@ -505,4 +507,48 @@ body.support-intent #mobileStickyDownloadBtn { display: none !important; }
 body.support-intent div:has(> #mobileStickyDownloadBtn) { display: none !important; }
 @media (max-width: 767px) {
   body.support-intent > footer { padding-bottom: 2rem; }
+}
+
+/* P2-1 (Fitts's Law, WCAG 2.2 SC 2.5.8): tap targets and small text.
+   Vertical padding on an inline link grows its tap area to about 26px but does not
+   change the line box, so running text does not move. :where() keeps specificity at 0,
+   so any Tailwind padding, display or size class on the element still wins.
+   Links that are flex, block or grid (cards, buttons, 44px rows) are left alone. */
+:where(main) :where(a[href]:not(.btn, [class*="flex"], [class*="block"], [class*="grid"])) {
+  padding-block: max(2px, calc((26px - 1.25em) / 2));
+}
+:where(main) :where(summary) {
+  padding-block: 0.25rem;
+}
+:where(main) :where(input[type="range"]) {
+  min-height: 24px;
+}
+:where(main) :where(input[type="radio"], input[type="checkbox"]) {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* P2-1: no text under 12px. These arbitrary Tailwind sizes are used on about 1,900
+   badges, pills and labels across 140 pages and generators; style.css loads after
+   sweepr-tailwind.min.css, so equal specificity wins. */
+.text-\[9px\],
+.text-\[10px\],
+.text-\[11px\],
+.text-\[11\.5px\],
+.sm\:text-\[11px\] {
+  font-size: 12px;
+}
+/* The /order laptop illustration is a scaled-down picture of the popup; keep its scale. */
+.laptop-screen .text-\[9px\] { font-size: 9px; }
+.laptop-screen .text-\[10px\] { font-size: 10px; }
+
+/* P2-1: at 12px the P1-14 desktop-only subline ("LibreWolf runs on desktop only") no longer
+   fits beside the copy button at 320-360px. Let it wrap to two lines instead of cutting off
+   the browser name; the bar keeps its height because the 48px button sets it. */
+#copyInstallLinkHint {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
 }
