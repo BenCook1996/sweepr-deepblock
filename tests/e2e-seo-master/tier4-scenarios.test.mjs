@@ -321,7 +321,7 @@ describe('Tier 4 — Real-World End-User & Crawler Scenarios (T4-01..T4-15)', ()
 
       if (slug === '/deals') {
         assert.doesNotMatch(html, /id=["']discountModal["']|countdown/i);
-        assert.match(html, /£29\.99\/yr/);
+        assert.match(html, /£29\.99(\/yr| a year)/); // P2-12 reworded /deals to "£29.99 a year"
       } else if (slug === '/reddit') {
         assert.match(html, /Lessons from Reddit/i);
         assert.match(html, /7-day/i);
