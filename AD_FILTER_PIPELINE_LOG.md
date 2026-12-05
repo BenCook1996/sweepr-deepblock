@@ -637,3 +637,14 @@ Automated daily 24-hour pipeline (`00:00 UTC`) sampling up to 1,000 real ad-heav
 - **Cross-Site Non-Regression Suite:** PASS (15/15 Golden Network & DeepStealth Surrogate Canaries | 13/13 Legitimate Site Canaries Unblocked | 24 Cross-Module Selectors Protected)
 - **Git Commit / Deployment Ref:** `bdd43962`
 
+## Run `adpipe-2026-12-05-1cp78` — 2026-12-05T06:50:12.999Z
+- **Sites Sampled (30-Day Deduplicated):** 0
+- **Sites Evaluated (Loaded Live):** 0
+- **Sites Unreachable (Excluded From Results):** 0
+- **Ad Leaks Detected:** 0
+- **Rules Auto-Patched (Verified Self-Healing):** 0
+- **Flagged for Manual Review:** 0
+- **Repository Ruleset Totals:** 20000 MV3 Static DNR Rules | 391 ABP/uBO Rules | 100 OTA Delta Rules
+- **Cross-Site Non-Regression Suite:** PASS (15/15 Golden Network & DeepStealth Surrogate Canaries | 13/13 Legitimate Site Canaries Unblocked | 24 Cross-Module Selectors Protected)
+- **Git Commit / Deployment Ref:** `471d209e`
+
