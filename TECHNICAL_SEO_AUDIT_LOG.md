@@ -4,6 +4,22 @@ Tracks automated daily technical SEO audits and under-the-hood optimizations (st
 
 ---
 
+## [Principal Technical SEO & Google Search Quality Audit Remediation (v1.4.1)] — 2026-12-05 (15:50 UTC)
+
+- **Scope:** Full-site Technical SEO, Core Web Vitals, Internationalization, E-E-A-T & Spam Policy remediation across all **131 HTML files**, 5 build generators, `server.js`, `website/robots.txt`, and partitioned XML sitemaps.
+- **Checks Verified:**
+  1. **Robots & Crawlers:** RFC 9309 hardened `website/robots.txt` with 25 `Disallow:` paths replicated across `*` and 17 AI crawlers, pointing to `sitemap-index.xml` and `sitemap.xml`.
+  2. **Static Tailwind CSS & CWV:** Removed `cdn.tailwindcss.com` across all templates (`remaining=0`), compiled `website/sweepr-tailwind.min.css` (28.3 KB), updated CSP and HTTP `Link` preload header in `server.js`.
+  3. **Internationalization (/en, /de, /fr, /es):** Launched dedicated `website/es/index.html` + `/es` Express route, replaced JS `<button>` switchers with semantic `<a href hreflang>` links, and deployed 5-tag reciprocal `hreflang` (`en`, `de`, `fr`, `es`, `x-default`).
+  4. **Homepage DOM & Real Product Visuals:** Removed 5 Unsplash placeholders and CSS `.mock-txt[data-mock-text]` mock player from `#heroBeforeClip`, deployed verified local product screenshots (`website/screenshots/*-real.png`, `website/store-assets/*.png`), removed hero `<h1>` A/B mutation in `nav.js`, and static-rendered 8 cards inside `#testGrid` on `test-lab.html`.
+  5. **Schema & Entity Consistency:** Eliminated all deprecated `FAQPage` / `HowTo` JSON-LD (`remaining=0`), fixed `#anchor` breadcrumb URLs, standardized `Benjamin Cook (trading as SWEEPR Deepblock)` (`legacyRemaining=0`), `v1.4.1`, and `5 Devices`.
+  6. **Content Consolidation & Boilerplate Floor:** Applied `noindex, follow` + canonical consolidation to **63** overlapping permutations (`29` total non-indexed HTML files), rebuilt `/setup/*`, `/guides/*`, `/solutions/*`, `/tools/*`, `/stories/*`, `/glossary/*`, and `/site/*` reports (`30.8%` boilerplate, **0** adult DNR rules).
+  7. **XML Sitemaps & GEO/LLM Feeds:** Clean `sitemap-index.xml` referencing **98 canonical URLs** (`98` in `sitemap.xml`; 0 noindex `/site/*` reports excluded from sitemap); synchronized `llms.txt`, `llms-full.txt`, `pad.xml`, and `geo-benchmark-feed.json`.
+- **CRM Synchronization Status:**
+  - **Local SQLite CRM (`data/sweepr-crm.db`):** `undefined` `outreach_logs` upserted, `1` `analytics_events` (`technical_seo_remediation_completed`), `1` `activities` (`seo.remediation_completed`), and `undefined` `deepblock_blocked_sites` synced (`v1.4.1`).
+  - **Remote Railway & Cleaner CRM:** Railway `outreach_logs` `8/8` synced, blocked-sites batches `0` HTTP 2xx, DLQ queued: `0`.
+
+
 ## [Once-Daily SWEEPR DeepBlock Authority Directory, Store Backlink Audit & GSC Priority Indexing Workflow] — 2026-12-03 (07:58 UTC)
 
 - **Execution Timestamp**: 2026-12-03T07:58:18.767Z

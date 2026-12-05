@@ -1,17 +1,20 @@
 {
-  "generatedAt": "2026-12-03T07:58:10.349Z",
-  "durationMs": 50826,
+  "generatedAt": "2026-12-05T15:50:57.175Z",
+  "durationMs": 53046,
   "mode": "live_google_cloud_service_account_api",
   "serviceAccountConfigured": true,
   "serviceAccountEmail": "sweepr-seo-bot@sweepr-514223.iam.gserviceaccount.com",
   "gscSiteUrl": "sc-domain:sweeprdeepblock.com",
   "ga4PropertyId": "559863555",
-  "trackedDiscoveredGscPathsCount": 64,
+  "trackedDiscoveredGscPathsCount": 66,
   "latestGscSnapshot": {
-    "totalImpressions": 42,
+    "totalImpressions": 40,
     "totalClicks": 1,
-    "activePagesWithImpressions": 28,
-    "newlyDiscoveredPaths": [],
+    "activePagesWithImpressions": 27,
+    "newlyDiscoveredPaths": [
+      "/solutions/1337x-torrent-indexer-block-video-ads",
+      "/solutions/investing-tradingview-charts-filter-ai-slop-and-scams"
+    ],
     "strikeZoneCandidates": [
       {
         "urlPath": "/guides/how-to-fix-high-ram-usage-on-vivaldi-browser",
@@ -77,21 +80,21 @@
     ]
   },
   "latestGa4Snapshot": {
-    "date": "2026-12-03",
-    "activeUsers28d": 317,
-    "sessions28d": 351,
-    "engagementRatePct": 42.7,
-    "avgSessionDurationSec": 80.5,
-    "extensionInstallsStarted": 16,
-    "testLabRuns": 33,
-    "beginCheckout": 123,
+    "date": "2026-12-05",
+    "activeUsers28d": 347,
+    "sessions28d": 383,
+    "engagementRatePct": 40.2,
+    "avgSessionDurationSec": 75.3,
+    "extensionInstallsStarted": 14,
+    "testLabRuns": 36,
+    "beginCheckout": 121,
     "orderPaymentErrors": 2,
     "purchases": 3,
     "source": "ga4_data_api_v1beta"
   },
   "warnings": [],
   "crmSync": {
-    "syncedAt": "2026-12-03T07:58:10.349Z",
+    "syncedAt": "2026-12-05T15:50:57.175Z",
     "cloudSync": {
       "url": "https://sweepr-crm-production.up.railway.app/api/crm/seo/gsc/cloud-sync",
       "status": 200,
@@ -104,6 +107,13 @@
       "ok": true,
       "body": "{\"ok\":true,\"project_id\":\"deepblock\"}"
     },
-    "changelog": []
+    "changelog": [
+      {
+        "url": "https://sweepr-crm-production.up.railway.app/api/crm/seo/changelog",
+        "status": 200,
+        "ok": true,
+        "body": "{\"ok\":true,\"id\":272,\"entry\":{\"id\":272,\"project_id\":\"deepblock\",\"date\":\"2026-12-05\",\"category\":\"gsc_indexing\",\"title\":\"[DeepBlock] Cloud GSC Sync Promoted 2 Impression-Earning Pillar(s)\",\"description\":"
+      }
+    ]
   }
 }
