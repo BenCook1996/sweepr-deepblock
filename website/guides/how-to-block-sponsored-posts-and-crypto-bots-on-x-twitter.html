@@ -179,7 +179,7 @@
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How do I stop spam ads and promoted tweets on Twitter / X?</h2>
-      <div><p class="leading-relaxed">SWEEPR Deepblock v1.4.1 blocks X's external ad network via static DNR rule <code>#47</code> (<code>||ads-twitter.com^</code>), strips <code>twclid</code> and <code>utm_*</code> tracking parameters from outbound links via <code>tracker_params.json</code> (rule <code>#6</code>), blocks known malvertising/popunder domains if you click a shady link, and lets you hide sidebar/promo cards using <strong>Hide Element</strong> (Element Zapper).</p></div>
+      <div><p class="leading-relaxed">Sweepr DeepBlock cannot remove promoted posts or bot replies from your timeline. On x.com it blocks ads-twitter.com tracking, strips twclid from links you open, and hides side boxes like &quot;Who to follow&quot; from the right-click menu. For bot replies, use X's own mute and reply filters.</p></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -190,7 +190,7 @@
       <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
       <p>Be clear on how X delivers ads so you know what to expect from any MV3 browser extension:</p>
       <ul class="list-disc pl-5 space-y-1.5">
-        <li><strong>External Ad &amp; Telemetry Endpoint (Blocked by DNR):</strong> Static rule <code>#47</code> (and <code>abp_filter_list.txt</code>) blocks <code>||ads-twitter.com^</code> at the network layer before conversion beacons load.</li>
+        <li><strong>External Ad &amp; Telemetry Endpoint (Blocked by DNR):</strong> Static rule <code>#47</code> blocks <code>||ads-twitter.com^</code> at the network layer before conversion beacons load.</li>
         <li><strong>Outbound Click Tracking Stripped:</strong> Rule <code>#6</code> in <code>tracker_params.json</code> removes <code>twclid</code>, <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code>, <code>utm_content</code>, and 14 other click IDs on navigation.</li>
         <li><strong>Element Zapper for Sidebar &amp; Promo Boxes:</strong> Right-click persistent "Subscribe to Premium", "Who to follow", or trend-promo cards and select <strong>Hide distracting element on this page</strong> to save a domain selector for <code>x.com</code>.</li>
         <li><strong>Popunder &amp; Malvertising Click Protection:</strong> If a spam reply links off-site to a malvertising or popunder domain, SWEEPR's <code>20,000</code> ad/tracker rules + <code>POPUNDER_TAB_URL_REGEX</code> intercept the destination network and close spawned popunder tabs.</li>

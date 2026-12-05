@@ -172,7 +172,7 @@
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How do I block autoplay video ads and heavy tracker scripts on ESPN.com?</h2>
-      <div><p class="leading-relaxed">SWEEPR Deepblock v1.4.1 blocks ESPN's third-party ad stack via static DNR rules, <code>#40</code> (<code>imasdk.googleapis.com</code>), <code>#1</code> (<code>doubleclick.net</code>), <code>#4</code> (Taboola), <code>#5</code> (Outbrain), and <code>#16–#31</code> header-bidding SSPs, plus <code>deepstealth-main.js</code> IMA stubs so highlight clips resume without hanging. Our <code>abp_filter_list.txt</code> also tracks <code>espn.com##.OutbrainWrapper</code> and <code>espn.com##.ad-slot</code> cosmetic definitions.</p></div>
+      <div><p class="leading-relaxed">SWEEPR Deepblock v1.4.1 blocks ESPN's third-party ad stack via static DNR rules, <code>#40</code> (<code>imasdk.googleapis.com</code>), <code>#1</code> (<code>doubleclick.net</code>), <code>#4</code> (Taboola), <code>#5</code> (Outbrain), and <code>#16–#31</code> header-bidding SSPs, plus <code>deepstealth-main.js</code> IMA stubs so highlight clips resume without hanging.</p></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -185,7 +185,7 @@
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>Pre-roll &amp; SSP DNR blocking:</strong> Static DNR rules block <code>imasdk.googleapis.com</code> (<code>#40</code>), <code>doubleclick.net</code> (<code>#1</code>), Outbrain (<code>#5</code>), Taboola (<code>#4</code>), and major RTB exchanges (<code>#16–#31</code>), backed by surrogate redirects <code>#9–#12</code>.</li>
         <li><strong>IMA SDK stub prevents blank loops:</strong> <code>deepstealth-main.js</code> emulates Google IMA completion callbacks so highlight clips do not freeze on a spinning wheel when ad calls are dropped.</li>
-        <li><strong>ABP filter definitions vs MV3 rulesets:</strong> <code>extension/rules/abp_filter_list.txt</code> defines <code>espn.com##.OutbrainWrapper</code> and <code>espn.com##.ad-slot</code>, complementing <code>UNIVERSAL_AD_COSMETIC_CSS</code> (<code>.OUTBRAIN</code>, <code>.ad-slot</code>, <code>[id^="div-gpt-ad"]</code>) active in <code>deepblock-content.js</code>.</li>
+        <li><strong>Empty boxes:</strong> Sweepr DeepBlock hides the blank Outbrain and banner boxes, so the article closes up.</li>
       </ul></div>
     </section>
 

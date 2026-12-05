@@ -173,13 +173,13 @@
     <div class="space-y-3">
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.1 • Reddit Feed &amp; Tracker Cleanup</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Reddit Promoted Ad Blocker: How to Hide Sponsored Posts in Feeds &amp; Comments</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Reddit serves "Promoted" posts directly inside its first-party feed and comment threads rather than from external DoubleClick iframes. Here is how cosmetic selectors, Element Zapper, and URL stripping keep your feed clean.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Reddit serves "Promoted" posts directly inside its first-party feed and comment threads rather than from external DoubleClick iframes. Here is how Element Zapper and URL stripping keep your feed clean.</p>
     </div>
   </header>
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How do I hide &quot;Promoted&quot; posts and sponsored ads in the Reddit desktop feed and comments?</h2>
-      <div><p class="leading-relaxed">Because Reddit injects promoted cards inside its own first-party feed markup, hiding them requires cosmetic DOM rules rather than third-party domain blocking alone. SWEEPR Deepblock v1.4.1 pairs <code>36,019</code> static DNR rules + 229 tracking parameter URL stripping (<code>tracker_params.json</code>) with our ABP filter definitions (<code>reddit.com##.promotedlink</code> for Old Reddit and <code>reddit.com##shreddit-ad-post</code> for New Reddit) and the persistent <strong>Hide Element</strong> Zapper for newly rotated comment-ad slots.</p></div>
+      <div><p class="leading-relaxed">Right-click a Promoted post, choose <strong>Hide distracting element on this page</strong>, then click the post. Sweepr DeepBlock saves a rule for that post on reddit.com. Other promoted posts may need their own click. Links you open from Reddit also lose their tracking tags.</p></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -190,8 +190,8 @@
       <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
       <p>Reddit currently runs two distinct web frontends, each injecting ads differently:</p>
       <ul class="list-disc pl-5 space-y-1.5">
-        <li><strong>New Reddit (Shreddit / <code>www.reddit.com</code>):</strong> Renders feed and comment-thread ads inside custom Web Components (<code>&lt;shreddit-ad-post&gt;</code> and <code>shreddit-comments-page-ad</code>). Our filter definitions in <code>extension/rules/abp_filter_list.txt</code> explicitly target <code>reddit.com##shreddit-ad-post</code>.</li>
-        <li><strong>Old Reddit (<code>old.reddit.com</code>):</strong> Marks sponsored links with the <code>.promotedlink</code> class, targeted by <code>reddit.com##.promotedlink</code> in <code>abp_filter_list.txt</code>.</li>
+        <li><strong>New Reddit (Shreddit / <code>www.reddit.com</code>):</strong> Renders feed and comment-thread ads inside custom Web Components (<code>&lt;shreddit-ad-post&gt;</code> and <code>shreddit-comments-page-ad</code>). Sweepr DeepBlock v1.4.1 has no built-in rule for these, so you hide them with Element Zapper (see the steps below).</li>
+        <li><strong>Old Reddit (<code>old.reddit.com</code>):</strong> Marks sponsored links with the <code>.promotedlink</code> class. v1.4.1 has no built-in rule for these either. Zap them on <code>old.reddit.com</code>, which saves its rules apart from <code>www.reddit.com</code>.</li>
         <li><strong>Outbound click &amp; telemetry cleanup:</strong> Active MV3 DNR rules block third-party analytics/ad beacons (<code>google-analytics.com</code>, <code>doubleclick.net</code>, <code>adsrvr.org</code>) while <code>tracker_params.json</code> (rule <code>#6</code>) strips <code>utm_*</code>, <code>fbclid</code>, <code>gclid</code>, and <code>twclid</code> from outbound article links.</li>
         <li><strong>Element Zapper for rotated slots:</strong> Whenever Reddit A/B tests a new promoted comment container, right-click it and select <strong>Hide distracting element on this page</strong> to save a persistent selector for <code>reddit.com</code>.</li>
       </ul></div>
@@ -205,8 +205,8 @@
             <tr><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Reddit Ad Surface</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Filter / v1.4.1 Mechanism</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Behavior &amp; Caveat</th></tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Old Reddit (.promotedlink)</td><td class="px-4 py-3.5 text-gray-700">ABP cosmetic rule (reddit.com##.promotedlink)</td><td class="px-4 py-3.5 text-gray-700">Cleanly collapses sponsored posts above threads</td></tr>
-          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Shreddit (&lt;shreddit-ad-post&gt;)</td><td class="px-4 py-3.5 text-gray-700">ABP cosmetic rule + Element Zapper fallback</td><td class="px-4 py-3.5 text-gray-700">Hides feed cards without breaking infinite scroll</td></tr>
+            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Old Reddit (.promotedlink)</td><td class="px-4 py-3.5 text-gray-700">Element Zapper (right-click, then Hide distracting element on this page)</td><td class="px-4 py-3.5 text-gray-700">Hides the post you click, saved for old.reddit.com. Other promoted posts may need their own click</td></tr>
+          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Shreddit (&lt;shreddit-ad-post&gt;)</td><td class="px-4 py-3.5 text-gray-700">Element Zapper (right-click, then Hide distracting element on this page)</td><td class="px-4 py-3.5 text-gray-700">Hides the post you click, saved for reddit.com. Other promoted posts may need their own click</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Outbound Article Clicks</td><td class="px-4 py-3.5 text-gray-700">tracker_params.json (#6) + 36,019 static DNR rules</td><td class="px-4 py-3.5 text-gray-700">Strips 229 tracking query params before redirect</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Disguised User Affiliate Links</td><td class="px-4 py-3.5 text-gray-700">Standard user-submitted text/comments</td><td class="px-4 py-3.5 text-gray-700">Not blocked by adblockers; check URLs before clicking</td></tr>
           </tbody>
@@ -240,7 +240,7 @@
       <div class="space-y-4">
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Which social feed ads can MV3 cosmetic filters hide (Reddit/X/Yahoo Finance) vs server-side paywalls or native affiliate links?</h3>
-      <p class="text-sm text-gray-700 leading-relaxed">Cosmetic CSS rules and Element Zapper cleanly hide wrapper elements with recognizable ad tags (such as <code>shreddit-ad-post</code>, <code>.promotedlink</code>, or Yahoo <code>[id^="sda-"]</code>). They cannot remove user-written affiliate links inside normal comments or unlock server-side newspaper paywalls.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Element Zapper hides an ad box you click, such as a Reddit Promoted post. Built-in rules also hide Yahoo Finance ad slots (<code>[id^="sda-"]</code>). Neither can remove user-written affiliate links inside normal comments or unlock server-side newspaper paywalls.</p>
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Does hiding promoted posts break Reddit infinite scroll?</h3>
