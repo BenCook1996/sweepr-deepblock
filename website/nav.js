@@ -396,6 +396,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const isMobile = !isBot && (isIos || isAndroid || /mobile|iemobile|opera mini/.test(ua));
     const isFirefox = !isBot && !isIos && /firefox\//.test(ua);
     const detectedPlatform = isBot ? 'bot' : isIos ? 'ios' : isAndroid ? 'android' : isFirefox ? 'firefox' : /edg\//.test(ua) ? 'edge' : /chrome\/|chromium\//.test(ua) ? 'chrome' : 'other';
+    const ctaBrowserName = (isBot || isIos) ? '' : isAndroid ? (/firefox\//.test(ua) ? 'Firefox' : '') : isFirefox ? 'Firefox' : /edg\//.test(ua) ? 'Edge' : /opr\//.test(ua) ? 'Opera' : (navigator.brave ? 'Brave' : (/chrome\/|chromium\//.test(ua) ? 'Chrome' : ''));
+    if (ctaBrowserName) {
+      document.querySelectorAll('[data-cta-browser-label]').forEach((el) => {
+        el.textContent = 'Add to ' + ctaBrowserName;
+      });
+    }
 
     if (!isBot && isFirefox && currentPath !== '/download' && currentPath !== '/download.html') {
       const amoUrl = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
