@@ -143,15 +143,20 @@
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-3xl mx-auto space-y-8">
     <header class="text-center space-y-3">
-      <h1 class="text-3xl sm:text-4xl font-black text-gray-900">Sorry to See You Go</h1>
-      <p class="text-gray-600 leading-relaxed">I am Benjamin Cook, the sole developer of Sweepr DeepBlock. If something broke or looked wrong, tell me below so I can fix it.</p>
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900">Sweepr DeepBlock is removed</h1>
+      <p class="text-gray-600 leading-relaxed">I'm Benjamin Cook, and I build Sweepr DeepBlock on my own. Pick the reason you removed it. I use the totals to decide what to fix first.</p>
     </header>
     <form id="uninstallForm" class="glass-card p-6 bg-white border border-gray-200 rounded-2xl space-y-4">
       <div class="space-y-2 text-base">
-        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="ads_missed"><span>Ads still showed on YouTube or another site</span></label>
-        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="site_broken"><span>A website layout or login broke</span></label>
-        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="trial_ended"><span>7-day Pro trial ended</span></label>
-        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="tabs_slept"><span>Background tabs slept too soon</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="ads_missed"><span>Ads still showed</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="site_broken"><span>A site broke</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="trial_ended"><span>My trial ended</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="too_expensive"><span>Too expensive</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="too_many_prompts"><span>Too many prompts</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="privacy_concern"><span>Worried about permissions or privacy</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="switched_blocker"><span>Switched to another blocker</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="tabs_slept"><span>Tabs slept too soon</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="other"><span>Something else</span></label>
       </div>
       <div>
         <label for="brokenSiteUrl" class="block text-sm font-bold text-gray-800 mb-1">Which site broke? (optional, site name only, for example bbc.co.uk)</label>
@@ -180,7 +185,7 @@
         <li><strong>Direct help:</strong> Message me anytime on the <a href="/support" class="text-emerald-700 underline font-semibold">Support page</a>.</li>
       </ul>
       <div class="flex flex-wrap gap-3 pt-2">
-        <a href="/download" class="btn btn-go text-sm font-bold px-5">Reinstall Sweepr DeepBlock</a>
+        <a href="/download" class="btn min-h-[48px] bg-white border border-emerald-300 text-emerald-900 text-sm font-bold px-5 no-underline">Reinstall Sweepr DeepBlock</a>
         <a href="/support" class="btn bg-white border border-gray-300 text-gray-800 text-sm font-bold px-5">Contact Support</a>
       </div>
     </div>
@@ -204,8 +209,21 @@
         e.preventDefault();
         var r = document.querySelector('input[name="reason"]:checked');
         var reason = r ? r.value : 'unspecified';
+        // TR-157: new reasons roll up to the original churn buckets so reports stay comparable.
+        var REASON_BUCKET = {
+          ads_missed: 'ads_missed',
+          site_broken: 'site_broken',
+          trial_ended: 'trial_ended',
+          tabs_slept: 'tabs_slept',
+          too_expensive: 'trial_ended',
+          too_many_prompts: 'unspecified',
+          privacy_concern: 'unspecified',
+          switched_blocker: 'unspecified',
+          other: 'unspecified'
+        };
+        var reasonBucket = REASON_BUCKET[reason] || 'unspecified';
         if (typeof window.sweeprTrackEvent === 'function') {
-          window.sweeprTrackEvent('extension_uninstalled_feedback', { reason: reason });
+          window.sweeprTrackEvent('extension_uninstalled_feedback', { reason: reason, reason_bucket: reasonBucket });
         }
         document.getElementById('uninstallAck').classList.remove('hidden');
         var emailEl = document.getElementById('uninstallEmail');
