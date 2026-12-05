@@ -3076,7 +3076,20 @@ async function readBody(req, maxBytes = MAX_BODY_BYTES) {
   }
 }
 
-function renderCheckoutSuccessPage(acc, isCancelled = false) {
+// TR-139: purchase value is what Stripe actually charged on the first invoice (minor units).
+function getInvoiceAmountPaidMinor(sub) {
+  const inv = sub && sub.latest_invoice && typeof sub.latest_invoice === 'object' ? sub.latest_invoice : null;
+  if (!inv) return null;
+  const paid = Number(inv.amount_paid);
+  return Number.isFinite(paid) && paid >= 0 ? Math.round(paid) : null;
+}
+
+function minorToMajorAmount(minor, currency) {
+  const cfg = PRICING_BY_CURRENCY[String(currency || 'gbp').toLowerCase()];
+  return cfg && cfg.zeroDecimal ? Math.round(minor) : Number((minor / 100).toFixed(2));
+}
+
+function renderCheckoutSuccessPage(acc, isCancelled = false, paidInvoice = null) {
   if (isCancelled) {
     return `<!DOCTYPE html>
 <html lang="en">
@@ -3098,7 +3111,7 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
   }
 
   const rawKey = HIGH_ENTROPY_LICENSE_KEY_RE.test(String(acc?.licenseKey || '')) ? String(acc.licenseKey).trim().toUpperCase() : '';
-  const licenseKey = escapeHtml(rawKey || 'Check your confirmation email for your SWEEPR-DB key');
+  const licenseKey = escapeHtml(rawKey);
   const email = escapeHtml(acc?.email || '');
   const planLabel = escapeHtml(
     acc?.plan === 'suite_annual'
@@ -3109,10 +3122,10 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
       ? '6-Month Plan'
       : 'Monthly Plan'
   );
-  const purchaseCurrency = String(acc?.currency || 'GBP').trim().toUpperCase() || 'GBP';
+  const purchaseCurrency = String(paidInvoice?.currency || acc?.currency || 'GBP').trim().toUpperCase() || 'GBP';
   const hasRamTamer = true;
   const localizedPurchasePricing = buildLocalizedPricing(null, purchaseCurrency);
-  const purchaseMinorAmount =
+  const listMinorAmount =
     acc?.plan === 'suite_annual'
       ? localizedPurchasePricing.suiteAnnualAmount
       : acc?.plan === 'annual'
@@ -3120,6 +3133,9 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
       : acc?.plan === 'six_month'
       ? localizedPurchasePricing.sixMonthAmount
       : localizedPurchasePricing.introMonthlyAmount;
+  // TR-139: prefer the amount Stripe charged (latest_invoice.amount_paid); the plan price is only a fallback
+  // for page loads that did not re-fetch the subscription.
+  const purchaseMinorAmount = Number.isFinite(paidInvoice?.amountPaidMinor) ? paidInvoice.amountPaidMinor : listMinorAmount;
   const purchaseValue = Number(
     (purchaseMinorAmount / localizedPurchasePricing.divisor).toFixed(localizedPurchasePricing.zeroDecimal ? 0 : 2)
   );
@@ -3193,15 +3209,15 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
     </div>
 
     <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 space-y-3 text-left">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+      ${rawKey ? `<div class="flex items-center justify-between gap-3 border-b border-slate-800 pb-3">
         <div>
           <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Extension License Key</div>
           <div id="licenseKeyText" class="font-mono text-xl sm:text-2xl font-black text-emerald-400 tracking-wider mt-0.5">${licenseKey}</div>
         </div>
-        <button onclick="navigator.clipboard.writeText(document.getElementById('licenseKeyText').textContent.trim()); this.textContent='Copied ✓';" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer">
+        <button type="button" aria-live="polite" onclick="(async (btn) => { try { await navigator.clipboard.writeText(document.getElementById('licenseKeyText').textContent.trim()); btn.textContent = 'Copied'; } catch (e) { btn.textContent = 'Select and copy the key above'; } })(this)" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer">
           Copy Key
         </button>
-      </div>
+      </div>` : `<p class="text-sm text-slate-300 border-b border-slate-800 pb-3">Your key is on its way to your email. If it is not there in a few minutes, email <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-300 underline">support@sweeprdeepblock.com</a>.</p>`}
       <div class="text-xs text-slate-400 space-y-1 pt-2 border-t border-slate-800/80">
         <div class="font-bold text-slate-200 mb-1">Unlocked on your account (Up to 5 Devices — Desktop or Mobile):</div>
         <div>✓ YouTube &amp; Banner Ad Blocker + Element Zapper</div>
@@ -5347,16 +5363,18 @@ function getCachedDynamicDelta() {
         (sum, it) => sum + (it.price?.unit_amount || 0) * (it.quantity || 1),
         0
       );
+      const amountPaidMinor = getInvoiceAmountPaidMinor(sub);
+      const chargedMinorAmount = amountPaidMinor !== null ? amountPaidMinor : totalAmount || 5999;
 
       if (sub.metadata?.ref) acc.ref = sub.metadata.ref;
       await syncSubscriptionWithSweeprCrm(acc, {
-        amountCents: totalAmount || 5999,
+        amountCents: chargedMinorAmount,
         currency: sub.currency || 'gbp',
         ref: sub.metadata?.ref || acc.ref,
         notes: `Stripe Live Subscription ${sub.id} (${acc.licenseKey})`
       });
 
-      const conversionValue = Number(((totalAmount || 5999) / 100).toFixed(2));
+      const conversionValue = minorToMajorAmount(chargedMinorAmount, sub.currency || 'gbp');
       const conversionCurrency = String(sub.currency || 'gbp').toUpperCase();
       const contentIds = [`deepblock_${acc.plan || 'annual'}`];
 
@@ -5720,6 +5738,7 @@ function getCachedDynamicDelta() {
     }
 
     let acc = (accountId ? accountsById.get(accountId) : null) || null;
+    let paidInvoice = null;
     if (subscriptionId && STRIPE_SECRET_KEY) {
       try {
         const sub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(subscriptionId)}`, {
@@ -5734,6 +5753,13 @@ function getCachedDynamicDelta() {
           res.writeHead(302, { Location: '/login?error=verify_required' });
           return res.end();
         }
+        const amountPaidMinor = getInvoiceAmountPaidMinor(sub);
+        if (amountPaidMinor !== null) {
+          paidInvoice = {
+            amountPaidMinor,
+            currency: String(sub.latest_invoice.currency || sub.currency || '').toUpperCase()
+          };
+        }
         acc = upsertLocalAccount({
           email: acc?.email || sub.metadata?.email || 'customer@sweeprdeepblock.com',
           country: sub.metadata?.country || acc?.country || 'GB',
@@ -5746,6 +5772,7 @@ function getCachedDynamicDelta() {
         await syncPayPalCustomerEmail(sub, acc);
         if (sub.metadata?.ref) acc.ref = sub.metadata.ref;
         await syncSubscriptionWithSweeprCrm(acc, {
+          amountCents: paidInvoice ? paidInvoice.amountPaidMinor : undefined,
           currency: sub.currency || acc?.currency || 'gbp',
           ref: sub.metadata?.ref || acc.ref,
           notes: `Checkout Success Verified ${sub.id} (${acc.licenseKey})`
@@ -5762,7 +5789,7 @@ function getCachedDynamicDelta() {
       return res.end();
     }
 
-    return sendHtml(res, 200, renderCheckoutSuccessPage(acc, false));
+    return sendHtml(res, 200, renderCheckoutSuccessPage(acc, false, paidInvoice));
   }
 
   if (req.method === 'GET' && pathname === '/checkout/cancel') {
