@@ -408,9 +408,9 @@
     <div class="card">
       <div style="font-size:17px;font-weight:900;margin-bottom:8px">Mobile &amp; Desktop Coverage</div>
       <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:700"><span>Firefox for Android (MV3 Add-on)</span><a href="https://addons.mozilla.org/en-US/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener" style="color:var(--accent-fg);text-decoration:none">Install ↗</a></div>
-      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:700"><span>Desktop Extension (Chrome / Edge / Firefox / Safari / Brave)</span><span style="color:var(--accent-fg)">Available Now</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:700"><span>Desktop: Chrome, Edge, Brave, Opera and Firefox</span><span style="color:var(--accent-fg)">Live</span></div>
       <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:700"><span>SWEEPR DoH / Android VpnService</span><span style="color:var(--muted)">Planned</span></div>
-      <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:13.5px;font-weight:700"><span>Native iOS Safari Web Extension (v1.4.1)</span><span style="color:var(--accent-fg)">App Store Submission in Progress</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:13.5px;font-weight:700"><span>Safari (Mac, iPhone and iPad)</span><span style="color:var(--muted)">Waiting for App Store approval</span></div>
     </div>
 
     <details class="card" style="padding:14px 16px">
@@ -421,7 +421,7 @@
       <div style="margin-top:10px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;line-height:1.45">
         <div>• <strong>Firefox for Android:</strong> Runs the full SWEEPR Deepblock extension natively on Android phones &amp; tablets (ads, cookie banners, URL trackers).</div>
         <div>• <strong>Android Companion App:</strong> Checks your device's system Private DNS status and stores your 5-device license activation.</div>
-        <div>• <strong>iOS &amp; macOS Safari Web Extension (v1.4.1):</strong> Native Safari Web Extension shipped in v1.4.1 (App Store submission in progress), covered under your 5-device Pro license and no-card 7-day full Pro trial.</div>
+        <div>• <strong>Safari on Mac and iPhone:</strong> The Safari version is built and waiting for App Store approval. When it goes live, your Pro licence covers it as one of your 5 devices.</div>
       </div>
     </details>
 
@@ -543,12 +543,12 @@ function refreshMobileShieldStatus(openSettings) {
   const dnsText = document.getElementById('privateDnsStateText');
 
   if (isIOSDevice) {
-    if (orbLabel) orbLabel.textContent = 'SAFARI v1.4.1';
-    if (headline) headline.textContent = 'Native Safari Web Extension (v1.4.1)';
+    if (orbLabel) orbLabel.textContent = 'SAFARI IN REVIEW';
+    if (headline) headline.textContent = 'Safari: waiting for App Store approval';
     if (dnsText) dnsText.textContent = 'App Store Review';
     if (msg) {
       msg.style.color = 'var(--muted)';
-      msg.textContent = 'SWEEPR Deepblock v1.4.1 ships a native Safari Web Extension for macOS & iOS (App Store submission in progress), plus Chrome/Edge/Firefox on desktop and Firefox for Android.';
+      msg.textContent = 'Sweepr DeepBlock for iPhone and iPad is waiting for App Store approval. Today you can use it on a computer in Chrome, Edge, Brave, Opera or Firefox.';
     }
     return;
   }

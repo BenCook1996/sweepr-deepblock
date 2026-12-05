@@ -380,6 +380,20 @@
         });
       }
 
+      try {
+        const presetSubject = new URLSearchParams(window.location.search).get('subject');
+        const subjectInput = document.getElementById('supportSubject');
+        if (presetSubject && subjectInput && !subjectInput.value) {
+          subjectInput.value = presetSubject.slice(0, 120);
+          if (presetSubject === 'Safari notify') {
+            const messageInput = document.getElementById('supportMessage');
+            if (messageInput && !messageInput.value) messageInput.value = 'Please email me when Sweepr DeepBlock for Safari is live.';
+            const generalChip = chipsWrap && chipsWrap.querySelector('[data-category-val="general"]');
+            if (generalChip) generalChip.click();
+          }
+        }
+      } catch (e) {}
+
       form.addEventListener('submit', async function(e) {
         e.preventDefault();
         btn.disabled = true;

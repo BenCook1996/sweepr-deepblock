@@ -16,7 +16,7 @@
 - **Google Chrome Web Store:** [SWEEPR DeepBlock: Ad Blocker & Cookie Blocker](https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc) (`bkdfhdgmglfancgpkcbdceinfdlccmpc`)
 - **Microsoft Edge Add-ons:** [SWEEPR DeepBlock for Edge](https://microsoftedge.microsoft.com/addons/detail/pbidlabhfmaoghmofkaegcgjgmaajhop) (`pbidlabhfmaoghmofkaegcgjgmaajhop`)
 - **Mozilla Firefox & Firefox for Android (AMO):** [SWEEPR DeepBlock for Firefox](https://addons.mozilla.org/en-US/firefox/addon/sweepr-deepblock/) (`extension@sweeprdeepblock.com`)
-- **Apple Safari (macOS 13+ & iOS 16+):** Native Web Extension wrapper (`safari/SWEEPR DeepBlock.xcodeproj`, bundle ID `com.sweeprdeepblock.safari`), distributed via [https://sweeprdeepblock.com/download](https://sweeprdeepblock.com/download)
+- **Apple Safari (macOS 13+ & iOS 16+):** In App Store review, not live yet. The native Web Extension wrapper is in this repo (`safari/SWEEPR DeepBlock.xcodeproj`, bundle ID `com.sweeprdeepblock.safari`).
 - **Opera Add-ons:** [SWEEPR DeepBlock for Opera](https://addons.opera.com/en/extensions/details/sweepr-deepblock/)
 - **Direct Packages & Release Assets:** See [GitHub Releases](https://github.com/BenCook1996/sweepr-deepblock/releases) or [https://sweeprdeepblock.com/download](https://sweeprdeepblock.com/download)
 
