@@ -154,14 +154,23 @@
         <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="tabs_slept"><span>Background tabs slept too soon</span></label>
       </div>
       <div>
-        <label for="brokenSiteUrl" class="block text-sm font-bold text-gray-800 mb-1">Optional site URL or note</label>
-        <input id="brokenSiteUrl" type="text" placeholder="example.com" class="w-full p-3 rounded-xl border border-gray-300 text-base min-h-[48px]">
+        <label for="brokenSiteUrl" class="block text-sm font-bold text-gray-800 mb-1">Which site broke? (optional, site name only, for example bbc.co.uk)</label>
+        <input id="brokenSiteUrl" type="text" inputmode="url" autocomplete="off" maxlength="200" placeholder="bbc.co.uk" class="w-full p-3 rounded-xl border border-gray-300 text-base min-h-[48px]">
       </div>
+      <div>
+        <label for="uninstallEmail" class="block text-sm font-bold text-gray-800 mb-1">Your email (optional, only if you want a reply)</label>
+        <input id="uninstallEmail" type="email" autocomplete="email" maxlength="200" aria-describedby="uninstallEmailHelp" class="w-full p-3 rounded-xl border border-gray-300 text-base min-h-[48px]">
+        <p id="uninstallEmailHelp" class="text-sm text-gray-600 mt-1 mb-0 max-w-prose">If you add your email, I get your reason and the site name as a support ticket and I reply to you. If you leave it blank, I only count the reason.</p>
+      </div>
+      <p id="billingWarning" class="p-3 rounded-xl border border-amber-300 bg-amber-50 text-base text-gray-900 m-0 max-w-prose"><strong>Removing the extension does not cancel a paid plan.</strong> To stop renewal, cancel in the <strong>Customer Portal</strong>.</p>
       <div class="flex flex-wrap gap-3">
-        <button type="submit" class="btn btn-go min-h-[48px] px-5 text-base font-bold">Send Feedback</button>
-        <a rel="nofollow" href="/login" class="btn min-h-[48px] px-5 text-base font-bold bg-gray-100 text-gray-900 no-underline">Cancel Subscription</a>
+        <button type="submit" class="btn btn-go min-h-[48px] px-5 text-base font-bold">Send reason</button>
+        <a rel="nofollow" href="/login" aria-describedby="billingWarning" class="btn min-h-[48px] px-5 text-base font-bold bg-gray-100 text-gray-900 no-underline">Cancel my renewal</a>
       </div>
-      <p id="uninstallAck" class="hidden text-base font-bold text-emerald-800 m-0 max-w-prose">Saved. For a quick 14-day refund or fix, email support@sweeprdeepblock.com.</p>
+      <div role="status" aria-live="polite" style="margin-top:0">
+        <p id="uninstallAck" class="hidden text-base font-bold text-emerald-800 m-0 mt-4 max-w-prose">Thanks. If you paid in the last 14 days, email support@sweeprdeepblock.com with your checkout email for a full refund.</p>
+        <p id="uninstallTicketMsg" class="hidden text-base text-gray-800 m-0 mt-4 max-w-prose"></p>
+      </div>
     </form>
     <div class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <h2 class="text-xl font-extrabold text-gray-900">Common Quick Fixes</h2>
@@ -177,15 +186,57 @@
     </div>
   </main>
   <script>
-    document.getElementById('uninstallForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var r = document.querySelector('input[name="reason"]:checked');
-      var site = (document.getElementById('brokenSiteUrl').value || '').slice(0, 120);
-      if (typeof window.sweeprTrackEvent === 'function') {
-        window.sweeprTrackEvent('extension_uninstalled_feedback', { reason: r ? r.value : 'unspecified', site: site });
+    (function () {
+      var form = document.getElementById('uninstallForm');
+      var sent = false;
+      function toDomain(value) {
+        var v = String(value || '').trim().toLowerCase();
+        if (!v || v.indexOf('@') !== -1) return '';
+        try {
+          var host = new URL(/^[a-z][a-z0-9+.-]*:\/\//.test(v) ? v : 'https://' + v).hostname;
+          host = host.replace(/^www\./, '');
+          return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) ? host.slice(0, 120) : '';
+        } catch (err) {
+          return '';
+        }
       }
-      document.getElementById('uninstallAck').classList.remove('hidden');
-    });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var r = document.querySelector('input[name="reason"]:checked');
+        var reason = r ? r.value : 'unspecified';
+        if (typeof window.sweeprTrackEvent === 'function') {
+          window.sweeprTrackEvent('extension_uninstalled_feedback', { reason: reason });
+        }
+        document.getElementById('uninstallAck').classList.remove('hidden');
+        var emailEl = document.getElementById('uninstallEmail');
+        var email = (emailEl && emailEl.value || '').trim();
+        if (!email || sent) return;
+        if (emailEl.checkValidity && !emailEl.checkValidity()) return;
+        sent = true;
+        var domain = toDomain(document.getElementById('brokenSiteUrl').value);
+        var msgEl = document.getElementById('uninstallTicketMsg');
+        fetch('/api/support', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            category: 'uninstall',
+            subject: 'Uninstall feedback: ' + reason,
+            message: 'Reason: ' + reason + '\nSite: ' + (domain || 'not given')
+          })
+        }).then(function (res) {
+          return res.json().then(function (data) { return res.ok && data && data.ok; });
+        }).then(function (ok) {
+          if (!ok) throw new Error('not_ok');
+          msgEl.textContent = 'I have your note and will reply to ' + email + '.';
+          msgEl.classList.remove('hidden');
+        }).catch(function () {
+          sent = false;
+          msgEl.textContent = 'Your note did not send. Please email support@sweeprdeepblock.com.';
+          msgEl.classList.remove('hidden');
+        });
+      });
+    })();
   </script>
   <footer class="mt-auto pt-8 pb-24 md:pb-8 text-center text-gray-500 text-xs sm:text-sm border-t border-gray-200/70">
     <div class="max-w-5xl mx-auto px-4">
