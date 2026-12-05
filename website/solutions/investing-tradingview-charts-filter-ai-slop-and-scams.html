@@ -187,13 +187,13 @@
       <div class="space-y-3">
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.0 • Investing &amp; TradingView Clean Charts Guide</span>
         <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">How to Clean Up Investing.com &amp; Financial Market Portals From Sponsored Clutter, Sponsored Junk &amp; Malvertising Redirects</h1>
-        <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Looking for a reliable way to stop intrusive broker ad takeovers, floating video widgets, AI-generated financial slop, and high-frequency ad auction loops on Investing.com and TradingView market portals? SWEEPR Deepblock v1.4.0 neutralizes video and display ad injections with 36,019 static Manifest V3 declarativeNetRequest rules, auto-rejects cookie consent banners across 160 CMP frameworks, and passes 8/8 anti-detection checks.</p>
+        <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Looking for a reliable way to stop intrusive broker ad takeovers, floating video widgets, and high-frequency ad auction loops on Investing.com and TradingView market portals? SWEEPR Deepblock v1.4.1 neutralizes video and display ad injections with 36,019 static Manifest V3 declarativeNetRequest rules, auto-rejects cookie consent banners across 160 CMP frameworks, and passes 8/8 anti-detection checks.</p>
       </div>
     </header>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Why Legacy Ad Blockers Struggle on Investing.com &amp; Financial Market Portals in 2026</h2>
-      <div class="space-y-2"><p class="leading-relaxed">Across <strong>Investing.com and Financial Market Portals</strong>, traders encounter broker ad takeovers, sticky video players, promoted AI-slop widgets, and continuous real-time bidding (RTB) ad refresh loops. Basic static lists often trigger client-side anti-adblock checks, freeze page scrolling after cookie overlays, or leave empty ad frames around live charts.</p>
+      <div class="space-y-2"><p class="leading-relaxed">Across <strong>Investing.com and Financial Market Portals</strong>, traders encounter broker ad takeovers, sticky video players, sponsored recommendation boxes, and continuous real-time bidding (RTB) ad refresh loops. Basic static lists often trigger client-side anti-adblock checks, freeze page scrolling after cookie overlays, or leave empty ad frames around live charts.</p>
       <p class="leading-relaxed"><strong>SWEEPR Deepblock v1.4.0</strong> pairs Chromium and Firefox Manifest V3 <code>declarativeNetRequest</code> rules (<code>#1</code>, <code>#2</code>, <code>#10</code>, <code>#11</code>, <code>#214 coinzilla.com</code>, <code>#223 a-ads.com</code>, <code>#43-#46</code>) with local-first DeepStealth scriptlets and Element Zapper so market charts load cleanly without storing browsing history.</p></div>
     </div>
 
@@ -205,7 +205,7 @@
       <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
         <ul class="list-disc pl-5 space-y-1.5">
           <li><strong>Clean Market Charts Without Sponsored Clutter:</strong> Blocks third-party broker takeovers, Outbrain/Taboola feeds, and malvertising redirect scripts via <code>36,019</code> static MV3 rules plus <code>100</code> OTA delta rules before they hit the DOM.</li>
-          <li><strong>AI Slop &amp; Scam Shield on Search &amp; Market Feeds:</strong> Strips click-tracking query tokens across <code>229</code> parameters (<code>tracker_params.json</code>) and filters low-quality synthetic spam clutter so chart research stays focused.</li>
+          <li><strong>Clean Links, No Scam Scanner:</strong> Strips <code>229</code> tracking tags (<code>tracker_params.json</code>) from the links you click. It does not hide AI-written posts or check whether a site is a scam.</li>
           <li><strong>Automatic Cookie Pop-Up Rejector (160 CMPs):</strong> Programmatically selects &ldquo;Reject All&rdquo; on OneTrust, Quantcast, Didomi, TrustArc, and 160 CMP frameworks while unlocking frozen page scrollbars.</li>
           <li><strong>Total Tab &amp; RAM Tamer with Never Snooze:</strong> Halts background ad-auction loops and calls <code>chrome.tabs.discard()</code> on idle lookup tabs after 10 minutes (or manually with <code>Alt+Shift+Z</code>), while <code>neverSnoozeSites</code> keeps your primary live price-alert tabs active.</li>
           <li><strong>Live 8/8 Anti-Detection Verification:</strong> Audit your browser setup anytime in our <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-Point Adblock &amp; Anti-Detection Test Lab</a>.</li>
@@ -221,7 +221,7 @@
             <tr><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Protection Metric</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Unprotected / Basic Blocker</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">SWEEPR Deepblock v1.4.0</th></tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Sponsored Clutter &amp; Malvertising Redirects</td><td class="px-4 py-3.5 text-gray-700">Broker takeovers, sticky video &amp; AI spam</td><td class="px-4 py-3.5 text-emerald-800 font-semibold">Clean Verified Chart View (36,019 Static DNR Rules)</td></tr>
+            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Sponsored Clutter &amp; Malvertising Redirects</td><td class="px-4 py-3.5 text-gray-700">Broker takeovers &amp; sticky video</td><td class="px-4 py-3.5 text-emerald-800 font-semibold">Clean Verified Chart View (36,019 Static DNR Rules)</td></tr>
             <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Rule Match &amp; Anti-Detection</td><td class="px-4 py-3.5 text-gray-700">250ms-800ms DOM delay &amp; probe walls</td><td class="px-4 py-3.5 text-emerald-800 font-semibold">Pre-DOM DNR + DeepStealth (8/8 Test Lab Pass)</td></tr>
             <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Cookie Consent Pop-Ups</td><td class="px-4 py-3.5 text-gray-700">Manual clicks &amp; frozen scrollbars</td><td class="px-4 py-3.5 text-emerald-800 font-semibold">Auto-Rejected Across 160 CMPs + Scroll Unlock</td></tr>
             <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Multi-Tab Memory Footprint</td><td class="px-4 py-3.5 text-gray-700">High renderer RAM from idle symbol tabs</td><td class="px-4 py-3.5 text-emerald-800 font-semibold">10-Min Idle Hibernation (chrome.tabs.discard + Alt+Shift+Z)</td></tr>
@@ -251,9 +251,9 @@
         <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <picture>
             <source srcset="/store-assets/slide-4-scam-shop-search.webp" type="image/webp">
-            <img src="/store-assets/slide-4-scam-shop-search.png" alt="Sweepr DeepBlock v1.4.0 filtering AI slop and sponsored scam clutter" width="1280" height="800" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
+            <img src="/store-assets/slide-4-scam-shop-search.png" alt="Sweepr DeepBlock slide showing tracking tags cut from a link and the element zapper" width="1280" height="800" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200 shadow-sm">
           </picture>
-          <figcaption class="text-xs text-gray-600 leading-relaxed">AI slop and sponsored malvertising clutter stripped cleanly so organic market data stands out.</figcaption>
+          <figcaption class="text-xs text-gray-600 leading-relaxed">Store slide, not taken on Investing.com: tracking tags cut from a link, and page parts hidden with the zapper.</figcaption>
         </figure>
         <figure class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <picture>

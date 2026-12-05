@@ -410,14 +410,14 @@ describe('Tier 2 — Boundary & Corner Cases (T2-01..T2-32)', () => {
     }
   });
 
-  test('T2-21 (P1-3): 6-Step Demo out-of-order click boundary (5 -> 0 -> 3) updates DOM with 0 errors', { skip: modeSkipReason('cdp') }, async () => {
+  test('T2-21 (P1-3): 5-Step Demo out-of-order click boundary (4 -> 0 -> 3) updates DOM with 0 errors', { skip: modeSkipReason('cdp') }, async () => {
     const page = await browserMgr.ensurePage();
     await browserMgr.setDesktopViewport(page);
     const { audit } = await browserMgr.navigateAndAuditSafe(`${httpTarget.baseUrl}/`, httpTarget.origin);
     assertCleanCdpAudit(audit, 'T2-21 /');
 
     const res = await page.evaluate(`(async () => {
-      const order = [5, 0, 3];
+      const order = [4, 0, 3];
       const out = [];
       for (const idx of order) {
         const btn = document.querySelector('.demo-step-btn[data-step="' + idx + '"]');
@@ -435,9 +435,9 @@ describe('Tier 2 — Boundary & Corner Cases (T2-01..T2-32)', () => {
       return { ok: true, out };
     })()`);
     assert.equal(res.ok, true, 'Demo step buttons must exist');
-    assert.equal(res.out[0].counter, 'Step 6 of 6');
-    assert.equal(res.out[1].counter, 'Step 1 of 6');
-    assert.equal(res.out[2].counter, 'Step 4 of 6');
+    assert.equal(res.out[0].counter, 'Step 5 of 5');
+    assert.equal(res.out[1].counter, 'Step 1 of 5');
+    assert.equal(res.out[2].counter, 'Step 4 of 5');
     assert.ok(res.out[0].src && res.out[1].src && res.out[2].src);
   });
 

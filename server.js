@@ -8471,6 +8471,7 @@ function getCachedDynamicDelta() {
             '- **Cookie Pop-Up Handling:** Auto-clicks Reject All across 160 CMP frameworks with scroll restoration',
             '- **URL Tracker Stripping:** Strips 229 tracking query parameters at the network layer',
             '- **Tab Memory Management:** Total Tab and RAM Tamer sleeps idle tabs after 10 minutes via tabs.discard',
+            '- **Not in v1.4.1:** Search-result filtering, and scam or fake-shop warnings',
             `- **Trial & Pricing:** 7-day no-card full Pro trial; ${formatGbp(GBP_PLAN_PRICES.introMonthly)} first month then ${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, ${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat, or ${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr Complete Suite across ${MAX_DEVICES_PER_LICENSE} devices`,
             '- **Refunds & Cancellation:** 14-day full refund handled in 1 business day; 1-click cancel in /login',
             '- **Supported Browsers:** Live on Chrome, Microsoft Edge, Brave, Opera, and Firefox (Desktop & Android). Apple Safari is in App Store review.',

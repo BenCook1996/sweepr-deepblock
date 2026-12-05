@@ -578,7 +578,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     }
   });
 
-  test('T1-11 (P1-3): Real-Time Glue Card, 6-step clickable demo & Next-Step 3-card grid', { skip: modeSkipReason(['http', 'cdp']) }, async () => {
+  test('T1-11 (P1-3): Real-Time Glue Card, 5-step clickable demo & Next-Step 3-card grid', { skip: modeSkipReason(['http', 'cdp']) }, async () => {
     if (shouldRunMode('http') && httpTarget) {
       for (const r of ['/', '/download', '/pricing', '/setup/google-chrome-manifest-v3', '/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026']) {
         const res = await httpRequest(httpTarget.baseUrl, r);
@@ -606,7 +606,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
 
       const stepCheck = await page.evaluate(`(async () => {
         const btns = Array.from(document.querySelectorAll('.demo-step-btn'));
-        if (btns.length !== 6) return { ok: false, count: btns.length };
+        if (btns.length !== 5) return { ok: false, count: btns.length };
         const counters = [];
         for (let i = 0; i < btns.length; i += 1) {
           btns[i].click();
@@ -622,8 +622,8 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
           imgSrc: img?.getAttribute('src') || ''
         };
       })()`);
-      assert.equal(stepCheck.ok, true, `Expected 6 demo steps, got ${stepCheck.count}`);
-      assert.deepEqual(stepCheck.counters, ['Step 1 of 6', 'Step 2 of 6', 'Step 3 of 6', 'Step 4 of 6', 'Step 5 of 6', 'Step 6 of 6']);
+      assert.equal(stepCheck.ok, true, `Expected 5 demo steps, got ${stepCheck.count}`);
+      assert.deepEqual(stepCheck.counters, ['Step 1 of 5', 'Step 2 of 5', 'Step 3 of 5', 'Step 4 of 5', 'Step 5 of 5']);
     }
   });
 

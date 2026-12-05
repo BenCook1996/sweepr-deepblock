@@ -55,7 +55,7 @@ describe('Tier 4 — Real-World End-User & Crawler Scenarios (T4-01..T4-15)', ()
     await httpTarget?.stop().catch(() => {});
   });
 
-  test('T4-01 (Mobile Shopper 360x800): / -> #mobileNavDrawer -> 6-step Demo -> /pricing -> /order', { skip: modeSkipReason('cdp') }, async () => {
+  test('T4-01 (Mobile Shopper 360x800): / -> #mobileNavDrawer -> 5-step Demo -> /pricing -> /order', { skip: modeSkipReason('cdp') }, async () => {
     const page = await browserMgr.ensurePage();
     await browserMgr.setMobileViewport(page);
 
@@ -74,7 +74,7 @@ describe('Tier 4 — Real-World End-User & Crawler Scenarios (T4-01..T4-15)', ()
       const drawerLinks = drawer ? Array.from(drawer.querySelectorAll('a')) : [];
       const visibleDrawerLinks = drawerLinks.filter(a => a.getBoundingClientRect().height >= 47.5);
       const demoSteps = [];
-      for (let i = 0; i < 6; i += 1) {
+      for (let i = 0; i < 5; i += 1) {
         const b = document.querySelector('.demo-step-btn[data-step="' + i + '"]');
         if (b) {
           b.click();
@@ -97,7 +97,7 @@ describe('Tier 4 — Real-World End-User & Crawler Scenarios (T4-01..T4-15)', ()
     assert.ok(homeUi.menuBtnHeight >= 47.5, `Menu button height=${homeUi.menuBtnHeight}`);
     assert.ok(homeUi.drawerTotal >= 6, `Expected >=6 drawer links, got ${homeUi.drawerTotal}`);
     assert.ok(homeUi.drawerTallEnough >= 6, `Expected >=6 drawer links >=48px, got ${homeUi.drawerTallEnough}`);
-    assert.deepEqual(homeUi.demoSteps, ['Step 1 of 6', 'Step 2 of 6', 'Step 3 of 6', 'Step 4 of 6', 'Step 5 of 6', 'Step 6 of 6']);
+    assert.deepEqual(homeUi.demoSteps, ['Step 1 of 5', 'Step 2 of 5', 'Step 3 of 5', 'Step 4 of 5', 'Step 5 of 5']);
 
     const priceRes = await browserMgr.navigateAndAuditSafe(`${httpTarget.baseUrl}/pricing`, httpTarget.origin);
     assertCleanCdpAudit(priceRes.audit, 'T4-01 mobile /pricing');

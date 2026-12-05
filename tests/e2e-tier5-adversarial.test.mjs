@@ -709,8 +709,8 @@ describe('T5-03: Interactive UI components work cleanly in headless Chrome', { c
       assert.equal(res.navClosed, true);
       assert.equal(res.langOpen, true);
       assert.equal(res.langClosed, true);
-      assert.equal(res.stepCount, 6);
-      assert.equal(res.counter4, 'Step 4 of 6');
+      assert.equal(res.stepCount, 5);
+      assert.equal(res.counter4, 'Step 4 of 5');
       assert.equal(res.srcChanged, true);
     } finally {
       await desk.close();
