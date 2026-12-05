@@ -235,7 +235,8 @@ describe('Tier 3 — Cross-Feature Combinations (T3-01..T3-18)', () => {
       assert.match(res.bodyText, /id=["']interactiveDemo["']/);
       assert.match(res.bodyText, /id=["']glueStatusCard["']/);
 
-      const webpPaths = [...res.bodyText.matchAll(/["'](\/(?:screenshots|store-assets)\/[a-z0-9-]+\.webp)["']/gi)].map(
+      // P2-3: srcset now lists width candidates ("/x-320.webp 320w, ..."), so match URLs followed by a quote, space or comma.
+      const webpPaths = [...res.bodyText.matchAll(/["'\s,](\/(?:screenshots|store-assets)\/[a-z0-9-]+\.webp)(?=["'\s,])/gi)].map(
         (m) => m[1]
       );
       assert.ok(webpPaths.length >= 1, `${route} must reference local .webp assets`);

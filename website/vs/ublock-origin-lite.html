@@ -241,11 +241,11 @@
 
     <section class="grid grid-cols-1 md:grid-cols-2 gap-4">
       <div class="glass-card bg-white border border-gray-200 rounded-2xl p-4 space-y-2">
-        <picture><source srcset="/screenshots/devtools-network-blocked-real.webp" type="image/webp"><img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools network panel showing blocked scripts" width="1360" height="920" loading="lazy" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
+        <picture><source srcset="/screenshots/devtools-network-blocked-real-320.webp 320w, /screenshots/devtools-network-blocked-real-480.webp 480w, /screenshots/devtools-network-blocked-real-960.webp 960w, /screenshots/devtools-network-blocked-real.webp 1360w" sizes="(min-width: 1024px) 448px, (min-width: 768px) 42vw, calc(100vw - 68px)" type="image/webp"><img src="/screenshots/devtools-network-blocked-real.png" alt="Chrome DevTools network panel showing blocked scripts" width="1360" height="920" loading="lazy" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
         <p class="text-gray-700 leading-relaxed">Chrome stops ad scripts natively before page layout starts.</p>
       </div>
       <div class="glass-card bg-white border border-gray-200 rounded-2xl p-4 space-y-2">
-        <picture><source srcset="/store-assets/slide-3-cookie-autoreject.webp" type="image/webp"><img src="/store-assets/slide-3-cookie-autoreject.png" alt="Sweepr DeepBlock cookie auto-reject preview" width="1280" height="800" loading="lazy" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
+        <picture><source srcset="/store-assets/slide-3-cookie-autoreject-320.webp 320w, /store-assets/slide-3-cookie-autoreject-480.webp 480w, /store-assets/slide-3-cookie-autoreject-960.webp 960w, /store-assets/slide-3-cookie-autoreject.webp 1280w" sizes="(min-width: 1024px) 448px, (min-width: 768px) 42vw, calc(100vw - 68px)" type="image/webp"><img src="/store-assets/slide-3-cookie-autoreject.png" alt="Sweepr DeepBlock cookie auto-reject preview" width="1280" height="800" loading="lazy" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
         <p class="text-gray-700 leading-relaxed">Automated Reject All keeps pages scrollable without manual clicks.</p>
       </div>
     </section>
@@ -275,7 +275,7 @@
       </div>
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         <div class="md:col-span-7 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
-          <picture><source id="demoStageWebp" srcset="/screenshots/deepblock-popup-real.webp" type="image/webp"><img id="demoStageImg" src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock popup in Chrome" width="1280" height="800" loading="lazy" class="w-full h-auto block" /></picture>
+          <picture><source id="demoStageWebp" srcset="/screenshots/deepblock-popup-real-320.webp 320w, /screenshots/deepblock-popup-real-480.webp 480w, /screenshots/deepblock-popup-real.webp 840w" sizes="(min-width: 1024px) 536px, (min-width: 768px) 50vw, calc(100vw - 68px)" type="image/webp"><img id="demoStageImg" src="/screenshots/deepblock-popup-real.png" alt="Sweepr DeepBlock popup in Chrome" width="1280" height="800" loading="lazy" class="w-full h-auto block" /></picture>
         </div>
         <div class="md:col-span-5 space-y-3">
           <h3 id="demoStepTitle" class="text-base font-extrabold text-gray-900">1. Pin &amp; Start Your 7-Day Trial</h3>
@@ -286,6 +286,13 @@
     <script>
       (function(){
         // 2026-12-05 (P1-32): step_name strings and step images changed; step_index (1,2,3,5,6) and demo_version unchanged (TR-72/TR-78). Annotate dashboards on ship day.
+        var WEBP_W = {"deepblock-popup-real": [320, 480, 840], "chrome-task-manager-ram-real": [320, 480, 960, 1120], "devtools-network-blocked-real": [320, 480, 960, 1360], "slide-1-hero-before-after": [320, 480, 960, 1280], "slide-2-video-streaming": [320, 480, 960, 1280], "slide-3-cookie-autoreject": [320, 480, 960, 1280], "slide-4-scam-shop-search": [320, 480, 960, 1280], "slide-5-ram-tamer-privacy": [320, 480, 960, 1280]};
+        function webpSet(png) {
+          var base = png.replace(/\.png$/i, '');
+          var ws = WEBP_W[base.split('/').pop()];
+          if (!ws) return base + '.webp';
+          return ws.map(function(w, k) { return (k === ws.length - 1 ? base + '.webp ' : base + '-' + w + '.webp ') + w + 'w'; }).join(', ');
+        }
         var steps = [
           { stepIndex: 1, img: '/screenshots/deepblock-popup-real.png', alt: 'Sweepr DeepBlock popup in Chrome', title: '1. Pin & Start Your 7-Day Trial', desc: 'Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.' },
           { stepIndex: 2, img: '/store-assets/slide-1-hero-before-after.png', alt: 'Store graphic: a YouTube video page without and with Sweepr DeepBlock', title: '2. YouTube video ads muted and skipped', desc: 'When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.' },
@@ -302,7 +309,7 @@
             var title = document.getElementById('demoStepTitle');
             var desc = document.getElementById('demoStepDesc');
             var counter = document.getElementById('demoStepCounter');
-            if (webpSrc) webpSrc.srcset = s.img.replace(/\.png$/i, '.webp');
+            if (webpSrc) webpSrc.srcset = webpSet(s.img);
             if (img) { img.src = s.img; img.alt = s.alt; }
             if (title) title.textContent = s.title;
             if (desc) desc.textContent = s.desc;

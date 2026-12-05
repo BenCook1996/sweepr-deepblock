@@ -45,6 +45,7 @@
   .site-header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
   .brand { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 800; font-size: 17px; color: var(--text); text-decoration: none; }
   .brand img { width: 28px; height: 28px; border-radius: 7px; }
+  .brand picture { display: flex; }
   .brand span span { color: var(--accent); }
   .site-nav { display: flex; gap: 4px; flex-wrap: wrap; }
   .site-nav a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 10px; font-size: 15px; font-weight: 600; color: var(--text-sub); text-decoration: none; border-radius: 8px; }
@@ -88,7 +89,7 @@
 
   <header class="site-header">
     <div class="site-header-inner">
-      <a href="/" class="brand"><img src="/icon-128.png" alt="" width="28" height="28"><span>Sweepr <span>DeepBlock</span></span></a>
+      <a href="/" class="brand"><picture><source srcset="/icon-28.webp 1x, /icon-56.webp 2x" type="image/webp"><img src="/icon-128.png" alt="" width="28" height="28"></picture><span>Sweepr <span>DeepBlock</span></span></a>
       <nav class="site-nav" aria-label="Main">
         <a href="/pricing">Pricing</a>
         <a href="/support">Support</a>
