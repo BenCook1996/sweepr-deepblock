@@ -206,22 +206,31 @@
       const bar = document.createElement('div');
       bar.id = 'sweeprConsentBar';
       bar.setAttribute('role', 'region');
-      bar.setAttribute('aria-label', 'Google Analytics choice');
+      const consentCopy = {
+        en: { region: 'Google Analytics choice', ask: 'Can I count your visit with Google Analytics? ', how: 'How I use it', yes: 'Yes', no: 'No' },
+        de: { region: 'Auswahl zu Google Analytics', ask: 'Darf ich Ihren Besuch mit Google Analytics zählen? ', how: 'So nutze ich es (Englisch)', yes: 'Ja', no: 'Nein' },
+        fr: { region: 'Choix pour Google Analytics', ask: 'Puis-je compter votre visite avec Google Analytics ? ', how: 'Comment je l’utilise (en anglais)', yes: 'Oui', no: 'Non' },
+        es: { region: 'Elección sobre Google Analytics', ask: '¿Puedo contar tu visita con Google Analytics? ', how: 'Cómo lo uso (en inglés)', yes: 'Sí', no: 'No' }
+      };
+      let pageLang = 'en';
+      try { pageLang = String((document.documentElement && document.documentElement.lang) || 'en').slice(0, 2).toLowerCase(); } catch (e) {}
+      const copy = consentCopy[pageLang] || consentCopy.en;
+      bar.setAttribute('aria-label', copy.region);
       bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#ffffff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 16px rgba(0,0,0,0.08);padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;box-sizing:border-box;max-width:100vw;font-size:16px;line-height:1.5;color:#111827';
 
       const text = document.createElement('p');
       text.style.cssText = 'margin:0';
-      text.appendChild(document.createTextNode('Can I count your visit with Google Analytics? '));
+      text.appendChild(document.createTextNode(copy.ask));
       const link = document.createElement('a');
       link.href = '/privacy#site-analytics';
-      link.textContent = 'How I use it';
+      link.textContent = copy.how;
       link.style.cssText = 'color:#047857;text-decoration:underline;display:inline-flex;align-items:center;min-height:48px';
       text.appendChild(link);
       bar.appendChild(text);
 
       const buttons = document.createElement('div');
       buttons.style.cssText = 'display:flex;gap:8px';
-      [['Yes', 'granted'], ['No', 'denied']].forEach(([label, value]) => {
+      [[copy.yes, 'granted'], [copy.no, 'denied']].forEach(([label, value]) => {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.textContent = label;
