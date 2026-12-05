@@ -326,12 +326,15 @@
   .nav-tab.active { color: var(--accent-fg); background: var(--accent-soft); }
 </style>
   
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-01MNBQSL9K"></script>
+  <script async src="/metrics/js?id=G-01MNBQSL9K"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
     gtag('js', new Date());
-    gtag('config', 'G-01MNBQSL9K');
+    gtag('config', 'G-01MNBQSL9K', {
+      transport_url: window.location.origin + '/metrics',
+      first_party_collection: true
+    });
   </script>
   <meta property="og:image" content="https://sweeprdeepblock.com/og/ios-app.png">
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/ios-app.png">

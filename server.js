@@ -164,6 +164,72 @@ function getClientIp(req) {
   return String(req.socket?.remoteAddress || '127.0.0.1').replace(/^::ffff:/, '');
 }
 
+// Analytics privacy (TR-97): Google only ever gets a /24 (IPv4) or /48 (IPv6) prefix,
+// and page URLs keep only the funnel params plan, ref, src, install and utm_*.
+function truncateIpForAnalytics(ip) {
+  const raw = String(ip || '').trim().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/i, '');
+  const kind = net.isIP(raw);
+  if (kind === 4) {
+    const p = raw.split('.');
+    return `${p[0]}.${p[1]}.${p[2]}.0`;
+  }
+  if (kind === 6) {
+    const addr = raw.split('%')[0].toLowerCase();
+    const halves = addr.split('::');
+    const head = halves[0] ? halves[0].split(':') : [];
+    const tail = halves.length > 1 && halves[1] ? halves[1].split(':') : [];
+    const tailCount = tail.reduce((n, g) => n + (g.includes('.') ? 2 : 1), 0);
+    const groups = halves.length > 1
+      ? [...head, ...Array(Math.max(0, 8 - head.length - tailCount)).fill('0'), ...tail]
+      : head;
+    const first3 = groups.slice(0, 3).map((g) => (parseInt(g, 16) || 0).toString(16));
+    while (first3.length < 3) first3.push('0');
+    return `${first3.join(':')}::`;
+  }
+  return '';
+}
+
+const ANALYTICS_URL_PARAM_ALLOW = new Set(['plan', 'ref', 'src', 'install']);
+function sanitizeAnalyticsUrl(rawUrl, maxLen = 300) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return '';
+  let u;
+  try {
+    u = new URL(s, PUBLIC_URL);
+  } catch {
+    return '';
+  }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+  const kept = new URLSearchParams();
+  for (const [k, v] of u.searchParams) {
+    const lk = k.toLowerCase();
+    if (ANALYTICS_URL_PARAM_ALLOW.has(lk) || /^utm_[a-z0-9_]+$/.test(lk)) kept.append(k, v);
+  }
+  u.search = kept.toString();
+  u.hash = '';
+  u.username = '';
+  u.password = '';
+  return u.toString().slice(0, maxLen);
+}
+
+// Cleans dl/dr and removes any client-sent _uip in a GA4 param set. Returns true if changed.
+function scrubAnalyticsParams(params, maxLen) {
+  let changed = false;
+  for (const key of ['dl', 'dr']) {
+    if (!params.has(key)) continue;
+    const before = params.get(key);
+    const clean = sanitizeAnalyticsUrl(before, maxLen);
+    if (clean) params.set(key, clean);
+    else params.delete(key);
+    if (clean !== before) changed = true;
+  }
+  if (params.has('_uip')) {
+    params.delete('_uip');
+    changed = true;
+  }
+  return changed;
+}
+
 const rateLimitBuckets = new Map();
 function checkRateLimit(req, bucketName, maxRequests = 30, windowMs = 60000, scopeByIp = true) {
   const ip = getClientIp(req);
@@ -8273,7 +8339,7 @@ function getCachedDynamicDelta() {
       return res.end();
     }
   }
-  // First-Party GA4 Script & Measurement Proxy (/metrics/js, /metrics/g/collect, /metrics/collect, /metrics/_/, /api/analytics/event)
+  // First-Party GA4 Script & Measurement Proxy (/metrics/js, /metrics/g/collect, /metrics/collect, /metrics/_/, /api/analytics/event). Google gets a /24 or /48 IP prefix and allowlisted URL params only (TR-97).
   if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/metrics/js') {
     const tagId = (parsedUrl.searchParams.get('id') || 'G-01MNBQSL9K').replace(/[^A-Za-z0-9_-]/g, '');
     try {
@@ -8314,18 +8380,29 @@ function getCachedDynamicDelta() {
       const ua = String(req.headers['user-agent'] || '');
       if (!BOT_UA_RE.test(ua)) {
         const rawPost = req.method === 'POST' ? await readRawBody(req, 64 * 1024).catch(() => '') : '';
-        const clientIp = getClientIp(req);
+        const anonIp = truncateIpForAnalytics(getClientIp(req));
         const qs = new URLSearchParams(parsedUrl.search || '');
-        if (clientIp && !qs.has('_uip')) qs.set('_uip', clientIp);
+        scrubAnalyticsParams(qs, 1000);
+        if (anonIp) qs.set('_uip', anonIp);
+        const cleanPost = rawPost
+          ? String(rawPost)
+              .split('\n')
+              .map((line) => {
+                if (!line) return line;
+                const lp = new URLSearchParams(line);
+                return scrubAnalyticsParams(lp, 1000) ? lp.toString() : line;
+              })
+              .join('\n')
+          : '';
         const targetUrl = `https://region1.google-analytics.com/g/collect?${qs.toString()}`;
         fetch(targetUrl, {
           method: req.method,
           headers: {
             'User-Agent': ua || 'Mozilla/5.0',
             'Content-Type': req.headers['content-type'] || 'text/plain;charset=UTF-8',
-            'X-Forwarded-For': clientIp
+            ...(anonIp ? { 'X-Forwarded-For': anonIp } : {})
           },
-          body: req.method === 'POST' && rawPost ? rawPost : undefined,
+          body: req.method === 'POST' && cleanPost ? cleanPost : undefined,
           signal: AbortSignal.timeout(3000)
         }).catch(() => {});
       }
@@ -8372,6 +8449,7 @@ function getCachedDynamicDelta() {
     if (!eventName) return sendJson(res, 400, { ok: false });
     const params = body.params && typeof body.params === 'object' ? body.params : {};
     const clientIp = getClientIp(req);
+    const anonIp = truncateIpForAnalytics(clientIp);
     const ua = String(req.headers['user-agent'] || 'Mozilla/5.0');
     const gaCookieMatch = String(req.headers.cookie || '').match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)/);
     const cid = String(
@@ -8384,11 +8462,14 @@ function getCachedDynamicDelta() {
       tid: 'G-01MNBQSL9K',
       cid,
       en: eventName,
-      dl: String(body.url || `${PUBLIC_URL}${body.path || '/'}`).slice(0, 300),
-      dt: String(body.title || 'SWEEPR Deepblock').slice(0, 120),
-      _uip: clientIp
+      dl: sanitizeAnalyticsUrl(body.url || `${PUBLIC_URL}${body.path || '/'}`, 300) || `${PUBLIC_URL}/`,
+      dt: String(body.title || 'SWEEPR Deepblock').slice(0, 120)
     });
-    if (body.referrer) gaQs.set('dr', String(body.referrer).slice(0, 300));
+    if (anonIp) gaQs.set('_uip', anonIp);
+    if (body.referrer) {
+      const cleanRef = sanitizeAnalyticsUrl(body.referrer, 300);
+      if (cleanRef) gaQs.set('dr', cleanRef);
+    }
     for (const [k, v] of Object.entries(params)) {
       const cleanKey = String(k).replace(/[^a-zA-Z0-9_]/g, '').slice(0, 32);
       if (!cleanKey || v === undefined || v === null) continue;
@@ -8401,7 +8482,7 @@ function getCachedDynamicDelta() {
     if (!BOT_UA_RE.test(ua)) {
       fetch(`https://region1.google-analytics.com/g/collect?${gaQs.toString()}`, {
         method: 'POST',
-        headers: { 'User-Agent': ua, 'X-Forwarded-For': clientIp },
+        headers: { 'User-Agent': ua, ...(anonIp ? { 'X-Forwarded-For': anonIp } : {}) },
         signal: AbortSignal.timeout(3000)
       }).catch(() => {});
 

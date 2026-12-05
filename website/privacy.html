@@ -173,7 +173,7 @@
         Privacy Policy &amp; <span style="color: var(--accent);">Data Protection</span>
       </h1>
       <p class="text-gray-600 max-w-2xl mx-auto leading-relaxed">
-        Last updated: 3 December 2026. Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock.
+        Last updated: 5 December 2026. Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock.
       </p>
     </header>
 
@@ -193,21 +193,21 @@
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Account &amp; Licensing (Pro Only):</strong> When you buy Pro or sign into <code class="text-emerald-700 font-semibold">/login</code>, I save your email and plan tier. I also keep login codes and a one-way device hash for your 5-device limit. Free installs never save your email or profile.</li>
           <li><strong>Billing &amp; Payments:</strong> Stripe and PayPal handle all card, Apple Pay, Google Pay, and PayPal orders. Both follow PCI-DSS Level 1 rules. I never see or store your card number or CVV.</li>
-          <li><strong>Cookieless Site Analytics:</strong> This site uses session-only IDs (<code class="font-mono text-xs">sessionStorage</code>) and zero ad cookies. It counts page visits and plan clicks.</li>
+          <li><strong>Site analytics (Google Analytics 4):</strong> I count page visits and button clicks. Google Analytics sets first-party <code class="font-mono text-xs">_ga</code> cookies. My server sends Google a shortened form of your IP address with each hit, so it can guess your country. The last part of the address is cut off first. Page addresses keep only the plan, ref, src, install and utm_ tags. Google does not get your name or email.</li>
           <li><strong>Support Emails:</strong> When you write to support@sweeprdeepblock.com, I read your name, email, and note. I use them only to help you.</li>
           <li><strong>Zero Browsing Logs:</strong> The browser extension never sends visited links, page text, or searches to my servers.</li>
         </ul>
 
         <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-gray-700 space-y-2">
-          <div class="font-extrabold text-gray-900">1A. Anonymous Extension Health Events (6 Events Only)</div>
-          <p>The extension sends 6 anonymous lifecycle pings to <code class="text-emerald-700 font-semibold">/api/telemetry</code> to verify install health. None contain URLs, hostnames, IPs, or personal IDs:</p>
+          <div class="font-extrabold text-gray-900">1A. Extension status pings (6 kinds)</div>
+          <p>The extension sends 6 kinds of status ping to <code class="text-emerald-700 font-semibold">/api/telemetry</code>. Each carries a random install ID that stays the same until you uninstall, plus your browser, OS, language and a country guess from your time zone. My server passes your IP address to my customer records system with each ping. No ping includes a page address or anything you typed.</p>
           <ul class="list-disc pl-5 space-y-1">
-            <li><code class="font-semibold text-gray-900">extension_installed</code>: sent once at install with browser family and version.</li>
+            <li><code class="font-semibold text-gray-900">extension_installed</code>: sent once, with the version, whether it was a new install or an update, and whether site access was granted.</li>
             <li><code class="font-semibold text-gray-900">protection_active</code>: sent once when filter rules turn on.</li>
             <li><code class="font-semibold text-gray-900">first_value_seen</code>: sent once on the first blocked ad or test pass.</li>
             <li><code class="font-semibold text-gray-900">welcome_tab_choice</code>: sent when you pick an onboarding option locally.</li>
             <li><code class="font-semibold text-gray-900">milestone_reached</code>: sent when local block totals pass 100, 1,000, or 10,000 items.</li>
-            <li><code class="font-semibold text-gray-900">heartbeat</code>: weekly version check with zero user data.</li>
+            <li><code class="font-semibold text-gray-900">heartbeat</code>: sent once a week, with whether you are on Free or Pro and whether site access is granted.</li>
           </ul>
         </div>
       </section>
@@ -235,7 +235,7 @@
         <h2 class="text-xl font-extrabold text-gray-900">4. Service Providers &amp; Zero Advertising Pixels</h2>
         <p>The browser extension runs zero third-party SDKs or trackers. This website works only with named infrastructure partners:</p>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Google Analytics 4 (Measurement ID <code class="text-xs">G-01MNBQSL9K</code>):</strong> First-party transport counts page visits. It sets no cross-site ad cookies.</li>
+          <li><strong>Google Analytics 4 (Measurement ID <code class="text-xs">G-01MNBQSL9K</code>):</strong> Requests go to my own domain first (<code class="text-xs">/metrics</code>), then on to Google with the shortened IP address. I do this so analytics still loads when a browser blocks Google domains.</li>
           <li><strong>Stripe, Inc. &amp; PayPal:</strong> Handle checkout payments, billing addresses, and fraud checks.</li>
           <li><strong>Zero Third-Party Advertising Pixels:</strong> Sweepr DeepBlock runs zero Meta, Reddit, Microsoft UET, or third-party ad pixels. This applies to <code class="text-emerald-700 font-semibold">sweeprdeepblock.com</code> and the extension. First-party UX checks never share data with ad networks.</li>
           <li><strong>Cloudflare &amp; Railway:</strong> Provide HTTPS encryption, CDN caching, and backend API hosting.</li>
