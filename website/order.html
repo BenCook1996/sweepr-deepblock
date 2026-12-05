@@ -723,6 +723,7 @@
           </div>
 
           
+          <p id="introPriceNote" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-sm p-3 rounded-lg" role="status" aria-live="polite"></p>
           <div class="pt-3">
             <button type="submit" id="submitBtn" class="btn-purchase w-full h-13 py-3.5 px-6 rounded-full text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer shadow-lg">
               <svg class="w-5 h-5 text-white fill-current shrink-0" viewBox="0 0 20 20">
@@ -898,6 +899,7 @@
   <script>
     let selectedPlan = 'annual'; // 'annual' | 'six_month' | 'monthly'
     let isDiscountApplied = false;
+    let introUsedBefore = false;
     let isRamTamerAdded = true;
     let activeWinbackTier = '';
     let isD60FreeRamTamer = false;
@@ -1239,6 +1241,8 @@
     function selectCheckoutPlan(plan) {
       if (plan === 'suite_annual' || plan === 'six_month' || plan === 'monthly' || plan === 'annual') {
         selectedPlan = plan;
+        if (plan === 'monthly' && !introUsedBefore) isDiscountApplied = true;
+        if (plan !== 'monthly') hideIntroPriceNote();
         try { sessionStorage.setItem('deepblock_selected_plan', plan); } catch (e) {}
         updateOrderUI();
         if (orderDraftTouched) saveOrderDraft(true, false);
@@ -1527,6 +1531,7 @@
         updateOrderUI();
       } else if (p === 'monthly') {
         selectedPlan = 'monthly';
+        isDiscountApplied = true;
         updateOrderUI();
       } else {
         selectedPlan = 'annual';
@@ -1735,6 +1740,10 @@
           })
         });
         const data = await res.json();
+        if (isIntroFallback(data)) {
+          applyIntroFallback(data);
+          return;
+        }
         if (!res.ok || !data.clientSecret) {
           throw new Error(data.error || 'Unable to start Google Pay subscription.');
         }
@@ -1832,6 +1841,11 @@
                 })
               });
               const data = await res.json();
+              if (isIntroFallback(data)) {
+                ev.complete('fail');
+                applyIntroFallback(data);
+                return;
+              }
               if (!res.ok || !data.clientSecret) {
                 ev.complete('success');
                 showError(data.error || 'Payment failed.');
@@ -1932,6 +1946,7 @@
     }
 
     function showDiscountModal(force = false) {
+      if (introUsedBefore) return;
       if (!force && (discountModalShown || isDiscountApplied)) return;
       discountModalShown = true;
       clearTimeout(inactivityTimer);
@@ -2079,6 +2094,11 @@
           });
 
           const subData = await subRes.json();
+          if (isIntroFallback(subData)) {
+            restoreButtons();
+            applyIntroFallback(subData);
+            return;
+          }
           if (!subRes.ok || !subData.clientSecret) {
             throw new Error(subData.error || 'Unable to initiate card payment.');
           }
@@ -2140,6 +2160,11 @@
         });
 
         const subData = await subRes.json();
+        if (isIntroFallback(subData)) {
+          restoreButtons();
+          applyIntroFallback(subData);
+          return;
+        }
         if (subRes.ok && subData.redirectUrl) {
           const nextUrl = safeRedirectUrl(subData.redirectUrl, '');
           if (!nextUrl) {
@@ -2157,6 +2182,45 @@
       } catch (err) {
         showError(err.message || 'An unexpected error occurred. Please verify your details.');
         restoreButtons();
+      }
+    }
+
+    function isIntroFallback(data) {
+      return Boolean(data && (data.introNotEligible || data.introUnavailable));
+    }
+
+    function applyIntroFallback(data) {
+      if (data.introNotEligible) introUsedBefore = true;
+      isDiscountApplied = false;
+      updateOrderUI();
+      const note = document.getElementById('introPriceNote');
+      if (note) {
+        const msg = data.error || '';
+        // Render the live region first, then set its text, so screen readers announce it.
+        note.textContent = '';
+        note.classList.remove('hidden');
+        setTimeout(() => {
+          note.textContent = msg;
+          note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50);
+      }
+    }
+
+    function hideIntroPriceNote() {
+      const note = document.getElementById('introPriceNote');
+      if (note) {
+        note.classList.add('hidden');
+        note.textContent = '';
+      }
+    }
+
+    function resetIntroAfterEmailEdit() {
+      if (!introUsedBefore) return;
+      introUsedBefore = false;
+      hideIntroPriceNote();
+      if (selectedPlan === 'monthly') {
+        isDiscountApplied = true;
+        updateOrderUI();
       }
     }
 
@@ -2203,6 +2267,8 @@
     if (emailInputEl) {
       emailInputEl.addEventListener('blur', captureOrderLead);
       emailInputEl.addEventListener('change', captureOrderLead);
+      emailInputEl.addEventListener('input', resetIntroAfterEmailEdit);
+      emailInputEl.addEventListener('change', resetIntroAfterEmailEdit);
     }
 
     document.getElementById('orderForm').addEventListener('submit', (e) => {

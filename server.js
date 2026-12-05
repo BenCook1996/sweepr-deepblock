@@ -525,8 +525,19 @@ async function getOrCreateIntroCoupon(currency, discountAmount) {
     });
     cachedIntroCoupons.set(couponId, created.id);
     return created.id;
-  } catch {
-    return STRIPE_COUPON;
+  } catch (createErr) {
+    // Another request may have created the coupon a moment ago: look it up once more.
+    try {
+      const retry = await stripeRequest('GET', `coupons/${encodeURIComponent(couponId)}`);
+      if (retry && retry.id) {
+        cachedIntroCoupons.set(couponId, retry.id);
+        return retry.id;
+      }
+    } catch {}
+    // STRIPE_COUPON is a fixed GBP amount_off coupon. Never attach it to another currency (TR-92).
+    if (normCurr === 'gbp' && STRIPE_COUPON && STRIPE_COUPON !== couponId) return STRIPE_COUPON;
+    console.error(`[intro-coupon] could not get or create ${couponId}: ${createErr && createErr.message ? createErr.message : createErr}`);
+    return '';
   }
 }
 
@@ -4940,6 +4951,13 @@ function getCachedDynamicDelta() {
       !existingAcc?.introDiscountUsed &&
       !usedIntroDiscountEmails.has(email) &&
       !usedIntroDiscountEmails.has(canonicalEmail);
+    if (applyDiscount && !eligibleForIntroDiscount) {
+      // Returning customer: do not silently charge the full price after the page showed the intro price (TR-95).
+      return sendJson(res, 409, {
+        error: `You have used the ${localizedPricing.introMonthlyFormatted} intro month before, so today is ${localizedPricing.monthlyFormatted}.`,
+        introNotEligible: true
+      });
+    }
     const acc = upsertLocalAccount({
       email,
       name,
@@ -5060,6 +5078,13 @@ function getCachedDynamicDelta() {
         !isAnnual && !isSixMonth && eligibleForIntroDiscount
           ? await getOrCreateIntroCoupon(localizedPricing.currency, localizedPricing.introSavingsAmount)
           : '';
+      if (!isAnnual && !isSixMonth && eligibleForIntroDiscount && !introCouponId) {
+        console.error(`[create-subscription] intro coupon unavailable for ${localizedPricing.currency}; no charge made`);
+        return sendJson(res, 409, {
+          error: `I could not add the ${localizedPricing.introMonthlyFormatted} first month just now, so today is ${localizedPricing.monthlyFormatted}. Pay that now, or try again in a few minutes for ${localizedPricing.introMonthlyFormatted}.`,
+          introUnavailable: true
+        });
+      }
 
       const hostOrigin = resolveTrustedOrigin(req);
 
