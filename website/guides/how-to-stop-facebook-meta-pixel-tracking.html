@@ -191,7 +191,7 @@
       <p>Understanding the boundary between browser requests and server-to-server tracking keeps your privacy setup realistic:</p>
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>Client-side Meta Pixel (<code>fbevents.js</code>) — Blocked:</strong> Static DNR rule <code>#48</code> (<code>||connect.facebook.net/*/fbevents.js</code>) cancels the pixel script request before it runs, preventing Meta from reading browser cookies, referrer paths, and DOM events across third-party sites.</li>
-        <li><strong>Outbound Click Identifiers (<code>fbclid</code> / <code>igshid</code>) — Stripped:</strong> Rule <code>#6</code> in <code>tracker_params.json</code> automatically strips <code>fbclid</code>, <code>igshid</code>, and 18 other parameters on navigation so visited sites cannot tie your session back to a Facebook or Instagram ad click.</li>
+        <li><strong>Outbound Click Identifiers (<code>fbclid</code> / <code>igshid</code>) — Stripped:</strong> One rule strips 229 tracking tags from links, including <code>fbclid</code> and <code>igshid</code>. The site you land on can't match your visit to the ad you clicked.</li>
         <li><strong>Server-Side Meta Conversions API (CAPI) — Server-to-Server:</strong> When you log in or place an order on a merchant site, the merchant's own web server can transmit hashed email/order metadata directly to Meta's API over its backend network. Because that HTTP request never leaves your browser, no MV3 extension can intercept it.</li>
       </ul></div>
     </section>

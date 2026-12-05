@@ -228,7 +228,7 @@
         </div>
         <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">HTML5 Canvas Fingerprinting</h2>
         <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">Definition:</strong> HTML5 Canvas Fingerprinting is a stateless tracking technique that instructs your browser to draw hidden 2D text and shapes on a canvas element and hashes the resulting pixel array via toDataURL() to generate a hardware-correlated identifier.</p>
-        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v1.4.1 Handles It:</strong> Slight differences in GPU shaders, graphics drivers, and OS font rasterization produce consistent signatures across sessions even in Incognito mode. SWEEPR Deepblock v1.4.1 blocks known third-party fingerprinting and analytics scripts at the DNR network layer before they execute.</p>
+        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v1.4.1 Handles It:</strong> Your graphics card draws text a little differently from other machines, so the result can follow you, even in Incognito. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party tracking scripts, including some that run this check. It does not change what your canvas returns, so a site's own script can still read it.</p>
       </div>
       <div class="pt-3 border-t border-gray-200">
         <a href="/tools/test-lab" class="text-xs font-bold text-emerald-700 hover:underline no-underline">Run Browser Test Lab &rarr;</a>
@@ -267,7 +267,7 @@
         </div>
         <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">Server-Side Ad Injection (SSAI)</h2>
         <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">Definition:</strong> Server-Side Ad Injection (SSAI) stitches video advertisements directly into the primary media stream or player state object so simple domain blocking alone cannot separate the ad from the video.</p>
-        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v1.4.1 Handles It:</strong> SWEEPR Deepblock v1.4.1 combines MV3 network rules with a document_start MAIN-world content script that strips ad-slot configurations and cleans residual pre-roll containers without tripping player warnings.</p>
+        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v1.4.1 Handles It:</strong> When YouTube sends its ads as a separate list, Sweepr DeepBlock deletes that list before the player starts. When ads are stitched into the video itself, as on Twitch, it can't. <a href="/guides/how-to-block-twitch-midroll-commercials-without-black-screen" class="text-emerald-700 font-semibold underline">The Twitch guide</a> lists what works there.</p>
       </div>
       <div class="pt-3 border-t border-gray-200">
         <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="text-xs font-bold text-emerald-700 hover:underline no-underline">YouTube MV3 Ad-Block Guide &rarr;</a>
@@ -293,7 +293,7 @@
         </div>
         <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">AudioContext Fingerprinting</h2>
         <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">Definition:</strong> AudioContext fingerprinting uses the browser OfflineAudioContext API to generate a silent mathematical oscillator signal and pass it through a DynamicsCompressorNode, hashing the floating-point output.</p>
-        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v1.4.1 Handles It:</strong> Because CPU floating-point implementations and OS audio stacks process DSP math slightly differently, the resulting hash can contribute to a device fingerprint. Blocking third-party telemetry scripts in v1.4.1 prevents those scripts from running.</p>
+        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v1.4.1 Handles It:</strong> Your device does the maths a little differently from other devices, so the result can help identify you. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party scripts that do this. It does not disguise the result.</p>
       </div>
       <div class="pt-3 border-t border-gray-200">
         <a href="/vs/ublock-origin-lite" class="text-xs font-bold text-emerald-700 hover:underline no-underline">Compare MV3 Content Blockers &rarr;</a>
@@ -306,7 +306,7 @@
         </div>
         <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">WebGL GPU Hardware Fingerprinting</h2>
         <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">Definition:</strong> WebGL hardware fingerprinting queries the browser WebGLRenderingContext and the WEBGL_debug_renderer_info extension to extract unmasked GPU vendor strings, graphics card models, and shader precision.</p>
-        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v1.4.1 Handles It:</strong> Combined with screen resolution and hardware concurrency, WebGL renderer strings narrow down browser uniqueness. SWEEPR Deepblock v1.4.1 blocks third-party analytics and ad-tech scripts before they query WebGL context attributes.</p>
+        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v1.4.1 Handles It:</strong> Your graphics card reports its name, and with your screen size that can help pick out your browser. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party scripts that collect this. It does not hide what your graphics card reports.</p>
       </div>
       <div class="pt-3 border-t border-gray-200">
         <a href="/benchmarks" class="text-xs font-bold text-emerald-700 hover:underline no-underline">Review v1.4.1 Benchmarks &rarr;</a>
@@ -426,7 +426,7 @@
       </a>
       <a href="/pricing" class="glass-card p-4 bg-white border border-slate-200/90 hover:border-emerald-400 rounded-2xl no-underline transition-all block">
         <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Pricing</div>
-        <div class="text-sm font-bold text-slate-900 leading-snug">Plans From &pound;29.99/yr, 14-Day Refund</div>
+        <div class="text-sm font-bold text-slate-900 leading-snug">&pound;1.99 first month, then &pound;4.99 a month or &pound;29.99 a year. 14-day refund.</div>
       </a>
         <a href="/tools/test-lab" class="glass-card p-4 bg-white border border-slate-200/90 hover:border-emerald-400 rounded-2xl no-underline transition-all block">
         <div class="text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">Live Diagnostic</div>

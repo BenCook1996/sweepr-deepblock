@@ -183,7 +183,7 @@
       <div class="space-y-4 text-sm text-gray-700 leading-relaxed">
       <p>Here is what happens at the browser level when you read Threads on <code>threads.net</code> and click external links:</p>
       <ul class="list-disc pl-5 space-y-1.5">
-        <li><strong>Outbound <code>fbclid</code> / <code>igshid</code> stripping:</strong> <code>tracker_params.json</code> (<code>#6</code>) strips <code>fbclid</code>, <code>igshid</code>, and 18 other parameters on navigation so destination websites cannot link your visit back to Meta referral IDs.</li>
+        <li><strong>Outbound <code>fbclid</code> / <code>igshid</code> stripping:</strong> <code>fbclid</code>, <code>igshid</code> and the other tracking tags (229 in total) are removed when you click, so the next site cannot use <code>fbclid</code> to tie your visit to your Meta account.</li>
         <li><strong>Third-party pixel &amp; popunder defense:</strong> Static DNR rule <code>#48</code> blocks <code>connect.facebook.net/*/fbevents.js</code> on external blogs, while <code>#34–#36</code> and <code>POPUNDER_TAB_URL_REGEX</code> block popunder traps on external links.</li>
         <li><strong>Element Zapper &amp; Tab RAM Tamer:</strong> Hide static desktop sidebar boxes via <strong>Hide Element</strong> and press <strong><code>Alt+Shift+Z</code></strong> to snooze idle social tabs.</li>
       </ul></div>

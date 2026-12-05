@@ -493,13 +493,13 @@ fs.writeFileSync(
     description: 'Bloquez les pubs, traqueurs et refusez les bandeaux cookies Didomi et Quantcast conformément à la CNIL sans figer le défilement.',
     badge: `SWEEPR Deepblock v${VERSION} · Moteur Manifest V3 pour la France`,
     h1: 'Bloquez les pubs et refusez les bandeaux cookies Didomi automatiquement',
-    lead: `Les éditeurs français s’appuient massivement sur les bandeaux Didomi et Quantcast ainsi que sur des enchères publicitaires multipartenaires. ${PRODUCT_FACTS.name} v${VERSION} automatise le refus conforme à l’Article 82 de la CNIL, applique ${STATIC_RULES_FMT} règles statiques C++ et protège jusqu’à ${PRODUCT_FACTS.devicesIncluded} appareils.`,
+    lead: `Sweepr DeepBlock refuse les cookies à votre place : « Continuer sans accepter » sur Didomi, « Tout refuser » sur Quantcast, puis il débloque la page. Il bloque la pub avec ${String(STATIC_RULES).replace(/\B(?=(\d{3})+(?!\d))/g, '&#8239;')} règles intégrées. Une licence couvre ${PRODUCT_FACTS.devicesIncluded} appareils.`,
     guideLink: '/tools/test-lab',
     guideLabel: 'Lancer le Test Lab →',
     ctaInstall: 'Essai gratuit de 7 jours',
     ctaPro: 'Débloquer Deepblock Pro',
-    regulatoryTitle: 'Conformité CNIL Article 82 & Maîtrise de l’écosystème Didomi / Quantcast',
-    regulatoryLead: 'Les recommandations de la <strong>CNIL (Article 82)</strong> exigent une option « Continuer sans accepter » équivalente à l’acceptation. Sans automatisation du refus réel, les scripts publicitaires continuent de charger et les fenêtres modales figent le défilement.',
+    regulatoryTitle: 'Comment Sweepr DeepBlock refuse les cookies Didomi et Quantcast',
+    regulatoryLead: 'Selon la <strong>CNIL</strong>, qui contrôle l’article 82 de la loi Informatique et Libertés, refuser les cookies doit être aussi simple que les accepter. Sans automatisation du refus réel, les scripts publicitaires continuent de charger et les fenêtres modales figent le défilement.',
     regulatoryCards: [
       {
         tag: 'Filtrage C++ DNR',

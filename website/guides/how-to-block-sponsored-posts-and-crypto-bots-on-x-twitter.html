@@ -191,7 +191,7 @@
       <p>Be clear on how X delivers ads so you know what to expect from any MV3 browser extension:</p>
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>External Ad &amp; Telemetry Endpoint (Blocked by DNR):</strong> Static rule <code>#47</code> (and <code>abp_filter_list.txt</code>) blocks <code>||ads-twitter.com^</code> at the network layer before conversion beacons load.</li>
-        <li><strong>Outbound Click Tracking Stripped:</strong> Rule <code>#6</code> in <code>tracker_params.json</code> removes <code>twclid</code>, <code>utm_source</code>, <code>utm_medium</code>, <code>utm_campaign</code>, <code>utm_term</code>, <code>utm_content</code>, and 14 other click IDs on navigation.</li>
+        <li><strong>Outbound Click Tracking Stripped:</strong> One rule strips 229 tracking tags from links, including <code>twclid</code>, <code>utm_source</code> and <code>utm_campaign</code>.</li>
         <li><strong>Element Zapper for Sidebar &amp; Promo Boxes:</strong> Right-click persistent "Subscribe to Premium", "Who to follow", or trend-promo cards and select <strong>Hide distracting element on this page</strong> to save a domain selector for <code>x.com</code>.</li>
         <li><strong>Popunder &amp; Malvertising Click Protection:</strong> If a spam reply links off-site to a malvertising or popunder domain, SWEEPR's <code>20,000</code> ad/tracker rules + <code>POPUNDER_TAB_URL_REGEX</code> intercept the destination network and close spawned popunder tabs.</li>
       </ul></div>
