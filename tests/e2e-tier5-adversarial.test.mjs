@@ -1205,13 +1205,17 @@ describe('Tier 5A: Disk HTML inventory, URL_AUDIT_279, NOINDEX_PRUNE & X-Robots-
   });
 
   test('5A.3 .idsig binary, /pair, and /test-lab/results/* emit X-Robots-Tag: noindex, nofollow', async () => {
-    for (const p of ['/SWEEPRDeepblock.apk.idsig', '/download/SWEEPRDeepblock.apk.idsig', '/pair', '/test-lab/results/t5-sample-token']) {
+    for (const p of ['/SWEEPRDeepblock.apk.idsig', '/download/SWEEPRDeepblock.apk.idsig', '/pair', '/test-lab/results/grade-c-score-50']) {
       const res = await fetchWithRetry(`${server.baseUrl}${p}`, { redirect: 'manual' });
       await res.body?.cancel().catch(() => {});
       assert.equal(res.status, 200, `Expected 200 on ${p}, got ${res.status}`);
       const xr = res.headers.get('x-robots-tag') || '';
       assert.ok(/noindex/i.test(xr) && /nofollow/i.test(xr), `${p} missing X-Robots-Tag: noindex, nofollow (got "${xr}")`);
     }
+    const incomplete = await fetchWithRetry(`${server.baseUrl}/test-lab/results/t5-sample-token`, { redirect: 'manual' });
+    await incomplete.body?.cancel().catch(() => {});
+    assert.equal(incomplete.status, 404);
+    assert.ok(/noindex/i.test(incomplete.headers.get('x-robots-tag') || ''), 'incomplete result link must stay noindex');
   });
 });
 

@@ -480,7 +480,7 @@ describe('Tier 2 — Boundary & Corner Cases (T2-01..T2-32)', () => {
     }
   });
 
-  test('T2-25 (P1-6): /test-lab, /test-lab.html, /tools/is-my-adblocker-working -> /tools/test-lab & /test-lab/results/demo-slug', { skip: modeSkipReason('http') }, async () => {
+  test('T2-25 (P1-6): /test-lab, /test-lab.html, /tools/is-my-adblocker-working -> /tools/test-lab & /test-lab/results (complete 200, incomplete 404)', { skip: modeSkipReason('http') }, async () => {
     for (const r of ['/test-lab', '/test-lab.html', '/tools/is-my-adblocker-working']) {
       const res = await httpRequest(httpTarget.baseUrl, r);
       assert.equal(res.status, 301, `${r} must 301 to /tools/test-lab, got ${res.status}`);
@@ -491,9 +491,18 @@ describe('Tier 2 — Boundary & Corner Cases (T2-01..T2-32)', () => {
     assert.equal(lab.status, 200);
     assert.equal(extractCanonical(lab.bodyText), `${CANONICAL_ORIGIN}/tools/test-lab`);
 
-    const ssr = await httpRequest(httpTarget.baseUrl, '/test-lab/results/demo-slug');
+    const ssr = await httpRequest(httpTarget.baseUrl, '/test-lab/results/grade-b-score-75');
     assert.equal(ssr.status, 200);
     assert.equal(extractCanonical(ssr.bodyText), `${CANONICAL_ORIGIN}/tools/test-lab`);
+    assert.match(ssr.bodyText, /6 of 8 checks passed/);
+
+    const forged = await httpRequest(httpTarget.baseUrl, '/test-lab/results/grade-b-score-75?ads=100&dns=100&fp=100');
+    assert.doesNotMatch(forged.bodyText, /100%/);
+
+    const incomplete = await httpRequest(httpTarget.baseUrl, '/test-lab/results/demo-slug');
+    assert.equal(incomplete.status, 404);
+    assert.match(incomplete.bodyText, /This result link is incomplete/);
+    assert.doesNotMatch(incomplete.bodyText, /Grade A|100\/100/);
   });
 
   test('T2-26 (P2-1): Every <img src> & srcset on / and /vs/total-adblock resolves 200 OK + max-age=31536000', { skip: modeSkipReason('http') }, async () => {

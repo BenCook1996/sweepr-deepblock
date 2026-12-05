@@ -204,13 +204,13 @@
         </div>
       </div>
       <div class="flex items-center gap-3 sm:gap-4 flex-wrap justify-center">
-        <div class="text-center px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <div class="text-2xl font-black text-emerald-700 tabular-nums" id="scorePercentBadge">0 / 100</div>
-          <div class="text-[11px] font-bold text-emerald-800 uppercase">Test Score</div>
+        <div id="scorePercentBox" class="text-center px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-2xl font-black text-gray-900 tabular-nums" id="scorePercentBadge" aria-label="Not run yet">-</div>
+          <div class="text-[11px] font-bold text-gray-600 uppercase">Test Score</div>
         </div>
-        <div class="text-center px-5 py-3 rounded-2xl bg-emerald-50 border border-emerald-200">
-          <div class="text-2xl font-black text-emerald-700 tabular-nums" id="passCount">0 / 8</div>
-          <div class="text-[11px] font-bold text-emerald-800 uppercase">Checks Passed</div>
+        <div id="passCountBox" class="text-center px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200">
+          <div class="text-2xl font-black text-gray-900 tabular-nums" id="passCount" aria-label="Not run yet">-</div>
+          <div class="text-[11px] font-bold text-gray-600 uppercase">Checks Passed</div>
         </div>
         <div class="text-center px-5 py-3 rounded-2xl bg-slate-50 border border-slate-200">
           <div class="text-2xl font-black text-gray-900 tabular-nums" id="stealthEventsCount">0</div>
@@ -335,10 +335,10 @@
               vs uBlock Origin Lite &rarr;
             </a>
           </div>
-          <div id="referralStatusHint" class="text-xs font-mono text-emerald-700 pt-1">Generating your anonymous zero-email challenge link...</div>
+          <div id="referralStatusHint" class="text-xs font-mono text-emerald-700 pt-1">Your link is made when you click Copy. No email needed.</div>
         </div>
         <div class="lg:col-span-5">
-          <img id="liveShareCardBadgeImg" src="/api/test-lab/share-card.svg?score=100&amp;blocked=8&amp;ref=verified" alt="SWEEPR Deepblock Live Test Lab Scorecard Badge" width="600" height="315" class="w-full rounded-2xl border border-emerald-200 shadow-sm" loading="lazy" />
+          <img id="liveShareCardBadgeImg" src="/api/test-lab/share-card.svg" alt="Sweepr DeepBlock adblock test share card. It shows your result once the 8 checks finish." width="600" height="315" class="w-full rounded-2xl border border-emerald-200 shadow-sm" loading="lazy" />
         </div>
       </div>
     </section>
@@ -623,9 +623,22 @@
       // Render Results
       const passedTotal = results.filter((r) => r.passed).length;
       const pctScore = Math.round((passedTotal / Math.max(1, results.length)) * 100);
-      document.getElementById('passCount').textContent = `${passedTotal} / ${results.length}`;
+      const passCountEl = document.getElementById('passCount');
+      passCountEl.textContent = `${passedTotal} / ${results.length}`;
+      passCountEl.removeAttribute('aria-label');
       const scoreBadgeEl = document.getElementById('scorePercentBadge');
-      if (scoreBadgeEl) scoreBadgeEl.textContent = `${pctScore} / 100`;
+      if (scoreBadgeEl) {
+        scoreBadgeEl.textContent = `${pctScore} / 100`;
+        scoreBadgeEl.removeAttribute('aria-label');
+      }
+      const allPassed = passedTotal === results.length;
+      ['scorePercentBox', 'passCountBox'].forEach((boxId) => {
+        const box = document.getElementById(boxId);
+        if (box) box.className = `text-center px-5 py-3 rounded-2xl border ${allPassed ? 'bg-emerald-50 border-emerald-200' : 'bg-amber-50 border-amber-200'}`;
+      });
+      [scoreBadgeEl, passCountEl].forEach((el) => {
+        if (el) el.className = `text-2xl font-black tabular-nums ${allPassed ? 'text-emerald-700' : 'text-amber-800'}`;
+      });
       const badge = document.getElementById('overallStatusBadge');
       if (passedTotal === results.length) {
         badge.textContent = '8 of 8 checks passed';
@@ -667,48 +680,104 @@
         )
         .join('');
 
-      // Initialize Zero-Email Viral Scorecard & Referral Link
+      // Share card and referral link. The referral code is made only when the visitor clicks Copy (TR-154).
       try {
-        let deviceSeed = localStorage.getItem('sweepr_db_device_id');
-        if (!deviceSeed) {
-          deviceSeed = 'web_db_' + (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 16) : String(Date.now()));
-          localStorage.setItem('sweepr_db_device_id', deviceSeed);
-        }
-        const refRes = await fetch('/api/referral/create', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ deviceId: deviceSeed, licenseKey: localStorage.getItem('sweepr_license_key') || '' })
-        }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
-        const refCode = (refRes && refRes.code) || 'verified';
-        const challengeUrl = (refRes && refRes.shareUrls && refRes.shareUrls.testLabChallenge) || `${window.location.origin}/test-lab?ref=${refCode}`;
-        const badgeSvgUrl = `https://sweeprdeepblock.com/api/test-lab/share-card.svg?score=${pctScore}&blocked=${passedTotal}&ref=${encodeURIComponent(refCode)}`;
         const badgeImg = document.getElementById('liveShareCardBadgeImg');
         if (badgeImg) {
-          badgeImg.src = `/api/test-lab/share-card.svg?score=${pctScore}&blocked=${passedTotal}&ref=${encodeURIComponent(refCode)}`;
+          badgeImg.src = `/api/test-lab/share-card.svg?score=${pctScore}&blocked=${passedTotal}`;
         }
+        const getDeviceSeed = () => {
+          let seed = localStorage.getItem('sweepr_db_device_id');
+          if (!seed) {
+            seed = 'web_db_' + (typeof crypto !== 'undefined' && crypto.randomUUID ? crypto.randomUUID().replace(/-/g, '').slice(0, 16) : String(Date.now()));
+            localStorage.setItem('sweepr_db_device_id', seed);
+          }
+          return seed;
+        };
+        let refCodePromise = null;
+        const ensureRefCode = () => {
+          if (!refCodePromise) {
+            refCodePromise = (async () => {
+              const deviceSeed = getDeviceSeed();
+              const refRes = await fetch('/api/referral/create', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ deviceId: deviceSeed, licenseKey: localStorage.getItem('sweepr_license_key') || '' })
+              }).then((r) => (r.ok ? r.json() : null)).catch(() => null);
+              const code = (refRes && typeof refRes.code === 'string' && refRes.code) || '';
+              if (!code) refCodePromise = null; // allow a retry on the next click
+              return code;
+            })().catch(() => {
+              refCodePromise = null;
+              return '';
+            });
+          }
+          return refCodePromise;
+        };
         const hintEl = document.getElementById('referralStatusHint');
-        if (hintEl) {
-          hintEl.textContent = `Your Challenge URL: ${challengeUrl} (Code: ${refCode} • Zero-Email Auto-Credit)`;
-        }
+        // Start the clipboard write inside the click itself. Safari and iOS block a write that
+        // only starts after an awaited fetch, so the text is handed over as a promise.
+        const copyTextFrom = (textPromise) => {
+          const viaWriteText = () => textPromise.then((t) => navigator.clipboard.writeText(t));
+          try {
+            if (window.ClipboardItem && navigator.clipboard && navigator.clipboard.write) {
+              const item = new ClipboardItem({
+                'text/plain': textPromise.then((t) => new Blob([t], { type: 'text/plain' }))
+              });
+              return navigator.clipboard.write([item]).catch(viaWriteText);
+            }
+            if (navigator.clipboard && navigator.clipboard.writeText) return viaWriteText();
+          } catch (e) {
+            if (navigator.clipboard && navigator.clipboard.writeText) return viaWriteText();
+          }
+          return Promise.reject(new Error('clipboard unavailable'));
+        };
         const copyBtn = document.getElementById('copyReferralChallengeBtn');
         if (copyBtn) {
           copyBtn.onclick = () => {
-            navigator.clipboard.writeText(challengeUrl).catch(() => {});
-            copyBtn.textContent = '✓ Copied Challenge Link (' + refCode + ')!';
-            if (typeof window.sweeprTrackEvent === 'function') {
-              window.sweeprTrackEvent('test_lab_referral_shared', { code: refCode, score: pctScore });
-            }
+            const codePromise = ensureRefCode();
+            const urlPromise = codePromise.then((refCode) => (refCode
+              ? `${window.location.origin}/test-lab?ref=${encodeURIComponent(refCode)}`
+              : `${window.location.origin}/test-lab`));
+            const copied = copyTextFrom(urlPromise).then(() => true, () => false);
+            Promise.all([codePromise, urlPromise, copied]).then(([refCode, challengeUrl, ok]) => {
+              if (ok) {
+                copyBtn.textContent = refCode ? `✓ Copied your link (${refCode})` : '✓ Copied the test link';
+              } else {
+                copyBtn.textContent = 'Copy failed. Select the link below.';
+              }
+              if (hintEl) {
+                hintEl.textContent = refCode
+                  ? `Your link: ${challengeUrl}`
+                  : `Your link: ${challengeUrl} (I could not make a referral code just now, so this link has no reward.)`;
+              }
+              if (typeof window.sweeprTrackEvent === 'function') {
+                window.sweeprTrackEvent('test_lab_referral_shared', { code: refCode, score: pctScore });
+              }
+            });
           };
         }
         const copyEmbedBtn = document.getElementById('copyEmbedBadgeBtn');
         if (copyEmbedBtn) {
           copyEmbedBtn.onclick = () => {
-            const mdSnippet = `[![My Browser Adblock Test Score (${pctScore}/100)](${badgeSvgUrl})](https://sweeprdeepblock.com/tools/test-lab)`;
-            navigator.clipboard.writeText(mdSnippet).catch(() => {});
-            copyEmbedBtn.textContent = `✓ Copied Markdown Badge (${pctScore}/100)!`;
-            if (typeof window.sweeprTrackEvent === 'function') {
-              window.sweeprTrackEvent('test_lab_embed_badge_copied', { code: refCode, score: pctScore });
-            }
+            const codePromise = ensureRefCode();
+            const snippetPromise = codePromise.then((refCode) => {
+              const refQuery = refCode ? `&ref=${encodeURIComponent(refCode)}` : '';
+              const badgeSvgUrl = `https://sweeprdeepblock.com/api/test-lab/share-card.svg?score=${pctScore}&blocked=${passedTotal}${refQuery}`;
+              return `[![My adblock test result: ${passedTotal} of 8 checks](${badgeSvgUrl})](https://sweeprdeepblock.com/tools/test-lab)`;
+            });
+            const copied = copyTextFrom(snippetPromise).then(() => true, () => false);
+            Promise.all([codePromise, snippetPromise, copied]).then(([refCode, mdSnippet, ok]) => {
+              if (ok) {
+                copyEmbedBtn.textContent = `✓ Copied badge (${passedTotal} of 8 checks)`;
+              } else {
+                copyEmbedBtn.textContent = 'Copy failed. Select the badge code below.';
+                if (hintEl) hintEl.textContent = `Badge code: ${mdSnippet}`;
+              }
+              if (typeof window.sweeprTrackEvent === 'function') {
+                window.sweeprTrackEvent('test_lab_embed_badge_copied', { code: refCode, score: pctScore });
+              }
+            });
           };
         }
         const urlParams = new URLSearchParams(window.location.search || '');
@@ -727,7 +796,7 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                   code: incomingRef,
-                  deviceId: deviceSeed,
+                  deviceId: getDeviceSeed(),
                   licenseKey: localStorage.getItem('sweepr_license_key') || ''
                 })
               });
