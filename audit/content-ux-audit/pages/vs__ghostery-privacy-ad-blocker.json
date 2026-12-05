@@ -594,17 +594,14 @@
  "baselineGrade": "D",
  "gradeHistory": [
   {
-   "date": "2026-12-05 03:02 UTC",
-   "actionId": "P0-7",
+   "date": "2026-12-05 05:04 UTC",
+   "actionId": "P1-7",
    "from": "D",
    "to": "C",
-   "why": "Verifier lowered C to D only for demo step 4, now deleted; Safari-live and unproven scroll-repair claims remain."
+   "why": "Event renamed and disclosed on /privacy (TR-73 remedy); other open issues keep the grade."
   }
  ],
  "resolved": [
-  "AI Search Slop Cleansed demo step",
-  "vs__ghostery-privacy-ad-blocker-AT13: 'Run 8/8 Adblock Test Lab' Next Steps card",
-  "Safari listed as live in my column",
   "Page claims or implies no browsing data leaves the browser, but the site tags every /vs/ reader into a retargeting audience",
   "Registry conflict CRM-event-retargeting_audience_hit (TR-73)",
   "Visibility of System Status (alt, aria-live, aria-pressed)",
@@ -616,6 +613,9 @@
   "og:image from hashed generic pool",
   "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")",
   "Lead paragraph and explainer text run past 90 characters per line",
-  "Small text: badges and card labels at 11px"
+  "Small text: badges and card labels at 11px",
+  "Safari listed as live in my column",
+  "AI Search Slop Cleansed demo step",
+  "vs__ghostery-privacy-ad-blocker-AT13: 'Run 8/8 Adblock Test Lab' Next Steps card"
  ]
 }

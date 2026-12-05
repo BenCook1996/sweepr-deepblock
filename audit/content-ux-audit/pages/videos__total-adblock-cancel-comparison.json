@@ -2,7 +2,7 @@
  "slug": "videos__total-adblock-cancel-comparison",
  "url": "/videos/total-adblock-cancel-comparison",
  "file": "website/videos/total-adblock-cancel-comparison.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "Fake VideoObject (line 52) and a 'recorded' transcript (line 157) for an unrecorded clip, plus an unsourced competitor price ('near £99', line 159) that disagrees with /vs/total-adblock:208 ('~$99/yr'). A comparative claim with no evidence about a named competitor is the riskiest copy in this batch.",
  "pillarGrades": {
   "A": "F",
@@ -497,13 +497,23 @@
   }
  ],
  "baselineGrade": "F",
- "gradeHistory": [],
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 13:32 UTC",
+   "actionId": "P1-19",
+   "from": "F",
+   "to": "D",
+   "why": "D6 re-assessment: all three stated F reasons are gone (VideoObject removed by P0-11, the transcript is now labelled an unrecorded script, and owner decision 4 removed the competitor price), so nothing on the page is false. It is D, not C: it is a noindex placeholder with no video, the lede still says 'In this comparison clip, I walk through...' as if it exists, and a store marketing slide is captioned as a 'preview capture'."
+  }
+ ],
  "resolved": [
   "VideoObject JSON-LD describes a video that does not exist",
   "Front-Load Information",
   "Mental Model (h2 half)",
-  "videos__total-adblock-cancel-comparison-AT6",
   "Page is noindex and held from the sitemap, which is correct for now. Do not lift the gate for /videos/* on ~24 Dec unless every VideoObject points at a real file.",
-  "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
+  "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows).",
+  "videos__total-adblock-cancel-comparison-AT6",
+  "Fake VideoObject schema",
+  "'Recorded' transcript for an unrecorded clip"
  ]
 }

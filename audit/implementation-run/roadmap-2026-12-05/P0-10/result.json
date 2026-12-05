@@ -1,12 +1,13 @@
 {
  "id": "P0-10",
- "status": "partial",
- "completedAt": "2026-12-05 03:04 UTC",
- "statusNote": "On 37 /solutions pages the 'Verified ... Captures' h2 now reads 'Mock-ups and captures (none taken on <site>)' (geeksforgeeks h2 only, per TR-128); 60 store-slide figcaptions start 'Store mock-up: ' and 5 undated capture captions no longer say 'verifying'. Fandom and investing-tradingview are unchanged pending a tribunal ruling.",
- "ownerStep": "Tribunal/owner: rule on the CL-notes-winners conflict in impl/P0-10/conflict-CL-notes-winners.md (same h2/caption change on protected fandom and investing-tradingview pages), then apply it there.",
- "review": "1 round; critic approved, re-verified every gallery figure and corrected a stale line reference in the conflict note.",
+ "status": "done",
+ "completedAt": "2026-12-05 13:28 UTC",
+ "statusNote": "On 37 /solutions pages the 'Verified ... Captures' h2 now reads 'Mock-ups and captures (none taken on <site>)' (geeksforgeeks h2 only, per TR-128); 60 store-slide figcaptions start 'Store mock-up: ' and 5 undated capture captions no longer say 'verifying'. Fandom and investing-tradingview are unchanged pending a tribunal ruling. D5 (owner decision 15): fandom and investing-tradingview now carry the same change (h2 'Mock-ups and captures (none taken on Fandom / Investing.com)', 'Store mock-up: ' on store-slide captions, 'verifying' -> 'showing'); geeksforgeeks store-slide captions labelled too; 'Verified Research' pills, 'Related Verified Guides' h2s and the 1337x 'Verified Guide' pill and 'Explore verified' intro are gone.",
+ "ownerStep": null,
+ "review": "1 round; critic approved, re-verified every gallery figure and corrected a stale line reference in the conflict note. D5 review 1: every gallery figure re-checked (store-assets slides only relabelled); approved.",
  "commits": [
-  "61eb937"
+  "61eb937",
+  "7fb1505"
  ],
  "regrades": [
   {
@@ -156,10 +157,13 @@
   {
    "slug": "solutions__geeksforgeeks-dev-portals-block-video-ads",
    "to": "D",
-   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade. D5: further fixes; grade kept.",
    "resolved": [
     "Cognitive Bias: 'Verified' h2 over store mock-ups",
-    "Swap Test fail: screenshot section h2"
+    "Swap Test fail: screenshot section h2",
+    "AT12 'Verified Research' pill",
+    "AT18 'Related Verified Guides & Solutions' h2",
+    "Store-slide captions without 'Store mock-up: '"
    ]
   },
   {
@@ -320,6 +324,38 @@
    "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
    "resolved": [
     "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "AT14 screenshot h2 'Verified Product & Network Captures'",
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "AT13 'Verified Research' pill",
+    "AT19 'Related Verified Guides & Solutions' h2",
+    "Store-slide captions without 'Store mock-up: ' (conflict C1)"
+   ]
+  },
+  {
+   "slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "AT17 screenshot h2 'Verified Screenshots on Financial & Chart Tabs'",
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "AT16 'Verified Research' pill",
+    "'Verified Research' pill: self-certifying label with no research shown"
+   ]
+  },
+  {
+   "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "AT1 '2026 Verified Guide' eyebrow pill",
+    "AT21 'Explore verified 2026 ... configurations' related intro"
    ]
   }
  ]

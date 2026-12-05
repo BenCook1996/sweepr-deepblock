@@ -1,11 +1,14 @@
 {
  "id": "P1-3",
  "status": "partial",
- "completedAt": "2026-12-05 05:43 UTC",
- "statusNote": "A customer who signs in with the emailed code now sees their plan name, next charge date and amount, all read from Stripe. They also get 'Request refund' for orders under 14 days (opens a billing ticket), 'Switch plan' (Stripe portal subscription_update) and 'Resume auto-renew' after cancelling. Device Remove now asks to confirm. Sign-in follows TR-83: one generic reply, autocomplete attributes, and 'I already have a code' that makes no network call. The cancel button label 'Cancel renewal' now matches across the FAQ, the FAQ hub, terms and refund, including JSON-LD.",
- "ownerStep": "Turn on plan switching in the Stripe Customer Portal configuration (test, then live). Run Stripe test mode for the summary, cancel, resume, refund request and switch. Do a manual OTP run with a paying email and a non-existent email to confirm the TR-83 identical reply. Confirm whether renewals are refundable from the portal.",
- "review": "2 rounds. The critic caught the old '1-Click Cancel Auto-Renewal' label still given as the step on 4 pages (2 of them in FAQPage JSON-LD) and one old resend error line. Both are fixed. Security (OTP-only billing actions, no email-based Stripe lookup) passed in round 1.",
- "commits": ["d0f1b09"],
+ "completedAt": "2026-12-05 13:06 UTC",
+ "statusNote": "A customer who signs in with the emailed code now sees their plan name, next charge date and amount, all read from Stripe. They also get 'Request refund' for orders under 14 days (opens a billing ticket), 'Switch plan' (Stripe portal subscription_update) and 'Resume auto-renew' after cancelling. Device Remove now asks to confirm. Sign-in follows TR-83: one generic reply, autocomplete attributes, and 'I already have a code' that makes no network call. The cancel button label 'Cancel renewal' now matches across the FAQ, the FAQ hub, terms and refund, including JSON-LD. D1: refund requests from the portal are confirmed by the owner and the refund, pricing and terms copy describe the Request refund button (orders under 14 days) and the invoices page.",
+ "ownerStep": "Turn on plan switching in the Stripe Customer Portal configuration (test, then live), listing only the Pro monthly, 6-month and annual prices. Run Stripe test mode for the summary, cancel, resume, refund request, invoices page and switch. Do a manual OTP run with a paying email and a non-existent email to confirm the TR-83 identical reply.",
+ "review": "2 rounds. The critic caught the old '1-Click Cancel Auto-Renewal' label still given as the step on 4 pages (2 of them in FAQPage JSON-LD) and one old resend error line. Both are fixed. Security (OTP-only billing actions, no email-based Stripe lookup) passed in round 1. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
+ "commits": [
+  "d0f1b09",
+  "4ac99d3"
+ ],
  "regrades": [
   {
    "slug": "login",

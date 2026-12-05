@@ -2602,7 +2602,10 @@ const EXPLICIT_CONSOLIDATION_REDIRECTS = new Map([
   ['/glossary/url-tracking-parameters-utm-fbclid-gclid', '/guides/strip-utm-fbclid-gclid-tracking-links'],
   ['/stories/switching-from-total-adblock-renewal-shock', '/vs/total-adblock'],
   ['/stories/youtube-mv3-zero-warning-playback', '/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock'],
-  ['/tools/is-my-adblocker-working', '/tools/test-lab']
+  ['/tools/is-my-adblocker-working', '/tools/test-lab'],
+  // P2-13 / TR-19, owner decision 5 Dec 2026: fold the 2 FAQ duplicates into their stronger pages (301, never 410)
+  ['/faq/14-day-refund-policy', '/refund'],
+  ['/faq/sweepr-deepblock-vs-ublock-origin-lite', '/vs/ublock-origin-lite']
 ]);
 
 const PILLAR_CONSOLIDATION_TARGETS = new Map([
@@ -2829,8 +2832,6 @@ const KEPT_HTML_ROUTES = new Set([
   '/faq/does-sweepr-deepblock-work-on-youtube',
   '/faq/how-many-devices-one-license',
   '/faq/how-to-cancel-sweepr-deepblock',
-  '/faq/14-day-refund-policy',
-  '/faq/sweepr-deepblock-vs-ublock-origin-lite',
   '/faq/how-auto-reject-cookie-popups-works',
   '/faq/what-is-total-tab-and-ram-tamer',
   '/faq/does-sweepr-deepblock-work-on-firefox',
@@ -3710,14 +3711,41 @@ function minorToMajorAmount(minor, currency) {
   return cfg && cfg.zeroDecimal ? Math.round(minor) : Number((minor / 100).toFixed(2));
 }
 
-// P1-5: Suite app links on the success page. Links show only when the owner sets a real https URL in env;
-// with no env value the link is left out (never a guessed URL).
+// P1-5 / D3 (owner decision 7): Suite app download links on the success page. The hub pages are the
+// default and the no-JS fallback; SUITE_VPN_DOWNLOAD_URL / SUITE_CLEANER_DOWNLOAD_URL optionally override
+// the hub (https on sweeprvpn.com / sweeprcleaner.com only). Per-OS targets were checked on the live hubs on 5 Dec 2026. An OS with no entry
+// (VPN on Linux, ChromeOS, unknown) keeps the hub link.
 function httpsUrlOrNull(value) {
   const v = String(value || '').trim();
   return /^https:\/\/[a-z0-9.-]+(\/[^\s"'<>]*)?$/i.test(v) ? v : null;
 }
-const SUITE_VPN_URL = httpsUrlOrNull(process.env.SUITE_VPN_DOWNLOAD_URL);
-const SUITE_CLEANER_URL = httpsUrlOrNull(process.env.SUITE_CLEANER_DOWNLOAD_URL);
+function suiteHubOverride(value, host) {
+  const v = httpsUrlOrNull(value);
+  if (!v) return null;
+  try {
+    const h = new URL(v).hostname.toLowerCase();
+    return h === host || h.endsWith('.' + host) ? v : null;
+  } catch (_) {
+    return null;
+  }
+}
+const SUITE_VPN_URL = suiteHubOverride(process.env.SUITE_VPN_DOWNLOAD_URL, 'sweeprvpn.com') || 'https://sweeprvpn.com/download';
+const SUITE_CLEANER_URL = suiteHubOverride(process.env.SUITE_CLEANER_DOWNLOAD_URL, 'sweeprcleaner.com') || 'https://sweeprcleaner.com/download';
+const SUITE_APP_OS_DOWNLOADS = {
+  vpn: {
+    windows: 'https://sweeprvpn.com/download/SWEEPRVPN.exe',
+    mac: 'https://sweeprvpn.com/download/SWEEPRVPN.dmg',
+    android: 'https://play.google.com/store/apps/details?id=com.sweepr.vpn',
+    ios: 'https://sweeprvpn.com/download/SWEEPRVPN.mobileconfig'
+  },
+  cleaner: {
+    windows: 'https://sweeprcleaner.com/download?platform=windows',
+    mac: 'https://sweeprcleaner.com/download?platform=mac',
+    linux: 'https://sweeprcleaner.com/download?platform=linux',
+    android: 'https://play.google.com/store/apps/details?id=com.sweepr.app',
+    ios: 'https://sweeprcleaner.com/download?platform=ios'
+  }
+};
 const PLACEHOLDER_ACCOUNT_EMAIL = 'customer@sweeprdeepblock.com';
 
 // P1-5: receipt facts for the success page, read from the verified Stripe subscription (never invented).
@@ -3825,20 +3853,43 @@ function renderCheckoutSuccessPage(acc, paidInvoice = null, billing = null) {
         <h2 class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Your receipt</h2>
         ${receiptLines.map((line) => `<p class="text-sm text-gray-700">${line}</p>`).join('\n        ')}
       </div>`;
-  // P1-5: Suite fulfilment. App links appear only when SUITE_VPN_DOWNLOAD_URL / SUITE_CLEANER_DOWNLOAD_URL are set.
-  const suiteLinks = [
-    SUITE_VPN_URL ? `<a href="${escapeHtml(SUITE_VPN_URL)}" target="_blank" rel="noopener" class="btn no-underline">Get Sweepr VPN</a>` : '',
-    SUITE_CLEANER_URL ? `<a href="${escapeHtml(SUITE_CLEANER_URL)}" target="_blank" rel="noopener" class="btn no-underline">Get Sweepr Cleaner</a>` : ''
-  ].filter(Boolean);
+  // P1-5 / D3: Suite fulfilment. Buttons point at the hub (no-JS fallback); the inline script below swaps in
+  // the file or store page for the visitor's OS (same detection order as website/nav.js detectedOs).
+  const suiteVpnHub = escapeHtml(SUITE_VPN_URL);
+  const suiteCleanerHub = escapeHtml(SUITE_CLEANER_URL);
+  const suiteOsMapJson = JSON.stringify(SUITE_APP_OS_DOWNLOADS).replace(/</g, '\\u003c');
   const suiteEmailText = realEmail ? ` (${realEmail})` : ' you used here';
   const suiteHtml = acc?.plan === 'suite_annual'
     ? `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-left space-y-2">
       <h2 class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Your other 2 Suite apps</h2>
-      <p class="text-sm text-gray-700">Your Suite includes Sweepr VPN and Sweepr Cleaner. Sign in to each app with the same email${suiteEmailText}.</p>${suiteLinks.length ? `
+      <p class="text-sm text-gray-700">Your Suite includes Sweepr VPN and Sweepr Cleaner. Sign in to each app with the same email${suiteEmailText}.</p>
       <div class="flex flex-wrap gap-2 pt-1">
-        ${suiteLinks.join('\n        ')}
-      </div>` : ''}
-    </div>`
+        <a href="${suiteVpnHub}" data-suite-app="vpn" target="_blank" rel="noopener" class="btn no-underline">Download Sweepr VPN</a>
+        <a href="${suiteCleanerHub}" data-suite-app="cleaner" target="_blank" rel="noopener" class="btn no-underline">Download Sweepr Cleaner</a>
+      </div>
+      <p class="text-sm text-gray-600">Setting up another device? See every download for <a href="${suiteVpnHub}" target="_blank" rel="noopener" class="text-emerald-700 underline">Sweepr VPN</a> and <a href="${suiteCleanerHub}" target="_blank" rel="noopener" class="text-emerald-700 underline">Sweepr Cleaner</a>.</p>
+    </div>
+    <script id="suiteDownloadPicker">
+      (function () {
+        try {
+          var links = ${suiteOsMapJson};
+          var ua = (navigator.userAgent || '').toLowerCase();
+          var isIpadOs = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+          var os = (/iphone|ipad|ipod/.test(ua) || isIpadOs) ? 'ios'
+            : (ua.indexOf('android') !== -1 || (ua.indexOf('linux') !== -1 && navigator.maxTouchPoints > 0)) ? 'android'
+            : /windows/.test(ua) ? 'windows'
+            : /cros/.test(ua) ? 'chromeos'
+            : /macintosh|mac os x/.test(ua) ? 'mac'
+            : /linux/.test(ua) ? 'linux'
+            : 'other';
+          var anchors = document.querySelectorAll('a[data-suite-app]');
+          for (var i = 0; i < anchors.length; i++) {
+            var app = links[anchors[i].getAttribute('data-suite-app')];
+            if (app && Object.prototype.hasOwnProperty.call(app, os)) anchors[i].setAttribute('href', app[os]);
+          }
+        } catch (e) {}
+      })();
+    </script>`
     : '';
 
   return `<!DOCTYPE html>
@@ -4459,9 +4510,9 @@ function getCachedDynamicDelta() {
         id: 'renewal_transparency',
         legacyAlias: 'variant_b_risk_free_14d',
         experiment: 'paywall_value_framing_v2',
-        badge: 'ZERO RENEWAL TRAPS • 14-DAY GUARANTEE',
-        headline: `No Year-2 Renewal Shock. Locked-In ${p.annualFormatted}/yr Rate + 1-Click Cancel`,
-        subheadline: `Escape surprise Year-2 price hikes. Transparent ${p.annualFormatted}/yr Pro rate, zero Acceptable Ads whitelists, and instant 1-click self-serve refund guarantee.`,
+        badge: 'CANCEL IN 1 CLICK • 14-DAY REFUND',
+        headline: `Pro on 5 devices for ${p.annualFormatted} a year. Cancel in 1 click`,
+        subheadline: `One key covers 5 devices. Cancel at /login in 1 click, or ask for a full refund within 14 days.`,
         ctaLabel: `Start Risk-Free Pro (${p.annualMonthlyEqFormatted}/mo eq.) →`,
         defaultPlan: 'annual'
       },
@@ -7868,9 +7919,16 @@ function getCachedDynamicDelta() {
       'I could not find a card on this plan. If you pay for Sweepr DeepBlock, email support@sweeprdeepblock.com and I will help.';
     const emailCodeMessage = 'To change your card, sign in with the code I email you.';
     const wantsSwitch = body.flow === 'switch_plan';
+    // D1 / owner decision 6: 'billing_home' opens the portal home page (invoice history, billing details), which the card deep link hides.
+    const wantsHome = body.flow === 'billing_home';
+    const homeFailedMessage = 'I could not open your billing page. Email support@sweeprdeepblock.com and I will send you your invoices.';
     const switchFailedMessage =
       'I could not open the plan page. Email support@sweeprdeepblock.com and I will switch your plan for you.';
-    const codeRequiredMessage = wantsSwitch ? 'To switch plan, sign in with the code I email you.' : emailCodeMessage;
+    const codeRequiredMessage = wantsSwitch
+      ? 'To switch plan, sign in with the code I email you.'
+      : wantsHome
+        ? 'To see your invoices, sign in with the code I email you.'
+        : emailCodeMessage;
     // Only a session proven by the emailed 6-digit code may open the card page. A licence key alone
     // (shared across devices and family) is never enough, so body lookup/key fields are ignored here,
     // and the lookup/key resolver used by other routes is deliberately not used (audit P1-3 shares
@@ -7885,7 +7943,7 @@ function getCachedDynamicDelta() {
       return sendJson(res, 404, { ok: false, error: 'no_billing_account', message: noCardMessage }, {}, req);
     }
     if (!STRIPE_SECRET_KEY) {
-      return sendJson(res, 503, { ok: false, error: 'billing_unavailable', message: billingFailedMessage }, {}, req);
+      return sendJson(res, 503, { ok: false, error: 'billing_unavailable', message: wantsHome ? homeFailedMessage : billingFailedMessage }, {}, req);
     }
     const CUSTOMER_ID_RE = /^cus_[A-Za-z0-9]+$/;
     const customerOf = (obj) => {
@@ -7965,20 +8023,23 @@ function getCachedDynamicDelta() {
     }
     let portalSession = null;
     try {
-      portalSession = await stripeRequest('POST', 'billing_portal/sessions', {
+      const portalParams = {
         customer: customerId,
-        return_url: `${resolveTrustedOrigin(req)}/login`,
-        flow_data: {
+        return_url: `${resolveTrustedOrigin(req)}/login`
+      };
+      if (!wantsHome) {
+        portalParams.flow_data = {
           type: 'payment_method_update',
           after_completion: { type: 'redirect', redirect: { return_url: `${resolveTrustedOrigin(req)}/login` } }
-        }
-      });
+        };
+      }
+      portalSession = await stripeRequest('POST', 'billing_portal/sessions', portalParams);
     } catch (err) {
       console.error('[portal/billing-session] Stripe portal session failed:', err?.status || '', err?.code || err?.message || 'unknown');
     }
     const portalUrl = String(portalSession?.url || '');
     if (!/^https:\/\/[^\s]+$/.test(portalUrl)) {
-      return sendJson(res, 502, { ok: false, error: 'billing_session_failed', message: billingFailedMessage }, {}, req);
+      return sendJson(res, 502, { ok: false, error: 'billing_session_failed', message: wantsHome ? homeFailedMessage : billingFailedMessage }, {}, req);
     }
     return sendJson(res, 200, { ok: true, url: portalUrl }, {}, req);
   }
@@ -10168,3 +10229,6 @@ if (require.main === module) {
 }
 
 module.exports = server;
+
+// Test hook (D3): lets tests render the success page without a Stripe session. Not used at runtime.
+module.exports.renderCheckoutSuccessPage = renderCheckoutSuccessPage;

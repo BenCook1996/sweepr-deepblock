@@ -1,11 +1,14 @@
 {
  "id": "P0-2",
  "status": "partial",
- "completedAt": "2026-12-05 03:26 UTC",
- "statusNote": "/order no longer has pre-ticked consent boxes or any auto-tick on wallet or card checkout; a plain sentence above Pay states the terms and renewal prices, and a note under the wallet buttons says paying there accepts the terms. One unticked 'Email me tips and offers (optional)' box is sent with every order and lead and kept in step when ticked or unticked, and a line under the email field says the address is saved for one checkout reminder.",
- "ownerStep": "Configure sweepr_crm to send at most one checkout reminder and marketing only where marketing_opt_in is true; confirm dropping 'Prices may change with notice' from checkout; before deploy, in Stripe test mode check card, Google Pay and PayPal orders carry marketing_opt_in metadata matching the box and that wallet clicks leave it unticked.",
- "review": "2 rounds; critic caught the lead opt-in going stale (a withdrawn tick could stay true in the CRM); fixed with a re-post on checkbox change.",
- "commits": ["53a50b4"],
+ "completedAt": "2026-12-05 13:06 UTC",
+ "statusNote": "/order no longer has pre-ticked consent boxes or any auto-tick on wallet or card checkout; a plain sentence above Pay states the terms and renewal prices, and a note under the wallet buttons says paying there accepts the terms. One unticked 'Email me tips and offers (optional)' box is sent with every order and lead and kept in step when ticked or unticked, and a line under the email field says the address is saved for one checkout reminder. D1: 'Prices may change with notice' is removed from checkout (not legally required there; /terms section 5 covers Monthly price changes).",
+ "ownerStep": "Configure sweepr_crm to send at most one checkout reminder and marketing only where marketing_opt_in is true. Before deploy, in Stripe test mode check that card, Google Pay and PayPal orders carry marketing_opt_in metadata matching the box and that wallet clicks leave it unticked.",
+ "review": "2 rounds; critic caught the lead opt-in going stale (a withdrawn tick could stay true in the CRM); fixed with a re-post on checkbox change. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
+ "commits": [
+  "53a50b4",
+  "4ac99d3"
+ ],
  "regrades": [
   {
    "slug": "order",
@@ -13,7 +16,8 @@
    "why": "Pre-ticked consent and undisclosed lead capture are fixed, but the silent plan-switching exit-intent modal, the ticker claim, 'Locked-In' price wording and contrast fails remain.",
    "resolved": [
     "Pre-ticked consent checkboxes and auto-ticking on wallet click",
-    "Email sent to CRM as a lead on blur before purchase, with no notice"
+    "Email sent to CRM as a lead on blur before purchase, with no notice",
+    "'Prices may change with notice' vs 'Locked-In'"
    ]
   }
  ]

@@ -1,6 +1,6 @@
 // P1-20 / TR-20: per-page next-step config for /faq/* answers. Edit CONFIG and re-run: node scripts/faq-next-steps.mjs
 // Each answer shows 1 primary and 1 secondary button; the other links stay as plain text links.
-// Support-intent answers (cancel, refund: TR-18) get a support ending and the body class that
+// Support-intent answers (cancel: TR-18) get a support ending and the body class that
 // hides the mobile install bar (TR-27). Use --check to list files that would change without writing.
 import { readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -14,7 +14,7 @@ const FAQ_DIR = join(ROOT, 'website', 'faq');
 const LINKS = {
   trial: { label: 'Start 7-Day Free Trial', href: '/download' },
   pricing: { label: 'Compare Pro Plans', href: '/pricing' },
-  testLab: { label: 'Run 8/8 Test Lab', href: '/tools/test-lab' },
+  testLab: { label: 'Run the 8-check Test Lab', href: '/tools/test-lab' },
   benchmarks: { label: 'View v1.4.1 Benchmarks', href: '/benchmarks' },
   vsTotal: { label: 'vs Total Adblock', href: '/vs/total-adblock' },
   ramCalc: { label: 'Browser RAM Calculator', href: '/tools/browser-ram-calculator' },
@@ -42,12 +42,6 @@ const CONFIG = {
     intro: 'One Pro key covers up to 5 browsers or devices. Start the 7-day trial, then pick the plan that suits you.',
     primary: LINKS.trial, // TR-18: trial stays primary here (pre-purchase intent)
     secondary: LINKS.pricing,
-  },
-  'sweepr-deepblock-vs-ublock-origin-lite': {
-    heading: 'Compare them side by side',
-    intro: 'Read the full comparison, or try Sweepr DeepBlock for 7 days with no card.',
-    primary: { label: 'Read the full comparison', href: LINKS.vsUbol.href },
-    secondary: LINKS.trial,
   },
   'how-auto-reject-cookie-popups-works': {
     heading: 'Stop clicking cookie pop-ups',
@@ -94,18 +88,6 @@ const CONFIG = {
     secondary: null,
     supportLinks: [
       { label: 'Refund Policy', href: '/refund' },
-      { label: 'Support', href: '/support' },
-    ],
-    links: [LINKS.pricing, LINKS.benchmarks, LINKS.testLab],
-  },
-  '14-day-refund-policy': {
-    supportIntent: true,
-    heading: 'Need something else?',
-    intro: `Email ${MAIL} from your checkout email to ask for a refund. To stop the next charge, cancel renewal in 1 click in the Customer Portal.`,
-    primary: { label: 'Email me', href: 'mailto:support@sweeprdeepblock.com' },
-    secondary: { label: 'Read the full Refund Policy', href: '/refund' },
-    supportLinks: [
-      { label: 'Cancel renewal in the portal', href: '/login' },
       { label: 'Support', href: '/support' },
     ],
     links: [LINKS.pricing, LINKS.benchmarks, LINKS.testLab],

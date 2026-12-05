@@ -2,7 +2,7 @@
  "slug": "order",
  "url": "/order",
  "file": "website/order.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "The checkout breaks the site's own pricing promise and uses dark patterns. /order?plan=monthly charges £4.99 today (order.html:1050, 1528-1530) although every plan card promises £1.99 for the first month; the £1.99 only appears through a 90-second inactivity or exit-intent 'Special Introductory Offer' modal (1910-1941) that silently switches an annual buyer to monthly (1951). Both consent boxes are pre-ticked (711, 718) and wallet buttons tick them in code (1970-1971, 2015-2016). The consent says 'Prices may change with notice' (713) against 'Locked-In £29.99/yr Rate' (327). The header ticker shows '38,231+ Ad & Tracker Rules • 36019 C++ DNR Rules' (nav.js:155, screenshot) against the canonical 36,019. Email is posted to the CRM on blur before any purchase or consent (2179-2200).",
  "pillarGrades": {
   "A": "D",
@@ -926,11 +926,17 @@
   }
  ],
  "baselineGrade": "F",
- "gradeHistory": [],
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 13:31 UTC",
+   "actionId": "P0-31",
+   "from": "F",
+   "to": "D",
+   "why": "D6 re-assessment: the stated F reasons are gone in code (Locked-In rate removed by D1, intro modal off, ticker fixed, consent unticked, h1 and contrast fixed), so nothing on the page now contradicts terms or the charge. It stays D, not C: '100% RISK-FREE' and 'BANK-GRADE SECURITY' badges, 'Included Free' add-on stacking, 'Instant License Key' and the generic 'Get Complete Ad & Pop-Up Protection for 2026' headline remain, the disabled modal markup is not deleted, and the JSON-LD and wallet merchantName still say 'SWEEPR Deepblock'."
+  }
+ ],
  "resolved": [
   "Monthly plan charges £4.99 on first payment by default although every page promises £1.99",
-  "Pre-ticked consent checkboxes and auto-ticking on wallet click",
-  "Email sent to CRM as a lead on blur before purchase, with no notice",
   "Ticker must show 36,019 not 38,231+",
   "Fix the rule-count ticker",
   "Modal interrupts checkout after 90 s idle or when the cursor leaves the window",
@@ -941,7 +947,6 @@
   "Purchase value for monthly is reported as intro price even when £4.99 was charged",
   "Tracking on checkout: retargeting_audience_hit 'Order_Page_Abandoners' (retargeting half; GA4 half remains)",
   "Registry conflict CRM-event-retargeting_audience_hit (TR-89)",
-  "Remove 'Prices may change with notice' or the price-lock claims",
   "Prioritize Action-Oriented Labels",
   "Provide Helpful Microcopy at Friction Points (raw Stripe errors)",
   "order-AT13",
@@ -954,9 +959,14 @@
   "responsive mobile: plan tabs 2x2",
   "order-AT10",
   "order-AT21",
+  "Pre-ticked consent checkboxes and auto-ticking on wallet click",
+  "Email sent to CRM as a lead on blur before purchase, with no notice",
+  "'Prices may change with notice' vs 'Locked-In'",
   "Visible headline is a <p> (323); h1 is sr-only (336)",
   "5 contrast fails at 11-12px (e.g. '1-CLICK EXPRESS CHECKOUT 2.54:1')",
   "Fake software box (376-389) and laptop mock with 'Boost Browser Speed Now' (845-891)",
-  "Blur orbs in modal (773-774)"
+  "Blur orbs in modal (773-774)",
+  "Remove 'Prices may change with notice' or the price-lock claims",
+  "'Locked-In' price wording"
  ]
 }

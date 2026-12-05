@@ -1,12 +1,24 @@
 {
  "id": "P0-23",
  "status": "partial",
- "completedAt": "2026-12-05 03:28 UTC",
- "statusNote": "New POST /api/portal/billing-session opens Stripe's card-update page, but only for a session proven by the emailed 6-digit code; it picks the Stripe customer from stored ids or the licence-key subscription, and lets past_due and unpaid customers through. The /login portal has an Update card button with an announced status line, and the subtitle and 4 meta descriptions now promise only what exists.",
- "ownerStep": "In the Stripe Dashboard (test mode, then live), save a Customer Portal configuration with 'Customers can update payment methods' on; turn off customer information update and invoice history if you do not want them shown. After deploy, sign in at /login with the emailed code on a test paid account, click Update card, change the card to 4242 4242 4242 4242 and confirm you land back on /login.",
- "review": "2 rounds; the critic caught that a shared licence key alone could open the payer's Stripe portal, that the email fallback could pick the wrong Stripe customer, and that past_due customers were locked out. All were fixed and covered by a new test file.",
- "commits": ["a196d74"],
+ "completedAt": "2026-12-05 13:06 UTC",
+ "statusNote": "New POST /api/portal/billing-session opens Stripe's card-update page, but only for a session proven by the emailed 6-digit code; it picks the Stripe customer from stored ids or the licence-key subscription, and lets past_due and unpaid customers through. The /login portal has an Update card button with an announced status line, and the subtitle and 4 meta descriptions now promise only what exists. D1: /login also has an 'Invoices and billing details' button (billing_home flow) that opens the Stripe portal home with invoice history and customer details, behind the same emailed-code gate; a key-only or body-only request gets 401.",
+ "ownerStep": "In the Stripe Dashboard (test mode, then live), save a Customer Portal configuration with payment method update, invoice history and customer information update all on. After deploy, sign in at /login with the emailed code on a test paid account: click Update card, change the card to 4242 4242 4242 4242 and confirm you land back on /login; then click Invoices and billing details and confirm the invoice list shows.",
+ "review": "2 rounds; the critic caught that a shared licence key alone could open the payer's Stripe portal, that the email fallback could pick the wrong Stripe customer, and that past_due customers were locked out. All were fixed and covered by a new test file. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
+ "commits": [
+  "a196d74",
+  "4ac99d3"
+ ],
  "regrades": [
-  {"slug": "login", "to": "D", "why": "The billing promise is now true and failed-renewal customers can change their card, but there is still no renewal date or price before cancel, silent device-removal failures, raw plan ids and no refund route.", "resolved": ["Information Scent", "No renewal date, no receipt link, no card update: involuntary churn risk when cards expire (card update part)"]}
+  {
+   "slug": "login",
+   "to": "C",
+   "why": "Card update and invoice history now work from /login; later P1-3 work holds login at C (h1/title mismatch, brand spelling, QR wording, mobile spacing remain).",
+   "resolved": [
+    "Information Scent",
+    "No renewal date, no receipt link, no card update: involuntary churn risk when cards expire (card update part)",
+    "No renewal date, no receipt link, no card update: involuntary churn risk when cards expire (receipt link part)"
+   ]
+  }
  ]
 }

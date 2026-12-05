@@ -1,5 +1,7 @@
 # /terms: new clauses waiting for owner and legal sign-off (P1-31)
 
+**Status (5 December 2026): applied.** The owner approved rewording and adding these clauses (owner decisions, 5 Dec 2026). The reworded versions are live in website/terms.html sections 1, 3, 5, 6, 7, 9, 10 and 11, with the postal address. The drafts below are kept for the record; the live page wins where they differ.
+
 These clauses were drafted for the plain-English rewrite of `website/terms.html`. Each one adds a new legal commitment or right that is not in the terms before 5 December 2026 and is not simply a description of what the code already does. So they are NOT on the live page. Sign each one off (ideally with a lawyer), reword it or drop it. If you add one, put it in `website/terms.html` as a new numbered section, add a line to the "Change log" section, and update the "Last updated" date.
 
 The live page now has 9 sections: 1 Who these terms are with, 2 Your licence and the 5-device limit, 3 Plans, payment and renewal, 4 Refunds, 5 Cancelling your plan, 6 Using Sweepr DeepBlock safely, 7 Your rights and my liability, 8 Change log, 9 The law and how to contact me. Suggested positions for the clauses below are given.

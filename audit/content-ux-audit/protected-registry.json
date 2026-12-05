@@ -101,6 +101,16 @@
    "id": "CL-crm-remote",
    "source": "Railway CRM SEO changelog IDs 257-261, 265, 270",
    "summary": "Entries live in the CRM (not in repo); repo summaries above mirror them."
+  },
+  {
+   "id": "CL-D1-2026-12-05",
+   "source": "D1 owner decisions 1-6 (TR-162)",
+   "summary": "Held-route descriptions (en-au/ca/ie/nz meta/og/twitter/JSON-LD, faq/is-sweepr-deepblock-free meta/og/twitter): 'flat' pricing scoped to the yearly renewal; renewal_transparency arm copy and order.html subheadline drop 'Locked-In' (overrides TR-85 hold)."
+  },
+  {
+   "id": "CL-D5-2026-12-05",
+   "source": "Owner decision 15 (impl/DECISIONS.md, 5 Dec 2026); impl/D5/plan.md",
+   "summary": "Protected winners (6): slug, <title>, <h1>, canonical, robots and primary keyword unchanged. Meta/og/twitter/JSON-LD brand recased to 'Sweepr DeepBlock' (og:title/twitter:title kept identical to <title>); investing-tradingview meta, og, twitter and TechArticle description drop 'AI slop' and '8/8'; 1337x JSON-LD operatingSystem drops iOS and Safari. Body: 'Verified' captions/h2s, 'Free Extension' labels, '8/8' copy and decorative pills removed; 1337x 360px overflow fixed (CSS only). metaDescription baselines below re-synced to the live files. Supersedes the TR-58/118/119/120/122/127/128/131/133 holds for these items."
   }
  ],
  "seo": [
@@ -870,7 +880,7 @@
    "slug": "/setup/brave-macos-apple-silicon",
    "title": "Brave Mac Setup (Apple Silicon M1-M4) | SWEEPR Deepblock",
    "h1": "Brave Browser on Mac (Apple Silicon M1–M4): Setup Anti-Stacking Guide",
-   "metaDescription": "Configure SWEEPR Deepblock v1.4.0 on Brave for Apple Silicon Macs (M1–M4). Avoid double-blocker conflicts, auto-reject cookie banners, and sleep idle tabs.",
+   "metaDescription": "Configure Sweepr DeepBlock v1.4.1 on Brave for Apple Silicon Macs (M1–M4). Avoid double-blocker conflicts, auto-reject cookie banners, and sleep idle tabs.",
    "canonical": "https://sweeprdeepblock.com/setup/brave-macos-apple-silicon",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "hreflang": [
@@ -1175,7 +1185,7 @@
    "slug": "/setup/thorium-chromium-browser",
    "title": "Thorium Ad Blocker (2026): MV2, MV3 &amp; Security | SWEEPR",
    "h1": "Thorium Browser Ad Blocker Setup (2026): MV2 Reality, Security Caveats MV3 Filtering",
-   "metaDescription": "Need an ad blocker for Thorium Browser in 2026? Learn how MV2 vs MV3 works on Thorium, its single-maintainer security cadence, and how to run SWEEPR Deepblock v1.4.0.",
+   "metaDescription": "Need an ad blocker for Thorium Browser in 2026? Learn how MV2 vs MV3 works on Thorium, its single-maintainer security cadence, and how to run Sweepr DeepBlock v1.4.1.",
    "canonical": "https://sweeprdeepblock.com/setup/thorium-chromium-browser",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "hreflang": [
@@ -1315,7 +1325,7 @@
    "slug": "/solutions/1337x-torrent-indexer-block-video-ads",
    "title": "1337x Ads Blocker (2026): Stop 1337x Popunders &amp; Fake Downloads",
    "h1": "How to Block 1337x Ads, Pop-Under Redirects Fake Download Overlays (2026)",
-   "metaDescription": "Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners in native C++ DNR.",
+   "metaDescription": "Searching for how to block 1337x ads? Sweepr DeepBlock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules.",
    "canonical": "https://sweeprdeepblock.com/solutions/1337x-torrent-indexer-block-video-ads",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "hreflang": [],
@@ -1671,7 +1681,7 @@
    "slug": "/solutions/fandom-game-wikis-reduce-browser-ram-usage",
    "title": "Why Does Fandom Use So Much RAM? Fix Wiki Lag (2026)",
    "h1": "Why Does Fandom Use So Much Memory RAM? (And How to Fix It)",
-   "metaDescription": "Understand why Fandom wiki tabs spike browser RAM (Prebid, Amazon TAM, sticky video) and fix it with v1.4.0 DNR blocking, Alt+Shift+Z, and Indie Wiki Buddy.",
+   "metaDescription": "Understand why Fandom wiki tabs spike browser RAM (Prebid, Amazon TAM, sticky video) and fix it with v1.4.1 DNR blocking, Alt+Shift+Z, and Indie Wiki Buddy.",
    "canonical": "https://sweeprdeepblock.com/solutions/fandom-game-wikis-reduce-browser-ram-usage",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "hreflang": [
@@ -1836,7 +1846,7 @@
    "slug": "/solutions/investing-tradingview-charts-filter-ai-slop-and-scams",
    "title": "Investing Charts: Hide Sponsored Clutter &amp; Malvertising Redirects | DeepBlock",
    "h1": "How to Clean Up Investing.com Financial Market Portals From Sponsored Clutter, Sponsored Junk Malvertising Redirects",
-   "metaDescription": "Hide sponsored clutter, AI slop, and malvertising redirects on Investing.com and TradingView charts. Passes 8/8 MV3 anti-detection checks and auto-rejects cookie banners across 160 CMPs.",
+   "metaDescription": "Hide sponsored clutter and malvertising redirects on Investing.com and TradingView charts. Blocks ad hosts before they load and auto-rejects cookie banners across 160 CMPs.",
    "canonical": "https://sweeprdeepblock.com/solutions/investing-tradingview-charts-filter-ai-slop-and-scams",
    "robots": "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1",
    "hreflang": [

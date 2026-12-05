@@ -666,17 +666,14 @@
  "baselineGrade": "D",
  "gradeHistory": [
   {
-   "date": "2026-12-05 03:02 UTC",
-   "actionId": "P0-7",
+   "date": "2026-12-05 05:05 UTC",
+   "actionId": "P1-16",
    "from": "D",
    "to": "C",
-   "why": "Verifier lowered C to D only for the slide-4 figure, now deleted; near-duplicate copy and 'never blocked' promise remain."
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds."
   }
  ],
  "resolved": [
-  "False feature claim: the slide-4 figure says the product filters AI slop",
-  "Cognitive Bias: 'Verified' h2 over store mock-ups",
-  "Swap Test fail: screenshot section h2",
   "Swap Test fail: answer box paragraph",
   "Feature-not-outcome: closing CTA paragraph",
   "Signup/Checkout: closing CTA does not say what happens on day 8",
@@ -685,6 +682,9 @@
   "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\"",
   "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
   "5 text elements under 12px (11px pills/eyebrows)",
+  "Cognitive Bias: 'Verified' h2 over store mock-ups",
+  "Swap Test fail: screenshot section h2",
+  "False feature claim: the slide-4 figure says the product filters AI slop",
   "eyebrow pill",
   "'v1.4.x Architecture' pill",
   "'Verified Research' pill",

@@ -1,16 +1,19 @@
 {
  "id": "P1-1",
  "status": "partial",
- "completedAt": "2026-12-05 05:04 UTC",
- "statusNote": "A failed renewal (past_due) now keeps Pro on for 7 days from the first unpaid invoice, then the server answers 403 past_due and the extension pauses Pro with 'Your last payment failed' and an Update card link to /login?action=update_card. The Stripe webhook handles invoice.payment_failed and invoice.paid, /login shows a payment-failed status, and refund.html has a Failed Payment bullet. No renewal reminder email or copy was published, because it depends on Stripe settings that are not yet on.",
- "ownerStep": "In Stripe (test then live): turn on Smart Retries, failed-payment and expiring-card emails, and upcoming-renewal emails at 7 days with Manage link https://sweeprdeepblock.com/login; add invoice.payment_failed, invoice.paid and invoice.upcoming to the /api/webhooks/stripe endpoint; set 'If all retries for a payment fail' to cancel or mark unpaid; confirm the P0-23 Customer Portal config. Then add the Renewal Reminder bullet to refund.html (exec.md owner step 2), have the CRM return grace_until for past_due, and release the extension update to the stores.",
- "review": "2 rounds; critic caught the grace restarting each billing period while Stripe left the sub past_due, refund copy promising a card page that depends on an unconfirmed portal setting, the JWS offline path granting lapsed past_due tokens, and the offline-session path ignoring lapsed grace; all fixed.",
- "commits": ["22c387a"],
+ "completedAt": "2026-12-05 13:06 UTC",
+ "statusNote": "A failed renewal (past_due) now keeps Pro on for 7 days from the first unpaid invoice, then the server answers 403 past_due and the extension pauses Pro with 'Your last payment failed' and an Update card link to /login?action=update_card. The Stripe webhook handles invoice.payment_failed and invoice.paid, /login shows a payment-failed status, and refund.html has a Failed Payment bullet. D1: terms, refund and pricing now say Pro keeps working for 7 days, carries on or turns back on if a later try works, and the plan is cancelled if the last try fails. No renewal reminder copy is published yet, because it depends on Stripe settings that are not yet on.",
+ "ownerStep": "In Stripe (test then live): turn on Smart Retries with a retry window of at least 7 days (so Pro's 7-day grace always ends before the plan is cancelled), and set 'If all retries for a payment fail' to cancel the subscription, so it is cancelled after the last failed retry. Turn on failed-payment and expiring-card emails and upcoming-renewal emails at 7 days with Manage link https://sweeprdeepblock.com/login; add invoice.payment_failed, invoice.paid and invoice.upcoming to the /api/webhooks/stripe endpoint. Then add the Renewal Reminder bullet to refund.html (P1-1/exec.md owner step 2), have the CRM return grace_until for past_due, and release the extension update to the stores.",
+ "review": "2 rounds; critic caught the grace restarting each billing period while Stripe left the sub past_due, refund copy promising a card page that depends on an unconfirmed portal setting, the JWS offline path granting lapsed past_due tokens, and the offline-session path ignoring lapsed grace; all fixed. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
+ "commits": [
+  "22c387a",
+  "4ac99d3"
+ ],
  "regrades": [
   {
    "slug": "refund",
    "to": "C",
-   "why": "Failed-payment handling and copy now exist, but the renewal reminder is still not live and other refund-page issues remain.",
+   "why": "Failed-payment copy now matches the grace and cancel logic, but the renewal reminder is still not live and other refund-page issues remain.",
    "resolved": [
     "Involuntary churn: no dunning copy or card-update path",
     "No failed-payment (dunning) handling or copy exists"

@@ -6,8 +6,8 @@ import { fileURLToPath } from 'node:url';
 
 const CACHE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(CACHE, '..', 'sweepr-audit-report.html');
-const COMMIT = '94b25a4';
-const BRANCH = 'roadmap-impl';
+const COMMIT = '7fb1505';
+const BRANCH = 'owner-decisions';
 const AUDIT_DATE = '5 Dec 2026';
 const BASE_COMMIT = '9cff722';
 const BASE_BRANCH = 'audit-regrade-2026-12-04';

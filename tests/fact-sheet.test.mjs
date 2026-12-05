@@ -124,6 +124,7 @@ test('ai-info.html head follows TR-1 and TR-3', () => {
   assert.match(html, /<meta name="robots" content="index, follow/);
   assert.ok(!html.includes('[Just Updated]'));
   assert.ok(!html.includes('Verified Fact Sheet'));
+  assert.ok(!html.includes('Verified'), 'ai-info.html must not call itself Verified (owner decision 11)');
   assert.ok(!html.includes("gtag('config'"));
   assert.ok(!html.includes("gtag('js'"));
   assert.ok(!html.includes('/metrics/js'));

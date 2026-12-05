@@ -249,3 +249,56 @@ test('P0-23: past_due account with an OTP session opens the card page for the li
   assert.equal(params.get('flow_data[after_completion][redirect][return_url]'), `${baseUrl}/login`);
   assert.equal(params.get('return_url'), `${baseUrl}/login`);
 });
+
+test('D1: billing_home opens the portal home page without a flow', async () => {
+  const login = await postJson('/api/verify-otp', { email: PASTDUE_EMAIL, code: PASTDUE_OTP });
+  assert.equal(login.status, 200);
+  const cookie = sessionCookieFrom(login);
+  assert.equal(decodeSessionPayload(cookie).amr, 'otp');
+
+  const before = stripeCalls.length;
+  const res = await postJson('/api/portal/billing-session', { flow: 'billing_home' }, cookie);
+  const data = await res.json();
+  assert.equal(res.status, 200, JSON.stringify(data));
+  assert.equal(data.ok, true);
+  assert.match(data.url, /^https:\/\//);
+
+  const calls = stripeCalls.slice(before);
+  assert.ok(!calls.some((c) => c.path === '/v1/customers'), 'no bare email customer search');
+  const portal = calls.find((c) => c.method === 'POST' && c.path === '/v1/billing_portal/sessions');
+  assert.ok(portal, 'billing portal session created');
+  const params = new URLSearchParams(portal.body);
+  assert.equal(params.get('customer'), 'cus_LIVEPASTDUE');
+  assert.equal(params.get('return_url'), `${baseUrl}/login`);
+  assert.equal(params.get('flow_data[type]'), null, 'portal home: no flow_data, so invoices and details show');
+  assert.ok(![...params.keys()].some((k) => k.startsWith('flow_data')), 'no flow_data params at all');
+});
+
+test('D1: billing_home with a licence key only is refused', async () => {
+  const before = stripeCalls.length;
+  const res = await postJson('/api/portal/billing-session', { flow: 'billing_home', key: ACTIVE_KEY });
+  assert.equal(res.status, 401);
+  const data = await res.json();
+  assert.equal(data.error, 'email_code_required');
+  assert.match(data.message, /invoices/);
+  assert.equal(stripeCalls.length, before, 'no Stripe call without an OTP session');
+
+  // Body fields are ignored: lookup, email and key in the body never open the portal.
+  const withBody = await postJson('/api/portal/billing-session', {
+    flow: 'billing_home', lookup: ACTIVE_EMAIL, email: ACTIVE_EMAIL, key: ACTIVE_KEY,
+  });
+  assert.equal(withBody.status, 401);
+  assert.equal((await withBody.json()).error, 'email_code_required');
+  assert.equal(stripeCalls.length, before, 'body lookup/email/key must not reach Stripe');
+
+  // A session minted from a licence key (no amr) is refused for billing_home too.
+  const login = await postJson('/api/verify-otp', { email: ACTIVE_EMAIL, code: ACTIVE_KEY });
+  assert.equal(login.status, 200);
+  const cookie = sessionCookieFrom(login);
+  assert.ok(cookie, 'verify-otp sets a session cookie');
+  assert.equal(decodeSessionPayload(cookie).amr, undefined, 'key-based sign-in must not carry amr=otp');
+  const keySession = await postJson('/api/portal/billing-session', { flow: 'billing_home' }, cookie);
+  assert.equal(keySession.status, 401);
+  assert.equal((await keySession.json()).error, 'email_code_required');
+  assert.equal(stripeCalls.length, before, 'only an amr=otp session may open billing_home');
+});

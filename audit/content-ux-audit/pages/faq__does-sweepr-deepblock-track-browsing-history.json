@@ -2,7 +2,7 @@
  "slug": "faq__does-sweepr-deepblock-track-browsing-history",
  "url": "/faq/does-sweepr-deepblock-track-browsing-history",
  "file": "website/faq/does-sweepr-deepblock-track-browsing-history.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "On a privacy product, the privacy answer is contradicted by the code: \"stores zero web history\" is false (background.js:2576-2611 keeps up to 5 snapshots of 30 tab titles and URLs in chrome.storage.local, and trial installs default cloudTabSyncEnabled:true at background.js:993, copying them to chrome.storage.sync at background.js:2500-2517), and \"only checks your key status\" is false (persistent device_id telemetry at background.js:660-690, paywall A/B call at background.js:2827). It also answers about the website's ad pixels while omitting the GA4 tag nav.js:51-60 routes through /metrics specifically to get past tracker blockers.",
  "pillarGrades": {
   "A": "D",
@@ -453,19 +453,28 @@
  "baselineGrade": "F",
  "gradeHistory": [
   {
-   "date": "2026-12-05 03:15 UTC",
-   "actionId": "P0-5",
+   "date": "2026-12-05 04:20 UTC",
+   "actionId": "P0-6",
    "from": "F",
    "to": "D",
-   "why": "False absolutes and the London claim are gone and a what-leaves table was added; thin content, FAQPage schema and the 7-CTA grid remain."
+   "why": "The GPC opt-out is built but stays off until the owner sets HONOR_GPC after 14 days of counts, and the retargeting event rename is a separate action, so nothing on this page is fully resolved yet."
+  },
+  {
+   "date": "2026-12-05 13:31 UTC",
+   "actionId": "P0-5",
+   "from": "D",
+   "to": "C",
+   "why": "D6 re-assessment: every statement now matches the code (D2 made the Clarity and _ga wording consent-based; the FAQPage schema and the 7-button grid named as D reasons are already gone, replaced by a 4-row 'what leaves your browser' table and 2 actions). It stops at C: GPC is not honoured until the owner sets HONOR_GPC after 14 days of counts, v1.4.1 still turns tab sync on by default, and the templated card and 'More:' link list remain."
   }
  ],
  "resolved": [
+  "One paragraph line exceeds 90 characters despite max-w-prose",
+  "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+  "FAQPage JSON-LD on a held page contradicts the logged site-wide removal",
   "'Stores zero web history' is false for the extension",
   "Privacy policy says pings contain no 'personal IDs' while each ping carries a persistent random device_id",
   "'Built ... in London' is an unverified location claim",
-  "One paragraph line exceeds 90 characters despite max-w-prose",
-  "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
-  "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+  "7 equal-weight next-step buttons",
+  "Clarity disclosed only as conditional"
  ]
 }

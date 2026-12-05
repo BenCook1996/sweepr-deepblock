@@ -180,7 +180,7 @@
     } catch (e) {}
   }
 
-  // Google Analytics choice bar (TR-100). Its own try/catch so it can never break the CTA code.
+  // Google Analytics + Microsoft Clarity choice bar (TR-100; Yes also lets the server-injected Clarity snippet run). Its own try/catch so it can never break the CTA code.
   function clearGaCookies() {
     try {
       String(document.cookie || '').split(';').forEach((part) => {
@@ -211,10 +211,10 @@
       bar.id = 'sweeprConsentBar';
       bar.setAttribute('role', 'region');
       const consentCopy = {
-        en: { region: 'Google Analytics choice', ask: 'Can I count your visit with Google Analytics? ', how: 'How I use it', yes: 'Yes', no: 'No' },
-        de: { region: 'Auswahl zu Google Analytics', ask: 'Darf ich Ihren Besuch mit Google Analytics zählen? ', how: 'So nutze ich es (Englisch)', yes: 'Ja', no: 'Nein' },
-        fr: { region: 'Choix pour Google Analytics', ask: 'Puis-je compter votre visite avec Google Analytics ? ', how: 'Comment je l’utilise (en anglais)', yes: 'Oui', no: 'Non' },
-        es: { region: 'Elección sobre Google Analytics', ask: '¿Puedo contar tu visita con Google Analytics? ', how: 'Cómo lo uso (en inglés)', yes: 'Sí', no: 'No' }
+        en: { region: 'Google Analytics and Microsoft Clarity choice', ask: 'Can I measure your visit with Google Analytics and Microsoft Clarity? ', how: 'How I use them', yes: 'Yes', no: 'No' },
+        de: { region: 'Auswahl zu Google Analytics und Microsoft Clarity', ask: 'Darf ich Ihren Besuch mit Google Analytics und Microsoft Clarity messen? ', how: 'So nutze ich sie (Englisch)', yes: 'Ja', no: 'Nein' },
+        fr: { region: 'Choix pour Google Analytics et Microsoft Clarity', ask: 'Puis-je mesurer votre visite avec Google Analytics et Microsoft Clarity ? ', how: 'Comment je les utilise (en anglais)', yes: 'Oui', no: 'Non' },
+        es: { region: 'Elección sobre Google Analytics y Microsoft Clarity', ask: '¿Puedo medir tu visita con Google Analytics y Microsoft Clarity? ', how: 'Cómo los uso (en inglés)', yes: 'Sí', no: 'No' }
       };
       let pageLang = 'en';
       try { pageLang = String((document.documentElement && document.documentElement.lang) || 'en').slice(0, 2).toLowerCase(); } catch (e) {}
@@ -288,7 +288,7 @@
         const btn = event.target && event.target.closest ? event.target.closest('[data-sweepr-consent-reset]') : null;
         if (!btn) return;
         if (sweeprGpc) {
-          btn.textContent = 'Your browser sends Global Privacy Control, so Google Analytics is off.';
+          btn.textContent = 'Your browser sends Global Privacy Control, so Google Analytics and Microsoft Clarity are off.';
           return;
         }
         try { localStorage.removeItem('sweepr_consent'); } catch (e) {}
