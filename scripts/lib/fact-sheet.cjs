@@ -81,7 +81,7 @@ function buildFactSheet({ gbp, maxDevices, version }) {
       id: 'privacy',
       title: 'Privacy',
       rows: [
-        { term: 'Privacy and analytics', parts: ['Filtering runs on your device. The extension never sends me the pages you visit. It does send a few usage events (such as install, updates, onboarding choices, first block, block-count milestones and a weekly check-in) with a random install ID and no page addresses. This website uses Google Analytics 4 through my own domain (/metrics), and Microsoft Clarity when I switch it on. There are no Meta, Reddit or Microsoft ad pixels. ', link('Full list', '/privacy#what-leaves-your-browser'), '.'] }
+        { term: 'Privacy and analytics', parts: ['Filtering runs on your device. The extension never sends me the pages you visit. It does send a few usage events (such as install, updates, onboarding choices, first block, block-count milestones and a weekly check-in) with a random install ID and no page addresses. This website uses Google Analytics 4 through my own domain (/metrics), and Microsoft Clarity once you press Yes on the analytics bar. There are no Meta, Reddit or Microsoft ad pixels. ', link('Full list', '/privacy#what-leaves-your-browser'), '.'] }
       ]
     },
     {
