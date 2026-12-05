@@ -322,7 +322,7 @@ document.addEventListener('DOMContentLoaded', () => {
           <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
           <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
         </a>
-        <div class="hidden md:flex items-center gap-2">
+        <div class="hidden lg:block"><div class="flex items-center gap-2">
           <a href="${featuresHref}" class="btn btn-ghost text-sm">Features</a>
           <a href="/pricing" class="${isPricing ? 'btn text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200' : 'btn btn-ghost text-sm'}">Pricing</a>
           <div class="relative inline-block text-left" id="navDropdownContainer">
@@ -363,7 +363,7 @@ document.addEventListener('DOMContentLoaded', () => {
               </div>
             </div>
           </div>
-        </div>
+        </div></div>
       </div>
       <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
         <div class="relative inline-block text-left" id="langDropdownContainer">
@@ -407,7 +407,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const mobileBtn = document.createElement('button');
       mobileBtn.type = 'button';
       mobileBtn.id = 'mobileMenuBtn';
-      mobileBtn.className = 'md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white/80 text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0';
+      mobileBtn.className = 'lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white/80 text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0';
       mobileBtn.setAttribute('aria-label', 'Toggle navigation menu');
       mobileBtn.setAttribute('aria-expanded', 'false');
       mobileBtn.innerHTML = `
@@ -424,7 +424,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!document.getElementById('mobileNavDrawer')) {
       const drawer = document.createElement('div');
       drawer.id = 'mobileNavDrawer';
-      drawer.className = 'hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto';
+      drawer.className = 'hidden lg:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto';
       drawer.style.backgroundColor = '#ffffff';
       drawer.style.zIndex = '9999';
       drawer.innerHTML = `
