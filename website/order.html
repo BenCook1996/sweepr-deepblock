@@ -690,12 +690,7 @@
 
             
             <div class="grid grid-cols-12 gap-3">
-              <div id="cardNameCol" class="col-span-7">
-                <label for="cardName" id="cardNameLabel" class="block text-xs font-bold text-gray-700 mb-1">Name On Card</label>
-                <input type="text" id="cardName" required placeholder="John Doe" autocomplete="cc-name"
-                  class="w-full p-2.5 sm:p-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
-              </div>
-              <div id="postcodeCol" class="col-span-5">
+              <div id="postcodeCol" class="col-span-12 sm:col-span-6">
                 <label for="billingPostcode" class="block text-xs font-bold text-gray-700 mb-1">Post Code / ZIP</label>
                 <input type="text" id="billingPostcode" required placeholder="Postcode / ZIP" autocomplete="postal-code"
                   class="w-full p-2.5 sm:p-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all uppercase">
@@ -724,12 +719,13 @@
           
           <p id="introPriceNote" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-sm p-3 rounded-lg" role="status" aria-live="polite"></p>
           <div class="pt-3">
-            <button type="submit" id="submitBtn" class="btn-purchase w-full h-13 py-3.5 px-6 rounded-full text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer shadow-lg">
+            <button type="submit" id="submitBtn" aria-describedby="submitBtnSubline" class="btn-purchase w-full h-13 py-3.5 px-6 rounded-full text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer shadow-lg">
               <svg class="w-5 h-5 text-white fill-current shrink-0" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
               </svg>
-              <span id="submitBtnText">Complete Secure Order</span>
+              <span id="submitBtnText">Pay £29.99 today</span>
             </button>
+            <p id="submitBtnSubline" class="mt-2 text-center text-sm text-gray-700">Then £29.99/year. Cancel any time.</p>
           </div>
 
           <div class="bg-[#f0fdf4] border border-[#bbf7d0] rounded-xl px-3.5 py-2.5 text-center space-y-1">
@@ -938,7 +934,6 @@
 
     function saveOrderDraft(forceHasDetails = false, refreshTimestamp = true) {
       try {
-        const cardName = (document.getElementById('cardName')?.value || '').trim();
         const billingAddress = (document.getElementById('billingAddress')?.value || '').trim();
         const billingPostcode = (document.getElementById('billingPostcode')?.value || '').trim();
         const email = (document.getElementById('email')?.value || '').trim();
@@ -947,7 +942,6 @@
           forceHasDetails ||
           orderDraftTouched ||
           stripeFieldTouched ||
-          cardName ||
           billingAddress ||
           billingPostcode ||
           email
@@ -968,7 +962,6 @@
         const draftPayload = {
           updatedAt,
           hasDetails: true,
-          cardName: document.getElementById('cardName')?.value || '',
           billingAddress: document.getElementById('billingAddress')?.value || '',
           billingPostcode: document.getElementById('billingPostcode')?.value || '',
           email: document.getElementById('email')?.value || '',
@@ -998,7 +991,6 @@
             el.value = val;
           }
         };
-        setVal('cardName', draft.cardName);
         setVal('billingAddress', draft.billingAddress);
         setVal('billingPostcode', draft.billingPostcode);
         setVal('email', draft.email);
@@ -1013,7 +1005,6 @@
 
     function bindOrderDraftListeners() {
       const textIds = [
-        'cardName',
         'billingAddress',
         'billingPostcode',
         'email'
@@ -1079,17 +1070,36 @@
       return d;
     }
 
+    // Label for the card Pay button, kept in step with the plan and price.
+    let payButtonLabel = 'Pay £29.99 today';
+    const RENEW_SUFFIX = { 1: '/month', 6: ' every 6 months', 12: '/year' };
+
+    function applyPayButtonLabel() {
+      const t = document.getElementById('submitBtnText');
+      if (t && (selectedLogoMethod || 'card') === 'card') t.textContent = payButtonLabel;
+    }
+
     function setRenewalNote(todayFmt, renewFmt, months, cadence) {
-      const el = document.getElementById('renewalNote');
-      if (!el) return;
       let dateText = '';
       try {
         dateText = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
           .format(addMonthsClamped(new Date(), months));
       } catch (e) {}
-      el.textContent = dateText
-        ? `You pay ${todayFmt} today. Your plan renews at ${renewFmt} on ${dateText}, then ${cadence}, until you cancel.`
-        : `You pay ${todayFmt} today. Your plan renews at ${renewFmt} ${cadence} until you cancel.`;
+      const el = document.getElementById('renewalNote');
+      if (el) {
+        el.textContent = dateText
+          ? `You pay ${todayFmt} today. Your plan renews at ${renewFmt} on ${dateText}, then ${cadence}, until you cancel.`
+          : `You pay ${todayFmt} today. Your plan renews at ${renewFmt} ${cadence} until you cancel.`;
+      }
+      payButtonLabel = `Pay ${todayFmt} today`;
+      applyPayButtonLabel();
+      const sub = document.getElementById('submitBtnSubline');
+      if (sub) {
+        const suffix = RENEW_SUFFIX[months] || ` ${cadence}`;
+        sub.textContent = dateText
+          ? `Then ${renewFmt}${suffix} from ${dateText}. Cancel any time.`
+          : `Then ${renewFmt}${suffix}. Cancel any time.`;
+      }
     }
 
     function updateOrderUI() {
@@ -1321,9 +1331,6 @@
 
       const cardOnlyFields = document.getElementById('cardOnlyFields');
       const localCallout = document.getElementById('localMethodCallout');
-      const cardNameLabel = document.getElementById('cardNameLabel');
-      const cardNameInput = document.getElementById('cardName');
-      const cardNameCol = document.getElementById('cardNameCol');
       const postcodeCol = document.getElementById('postcodeCol');
       const postcodeInput = document.getElementById('billingPostcode');
       const submitBtnText = document.getElementById('submitBtnText');
@@ -1331,12 +1338,9 @@
       if (selectedLogoMethod === 'card') {
         if (cardOnlyFields) cardOnlyFields.classList.remove('hidden');
         if (localCallout) localCallout.classList.add('hidden');
-        if (cardNameLabel) cardNameLabel.textContent = 'Name On Card';
-        if (cardNameInput) cardNameInput.placeholder = 'John Doe';
-        if (cardNameCol) cardNameCol.className = 'col-span-7';
         if (postcodeCol) postcodeCol.classList.remove('hidden');
         if (postcodeInput) postcodeInput.required = true;
-        if (submitBtnText) submitBtnText.textContent = 'Complete Secure Order';
+        if (submitBtnText) submitBtnText.textContent = payButtonLabel;
       } else {
         const meta = PAYMENT_METHOD_META[selectedLogoMethod] || PAYMENT_METHOD_META.revolut_pay;
         if (cardOnlyFields) cardOnlyFields.classList.add('hidden');
@@ -1349,9 +1353,6 @@
           if (badgeEl) badgeEl.textContent = meta.badge;
           if (descEl) descEl.textContent = meta.desc;
         }
-        if (cardNameLabel) cardNameLabel.textContent = 'Account Holder Name';
-        if (cardNameInput) cardNameInput.placeholder = 'Full Name';
-        if (cardNameCol) cardNameCol.className = 'col-span-12';
         if (postcodeCol) postcodeCol.classList.add('hidden');
         if (postcodeInput) postcodeInput.required = false;
         if (submitBtnText) submitBtnText.textContent = `CONTINUE WITH ${meta.shortUpper}`;
@@ -1723,7 +1724,7 @@
         }
 
         const payerEmail = paymentData.email || document.getElementById('email')?.value?.trim() || undefined;
-        const payerName = paymentData?.paymentMethodData?.info?.billingAddress?.name || document.getElementById('cardName')?.value?.trim() || undefined;
+        const payerName = paymentData?.paymentMethodData?.info?.billingAddress?.name || undefined;
 
         const res = await fetch('/api/create-subscription', {
           method: 'POST',
@@ -1826,7 +1827,7 @@
           paymentRequestInstance.on('paymentmethod', async (ev) => {
             try {
               const payerEmail = ev.payerEmail || document.getElementById('email')?.value?.trim() || undefined;
-              const payerName = ev.payerName || document.getElementById('cardName')?.value?.trim() || undefined;
+              const payerName = ev.payerName || undefined;
               const res = await fetch('/api/create-subscription', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -1848,7 +1849,7 @@
               }
               if (!res.ok || !data.clientSecret) {
                 ev.complete('success');
-                showError(data.error || 'Payment failed.');
+                showError(data.error || GENERIC_PAYMENT_ERROR);
                 return;
               }
 
@@ -1860,7 +1861,7 @@
 
               if (confirmError) {
                 ev.complete('fail');
-                showError(confirmError.message || 'Payment confirmation failed.');
+                showError(friendlyPaymentError(confirmError), paymentErrorCode(confirmError));
                 return;
               }
 
@@ -1869,7 +1870,7 @@
               if (confirmedPi && confirmedPi.status === 'requires_action') {
                 const { error: actionError } = await stripe.confirmCardPayment(data.clientSecret);
                 if (actionError) {
-                  showError(actionError.message || '3D Secure authentication failed.');
+                  showError(friendlyPaymentError(actionError), paymentErrorCode(actionError));
                   return;
                 }
               }
@@ -2011,7 +2012,6 @@
         }
       }
 
-      const cardName = document.getElementById('cardName').value.trim();
       const billingAddress = document.getElementById('billingAddress')?.value?.trim() || '';
       const billingPostcode = document.getElementById('billingPostcode')?.value?.trim() || '';
 
@@ -2046,24 +2046,18 @@
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
-        <span class="uppercase tracking-wide font-black">Processing Secure Payment...</span>
+        <span class="font-black">Taking payment. Do not close this tab.</span>
       `;
 
       try {
         // Case A: Live Stripe Elements on-page card confirmation
         if (stripe && cardElements && method === 'card') {
-          if (!cardName) {
-            document.getElementById('cardName').focus();
-            throw new Error('Please enter the name on your card.');
-          }
-
           // Step 1: Create incomplete subscription on server
           const subRes = await fetch('/api/create-subscription', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               email,
-              name: cardName,
               address: billingAddress,
               postcode: billingPostcode,
               applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
@@ -2081,7 +2075,7 @@
             return;
           }
           if (!subRes.ok || !subData.clientSecret) {
-            throw new Error(subData.error || 'Unable to initiate card payment.');
+            throw new Error(subData.error || GENERIC_PAYMENT_ERROR);
           }
 
           // Step 2: Confirm card payment directly on the page with Stripe
@@ -2089,7 +2083,6 @@
             payment_method: {
               card: cardElements.cardNumberEl,
               billing_details: {
-                name: cardName,
                 email: email,
                 address: {
                   line1: billingAddress || undefined,
@@ -2100,7 +2093,9 @@
           });
 
           if (stripeErr) {
-            throw new Error(stripeErr.message || 'Payment was declined by your card issuer.');
+            const payErr = new Error(friendlyPaymentError(stripeErr));
+            payErr.paymentCode = paymentErrorCode(stripeErr);
+            throw payErr;
           }
 
           // Step 3: Confirm subscription on server & set session cookie
@@ -2121,7 +2116,7 @@
 
         // Case B: Non-card wallet redirect checkout (PayPal / Express). Card payments require live Stripe Elements.
         if (method === 'card') {
-          throw new Error('Secure card payment form is still loading. Please wait a moment or refresh the page.');
+          throw new Error('The card form is still loading. Wait a few seconds, then try again.');
         }
 
         const subRes = await fetch('/api/create-subscription', {
@@ -2129,7 +2124,6 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             email,
-            name: cardName || undefined,
             address: billingAddress || undefined,
             postcode: billingPostcode || undefined,
             applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
@@ -2150,7 +2144,7 @@
         if (subRes.ok && subData.redirectUrl) {
           const nextUrl = safeRedirectUrl(subData.redirectUrl, '');
           if (!nextUrl) {
-            throw new Error('Blocked unsafe checkout redirect URL.');
+            throw new Error('Something went wrong on my side. Please do not pay again. Email support@sweeprdeepblock.com and I will check your order.');
           }
           if (subData.licenseKey || nextUrl.includes('/checkout/success')) {
             await firePurchaseConversions(subData, subData.subscriptionId);
@@ -2159,10 +2153,10 @@
           window.location.href = nextUrl;
           return;
         } else {
-          throw new Error(subData.error || 'Unable to process payment. Please verify your payment details.');
+          throw new Error(subData.error || GENERIC_PAYMENT_ERROR);
         }
       } catch (err) {
-        showError(err.message || 'An unexpected error occurred. Please verify your details.');
+        showError(err.message || 'An unexpected error occurred. Please verify your details.', err && err.paymentCode);
         restoreButtons();
       }
     }
@@ -2206,7 +2200,31 @@
       }
     }
 
-    function showError(msg) {
+    // Plain-English messages for common card errors. Each one is shown before any money is taken.
+    const FRIENDLY_PAYMENT_ERRORS = {
+      insufficient_funds: 'Your bank says there is not enough money on this card. Try another card or another way to pay. You have not been charged.',
+      expired_card: 'This card has expired. Check the expiry date or use another card. You have not been charged.',
+      incorrect_cvc: 'The security code does not match. Check the 3 digits on the back of your card (4 on the front for Amex). You have not been charged.',
+      card_declined: 'Your bank declined this card. Try another card, or call your bank and try again. You have not been charged.'
+    };
+    const GENERIC_PAYMENT_ERROR = 'That payment did not go through and you have not been charged. Try again or pick another way to pay. Still stuck? Email support@sweeprdeepblock.com.';
+
+    function friendlyPaymentError(stripeErr) {
+      if (!stripeErr) return GENERIC_PAYMENT_ERROR;
+      const keys = [stripeErr.decline_code, stripeErr.code];
+      for (const k of keys) {
+        if (k && FRIENDLY_PAYMENT_ERRORS[k]) return FRIENDLY_PAYMENT_ERRORS[k];
+      }
+      // Field checks ("Your card number is incomplete.") happen before any charge and are already clear.
+      if (stripeErr.type === 'validation_error' && stripeErr.message) return stripeErr.message;
+      return GENERIC_PAYMENT_ERROR;
+    }
+
+    function paymentErrorCode(stripeErr) {
+      return String((stripeErr && (stripeErr.decline_code || stripeErr.code)) || '').slice(0, 40);
+    }
+
+    function showError(msg, code) {
       const errBox = document.getElementById('checkoutError');
       errBox.textContent = msg;
       errBox.classList.remove('hidden');
@@ -2215,7 +2233,8 @@
         window.sweeprTrackEvent('order_payment_error', {
           error_message: String(msg || '').slice(0, 100),
           plan: selectedPlan,
-          payment_method: selectedLogoMethod || 'card'
+          payment_method: selectedLogoMethod || 'card',
+          error_code: String(code || '')
         });
       }
     }
@@ -2228,11 +2247,9 @@
     let lastCapturedLeadEmail = '';
     function captureOrderLead() {
       const emailEl = document.getElementById('email');
-      const nameEl = document.getElementById('cardName');
       const email = (emailEl?.value || '').trim().toLowerCase();
       if (!email || email === lastCapturedLeadEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
       lastCapturedLeadEmail = email;
-      const name = (nameEl?.value || '').trim() || undefined;
       if (typeof window.sweeprTrackEvent === 'function') {
         window.sweeprTrackEvent('add_payment_info', {
           step: 'email_entered',
@@ -2242,7 +2259,7 @@
           currency: String(checkoutConfig?.currencyCode || 'GBP').toUpperCase()
         });
       }
-      postLead(email, name);
+      postLead(email);
     }
 
     function postLead(email, name) {
@@ -2258,8 +2275,7 @@
     document.getElementById('marketingOptIn')?.addEventListener('change', () => {
       const email = (document.getElementById('email')?.value || '').trim().toLowerCase();
       if (!lastCapturedLeadEmail || email !== lastCapturedLeadEmail) return;
-      const name = (document.getElementById('cardName')?.value || '').trim() || undefined;
-      postLead(email, name);
+      postLead(email);
     });
 
     const emailInputEl = document.getElementById('email');
