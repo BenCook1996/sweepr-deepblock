@@ -166,13 +166,14 @@
     <div class="space-y-3">
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.1 • ESPN Web Clip &amp; Outbrain Shield</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">How to Block Autoplay Video Ads &amp; Outbrain Clutter on ESPN.com</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Reading box scores or highlight clips on ESPN.com triggers autoplay video pre-rolls, Outbrain/Taboola native grids, and continuous ad-slot refreshes. Here is how v1.4.1 cleans ESPN desktop web.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Box scores and highlight clips on ESPN.com come with video ads before clips, Outbrain and Taboola link grids, and banners that reload while you read. Here is what Sweepr DeepBlock blocks on ESPN in a desktop browser.</p>
     </div>
   </header>
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How do I block autoplay video ads and heavy tracker scripts on ESPN.com?</h2>
-      <div><p class="leading-relaxed">SWEEPR Deepblock v1.4.1 blocks ESPN's third-party ad stack via static DNR rules, <code>#40</code> (<code>imasdk.googleapis.com</code>), <code>#1</code> (<code>doubleclick.net</code>), <code>#4</code> (Taboola), <code>#5</code> (Outbrain), and <code>#16–#31</code> header-bidding SSPs, plus <code>deepstealth-main.js</code> IMA stubs so highlight clips resume without hanging. Our <code>abp_filter_list.txt</code> also tracks <code>espn.com##.OutbrainWrapper</code> and <code>espn.com##.ad-slot</code> cosmetic definitions.</p></div>
+      <div><p class="leading-relaxed">Sweepr DeepBlock blocks Google's video ad server behind highlight pre-rolls, then tells the player the ad is done, so the clip starts. It also blocks Outbrain and Taboola grids and the ad exchanges that reload banners while you read.</p>
+      <details class="mt-3 border-t border-emerald-200 pt-3"><summary class="cursor-pointer font-semibold text-emerald-900">How it works</summary><p class="mt-2 leading-relaxed text-gray-700">Sweepr DeepBlock v1.4.1 blocks ESPN's third-party ad stack via static DNR rules, <code>#40</code> (<code>imasdk.googleapis.com</code>), <code>#1</code> (<code>doubleclick.net</code>), <code>#4</code> (Taboola), <code>#5</code> (Outbrain), and <code>#16–#31</code> header-bidding SSPs, plus <code>deepstealth-main.js</code> IMA stubs so highlight clips resume without hanging.</p></details></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -282,7 +283,7 @@
       <div class="space-y-2 max-w-2xl">
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.1</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Run Clean, Light Manifest V3 Filtering Across 5 Devices</h2>
-        <p class="text-sm text-gray-600 leading-relaxed">36,019 static declarativeNetRequest rules (20,000 EasyList ads/trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 tracking-param stripper (229 params)), automatic cookie banner rejection, Element Zapper, and Total Tab &amp; RAM Tamer.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Every Pro feature is free for 7 days, with no card. After that, Pro is £1.99 for the first month, then £4.99 a month, or £29.99 a year. It works on 5 devices and you can cancel in one click.</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
         <a href="/download?install=1" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Start 7-Day Free Trial</a>

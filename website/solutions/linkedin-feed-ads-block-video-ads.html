@@ -166,13 +166,14 @@
     <div class="space-y-3">
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.1 • LinkedIn Extension Guide</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">LinkedIn Ad Blocker Extension for Chrome &amp; Firefox</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Looking for a Chrome or Firefox extension that stops LinkedIn ads and retargeting beacons? Here is what MV3 DNR rules block automatically, and how Element Zapper handles first-party feed promos.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Sweepr DeepBlock blocks the outside ad and tracking scripts on LinkedIn. Promoted posts come from LinkedIn itself, so you hide those by hand.</p>
     </div>
   </header>
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
-      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How does SWEEPR Deepblock address &quot;block ads on linkedin extension&quot; (LinkedIn Ad Blocker Extension for Chrome &amp; Firefox: Hide Promoted Feed Ads)?</h2>
-      <div><p class="leading-relaxed">SWEEPR Deepblock v1.4.1 blocks LinkedIn's third-party ad/retargeting pixels via static DNR rules (<code>#1</code>, <code>#2</code>, <code>#23 adsrvr.org</code>, <code>#43–#48</code>), strips <code>utm_*</code> and click IDs on outbound feed links via <code>tracker_params.json</code> (<code>#6</code>), and provides <strong>Hide Element</strong> (Element Zapper) to collapse persistent promoted feed and sidebar cards without breaking infinite scroll.</p></div>
+      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Can an extension hide LinkedIn ads?</h2>
+      <div><p class="leading-relaxed">Partly. Sweepr DeepBlock blocks outside ad and tracking scripts, such as The Trade Desk and Google's, and strips tracking tags from links you open from the feed. Promoted posts come from LinkedIn itself, so it cannot block them before they load. To hide a right-rail ad card, right-click it, choose Hide distracting element on this page, then click the card (a Pro feature). Feed posts may come back when LinkedIn changes its page code.</p>
+      <details class="mt-3 border-t border-emerald-200 pt-3"><summary class="cursor-pointer font-semibold text-emerald-900">How it works</summary><p class="mt-2 leading-relaxed text-gray-700">Sweepr DeepBlock v1.4.1 blocks LinkedIn's third-party ad/retargeting pixels via static DNR rules (<code>#1</code>, <code>#2</code>, <code>#23 adsrvr.org</code>, <code>#43–#48</code>), strips <code>utm_*</code> and click IDs on outbound feed links via <code>tracker_params.json</code> (<code>#6</code>), and provides <strong>Hide Element</strong> (Element Zapper) to collapse persistent promoted feed and sidebar cards without breaking infinite scroll.</p></details></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -282,7 +283,7 @@
       <div class="space-y-2 max-w-2xl">
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.1</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Run Clean, Light Manifest V3 Filtering Across 5 Devices</h2>
-        <p class="text-sm text-gray-600 leading-relaxed">36,019 static declarativeNetRequest rules (20,000 EasyList ads/trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 tracking-param stripper (229 params)), automatic cookie banner rejection, Element Zapper, and Total Tab &amp; RAM Tamer.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Every Pro feature is free for 7 days, with no card. After that, Pro is £1.99 for the first month, then £4.99 a month, or £29.99 a year. It works on 5 devices and you can cancel in one click.</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
         <a href="/download?install=1" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Start 7-Day Free Trial</a>

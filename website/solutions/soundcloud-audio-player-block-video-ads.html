@@ -166,13 +166,14 @@
     <div class="space-y-3">
       <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">v1.4.1 • SoundCloud Desktop Audio &amp; Banner Shield</span>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">SoundCloud Ad Blocker Extension: Block Web Audio Ads &amp; Banners</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Listening to mixes and podcasts on SoundCloud desktop web often gets interrupted by mid-stream audio ads, Targetspot ad calls, and banner overlays.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">On soundcloud.com, Sweepr DeepBlock blocks outside ad servers such as Targetspot. Some audio ads come from SoundCloud's own servers and may still play. Its tab sleeper skips tabs playing sound, so your music keeps going.</p>
     </div>
   </header>
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
-      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Which browser extension blocks audio ads and banner popups on SoundCloud Web Player?</h2>
-      <div><p class="leading-relaxed">SWEEPR Deepblock v1.4.1 blocks SoundCloud's external audio/display ad infrastructure via static DNR rules (<code>#210 ||targetspot.com^</code>, <code>#40 ||imasdk.googleapis.com^</code>, <code>#1–#3</code>, <code>#43–#44</code>) while our maintained <code>abp_filter_list.txt</code> defines SoundCloud-specific selectors (<code>||ads.soundcloud.com^$third-party</code>, <code>||api-v2.soundcloud.com/ads*$xmlhttprequest</code>, <code>soundcloud.com##.adPlaceholder</code>, <code>soundcloud.com##.l-listen-ad</code>).</p></div>
+      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Can a browser extension block SoundCloud audio ads?</h2>
+      <div><p class="leading-relaxed">Partly. Sweepr DeepBlock blocks outside audio and banner ad servers on soundcloud.com. Ads sent from SoundCloud's own servers, and all ads in the app, are out of reach. Music in a background tab never gets put to sleep.</p>
+      <details class="mt-3 border-t border-emerald-200 pt-3"><summary class="cursor-pointer font-semibold text-emerald-900">How it works</summary><p class="mt-2 leading-relaxed text-gray-700">Sweepr DeepBlock v1.4.1 blocks SoundCloud's external audio/display ad infrastructure via static DNR rules (<code>#210 ||targetspot.com^</code>, <code>#40 ||imasdk.googleapis.com^</code>, <code>#1–#3</code>, <code>#43–#44</code>).</p></details></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -282,7 +283,7 @@
       <div class="space-y-2 max-w-2xl">
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.1</span>
         <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Run Clean, Light Manifest V3 Filtering Across 5 Devices</h2>
-        <p class="text-sm text-gray-600 leading-relaxed">36,019 static declarativeNetRequest rules (20,000 EasyList ads/trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 tracking-param stripper (229 params)), automatic cookie banner rejection, Element Zapper, and Total Tab &amp; RAM Tamer.</p>
+        <p class="text-sm text-gray-600 leading-relaxed">Outside ad blocking and tab sleeping (which skips tabs playing sound) are both Pro features. You get them free for 7 days, with no card. From day 8 it costs £1.99 for the first month, then £4.99 a month, or £29.99 a year. It covers 5 devices, and you can cancel in one click from <a rel="nofollow" href="/login" class="text-emerald-700 underline font-semibold">your account page</a>.</p>
       </div>
       <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
         <a href="/download?install=1" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Start 7-Day Free Trial</a>
