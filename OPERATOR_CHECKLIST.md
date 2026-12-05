@@ -45,7 +45,13 @@ Do **NOT** submit `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos/*`, or 
 ## Gate 1: Post-Purge `P1-5b` & `P2` Growth Releases (Only After Gate 0 Clears)
 
 - [ ] **Unlock Staged Strategic Routes & Wave 1 `/faq/*` (`P1-5b`, `P2-4`):**
-  - Once Gate 0 clears (`>= 85%` indexation & verified `410` recrawl), add `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos` + 5 Watch Pages, and `/faq` + the 12 Wave 1 `/faq/*` pages to `website/sitemap.xml` and submit via IndexNow.
+  - Once Gate 0 clears (`>= 85%` indexation & verified `410` recrawl), add `/ai-info`, `/deals`, `/reddit`, `/releases`, `/videos` + 5 Watch Pages, and `/faq` + the 10 Wave 1 `/faq/*` pages left after the `P2-13` decision below to `website/sitemap.xml` and submit via IndexNow.
+- [ ] **Decide the 2 duplicate FAQ pages at the gate review (`P2-13`, tribunal `TR-19`):**
+  - Default: keep `/faq/14-day-refund-policy` and `/faq/sweepr-deepblock-vs-ublock-origin-lite` out of the gate sitemap and IndexNow, and 301 them to `/refund` and `/vs/ublock-origin-lite`. Never 410.
+  - Keep a page only if GSC or People Also Ask data at the gate shows a real query that neither `/refund` nor `/vs/ublock-origin-lite` answers. Write the query and its numbers in `notes.md` if you keep one.
+  - To apply the default: `git apply --3way audit/implementation-run/gate-P2-13-faq-duplicates.patch`, then run `node scripts/faq-next-steps.mjs --check` and `node scripts/gsc-consolidation-redirect-guard.mjs --check --strict`.
+  - If the patch does not apply cleanly, make the same 5 edits by hand: (1) add `['/faq/14-day-refund-policy', '/refund']` and `['/faq/sweepr-deepblock-vs-ublock-origin-lite', '/vs/ublock-origin-lite']` to `EXPLICIT_CONSOLIDATION_REDIRECTS` in `server.js`; (2) remove both paths from `KEPT_HTML_ROUTES` in `server.js`; (3) delete both pages from `website/faq/`; (4) delete their 2 entries from `CONFIG` in `scripts/faq-next-steps.mjs`; (5) remove their 2 cards and any of their questions left in the `FAQPage` JSON-LD from `website/faq/index.html`.
+  - Check after deploy: both old URLs return `301` with the right `Location`, and `/refund` and `/vs/ublock-origin-lite` return `200`.
 - [ ] **Record 5+ Human Walkthrough Videos & Launch YouTube Playlist (`P2-2`):**
   - Recorded personally by **Benjamin Cook** (real Chromium/Firefox screen capture + real human voice; **zero AI avatars, zero AI voices, zero fake review ratings**):
     1. `block-youtube-ads-chrome-mv3`: 45–90s demo on Chrome MV3 YouTube pre-roll/anti-adblock (`https://sweeprdeepblock.com/videos/block-youtube-ads-chrome-mv3`).
