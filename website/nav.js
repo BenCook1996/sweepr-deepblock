@@ -100,6 +100,10 @@
       if (draft && draft.hasDetails && draft.updatedAt && (Date.now() - Number(draft.updatedAt) <= ttlMs)) {
         const banner = document.getElementById('resumeOrderBanner');
         if (banner) {
+          const resumeLink = banner.querySelector('a[href^="/order"]');
+          if (resumeLink && ['monthly', 'six_month', 'annual', 'suite_annual'].indexOf(draft.plan) !== -1) {
+            resumeLink.setAttribute('href', '/order?plan=' + draft.plan);
+          }
           banner.classList.remove('hidden');
         }
       } else {
