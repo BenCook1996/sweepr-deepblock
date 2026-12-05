@@ -188,7 +188,7 @@
         <div class="text-xs font-semibold text-gray-500 mb-4">Last updated: 3 December 2026 &middot; <a href="#matrix" class="text-emerald-700 underline">Browser matrix</a> &middot; <a href="#faq" class="text-emerald-700 underline">Install FAQ</a></div>
 
         <div class="space-y-3">
-          <a id="addToBrowserBtn" href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" onclick="handleAutoBrowserInstall()" class="btn btn-go btn-big pulse-glow w-full justify-center py-3.5 font-extrabold text-sm sm:text-base gap-2">
+          <a id="addToBrowserBtn" href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" class="btn btn-go btn-big pulse-glow w-full justify-center py-3.5 font-extrabold text-sm sm:text-base gap-2">
             <span id="addToBrowserBtnLabel">Add to Chrome (Web Store)</span>
             <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
@@ -198,9 +198,9 @@
               <span id="detectedBrowserIcon" class="inline-flex items-center" aria-hidden="true"><svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg></span>
               <span id="detectedBrowserText">Official Chrome Web Store Extension</span>
             </div>
-            <div class="w-full rounded-xl border border-gray-200 bg-gray-50/70 p-3 text-left space-y-2">
-              <div class="text-xs font-bold text-gray-800">Direct installers for other browsers and systems:</div>
-              <div class="flex flex-wrap items-center gap-2">
+            <div class="w-full rounded-xl border border-gray-200 bg-gray-50/70 p-3 text-left">
+              <button type="button" id="otherInstallToggle" aria-expanded="true" aria-controls="otherInstallList" class="w-full text-left text-xs font-bold text-gray-800 cursor-pointer select-none min-h-[44px] py-2">Other ways to install (Windows, Mac, Firefox, Android, ZIP)</button>
+              <div id="otherInstallList" class="flex flex-wrap items-center gap-2 mt-2">
                 <a rel="nofollow" href="/download/SWEEPRDeepblockSetup.exe?v=1.4.1" download="SWEEPRDeepblockSetup.exe" class="inline-flex items-center min-h-[48px] px-3 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-800 hover:text-emerald-700 no-underline">Windows (.exe)</a>
                 <a rel="nofollow" href="/download/SWEEPR-Deepblock-Installer.command" download="SWEEPR-Deepblock-Installer.command" class="inline-flex items-center min-h-[48px] px-3 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-800 hover:text-emerald-700 no-underline">macOS (.command)</a>
                 <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener" class="inline-flex items-center min-h-[48px] px-3 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-800 hover:text-emerald-700 no-underline">Firefox (Desktop &amp; Android)</a>
@@ -213,7 +213,7 @@
 
         <div id="installStartedBanner" class="hidden mt-4 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-2xl p-4 text-left text-xs space-y-2 shadow-xs">
           <div class="flex items-center justify-between">
-            <span id="downloadBannerTitle" class="font-extrabold text-emerald-800 text-sm">✓ Installer Ready</span>
+            <span id="downloadBannerTitle" class="font-extrabold text-emerald-800 text-sm">Download started</span>
             <a rel="nofollow" id="downloadAgainLink" href="/download/SWEEPRDeepblockSetup.exe?v=1.4.1" download="SWEEPRDeepblockSetup.exe" class="underline font-bold text-emerald-700">Download again</a>
           </div>
           <p id="downloadBannerDesc" class="text-emerald-900/90 leading-relaxed">
@@ -377,7 +377,7 @@
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 space-y-2">
           <h3 class="text-base font-bold text-gray-900">How do I use it on Android phones?</h3>
-          <p class="text-gray-600 leading-relaxed">Install Firefox for Android and add Sweepr DeepBlock from Mozilla Add-ons. You can also check my <a href="/setup/kiwi-browser-android" class="text-emerald-700 font-semibold underline">Android setup guide</a>.</p>
+          <p class="text-gray-600 leading-relaxed">Install Firefox for Android and add Sweepr DeepBlock from Mozilla Add-ons. You can also check my <a href="/setup/mozilla-firefox-desktop-android" class="text-emerald-700 font-semibold underline">Android setup guide</a>. Used Kiwi Browser before? Read my <a href="/setup/kiwi-browser-android" class="text-emerald-700 font-semibold underline">Kiwi move guide</a>.</p>
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 space-y-2">
           <h3 class="text-base font-bold text-gray-900">How do I test my protection after installing?</h3>
@@ -700,64 +700,28 @@
       }
     }
 
-    function handleAutoBrowserInstall() {
+    // Shows the "what happens next" banner after a real click on #addToBrowserBtn (TR-13).
+    // No analytics here: nav.js sends the single install-started event for the same click (TR-12).
+    function showInstallStartedBanner() {
       if (currentDetectedBrowser && currentDetectedBrowser.os === 'ios') return;
-      if (typeof window.sweeprTrackEvent === 'function') {
-        window.sweeprTrackEvent('extension_install_started', {
-          browser_detected: currentDetectedBrowser.id || 'unknown',
-          os: currentDetectedBrowser.os || 'unknown',
-          source_page: '/download'
-        });
-      }
       var banner = document.getElementById('installStartedBanner');
       var titleEl = document.getElementById('downloadBannerTitle');
       var descEl = document.getElementById('downloadBannerDesc');
-      var isOfficialWebStore = Boolean(currentDetectedBrowser.downloadHref && /^https?:\/\/chromewebstore\.google\.com/i.test(currentDetectedBrowser.downloadHref));
-      var isOfficialEdgeStore = Boolean(currentDetectedBrowser.downloadHref && /^https?:\/\/microsoftedge\.microsoft\.com/i.test(currentDetectedBrowser.downloadHref));
-      var isOfficialOperaStore = Boolean(currentDetectedBrowser.downloadHref && /^https?:\/\/addons\.opera\.com/i.test(currentDetectedBrowser.downloadHref));
-      var isOfficialFirefoxStore = Boolean(currentDetectedBrowser.downloadHref && /^https?:\/\/addons\.mozilla\.org/i.test(currentDetectedBrowser.downloadHref));
+      var href = currentDetectedBrowser.downloadHref || '';
+      var store = /^https?:\/\/chromewebstore\.google\.com/i.test(href) ? ['Opening the Chrome Web Store...', 'Add to Chrome']
+        : /^https?:\/\/microsoftedge\.microsoft\.com/i.test(href) ? ['Opening Edge Add-ons...', 'Get']
+        : /^https?:\/\/addons\.opera\.com/i.test(href) ? ['Opening Opera Add-ons...', 'Add to Opera']
+        : /^https?:\/\/addons\.mozilla\.org/i.test(href) ? ['Opening Firefox Add-ons...', 'Add to Firefox']
+        : null;
       if (banner) banner.classList.remove('hidden');
-      if (isOfficialWebStore) {
-        if (titleEl) {
-          titleEl.textContent = '✓ Opening Official Chrome Web Store for ' + currentDetectedBrowser.name + '...';
-        }
-        if (descEl) {
-          descEl.innerHTML = 'Click <strong>Add to Chrome</strong> on the official Chrome Web Store page to install and activate SWEEPR Deepblock in 1 click.';
-        }
+      if (store) {
+        if (titleEl) titleEl.textContent = store[0];
+        if (descEl) descEl.innerHTML = 'On the store page, click <strong>' + store[1] + '</strong>, then pin the Sweepr DeepBlock shield.';
         return;
       }
-      if (isOfficialEdgeStore) {
-        if (titleEl) {
-          titleEl.textContent = '✓ Opening Official Microsoft Edge Add-ons Store...';
-        }
-        if (descEl) {
-          descEl.innerHTML = 'Click <strong>Get</strong> on the official Microsoft Edge Add-ons page to install and activate SWEEPR Deepblock in 1 click.';
-        }
-        return;
-      }
-      if (isOfficialOperaStore) {
-        if (titleEl) {
-          titleEl.textContent = '✓ Opening Official Opera Add-ons Store...';
-        }
-        if (descEl) {
-          descEl.innerHTML = 'Click <strong>Add to Opera</strong> on the official Opera Add-ons page to install and activate SWEEPR Deepblock in 1 click.';
-        }
-        return;
-      }
-      if (isOfficialFirefoxStore) {
-        if (titleEl) {
-          titleEl.textContent = '✓ Opening Official Firefox Add-ons Store...';
-        }
-        if (descEl) {
-          descEl.innerHTML = 'Click <strong>Add to Firefox</strong> on the official Mozilla Add-ons page to install and activate SWEEPR Deepblock in 1 click.';
-        }
-        return;
-      }
-      if (titleEl) {
-        titleEl.textContent = '✓ Starting 1-Click Setup for ' + currentDetectedBrowser.name + '...';
-      }
+      if (titleEl) titleEl.textContent = 'Download started';
       if (descEl && currentDetectedBrowser.downloadName) {
-        descEl.innerHTML = 'Open <strong>' + currentDetectedBrowser.downloadName + '</strong> in your browser downloads bar to install and activate SWEEPR Deepblock.';
+        descEl.innerHTML = 'Open <strong>' + currentDetectedBrowser.downloadName + '</strong> from your downloads to add Sweepr DeepBlock to your browser.';
       }
     }
 
@@ -794,11 +758,25 @@
       viaClipboard();
     }
 
+    // Other installers start folded so the main button stays the clear first choice. Without JS the list stays open.
+    (function() {
+      var toggle = document.getElementById('otherInstallToggle');
+      var list = document.getElementById('otherInstallList');
+      if (!toggle || !list) return;
+      list.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', function() {
+        var open = list.classList.toggle('hidden') === false;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+
     (function() {
       var copyBtn = document.getElementById('addToBrowserBtn');
       if (copyBtn && typeof copyBtn.addEventListener === 'function') {
         copyBtn.addEventListener('click', function(evt) {
           if (currentDetectedBrowser && currentDetectedBrowser.os === 'ios') copyDesktopInstallLink(evt);
+          else showInstallStartedBanner();
         });
       }
     })();
@@ -848,8 +826,7 @@
       }
 
       if (params.get('install') === '1' || params.get('store') === 'chrome') {
-        // Highlight primary Web Store / installer button cleanly without auto-navigation hijack
-        handleAutoBrowserInstall();
+        // ?install=1 / store=chrome only focuses the button (TR-13). No banner and no event until a real click (TR-12).
         var ctaEl = document.getElementById('addToBrowserBtn');
         if (ctaEl && typeof ctaEl.focus === 'function') {
           try { ctaEl.focus({ preventScroll: true }); } catch (e) {}

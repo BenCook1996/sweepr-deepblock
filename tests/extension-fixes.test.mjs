@@ -707,7 +707,7 @@ test('E16: /download serves 200 text/html with Vary: Accept-Encoding to bots and
       if (method === 'GET') {
         const body = await res.text();
         assert.ok(!body.startsWith('PK'), `${reqPath} body must not be binary APK/ZIP`);
-        assert.ok(/<html/i.test(body) && body.includes('SWEEPR Deepblock'), `${reqPath} body must be download.html`);
+        assert.ok(/<html/i.test(body) && /Sweepr DeepBlock|SWEEPR Deepblock/.test(body) && body.includes('id="addToBrowserBtn"'), `${reqPath} body must be download.html`);
       }
     }
   }

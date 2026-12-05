@@ -991,7 +991,7 @@ if (fs.existsSync(navJsPath)) {
 const funnelChecks = [
   { file: 'index.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'heroLiveScannerCard', 'interactiveDemo'] },
   { file: 'order.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'begin_checkout', 'order_payment_error', "'purchase'"] },
-  { file: 'download.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'extension_install_started'] },
+  { file: 'download.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'addToBrowserBtn'] },
   { file: 'tools/test-lab.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'test_lab_benchmark_completed'] },
   { file: 'pricing.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'view_item_list'] }
 ];
@@ -1009,6 +1009,14 @@ for (const fc of funnelChecks) {
       }
     }
   }
+}
+const downloadHtmlPath = path.join(WEBSITE_DIR, 'download.html');
+if (fs.existsSync(downloadHtmlPath) && /sweeprTrackEvent\(\s*['"]extension_install_started/.test(fs.readFileSync(downloadHtmlPath, 'utf8'))) {
+  results.htmlIssues.push({
+    file: 'download.html',
+    type: 'duplicate_install_event',
+    msg: 'download.html must not fire extension_install_started; nav.js sends the single click event (TR-12)'
+  });
 }
 
 console.log('\n=== AUDIT SUMMARY ===');

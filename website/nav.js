@@ -523,6 +523,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const isMobile = !isBot && (isIos || isAndroid || /mobile|iemobile|opera mini/.test(ua));
     const isFirefox = !isBot && !isIos && /firefox\//.test(ua);
     const detectedPlatform = isBot ? 'bot' : isIos ? 'ios' : isAndroid ? 'android' : isFirefox ? 'firefox' : /edg\//.test(ua) ? 'edge' : /chrome\/|chromium\//.test(ua) ? 'chrome' : 'other';
+    const detectedOs = isBot ? 'bot' : isIos ? 'ios' : isAndroid ? 'android' : /windows/.test(ua) ? 'windows' : /cros/.test(ua) ? 'chromeos' : /macintosh|mac os x/.test(ua) ? 'mac' : /linux/.test(ua) ? 'linux' : 'other';
+    // src attribution (TR-150): the page's own ?src= first, then the clicked link's ?src= (desktop Chrome/Firefox
+    // /download?install=1 links 302 to the store, so the source-page click is the only event).
+    const cleanSrc = (v) => (/^[a-z0-9_-]{1,40}$/i.test(String(v || '')) ? String(v) : '');
+    const readInstallSrc = (href) => {
+      let fromHref = '';
+      try { fromHref = new URL(href, window.location.origin).searchParams.get('src') || ''; } catch (e) {}
+      return cleanSrc(new URLSearchParams(window.location.search || '').get('src')) || cleanSrc(fromHref) || '(none)';
+    };
 
     if (!isBot && isFirefox && currentPath !== '/download' && currentPath !== '/download.html') {
       const amoUrl = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
@@ -640,19 +649,27 @@ document.addEventListener('DOMContentLoaded', () => {
         return;
       }
 
-      if (
+      // Measurement change, 5 Dec 2026 (TR-12, TR-49, TR-150): this is the only extension_install_started event
+      // (one per click, none on page load); Edge and Opera store clicks now count as official_store; os and src added.
+      // Annotate GA4 and the CRM on ship day so the step-down/step-up is not read as a trend.
+      const isStore =
         href.includes('chromewebstore.google.com') ||
         href.includes('addons.mozilla.org') ||
+        href.includes('microsoftedge.microsoft.com') ||
+        href.includes('addons.opera.com');
+      if (
+        isStore ||
         href.startsWith('/download') ||
         id === 'downloadBtn' ||
         id === 'addToBrowserBtn'
       ) {
-        const isStore = href.includes('chromewebstore.google.com') || href.includes('addons.mozilla.org');
         window.sweeprTrackEvent('extension_install_started', {
           browser_detected: detectedPlatform,
+          os: detectedOs,
           install_method: isStore ? 'official_store' : 'direct_installer',
           source_page: currentPath,
-          cta_text: text
+          cta_text: text,
+          src: readInstallSrc(href)
         });
       } else if (href.startsWith('/order')) {
         window.sweeprTrackEvent('select_item', {
