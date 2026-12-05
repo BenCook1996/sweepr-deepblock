@@ -327,8 +327,8 @@ const EXACT_QUERY_SURGERY = {
   '/setup/zen-browser-privacy-tabs': {
     title: 'Zen Browser Ad Blocker (2026): Block YouTube Ads & Tame RAM',
     desc: 'Upgrade Zen Browser with SWEEPR Deepblock v1.4.1: anti-detection YouTube ad blocking, automatic cookie pop-up rejection, and URL tracker stripping.',
-    h1: 'Zen Browser Ad Blocker (2026): Zero-Lag YouTube Blocking & Tab RAM Tamer',
-    lead: 'Zen Browser delivers a clean Firefox-based vertical tab experience. Pairing Zen Browser with SWEEPR Deepblock v1.4.1 adds anti-detection video ad blocking on YouTube and Twitch, automatic cookie banner rejection, and Total Tab & RAM Tamer.'
+    h1: 'Zen Browser Ad Blocker (2026): Zero-Lag YouTube Blocking and Tab & RAM Tamer',
+    lead: 'Zen Browser delivers a clean Firefox-based vertical tab experience. Pairing Zen Browser with SWEEPR Deepblock v1.4.1 adds anti-detection video ad blocking on YouTube and Twitch, automatic cookie banner rejection, and Tab & RAM Tamer.'
   },
   '/setup/kiwi-browser-android': {
     title: 'Kiwi Browser Archived: Android AdBlock Migration Guide (2026)',
@@ -346,10 +346,10 @@ const EXACT_QUERY_SURGERY = {
     title: 'Brave Mac Ad Blocker (Apple Silicon M1–M4): Stop YouTube Lag',
     desc: 'Boost Brave Browser on macOS Apple Silicon (M1–M4) with SWEEPR Deepblock v1.4.1: auto-reject GDPR cookie walls, strip URL trackers, and hibernate tabs.',
     h1: 'Brave Browser on Mac (Apple Silicon M1/M2/M3/M4): SWEEPR Deepblock Setup',
-    lead: 'Even with Brave Shields enabled on macOS, GDPR cookie consent banners and YouTube anti-adblock prompts can still interrupt browsing. Add SWEEPR Deepblock v1.4.1 on Apple Silicon Macs for automated cookie auto-rejection, URL tracker stripping, and Total Tab & RAM Tamer.'
+    lead: 'Even with Brave Shields enabled on macOS, GDPR cookie consent banners and YouTube anti-adblock prompts can still interrupt browsing. Add SWEEPR Deepblock v1.4.1 on Apple Silicon Macs for automated cookie auto-rejection, URL tracker stripping, and Tab & RAM Tamer.'
   },
   '/setup/librewolf-hardened-firefox': {
-    title: 'LibreWolf Ad Blocker (2026): Hardened Privacy & RAM Tamer',
+    title: 'LibreWolf Ad Blocker (2026): Hardened Privacy and Tab & RAM Tamer',
     desc: 'Configure SWEEPR Deepblock v1.4.1 on LibreWolf Hardened Firefox. Add automatic cookie banner rejection, Element Zapper, and tab RAM hibernation.',
     h1: 'LibreWolf Ad Blocker Setup (2026): Hardened Anti-Detection & Cookie Auto-Reject',
     lead: 'LibreWolf clears cookies on exit, causing websites to bombard you with repeated GDPR cookie walls on every visit. SWEEPR Deepblock v1.4.1 automatically clicks Reject All while blocking video ads and stripping URL trackers.'

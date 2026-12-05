@@ -565,7 +565,7 @@ async function getStripeProductId() {
   }
   const created = await stripeRequest('POST', 'products', {
     name: 'SWEEPR Deepblock Pro',
-    description: 'SWEEPR Deepblock Pro — Ad & Video Shield, Cookie Auto-Closer, URL Tracker Stripper & Total Tab & RAM Tamer'
+    description: 'SWEEPR Deepblock Pro: Ad & Video Shield, Cookie Auto-Closer, URL Tracker Stripper and Tab & RAM Tamer'
   });
   cachedMainProductId = created.id;
   return created.id;
@@ -582,7 +582,7 @@ async function getStripeRamTamerProductId() {
       return match.id;
     }
     const created = await stripeRequest('POST', 'products', {
-      name: 'Total Tab & RAM Tamer — Browser Speed & Memory Optimizer',
+      name: 'Tab & RAM Tamer: Browser Speed & Memory Optimizer',
       description: 'Automatic background tab hibernation, memory leak guard & browser crash tab recovery add-on'
     });
     cachedRamTamerProductId = created.id;
@@ -1416,7 +1416,7 @@ function generateQrSvg(text, options = {}) {
       }
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="SWEEPR Deepblock QR Pairing Code"><rect width="${size}" height="${size}" fill="${lightColor}" rx="1.5"/><path d="${pathData}" fill="${darkColor}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="Sweepr DeepBlock QR pairing code"><rect width="${size}" height="${size}" fill="${lightColor}" rx="1.5"/><path d="${pathData}" fill="${darkColor}"/></svg>`;
 }
 
 const qrPairingTokens = new Map();
@@ -3140,7 +3140,7 @@ function sendNotFoundPage(req, res) {
   <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Not Found (404) — SWEEPR Deepblock</title>
+  <title>Page not found | Sweepr DeepBlock</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
@@ -3151,7 +3151,7 @@ function sendNotFoundPage(req, res) {
     <div class="flex items-center gap-2 md:gap-8 min-w-0">
       <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
-        <span class="font-extrabold text-sm sm:text-xl tracking-tight text-gray-900 truncate">SWEEPR <span class="text-emerald-600">Deepblock</span></span>
+        <span class="font-extrabold text-sm sm:text-xl tracking-tight text-gray-900 truncate">Sweepr <span class="text-emerald-600">DeepBlock</span></span>
       </a>
     </div>
     <div class="flex gap-1.5 sm:gap-2 items-center shrink-0">
@@ -3163,7 +3163,7 @@ function sendNotFoundPage(req, res) {
     <div class="glass-card bg-white border border-gray-200 rounded-2xl p-8 sm:p-10 text-center space-y-5 shadow-lg w-full">
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">HTTP 404 • Page Not Found</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">We couldn't find that page</h1>
-      <p class="text-sm sm:text-base text-gray-600 leading-relaxed">The route you requested does not exist or has moved. Return to the SWEEPR Deepblock homepage or run our live browser adblock test.</p>
+      <p class="text-sm sm:text-base text-gray-600 leading-relaxed">The route you requested does not exist or has moved. Return to the Sweepr DeepBlock homepage or run our live browser adblock test.</p>
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
         <a href="/" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Back to Homepage →</a>
         <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 no-underline">Open Live Test Lab</a>
@@ -3943,7 +3943,7 @@ function renderCheckoutSuccessPage(acc, paidInvoice = null, billing = null) {
           <div class="font-bold text-gray-900 mb-1">Your plan covers 5 devices and includes:</div>
           <div>✓ YouTube &amp; Banner Ad Blocker + Element Zapper</div>
           <div>✓ Auto Cookie Pop-Up Closer &amp; URL Tracker Stripper</div>
-          <div>✓ Total Tab &amp; RAM Tamer</div>
+          <div>✓ Tab &amp; RAM Tamer</div>
         </div>
       </div>
 
@@ -4392,7 +4392,7 @@ function getCachedDynamicDelta() {
       force_update: forceUpdate,
       notes:
         process.env.LATEST_EXTENSION_NOTES ||
-        'Updated YouTube & anti-adblock stealth rules, faster cookie consent rejection, and RAM Tamer improvements.',
+        'Updated YouTube & anti-adblock stealth rules, faster cookie consent rejection, and Tab & RAM Tamer improvements.',
       url: `${PUBLIC_URL}/download`,
       store_update_url: `${PUBLIC_URL}/download`,
       pub_date: new Date().toISOString()
@@ -4451,7 +4451,7 @@ function getCachedDynamicDelta() {
         experiment: 'paywall_value_framing_v2',
         badge: '5-DEVICE PRO + ECOSYSTEM SUITE',
         headline: `Ad, Cookie & RAM Protection — Save 50% (${p.annualMonthlyEqFormatted}/mo eq.)`,
-        subheadline: `Protect 5 devices with Deepblock Pro (${p.annualFormatted}/yr, Tab & RAM Tamer included) — or unlock the full Sweepr Pro Ecosystem Suite (Deepblock + VPN + Cleaner across 5 devices) for ${p.suiteAnnualFormatted}/yr.`,
+        subheadline: `Protect 5 devices with Sweepr DeepBlock Pro (${p.annualFormatted}/yr, Tab & RAM Tamer included), or unlock the full Sweepr Pro Ecosystem Suite (Sweepr DeepBlock + VPN + Cleaner across 5 devices) for ${p.suiteAnnualFormatted}/yr.`,
         ctaLabel: `Unlock 5-Device Pro (${p.annualFormatted}/yr) →`,
         defaultPlan: 'annual'
       },
@@ -4471,7 +4471,7 @@ function getCachedDynamicDelta() {
         experiment: 'paywall_value_framing_v2',
         badge: 'SAVE 45% • COMPLETE ECOSYSTEM SUITE',
         headline: 'Tame Heavy Tabs + Block Video Ads & Trackers Across 5 Devices',
-        subheadline: `Deepblock Pro includes Total Tab & RAM Tamer across 5 devices (${p.annualFormatted}/yr), or bundle Sweepr VPN Pro + Desktop Cleaner Pro across 5 devices for ${p.suiteAnnualFormatted}/yr.`,
+        subheadline: `Sweepr DeepBlock Pro includes Tab & RAM Tamer across 5 devices (${p.annualFormatted}/yr), or bundle Sweepr VPN Pro + Desktop Cleaner Pro across 5 devices for ${p.suiteAnnualFormatted}/yr.`,
         ctaLabel: `Get Complete Security Suite (${p.suiteAnnualFormatted}/yr) →`,
         defaultPlan: 'suite_annual'
       }
@@ -4873,7 +4873,7 @@ function getCachedDynamicDelta() {
         ok: true,
         zeroEmailMode: true,
         code,
-        rewardRule: 'Give a 14-Day Deepblock Pro Trial (includes Tab & RAM Tamer across 5 devices), Get +30 Days added to your Pro license when redeemed.',
+        rewardRule: 'Give a 14-Day Sweepr DeepBlock Pro Trial (includes Tab & RAM Tamer across 5 devices), Get +30 Days added to your Pro license when redeemed.',
         shareUrls: {
           downloadInvite: `https://sweeprdeepblock.com/download?ref=${code}`,
           testLabChallenge: `https://sweeprdeepblock.com/tools/test-lab?ref=${code}`,
@@ -5577,8 +5577,8 @@ function getCachedDynamicDelta() {
         ram_tamer: {
           id: 'ram_tamer',
           includedInPro: true,
-          name: 'Total Tab & RAM Tamer — Included Free in Pro',
-          label: 'Total Tab & RAM Tamer (Included)',
+          name: 'Tab & RAM Tamer: Included Free in Pro',
+          label: 'Tab & RAM Tamer (Included)',
           annualPence: 0,
           annualAmountPence: 0,
           annualFormatted: formatAmount(0, localizedPricing),
@@ -8245,12 +8245,12 @@ function getCachedDynamicDelta() {
     }).catch(() => {});
     const confirmMsg =
       targetPlan === 'suite_annual'
-        ? `Upgraded to Sweepr Complete Security Suite (${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr: Deepblock Pro + Sweepr VPN + Sweepr Cleaner)`
+        ? `Upgraded to Sweepr Complete Security Suite (${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr: Sweepr DeepBlock Pro + Sweepr VPN + Sweepr Cleaner)`
         : targetPlan === 'six_month'
-        ? `Switched to 6-Month Plan (${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, Total Tab & RAM Tamer included)`
+        ? `Switched to 6-Month Plan (${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, Tab & RAM Tamer included)`
         : targetPlan === 'monthly'
-        ? `Switched to Monthly Plan (${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, Total Tab & RAM Tamer included)`
-        : `Switched to Annual Plan (${formatGbp(GBP_PLAN_PRICES.annual)}/yr, Total Tab & RAM Tamer included)`;
+        ? `Switched to Monthly Plan (${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, Tab & RAM Tamer included)`
+        : `Switched to Annual Plan (${formatGbp(GBP_PLAN_PRICES.annual)}/yr, Tab & RAM Tamer included)`;
     return sendJson(res, 200, {
       ok: true,
       plan: acc.plan,
@@ -8744,7 +8744,7 @@ function getCachedDynamicDelta() {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Link Device via QR — SWEEPR Deepblock Pro</title>
+  <title>Link a device by QR | Sweepr DeepBlock Pro</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
 </head>
@@ -8753,7 +8753,7 @@ function getCachedDynamicDelta() {
     <div class="flex items-center gap-3">
       <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-xl">🛡️</div>
       <div>
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">SWEEPR Deepblock Pro</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Sweepr DeepBlock Pro</div>
         <h1 class="text-xl font-black tracking-tight">${mode === 'approve' ? 'Approve Browser via QR' : 'Link Device to Pro'}</h1>
       </div>
     </div>
@@ -8791,7 +8791,7 @@ function getCachedDynamicDelta() {
         ? `
       <div id="redeemContainer" class="space-y-4">
         <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 text-sm text-slate-300">
-          Tap below to link this device to your <strong>SWEEPR Deepblock Pro</strong> subscription (up to 5 devices total).
+          Tap below to link this device to your <strong>Sweepr DeepBlock Pro</strong> subscription (up to 5 devices total).
         </div>
         <div id="redeemStatus" class="hidden text-xs font-bold rounded-xl p-3"></div>
         <button id="redeemBtn" type="button" class="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm shadow-lg cursor-pointer">
@@ -8806,7 +8806,7 @@ function getCachedDynamicDelta() {
         </div>
       </div>
       `
-        : `<div class="text-sm text-slate-400">Scan a valid SWEEPR Deepblock QR code from your Customer Portal or browser extension.</div>`
+        : `<div class="text-sm text-slate-400">Scan a valid Sweepr DeepBlock QR code from your Customer Portal or browser extension.</div>`
     }
   </div>
   <script>

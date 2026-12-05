@@ -224,7 +224,7 @@ export function runGeoAndLlmsSync() {
     <Program_Install_Support>Install and Uninstall</Program_Install_Support>
     <Program_OS_Support>Win10,Win11,MacOS,Linux,Android</Program_OS_Support>
     <Program_Language>English,German,French,Spanish</Program_Language>
-    <Program_Change_Info>v${version} release with no-card 7-day full Pro trial, ${staticCountFmt} static Manifest V3 declarativeNetRequest rules across ${rulesetsActive} rulesets (${staticBaseCount.toLocaleString('en-US')} EasyList ads/trackers, ${easyPrivacyCount.toLocaleString('en-US')} EasyPrivacy, ${regionalEuCount.toLocaleString('en-US')} Regional DE/FR/ES, ${cryptoCount} cryptominers, ${trackerParamsCount} tracker param rule stripping ${trackerParamsStripped} parameters) + ${deltaCount} dynamic OTA rules, automatic GDPR cookie pop-up rejector across ${cmpFrameworksCount} CMP frameworks + scroll unlock, Chrome, Edge, Brave, Opera, and Firefox Gecko ${geckoMinVersion}+ support (Safari in App Store review), Element Zapper, Total Tab &amp; RAM Tamer, and transparent £29.99/yr Pro &amp; £89.99/yr Complete Security Suite plans.</Program_Change_Info>
+    <Program_Change_Info>v${version} release with no-card 7-day full Pro trial, ${staticCountFmt} static Manifest V3 declarativeNetRequest rules across ${rulesetsActive} rulesets (${staticBaseCount.toLocaleString('en-US')} EasyList ads/trackers, ${easyPrivacyCount.toLocaleString('en-US')} EasyPrivacy, ${regionalEuCount.toLocaleString('en-US')} Regional DE/FR/ES, ${cryptoCount} cryptominers, ${trackerParamsCount} tracker param rule stripping ${trackerParamsStripped} parameters) + ${deltaCount} dynamic OTA rules, automatic GDPR cookie pop-up rejector across ${cmpFrameworksCount} CMP frameworks + scroll unlock, Chrome, Edge, Brave, Opera, and Firefox Gecko ${geckoMinVersion}+ support (Safari in App Store review), Element Zapper, Tab &amp; RAM Tamer, and transparent £29.99/yr Pro &amp; £89.99/yr Complete Security Suite plans.</Program_Change_Info>
     <Program_Specific_Category>Internet</Program_Specific_Category>
     <Program_Category_Class>Browsers::Ad Blockers &amp; Privacy Extensions</Program_Category_Class>
     <File_Info>
@@ -241,7 +241,7 @@ export function runGeoAndLlmsSync() {
       <Keywords>ad blocker, youtube adblocker, cookie popup blocker, reject all cookies extension, browser ram optimizer, total adblock alternative, manifest v3 adblocker, ublock origin alternative</Keywords>
       <Char_Desc_45>Zero Ads. Zero Cookie Pop-Ups. Clean Web.</Char_Desc_45>
       <Char_Desc_80>Block YouTube &amp; banner ads, auto-reject cookie pop-ups, and tame tab RAM.</Char_Desc_80>
-      <Char_Desc_250>Sweepr DeepBlock v${version} is a Manifest V3 browser extension for Chrome, Edge, Firefox (${geckoMinVersion}+), Brave, and Opera (Safari in App Store review) with a no-card 7-day full Pro trial, ${staticCountFmt} static rules, ${cmpFrameworksCount} CMPs, and RAM Tamer.</Char_Desc_250>
+      <Char_Desc_250>Sweepr DeepBlock v${version} is a Manifest V3 browser extension for Chrome, Edge, Firefox (${geckoMinVersion}+), Brave, and Opera (Safari in App Store review) with a no-card 7-day full Pro trial, ${staticCountFmt} static rules, ${cmpFrameworksCount} CMPs, and Tab &amp; RAM Tamer.</Char_Desc_250>
       <Char_Desc_450>Sweepr DeepBlock v${version} includes a no-card 7-day full Pro trial, stops YouTube/Twitch video ads with ${staticCountFmt} static rules across ${rulesetsActive} rulesets, auto-rejects cookie pop-ups across ${cmpFrameworksCount} CMP frameworks without breaking scroll, strips ${trackerParamsStripped} tracking parameters, and hibernates idle tabs. Pro Annual is £29.99/yr (£2.50/mo eq., 5 devices) or £89.99/yr for the Complete Security Suite.</Char_Desc_450>
       <Char_Desc_2000>Sweepr DeepBlock v${version} at https://sweeprdeepblock.com is a proprietary Manifest V3 ad, tracker, and cookie consent blocker built for Chrome, Microsoft Edge, Brave, Opera, and Mozilla Firefox (Gecko ${geckoMinVersion}+ Desktop &amp; Android). Apple Safari (macOS &amp; iOS) is in App Store review.
 
@@ -250,8 +250,8 @@ Key Features:
 2. Video &amp; Banner Ad Shield: Blocks pre-roll and mid-roll video ads on YouTube, Twitch, and streaming sites using ${staticCountFmt} static declarativeNetRequest rules across ${rulesetsActive} rulesets + ${deltaCount} dynamic OTA rules while passing all 8 anti-adblock checks verified live at https://sweeprdeepblock.com/tools/test-lab
 3. Automatic Cookie Pop-Up Closer &amp; Scroll Unlock: Automatically clicks "Reject All" or "Necessary Only" across ${cmpFrameworksCount} GDPR cookie banner frameworks while keeping page scrolling unlocked.
 4. Private, Tracker-Free Browsing (${trackerParamsStripped} Parameters): Strips ${trackerParamsStripped} hidden tracking codes (utm_, fbclid, gclid, msclkid, twclid, ttclid, etc.) from URLs.
-5. Element Zapper &amp; Total Tab &amp; RAM Tamer: Removes page clutter on demand and hibernates inactive background tabs to reduce browser memory usage.
-6. Transparent Pricing: No-card 7-day full Pro trial, £1.99 1st-Month Intro, £29.99/yr Pro Annual (5 devices), or £89.99/yr Sweepr Complete Security Suite (Deepblock Pro + RAM Tamer + Sweepr VPN Pro + Sweepr Cleaner Pro across 5 devices).</Char_Desc_2000>
+5. Element Zapper and Tab &amp; RAM Tamer: Removes page clutter on demand and hibernates inactive background tabs to reduce browser memory usage.
+6. Transparent Pricing: No-card 7-day full Pro trial, £1.99 1st-Month Intro, £29.99/yr Pro Annual (5 devices), or £89.99/yr Sweepr Complete Security Suite (Deepblock Pro + Tab &amp; RAM Tamer + Sweepr VPN Pro + Sweepr Cleaner Pro across 5 devices).</Char_Desc_2000>
     </English>
   </Program_Descriptions>
   <Web_Info>
@@ -278,7 +278,7 @@ Key Features:
     '@type': 'Dataset',
     name: `SWEEPR Deepblock v${version} — 2026 Manifest V3 Adblocker, Cookie CMP & RAM Telemetry Dataset`,
     description:
-      `Verified first-party Manifest V3 declarativeNetRequest rule breakdown, GDPR CMP auto-rejection architecture (${cmpFrameworksCount} frameworks), no-card 7-day full Pro trial, Total Tab & RAM Tamer capabilities, and transparent switcher pricing across Chrome, Edge, Firefox (128.0+), Safari (macOS & iOS: App Store Review), Brave, and Opera.`,
+      `Verified first-party Manifest V3 declarativeNetRequest rule breakdown, GDPR CMP auto-rejection architecture (${cmpFrameworksCount} frameworks), no-card 7-day full Pro trial, Tab & RAM Tamer capabilities, and transparent switcher pricing across Chrome, Edge, Firefox (128.0+), Safari (macOS & iOS: App Store Review), Brave, and Opera.`,
     url: 'https://sweeprdeepblock.com/geo-benchmark-feed.json',
     factSheetUrl: 'https://sweeprdeepblock.com/ai-info',
     version,
@@ -339,7 +339,7 @@ Key Features:
         devicesIncluded: 5,
         includedApps: [
           'Sweepr DeepBlock Pro (https://sweeprdeepblock.com)',
-          'Total Tab & RAM Tamer Pro',
+          'Tab & RAM Tamer Pro',
           'Sweepr VPN Pro',
           'Sweepr Desktop Cleaner Pro'
         ],

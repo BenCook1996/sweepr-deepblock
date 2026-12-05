@@ -1597,7 +1597,7 @@ async function attemptChromeProfileAutoActivation(options = {}) {
           ok: false,
           valid: false,
           reason: errReason,
-          error: data?.message || 'No active paid SWEEPR DeepBlock subscription matches this Chrome Google account.'
+          error: data?.message || 'No active paid Sweepr DeepBlock subscription matches this Chrome Google account.'
         };
       } catch (e) {
         lastNetworkError = true;
@@ -2189,7 +2189,7 @@ function registerContextMenus() {
     });
     chrome.contextMenus.create({
       id: 'sweepr-toggle-site',
-      title: 'Pause / Resume SWEEPR Deepblock on this site',
+      title: 'Pause / Resume Sweepr DeepBlock on this site',
       contexts: ['page', 'action']
     });
     chrome.contextMenus.create({
@@ -2949,7 +2949,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse({
           ok: false,
           requiresPro: true,
-          error: 'Active paid Pro subscription required for Browser Speed & Tab Hibernation.'
+          error: 'Tab & RAM Tamer needs an active paid Pro plan.'
         });
         return;
       }

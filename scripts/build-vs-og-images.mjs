@@ -34,9 +34,9 @@ const ROWS = {
   'adguard-extension': ['Where Filtering Runs', 'Acceptable Ads Whitelist', 'Cookie Pop-Up Handling', 'Pricing'],
   'brave-shields': ['Architecture', 'Cookie Pop-Up Handling', 'Cost'],
   'ghostery-privacy-ad-blocker': ['License & Cost', 'Cookie Pop-Up Handling', 'Tracker & Ad Blocking'],
-  'pie-adblock': ['Who Makes It', 'Cookie Auto-Reject & RAM Tamer'],
+  'pie-adblock': ['Who Makes It', 'Cookie Auto-Reject and Tab & RAM Tamer'],
   'total-adblock': ['Free 7-Day Trial', 'Year 1 & Year 2 Price'],
-  'ublock-origin-lite': ['Price', 'Cookie Pop-Ups & Scroll Unlock', 'Tab RAM Tamer & Support'],
+  'ublock-origin-lite': ['Price', 'Cookie Pop-Ups & Scroll Unlock', 'Tab & RAM Tamer and Support'],
   'windscribe-robert-adblock': ['Operating Layer', 'YouTube & First-Party SSAI Video Ads', 'Interactive Cookie Banners (GDPR CMPs)', 'URL Tracking Param Stripping (utm_*, fbclid)'],
   index: null,
 };

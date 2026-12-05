@@ -70,7 +70,7 @@ const STORIES = [
     category: 'Browser Memory & Tab Management',
     summary: 'Architecture overview of blocking background Prebid/OpenRTB ad auctions alongside 10-minute idle tab discarding in Chromium browsers.',
     challenge: 'Keeping dozens of ad-supported news, wiki, and research tabs open simultaneously causes Chromium per-site renderer processes to allocate memory for third-party ad iframes and polling timers.',
-    architecture: `SWEEPR Deepblock v${VERSION} blocks third-party ad and tracker requests at the Manifest V3 DNR layer before frames load, while Total Tab & RAM Tamer discards tabs idle for 10 minutes using chrome.tabs.discard (skipping active, pinned, audible, and allowlisted sites; manual shortcut Alt+Shift+Z).`,
+    architecture: `SWEEPR Deepblock v${VERSION} blocks third-party ad and tracker requests at the Manifest V3 DNR layer before frames load, while Tab & RAM Tamer discards tabs idle for 10 minutes using chrome.tabs.discard (skipping active, pinned, audible, and allowlisted sites; manual shortcut Alt+Shift+Z).`,
     highlights: [
       'Blocks background ad-auction scripts and 18 known cryptominer patterns in the C++ network layer.',
       'Automatically excludes active, pinned, audible, and allowlisted tabs from automatic discarding.',

@@ -147,7 +147,7 @@ const HUB_DEFINITIONS = [
     h1: 'SWEEPR Deepblock Comparisons & Renewal Switcher Hub',
     lead: 'Side-by-side Manifest V3 benchmarks, automated GDPR cookie consent rejection audits, and multi-year renewal price comparisons across major adblockers and privacy extensions.',
     editorial:
-      `Unlike legacy ad blockers that monetize Acceptable Ads whitelists or triple renewal pricing in Year 2, SWEEPR Deepblock v${PRODUCT_FACTS.version} executes ${PRODUCT_FACTS.staticDnrRules} static declarativeNetRequest rules locally with zero browsing history logging, URL tracking parameter stripping, cryptominer protection, and Total Tab & RAM Tamer across up to ${PRODUCT_FACTS.devicesIncluded} devices for £29.99/yr.`,
+      `Unlike legacy ad blockers that monetize Acceptable Ads whitelists or triple renewal pricing in Year 2, SWEEPR Deepblock v${PRODUCT_FACTS.version} executes ${PRODUCT_FACTS.staticDnrRules} static declarativeNetRequest rules locally with zero browsing history logging, URL tracking parameter stripping, cryptominer protection, and Tab & RAM Tamer across up to ${PRODUCT_FACTS.devicesIncluded} devices for £29.99/yr.`,
     classifier: classifyVs,
     sectionOrder: [
       'Renewal Switcher & Paid AdBlockers',
@@ -164,7 +164,7 @@ const HUB_DEFINITIONS = [
     h1: 'Platform, Streaming & Website Ad-Block Solutions',
     lead: 'Browse verified DeepStealth and Manifest V3 configurations tailored to video streaming portals, high-RAM game wikis, developer portals, financial charts, and social feeds.',
     editorial:
-      `Modern media sites combine script-injected video commercials with dozens of OpenRTB header-bidding timers and pop-unders. Select any platform below to inspect SWEEPR Deepblock v${PRODUCT_FACTS.version} declarativeNetRequest filters, anti-detection bypass safeguards, and Total Tab & RAM Tamer hibernation workflows.`,
+      `Modern media sites combine script-injected video commercials with dozens of OpenRTB header-bidding timers and pop-unders. Select any platform below to inspect SWEEPR Deepblock v${PRODUCT_FACTS.version} declarativeNetRequest filters, anti-detection bypass safeguards, and Tab & RAM Tamer hibernation workflows.`,
     classifier: classifySolutions,
     sectionOrder: [
       'Video, Live Streaming & Audio Portals',
@@ -199,7 +199,7 @@ const HUB_DEFINITIONS = [
     h1: 'Technical Privacy, Cookie Auto-Reject & Speed Guides',
     lead: 'Step-by-step troubleshooting playbooks for eliminating Twitch commercial interruptions, automatically rejecting UK & EU CMP cookie banners without breaking scroll, stripping fbclid/gclid tracking tokens, and reducing tab memory load.',
     editorial:
-      `Simply hiding cookie pop-ups with CSS often leaves body overflow:hidden scroll locks active, while aggressive filterlists can trigger anti-adblock modals on streaming portals. Our engineering playbooks document verified DeepStealth stealth techniques, CMP signal synthesis, cryptominer blocking, and Total Tab & RAM Tamer tuning across supported browsers.`,
+      `Simply hiding cookie pop-ups with CSS often leaves body overflow:hidden scroll locks active, while aggressive filterlists can trigger anti-adblock modals on streaming portals. Our engineering playbooks document verified DeepStealth stealth techniques, CMP signal synthesis, cryptominer blocking, and Tab & RAM Tamer tuning across supported browsers.`,
     classifier: classifyGuides,
     sectionOrder: [
       'Streaming Video & Player Anti-Detection',
@@ -291,7 +291,7 @@ function renderHubHtml(hub, items) {
     ${renderCtaBanner({
       badge: `SWEEPR Deepblock v${PRODUCT_FACTS.version}`,
       heading: `Zero Ads. Automated Cookie Rejection. ${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} Static MV3 Rules.`,
-      subtext: 'Protect up to 5 browsers/devices with SWEEPR Deepblock Pro (£29.99/yr) or add Total Tab & RAM Tamer + VPN + Cleaner in the Complete Security Suite (£89.99/yr).',
+      subtext: 'Protect up to 5 browsers/devices with SWEEPR Deepblock Pro (£29.99/yr) or add Tab & RAM Tamer + VPN + Cleaner in the Complete Security Suite (£89.99/yr).',
       primaryLabel: 'Start 7-Day Free Trial',
       primaryHref: '/download?install=1',
       secondaryLabel: 'Compare Plans',

@@ -115,7 +115,7 @@ const TOOLS = [
     title: 'Browser RAM & Tab Bloat Calculator (2026) | SWEEPR Deepblock',
     description: `Estimate Chrome, Edge, or Brave tab RAM usage on ad auctions and background scripts, and see how SWEEPR Deepblock v${VERSION} Tab & RAM Tamer helps.`,
     h1: 'Browser RAM & Tab Bloat Calculator',
-    badge: `Interactive Tool · Chromium Memory & Tab Tamer v${VERSION}`,
+    badge: `Interactive Tool · Chromium Memory and Tab & RAM Tamer v${VERSION}`,
     lead: 'Set your tab count and the kind of sites you keep open to get a rough memory estimate. The saving shown is a fixed guess until I publish measured test runs.',
     appName: 'SWEEPR Browser RAM & Tab Bloat Calculator',
     faqs: [
@@ -124,7 +124,7 @@ const TOOLS = [
         a: 'Chromium assigns separate site-instance renderer processes per domain and iframe origin. Unblocked publisher tabs spawn third-party Prebid/OpenRTB ad-auction iframes and polling timers that keep renderer heaps active in the background.'
       },
       {
-        q: `How do SWEEPR Deepblock v${VERSION} and Total Tab & RAM Tamer reduce memory usage?`,
+        q: `How do SWEEPR Deepblock v${VERSION} and Tab & RAM Tamer reduce memory usage?`,
         a: `SWEEPR Deepblock blocks ad and tracker endpoints via ${STATIC_RULES} static Manifest V3 declarativeNetRequest rules before third-party frames load, and autoRamTamer discards inactive background tabs after 10 minutes via chrome.tabs.discard (skipping active, pinned, audible, and allowlisted sites; manual shortcut Alt+Shift+Z).`
       }
     ],
@@ -174,7 +174,7 @@ const TOOLS = [
         <div class="bg-emerald-50/70 border border-emerald-200 text-gray-900 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div class="space-y-1.5 max-w-xl">
             <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">SWEEPR Deepblock Pro Annual (&pound;29.99/yr &middot; &pound;2.50/mo eq.)</div>
-            <div class="text-base font-extrabold text-gray-900">Total Tab &amp; RAM Tamer Included FREE with Pro</div>
+            <div class="text-base font-extrabold text-gray-900">Tab &amp; RAM Tamer Included FREE with Pro</div>
             <p class="text-xs text-gray-700 leading-relaxed m-0">Start with a no-card 7-day full Pro trial, then keep automated tab hibernation, ${STATIC_RULES.toLocaleString('en-US')} static DNR rules, and ${PRODUCT_FACTS.cmpFrameworks}-CMP cookie rejection across ${PRODUCT_FACTS.devicesIncluded} devices. Covered by our <a href="/refund" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">14-day refund policy</a> &middot; <a href="/privacy" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">Privacy Policy</a>. Also see the <a href="/pricing" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">Complete Security Suite</a>.</p>
           </div>
           <a href="/order?plan=annual&amp;src=ram_calculator" rel="nofollow" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm no-underline shrink-0">Get Deepblock Pro (&pound;29.99/yr) &rarr;</a>
@@ -210,7 +210,7 @@ const TOOLS = [
       },
       {
         q: `What does SWEEPR Deepblock v${VERSION} protect automatically?`,
-        a: `SWEEPR Deepblock v${VERSION} runs ${STATIC_RULES} static Manifest V3 declarativeNetRequest rulesets for ads, URL tracking parameters, and cryptominers, alongside GDPR cookie auto-rejection and Total Tab & RAM Tamer.`
+        a: `SWEEPR Deepblock v${VERSION} runs ${STATIC_RULES} static Manifest V3 declarativeNetRequest rulesets for ads, URL tracking parameters, and cryptominers, alongside GDPR cookie auto-rejection and Tab & RAM Tamer.`
       }
     ],
     renderToolInteractive: () => `
@@ -426,7 +426,7 @@ const TOOLS = [
       },
       {
         q: `Does the SWEEPR Deepblock v${VERSION} extension include an in-extension store scanner?`,
-        a: `No. SWEEPR Deepblock v${VERSION} focuses on Manifest V3 ad, tracker, and cryptominer blocking, automated GDPR cookie rejection, URL parameter stripping, and Total Tab & RAM Tamer.`
+        a: `No. SWEEPR Deepblock v${VERSION} focuses on Manifest V3 ad, tracker, and cryptominer blocking, automated GDPR cookie rejection, URL parameter stripping, and Tab & RAM Tamer.`
       }
     ],
     renderToolInteractive: () => `
@@ -570,7 +570,7 @@ for (const tool of TOOLS) {
     ${renderCtaBanner({
       badge: `${PRODUCT_FACTS.name} v${VERSION}`,
       heading: 'Block Ads, Trackers & Idle Tab Bloat Automatically',
-      subtext: `${STATIC_RULES} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
+      subtext: `${STATIC_RULES} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL stripping, and Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
       primaryLabel: 'Start 7-Day Free Trial',
       primaryHref: '/download?install=1',
       secondaryLabel: 'Compare Pro Plans',

@@ -190,7 +190,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/tools/browser-ram-calculator',
     ctaLabel: 'Open Browser RAM Calculator',
     definition: "Tab discarding unloads a tab you are not using to free up memory. The tab stays in your tab bar and reloads when you click it.",
-    mechanism: "Total Tab & RAM Tamer puts a tab to sleep after 10 idle minutes. It skips the tab you are on, pinned tabs, tabs playing sound and sites you tell it to leave awake. Press Alt+Shift+Z (Control+Shift+Z on a Mac) to sleep idle tabs now."
+    mechanism: "Tab & RAM Tamer puts a tab to sleep after 10 idle minutes. It skips the tab you are on, pinned tabs, tabs playing sound and sites you tell it to leave awake. Press Alt+Shift+Z (Control+Shift+Z on a Mac) to sleep idle tabs now."
   },
   {
     slug: 'first-party-tracker-proxies',
@@ -274,7 +274,7 @@ const GLOSSARY_TERMS = [
     ctaHref: '/guides/how-to-block-tab-freeze-crypto-miner-scripts',
     ctaLabel: 'Block Crypto Miner Scripts Guide',
     definition: "Cryptojacking is when a web page uses your processor to mine cryptocurrency without asking. It keeps going for as long as the tab stays open.",
-    mechanism: "Sweepr DeepBlock has 18 rules that block known mining scripts. Total Tab & RAM Tamer also puts idle tabs to sleep after 10 minutes, which stops any script running in them."
+    mechanism: "Sweepr DeepBlock has 18 rules that block known mining scripts. Tab & RAM Tamer also puts idle tabs to sleep after 10 minutes, which stops any script running in them."
   }
 ];
 

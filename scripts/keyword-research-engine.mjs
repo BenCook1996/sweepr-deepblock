@@ -1306,7 +1306,7 @@ export function synthesizePageBlueprint(keyword, secondaryKeywords, intentInfo, 
     );
   } else if (isRamOrSuite) {
     metaDescription = clampMetaDescription(
-      `${titlePhrase}: lower browser memory usage by blocking heavy ad auctions and hibernating inactive background tabs with Total Tab & RAM Tamer.`
+      `${titlePhrase}: lower browser memory usage by blocking heavy ad auctions and hibernating inactive background tabs with Tab & RAM Tamer.`
     );
   } else {
     metaDescription = clampMetaDescription(
@@ -1317,7 +1317,7 @@ export function synthesizePageBlueprint(keyword, secondaryKeywords, intentInfo, 
   const recommendedToolWidget = isRamOrSuite
     ? {
         toolRoute: '/tools/browser-ram-calculator',
-        ctaHeadline: 'Estimate Multi-Tab Browser Memory Savings with Total Tab & RAM Tamer',
+        ctaHeadline: 'Estimate Multi-Tab Browser Memory Savings with Tab & RAM Tamer',
         ctaButton: 'Open Browser RAM Calculator →'
       }
     : {
@@ -1338,7 +1338,7 @@ export function synthesizePageBlueprint(keyword, secondaryKeywords, intentInfo, 
 
   const secondaryCta = {
     href: '/order?plan=suite_annual',
-    label: 'Bundle VPN + Cleaner + Deepblock + RAM Tamer (£89.99/yr)'
+    label: 'Bundle VPN + Cleaner + Deepblock + Tab & RAM Tamer (£89.99/yr)'
   };
 
   const secList = secondaryKeywords.slice(0, 3);
@@ -1366,7 +1366,7 @@ export function synthesizePageBlueprint(keyword, secondaryKeywords, intentInfo, 
     faq3 = {
       q: secList[1]
         ? `How much memory does SWEEPR save for ${secList[1]}?`
-        : `How does Total Tab & RAM Tamer reduce browser memory overhead?`,
+        : `How does Tab & RAM Tamer reduce browser memory overhead?`,
       a: `By blocking heavy third-party video ad iframes at the network layer before they allocate heap memory, and automatically hibernating idle background tabs while protecting pinned, audio, and active form tabs.`
     };
   }
@@ -1385,7 +1385,7 @@ export function synthesizePageBlueprint(keyword, secondaryKeywords, intentInfo, 
     faq3,
     {
       q: `What is included in SWEEPR Deepblock Pro vs the Complete Security Suite?`,
-      a: `SWEEPR Deepblock Pro (£29.99/yr or £1.99 1st-Month Intro) unlocks video/banner blocking, GDPR cookie auto-reject, URL tracker stripping, Element Zapper, and Total Tab & RAM Tamer across 5 devices. The Sweepr Complete Security Suite (£89.99/yr, save 45%) bundles Deepblock Pro, Total Tab & RAM Tamer, Sweepr VPN Pro, and Sweepr Desktop Cleaner Pro across 5 devices.`
+      a: `SWEEPR Deepblock Pro (£29.99/yr or £1.99 1st-Month Intro) unlocks video/banner blocking, GDPR cookie auto-reject, URL tracker stripping, Element Zapper, and Tab & RAM Tamer across 5 devices. The Sweepr Complete Security Suite (£89.99/yr, save 45%) bundles Deepblock Pro, Tab & RAM Tamer, Sweepr VPN Pro, and Sweepr Desktop Cleaner Pro across 5 devices.`
     }
   ];
 

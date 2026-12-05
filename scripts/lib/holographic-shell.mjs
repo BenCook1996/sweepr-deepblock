@@ -213,7 +213,7 @@ export function buildJsonLd({
       downloadUrl: `${SITE_ORIGIN}/download`,
       operatingSystem: PRODUCT_FACTS.operatingSystem,
       applicationCategory: 'SecurityApplication',
-      featureList: `${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} static Manifest V3 declarativeNetRequest rules across 5 rulesets, GDPR cookie consent auto-rejection across ${PRODUCT_FACTS.cmpFrameworks} CMP frameworks, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL tracking stripping, Element Zapper, Anti-Adblock stealth, Total Tab & RAM Tamer, and no-card 7-day full Pro trial`,
+      featureList: `${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} static Manifest V3 declarativeNetRequest rules across 5 rulesets, GDPR cookie consent auto-rejection across ${PRODUCT_FACTS.cmpFrameworks} CMP frameworks, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL tracking stripping, Element Zapper, Anti-Adblock stealth, Tab & RAM Tamer, and no-card 7-day full Pro trial`,
       author: {
         '@type': 'Person',
         '@id': `${SITE_ORIGIN}/#person`,
@@ -526,7 +526,9 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
                   <p class="text-xs text-gray-500 leading-snug">See how SWEEPR Deepblock compares on YouTube ads, automatic cookie pop-up closing, URL tracker stripping, and honest pricing.</p>
                 </div>
               </a>
-              <a href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
+              <a data-cta-text="Total Tab &amp; RAM Tamer
+                    Included in Pro
+  " href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -534,7 +536,7 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-1 mb-0.5">
-                    <span class="text-sm font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">Total Tab &amp; RAM Tamer</span>
+                    <span class="text-sm font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">Tab &amp; RAM Tamer</span>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Included in Pro</span>
                   </div>
                   <p class="text-xs text-gray-500 leading-snug">Automatically hibernates inactive background tabs to reduce browser memory usage.</p>
@@ -704,7 +706,7 @@ export function renderCallout({ title = '', bodyHtml = '', tone = 'emerald' } = 
 export function renderCtaBanner({
   badge = `SWEEPR Deepblock v${PRODUCT_FACTS.version}`,
   heading = 'Block Ads, Cookie Pop-Ups & Trackers in Seconds',
-  subtext = `${PRODUCT_FACTS.staticDnrRules} static Manifest V3 declarativeNetRequest rules, automated cookie banner rejection, URL tracker stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
+  subtext = `${PRODUCT_FACTS.staticDnrRules} static Manifest V3 declarativeNetRequest rules, automated cookie banner rejection, URL tracker stripping, and Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
   primaryLabel = 'Start 7-Day Free Trial',
   primaryHref = '/download?install=1',
   secondaryLabel = 'Compare Pro Plans',

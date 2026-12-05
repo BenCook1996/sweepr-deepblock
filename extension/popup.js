@@ -748,7 +748,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const totalBlocked = ads + cookies;
           if (reviewMilestoneBanner && !ps.reviewPromptDismissed && isPro && totalBlocked >= 500) {
             if (reviewMilestoneText) {
-              reviewMilestoneText.textContent = `🎉 ${totalBlocked.toLocaleString()} ads & pop-ups blocked! Enjoying DeepBlock?`;
+              reviewMilestoneText.textContent = `🎉 ${totalBlocked.toLocaleString()} ads & pop-ups blocked! Enjoying Sweepr DeepBlock?`;
             }
             if (reviewRateBtn) {
               reviewRateBtn.onclick = () => {
@@ -842,7 +842,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (extForceUpdateOverlay) {
         extForceUpdateOverlay.style.display = 'flex';
         if (extForceUpdateDesc) {
-          extForceUpdateDesc.textContent = `Version v${upd.latestVersion} is required to continue using SWEEPR Deepblock (current: v${upd.currentVersion}).`;
+          extForceUpdateDesc.textContent = `Version v${upd.latestVersion} is required to continue using Sweepr DeepBlock (current: v${upd.currentVersion}).`;
         }
         if (extForceUpdateBtn) {
           extForceUpdateBtn.onclick = triggerExtUpdate;
@@ -1326,7 +1326,7 @@ document.addEventListener('DOMContentLoaded', () => {
       !/<script|foreignObject|\bon[a-z]+\s*=/i.test(challengeData.qr_svg)
     ) {
       const qrImg = document.createElement('img');
-      qrImg.alt = 'SWEEPR Pairing QR Code';
+      qrImg.alt = 'Sweepr DeepBlock pairing QR code';
       qrImg.style.width = '100%';
       qrImg.style.height = '100%';
       qrImg.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(challengeData.qr_svg);

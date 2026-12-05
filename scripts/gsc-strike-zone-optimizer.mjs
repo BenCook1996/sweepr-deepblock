@@ -52,7 +52,7 @@ const COOLDOWN_SAFE_QUERY_ENRICHMENTS = {
   '/solutions/fandom-game-wikis-reduce-browser-ram-usage': {
     heading: 'Why Does Fandom Use So Much Memory? Wiki Ad-Load & Tab RAM Calculator',
     bodyHtml:
-      `Wondering <strong>why does Fandom use so much memory</strong>? An unblocked Fandom wiki tab loads dozens of third-party ad auction scripts and sticky video players. <strong>SWEEPR Deepblock v${PRODUCT_FACTS.version}</strong> blocks those ad requests via ${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} static DNR rules and pairs with Total Tab &amp; RAM Tamer to hibernate idle wiki tabs — estimate your savings in our <a href="/tools/browser-ram-calculator" class="text-emerald-700 hover:underline font-semibold">Interactive Browser RAM Calculator</a>.`
+      `Wondering <strong>why does Fandom use so much memory</strong>? An unblocked Fandom wiki tab loads dozens of third-party ad auction scripts and sticky video players. <strong>SWEEPR Deepblock v${PRODUCT_FACTS.version}</strong> blocks those ad requests via ${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} static DNR rules and pairs with Tab &amp; RAM Tamer to hibernate idle wiki tabs — estimate your savings in our <a href="/tools/browser-ram-calculator" class="text-emerald-700 hover:underline font-semibold">Interactive Browser RAM Calculator</a>.`
   }
 };
 

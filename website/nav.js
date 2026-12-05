@@ -346,13 +346,15 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p class="text-xs text-gray-500 leading-snug">See how Sweepr DeepBlock compares on YouTube ads, automatic cookie pop-up closing, URL tracker stripping, and honest pricing.</p>
                   </div>
                 </a>
-                <a href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
+                <a data-cta-text="Total Tab &amp; RAM Tamer
+                      Included in Pro
+" href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                   <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
                   </div>
                   <div class="flex-1 min-w-0">
                     <div class="flex items-center justify-between gap-1 mb-0.5">
-                      <span class="text-sm font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">Total Tab &amp; RAM Tamer</span>
+                      <span class="text-sm font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">Tab &amp; RAM Tamer</span>
                       <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Included in Pro</span>
                     </div>
                     <p class="text-xs text-gray-500 leading-snug">Automatically hibernates inactive background tabs to reduce browser memory usage.</p>
@@ -662,7 +664,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!link || typeof window.sweeprTrackEvent !== 'function') return;
       const href = String(link.getAttribute('href') || '');
       const id = String(link.id || '');
-      const text = String(link.textContent || '').trim().slice(0, 60);
+      // data-cta-text holds the exact pre-rename cta_text value, so GA4 grouping by cta_text is unchanged (P1-18).
+      const ctaTextOverride = link.getAttribute('data-cta-text');
+      const text = ctaTextOverride !== null ? ctaTextOverride : String(link.textContent || '').trim().slice(0, 60);
       if (link.getAttribute('data-action') === 'copy-desktop-link') {
         window.sweeprTrackEvent('cta_click', {
           source_page: currentPath,

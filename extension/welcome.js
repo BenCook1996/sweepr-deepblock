@@ -596,7 +596,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (welcomeBuyTitle) welcomeBuyTitle.textContent = 'Upgrade to Full Pro Anytime';
       if (welcomeBuyDesc) {
         welcomeBuyDesc.textContent =
-          'Keep uninterrupted YouTube Shield, Cookie Auto-Reject, OTA filter updates, RAM Tamer, and 5-device sync after your 7-day trial.';
+          'Keep uninterrupted YouTube Shield, Cookie Auto-Reject, OTA filter updates, Tab & RAM Tamer, and 5-device sync after your 7-day trial.';
       }
       if (welcomeBuyCtaText) welcomeBuyCtaText.textContent = 'Upgrade to Pro Protection';
       if (inlineTrialBtn && inlineTrialBtn.parentElement) {
@@ -624,12 +624,12 @@ document.addEventListener('DOMContentLoaded', () => {
         welcomeTrialBanner.style.display = 'block';
         welcomeTrialBannerTitle.textContent = 'Your 7-Day Pro Trial Has Expired';
         welcomeTrialBannerDesc.textContent =
-          'Pro features (YouTube Shield, Cookie Auto-Reject + Scroll Unlock, OTA Delta, RAM Tamer & 5-device sync) are paused. Upgrade or enter a paid license key to restore full protection.';
+          'Pro features (YouTube Shield, Cookie Auto-Reject + Scroll Unlock, OTA Delta, Tab & RAM Tamer and 5-device sync) are paused. Upgrade or enter a paid license key to restore full protection.';
       }
       if (welcomeBuyTitle) welcomeBuyTitle.textContent = 'Your 7-Day Pro Trial Has Expired';
       if (welcomeBuyDesc) {
         welcomeBuyDesc.textContent =
-          'Upgrade now to immediately re-enable YouTube Shield, Cookie Auto-Reject + Scroll Unlock, OTA Delta, RAM Tamer, and 5-device sync.';
+          'Upgrade now to immediately re-enable YouTube Shield, Cookie Auto-Reject + Scroll Unlock, OTA Delta, Tab & RAM Tamer, and 5-device sync.';
       }
       if (welcomeBuyCtaText) welcomeBuyCtaText.textContent = 'Upgrade to Restore Pro Protection';
       if (inlineTrialBtn && inlineTrialBtn.parentElement) {
@@ -658,7 +658,7 @@ document.addEventListener('DOMContentLoaded', () => {
       setWelcomeTitle('Sweepr DeepBlock is installed');
       badge.textContent = 'Installed. Add your licence key to turn on Pro.';
     }
-    if (welcomeBuyTitle) welcomeBuyTitle.textContent = 'Unlock SWEEPR Deepblock Pro';
+    if (welcomeBuyTitle) welcomeBuyTitle.textContent = 'Unlock Sweepr DeepBlock Pro';
     if (welcomeBuyDesc) {
       welcomeBuyDesc.textContent =
         'Block YouTube and web ads, auto-reject cookie banners, strip URL trackers, and hibernate background tabs across up to 5 devices.';
@@ -758,7 +758,7 @@ document.addEventListener('DOMContentLoaded', () => {
             feedback.style.display = 'block';
             feedback.style.color = res && res.reason === 'device_limit_reached' ? '#d97706' : '#ef4444';
             feedback.textContent =
-              (res && res.error) || 'No active paid SWEEPR DeepBlock subscription found for this Chrome Google account.';
+              (res && res.error) || 'No active paid Sweepr DeepBlock subscription found for this Chrome Google account.';
           }
         } finally {
           welcomeActivationInFlight = false;

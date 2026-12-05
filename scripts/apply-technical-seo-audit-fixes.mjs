@@ -158,7 +158,7 @@ const SETUP_PROFILES = {
   'arc-browser-windows-mac': {
     engine: 'Blink / Chromium + Swift macOS / WinUI 3 Shell',
     installPath: 'Chrome Web Store (.crx)',
-    answer: `Arc Browser executes Chromium MV3 extensions inside Space-scoped profiles. Installing SWEEPR Deepblock v${MANIFEST_VERSION} blocks OpenRTB auctions natively inside Chromium’s network layer with ${STATIC_RULE_COUNT} static rules and pairs with Total Tab & RAM Tamer tab hibernation.`,
+    answer: `Arc Browser executes Chromium MV3 extensions inside Space-scoped profiles. Installing SWEEPR Deepblock v${MANIFEST_VERSION} blocks OpenRTB auctions natively inside Chromium’s network layer with ${STATIC_RULE_COUNT} static rules and pairs with Tab & RAM Tamer tab hibernation.`,
     sections: [
       { h: 'How Arc Spaces & Boosts Interact with MV3 Rules', p: 'Because Arc maintains persistent background Spaces, Split Views, and Little Arc peek overlays simultaneously, unblocked Prebid timers continue allocating V8 memory even inside minimized folders. SWEEPR Deepblock attaches Chromium declarativeNetRequest rulesets across all Space profiles without altering custom Arc Boost CSS tweaks.' },
       { h: 'Recommended Arc Preferences (macOS & Windows 11)', p: 'After adding SWEEPR Deepblock from the Chrome Web Store, open arc://extensions -> Details and enable "Allow in Incognito" so ephemeral Guest/Incognito Little Arc windows enforce the same automated OneTrust and Sourcepoint rejection rules alongside tab sleep timers.' }
@@ -179,7 +179,7 @@ const SETUP_PROFILES = {
   'brave-browser-deepstealth': {
     engine: 'Chromium Blink + Native Rust adblock-rust Engine',
     installPath: 'Chrome Web Store (.crx)',
-    answer: `While Brave Shields blocks standard banners natively via Rust lists, adding SWEEPR Deepblock v${MANIFEST_VERSION} adds automated Didomi/Usercentrics CMP auto-rejection, URL tracker parameter stripping, cryptominer blocking, and Total Tab & RAM Tamer hibernation.`,
+    answer: `While Brave Shields blocks standard banners natively via Rust lists, adding SWEEPR Deepblock v${MANIFEST_VERSION} adds automated Didomi/Usercentrics CMP auto-rejection, URL tracker parameter stripping, cryptominer blocking, and Tab & RAM Tamer hibernation.`,
     sections: [
       { h: `Coexistence Architecture: Brave Shields + DeepStealth v${MANIFEST_VERSION}`, p: `Running two aggressive cosmetic scriptlet engines concurrently on YouTube can trigger duplicate MutationObserver callbacks. SWEEPR Deepblock detects Brave cleanly and pairs its ${STATIC_RULE_COUNT.toLocaleString('en-US')} static DNR rules with CMP auto-rejection, URL tracking parameter stripping, and idle tab suspension.` },
       { h: 'Eliminating EU Cookie Walls That Brave Lists Hide Silently', p: 'European Usercentrics and Didomi overlays frequently inject overflow:hidden on documentElement before cosmetic hiding rules apply. SWEEPR Deepblock programmatically invokes non-essential TCF v2.2 opt-out callbacks so vertical scrolling remains instantaneous.' }
@@ -188,7 +188,7 @@ const SETUP_PROFILES = {
     rows: [
       ['URL Tracker Stripping & Miners', 'Basic tracker list defaults', 'Dedicated URL parameter & 18 cryptominer DNR rules'],
       ['EU CMP Scroll-Lock Remediation', 'CSS hide often leaves scroll frozen', 'Programmatic TCF v2.2 Reject-All (No Scroll Lock)'],
-      ['Multi-Tab Hibernation', 'Basic Memory Saver', 'Total Tab & RAM Tamer + session crash recovery']
+      ['Multi-Tab Hibernation', 'Basic Memory Saver', 'Tab & RAM Tamer + session crash recovery']
     ],
     steps: [
       'Confirm Brave is updated to a current Chromium MV3 build so dynamic rule quotas run smoothly.',
@@ -242,7 +242,7 @@ const SETUP_PROFILES = {
   'floorp-browser-firefox-fork': {
     engine: 'Gecko / SpiderMonkey (Firefox ESR Base + Split/Workspace UI)',
     installPath: 'Mozilla Add-ons (.xpi)',
-    answer: `Floorp builds on Firefox ESR’s Gecko engine with multi-panel Workspaces, Split View tiling, and a Web Sidebar. Installing SWEEPR Deepblock v${MANIFEST_VERSION} pairs Gecko declarativeNetRequest interception with Total Tab & RAM Tamer workspace hygiene.`,
+    answer: `Floorp builds on Firefox ESR’s Gecko engine with multi-panel Workspaces, Split View tiling, and a Web Sidebar. Installing SWEEPR Deepblock v${MANIFEST_VERSION} pairs Gecko declarativeNetRequest interception with Tab & RAM Tamer workspace hygiene.`,
     sections: [
       { h: 'Securing Floorp Dual Sidebars, Split Views & Persistent Workspaces', p: 'Power users run YouTube, X, or reference wikis docked inside Floorp’s left Web Panel sidebar while browsing primary Workspaces. Unblocked sidebar web apps continuously poll ad exchanges inside hidden Gecko frames. SWEEPR terminates those background auctions across every Workspace.' },
       { h: 'Gecko `webRequest` + `browser_specific_settings.gecko` Parity', p: 'Because Floorp preserves Firefox’s SpiderMonkey runtime alongside `declarativeNetRequest`, SWEEPR executes declarative rules and cosmetic cookie rejection cleanly on ESR builds without needing `about:config` overrides.' }
@@ -251,7 +251,7 @@ const SETUP_PROFILES = {
     rows: [
       ['Extension Engine Architecture', 'Mozilla Gecko ESR XPI API', 'Full Gecko DNR + `webRequest` compatibility'],
       ['Docked Web Sidebar Ad Loops', 'Runs full RTB auctions in panel', 'Intercepts sidebar trackers pre-paint'],
-      ['Multi-Workspace RAM Pressure', 'High across 3+ Workspaces', 'Total Tab & RAM Tamer idle hibernation']
+      ['Multi-Workspace RAM Pressure', 'High across 3+ Workspaces', 'Tab & RAM Tamer idle hibernation']
     ],
     steps: [
       'Open Floorp -> Menu -> Add-ons and Themes (`about:addons`), using your Mozilla Firefox ESR profile.',
@@ -413,12 +413,12 @@ const SETUP_PROFILES = {
     answer: `Thorium pushes raw desktop frame rates via AVX2, AES-NI, and LTO compiler flags—making third-party ad-auction JavaScript its primary remaining latency bottleneck. Installing SWEEPR Deepblock v${MANIFEST_VERSION} matches Thorium’s speed with ${STATIC_RULE_COUNT} static \`declarativeNetRequest\` rules.`,
     sections: [
       { h: 'Eliminating V8 Main-Thread Contention on AVX2 Desktop Builds', p: 'Compiler vectorization accelerates Blink layout passes dramatically, yet unblocked pages still force Thorium’s V8 isolate to compile megabytes of third-party Prebid, Taboola, and Criteo bidder scripts. Terminating those requests at the network socket lets Thorium stay responsive.' },
-      { h: 'Configuring `chrome://flags` Without Breaking MV3 Rule Sync', p: 'Standard Thorium desktop releases seamlessly install signed Chrome Web Store `.crx` updates. Pair `--enable-quic` with Total Tab & RAM Tamer background hibernation (`Alt+Shift+Z`) for high-density multi-tab sessions.' }
+      { h: 'Configuring `chrome://flags` Without Breaking MV3 Rule Sync', p: 'Standard Thorium desktop releases seamlessly install signed Chrome Web Store `.crx` updates. Pair `--enable-quic` with Tab & RAM Tamer background hibernation (`Alt+Shift+Z`) for high-density multi-tab sessions.' }
     ],
     compareLabel: `Stock Thorium AVX2 vs. Thorium + SWEEPR v${MANIFEST_VERSION}`,
     rows: [
       ['Third-Party Ad Auction Overhead', 'Full Prebid/RTB JS still parses', `${STATIC_RULE_COUNT} static MV3 DNR rules`],
-      ['Multi-Tab Memory Hygiene', 'Fast layout, growing JS heap', 'Total Tab & RAM Tamer hibernation + session recovery'],
+      ['Multi-Tab Memory Hygiene', 'Fast layout, growing JS heap', 'Tab & RAM Tamer hibernation + session recovery'],
       ['EU Cookie Pop-Ups & Trackers', 'Not filtered out of the box', 'Automated CMP auto-reject & URL tracker stripping']
     ],
     steps: [
@@ -460,7 +460,7 @@ const SETUP_PROFILES = {
     compareLabel: `Vivaldi Built-In Shield vs. Vivaldi + SWEEPR v${MANIFEST_VERSION}`,
     rows: [
       ['YouTube / Twitch Anti-Adblock', 'Built-in shield easily detected', 'Full stealth parity across tiled views'],
-      ['Accordion Tab Stack Memory', 'Standard per-tab bidder bloat', 'DNR blocking + Total Tab & RAM Tamer hibernation'],
+      ['Accordion Tab Stack Memory', 'Standard per-tab bidder bloat', 'DNR blocking + Tab & RAM Tamer hibernation'],
       ['Tiled Web Panel Cookie Modals', 'Obstructs narrow sidebars', 'Automated rejection clears panel scrollbars']
     ],
     steps: [
