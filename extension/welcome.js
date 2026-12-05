@@ -58,7 +58,7 @@ async function directVerifyAndPersistLicense(rawKey) {
             cookieAutoClose: true,
             trackerProtection: true,
             adBlocking: true,
-            silentMode: true,
+            silentMode: false,
             autoRamTamer: true,
             cloudTabSyncEnabled: true
           };
@@ -110,7 +110,7 @@ async function directVerifyAndPersistLicense(rawKey) {
             cookieAutoClose: true,
             trackerProtection: true,
             adBlocking: true,
-            silentMode: true,
+            silentMode: false,
             autoRamTamer: true,
             cloudTabSyncEnabled: true
           };
@@ -828,7 +828,7 @@ document.addEventListener('DOMContentLoaded', () => {
         cookieAutoClose: true,
         trackerProtection: true,
         adBlocking: true,
-        silentMode: true,
+        silentMode: false,
         autoRamTamer: true,
         cloudTabSyncEnabled: true
       });

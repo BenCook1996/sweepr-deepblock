@@ -590,7 +590,7 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.equal(online.localStore.settings.adBlocking, true);
     assert.equal(online.localStore.settings.cookieAutoClose, true);
     assert.equal(online.localStore.settings.trackerProtection, true);
-    assert.equal(online.localStore.settings.silentMode, true);
+    assert.equal(online.localStore.settings.silentMode, false, 'trial shows the block count by default (P1-2)');
     assert.equal(online.localStore.settings.autoRamTamer, true);
     assert.equal(online.localStore.settings.cloudTabSyncEnabled, true);
     for (const id of ALL_5_RULESETS) {
@@ -598,6 +598,12 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     }
     assert.ok(online.registeredScripts.has('deepstealth-main'), 'deepstealth-main must be registered during active trial');
     assert.ok(online.alarmsCreated.has('trialExpiryCheck'), 'trialExpiryCheck alarm must be scheduled');
+    assert.ok(online.alarmsCreated.has('trialEndingSoon'), 'trialEndingSoon warning alarm must be scheduled (P1-2)');
+    assert.equal(
+      online.alarmsCreated.get('trialEndingSoon').when,
+      online.localStore.trialExpiresAt - 24 * 60 * 60 * 1000,
+      'warning fires 24 hours before the trial ends'
+    );
 
     // 1b. Offline fresh install -> local fallback trial still activates immediately
     const offline = createBackgroundHarness({
@@ -854,7 +860,7 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.equal(popExpired.bodyEl.classList.contains('unactivated-mode'), true);
     assert.equal(popExpired.byId.get('tierBadge').textContent, 'Trial Expired');
     assert.equal(popExpired.byId.get('storeSafetyPill').textContent, 'Trial Expired');
-    assert.match(popExpired.byId.get('upgradeCtaText').textContent, /Trial Expired/);
+    assert.match(popExpired.byId.get('upgradeCtaText').textContent, /^Trial ended\. Get Pro to switch blocking back on$/);
     assert.equal(popExpired.settingSwitches.every((sw) => sw.classList.contains('pro-lock') && sw.textContent === 'PRO'), true);
 
     // 4c. Active trial in welcome.js (must NOT display "Paid Pro Subscription Verified!")

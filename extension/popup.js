@@ -411,8 +411,8 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (trialInfo.isTrialExpired) {
-      storeSafetyTitle.textContent = 'Trial Expired';
-      storeSafetySub.textContent = '7-day Pro trial ended — upgrade to restore protection';
+      storeSafetyTitle.textContent = 'Trial ended';
+      storeSafetySub.textContent = 'Blocking is paused. Pick a plan to turn it back on.';
       storeSafetyPill.textContent = 'Trial Expired';
       storeSafetyPill.className = 'store-pill expired';
       return;
@@ -526,7 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (trialInfo.isTrialExpired) {
         tierBadgeEl.textContent = 'Trial Expired';
         tierBadgeEl.className = 'status-pill expired';
-        if (upgradeCtaTextEl) upgradeCtaTextEl.textContent = 'Trial Expired — Upgrade to Pro';
+        if (upgradeCtaTextEl) upgradeCtaTextEl.textContent = 'Trial ended. Get Pro to switch blocking back on';
       } else {
         tierBadgeEl.textContent = getMsg('uiFreePreview', 'Free Preview');
         tierBadgeEl.className = 'status-pill';
@@ -548,7 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (upgradeSubtitleEl) {
         if (trialInfo.isTrialExpired) {
           upgradeSubtitleEl.textContent =
-            'Your 7-day Pro trial ended. Upgrade to restore YouTube Shield, Cookie Auto-Reject, OTA Delta, RAM Tamer & 5-device sync.';
+            'Your 7-day trial has ended, so blocking is paused. Pro brings back YouTube ad blocking, cookie banner rejection and tab sleeping on up to 5 devices.';
         } else {
           upgradeSubtitleEl.textContent =
             currentState.abVariant === 'variant_b_risk_free_14d'
@@ -563,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
     renderPopupMenu(currentState);
 
     // Promo banners: show at most ONE at a time (Choice Overload).
-    // Priority: expired-trial CTA > step-up / win-back (A4) > milestone (A3) > review ask > cross-sell (A5).
+    // Priority: expired-trial CTA > trial final day (P1-2) > step-up / win-back (A4) > milestone (A3) > review ask > cross-sell (A5).
     // Order URLs (plan=, winback=, utm_source=, utm_medium=) are unchanged (TR-16).
     const reviewMilestoneBanner = document.getElementById('reviewMilestoneBanner');
     const reviewMilestoneText = document.getElementById('reviewMilestoneText');
@@ -573,6 +573,10 @@ document.addEventListener('DOMContentLoaded', () => {
     const milestoneActionText = document.getElementById('milestoneActionText');
     const a3MilestoneUpgradeBtn = document.getElementById('a3MilestoneUpgradeBtn');
     const a3MilestoneDismissBtn = document.getElementById('a3MilestoneDismissBtn');
+    const trialEndingCard = document.getElementById('trialEndingCard');
+    const trialEndingText = document.getElementById('trialEndingText');
+    const trialEndingPlansBtn = document.getElementById('trialEndingPlansBtn');
+    const trialEndingDismissBtn = document.getElementById('trialEndingDismissBtn');
     const stepUpAndWinbackBanner = document.getElementById('stepUpAndWinbackBanner');
     const stepUpAndWinbackText = document.getElementById('stepUpAndWinbackText');
     const a4SwitchPlanBtn = document.getElementById('a4SwitchPlanBtn');
@@ -588,10 +592,10 @@ document.addEventListener('DOMContentLoaded', () => {
         (Number(stats.adsSpotted) || 0) +
         (Number(stats.cookiePromptsDetected) || 0)
     };
-    const promoBanners = [stepUpAndWinbackBanner, milestoneActionCard, reviewMilestoneBanner, ecosystemCrossSellCard];
+    const promoBanners = [trialEndingCard, stepUpAndWinbackBanner, milestoneActionCard, reviewMilestoneBanner, ecosystemCrossSellCard];
     if (promoBanners.some(Boolean)) {
       chrome.storage.local.get(
-        ['a4DismissedAt', 'a3MilestoneDismissedAt', 'reviewPromptDismissed', 'a5DismissedAt'],
+        ['a4DismissedAt', 'a3MilestoneDismissedAt', 'reviewPromptDismissed', 'a5DismissedAt', 'trialEndingDismissedAt'],
         (promoStore) => {
           const ps = promoStore || {};
           const now = Date.now();
@@ -602,6 +606,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
           // 1. Expired trial: the main CTA already asks for the upgrade, so no promo banner.
           if (trialInfo.isTrialExpired) return;
+
+          // 1b. P1-2: last 24 hours of the trial. No price here: the intro price differs by currency.
+          const trialMsLeft = trialInfo.isActiveTrial ? trialInfo.expiresAtMs - now : 0;
+          if (
+            trialEndingCard &&
+            trialMsLeft > 0 &&
+            trialMsLeft <= 24 * 3600 * 1000 &&
+            !dismissedWithin(ps.trialEndingDismissedAt, 1)
+          ) {
+            const hoursLeft = Math.max(1, Math.ceil(trialMsLeft / 3600000));
+            if (trialEndingText) {
+              trialEndingText.textContent = `Your free trial ends in ${hoursLeft} hour${hoursLeft === 1 ? '' : 's'}. After that, ads come back until you pick a plan.`;
+            }
+            if (trialEndingPlansBtn) {
+              trialEndingPlansBtn.onclick = () => {
+                chrome.tabs.create({ url: 'https://sweeprdeepblock.com/pricing?src=popup' });
+              };
+            }
+            if (trialEndingDismissBtn) {
+              trialEndingDismissBtn.onclick = () => {
+                chrome.storage.local.set({ trialEndingDismissedAt: Date.now() });
+                trialEndingCard.style.display = 'none';
+              };
+            }
+            trialEndingCard.style.display = 'flex';
+            return;
+          }
 
           // 2. A4: step-up (intro month ending) or D30 / D60 / D90 win-back.
           if (
@@ -1060,7 +1091,7 @@ document.addEventListener('DOMContentLoaded', () => {
               cookieAutoClose: true,
               trackerProtection: true,
               adBlocking: true,
-              silentMode: true,
+              silentMode: false,
               autoRamTamer: true,
               cloudTabSyncEnabled: true
             };
@@ -1158,7 +1189,7 @@ document.addEventListener('DOMContentLoaded', () => {
               cookieAutoClose: true,
               trackerProtection: true,
               adBlocking: true,
-              silentMode: true,
+              silentMode: false,
               autoRamTamer: true,
               cloudTabSyncEnabled: true
             };
@@ -1339,7 +1370,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cookieAutoClose: true,
             trackerProtection: true,
             adBlocking: true,
-            silentMode: true,
+            silentMode: false,
             autoRamTamer: true,
             cloudTabSyncEnabled: true
           };

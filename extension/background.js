@@ -12,6 +12,7 @@ const TRIAL_START_ENDPOINTS = [
   'https://sweepr-crm-production.up.railway.app/v1/trial/start?project=deepblock'
 ];
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+const TRIAL_WARNING_WINDOW_MS = 24 * 60 * 60 * 1000;
 const REFERRAL_TRIAL_DURATION_MS = 14 * 24 * 60 * 60 * 1000;
 const MAX_REFERRAL_BONUS_DAYS = 180;
 const BONUS_DAY_MS = 24 * 60 * 60 * 1000;
@@ -868,7 +869,39 @@ function scheduleTrialExpiryAlarm(trialExpiresAt) {
     try {
       chrome.alarms.create('trialExpiryCheck', { when: expMs });
     } catch (e) {}
+    try {
+      // P1-2: warn in the last 24 hours (badge 'D1' + popup card). Chrome needs >= 30s ahead.
+      const warnAt = Math.max(expMs - TRIAL_WARNING_WINDOW_MS, Date.now() + 30000);
+      if (warnAt < expMs) chrome.alarms.create('trialEndingSoon', { when: warnAt });
+    } catch (e) {}
   }
+}
+
+function isInTrialFinalDay(store) {
+  const st = store || {};
+  if (!st.proActive) return false;
+  const status = String(st.subscriptionStatus || '').toLowerCase();
+  const plan = String(st.plan || '').toLowerCase();
+  const isTrial = status === 'trialing' || plan === 'trial_7d' || plan === 'referral_trial_14d';
+  const msLeft = Number(st.trialExpiresAt || 0) - Date.now();
+  return isTrial && msLeft > 0 && msLeft <= TRIAL_WARNING_WINDOW_MS;
+}
+
+async function syncActionCountBadgeOption(passedSettings) {
+  try {
+    if (
+      !chrome.declarativeNetRequest ||
+      typeof chrome.declarativeNetRequest.setExtensionActionOptions !== 'function'
+    ) {
+      return;
+    }
+    const store = await chrome.storage.local.get(['settings', 'proActive', 'subscriptionStatus', 'plan', 'trialExpiresAt']);
+    const settings = passedSettings || (store && store.settings) || DEFAULT_STATE.settings;
+    const showCount = settings.silentMode === false && !isInTrialFinalDay(store);
+    await chrome.declarativeNetRequest
+      .setExtensionActionOptions({ displayActionCountAsBadgeText: showCount })
+      .catch(() => {});
+  } catch (e) {}
 }
 
 async function registerTrialWithServer(deviceId, localStartedAt, localExpiresAt) {
@@ -988,7 +1021,7 @@ async function startAutomatic7DayTrial(existingStore = {}) {
     adBlocking: true,
     cookieAutoClose: true,
     trackerProtection: true,
-    silentMode: true,
+    silentMode: false,
     autoRamTamer: tabsDiscardSupported,
     cloudTabSyncEnabled: true
   };
@@ -1031,14 +1064,7 @@ async function startAutomatic7DayTrial(existingStore = {}) {
   }
 
   await syncExtensionProtectionRules(true, true);
-  if (
-    chrome.declarativeNetRequest &&
-    typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-  ) {
-    chrome.declarativeNetRequest
-      .setExtensionActionOptions({ displayActionCountAsBadgeText: false })
-      .catch(() => {});
-  }
+  await syncActionCountBadgeOption(trialSettings);
   await updateActionBadge(undefined, trialSettings);
 
   // Opportunistically register trial with server for 5-device portability without blocking offline installs
@@ -1220,7 +1246,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
         cookieAutoClose: true,
         trackerProtection: true,
         adBlocking: true,
-        silentMode: true,
+        silentMode: false,
         autoRamTamer: tabsDiscardSupported,
         cloudTabSyncEnabled:
           priorState && priorState.subscriptionStatus === 'trial_expired'
@@ -1280,6 +1306,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
 
   if (!isTrialPlan && chrome.alarms && typeof chrome.alarms.clear === 'function') {
     Promise.resolve(chrome.alarms.clear('trialExpiryCheck')).catch(() => {});
+    Promise.resolve(chrome.alarms.clear('trialEndingSoon')).catch(() => {});
   } else if (verifiedSession.trialExpiresAt > Date.now()) {
     scheduleTrialExpiryAlarm(verifiedSession.trialExpiresAt);
   }
@@ -1300,14 +1327,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
     nextSettings.trackerProtection !== false
   );
   syncRemoteFilterDelta().catch(() => {});
-  if (
-    chrome.declarativeNetRequest &&
-    typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-  ) {
-    chrome.declarativeNetRequest
-      .setExtensionActionOptions({ displayActionCountAsBadgeText: nextSettings.silentMode === false })
-      .catch(() => {});
-  }
+  await syncActionCountBadgeOption(nextSettings);
   await updateActionBadge(undefined, nextSettings);
   return {
     ok: true,
@@ -1757,6 +1777,7 @@ async function revokeProState(reason = 'inactive', options = {}) {
   if (typeof chrome !== 'undefined' && chrome.alarms && typeof chrome.alarms.clear === 'function') {
     Promise.resolve(chrome.alarms.clear('ramTamerCheck')).catch(() => {});
     Promise.resolve(chrome.alarms.clear('trialExpiryCheck')).catch(() => {});
+    Promise.resolve(chrome.alarms.clear('trialEndingSoon')).catch(() => {});
   }
   await syncExtensionProtectionRules(false, false);
   await updateActionBadge();
@@ -2184,15 +2205,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   }
   const refreshedState = await chrome.storage.local.get(['stats', 'settings']);
   await updateActionBadge(refreshedState.stats || merged.stats, refreshedState.settings || merged.settings);
-  if (
-    chrome.declarativeNetRequest &&
-    typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-  ) {
-    const latestSettings = (refreshedState && refreshedState.settings) || merged.settings;
-    chrome.declarativeNetRequest
-      .setExtensionActionOptions({ displayActionCountAsBadgeText: latestSettings?.silentMode === false })
-      .catch(() => {});
-  }
+  await syncActionCountBadgeOption((refreshedState && refreshedState.settings) || merged.settings);
   registerContextMenus();
   setTimeout(() => { syncRemoteFilterDelta(); }, 2500);
   try {
@@ -2242,24 +2255,19 @@ chrome.runtime.onStartup.addListener(async () => {
     await attemptChromeProfileAutoActivation({ interactive: false });
   }
   const st = await chrome.storage.local.get(['settings']);
-  if (
-    chrome.declarativeNetRequest &&
-    typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-  ) {
-    chrome.declarativeNetRequest
-      .setExtensionActionOptions({ displayActionCountAsBadgeText: Boolean(st?.settings && st.settings.silentMode === false) })
-      .catch(() => {});
-  }
+  await syncActionCountBadgeOption(st && st.settings);
+  await updateActionBadge();
   setTimeout(() => { syncRemoteFilterDelta(); }, 2500);
 });
 
 // Dynamic Per-Tab Toolbar Action Badge:
 // - Shows "OFF" (slate #64748b) when the active tab's domain is in pausedSites
-// - Otherwise stays completely empty in 100% Silent Mode, or shows counter in Visual Mode
+// - Shows "D1" (amber #b45309) in the last 24 hours of a trial (P1-2)
+// - Otherwise stays empty in Silent Mode, or shows counter in Visual Mode
 async function updateActionBadge(passedStats, passedSettings) {
   try {
     const [stored, tabs] = await Promise.all([
-      chrome.storage.local.get(['stats', 'settings', 'pausedSites', 'proActive', 'hostPermissionsGranted', 'activationRescueBadge']),
+      chrome.storage.local.get(['stats', 'settings', 'pausedSites', 'proActive', 'hostPermissionsGranted', 'activationRescueBadge', 'subscriptionStatus', 'plan', 'trialExpiresAt']),
       chrome.tabs.query({ active: true, currentWindow: true })
     ]);
     const stats = passedStats || (stored && stored.stats) || DEFAULT_STATE.stats;
@@ -2282,6 +2290,12 @@ async function updateActionBadge(passedStats, passedSettings) {
           return;
         }
       } catch (e) {}
+    }
+
+    if (isInTrialFinalDay(stored)) {
+      chrome.action.setBadgeText({ text: 'D1' });
+      chrome.action.setBadgeBackgroundColor({ color: '#b45309' });
+      return;
     }
 
     const silentMode = settings.silentMode !== false;
@@ -2632,6 +2646,11 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
   if (alarm.name === 'trialExpiryCheck') {
     await advanceMonotonicClockWatermark();
     await enforceStoredSubscriptionIntegrity({ force: true });
+    return;
+  }
+  if (alarm.name === 'trialEndingSoon') {
+    await updateActionBadge();
+    await syncActionCountBadgeOption();
     return;
   }
   if (alarm.name === 'licenseVerifyCheck') {
@@ -2987,14 +3006,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
       if (key === 'silentMode') {
         await updateActionBadge(res.stats || DEFAULT_STATE.stats, current);
-        if (
-          chrome.declarativeNetRequest &&
-          typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-        ) {
-          chrome.declarativeNetRequest
-            .setExtensionActionOptions({ displayActionCountAsBadgeText: !current.silentMode })
-            .catch(() => {});
-        }
+        await syncActionCountBadgeOption(current);
       }
       if (key === 'cloudTabSyncEnabled') {
         syncSessionsToChromeSync(res.cloudTabSessions || [], Boolean(current.cloudTabSyncEnabled));
