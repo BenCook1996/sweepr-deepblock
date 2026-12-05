@@ -562,175 +562,179 @@ document.addEventListener('DOMContentLoaded', () => {
     renderStoreSafety(currentState);
     renderPopupMenu(currentState);
 
+    // Promo banners: show at most ONE at a time (Choice Overload).
+    // Priority: expired-trial CTA > step-up / win-back (A4) > milestone (A3) > review ask > cross-sell (A5).
+    // Order URLs (plan=, winback=, utm_source=, utm_medium=) are unchanged (TR-16).
     const reviewMilestoneBanner = document.getElementById('reviewMilestoneBanner');
     const reviewMilestoneText = document.getElementById('reviewMilestoneText');
     const reviewRateBtn = document.getElementById('reviewRateBtn');
     const reviewDismissBtn = document.getElementById('reviewDismissBtn');
-    if (reviewMilestoneBanner) {
-      const totalBlocked = ads + cookies;
-      chrome.storage.local.get(['reviewPromptDismissed'], (rStore) => {
-        if (!rStore?.reviewPromptDismissed && isPro && totalBlocked >= 500) {
-          if (reviewMilestoneText) {
-            reviewMilestoneText.textContent = `🎉 ${totalBlocked.toLocaleString()} ads & pop-ups blocked! Enjoying DeepBlock?`;
-          }
-          reviewMilestoneBanner.style.display = 'flex';
-          if (reviewRateBtn) {
-            reviewRateBtn.onclick = () => {
-              chrome.storage.local.set({ reviewPromptDismissed: true });
-              reviewMilestoneBanner.style.display = 'none';
-              const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
-              let reviewUrl = 'https://chromewebstore.google.com/detail/bkdfhdgmglfancgpkcbdceinfdlccmpc/reviews';
-              if (/Firefox\//i.test(ua)) {
-                reviewUrl = 'https://addons.mozilla.org/en-US/firefox/addon/sweepr-deepblock/reviews/';
-              } else if (/Edg\//i.test(ua)) {
-                reviewUrl = 'https://microsoftedge.microsoft.com/addons/detail/pbidlabhfmaoghmofkaegcgjgmaajhop';
-              } else if (/OPR\/|Opera\//i.test(ua)) {
-                reviewUrl = 'https://addons.opera.com/en/extensions/details/sweepr-deepblock/';
-              }
-              chrome.tabs.create({ url: reviewUrl });
-            };
-          }
-          if (reviewDismissBtn) {
-            reviewDismissBtn.onclick = () => {
-              chrome.storage.local.set({ reviewPromptDismissed: true });
-              reviewMilestoneBanner.style.display = 'none';
-            };
-          }
-        } else {
-          reviewMilestoneBanner.style.display = 'none';
-        }
-      });
-    }
-
-    // Automation A3: Value Receipt & Milestone Upgrade Card (Free Users at 100 / 1,000 threats)
     const milestoneActionCard = document.getElementById('milestoneActionCard');
     const milestoneActionText = document.getElementById('milestoneActionText');
     const a3MilestoneUpgradeBtn = document.getElementById('a3MilestoneUpgradeBtn');
     const a3MilestoneDismissBtn = document.getElementById('a3MilestoneDismissBtn');
-    const mState = state.milestoneState || {
+    const stepUpAndWinbackBanner = document.getElementById('stepUpAndWinbackBanner');
+    const stepUpAndWinbackText = document.getElementById('stepUpAndWinbackText');
+    const a4SwitchPlanBtn = document.getElementById('a4SwitchPlanBtn');
+    const a4DismissBtn = document.getElementById('a4DismissBtn');
+    const ecosystemCrossSellCard = document.getElementById('ecosystemCrossSellCard');
+    const ecosystemCrossSellText = document.getElementById('ecosystemCrossSellText');
+    const a5CrossSellCtaBtn = document.getElementById('a5CrossSellCtaBtn');
+    const a5CrossSellDismissBtn = document.getElementById('a5CrossSellDismissBtn');
+    const promoState = currentState || {};
+    const mState = promoState.milestoneState || {
       totalThreats:
         (Number(stats.adsBlocked) || 0) +
         (Number(stats.adsSpotted) || 0) +
         (Number(stats.cookiePromptsDetected) || 0)
     };
-    if (milestoneActionCard) {
-      chrome.storage.local.get(['a3MilestoneDismissedAt'], (a3Store) => {
-        const dismissedRecent = a3Store && a3Store.a3MilestoneDismissedAt && Date.now() - Number(a3Store.a3MilestoneDismissedAt) < 7 * 86400 * 1000;
-        if (!isPro && mState.totalThreats >= 100 && !dismissedRecent) {
-          const isHighMilestone = mState.totalThreats >= 1000;
-          if (milestoneActionText) {
-            milestoneActionText.textContent = isHighMilestone
-              ? `🔥 ${mState.totalThreats.toLocaleString()} threats spotted — unlock Annual Pro or Complete Security Suite`
-              : `🛡️ ${mState.totalThreats.toLocaleString()} threats spotted — unlock Full Pro protection`;
+    const promoBanners = [stepUpAndWinbackBanner, milestoneActionCard, reviewMilestoneBanner, ecosystemCrossSellCard];
+    if (promoBanners.some(Boolean)) {
+      chrome.storage.local.get(
+        ['a4DismissedAt', 'a3MilestoneDismissedAt', 'reviewPromptDismissed', 'a5DismissedAt'],
+        (promoStore) => {
+          const ps = promoStore || {};
+          const now = Date.now();
+          const dismissedWithin = (ts, days) => Boolean(ts) && now - Number(ts) < days * 86400 * 1000;
+          for (const el of promoBanners) {
+            if (el) el.style.display = 'none';
           }
-          if (a3MilestoneUpgradeBtn) {
-            a3MilestoneUpgradeBtn.textContent = isHighMilestone ? 'Unlock Pro / Suite' : 'Unlock Pro';
-            a3MilestoneUpgradeBtn.onclick = () => {
-              const targetPlanUrl = isHighMilestone
-                ? 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a3_1000'
-                : 'https://sweeprdeepblock.com/order?plan=monthly&intro=1&utm_source=extension_a3_100';
-              chrome.tabs.create({ url: targetPlanUrl });
-            };
-          }
-          milestoneActionCard.style.display = 'flex';
-          if (a3MilestoneDismissBtn) {
-            a3MilestoneDismissBtn.onclick = () => {
-              chrome.storage.local.set({ a3MilestoneDismissedAt: Date.now() });
-              milestoneActionCard.style.display = 'none';
-            };
-          }
-        } else {
-          milestoneActionCard.style.display = 'none';
-        }
-      });
-    }
 
-    // Automation A4 + Phase 3 Step 3.3: Escalating D30 / D60 / D90 In-Extension Win-Back & Step-Up Banner (Zero Emails)
-    const stepUpAndWinbackBanner = document.getElementById('stepUpAndWinbackBanner');
-    const stepUpAndWinbackText = document.getElementById('stepUpAndWinbackText');
-    const a4SwitchPlanBtn = document.getElementById('a4SwitchPlanBtn');
-    const a4DismissBtn = document.getElementById('a4DismissBtn');
-    if (stepUpAndWinbackBanner) {
-      chrome.storage.local.get(['a4DismissedAt'], (a4Store) => {
-        const dismissedRecent = a4Store && a4Store.a4DismissedAt && Date.now() - Number(a4Store.a4DismissedAt) < 7 * 86400 * 1000;
-        if ((state.stepUpSaveEligible || state.winbackEligible) && !dismissedRecent) {
-          const wbTier = state.winbackTier || 'tier_d30';
-          const countVerb = isPro ? 'blocks' : 'threats spotted';
-          let bannerCopy = `💡 Intro Month Ending (${mState.totalThreats.toLocaleString()} ${countVerb}, ${cookies} cookies) — Switch to Annual Pro`;
-          let targetUrl = 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a4';
-          if (state.winbackEligible) {
-            if (wbTier === 'tier_d90') {
-              bannerCopy = '🛡️ D90 Win-Back: Complete Security Suite (DeepBlock+VPN+Cleaner) — Save 45%';
-              targetUrl = 'https://sweeprdeepblock.com/order?plan=suite_annual&winback=tier_d90&utm_source=extension_d90';
-            } else if (wbTier === 'tier_d60') {
-              bannerCopy = '⚡ D60 Win-Back: Annual Pro (£29.99/yr — 50% Savings Across 5 Devices)';
-              targetUrl = 'https://sweeprdeepblock.com/order?plan=annual&winback=tier_d60&utm_source=extension_d60';
-            } else {
-              bannerCopy = `⚡ D30 Win-Back (${mState.totalThreats.toLocaleString()} ${countVerb}): 6-Month Plan — Save 25%`;
-              targetUrl = 'https://sweeprdeepblock.com/order?plan=six_month&winback=tier_d30&utm_source=extension_d30';
+          // 1. Expired trial: the main CTA already asks for the upgrade, so no promo banner.
+          if (trialInfo.isTrialExpired) return;
+
+          // 2. A4: step-up (intro month ending) or D30 / D60 / D90 win-back.
+          if (
+            stepUpAndWinbackBanner &&
+            (promoState.stepUpSaveEligible || promoState.winbackEligible) &&
+            !dismissedWithin(ps.a4DismissedAt, 7)
+          ) {
+            const wbTier = promoState.winbackTier || 'tier_d30';
+            let bannerCopy = 'Your first month of Pro ends soon. A year of Pro costs less per month than paying monthly.';
+            let targetUrl = 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a4';
+            if (promoState.winbackEligible) {
+              if (wbTier === 'tier_d90') {
+                bannerCopy = 'Pro + Sweepr VPN + Sweepr Cleaner in one yearly plan.';
+                targetUrl = 'https://sweeprdeepblock.com/order?plan=suite_annual&winback=tier_d90&utm_source=extension_d90';
+              } else if (wbTier === 'tier_d60') {
+                bannerCopy = 'A year of Pro costs less per month than 6 months.';
+                targetUrl = 'https://sweeprdeepblock.com/order?plan=annual&winback=tier_d60&utm_source=extension_d60';
+              } else {
+                bannerCopy = '6 months of Pro costs less per month than paying monthly.';
+                targetUrl = 'https://sweeprdeepblock.com/order?plan=six_month&winback=tier_d30&utm_source=extension_d30';
+              }
             }
+            if (stepUpAndWinbackText) stepUpAndWinbackText.textContent = bannerCopy;
+            if (a4SwitchPlanBtn) {
+              a4SwitchPlanBtn.textContent = 'See price';
+              a4SwitchPlanBtn.onclick = () => {
+                chrome.tabs.create({ url: targetUrl });
+              };
+            }
+            if (a4DismissBtn) {
+              a4DismissBtn.onclick = () => {
+                chrome.storage.local.set({ a4DismissedAt: Date.now() });
+                stepUpAndWinbackBanner.style.display = 'none';
+              };
+            }
+            stepUpAndWinbackBanner.style.display = 'flex';
+            return;
           }
-          if (stepUpAndWinbackText) {
-            stepUpAndWinbackText.textContent = bannerCopy;
-          }
-          stepUpAndWinbackBanner.style.display = 'flex';
-          if (a4SwitchPlanBtn) {
-            a4SwitchPlanBtn.onclick = () => {
-              chrome.tabs.create({ url: targetUrl });
-            };
-          }
-          if (a4DismissBtn) {
-            a4DismissBtn.onclick = () => {
-              chrome.storage.local.set({ a4DismissedAt: Date.now() });
-              stepUpAndWinbackBanner.style.display = 'none';
-            };
-          }
-        } else {
-          stepUpAndWinbackBanner.style.display = 'none';
-        }
-      });
-    }
 
-    // Automation A5: Sweepr Ecosystem Cross-Sell Router (Sweepr Complete Security Suite / Cleaner / VPN)
-    const ecosystemCrossSellCard = document.getElementById('ecosystemCrossSellCard');
-    const ecosystemCrossSellText = document.getElementById('ecosystemCrossSellText');
-    const a5CrossSellCtaBtn = document.getElementById('a5CrossSellCtaBtn');
-    const a5CrossSellDismissBtn = document.getElementById('a5CrossSellDismissBtn');
-    if (ecosystemCrossSellCard) {
-      chrome.storage.local.get(['a5DismissedAt'], (a5Store) => {
-        const dismissedRecent = a5Store && a5Store.a5DismissedAt && Date.now() - Number(a5Store.a5DismissedAt) < 14 * 86400 * 1000;
-        const tabsHib = Number(stats.tabsHibernated) || 0;
-        const totalProtected = ads + cookies;
-        const triggerCleaner = state.plan !== 'suite_annual' && tabsHib >= 20;
-        const triggerVpn = state.plan !== 'suite_annual' && isPro && totalProtected >= 150;
-        if (!dismissedRecent && (triggerCleaner || triggerVpn)) {
-          const targetUrl = triggerCleaner
-            ? 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=ram_trigger'
-            : 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=dns_trigger';
-          if (ecosystemCrossSellText) {
-            ecosystemCrossSellText.textContent = triggerCleaner
-              ? `🧹 ${tabsHib} idle tabs snoozed — Bundle DeepBlock Pro + Cleaner + VPN`
-              : '🔒 Protect up to 5 devices with the Sweepr Complete Security Suite';
+          // 3. A3: value receipt and milestone upgrade card (free users at 100 / 1,000).
+          if (
+            milestoneActionCard &&
+            !isPro &&
+            mState.totalThreats >= 100 &&
+            !dismissedWithin(ps.a3MilestoneDismissedAt, 7)
+          ) {
+            const isHighMilestone = mState.totalThreats >= 1000;
+            if (milestoneActionText) {
+              milestoneActionText.textContent = isHighMilestone
+                ? `🔥 ${mState.totalThreats.toLocaleString()} threats spotted — unlock Annual Pro or Complete Security Suite`
+                : `🛡️ ${mState.totalThreats.toLocaleString()} threats spotted — unlock Full Pro protection`;
+            }
+            if (a3MilestoneUpgradeBtn) {
+              a3MilestoneUpgradeBtn.textContent = isHighMilestone ? 'Unlock Pro / Suite' : 'Unlock Pro';
+              a3MilestoneUpgradeBtn.onclick = () => {
+                const targetPlanUrl = isHighMilestone
+                  ? 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a3_1000'
+                  : 'https://sweeprdeepblock.com/order?plan=monthly&intro=1&utm_source=extension_a3_100';
+                chrome.tabs.create({ url: targetPlanUrl });
+              };
+            }
+            if (a3MilestoneDismissBtn) {
+              a3MilestoneDismissBtn.onclick = () => {
+                chrome.storage.local.set({ a3MilestoneDismissedAt: Date.now() });
+                milestoneActionCard.style.display = 'none';
+              };
+            }
+            milestoneActionCard.style.display = 'flex';
+            return;
           }
-          if (a5CrossSellCtaBtn) {
-            a5CrossSellCtaBtn.textContent = 'Bundle & Save ↗';
+
+          // 4. Review ask (Pro users after 500 blocks).
+          const totalBlocked = ads + cookies;
+          if (reviewMilestoneBanner && !ps.reviewPromptDismissed && isPro && totalBlocked >= 500) {
+            if (reviewMilestoneText) {
+              reviewMilestoneText.textContent = `🎉 ${totalBlocked.toLocaleString()} ads & pop-ups blocked! Enjoying DeepBlock?`;
+            }
+            if (reviewRateBtn) {
+              reviewRateBtn.onclick = () => {
+                chrome.storage.local.set({ reviewPromptDismissed: true });
+                reviewMilestoneBanner.style.display = 'none';
+                const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+                let reviewUrl = 'https://chromewebstore.google.com/detail/bkdfhdgmglfancgpkcbdceinfdlccmpc/reviews';
+                if (/Firefox\//i.test(ua)) {
+                  reviewUrl = 'https://addons.mozilla.org/en-US/firefox/addon/sweepr-deepblock/reviews/';
+                } else if (/Edg\//i.test(ua)) {
+                  reviewUrl = 'https://microsoftedge.microsoft.com/addons/detail/pbidlabhfmaoghmofkaegcgjgmaajhop';
+                } else if (/OPR\/|Opera\//i.test(ua)) {
+                  reviewUrl = 'https://addons.opera.com/en/extensions/details/sweepr-deepblock/';
+                }
+                chrome.tabs.create({ url: reviewUrl });
+              };
+            }
+            if (reviewDismissBtn) {
+              reviewDismissBtn.onclick = () => {
+                chrome.storage.local.set({ reviewPromptDismissed: true });
+                reviewMilestoneBanner.style.display = 'none';
+              };
+            }
+            reviewMilestoneBanner.style.display = 'flex';
+            return;
           }
-          ecosystemCrossSellCard.style.display = 'flex';
-          if (a5CrossSellCtaBtn) {
-            a5CrossSellCtaBtn.onclick = () => {
-              chrome.tabs.create({ url: targetUrl });
-            };
+
+          // 5. A5: Sweepr Complete Security Suite cross-sell.
+          const tabsHib = Number(stats.tabsHibernated) || 0;
+          const totalProtected = ads + cookies;
+          const triggerCleaner = promoState.plan !== 'suite_annual' && tabsHib >= 20;
+          const triggerVpn = promoState.plan !== 'suite_annual' && isPro && totalProtected >= 150;
+          if (ecosystemCrossSellCard && !dismissedWithin(ps.a5DismissedAt, 14) && (triggerCleaner || triggerVpn)) {
+            const targetUrl = triggerCleaner
+              ? 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=ram_trigger'
+              : 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=dns_trigger';
+            if (ecosystemCrossSellText) {
+              ecosystemCrossSellText.textContent = triggerCleaner
+                ? `Sweepr DeepBlock put ${tabsHib.toLocaleString()} idle tabs to sleep. Pro + Sweepr VPN + Sweepr Cleaner come in one yearly plan.`
+                : 'Pro + Sweepr VPN + Sweepr Cleaner come in one yearly plan.';
+            }
+            if (a5CrossSellCtaBtn) {
+              a5CrossSellCtaBtn.textContent = 'See the Suite';
+              a5CrossSellCtaBtn.onclick = () => {
+                chrome.tabs.create({ url: targetUrl });
+              };
+            }
+            if (a5CrossSellDismissBtn) {
+              a5CrossSellDismissBtn.onclick = () => {
+                chrome.storage.local.set({ a5DismissedAt: Date.now() });
+                ecosystemCrossSellCard.style.display = 'none';
+              };
+            }
+            ecosystemCrossSellCard.style.display = 'flex';
           }
-          if (a5CrossSellDismissBtn) {
-            a5CrossSellDismissBtn.onclick = () => {
-              chrome.storage.local.set({ a5DismissedAt: Date.now() });
-              ecosystemCrossSellCard.style.display = 'none';
-            };
-          }
-        } else {
-          ecosystemCrossSellCard.style.display = 'none';
         }
-      });
+      );
     }
 
     const upd = state.extensionUpdateStatus;
