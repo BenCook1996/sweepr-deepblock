@@ -819,7 +819,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     }
   });
 
-  test('T1-16 (P2-2): /videos/* Watch Page scaffolding (VideoObject JSON-LD + transcript, 0 AI avatars)', { skip: modeSkipReason(['disk', 'http']) }, async () => {
+  test('T1-16 (P2-2 + P0-11): /videos/* watch pages: no fake VideoObject, honest script status', { skip: modeSkipReason(['disk', 'http']) }, async () => {
     const videoFiles = repoFileExists('website/videos')
       ? fs.readdirSync(path.join(WEBSITE_DIR, 'videos')).filter((f) => f.endsWith('.html'))
       : [];
@@ -829,11 +829,14 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
       const html = readRepoText(`website/videos/${vf}`);
       const blocks = extractJsonLd(html);
       const flat = blocks.flatMap((b) => (Array.isArray(b['@graph']) ? b['@graph'] : [b]));
-      const vo = flat.find((item) => item?.['@type'] === 'VideoObject');
-      assert.ok(vo, `website/videos/${vf} must contain VideoObject JSON-LD`);
-      assert.ok(vo.name && vo.description && vo.thumbnailUrl && vo.uploadDate);
-      assert.match(html, /transcript/i, `website/videos/${vf} must include transcript section`);
+      // TR-63/TR-64: no VideoObject until a real media file exists; if one is re-added, contentUrl must be a video file.
+      for (const vo of flat.filter((item) => item?.['@type'] === 'VideoObject')) {
+        assert.match(String(vo.contentUrl || ''), /\.(mp4|webm|m4v|mov)(\?.*)?$/i, `website/videos/${vf} VideoObject contentUrl must point at a real video file`);
+      }
+      assert.doesNotMatch(html, /pending human upload|recorded by Benjamin Cook|Verbatim Transcript/i, `website/videos/${vf} must not claim an unrecorded clip was recorded`);
+      assert.match(html, /script/i, `website/videos/${vf} must include the script section`);
     }
+    assert.doesNotMatch(readRepoText('website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html'), /href="\/videos\//, 'YouTube MV3 guide must not link to an unrecorded /videos page');
 
     if (shouldRunMode('http') && httpTarget) {
       const firstSlug = videoFiles[0] === 'index.html' ? '/videos' : `/videos/${videoFiles[0].replace(/\.html$/, '')}`;

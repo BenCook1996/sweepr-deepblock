@@ -344,7 +344,7 @@ describe('Tier 3 — Cross-Feature Combinations (T3-01..T3-18)', () => {
     assert.ok(sw && sw.softwareVersion === extVer && sw.softwareVersion === '1.4.1', 'index.html JSON-LD softwareVersion must equal 1.4.1');
   });
 
-  test('T3-16 (P0-3 + P2-2 + P1-6): 0 empty <video> on /tools/test-lab & /videos/* VideoObject JSON-LD without fake AggregateRating', { skip: modeSkipReason('disk') }, () => {
+  test('T3-16 (P0-3 + P2-2 + P1-6): 0 empty <video> on /tools/test-lab & /videos/* no fake VideoObject or AggregateRating', { skip: modeSkipReason('disk') }, () => {
     const lab = readRepoText(
       repoFileExists('website/tools/test-lab.html')
         ? 'website/tools/test-lab.html'
@@ -358,7 +358,7 @@ describe('Tier 3 — Cross-Feature Combinations (T3-01..T3-18)', () => {
       for (const vf of vFiles) {
         const html = readRepoText(`website/videos/${vf}`);
         const blocks = extractJsonLd(html).flatMap((b) => (Array.isArray(b['@graph']) ? b['@graph'] : [b]));
-        assert.ok(blocks.some((n) => n?.['@type'] === 'VideoObject'));
+        assert.equal(blocks.some((n) => n?.['@type'] === 'VideoObject' && !/\.(mp4|webm|m4v|mov)(\?.*)?$/i.test(String(n.contentUrl || ''))), false);
         assert.equal(blocks.some((n) => n?.['@type'] === 'AggregateRating' || n?.aggregateRating), false);
       }
     }
