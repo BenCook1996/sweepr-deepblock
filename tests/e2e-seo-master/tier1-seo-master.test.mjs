@@ -837,6 +837,10 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
       assert.match(html, /script/i, `website/videos/${vf} must include the script section`);
     }
     assert.doesNotMatch(readRepoText('website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html'), /href="\/videos\//, 'YouTube MV3 guide must not link to an unrecorded /videos page');
+    // TR-63 (P1-35): every VideoObject needs a real file, and no /videos URL goes in a sitemap or IndexNow without one.
+    const { checkVideoLaunchGate } = await import('../../scripts/video-launch-gate.mjs');
+    const gate = checkVideoLaunchGate({ root: path.resolve(WEBSITE_DIR, '..') });
+    assert.deepEqual(gate.problems, [], `video launch gate (TR-63): ${gate.problems.join('; ')}`);
 
     if (shouldRunMode('http') && httpTarget) {
       const firstSlug = videoFiles[0] === 'index.html' ? '/videos' : `/videos/${videoFiles[0].replace(/\.html$/, '')}`;

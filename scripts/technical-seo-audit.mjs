@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkVideoLaunchGate } from './video-launch-gate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -602,6 +603,11 @@ if (fs.existsSync(sitemapPath)) {
         });
       }
     }
+  }
+  // TR-63/TR-64 (P1-35): no /videos URL in a sitemap or IndexNow queue, and no VideoObject, without a real video file.
+  const videoGate = checkVideoLaunchGate({ root: ROOT_DIR });
+  for (const msg of videoGate.problems) {
+    results.htmlIssues.push({ file: 'website/videos', type: 'video_launch_gate', msg });
   }
   let stagedHeldCount = 0;
   for (const filePath of htmlFiles) {
