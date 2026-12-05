@@ -1,0 +1,589 @@
+{
+ "slug": "tools__test-lab",
+ "url": "/tools/test-lab",
+ "file": "website/tools/test-lab.html",
+ "grade": "F",
+ "gradeRationale": "The 'adblock test' cannot be passed by a real ad blocker. Checks 1, 4, 5 pass only when DeepStealth spoofs the probe (script/fetch must succeed with 'deepstealth ok', bait box must stay 300x250 visible), and checks 1 and 7 require document.documentElement.dataset.sweeprExtensionActive === '1'. So check 5 'Hidden Website Tracker Blocker' passes when the tracker request is NOT blocked, and uBlock Origin Lite would score near 0/8. Every /vs page cites this '8/8' as proof, and the meta promises a cookie-banner check that does not exist.",
+ "pillarGrades": {
+  "A": "F",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "F"
+ },
+ "summary": "A self-certifying test presented as a neutral benchmark: it harms credibility more than having no test.",
+ "aiTells": [
+  {
+   "id": "tools__test-lab-AT1",
+   "location": "website/tools/test-lab.html:182",
+   "element": "h1",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Free Adblock Test & Tracker Leak Check (0 to 100 Score)",
+   "draft": "Can websites tell you use an ad blocker? 8 checks",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Can websites tell you use an ad blocker? 8 checks",
+     "verdict": "rejected",
+     "notes": "C12 protected: h1 is registry-listed (SEO-tools__test-lab: 'Free Adblock Test Tracker Leak Check (0 to 100 Score)'); the draft drops the primary keyword 'adblock test'. '? 8 checks' is also a fragment. Rewrite: 'Free Adblock Test: Can Sites Detect Your Blocker?' (49 chars) and log the h1 change in registryConflicts.",
+     "revised": "Free Adblock Test: Can Sites Detect Your Blocker? (registry: SEO-tools__test-lab h1 change, already logged for tribunal)"
+    },
+    {
+     "round": 2,
+     "proposal": "Free Adblock Test: Can Sites Detect Your Blocker? (registry: SEO-tools__test-lab h1 change, already logged for tribunal)",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts). Primary keyword kept; h1 change logged for tribunal."
+    }
+   ],
+   "final": "Free Adblock Test: Can Sites Detect Your Blocker?",
+   "iterationNote": "R1 restored the protected keyword 'Free Adblock Test' and fixed the fragment h1; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT2",
+   "location": "website/tools/test-lab.html:185",
+   "element": "hero lede",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Run 8 live checks on your browser now. Works on Chrome, Edge, Firefox, Safari, Brave, and Opera. See if video ads, trackers, and pop-ups stay blocked.",
+   "draft": "This test checks whether sites can detect your ad blocker, and whether their anti-adblock walls get through. It was built around Sweepr DeepBlock, so other blockers may block the test files and score low even when they block ads. To compare blockers fairly, also run d3ward toolz.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "This test checks whether sites can detect your ad blocker, and whether their anti-adblock walls get through. It was built around Sweepr DeepBlock, so other blockers may block the test files and score low even when they block ads. To compare blockers fairly, also run d3ward toolz.",
+     "verdict": "rejected",
+     "notes": "Fairness: right instinct, wrong mechanism. 'other blockers may block the test files' is vague and hedged; the fact is that checks 1 and 7 require Sweepr DeepBlock's page flag (test-lab.html:448, :596). Three sentences, lead is buried. Rewrite: '8 checks on whether sites can detect your ad blocker. Checks 1 and 7 also look for Sweepr DeepBlock itself, so other blockers cannot score 8. For a neutral test, use d3ward toolz.'",
+     "revised": "8 checks on whether sites can detect your ad blocker. Checks 1 and 7 also look for Sweepr DeepBlock itself, so other blockers cannot score 8. For a neutral test, use d3ward toolz."
+    },
+    {
+     "round": 2,
+     "proposal": "8 checks on whether sites can detect your ad blocker. Checks 1 and 7 also look for Sweepr DeepBlock itself, so other blockers cannot score 8. For a neutral test, use d3ward toolz.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "8 checks on whether sites can detect your ad blocker. Checks 1 and 7 also look for Sweepr DeepBlock itself, so other blockers cannot score 8. For a neutral test, use d3ward toolz.",
+   "iterationNote": "R1 replaced the vague 'may block the test files' with the real reason (checks 1 and 7 need Sweepr DeepBlock); R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT3",
+   "location": "website/tools/test-lab.html:437",
+   "element": "check 1 name",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "1. Instant Ad Script Blocker",
+   "draft": "1. Ad script loads without the page noticing",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "1. Ad script loads without the page noticing",
+     "verdict": "rejected",
+     "notes": "Fairness: the name hides that check 1 only passes with Sweepr DeepBlock's flag (test-lab.html:442-448 requires dataset.sweeprExtensionActive === '1'). Name what it checks. Rewrite: '1. Ad script faked, Sweepr DeepBlock on'.",
+     "revised": "1. Ad script faked, Sweepr DeepBlock on"
+    },
+    {
+     "round": 2,
+     "proposal": "1. Ad script faked, Sweepr DeepBlock on",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "1. Ad script faked, Sweepr DeepBlock on",
+   "iterationNote": "R1 caught a check name that hid the Sweepr DeepBlock flag requirement; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT4",
+   "location": "website/tools/test-lab.html:539",
+   "element": "check 4 name",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "4. Clean Page Layout (No Blank Boxes)",
+   "draft": "4. Bait ad box looks normal to the page",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "4. Bait ad box looks normal to the page",
+     "verdict": "approved",
+     "notes": "Pass. Accurate to the code (test-lab.html:528-536: 300x250 bait box must stay visible). Neutral, falsifiable."
+    }
+   ],
+   "final": "4. Bait ad box looks normal to the page",
+   "iterationNote": "R1 approved: replaced the hype name with what check 4 actually measures (bait box geometry).",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT5",
+   "location": "website/tools/test-lab.html:566",
+   "element": "check 5 name",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "5. Hidden Website Tracker Blocker",
+   "draft": "5. Anti-adblock fetch checks get a normal reply",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "5. Anti-adblock fetch checks get a normal reply",
+     "verdict": "rejected",
+     "notes": "C8: 'fetch checks' is developer jargon (FKGL/plain words). Check 5 sends two requests (fetch and XHR) and passes if both get 'deepstealth ok' (test-lab.html:546-559). Rewrite: '5. Anti-adblock requests get a normal reply'.",
+     "revised": "5. Anti-adblock requests get a normal reply"
+    },
+    {
+     "round": 2,
+     "proposal": "5. Anti-adblock requests get a normal reply",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "5. Anti-adblock requests get a normal reply",
+   "iterationNote": "R1 cut 'fetch checks' developer jargon; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT6",
+   "location": "website/tools/test-lab.html:603",
+   "element": "check 7 name",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "7. YouTube Ad Skipper & Feed Cleaner",
+   "draft": "7. Sweepr DeepBlock is active on this page",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "7. Sweepr DeepBlock is active on this page",
+     "verdict": "approved",
+     "notes": "Pass, and the most honest line in the batch: check 7 requires dataset.sweeprExtensionActive (test-lab.html:596-598). Follow-up for the builder: the check's detail text ('mutes and skips YouTube video ads') must change to match."
+    }
+   ],
+   "final": "7. Sweepr DeepBlock is active on this page",
+   "iterationNote": "R1 approved: renamed check 7 to disclose it only passes with Sweepr DeepBlock active.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT7",
+   "location": "website/tools/test-lab.html:633",
+   "element": "pass headline",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "100% Protected: All 8 Checks Passed!",
+   "draft": "All 8 checks passed. Sites on this test cannot see your blocker.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "All 8 checks passed. Sites on this test cannot see your blocker.",
+     "verdict": "rejected",
+     "notes": "Fairness/C6: 8 of 8 is only reachable with Sweepr DeepBlock, so 'Sites on this test cannot see your blocker' generalises a self-test into a claim about sites. 'Sites on this test' is also garbled. Rewrite: 'All 8 checks passed. Sweepr DeepBlock is on, and this page could not detect it.'",
+     "revised": "All 8 checks passed. Sweepr DeepBlock is on, and this page could not detect it."
+    },
+    {
+     "round": 2,
+     "proposal": "All 8 checks passed. Sweepr DeepBlock is on, and this page could not detect it.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "All 8 checks passed. Sweepr DeepBlock is on, and this page could not detect it.",
+   "iterationNote": "R1 stopped a self-test pass being read as 'sites cannot see your blocker'; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT8",
+   "location": "website/tools/test-lab.html:639",
+   "element": "fail subtext",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Install or activate SWEEPR Deepblock Pro to pass all 8 live protection checks.",
+   "draft": "[n] of 8 checks failed. Running two blockers at once is the most common cause. Sweepr DeepBlock passes all 8 because it hides itself from these checks.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "[n] of 8 checks failed. Running two blockers at once is the most common cause. Sweepr DeepBlock passes all 8 because it hides itself from these checks.",
+     "verdict": "rejected",
+     "notes": "Batch rule fail (8/8 as competitive proof): 'Sweepr DeepBlock passes all 8 because it hides itself' gives a false mechanism; it passes because checks 1 and 7 look for its own flag. 'Running two blockers at once is the most common cause' is an unsourced statistic. Rewrite: '[n] of 8 checks passed. Checks 1 and 7 only pass with Sweepr DeepBlock installed. If others fail, run one blocker at a time.'",
+     "revised": "${passedTotal} of 8 checks passed. Checks 1 and 7 only pass with Sweepr DeepBlock installed. If others fail, run one blocker at a time."
+    },
+    {
+     "round": 2,
+     "proposal": "${passedTotal} of 8 checks passed. Checks 1 and 7 only pass with Sweepr DeepBlock installed. If others fail, run one blocker at a time.",
+     "verdict": "rejected",
+     "notes": "C10/C8: 'If others fail' is ambiguous (other checks or other blockers?). Rewrite the last sentence: 'If other checks fail, run one blocker at a time.' Rest approved as is.",
+     "revised": "${passedTotal} of 8 checks passed. Checks 1 and 7 only pass with Sweepr DeepBlock installed. If other checks fail, run one blocker at a time."
+    },
+    {
+     "round": 3,
+     "proposal": "${passedTotal} of 8 checks passed. Checks 1 and 7 only pass with Sweepr DeepBlock installed. If other checks fail, run one blocker at a time.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R2 fix exactly; no non-canonical numbers, no editor notes, fair to the rival."
+    }
+   ],
+   "final": "${passedTotal} of 8 checks passed. Checks 1 and 7 only pass with Sweepr DeepBlock installed. If other checks fail, run one blocker at a time.",
+   "iterationNote": "R1 removed 8/8 used as competitive proof and an unsourced statistic; R2 fixed the ambiguous 'others'; R3 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT9",
+   "location": "website/tools/test-lab.html:479",
+   "element": "check 2 error detail",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Banner ad blocker check did not complete.",
+   "draft": "The test ad slot did not load, so this check could not run. Reload and try again.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The test ad slot did not load, so this check could not run. Reload and try again.",
+     "verdict": "rejected",
+     "notes": "C11 wrong recovery step: this message shows when Google ad canaries are missing (test-lab.html:466-479), which a reload will not fix. Say why. Rewrite: 'This check could not run: Google's ad scripts did not report as loaded. Sweepr DeepBlock swaps in stand-in scripts; a blocker that just blocks them fails here.'",
+     "revised": "This check could not run: Google's ad scripts did not report as loaded. Sweepr DeepBlock swaps in stand-in scripts; a blocker that just blocks them fails here."
+    },
+    {
+     "round": 2,
+     "proposal": "This check could not run: Google's ad scripts did not report as loaded. Sweepr DeepBlock swaps in stand-in scripts; a blocker that just blocks them fails here.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "This check could not run: Google's ad scripts did not report as loaded. Sweepr DeepBlock swaps in stand-in scripts; a blocker that just blocks them fails here.",
+   "iterationNote": "R1 replaced a wrong 'reload' recovery step with the real cause; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT10",
+   "location": "website/tools/test-lab.html:303",
+   "element": "referral h2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Share Your Live Test Lab Scorecard: Give 14 Days Pro, Get +30 Days Pro",
+   "draft": "Share your score. Your friend gets 14 days of Pro, you get 30 more days.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Share your score. Your friend gets 14 days of Pro, you get 30 more days.",
+     "verdict": "approved",
+     "notes": "Pass. Front-loaded action, both rewards stated, matches the page body (test-lab.html:304). Short enough for an h2."
+    }
+   ],
+   "final": "Share your score. Your friend gets 14 days of Pro, you get 30 more days.",
+   "iterationNote": "R1 approved: cut 'Live Test Lab Scorecard' jargon and the Title Case, kept both referral rewards.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT11",
+   "location": "website/tools/test-lab.html:300",
+   "element": "referral eyebrow",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "MV3 Challenge • Zero-Email Referral Rewards",
+   "draft": "(delete)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(delete)",
+     "verdict": "approved",
+     "notes": "Pass. Delete the eyebrow: 'MV3 Challenge' and 'Zero-Email' are jargon and the h2 says it all."
+    }
+   ],
+   "final": "(delete)",
+   "iterationNote": "R1 approved: eyebrow deleted as jargon that repeats the h2.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT12",
+   "location": "website/tools/test-lab.html:338",
+   "element": "status microcopy",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Generating your anonymous zero-email challenge link...",
+   "draft": "Making your share link...",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Making your share link...",
+     "verdict": "approved",
+     "notes": "Pass. Plain status text; drops 'anonymous zero-email challenge' jargon."
+    }
+   ],
+   "final": "Making your share link...",
+   "iterationNote": "R1 approved: cut status text to four plain words.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT13",
+   "location": "website/tools/test-lab.html:723",
+   "element": "button loading state",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Minting 14-Day Trial Key...",
+   "draft": "Getting your 14-day key...",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Getting your 14-day key...",
+     "verdict": "approved",
+     "notes": "Pass. 'Minting' is crypto jargon; the draft is plain and keeps the 14-day promise from the card above."
+    }
+   ],
+   "final": "Getting your 14-day key...",
+   "iterationNote": "R1 approved: replaced 'Minting' with plain 'Getting'.",
+   "status": "final"
+  },
+  {
+   "id": "tools__test-lab-AT14",
+   "location": "website/tools/test-lab.html:355",
+   "element": "SSAI note",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Live streams like Twitch and Prime Video stitch ads inside the video stream itself. Filter rules update daily for those streams",
+   "draft": "Twitch and Prime Video put ads inside the video stream. This test cannot check those. I push rule fixes between store releases; see the update log.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Twitch and Prime Video put ads inside the video stream. This test cannot check those. I push rule fixes between store releases; see the update log.",
+     "verdict": "rejected",
+     "notes": "C6: 'I push rule fixes between store releases' next to the Twitch/Prime sentence implies OTA rules fix stitched stream ads; nothing in the canonical facts or the OTA set shows that. 'the update log' has no target page. Rewrite: 'Twitch and Prime Video stitch ads into the video stream, so no browser test, this one included, can check them.'",
+     "revised": "Twitch and Prime Video stitch ads into the video stream, so no browser test, this one included, can check them."
+    },
+    {
+     "round": 2,
+     "proposal": "Twitch and Prime Video stitch ads into the video stream, so no browser test, this one included, can check them.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Twitch and Prime Video stitch ads into the video stream, so no browser test, this one included, can check them.",
+   "iterationNote": "R1 removed the implied claim that rule updates fix Twitch/Prime stream ads; R2 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Rebuild the checks so a real blocker can pass: (a) blocking checks that pass when a request to a known ad/tracker URL pattern FAILS (e.g. a same-origin path matching EasyList like /ads/banner.js and a tracker param link), (b) separate anti-detection checks that pass when bait is not detected. Score them as two sub-scores: 'Blocking' and 'Stealth'.",
+  "Add the cookie-banner check the meta description promises: embed a minimal OneTrust-style banner and pass if it is dismissed with Reject and body scroll is restored.",
+  "Publish a results table on the page: uBlock Origin Lite, AdGuard, ABP, Ghostery, Brave Shields, Sweepr DeepBlock run on the same date and Chrome version, with screenshots. Only then may /vs pages cite the score.",
+  "Show the code: link to a public copy of the test script so reviewers can verify what each check does."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Fail",
+   "evidence": "Check names promise outcomes the code does not test: website/tools/test-lab.html:529 passes when the bait box is visible 300x250; website/tools/test-lab.html:552 passes when the tracker probe loads",
+   "fix": "Rename checks to what they measure (AT3-AT6) and add real blocking checks."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "Failure details: 'Banner ad blocker check did not complete.', 'Tracker check failed.', 'Detector check failed.' (website/tools/test-lab.html:571)",
+   "fix": "Each fail says what it means and one step to fix (AT9 pattern)."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "'Sweepr DeepBlock' and 'SWEEPR Deepblock' mixed in result strings (website/tools/test-lab.html:607)",
+   "fix": "Sweepr DeepBlock everywhere."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "Score shown 4 times in the first screen: badge, headline, 'x / 100', 'x / 8' (website/tools/test-lab.html:208)",
+   "fix": "Keep one: \"6 of 8 checks passed\"."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "website/tools/test-lab.html:448: pass requires my extension's DOM flag; server.js:3982 probe returns '/* unblocked_live_probe */' unless DeepStealth swaps it for 'deepstealth ok' (extension/content/deepstealth-main.js:658)",
+   "fix": "Remove extension-identity checks from scoring; see proofOfWork."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "Initial state shows '0 / 100' and '0 / 8' in green boxes before any check runs (website/tools/test-lab.html:208); share badge shows score=100 before the test runs (website/tools/test-lab.html:341)",
+   "fix": "Show \"Running...\" skeletons; set badge src only after results."
+  },
+  {
+   "law": "Error Prevention",
+   "status": "Fail",
+   "evidence": "setTimeout 300ms for IMA (website/tools/test-lab.html:586) and 40ms for GPT (website/tools/test-lab.html:501): slow devices fail checks for timing, not protection",
+   "fix": "Use 3000ms timeouts and report \"timed out\" separately from \"failed\"."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Fail",
+   "evidence": "Referral block has 6 buttons/links (website/tools/test-lab.html:319 to website/tools/test-lab.html:334)",
+   "fix": "Keep 2: \"Copy share link\" and \"Start 7-day free trial\"."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Needs Work",
+   "evidence": "Low-score visitors (highest motivation) get a grey \"Start 7-Day Free Trial\" link buried in the referral card",
+   "fix": "On fail, show a btn-go \"Fix this: try Sweepr DeepBlock free for 7 days\" directly under the score."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "7 tap targets under 44px, inline links 20px tall",
+   "evidence": "render/tools__test-lab.json mobile.tapUnder44 = 7; tapSamples \"Anti-Adblock Guide 151x20\"",
+   "fix": "Referral buttons and inline links min-height:44px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "8 text nodes under 12px (10px status pills)",
+   "evidence": "render mobile.fontUnder12 = 8",
+   "fix": "`text-[10px]` pills -> `text-xs`."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "H1 at text-5xl wraps to 2 lines centred with a 3rd-line feel; score card pushed below fold at 768px",
+   "evidence": "screenshots/tools__test-lab.desktop.fold.jpg",
+   "fix": "H1 `text-4xl` max; shorter H1 (AT1)."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Referral: friend gets a 14-day trial while every other page says 7 days; +30 days per referral is capped at 180 days (server.js:837) but the cap is not disclosed",
+   "evidence": "website/tools/test-lab.html:306; server.js:837",
+   "fix": "Add \"Up to 180 bonus days.\" and explain once that referral trials are 14 days, not the usual 7."
+  },
+  {
+   "issue": "Device ID stored in localStorage and POSTed to /api/referral/create on every test run, before the user chooses to share",
+   "evidence": "website/tools/test-lab.html:672; website/tools/test-lab.html:677",
+   "fix": "Create the referral code only when the user clicks \"Copy share link\"."
+  },
+  {
+   "issue": "Visitors tagged TestLab_Runners_NoPurchase for retargeting",
+   "evidence": "website/nav.js:488-499 (retargeting_audience_hit with audience_segment \"TestLab_Runners_NoPurchase\" and page_path fires on /tools/* for visitors without a licence key)",
+   "fix": "Remove /tools/ from the retargeting branch at website/nav.js:488-499 (tribunal CRM-event-retargeting_audience_hit), or add under the test result: 'This site counts visits with first-party analytics. Your test result stays in your browser unless you share it.'"
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Expansion/Advocacy",
+   "issue": "Share card advertises a score the test rigged, so every share spreads an unfalsifiable claim",
+   "evidence": "website/tools/test-lab.html:341",
+   "fix": "Fix the test before promoting sharing."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "After install, a user re-running the test is told \"Install or activate ... Pro\" if one check times out",
+   "evidence": "website/tools/test-lab.html:639",
+   "fix": "Fail copy should check the extension flag first: if active, say \"Sweepr DeepBlock is on; this check timed out, run again\"."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Meta description promises cookie-banner checks; none exist",
+   "evidence": "website/tools/test-lab.html:15 (SEO-tools__test-lab)",
+   "fix": "Add the check (proofOfWork) or edit meta (tribunal)."
+  },
+  {
+   "issue": "og:image is the DevTools network screenshot, not a score card",
+   "evidence": "website/tools/test-lab.html og:image",
+   "fix": "Use /api/test-lab/share-card.svg rendered to PNG."
+  }
+ ],
+ "deleteList": [
+  "Hidden fake YouTube player #movie_player with 'Skip Ad' button (website/tools/test-lab.html:226): no check reads it; dead DOM.",
+  "'MV3 Challenge • Zero-Email Referral Rewards' eyebrow (website/tools/test-lab.html:300): jargon.",
+  "Benchmarks, Compare Pro Plans and vs uBlock Origin Lite buttons from the referral card (website/tools/test-lab.html:329): off-task.",
+  "'Ads & Trackers Stopped' counter (website/tools/test-lab.html:216): counts DeepStealth postMessages, not ads stopped."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-event-test_lab_benchmark_completed",
+   "proposedChange": "Keep event name; add blocking_score and stealth_score fields when checks are split",
+   "why": "Payload meaning changes.",
+   "tribunalId": "TR-153",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Only with the Test Lab check split; keep event name and existing params, add blocking_score and stealth_score."
+  },
+  {
+   "registryId": "CRM-event-test_lab_referral_shared",
+   "proposedChange": "Create referral code on click, not on page load",
+   "why": "Event timing unchanged; API call moves.",
+   "tribunalId": "TR-154",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Create the code on share click; if /api/referral/create fails, still fire test_lab_referral_shared and share a /test-lab link without ?ref= rather than block. Keep the event name."
+  },
+  {
+   "registryId": "CRM-referral-ref",
+   "proposedChange": "Disclose 180-day cap and 14-day referral trial",
+   "why": "Funnel copy change.",
+   "tribunalId": "TR-155",
+   "verdict": "Approve",
+   "guardrails": null
+  },
+  {
+   "registryId": "SEO-tools__test-lab",
+   "proposedChange": "H1 and meta: describe a detection test, drop \"cookie banners\" until a cookie check exists",
+   "why": "H1/meta promise checks that do not exist.",
+   "tribunalId": "TR-156",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep 'Free Adblock Test' and 'Tracker' in the h1; remove 'cookie banners' from h1, meta, og and twitter descriptions (test-lab.html:13/27/35) and JSON-LD description until a cookie check exists."
+  },
+  {
+   "registryId": "CRM-event-retargeting_audience_hit",
+   "proposedChange": "Remove TestLab_Runners_NoPurchase segment",
+   "why": "Privacy contradiction.",
+   "tribunalId": "TR-152",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Same edit as TR-147 (one nav.js change covers both). Keep test_lab_benchmark_completed and test_lab_referral_shared."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Stop citing \"8/8\" as proof anywhere until the test is fair",
+   "files": [
+    "website/tools/test-lab.html",
+    "website/benchmarks.html",
+    "website/vs/*.html",
+    "website/tools/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove \"8/8\" from /benchmarks table and meta, /vs next-step cards, footer link label; add the disclosure lede (AT2) to the test page."
+  },
+  {
+   "priority": "P1",
+   "title": "Rebuild the checks as Blocking + Stealth sub-scores, add a cookie check",
+   "files": [
+    "website/tools/test-lab.html",
+    "server.js"
+   ],
+   "pillar": "A",
+   "principle": "Error Prevention",
+   "effort": "High",
+   "impact": "High",
+   "fix": "See proofOfWork; longer timeouts."
+  },
+  {
+   "priority": "P1",
+   "title": "Publish a dated multi-blocker results table",
+   "files": [
+    "website/tools/test-lab.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Same Chrome version, same day, screenshots."
+  },
+  {
+   "priority": "P2",
+   "title": "Cut referral card to two actions; create code on click",
+   "files": [
+    "website/tools/test-lab.html"
+   ],
+   "pillar": "D",
+   "principle": "Choice Overload",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "As in uxLawIssues/privacyPricing."
+  }
+ ]
+}

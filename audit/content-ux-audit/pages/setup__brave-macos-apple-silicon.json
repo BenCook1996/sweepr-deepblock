@@ -1,0 +1,735 @@
+{
+ "slug": "setup__brave-macos-apple-silicon",
+ "url": "/setup/brave-macos-apple-silicon",
+ "file": "website/setup/brave-macos-apple-silicon.html",
+ "grade": "F",
+ "gradeRationale": "Protected ranking winner, audited in full. An inline script (lines 168-181) rewrites the status card to \"Verified Working as of <today> / <visitor browser> v<N>\" on every load, so the claim is always true by construction (headless Chrome rendered \"Verified Working as of 4 Dec 2026 / Chrome v158\"). The page says v1.4.0 ten times against canonical v1.4.1, claims \"form-dirty\" tab protection that the code does not have (background.js:2549), and gives two different Shields settings. [Verifier: lowered from D because it carries the same date-forging status script (lines 168-181) that makes the investing-tradingview winner F, plus contradictory version facts on the page (v1.4.0 x10 against v1.4.1 in the status card) and a false \"form-dirty\" safety claim; contradictory facts and fabricated freshness meet the F definition, matching 1337x and investing]",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "F"
+ },
+ "summary": "Ranks well, but its freshness badge is generated from the visitor's own clock and browser, and three product facts are wrong.",
+ "aiTells": [
+  {
+   "id": "setup__brave-macos-apple-silicon-AT1",
+   "location": "website/setup/brave-macos-apple-silicon.html:163",
+   "element": "#glueVerifiedText (static fallback, rewritten by script at lines 168-181)",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Verified Working as of Dec 2026 / Chrome v131",
+   "draft": "Last tested by me on Brave for Mac, v1.4.1: <real test date>",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Last tested by me on Brave for Mac, v1.4.1: <real test date>",
+     "verdict": "rejected",
+     "notes": "Placeholder is the right instinct, but Browser Swap Test FAIL: only the date varies. The line must name the build tested: \"Tested [date] on Brave [version], arm64 Mac, extension v1.4.1\". Cut 'by me' (the byline already says who). Delete the script at :168-181 that writes today's date into this element, or it overwrites the fix. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Tested [date] on Brave [version], arm64 Mac, extension v1.4.1"
+    },
+    {
+     "round": 2,
+     "proposal": "Tested [date] on Brave [version], arm64 Mac, extension v1.4.1",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Tested [date] on Brave [version], arm64 Mac, extension v1.4.1",
+   "iterationNote": "R1 asked the stamp to name the build tested, not only the date; R2 approved. Owner fills each [ ] from a real test, and the date script at :168-181 is deleted. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT2",
+   "location": "website/setup/brave-macos-apple-silicon.html:164",
+   "element": "status card pill",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "v1.4.0 Live",
+   "draft": "v1.4.1 live",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "v1.4.1 live",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: pill version corrected v1.4.0 -> v1.4.1 (canonical, CL-v141). Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "v1.4.1 live",
+   "iterationNote": "R1 approved: pill version corrected v1.4.0 -> v1.4.1 (canonical, CL-v141). Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT3",
+   "location": "website/setup/brave-macos-apple-silicon.html:188",
+   "element": "hero subhead p",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Brave runs natively on Apple Silicon ARM64 Macs with built-in Rust Shields. Learn how to avoid YouTube double-blocker conflicts and sleep background tabs cleanly on 8 GB / 16 GB unified memory MacBooks.",
+   "draft": "Brave on an M1 to M4 Mac already blocks most ads. Here is how to add Sweepr DeepBlock without breaking YouTube, and how to sleep idle tabs on an 8 GB MacBook.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Brave on an M1 to M4 Mac already blocks most ads. Here is how to add Sweepr DeepBlock without breaking YouTube, and how to sleep idle tabs on an 8 GB MacBook.",
+     "verdict": "rejected",
+     "notes": "Keyword check: keeps 'Brave', 'Mac', 'M1 to M4' (good), but 'Apple Silicon' is the page's primary term: keep it in the subhead. Accuracy: your own tip at :203 tells readers to pick Brave's Memory Saver OR this, so 'how to sleep idle tabs' must say which. Rewrite: \"Brave on an Apple Silicon Mac (M1 to M4) already blocks most ads. Here is how to add Sweepr DeepBlock without breaking YouTube, and when to use its tab sleep instead of Brave's Memory Saver on an 8 GB MacBook.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Brave on an Apple Silicon Mac (M1 to M4) already blocks most ads. Here is how to add Sweepr DeepBlock without breaking YouTube, and when to use its tab sleep instead of Brave's Memory Saver on an 8 GB MacBook."
+    },
+    {
+     "round": 2,
+     "proposal": "Brave on an Apple Silicon Mac (M1 to M4) already blocks most ads. Here is how to add Sweepr DeepBlock without breaking YouTube, and when to use its tab sleep instead of Brave's Memory Saver on an 8 GB MacBook.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Brave on an Apple Silicon Mac (M1 to M4) already blocks most ads. Here is how to add Sweepr DeepBlock without breaking YouTube, and when to use its tab sleep instead of Brave's Memory Saver on an 8 GB MacBook.",
+   "iterationNote": "R1 restored 'Apple Silicon' (keyword) and named Brave's Memory Saver; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT4",
+   "location": "website/setup/brave-macos-apple-silicon.html:198",
+   "element": "Direct Answer paragraph",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Because r/brave_browser confirms stacking two active blockers triggers YouTube playback errors, either use Brave Shields alone, or set Brave Shields to Allow all trackers & ads on sites managed by SWEEPR Deepblock v1.4.0",
+   "draft": "Two blockers on YouTube often trigger its warning. So use Shields alone, or set Shields to Standard and turn them off on YouTube, and let Sweepr DeepBlock v1.4.1 handle it.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Two blockers on YouTube often trigger its warning. So use Shields alone, or set Shields to Standard and turn them off on YouTube, and let Sweepr DeepBlock v1.4.1 handle it.",
+     "verdict": "rejected",
+     "notes": "'often trigger' is an unbacked frequency (criterion 6) and 'set Shields to Standard and turn them off on YouTube' muddles two settings. Give the Brave path: \"Two blockers on YouTube can set off its warning. Use Shields alone, or click the Brave lion on youtube.com, turn Shields off for that site, and let Sweepr DeepBlock v1.4.1 handle it.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Two blockers on YouTube can set off its warning. Use Shields alone, or click the Brave lion on youtube.com, turn Shields off for that site, and let Sweepr DeepBlock v1.4.1 handle it."
+    },
+    {
+     "round": 2,
+     "proposal": "Two blockers on YouTube can set off its warning. Use Shields alone, or click the Brave lion on youtube.com, turn Shields off for that site, and let Sweepr DeepBlock v1.4.1 handle it.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Two blockers on YouTube can set off its warning. Use Shields alone, or click the Brave lion on youtube.com, turn Shields off for that site, and let Sweepr DeepBlock v1.4.1 handle it.",
+   "iterationNote": "R1 cut 'often' and added the Brave lion path; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT5",
+   "location": "website/setup/brave-macos-apple-silicon.html:203",
+   "element": "tips bullet 2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "SWEEPR’s 10-minute chrome.tabs.discard hibernation (MacCtrl+Shift+Z)",
+   "draft": "Sweepr DeepBlock tab sleep after 10 idle minutes (Control+Shift+Z on a Mac)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock tab sleep after 10 idle minutes (Control+Shift+Z on a Mac)",
+     "verdict": "rejected",
+     "notes": "Accuracy: the shortcut does not start the 10-minute timer; it sleeps every background tab now (background.js hibernateInactiveTabs, isAutoBackground false). Rewrite: \"Sweepr DeepBlock's 10-minute tab sleep (press Control+Shift+Z to sleep background tabs at once)\". Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Sweepr DeepBlock's 10-minute tab sleep (press Control+Shift+Z to sleep background tabs at once)"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock's 10-minute tab sleep (press Control+Shift+Z to sleep background tabs at once)",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Sweepr DeepBlock's 10-minute tab sleep (press Control+Shift+Z to sleep background tabs at once)",
+   "iterationNote": "R1 split the sleep-now shortcut from the 10-minute timer; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT6",
+   "location": "website/setup/brave-macos-apple-silicon.html:211",
+   "element": "architecture paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.0 contains pure HTML/CSS/JavaScript and static JSON declarativeNetRequest rules, with zero x86 binaries or Rosetta translation needed.",
+   "draft": "Sweepr DeepBlock v1.4.1 is plain JavaScript and JSON rules. There is nothing to translate with Rosetta, so it runs the same on every M-series Mac.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock v1.4.1 is plain JavaScript and JSON rules. There is nothing to translate with Rosetta, so it runs the same on every M-series Mac.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: v1.4.0 -> v1.4.1, 'zero x86 binaries' jargon cut to the Rosetta fact an M-series owner actually searches for. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "Sweepr DeepBlock v1.4.1 is plain JavaScript and JSON rules. There is nothing to translate with Rosetta, so it runs the same on every M-series Mac.",
+   "iterationNote": "R1 approved: v1.4.0 -> v1.4.1, 'zero x86 binaries' jargon cut to the Rosetta fact an M-series owner actually searches for. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT7",
+   "location": "website/setup/brave-macos-apple-silicon.html:236",
+   "element": "install step 1",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Open brave://version on your Mac and confirm the architecture reads arm64 (native Apple Silicon build, not x86_64 Rosetta).",
+   "draft": "Optional: open brave://version and check it says arm64. If it says x86_64, reinstall Brave for Apple Silicon. The extension works either way.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Optional: open brave://version and check it says arm64. If it says x86_64, reinstall Brave for Apple Silicon. The extension works either way.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: step made optional and says what to do on x86_64; keeps the Brave-only brave://version path. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "Optional: open brave://version and check it says arm64. If it says x86_64, reinstall Brave for Apple Silicon. The extension works either way.",
+   "iterationNote": "R1 approved: step made optional and says what to do on x86_64; keeps the Brave-only brave://version path. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT8",
+   "location": "website/setup/brave-macos-apple-silicon.html:256",
+   "element": "FAQ 3 answer",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "By calling chrome.tabs.discard on tabs idle for 10+ minutes (protecting pinned, active, audio, and form-dirty tabs), freeing unified RAM before macOS starts swapping to SSD.",
+   "draft": "Tabs you have not used for 10 minutes go to sleep. Pinned tabs, the tab you are on and tabs playing sound are skipped. Sleeping tabs give memory back to the Mac.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Tabs you have not used for 10 minutes go to sleep. Pinned tabs, the tab you are on and tabs playing sound are skipped. Sleeping tabs give memory back to the Mac.",
+     "verdict": "rejected",
+     "notes": "Good: false 'form-dirty' claim removed. 'give memory back to the Mac' is vague, and it ignores Brave's own Memory Saver (two timers fight, per your tip at :203). Rewrite: \"It unloads tabs you have not used for 10 minutes, so macOS has less to swap to disk. Pinned tabs, the tab you are on and tabs playing sound stay loaded. Turn off Brave's Memory Saver so two timers do not fight.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "It unloads tabs you have not used for 10 minutes, so macOS has less to swap to disk. Pinned tabs, the tab you are on and tabs playing sound stay loaded. Turn off Brave's Memory Saver so two timers do not fight."
+    },
+    {
+     "round": 2,
+     "proposal": "It unloads tabs you have not used for 10 minutes, so macOS has less to swap to disk. Pinned tabs, the tab you are on and tabs playing sound stay loaded. Turn off Brave's Memory Saver so two timers do not fight.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "It unloads tabs you have not used for 10 minutes, so macOS has less to swap to disk. Pinned tabs, the tab you are on and tabs playing sound stay loaded. Turn off Brave's Memory Saver so two timers do not fight.",
+   "iterationNote": "R1 replaced vague 'give memory back' with the swap mechanism and the Memory Saver clash; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT9",
+   "location": "website/setup/brave-macos-apple-silicon.html:166",
+   "element": "#glueStatusCard p (above h1)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Tested against live ad scripts, cookie pop-ups, and tab memory limits.",
+   "draft": "Check it on your own Brave on Mac: the 8-point test lab takes 30 seconds.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check it on your own Brave on Mac: the 8-point test lab takes 30 seconds.",
+     "verdict": "rejected",
+     "notes": "Criterion 2 + Browser Swap Test FAIL: swap 'Brave on Mac' for any other browser and \"Check it on your own Brave on Mac: the 8-point test lab takes 30 seconds.\" still works. Criterion 10 FAIL: the same <p> already ends 'Run the 8-point adblock test lab in 30 seconds', so the card now names the lab twice. Replace the whole <p> (keep the /tools/test-lab link on 'test lab') with one line that carries a Brave on Mac fact, e.g. \"Check brave://version says arm64, then run the 8-point test lab in Brave on your Mac.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Check brave://version says arm64, then run the 8-point test lab in Brave on your Mac."
+    },
+    {
+     "round": 2,
+     "proposal": "Check brave://version says arm64, then run the 8-point test lab in Brave on your Mac.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Check brave://version says arm64, then run the 8-point test lab in Brave on your Mac.",
+   "iterationNote": "R1 caught a browser-swappable status line that named the test lab twice; R2 approved with a browser-specific step as the whole <p>. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT10",
+   "location": "website/setup/brave-macos-apple-silicon.html:264",
+   "element": "closing CTA block h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Block Ads, Cookie Banners & Trackers Across 5 Devices",
+   "draft": "One licence covers Brave on Mac and 4 more devices",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One licence covers Brave on Mac and 4 more devices",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: \"One licence covers Brave on Mac and 4 more devices\" works on all 17 guides by changing one word; only the browser name is specific. Criterion 4: no stance. Use a Brave on Mac-only fact and keep under ~60 chars, e.g. \"One licence for your M-series Mac and 4 more devices\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "One licence for your M-series Mac and 4 more devices"
+    },
+    {
+     "round": 2,
+     "proposal": "One licence for your M-series Mac and 4 more devices",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "One licence for your M-series Mac and 4 more devices",
+   "iterationNote": "R1 caught a browser-swappable h2; R2 approved with a browser-only fact. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT11",
+   "location": "website/setup/brave-macos-apple-silicon.html:265",
+   "element": "closing CTA block paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 static declarativeNetRequest rules (20,000 EasyList ads & trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 queryTransform stripping 229 tracking parameters) plus 100 OTA delta rules and 10-minute background tab hibernation.",
+   "draft": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+     "verdict": "rejected",
+     "notes": "Facts check out against BRIEF (7 days, no card, £1.99/£4.99/£29.99, 14-day refund). But Browser Swap Test FAIL: the paragraph is identical on all 17 guides and never says how to get it onto Brave on Mac. Criterion 7: front-load the Brave on Mac install route (the Chrome Web Store), then the price. Suggest: \"Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+   "iterationNote": "R1 caught a paragraph identical on all guides; R2 approved with the browser's install route first, prices per BRIEF. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT12",
+   "location": "website/setup/brave-macos-apple-silicon.html:305",
+   "element": "Next Steps card 2 body",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Install in 1 click with no credit card needed.",
+   "draft": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: vague '1 click' claim replaced with Brave on Mac's real store (Chrome Web Store); no-card trial kept. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched."
+    }
+   ],
+   "final": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+   "iterationNote": "R1 approved: vague '1 click' claim replaced with Brave on Mac's real store (Chrome Web Store); no-card trial kept. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT13",
+   "location": "website/setup/brave-macos-apple-silicon.html:310",
+   "element": "Next Steps card 3 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Keep renewals flat with 1-click portal cancellation.",
+   "draft": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: identical on every guide, no Brave on Mac fact. Criterion 8: '/login' is a URL path, not words; write 'from your account' and link it to /login. Card title is 'See Flat Pricing', so keep the price first. Suggest: \"£1.99 for month one, then £4.99 a month for your Mac and 4 more devices. Cancel in 1 click from your account.\" Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "£1.99 for month one, then £4.99 a month for your Mac and 4 more devices. Cancel in 1 click from your account."
+    },
+    {
+     "round": 2,
+     "proposal": "£1.99 for month one, then £4.99 a month for your Mac and 4 more devices. Cancel in 1 click from your account.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "£1.99 for month one, then £4.99 a month for your Mac and 4 more devices. Cancel in 1 click from your account.",
+   "iterationNote": "R1 replaced the raw '/login' path and added a browser fact; R2 approved. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-macos-apple-silicon-AT14",
+   "location": "website/setup/brave-macos-apple-silicon.html:346",
+   "element": "mobile sticky bar subline + \"Install Now\" button",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "14-Day Money-Back Guarantee",
+   "draft": "Brave on Mac is a desktop browser. Copy the link for your computer.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Brave on Mac is a desktop browser. Copy the link for your computer.",
+     "verdict": "rejected",
+     "notes": "'Brave on Mac is a desktop browser' is a tautology to someone reading on a phone. Criterion 10 FAIL (fit): the subline is a 11px .truncate div beside the 44px button; at 390px about 40 characters fit, and \"Brave on Mac is a desktop browser. Copy the link for your computer.\" is 67 so it gets cut mid-sentence. Use a short Brave on Mac-specific subline, e.g. \"Open this page on your Mac\" (26 chars), and rename the button 'Copy install link' so the label says what happens (criterion 9). The href change is already logged as CRM-install-param. Protected ranking winner: body-copy change goes to the tribunal (CL-notes-winners); slug, title and h1 untouched.",
+     "revised": "Subline: \"Open this page on your Mac\". Button: \"Copy install link\"."
+    },
+    {
+     "round": 2,
+     "proposal": "Subline: \"Open this page on your Mac\". Button: \"Copy install link\".",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Subline: \"Open this page on your Mac\". Button: \"Copy install link\".",
+   "iterationNote": "R1 caught a false or cut-off subline; R2 approved (measured fit at 390px beside 'Copy install link'). New button is a proposal under CRM-install-param. Tribunal: protected winner body copy (CL-notes-winners); slug, title, h1 unchanged.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Activity Monitor screenshot on a named 8 GB M-series MacBook: Brave memory with 30 tabs before and 10 minutes after tab sleep. Publish only measured numbers.",
+  "Screenshot of Brave for Mac with Shields panel set to Standard and the Sweepr DeepBlock popup open on youtube.com.",
+  "Annotated screenshot of the real Chrome Web Store listing and its permission dialog on Brave on Mac (WebP, 1200px wide, alt text) placed inside step 1.",
+  "A 10-second screen recording (WebM/MP4, muted, poster frame) of a clean Brave on Mac profile: install, pin icon, open a cookie-banner site, banner rejected. Place after the steps."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "Version says v1.4.0 at website/setup/brave-macos-apple-silicon.html:164 and 9 more places while the page JSON-LD (line 36) says softwareVersion 1.4.1. | Body says \"SWEEPR Deepblock\" while nav (website/setup/brave-macos-apple-silicon.html:91) and sticky bar say \"Sweepr DeepBlock\". The page speaks as a faceless brand; no first-person maker voice. 0 em-dashes in main prose (countEmDashes).",
+   "fix": "One version string, v1.4.1, from the build (registry conflict: protected body copy). | Replace every \"SWEEPR Deepblock\" with \"Sweepr DeepBlock\". Write tips as the maker: \"I tested this on ...\" only where a test exists. Replace each em-dash with a full stop or comma."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "Direct Answer website/setup/brave-macos-apple-silicon.html:198 says \"Allow all trackers & ads\"; step 3 website/setup/brave-macos-apple-silicon.html:238 says \"Standard\". A user cannot follow both. | No sentence on this page explains the permissions the Chrome Web Store prompt will show. extension/manifest.json:16-32 requests host_permissions <all_urls>, tabs, scripting, identity and identity.email.",
+   "fix": "Use one instruction: \"Set Shields to Standard. On youtube.com, turn Shields off.\" | Add above the install step: \"Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\" Link to /privacy."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "Install steps <ol> at website/setup/brave-macos-apple-silicon.html:235 start at y=3028px of 6518px on mobile 390 (3.6 screens down) and y=1761px on desktop 1440 (measured with headless Chrome against localhost:3456). Glue card, header, Direct Answer, caveats, architecture card and table all come first.",
+   "fix": "Move the <ol> section directly under </header> and rename it \"Install on Brave on Mac in 4 steps\". Push the architecture card and table below the FAQ."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "FKGL 10.68 on main prose (computeFkglFromHtml, target <= 8). Jargon in body: \"declarativeNetRequest\", \"queryTransform\", \"Shadow-DOM\", \"OTA delta rules\", \"scriptlet\". CTA block paragraph website/setup/brave-macos-apple-silicon.html:265 is one 50-word sentence.",
+   "fix": "Keep one plain sentence per mechanism (\"It blocks ad requests before they load\"). Move rule counts and API names into a <details> \"Technical detail\" block. Re-run computeFkglFromHtml until <= 8."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "The 36,019-rule breakdown appears in the Direct Answer or architecture card and again in the CTA block (website/setup/brave-macos-apple-silicon.html:265). Three CTA zones close the page: CTA block, \"Related Browser Setups\" (website/setup/brave-macos-apple-silicon.html:274), \"Next Steps\" (website/setup/brave-macos-apple-silicon.html:295).",
+   "fix": "State the rule count once, in the technical <details>. Keep one closing block: the Next Steps grid, with the install card first."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "Lines 168-181: script sets #glueVerifiedText to \"Verified Working as of \" + today + \" / \" + visitor browser + version. Headless run printed \"Verified Working as of 4 Dec 2026 / Chrome v158\". Brave users see \"Chrome\" because Brave's UA has no Brave token.",
+   "fix": "Delete the script; render a static date that only changes when you re-test."
+  },
+  {
+   "law": "Error Prevention",
+   "status": "Needs Work",
+   "evidence": "Two conflicting Shields settings (website/setup/brave-macos-apple-silicon.html:198 vs website/setup/brave-macos-apple-silicon.html:238).",
+   "fix": "Single setting, as above."
+  },
+  {
+   "law": "Tesler's Law",
+   "status": "Needs Work",
+   "evidence": "Step 1 website/setup/brave-macos-apple-silicon.html:236 asks the user to check CPU architecture although the page itself says the extension has no binaries.",
+   "fix": "Make it optional or delete it."
+  },
+  {
+   "law": "Paradox of the Active User",
+   "status": "Fail",
+   "evidence": "Users scan for \"how do I install on Brave on Mac\". The numbered steps start 3.6 mobile screens down (y=3028px). The first screen is a status card plus a 3-line H1.",
+   "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "Mobile first screen CTAs (render/setup__brave-macos-apple-silicon.json mobile.aboveFoldCtas): ['🇬🇧 EN', 'Login', 'Install from Chrome Web Store →', 'Verify in Live Test Lab', 'Pro Plans (£1.99 Intro)', 'Install Now']. Hero row website/setup/brave-macos-apple-silicon.html:190 offers install, test lab and \"Pro Plans (£1.99 Intro)\" side by side.",
+   "fix": "One primary button (store install). Demote the test lab to a text link after the steps. Delete the pricing button from the hero."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/setup__brave-macos-apple-silicon.json mobile.tapUnder24=2, tapUnder44=2; samples ['Chrome Web Store 145x20', 'Browser RAM Calculator 188x20']. Inline store links inside steps are 20px tall.",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; } and make the in-step store link a full .btn (min-height:48px)."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "nav.js:398 already detects the browser (detectedPlatform) but this page never uses it. No official store badge, no screenshot of the Chrome Web Store listing.",
+   "fix": "If detectedPlatform does not match Brave on Mac, show a one-line note above step 1: \"You are on X. Use the X guide instead.\" Add the official Chrome Web Store badge as the step-1 button."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "One tool, four names on this page: \"8-point adblock test lab\" (website/setup/brave-macos-apple-silicon.html:166), \"Verify in Live Test Lab\", \"Live Anti-Detection Test Lab\", \"Run 8/8 Adblock Test Lab\".",
+   "fix": "Use one label everywhere: \"8-point test lab\"."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Needs Work",
+   "evidence": "Next Steps grid (website/setup/brave-macos-apple-silicon.html:298) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+   "fix": "Order: 1. Install on Brave on Mac, 2. Run the test lab, 3. See prices."
+  },
+  {
+   "law": "Occam's Razor",
+   "status": "Needs Work",
+   "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/brave-macos-apple-silicon.html:274), Next Steps, then an 18-link footer. Mobile doc height 6518px.",
+   "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Brave on Mac users."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Fail",
+   "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/brave-macos-apple-silicon.html:187 and the step list).",
+   "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Body lines run past 90 characters (9 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+   "evidence": "render/setup__brave-macos-apple-silicon.json desktop.maxLineCh=91, longLinesOver90ch=9",
+   "fix": "main p, main li { max-width: 72ch; } (the callout <div> and .glass-card sections have no max-width on their text)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "2 inline links under 24px tall, below WCAG 2.2 target size.",
+   "evidence": "render/setup__brave-macos-apple-silicon.json mobile.tapSamples=['Chrome Web Store 145x20', 'Browser RAM Calculator 188x20']",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "3 text elements under 12px (text-[10px]/text-[11px] badge pills) and 28 under 14px.",
+   "evidence": "render/setup__brave-macos-apple-silicon.json mobile.fontUnder12=3, fontUnder14=28",
+   "fix": "Replace text-[10px] and text-[11px] with text-xs (12px) on badges; set table cells to text-[15px] on < 640px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Page is 6518px tall on a 844px screen and the install steps sit at y=3028px.",
+   "evidence": "headless Chrome 390x844 measurement; render/setup__brave-macos-apple-silicon.json mobile.docHeightPx=6518",
+   "fix": "Move the steps under the header (see Front-Load fix). Collapse the table and architecture card into <details> on < 768px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Brave on Mac extensions cannot be installed from a phone, yet the hero button and the sticky \"Install Now\" are the same as on desktop. Mobile Chrome/Safari users hit a store page they cannot use.",
+   "evidence": "website/setup/brave-macos-apple-silicon.html:348 links /download?install=1; server.js /download handler only redirects desktop Chromium/Firefox UAs.",
+   "fix": "On < 768px swap the sticky button for \"Copy link for desktop\" (navigator.share with clipboard fallback). Keep the href for desktop."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Claims tabs with unsaved forms are protected from sleep; the code skips only active, pinned and audible tabs plus a never-snooze list.",
+   "evidence": "website/setup/brave-macos-apple-silicon.html:256; extension/background.js:2549-2557",
+   "fix": "Remove \"form-dirty\" or build the check before claiming it. A user could lose typed text."
+  },
+  {
+   "issue": "The page sells tracker blocking but loads GA4 (G-01MNBQSL9K) through a first-party /metrics proxy, and never says so.",
+   "evidence": "website/setup/brave-macos-apple-silicon.html:37-68 (gtag config with transport_url /metrics, lazy /metrics/js loader)",
+   "fix": "Add one line in the footer of setup pages: \"This site counts visits with Google Analytics, sent through my own server. No ad pixels.\" Link /privacy. (GA4 transport itself is registry CRM-ga4-firstparty; do not change it here.)"
+  },
+  {
+   "issue": "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable.",
+   "evidence": "extension/manifest.json:24-25 (identity, identity.email); extension/background.js:1354-1372 getProfileUserInfo",
+   "fix": "In the permission explainer add: \"It can read your browser account email only to restore your licence. It is not used for ads.\""
+  },
+  {
+   "issue": "\"See Flat Pricing\" and \"Keep renewals flat\" contradict the real price step from £1.99 to £4.99 a month.",
+   "evidence": "website/setup/brave-macos-apple-silicon.html:309, website/setup/brave-macos-apple-silicon.html:310",
+   "fix": "\"See what you pay after the trial\" / \"£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.\""
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Time to Value: a visitor scrolls 3.6 mobile screens past 5 blocks before the first install step.",
+   "evidence": "steps at y=3028px (mobile), y=1761px (desktop)",
+   "fix": "Steps first, explanation after."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "No \"what happens after you click Add\" block: the welcome tab, the toolbar pin, the trial start and the day-8 Pro lock are not shown in order.",
+   "evidence": "steps website/setup/brave-macos-apple-silicon.html:235 mention the trial in a parenthetical only",
+   "fix": "Add a 3-line \"After install\" list: \"A welcome tab opens. Pin the icon from the puzzle menu. Your 7-day Pro trial starts now; on day 8 Pro features lock unless you pick a plan.\""
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No troubleshooting or support exit: nothing for \"the store button does nothing\" or \"YouTube still shows ads\".",
+   "evidence": "no link to /support between the steps and the FAQ",
+   "fix": "Add after the steps: \"Stuck? Email support@sweeprdeepblock.com with your Brave on Mac version. A person replies, not a bot.\""
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Meta description and visible copy say v1.4.0 while schema says 1.4.1.",
+   "evidence": "website/setup/brave-macos-apple-silicon.html:15 vs :36",
+   "fix": "v1.4.1 everywhere (registry: SEO-setup__brave-macos-apple-silicon meta description)."
+  },
+  {
+   "issue": "TechArticle dateModified is 2026-11-23 but the visible card says verified 4 Dec 2026.",
+   "evidence": "website/setup/brave-macos-apple-silicon.html:36 JSON-LD dateModified vs website/setup/brave-macos-apple-silicon.html:163",
+   "fix": "Set dateModified to the date of the last real content change on this page; keep the two in sync from one build value. (Schema change: registry conflict.)"
+  },
+  {
+   "issue": "Setup article carries a SoftwareApplication with a 4-offer AggregateOffer that duplicates /pricing; it adds pricing noise to a how-to result.",
+   "evidence": "website/setup/brave-macos-apple-silicon.html:36 offers AggregateOffer lowPrice 1.99 highPrice 89.99",
+   "fix": "Keep SoftwareApplication @id reference only; let /pricing own offers. (Schema change: registry conflict.)"
+  }
+ ],
+ "deleteList": [
+  "Inline script at lines 168-181 that rewrites the verified date from the visitor's clock and user agent: it fabricates freshness.",
+  "Install step 1 brave://version check (website/setup/brave-macos-apple-silicon.html:236): not needed for a JS/JSON extension.",
+  "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/brave-macos-apple-silicon.html:192): pricing before install splits attention; pricing is 1 click away in the nav.",
+  "Closing CTA block section (website/setup/brave-macos-apple-silicon.html:265): repeats the rule breakdown and duplicates Next Steps.",
+  "\"Related Browser Setups & Guides\" grid (website/setup/brave-macos-apple-silicon.html:274): third link farm before an 18-link footer; keep at most 2 links inside the FAQ instead."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-notes-winners",
+   "proposedChange": "Body copy edits on this protected page: aiTells drafts (subhead, Direct Answer, tips bullet, architecture paragraph, step 1, FAQ 3), v1.4.0 to v1.4.1, and removal of the date-forging script.",
+   "why": "False freshness signal, wrong version, a feature claim the code does not support, and contradictory Shields advice.",
+   "tribunalId": "TR-109",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve now: delete the date-forging status script, the v1.4.1 swap, removal of the 'form-dirty tabs' claim, and correction of contradictory Shields advice, each as the smallest sentence-level edit. Reject now: aiTells rewrites of subhead, Direct Answer, architecture paragraph, step 1 and FAQ 3, plus CTA block, Next Steps, sticky bar and step reordering; revisit after the gate (~24 Dec) with a 14-day GSC CTR baseline. Keep slug, <title>, h1, canonical."
+  },
+  {
+   "registryId": "SEO-setup__brave-macos-apple-silicon",
+   "proposedChange": "Meta description \"Configure SWEEPR Deepblock v1.4.0\" to \"v1.4.1\"; title/h1 unchanged.",
+   "why": "Canonical version is 1.4.1 (CL-v141).",
+   "tribunalId": "TR-112",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Change only the token 'v1.4.0' to 'v1.4.1' in the meta description; do not recase 'SWEEPR Deepblock' or rewrite the rest. Title and h1 untouched."
+  },
+  {
+   "registryId": "CL-notes-SOT",
+   "proposedChange": "Align version string with canonical v1.4.1.",
+   "why": "Cross-page consistency.",
+   "tribunalId": "TR-108",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Token-only swap of 'v1.4.0' to 'v1.4.1' in body strings; no sentence rewrites; title, h1, slug, canonical unchanged. Verify: grep shows 0 'v1.4.0' and technical-seo-audit.mjs reports 0 stale schema."
+  },
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Change the static \"Last verified\" card body on this page to a Brave on Mac-specific line and move the card below the install steps.",
+   "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages.",
+   "tribunalId": "TR-107",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Replace the card text with a Brave-on-Mac line now (Brave version tested, macOS on Apple Silicon, extension v1.4.1, date of the real test). Do not move the card: keep its DOM position until the Prune-Before-Launch Gate (~24 Dec) has passed and a 14-day GSC CTR baseline exists (earliest ~7 Jan). Keep slug, <title>, h1 and canonical."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+   "why": "The sticky button sends phone visitors to a store they cannot install from.",
+   "tribunalId": "TR-110",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the mobile sticky link to /download?install=1 and the extension_install_started firing path (nav.js:520, download.html:684). Add 'Copy link for your computer' as a secondary action that fires a new event install_link_copied. Do not replace the link. Review after 28 days of mobile click data."
+  },
+  {
+   "registryId": "SEO-setup__brave-macos-apple-silicon",
+   "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+   "why": "Visible date and schema date disagree; offers duplicate /pricing.",
+   "tribunalId": "TR-111",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Set TechArticle dateModified to the real last-edit date now. Keep AggregateOffer and the registered schemaTypes until the gate passes and a site-wide schema decision is tested on a non-winner. Validate in the Rich Results Test."
+  },
+  {
+   "registryId": "CL-notes-winners",
+   "proposedChange": "Template copy drafts on this page (status card body, CTA block, Next Steps, sticky bar, step reordering) also touch protected body copy and layout.",
+   "why": "Protected ranking winner: every body change needs a tribunal ruling; title, h1 and slug untouched.",
+   "tribunalId": "TR-109",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve now: delete the date-forging status script, the v1.4.1 swap, removal of the 'form-dirty tabs' claim, and correction of contradictory Shields advice, each as the smallest sentence-level edit. Reject now: aiTells rewrites of subhead, Direct Answer, architecture paragraph, step 1 and FAQ 3, plus CTA block, Next Steps, sticky bar and step reordering; revisit after the gate (~24 Dec) with a 14-day GSC CTR baseline. Keep slug, <title>, h1, canonical."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+   "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use.",
+   "tribunalId": "TR-110",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the mobile sticky link to /download?install=1 and the extension_install_started firing path (nav.js:520, download.html:684). Add 'Copy link for your computer' as a secondary action that fires a new event install_link_copied. Do not replace the link. Review after 28 days of mobile click data."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Delete the date-forging status script",
+   "files": [
+    "website/setup/brave-macos-apple-silicon.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove lines 168-181; set static text \"Last tested on Brave for Mac, v1.4.1: <date>\" (tribunal: CL-notes-winners)."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove the false \"form-dirty tabs\" protection claim",
+   "files": [
+    "website/setup/brave-macos-apple-silicon.html"
+   ],
+   "pillar": "A",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "FAQ 3 draft in aiTells (tribunal: CL-notes-winners)."
+  },
+  {
+   "priority": "P0",
+   "title": "v1.4.0 to v1.4.1 on this page",
+   "files": [
+    "website/setup/brave-macos-apple-silicon.html"
+   ],
+   "pillar": "A",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Replace all 10 \"v1.4.0\" strings (tribunal: SEO-setup__brave-macos-apple-silicon, CL-v141)."
+  },
+  {
+   "priority": "P0",
+   "title": "Move the Brave on Mac install steps into the first screen",
+   "files": [
+    "website/setup/brave-macos-apple-silicon.html"
+   ],
+   "pillar": "D",
+   "principle": "Paradox of the Active User",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Cut the <section> containing <ol> (website/setup/brave-macos-apple-silicon.html:235) and paste it directly after </header>. Put the store button inside step 1."
+  },
+  {
+   "priority": "P1",
+   "title": "Add a permission explainer above the store button",
+   "files": [
+    "website/setup/brave-macos-apple-silicon.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Insert a <p class=\"text-sm\"> with: \"Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\""
+  },
+  {
+   "priority": "P1",
+   "title": "Replace template CTA and Next Steps copy with the drafts in aiTells",
+   "files": [
+    "website/setup/brave-macos-apple-silicon.html"
+   ],
+   "pillar": "A",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete the CTA block; reorder Next Steps to install, test lab, prices; replace \"1 click\" and \"flat\" claims."
+  },
+  {
+   "priority": "P2",
+   "title": "Cap line length and fix tap targets",
+   "files": [
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Fitts's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "main p, main li { max-width:72ch } and main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px }; badges text-xs."
+  },
+  {
+   "priority": "P1",
+   "title": "Mobile fallback for a desktop-only browser",
+   "files": [
+    "website/setup/brave-macos-apple-silicon.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "At < 768px show: \"Brave on Mac add-ons install on a computer. Copy this page link and open it there.\" with a navigator.share/clipboard button; hide the store button."
+  }
+ ]
+}

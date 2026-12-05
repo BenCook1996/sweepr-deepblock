@@ -1,0 +1,547 @@
+{
+ "slug": "login",
+ "url": "/login",
+ "file": "website/login.html",
+ "grade": "D",
+ "gradeRationale": "OTP sign-in works and is simple, but the portal promises 'update payment methods' (156) and meta 'update billing in 1 click' (12) with no billing UI; server-side switch-plan exists (server.js:6880) but has no button; cancel shows success even if the Stripe call fails because server.js:6851-6856 swallows the error and returns ok; failures of cancel and device removal are silent in the UI (664-669, 428-435); no renewal date, price or refund route is shown.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "A tidy OTP form in front of a thin portal that cannot update billing, switch plans or show a renewal date, and can report a cancel that never reached Stripe.",
+ "aiTells": [
+  {
+   "id": "login-AT1",
+   "location": "website/login.html:155",
+   "element": "h1",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Login",
+   "draft": "Your Sweepr DeepBlock account",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Your Sweepr DeepBlock account",
+     "verdict": "approved",
+     "notes": "R1 approved: says whose page this is rather than the verb-noun \"Login\"."
+    }
+   ],
+   "final": "Your Sweepr DeepBlock account",
+   "iterationNote": "R1 approved: says whose page this is rather than the verb-noun \"Login\".",
+   "status": "final"
+  },
+  {
+   "id": "login-AT2",
+   "location": "website/login.html:156",
+   "element": "#headerSubtitle",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Manage your subscription, update payment methods, and download the app.",
+   "draft": "See your key, your devices and your renewal date. Cancel in 1 click.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "See your key, your devices and your renewal date. Cancel in 1 click.",
+     "verdict": "rejected",
+     "notes": "C6: the portal shows status, key, modules and devices (login.html:195-225) but no renewal date; remove \"renewal date\" or add it to the portal first. Direction: \"See your key and your devices. Cancel renewal in 1 click.\"",
+     "revised": "See your key and your devices. Cancel renewal in 1 click."
+    },
+    {
+     "round": 2,
+     "proposal": "See your key and your devices. Cancel renewal in 1 click.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught a promised renewal date the portal does not show; R2 approved."
+    }
+   ],
+   "final": "See your key and your devices. Cancel renewal in 1 click.",
+   "iterationNote": "R1 caught a promised renewal date the portal does not show; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT3",
+   "location": "website/login.html:165",
+   "element": "#haveCodeBtn",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Already have a 6-digit code? Enter it here",
+   "draft": "I already have a code",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I already have a code",
+     "verdict": "approved",
+     "notes": "R1 approved: shorter, first-person action label."
+    }
+   ],
+   "final": "I already have a code",
+   "iterationNote": "R1 approved: shorter, first-person action label.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT4",
+   "location": "website/login.html:540 / server.js:6494",
+   "element": "no-account error",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "No account found for this email address. Please sign up first or check your email.",
+   "draft": "I could not find a paid plan for that email. Use the email from your receipt. On a free trial? You do not need an account yet.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I could not find a paid plan for that email. Use the email from your receipt. On a free trial? You do not need an account yet.",
+     "verdict": "approved",
+     "notes": "R1 approved: calm, gives the fix (receipt email) and answers the trial case; change both login.html:540 and server.js:6494."
+    }
+   ],
+   "final": "I could not find a paid plan for that email. Use the email from your receipt. On a free trial? You do not need an account yet.",
+   "iterationNote": "R1 approved: calm, gives the fix (receipt email) and answers the trial case; change both login.html:540 and server.js:6494.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT5",
+   "location": "website/login.html:588",
+   "element": "resend success",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "A fresh 6-digit login code has been sent! Please check your inbox and spam folder.",
+   "draft": "New code sent. Check your inbox and spam folder.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "New code sent. Check your inbox and spam folder.",
+     "verdict": "approved",
+     "notes": "R1 approved: cut the exclamation and \"fresh\"; kept the spam-folder tip."
+    }
+   ],
+   "final": "New code sent. Check your inbox and spam folder.",
+   "iterationNote": "R1 approved: cut the exclamation and \"fresh\"; kept the spam-folder tip.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT6",
+   "location": "website/login.html:630",
+   "element": "verify success",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Signed in! Your active subscription details are shown below.",
+   "draft": "You are signed in.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "You are signed in.",
+     "verdict": "approved",
+     "notes": "R1 approved: the portal appears directly below, so the pointer was filler."
+    }
+   ],
+   "final": "You are signed in.",
+   "iterationNote": "R1 approved: the portal appears directly below, so the pointer was filler.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT7",
+   "location": "website/login.html:201",
+   "element": "Active Modules line",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "Ad & Video Shield, Auto-Reject Cookie Cleanser, URL Tracker Stripper, Total Tab & RAM Tamer",
+   "draft": "Ads blocked · Cookie banners rejected · Link trackers stripped · Idle tabs sleep",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Ads blocked · Cookie banners rejected · Link trackers stripped · Idle tabs sleep",
+     "verdict": "approved",
+     "notes": "R1 approved: invented module names (\"Cookie Cleanser\", \"Shield\") replaced with what each does."
+    }
+   ],
+   "final": "Ads blocked · Cookie banners rejected · Link trackers stripped · Idle tabs sleep",
+   "iterationNote": "R1 approved: invented module names (\"Cookie Cleanser\", \"Shield\") replaced with what each does.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT8",
+   "location": "website/login.html:210",
+   "element": "devices help text",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Purchased on desktop and downloaded the app separately on another device? Generate a one-time QR code below to activate your account on your separate device.",
+   "draft": "Installed on another browser? Show a QR code and scan it there, or copy the pairing code.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Installed on another browser? Show a QR code and scan it there, or copy the pairing code.",
+     "verdict": "rejected",
+     "notes": "C6 mental model: a desktop browser cannot scan a QR code; the QR is for a separate device (login.html:216 \"Scan on your separate device\"). Say device. Direction: \"Installed on another device? Show a QR code and scan it there, or copy the pairing code.\"",
+     "revised": "Installed on another device? Show a QR code and scan it there, or copy the pairing code."
+    },
+    {
+     "round": 2,
+     "proposal": "Installed on another device? Show a QR code and scan it there, or copy the pairing code.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught \"browser\" where only a separate device can scan the QR; R2 approved."
+    }
+   ],
+   "final": "Installed on another device? Show a QR code and scan it there, or copy the pairing code.",
+   "iterationNote": "R1 caught \"browser\" where only a separate device can scan the QR; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT9",
+   "location": "website/login.html:213",
+   "element": "QR button",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "📱 Activate Separate Device via QR Code",
+   "draft": "Add another browser",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add another browser",
+     "verdict": "rejected",
+     "notes": "C6: licences are 5 devices and the badge reads \"0 / 5 Active\" (login.html:207); \"browser\" breaks that. C9: the button shows a QR code. Direction: \"Show QR code for another device\".",
+     "revised": "Show QR code for another device"
+    },
+    {
+     "round": 2,
+     "proposal": "Show QR code for another device",
+     "verdict": "approved",
+     "notes": "Approved. R1 fixed browser vs the 5-device licence and made the label say what happens; R2 approved."
+    }
+   ],
+   "final": "Show QR code for another device",
+   "iterationNote": "R1 fixed browser vs the 5-device licence and made the label say what happens; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT10",
+   "location": "website/login.html:232",
+   "element": "cancel button",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "1-Click Cancel Auto-Renewal",
+   "draft": "Turn off renewal",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Turn off renewal",
+     "verdict": "rejected",
+     "notes": "C9/Jakob's Law: people come here to \"cancel\"; the label must contain that word, and the canonical fact is \"1-click cancel\". Direction: \"Cancel renewal\". Update the paired states at login.html:362, 662-668.",
+     "revised": "Cancel renewal (paired states: 'Cancelling...' and 'Renewal cancelled' at login.html:362, 662-668)"
+    },
+    {
+     "round": 2,
+     "proposal": "Cancel renewal (paired states: 'Cancelling...' and 'Renewal cancelled' at login.html:362, 662-668)",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy; final is the clean text. R1 put the word \"cancel\" back (Jakob's Law, canonical 1-click cancel); R2 approved with paired states at login.html:362, 662-668."
+    }
+   ],
+   "final": "Cancel renewal",
+   "iterationNote": "R1 put the word \"cancel\" back (Jakob's Law, canonical 1-click cancel); R2 approved with paired states at login.html:362, 662-668.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT11",
+   "location": "website/login.html:360",
+   "element": "cancelled badge",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "AUTO-RENEW CANCELLED (ACTIVE UNTIL TERM END)",
+   "draft": "Renewal off. Pro stays on until [date].",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Renewal off. Pro stays on until [date].",
+     "verdict": "rejected",
+     "notes": "C6: the portal response has no renewal or end date today (only cancelAtPeriodEnd, login.html:359), so \"[date]\" cannot render. Give a dateless version: \"Renewal off. Pro stays on until your paid period ends.\" Add the date only once the API returns current_period_end.",
+     "revised": "Renewal off. Pro stays on until your paid period ends."
+    },
+    {
+     "round": 2,
+     "proposal": "Renewal off. Pro stays on until your paid period ends.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught a [date] the API cannot supply; R2 approved the dateless version."
+    }
+   ],
+   "final": "Renewal off. Pro stays on until your paid period ends.",
+   "iterationNote": "R1 caught a [date] the API cannot supply; R2 approved the dateless version.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT12",
+   "location": "website/login.html:238",
+   "element": "upsell footer",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Don't have SWEEPR Deepblock Pro yet?",
+   "draft": "New here? See plans",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "New here? See plans",
+     "verdict": "rejected",
+     "notes": "C10: \"See plans\" duplicates the button right under it (\"Get Pro Protection\", login.html:240). Keep the p as the question only: \"No paid plan yet?\" and make the button \"See plans\".",
+     "revised": "p: No paid plan yet? / button: See plans"
+    },
+    {
+     "round": 2,
+     "proposal": "p: No paid plan yet? / button: See plans",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught \"See plans\" duplicating the button; R2 approved splitting question and button."
+    }
+   ],
+   "final": "p: No paid plan yet? / button: See plans",
+   "iterationNote": "R1 caught \"See plans\" duplicating the button; R2 approved splitting question and button.",
+   "status": "final"
+  },
+  {
+   "id": "login-AT13",
+   "location": "website/login.html:517",
+   "element": "QR network error",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Network error",
+   "draft": "Could not reach my server. Check your connection and try again.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Could not reach my server. Check your connection and try again.",
+     "verdict": "approved",
+     "notes": "R1 approved: says what failed and how to recover; fits the 160px QR box at small size."
+    }
+   ],
+   "final": "Could not reach my server. Check your connection and try again.",
+   "iterationNote": "R1 approved: says what failed and how to recover; fits the 160px QR box at small size.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Show the next renewal date and amount pulled from the Stripe subscription (current_period_end) above the cancel button, plus a link to the Stripe receipt list.",
+  "Add a Stripe Billing Portal session link ('Update card') so the 'update payment methods' promise is real."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "Cancel/remove failures show nothing (664-669, 428-435); server sends message strings (server.js:6827-6837) that the client discards",
+   "fix": "Show data.message in #message with role=alert."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "Portal shows no renewal date or price",
+   "fix": "Under the plan name in the subscription card add: 'Renews on {current_period_end as 4 Jan 2027} at {price}. Cancel before then and you will not be charged again.' Use the subscription data the portal already loads."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "Badge prints raw plan ids 'ACTIVE PRO (SIX_MONTH)' (365)",
+   "fix": "Map ids to 'Annual', '6-month', 'Monthly', 'Complete Suite'."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Title/meta 'SWEEPR Deepblock' (6, 12); uppercase badges",
+   "fix": "Sentence case and 'Sweepr DeepBlock'."
+  },
+  {
+   "principle": "Prioritize Action-Oriented Labels",
+   "status": "Needs Work",
+   "evidence": "h1 'Login' while title says 'Customer Portal & License Key Manager'",
+   "fix": "AT1."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Visibility of System Status",
+   "status": "Fail",
+   "evidence": "Cancel reports success even if Stripe update failed (server.js:6851-6856 catch {})",
+   "fix": "Return ok:false when the Stripe call fails; show renewal date after success."
+  },
+  {
+   "law": "Error Prevention",
+   "status": "Needs Work",
+   "evidence": "Device 'Remove' acts on one tap with no confirm and no undo (412-436)",
+   "fix": "Inline confirm: 'Remove Chrome on Windows? It will stop blocking until re-added.'"
+  },
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "Subtitle promises 'update payment methods' (156) and meta 'update billing in 1 click' (12); no such control",
+   "fix": "Add Stripe Billing Portal link or remove the promise."
+  },
+  {
+   "law": "Jakob's Law",
+   "status": "Needs Work",
+   "evidence": "No plan switch or upgrade in portal although /api/portal/switch-plan exists (server.js:6880)",
+   "fix": "Add 'Switch to annual (£29.99/yr)' for monthly users."
+  },
+  {
+   "law": "Tesler's Law",
+   "status": "Needs Work",
+   "evidence": "QR pairing explained with 'app' and 'separate device' (210); 120 s expiry",
+   "fix": "Say 'browser'; extend expiry or auto-refresh."
+  },
+  {
+   "law": "Postel's Law",
+   "status": "Needs Work",
+   "evidence": "Email input lacks autocomplete=email; OTP lacks autocomplete=one-time-code (162, 178)",
+   "fix": "Add both attributes; accept pasted codes with spaces (already stripped) and auto-submit at 6 digits."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "'Already have a code' actually requests a new one (553-561 calls /api/portal-login)",
+   "fix": "Show the code field without sending; send only on explicit 'Resend'."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Card leaves 40% of screen empty and 'Already have a code' link is 16px tall",
+   "evidence": "screenshots/login.mobile.fold.jpg; render/login.json mobile.tapUnder24=1",
+   "fix": "min-h-[44px] on #haveCodeBtn; reduce pt-24."
+  },
+  {
+   "viewport": "tablet",
+   "issue": "Same nav collision as pricing at 768px",
+   "evidence": "nav.js:184 md:flex",
+   "fix": "lg:flex."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Cancel may silently fail at Stripe and still show 'Auto-Renewal Cancelled', leading to surprise renewal charges",
+   "evidence": "server.js:6851-6856",
+   "fix": "Fail loudly; email a cancel confirmation."
+  },
+  {
+   "issue": "License key stored in localStorage on sign-in",
+   "evidence": "login.html:341",
+   "fix": "Acceptable for activation hand-off but state it on /privacy."
+  },
+  {
+   "issue": "Error text reveals whether an email has a paid account",
+   "evidence": "server.js:6491-6498",
+   "fix": "Always reply 'If that email has a plan, a code is on its way.'"
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No renewal date, no receipt link, no card update: involuntary churn risk when cards expire",
+   "evidence": "login.html:194-235",
+   "fix": "Stripe Billing Portal link + renewal date."
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No refund request path from the portal although refunds are by email",
+   "evidence": "login.html:229-234",
+   "fix": "Add 'Ask for a refund (within 14 days)' mailto with the key prefilled."
+  },
+  {
+   "stage": "Expansion/Advocacy",
+   "issue": "No monthly-to-annual switch despite API",
+   "evidence": "server.js:6880",
+   "fix": "In the subscription card in website/login.html, for monthly plans add a secondary button 'Switch to yearly (£29.99 a year)' that calls the existing plan-change endpoint at server.js:6880; confirm in a dialog with the date the new price starts."
+  },
+  {
+   "stage": "Adoption",
+   "issue": "Trial users with no purchase hit 'sign up first' with no sign-up page",
+   "evidence": "server.js:6494",
+   "fix": "AT4."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "lang='en' not en-GB",
+   "evidence": "login.html:2",
+   "fix": "lang='en-GB'."
+  },
+  {
+   "issue": "og tags and JSON-LD on a noindex page",
+   "evidence": "login.html:20-37",
+   "fix": "Delete the og:* and twitter:* meta tags and the JSON-LD <script> at website/login.html:20-37; keep <meta name=\"robots\" content=\"noindex\">."
+  }
+ ],
+ "deleteList": [
+  "'Active Modules' line (201) and duplicate RAM Tamer line (202): the user already owns it.",
+  "Upsell footer 'Get Pro Protection' (237-243) once the user is signed in (hide when #portalResult visible).",
+  "OG/Twitter/JSON-LD blocks (20-37) on a noindex page."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-forms",
+   "proposedChange": "Add autocomplete attributes; change 'have a code' behaviour; generic no-account response",
+   "why": "Portal login OTP fields are protected.",
+   "tribunalId": "TR-83",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Ship autocomplete=\"email\" and autocomplete=\"one-time-code\" now, keeping field names email and code. 'Already have a code' must show the code field without calling requestOtpForSignedUpEmail (login.html:553-561), with a visible 'Send me a new code' link kept for bounced mail. The generic reply (server.js:6491-6498) must return the same status and text for known and unknown emails and add 'No account? Start a free trial' as a link. Verify by a manual OTP run for an existing and a non-existent email before deploy."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Make cancel fail loudly",
+   "files": [
+    "server.js",
+    "website/login.html"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "server.js:6851: on Stripe error return 502 {ok:false,message}; login.html:664: show message."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove or deliver the billing promise",
+   "files": [
+    "website/login.html"
+   ],
+   "pillar": "B",
+   "principle": "Information Scent",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Create Stripe billing portal session endpoint and 'Update card' button, or change subtitle to AT2."
+  },
+  {
+   "priority": "P1",
+   "title": "Show renewal date, price and plan name",
+   "files": [
+    "website/login.html",
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Return current_period_end and amount from verify-otp; render above cancel."
+  },
+  {
+   "priority": "P1",
+   "title": "Add plan switch UI",
+   "files": [
+    "website/login.html"
+   ],
+   "pillar": "E",
+   "principle": "Jakob's Law",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "Button calling /api/portal/switch-plan for monthly users."
+  },
+  {
+   "priority": "P2",
+   "title": "Autocomplete and auto-submit OTP",
+   "files": [
+    "website/login.html"
+   ],
+   "pillar": "D",
+   "principle": "Postel's Law",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "autocomplete attrs; submit on 6th digit."
+  }
+ ]
+}

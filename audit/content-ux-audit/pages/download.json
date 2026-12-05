@@ -1,0 +1,666 @@
+{
+ "slug": "download",
+ "url": "/download",
+ "file": "website/download.html",
+ "grade": "D",
+ "gradeRationale": "Browser detection and official store links work for desktop Chrome, Edge, Opera and Firefox. But iPhone visitors get a primary button that leads to /pricing (download.html:473, 754), macOS Safari users are handed a .command shell script under a 'Safari Web Extension' label (506, 623) while Safari is not live, the 'Minimal Permissions' list omits identity, identity.email and optional clipboardRead (extension/manifest.json), the Opera row claims 'Zero telemetry' while the extension posts funnel events with a device_id (extension/background.js:679), and ?install=1 shows an 'Opening Chrome Web Store...' banner although nothing opens.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Good desktop store routing, but the mobile, Safari and permission stories are misleading on the page whose only job is a trusted install.",
+ "aiTells": [
+  {
+   "id": "download-AT1",
+   "location": "website/download.html:179",
+   "element": "#downloadSubtitle",
+   "type": "Feature-not-outcome",
+   "swapTestFail": true,
+   "before": "Click Add to Browser below to start your free 7-day Pro trial with no credit card required. You get 36,019 rules, YouTube shielding, cookie auto-reject, and Tab RAM Tamer on 5 devices.",
+   "draft": "Install from your browser's official store. Every Pro tool works for 7 days with no card or email. On day 8 blocking pauses until you add a key.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Install from your browser's official store. Every Pro tool works for 7 days with no card or email. On day 8 blocking pauses until you add a key.",
+     "verdict": "rejected",
+     "notes": "C2: \"Install from your browser's official store\" fails the swap test; the draft drops the 36,019-rule count and 5 devices. C6: \"no ... email\" is not canonical and the extension asks for identity.email (manifest.json:25); cut \"or email\". Direction: \"Install from your browser's store and every Pro tool works for 7 days, no card. On day 8 blocking pauses until you add a key. One key covers 5 devices.\"",
+     "revised": "Install from your browser's store and every Pro tool works for 7 days, no card. On day 8 blocking pauses until you add a key. One key covers 5 devices."
+    },
+    {
+     "round": 2,
+     "proposal": "Install from your browser's store and every Pro tool works for 7 days, no card. On day 8 blocking pauses until you add a key. One key covers 5 devices.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught a swap-test fail and the unverified \"no email\"; R2 approved with 5 devices and the day-8 consequence."
+    }
+   ],
+   "final": "Install from your browser's store and every Pro tool works for 7 days, no card. On day 8 blocking pauses until you add a key. One key covers 5 devices.",
+   "iterationNote": "R1 caught a swap-test fail and the unverified \"no email\"; R2 approved with 5 devices and the day-8 consequence.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT2",
+   "location": "website/download.html:168",
+   "element": "glue card",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "I test every build myself before shipping. Run the 8-point adblock test lab after you install.",
+   "draft": "I test every build myself before it ships. After you install, run my 8-point test to check it is working.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I test every build myself before it ships. After you install, run my 8-point test to check it is working.",
+     "verdict": "approved",
+     "notes": "R1 approved: clear sole-trader voice, specific 8-point test; keep the /tools/test-lab link."
+    }
+   ],
+   "final": "I test every build myself before it ships. After you install, run my 8-point test to check it is working.",
+   "iterationNote": "R1 approved: clear sole-trader voice, specific 8-point test; keep the /tools/test-lab link.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT3",
+   "location": "website/download.html:221",
+   "element": "setup heading",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "How 1-Click Setup Works:",
+   "draft": "What happens next",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What happens next",
+     "verdict": "approved",
+     "notes": "R1 approved: removed the \"1-Click Setup\" claim; heading now describes the 3 steps below."
+    }
+   ],
+   "final": "What happens next",
+   "iterationNote": "R1 approved: removed the \"1-Click Setup\" claim; heading now describes the 3 steps below.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT4",
+   "location": "website/download.html:224",
+   "element": "step 3",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Browse ad-free for 7 days with no card. After 7 days, enter a key across up to 5 devices.",
+   "draft": "Day 1 to 7: everything works, no card. Day 8: blocking pauses until you add a key. One key covers 5 browsers.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Day 1 to 7: everything works, no card. Day 8: blocking pauses until you add a key. One key covers 5 browsers.",
+     "verdict": "rejected",
+     "notes": "C6: canonical is 5 devices, not \"5 browsers\". Keep the \"3.\" step prefix and bold lead-in used by steps 1-2 (download.html:222-223). Direction: \"<strong>3. Free for 7 days, no card.</strong> On day 8 blocking pauses until you add a key. One key covers 5 devices.\"",
+     "revised": "<strong>3. Free for 7 days, no card.</strong> On day 8 blocking pauses until you add a key. One key covers 5 devices."
+    },
+    {
+     "round": 2,
+     "proposal": "<strong>3. Free for 7 days, no card.</strong> On day 8 blocking pauses until you add a key. One key covers 5 devices.",
+     "verdict": "approved",
+     "notes": "Approved. R1 fixed \"5 browsers\" and restored the step prefix; R2 approved."
+    }
+   ],
+   "final": "<strong>3. Free for 7 days, no card.</strong> On day 8 blocking pauses until you add a key. One key covers 5 devices.",
+   "iterationNote": "R1 fixed \"5 browsers\" and restored the step prefix; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT5",
+   "location": "website/download.html:254",
+   "element": "matrix intro",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "I build and sign each release for official stores and desktop setups. One key covers 5 browsers on Windows, Mac, Linux, and Android.",
+   "draft": "Each release goes through the store's own review. One key covers 5 browsers.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Each release goes through the store's own review. One key covers 5 browsers.",
+     "verdict": "rejected",
+     "notes": "C6: \"Each release goes through the store's own review\" is not true of the macOS .command installer this matrix also lists (download.html:507); scope it to store builds. Also \"5 browsers\" should be 5 devices, and the draft drops the OS list readers scan for. Direction: \"Store builds pass each store's review. One key covers 5 devices on Windows, Mac, Linux and Android.\"",
+     "revised": "Store builds pass each store's review. One key covers 5 devices on Windows, Mac, Linux and Android."
+    },
+    {
+     "round": 2,
+     "proposal": "Store builds pass each store's review. One key covers 5 devices on Windows, Mac, Linux and Android.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the store-review claim covering the .command installer and the dropped OS list; R2 approved."
+    }
+   ],
+   "final": "Store builds pass each store's review. One key covers 5 devices on Windows, Mac, Linux and Android.",
+   "iterationNote": "R1 caught the store-review claim covering the .command installer and the dropped OS list; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT6",
+   "location": "website/download.html:291",
+   "element": "Opera row notes",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Zero telemetry, 18 miner rules, 10-minute idle tab sleep",
+   "draft": "Same rules and features as Chrome.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Same rules and features as Chrome.",
+     "verdict": "approved",
+     "notes": "R1 approved: removed the false \"Zero telemetry\" (extension posts install/trial events, background.js:679)."
+    }
+   ],
+   "final": "Same rules and features as Chrome.",
+   "iterationNote": "R1 approved: removed the false \"Zero telemetry\" (extension posts install/trial events, background.js:679).",
+   "status": "final"
+  },
+  {
+   "id": "download-AT7",
+   "location": "website/download.html:333",
+   "element": "'What Runs Locally' intro",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Sweepr DeepBlock runs rules inside your browser engine so ads and trackers stop before a network connection opens.",
+   "draft": "Your browser applies my 36,019 rules itself, so an ad request is cancelled before it is sent. Your page content is never sent to me.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Your browser applies my 36,019 rules itself, so an ad request is cancelled before it is sent. Your page content is never sent to me.",
+     "verdict": "approved",
+     "notes": "R1 approved: names the DNR mechanism and the 36,019 count; true that page content is never sent."
+    }
+   ],
+   "final": "Your browser applies my 36,019 rules itself, so an ad request is cancelled before it is sent. Your page content is never sent to me.",
+   "iterationNote": "R1 approved: names the DNR mechanism and the 36,019 count; true that page content is never sent.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT8",
+   "location": "website/download.html:346",
+   "element": "'Minimal Permissions' intro",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "I ask only for the permissions needed to block ads and sleep idle tabs. I never log or sell your visited links.",
+   "draft": "Here is every permission the extension asks for and why. If one surprises you, email me.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Here is every permission the extension asks for and why. If one surprises you, email me.",
+     "verdict": "rejected",
+     "notes": "C6: \"every permission\" is false; the list below (download.html:347-350) omits identity, identity.email and the optional clipboardRead (manifest.json:24-28). Either add those rows with reasons or say \"Here is what each permission does\". Keep \"email me\" but give the address.",
+     "revised": "Here is what each permission does. Questions about any of them? Email support@sweeprdeepblock.com. (Add rows for identity, identity.email and optional clipboardRead before claiming the list is complete.)"
+    },
+    {
+     "round": 2,
+     "proposal": "Here is what each permission does. Questions about any of them? Email support@sweeprdeepblock.com. (Add rows for identity, identity.email and optional clipboardRead before claiming the list is complete.)",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy; final is the clean text. R1 caught the false \"every permission\" (identity, identity.email, clipboardRead missing); R2 approved, conditional on adding those three rows to the list."
+    }
+   ],
+   "final": "Here is what each permission does. Questions about any of them? Email support@sweeprdeepblock.com.",
+   "iterationNote": "R1 caught the false \"every permission\" (identity, identity.email, clipboardRead missing); R2 approved, conditional on adding those three rows to the list.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT9",
+   "location": "website/download.html:366",
+   "element": "FAQ permissions answer",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Every ad blocker needs site access so rules can strip ads and close cookie pop-ups on pages you load. Nothing leaves your browser.",
+   "draft": "Site access lets the rules remove ads and click cookie banners on pages you open. The extension sends me anonymous install and trial events with a random device ID. It never sends the pages you visit.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Site access lets the rules remove ads and click cookie banners on pages you open. The extension sends me anonymous install and trial events with a random device ID. It never sends the pages you visit.",
+     "verdict": "approved",
+     "notes": "R1 approved: replaced the false \"Nothing leaves your browser\" with what is actually sent (events + random device ID, background.js:660-690)."
+    }
+   ],
+   "final": "Site access lets the rules remove ads and click cookie banners on pages you open. The extension sends me anonymous install and trial events with a random device ID. It never sends the pages you visit.",
+   "iterationNote": "R1 approved: replaced the false \"Nothing leaves your browser\" with what is actually sent (events + random device ID, background.js:660-690).",
+   "status": "final"
+  },
+  {
+   "id": "download-AT10",
+   "location": "website/download.html:612 (JS)",
+   "element": "iOS button label",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Safari Web Extension (iOS App Store Review)",
+   "draft": "Safari is waiting for Apple. Email me the desktop link",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Safari is waiting for Apple. Email me the desktop link",
+     "verdict": "rejected",
+     "notes": "C9/C6: the iOS button goes to /pricing (download.html:473 downloadHref), not an email; label promises a feature that does not exist. C10: two sentences in a button. Fix the label to what happens (\"See plans for iPhone\") or change the target; log the href change as a funnel conflict.",
+     "revised": "See plans for iPhone (label matches today's /pricing target; changing the target to a send-link flow is logged under CRM-install-param)"
+    },
+    {
+     "round": 2,
+     "proposal": "See plans for iPhone (label matches today's /pricing target; changing the target to a send-link flow is logged under CRM-install-param)",
+     "verdict": "rejected",
+     "notes": "C6/C11: \"See plans for iPhone\" implies there is something to use on iPhone, but Safari on iOS is still in Apple review; selling an iPhone user a plan they cannot install there misleads. The label must say both facts. Direction: \"Safari is in review: see plans\" or, better, point the button at /download?platform=ios options (log under CRM-install-param) and label it \"iPhone: see install options\" to match home-AT17.",
+     "revised": "iPhone: see install options (Safari is still in Apple review; retarget the button from /pricing to an iOS options panel listing desktop store links and the Safari review status; logged under CRM-install-param, matches home-AT17)"
+    },
+    {
+     "round": 3,
+     "proposal": "iPhone: see install options (Safari is still in Apple review; retarget the button from /pricing to an iOS options panel listing desktop store links and the Safari review status; logged under CRM-install-param, matches home-AT17)",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy. Label now matches the new target and home-AT17; requires retargeting the button from /pricing (CRM-install-param, to tribunal)."
+    }
+   ],
+   "final": "iPhone: see install options",
+   "iterationNote": "R1 caught a label promising an email feature that does not exist; R2 caught \"See plans for iPhone\" selling an install iOS cannot do yet; R3 approved \"iPhone: see install options\" with the CTA retargeted from /pricing to an iOS options panel (CTA target change: CRM-install-param, to tribunal).",
+   "status": "final"
+  },
+  {
+   "id": "download-AT11",
+   "location": "website/download.html:623 (JS)",
+   "element": "macOS Safari button label",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Safari Web Extension & macOS Setup (.command)",
+   "draft": "Safari is still in Apple review. Install for Chrome, Edge, Brave or Firefox",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Safari is still in Apple review. Install for Chrome, Edge, Brave or Firefox",
+     "verdict": "rejected",
+     "notes": "C9: this button downloads SWEEPR-Deepblock-Installer.command (download.html:506), so \"Install for Chrome, Edge, Brave or Firefox\" mislabels the action; also far too long for a button. Direction: label \"Download the Mac installer (.command)\" with the Safari-review note moved to the subtitle.",
+     "revised": "Download the Mac installer (.command) (move 'Safari is still in Apple review' into #downloadSubtitle)"
+    },
+    {
+     "round": 2,
+     "proposal": "Download the Mac installer (.command) (move 'Safari is still in Apple review' into #downloadSubtitle)",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy; final is the clean text. R1 caught a label that hid a .command download; R2 approved, with the Safari-review note moved to #downloadSubtitle."
+    }
+   ],
+   "final": "Download the Mac installer (.command)",
+   "iterationNote": "R1 caught a label that hid a .command download; R2 approved, with the Safari-review note moved to #downloadSubtitle.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT12",
+   "location": "website/download.html:700 (JS)",
+   "element": "install-started banner title",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "✓ Opening Official Chrome Web Store for Google Chrome...",
+   "draft": "Opens the Chrome Web Store in this tab",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Opens the Chrome Web Store in this tab",
+     "verdict": "rejected",
+     "notes": "C11: this is a status banner shown after the click, so use \"Opening\", not \"Opens\". C6: \"in this tab\" must be verified per store; and the title is templated for Edge, Opera and Firefox too (download.html:700-720), so give all variants. Direction: \"Opening the Chrome Web Store...\" (and \"Opening Edge Add-ons...\", etc.).",
+     "revised": "Opening the Chrome Web Store... / Opening Edge Add-ons... / Opening Opera Add-ons... / Opening Firefox Add-ons..."
+    },
+    {
+     "round": 2,
+     "proposal": "Opening the Chrome Web Store... / Opening Edge Add-ons... / Opening Opera Add-ons... / Opening Firefox Add-ons...",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught \"Opens\" on a status banner and missing per-store variants; R2 approved all four."
+    }
+   ],
+   "final": "Opening the Chrome Web Store... / Opening Edge Add-ons... / Opening Opera Add-ons... / Opening Firefox Add-ons...",
+   "iterationNote": "R1 caught \"Opens\" on a status banner and missing per-store variants; R2 approved all four.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT13",
+   "location": "website/download.html:703 (JS)",
+   "element": "install banner body",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Click Add to Chrome on the official Chrome Web Store page to install and activate SWEEPR Deepblock in 1 click.",
+   "draft": "On the store page, click Add to Chrome, then pin the Sweepr DeepBlock shield.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "On the store page, click Add to Chrome, then pin the Sweepr DeepBlock shield.",
+     "verdict": "approved",
+     "notes": "R1 approved: cut \"install and activate in 1 click\" hype; adds the pin step. Mirror for Edge (\"Get\") and the other store variants."
+    }
+   ],
+   "final": "On the store page, click Add to Chrome, then pin the Sweepr DeepBlock shield.",
+   "iterationNote": "R1 approved: cut \"install and activate in 1 click\" hype; adds the pin step. Mirror for Edge (\"Get\") and the other store variants.",
+   "status": "final"
+  },
+  {
+   "id": "download-AT14",
+   "location": "website/download.html:252",
+   "element": "matrix h2",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Official Browser Stores & OS Matrix (v1.4.1)",
+   "draft": "Where to get it",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Where to get it",
+     "verdict": "rejected",
+     "notes": "C8/C10: \"it\" has no referent in an h2 and loses the browser names that scanners and search look for. Direction: \"Store links for Chrome, Edge, Brave, Opera and Firefox\".",
+     "revised": "Store links for Chrome, Edge, Brave, Opera and Firefox"
+    },
+    {
+     "round": 2,
+     "proposal": "Store links for Chrome, Edge, Brave, Opera and Firefox",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught a vague \"it\" h2 with no browser names; R2 approved."
+    }
+   ],
+   "final": "Store links for Chrome, Edge, Brave, Opera and Firefox",
+   "iterationNote": "R1 caught a vague \"it\" h2 with no browser names; R2 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Replace the 'Minimal Permissions' bullets with a table generated from extension/manifest.json: each permission (declarativeNetRequest, declarativeNetRequestWithHostAccess, storage, alarms, tabs, contextMenus, scripting, identity, identity.email, <all_urls>, optional clipboardRead) with the exact browser prompt text and the feature that uses it.",
+  "Show the exact /api/telemetry payload fields (event_name, os, browser, device_id, app_version) from extension/background.js:679-690 so 'what leaves the browser' is checkable.",
+  "Add a 20-second screen recording of a Chrome install from this page to the first blocked ad, with the elapsed time shown (Time to Value proof).",
+  "Publish SHA-256 hashes next to the .exe, .apk and .zip links (notes.md records the .exe hash) so direct installers can be verified."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "Permissions list at 348-353 omits identity, identity.email and optional clipboardRead declared in extension/manifest.json",
+   "fix": "List every permission with its reason; explain identity.email in plain words or remove it from the manifest."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "Glue card sits above the h1 (163-169); mobile fold shows the CTA only at the bottom edge (screenshots/download.mobile.fold.jpg)",
+   "fix": "Move glue card under the install card."
+  },
+  {
+   "principle": "Prioritize Action-Oriented Labels",
+   "status": "Needs Work",
+   "evidence": "iOS label 'Safari Web Extension (iOS App Store Review)' is a status, not an action, and links to /pricing",
+   "fix": "AT10."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "'Minimum Engine', 'Chromium 116+', 'Gecko 128.0+', 'WebKit MV3', 'OTA rules'",
+   "fix": "Put engine versions behind a 'Technical details' <details>; table shows browser + store link + 'works' only."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "JS banners say 'SWEEPR Deepblock' (703, 712, 721, 730, 738) while the page says 'Sweepr DeepBlock'",
+   "fix": "Use 'Sweepr DeepBlock'."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "Two Pro CTAs (216, 228), two portal links (215, 229), 11 Quick Links (233-245) on an install page",
+   "fix": "Keep one Install CTA, one 'Already paid? Open portal' link."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Flow",
+   "status": "Fail",
+   "evidence": "iOS: button href '/pricing' (473, 754); no way to send the link to a desktop",
+   "fix": "Replace with 'Email me the desktop link' (consented, single email) or 'Copy link' with toast."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Fail",
+   "evidence": "?install=1 runs handleAutoBrowserInstall() on load (786-788), showing '✓ Opening Official Chrome Web Store...' although nothing navigates",
+   "fix": "Show the banner only after a click; title 'Store opened in this tab'."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Fail",
+   "evidence": "macOS Safari users get a .command script download (506) labelled as a Safari extension (623)",
+   "fix": "For Safari UA, show store links for Chrome/Edge/Brave/Firefox and an 'Email me when Safari is live' option. Never auto-offer .command."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "5 direct installer chips (196-200) right under the primary button",
+   "fix": "Collapse into <details><summary>Other ways to install</summary>."
+  },
+  {
+   "law": "Miller's Law",
+   "status": "Needs Work",
+   "evidence": "11 'Quick Links' (234-244)",
+   "fix": "Cut to 3: Test lab, Pricing, Privacy."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "'Android setup guide' links to /setup/kiwi-browser-android while the answer says use Firefox (370)",
+   "fix": "Link /setup/mozilla-firefox-desktop-android."
+  },
+  {
+   "law": "Selective Attention",
+   "status": "Needs Work",
+   "evidence": "pulse-glow animation on the primary button (184)",
+   "fix": "Remove pulse-glow; the button is already the only green block."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/download.json desktop.tapUnder24=17 ('Browser matrix 88x15')",
+   "fix": "min-h-[44px] on inline links or remove them."
+  },
+  {
+   "law": "Zeigarnik Effect",
+   "status": "Needs Work",
+   "evidence": "Install banner pushes 'Upgrade to Pro' (216) before the trial even starts",
+   "fix": "Replace with 'Next: pin the shield icon'."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Sticky 'Install Now' bar duplicates the main button and on iOS points to /download?platform=ios (the same page)",
+   "evidence": "download.html:413 + nav.js:410",
+   "fix": "Hide the sticky bar on /download."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Primary button at the very bottom of the first screen under a 4-line subtitle",
+   "evidence": "screenshots/download.mobile.fold.jpg",
+   "fix": "Hide glue card below sm and shorten #downloadSubtitle to AT1."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Matrix table scrolls sideways with 4 columns at 390px",
+   "evidence": "download.html:258-300 overflow-x-auto",
+   "fix": "Stack rows as cards below sm (grid-cols-1, hide 'Minimum Engine')."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "'Zero telemetry' claim for Opera is false: the extension posts funnel events with a device_id to /api/telemetry",
+   "evidence": "download.html:291 vs extension/background.js:660-690",
+   "fix": "AT6; describe telemetry honestly (AT9)."
+  },
+  {
+   "issue": "'Nothing leaves your browser' is false for license checks and telemetry",
+   "evidence": "download.html:366",
+   "fix": "AT9."
+  },
+  {
+   "issue": "identity.email permission (reads the signed-in browser account email) is not disclosed",
+   "evidence": "extension/manifest.json permissions",
+   "fix": "Disclose or remove; it is the permission most likely to scare a privacy buyer."
+  },
+  {
+   "issue": "Sideloaded .apk and .command offered beside store links with no signature info",
+   "evidence": "download.html:197, 199",
+   "fix": "Publish hashes; label 'For advanced users'."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Onboarding",
+   "issue": "Time to Value on Chrome desktop is 3 clicks (button, store Add, confirm), good; but no post-install hand-off is described on this page",
+   "evidence": "download.html:221-225",
+   "fix": "Step 2 should say 'A welcome tab opens. Pin the shield.' to match extension/welcome.html."
+  },
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Upsell to annual (216, 228) before install",
+   "evidence": "download.html:216, 228",
+   "fix": "Remove from install page."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "Phone visitors have no carry-over path",
+   "evidence": "download.html:467-477",
+   "fix": "Email/copy-link fallback."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "'[Just Updated]' in title and og:title",
+   "evidence": "download.html:7, 24",
+   "fix": "Remove (registry SEO-download)."
+  },
+  {
+   "issue": "extension_install_started fires twice per click (nav.js:520 global listener + download.html:684) and once on page load for ?install=1",
+   "evidence": "download.html:682-689, 786-788",
+   "fix": "Fire only from nav.js on click; delete the on-load call."
+  },
+  {
+   "issue": "Edge store URL differs from the Microsoft Store URL in home JSON-LD sameAs",
+   "evidence": "download.html:423 vs index.html:42",
+   "fix": "Add the Edge Add-ons URL to sameAs/installUrl."
+  },
+  {
+   "issue": "JSON-LD operatingSystem lists 'Linux' but Linux falls back to a manual ZIP",
+   "evidence": "download.html:33, 516",
+   "fix": "Keep only if the ZIP path is documented."
+  }
+ ],
+ "deleteList": [
+  "pulse-glow class on #addToBrowserBtn (download.html:184): decorative animation.",
+  "'Upgrade to Pro' and 'Get a Pro License' links (216, 228): upsell on an install page.",
+  "Quick Links block (231-246): 11 links that pull people away from installing.",
+  "'Inside Sweepr DeepBlock v1.4.1' capture band (305-327): same images as home and pricing.",
+  "Opera row 'Zero telemetry' note (291): false.",
+  "Glue card above the install card (163-169): pushes the button down."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-download",
+   "proposedChange": "Remove '[Just Updated]' from title/og:title",
+   "why": "Title is protected.",
+   "tribunalId": "TR-14",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove '[Just Updated]' from <title>, og:title and twitter:title; keep 'Download Sweepr DeepBlock Extension v1.4.1', the slug /download and the canonical. If GSC shows impressions for /download today, record a 14-day CTR baseline first (ending by ~18 Dec), then ship. If not, ship now. Either way, ship before the ~24 Dec gate. The thorium CTR test in OPERATOR_CHECKLIST Gate 1 is separate and not affected."
+  },
+  {
+   "registryId": "CRM-event-extension_install_started",
+   "proposedChange": "Stop firing on ?install=1 page load and on the page-level onclick; keep the nav.js click event",
+   "why": "Changes event counts used for install funnel.",
+   "tribunalId": "TR-12",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove the load-time handleAutoBrowserInstall() event (download.html:788) and the event fired by the button onclick (184); keep the single nav.js click event (nav.js:503-520) and the event name extension_install_started. Add os to the nav.js payload so the field is not lost. Annotate GA4 and the CRM on ship day as a definition change. Ship before ~24 Dec so gate-launched pages start on the clean count. Verify in DebugView: one event per real click, zero on page load."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "Keep ?install=1 but stop it triggering the banner automatically",
+   "why": "Install param behaviour changes.",
+   "tribunalId": "TR-13",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "On a ?install=1 or store=chrome load, only focus #addToBrowserBtn. Show #installStartedBanner only after a real click. Keep the param names install and store and all ~470 inbound ?install=1 links working. Ship together with TR-12. Verify: loading /download?install=1 shows no banner and fires no event."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Replace iPhone /pricing dead end",
+   "files": [
+    "website/download.html",
+    "website/nav.js"
+   ],
+   "pillar": "E",
+   "principle": "Flow",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Set iOS downloadHref to '#send-link' that reveals an email field (unticked consent box) or a copy-link button."
+  },
+  {
+   "priority": "P0",
+   "title": "Stop offering .command for Safari",
+   "files": [
+    "website/download.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "In detectCurrentBrowser Safari branch (500-510) set downloadHref to Chrome store links list and label per AT11."
+  },
+  {
+   "priority": "P0",
+   "title": "Make the permissions and telemetry claims true",
+   "files": [
+    "website/download.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Full permission table from manifest.json; AT6 and AT9."
+  },
+  {
+   "priority": "P1",
+   "title": "Fix fake 'Opening store' status",
+   "files": [
+    "website/download.html"
+   ],
+   "pillar": "D",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete handleAutoBrowserInstall() call at 788; keep focus() only."
+  },
+  {
+   "priority": "P1",
+   "title": "De-duplicate install event",
+   "files": [
+    "website/download.html",
+    "website/nav.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Remove onclick=handleAutoBrowserInstall tracking call at 683-689 (keep banner logic)."
+  },
+  {
+   "priority": "P2",
+   "title": "Collapse direct installers and quick links",
+   "files": [
+    "website/download.html"
+   ],
+   "pillar": "C",
+   "principle": "Choice Overload",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "<details> for installers; 3 quick links."
+  },
+  {
+   "priority": "P2",
+   "title": "Fix Android guide link",
+   "files": [
+    "website/download.html"
+   ],
+   "pillar": "B",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Point to /setup/mozilla-firefox-desktop-android."
+  }
+ ]
+}

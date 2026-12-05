@@ -1,0 +1,426 @@
+{
+ "slug": "welcome",
+ "url": "/welcome",
+ "file": "website/welcome.html",
+ "grade": "D",
+ "gradeRationale": "Nothing links here: the extension opens its own welcome.html (extension/background.js:2207) and no file links to /welcome, so this onboarding page is orphaned. It also states '7-Day Free Pro Trial Active' as static text it cannot verify, overflows by 20px at 390px with a clipped CTA row, pushes 'See Pricing' on day 0, and tells users the survey 'goes straight to me' when it only fires a GA4 event.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "D",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Short and plain (FKGL 4.48), but it is a dead lifecycle touchpoint with a broken mobile layout and a survey that misdescribes where the answer goes.",
+ "aiTells": [
+  {
+   "id": "welcome-AT1",
+   "location": "website/welcome.html:146",
+   "element": "trial badge",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "7-Day Free Pro Trial Active",
+   "draft": "7-day Pro trial: no card needed",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "7-day Pro trial: no card needed",
+     "verdict": "approved",
+     "notes": "Pass: short, true (no card), sits next to the h1 'Welcome to Sweepr DeepBlock' which carries the state."
+    }
+   ],
+   "final": "7-day Pro trial: no card needed",
+   "iterationNote": "R1 approved: badge trimmed and 'Free ... Active' doubling cut.",
+   "status": "final"
+  },
+  {
+   "id": "welcome-AT2",
+   "location": "website/welcome.html:148",
+   "element": "hero subhead",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Your 7-day free trial is now active with no card needed. Follow three fast steps below to finish setup.",
+   "draft": "Sweepr DeepBlock is installed. Do these three things to finish setting it up.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock is installed. Do these three things to finish setting it up.",
+     "verdict": "rejected",
+     "notes": "C2 Swap Test fail: 'AdGuard is installed. Do these three things...' works unchanged. Add the DeepBlock fact that blocking is already on: 'Ad blocking is already on, with 36,019 rules. These three steps finish setup.' Warm, not salesy.",
+     "revised": "Ad blocking is already on, with 36,019 rules. These three steps finish setup."
+    },
+    {
+     "round": 2,
+     "proposal": "Ad blocking is already on, with 36,019 rules. These three steps finish setup.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Ad blocking is already on, with 36,019 rules. These three steps finish setup.",
+   "iterationNote": "R1 caught a Swap Test fail; R2 approved with the 36,019-rule fact.",
+   "status": "final"
+  },
+  {
+   "id": "welcome-AT3",
+   "location": "website/welcome.html:152",
+   "element": "step 1 body",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Click the puzzle icon in your browser bar and pin Sweepr DeepBlock so controls stay visible.",
+   "draft": "Click the puzzle-piece icon next to the address bar, then the pin next to Sweepr DeepBlock. Now you can pause it on any site in one click.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Click the puzzle-piece icon next to the address bar, then the pin next to Sweepr DeepBlock. Now you can pause it on any site in one click.",
+     "verdict": "rejected",
+     "notes": "C6: 'pause it on any site in one click' is false: pinning opens the popup, then you click the site switch (popup.html:899), so two clicks. Write: 'Click the puzzle-piece icon next to the address bar, then the pin next to Sweepr DeepBlock. Now its pause switch is always one click away.' Or point to Alt+Shift+S (Control+Shift+S on a Mac).",
+     "revised": "Click the puzzle-piece icon next to the address bar, then the pin next to Sweepr DeepBlock. Now its pause switch is always one click away. Or press Alt+Shift+S (Control+Shift+S on a Mac) to pause the site you are on."
+    },
+    {
+     "round": 2,
+     "proposal": "Click the puzzle-piece icon next to the address bar, then the pin next to Sweepr DeepBlock. Now its pause switch is always one click away. Or press Alt+Shift+S (Control+Shift+S on a Mac) to pause the site you are on.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Click the puzzle-piece icon next to the address bar, then the pin next to Sweepr DeepBlock. Now its pause switch is always one click away. Or press Alt+Shift+S (Control+Shift+S on a Mac) to pause the site you are on.",
+   "iterationNote": "R1 caught a false 'one click to pause'; R2 approved with the shortcut and Mac key.",
+   "status": "final"
+  },
+  {
+   "id": "welcome-AT4",
+   "location": "website/welcome.html:156",
+   "element": "step 2 body",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Open the 8-point adblock test lab to confirm ads and trackers stop right away.",
+   "draft": "Open the test page and watch all 8 checks turn green. It takes about 10 seconds.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Open the test page and watch all 8 checks turn green. It takes about 10 seconds.",
+     "verdict": "rejected",
+     "notes": "C6 invented facts: 'all 8 checks turn green' and 'about 10 seconds' are not supported. The Test Lab gives a 0 to 100 score (tools/test-lab.html:13), and no timing is published. Write: 'Open the Test Lab to check that video ads, trackers and cookie banners are stopped. You get a score out of 100.'",
+     "revised": "Open the Test Lab to check that video ads, trackers and cookie banners are stopped. You get a score out of 100."
+    },
+    {
+     "round": 2,
+     "proposal": "Open the Test Lab to check that video ads, trackers and cookie banners are stopped. You get a score out of 100.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Open the Test Lab to check that video ads, trackers and cookie banners are stopped. You get a score out of 100.",
+   "iterationNote": "R1 removed invented '8 checks' and '10 seconds'; R2 approved the real 0-100 score.",
+   "status": "final"
+  },
+  {
+   "id": "welcome-AT5",
+   "location": "website/welcome.html:160",
+   "element": "step 3 body",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Idle background tabs sleep after 10 minutes so your browser stays fast on every site.",
+   "draft": "Tabs you have not used for 10 minutes go to sleep to free memory. Pinned tabs, tabs playing sound and tabs with half-filled forms stay awake.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Tabs you have not used for 10 minutes go to sleep to free memory. Pinned tabs, tabs playing sound and tabs with half-filled forms stay awake.",
+     "verdict": "rejected",
+     "notes": "C6 false: Tab & RAM Tamer does not detect forms. background.js:2549 skips only active, pinned and audible tabs, plus sites on your Keep Site Awake list (neverSnoozeSites, background.js:2556). chrome.tabs.discard can lose unsent text. Write: 'Tabs you have not used for 10 minutes go to sleep to free memory. Pinned tabs, tabs playing sound and sites you mark Keep Site Awake stay on.' The same false 'forms' claim is in support.html:316; flag it there.",
+     "revised": "Tabs you have not used for 10 minutes go to sleep to free memory. Pinned tabs, tabs playing sound and sites you mark Keep Site Awake stay on."
+    },
+    {
+     "round": 2,
+     "proposal": "Tabs you have not used for 10 minutes go to sleep to free memory. Pinned tabs, tabs playing sound and sites you mark Keep Site Awake stay on.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Tabs you have not used for 10 minutes go to sleep to free memory. Pinned tabs, tabs playing sound and sites you mark Keep Site Awake stay on.",
+   "iterationNote": "R1 caught the false 'forms stay awake'; R2 approved the real exemptions.",
+   "status": "final"
+  },
+  {
+   "id": "welcome-AT6",
+   "location": "website/welcome.html:164",
+   "element": "Pro key box",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Have a Pro key already? Sign in at the portal or compare plans below.",
+   "draft": "Already paid? Click the Sweepr DeepBlock icon, open Have a Pro License Key?, and press Paste & Unlock.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Already paid? Click the Sweepr DeepBlock icon, open Have a Pro License Key?, and press Paste & Unlock.",
+     "verdict": "rejected",
+     "notes": "C6: Paste & Unlock needs the key on your clipboard. Add the first step: 'Already paid? Copy your key from your receipt email, click the Sweepr DeepBlock icon, open Have a Pro License Key? and press Paste & Unlock.'",
+     "revised": "Already paid? Copy your key from your receipt email, click the Sweepr DeepBlock icon, open Have a Pro License Key? and press Paste & Unlock."
+    },
+    {
+     "round": 2,
+     "proposal": "Already paid? Copy your key from your receipt email, click the Sweepr DeepBlock icon, open Have a Pro License Key? and press Paste & Unlock.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Already paid? Copy your key from your receipt email, click the Sweepr DeepBlock icon, open Have a Pro License Key? and press Paste & Unlock.",
+   "iterationNote": "R1 added the copy-key step; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "welcome-AT7",
+   "location": "website/welcome.html:168",
+   "element": "Preferred Source button",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Add Sweepr DeepBlock as Google Preferred Source",
+   "draft": "(delete)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(delete)",
+     "verdict": "approved",
+     "notes": "Pass: delete. An SEO ask on an onboarding page pulls focus from setup (Selective Attention). Not in the registry."
+    }
+   ],
+   "final": "(delete)",
+   "iterationNote": "R1 approved deletion of an off-task button.",
+   "status": "final"
+  },
+  {
+   "id": "welcome-AT8",
+   "location": "website/welcome.html:173",
+   "element": "survey intro",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Your one-click reply goes straight to me (Benjamin Cook) so I can fix setup friction.",
+   "draft": "Your answer is counted anonymously in my site stats. I use the totals to decide what to fix first.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Your answer is counted anonymously in my site stats. I use the totals to decide what to fix first.",
+     "verdict": "rejected",
+     "notes": "C6 false: 'counted anonymously' is untrue. The answer goes through sweeprTrackEvent (nav.js:19-48) to gtag and /api/analytics/event with a client ID, page URL and title; the server forwards your IP to Google as _uip (server.js:8389). Write: 'Your answer goes to my Google Analytics. I read the totals to decide what to fix first.'",
+     "revised": "Your answer goes to my Google Analytics. I read the totals to decide what to fix first."
+    },
+    {
+     "round": 2,
+     "proposal": "Your answer goes to my Google Analytics. I read the totals to decide what to fix first.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Your answer goes to my Google Analytics. I read the totals to decide what to fix first.",
+   "iterationNote": "R1 caught a false 'anonymous' claim; R2 approved naming Google Analytics.",
+   "status": "final"
+  },
+  {
+   "id": "welcome-AT9",
+   "location": "website/welcome.html:182",
+   "element": "survey ack",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Thank you. Your answer was saved.",
+   "draft": "Thanks. That helps me fix the right thing first.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Thanks. That helps me fix the right thing first.",
+     "verdict": "approved",
+     "notes": "Pass: warm, short, says why it matters."
+    }
+   ],
+   "final": "Thanks. That helps me fix the right thing first.",
+   "iterationNote": "R1 approved: 'Your answer was saved' became a reason the answer helps.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Replace step 2 text with a 3-frame screenshot strip of the test lab going from red to 8/8 green (real capture from /tools/test-lab).",
+  "Show an animated GIF (under 400 KB) of pinning the icon in Chrome, with a Firefox variant selected by UA."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "Step 3 (welcome.html:160) describes a mechanism; no step shows the user an ad being blocked on a site they use",
+   "fix": "Add step 0: 'Open YouTube or a news site you use. Ads and cookie banners should be gone.'"
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Needs Work",
+   "evidence": "Trial end date and what happens on day 8 are not stated; 'Sign in at the portal' has no portal link (welcome.html:164)",
+   "fix": "Add: 'Your trial ends on day 8. Ad and cookie blocking pause until you choose a plan. I will not charge you; there is no card on file.' Link /login."
+  },
+  {
+   "principle": "Write Conversationally",
+   "status": "Needs Work",
+   "evidence": "Survey says the reply 'goes straight to me' (welcome.html:173) while welcome.html:193 only calls sweeprTrackEvent",
+   "fix": "Use AT8 or post the answer to /api/support with category 'onboarding'."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Flow",
+   "status": "Fail",
+   "evidence": "No inbound link: background.js:2207 opens chrome-extension welcome.html; grep for '/welcome' links finds only welcome.html itself",
+   "fix": "Either link it from extension/welcome.html ('Open the setup guide') or merge its steps into the extension welcome and 301 /welcome to /download."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Needs Work",
+   "evidence": "Day-0 'See Pricing' button (welcome.html:167) and header 'Add to Browser' (render/welcome.json aboveFoldCtas) prompt actions the user cannot or should not take yet",
+   "fix": "Remove both on /welcome; the only prompt should be the first-value step."
+  },
+  {
+   "law": "Goal-Gradient Effect",
+   "status": "Needs Work",
+   "evidence": "Three numbered cards with no completion state (welcome.html:150-161)",
+   "fix": "Make them checkboxes that tick on click and show '2 of 3 done'."
+  },
+  {
+   "law": "Peak-End Rule",
+   "status": "Needs Work",
+   "evidence": "Page ends on a survey and an 18-link SEO footer",
+   "fix": "End on a single success line: 'You are set. Sweepr DeepBlock is working in the background.'"
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Horizontal overflow of 20px; CTA row and 'Preferred Source' button clipped off both edges",
+   "evidence": "render/welcome.json mobile overflowX 20, wideEls DIV.flex.flex-wrap, A.btn.min-h-[48px]; screenshots/welcome.mobile.full.jpg",
+   "fix": "Delete the Preferred Source button; add '.btn{white-space:normal;max-width:100%}' and 'min-w-0' on the flex row at welcome.html:165."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Trial badge contrast 3.77:1 at 12px",
+   "evidence": "render/welcome.json contrastSamples '7-Day Free Pro Trial Active 3.77:1 @12px'",
+   "fix": "Use background #047857 with white text (CL-P1-2) or text #065f46 on #d1fae5."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Radio inputs render at 13x13px",
+   "evidence": "render/welcome.json tapSamples 'INPUT 13x13'",
+   "fix": "Labels are 48px tall so the target passes; still set input[type=radio]{width:20px;height:20px} for visibility."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Footer has no Privacy Policy link on the first page new users see",
+   "evidence": "grep href=\"/privacy\" welcome.html returns 0",
+   "fix": "Add Privacy to the footer link list."
+  },
+  {
+   "issue": "GA4 loads without consent on a page reached right after installing a privacy tool",
+   "evidence": "welcome.html:37-60",
+   "fix": "Apply the site-wide consent gate."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Onboarding",
+   "issue": "Time to Value: the extension welcome opens in a background tab and this page is never reached; first value (seeing an ad blocked) is not part of either flow",
+   "evidence": "background.js:2207 active:false; welcome.html has no first-value step",
+   "fix": "Pick one welcome surface, open it active:true, and make step 1 'visit a site you use'."
+  },
+  {
+   "stage": "Expansion/Advocacy",
+   "issue": "Pricing pushed before any value is seen",
+   "evidence": "welcome.html:167",
+   "fix": "Move plan prompts to day 5 of the trial (popup or email)."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "noindex is correct and must stay (CL-P1-5); breadcrumb JSON-LD on a noindex page is harmless",
+   "evidence": "welcome.html:32",
+   "fix": "No change."
+  }
+ ],
+ "deleteList": [
+  "'Add Sweepr DeepBlock as Google Preferred Source' button (welcome.html:168): off-task and causes the mobile overflow.",
+  "'See Pricing' button (welcome.html:167): day-0 upsell.",
+  "Header 'Add to Browser' CTA on /welcome (welcome.html:124): the user already installed.",
+  "18-link SEO footer block: replace with Privacy, Terms, Support."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-event-welcome_friction_survey",
+   "proposedChange": "Keep the event name; change the visible survey copy and optionally also POST the answer to /api/support",
+   "why": "Copy currently misdescribes where the answer goes",
+   "tribunalId": "TR-160",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep event welcome_friction_survey (welcome.html:193). Either change the copy to say the answer is recorded anonymously, or also POST to /api/support with category 'welcome_survey' so it is not counted as a ticket; the copy must match what ships."
+  },
+  {
+   "registryId": "CRM-welcome",
+   "proposedChange": "Link /welcome from the extension welcome, or retire it with a 301",
+   "why": "The page is orphaned from the install hook",
+   "tribunalId": "TR-161",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Link /welcome from the extension welcome.html (opened at background.js:2207); do not 301. Keep noindex and welcome_friction_survey. Verify a fresh install shows a link to /welcome."
+  },
+  {
+   "registryId": "CL-P1-5",
+   "proposedChange": "No change to noindex",
+   "why": "Guardrail only",
+   "tribunalId": "TR-159",
+   "verdict": "Approve",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Fix the 390px overflow",
+   "files": [
+    "website/welcome.html"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete the Preferred Source button; allow button text to wrap."
+  },
+  {
+   "priority": "P0",
+   "title": "Decide /welcome's role: link it from the extension or retire it",
+   "files": [
+    "website/welcome.html",
+    "extension/welcome.html",
+    "extension/background.js"
+   ],
+   "pillar": "E",
+   "principle": "Flow",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Recommended: merge steps into extension welcome, open it active:true, 301 /welcome to /download."
+  },
+  {
+   "priority": "P1",
+   "title": "Make the survey copy honest",
+   "files": [
+    "website/welcome.html"
+   ],
+   "pillar": "B",
+   "principle": "Write Conversationally",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT8, AT9."
+  },
+  {
+   "priority": "P1",
+   "title": "Remove day-0 upsells",
+   "files": [
+    "website/welcome.html"
+   ],
+   "pillar": "D",
+   "principle": "Fogg Behavior Model",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete See Pricing and header CTA on this route."
+  }
+ ]
+}

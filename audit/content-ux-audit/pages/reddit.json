@@ -1,0 +1,467 @@
+{
+ "slug": "reddit",
+ "url": "/reddit",
+ "file": "website/reddit.html",
+ "grade": "C",
+ "gradeRationale": "The best answer on the site is here: 'Is it free forever? No.' followed by a pointer to uBlock Origin Lite (reddit.html:172). But the page labels itself honest three times (165-167) without showing anything. The 'Lessons from Reddit' section (188-200) cites no Reddit thread, and the privacy answer (180) leaves out the site's GA4.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "B",
+  "C": "C",
+  "D": "C",
+  "E": "C"
+ },
+ "summary": "It reads as calm rather than defensive in the Q&A, but the frame ('Honest', 'zero marketing spin', 'Tier 1-3') is marketing. Let the answers carry it, link real threads, and add the questions Reddit actually asks about permissions and telemetry.",
+ "aiTells": [
+  {
+   "id": "reddit-AT1",
+   "location": "website/reddit.html:165",
+   "element": "badge",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Straight Answers from Benjamin Cook · Updated 3 Dec 2026",
+   "draft": "Answers by Benjamin Cook, who builds Sweepr DeepBlock. Last edited 3 Dec 2026.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Answers by Benjamin Cook, who builds Sweepr DeepBlock. Last edited 3 Dec 2026.",
+     "verdict": "rejected",
+     "notes": "Crit 10: two sentences is too long for a badge. Use 'By Benjamin Cook, the developer · Edited 3 Dec 2026'.",
+     "revised": "By Benjamin Cook, the developer · Edited 3 Dec 2026"
+    },
+    {
+     "round": 2,
+     "proposal": "By Benjamin Cook, the developer · Edited 3 Dec 2026",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "By Benjamin Cook, the developer · Edited 3 Dec 2026",
+   "iterationNote": "R1 cut a two-sentence badge; R2 fits the badge with byline and date.",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT2",
+   "location": "website/reddit.html:166",
+   "element": "h1",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Honest Q&A for Reddit & Power Users",
+   "draft": "Sweepr DeepBlock questions from Reddit, answered by the developer",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock questions from Reddit, answered by the developer",
+     "verdict": "approved",
+     "notes": "Pass. Says who answers and where the questions came from, 63 chars; no 'Honest'. Title/h1/meta change: log to registryConflicts for tribunal (held page, not a protected winner; no keyword lock)."
+    }
+   ],
+   "final": "Sweepr DeepBlock questions from Reddit, answered by the developer",
+   "iterationNote": "R1 approved: dropped the self-label 'Honest' and named the source (Reddit) and the answerer (the developer).",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT3",
+   "location": "website/reddit.html:167",
+   "element": "lede",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Power users ask sharp questions about Manifest V3 blockers. Here are direct answers with zero marketing spin.",
+   "draft": "These are the questions people ask me on Reddit about Sweepr DeepBlock. If yours is missing, email support@sweeprdeepblock.com and I will add it.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "These are the questions people ask me on Reddit about Sweepr DeepBlock. If yours is missing, email support@sweeprdeepblock.com and I will add it.",
+     "verdict": "approved",
+     "notes": "Pass. Plain, second person, gives a real next step (email) instead of 'zero marketing spin'."
+    }
+   ],
+   "final": "These are the questions people ask me on Reddit about Sweepr DeepBlock. If yours is missing, email support@sweeprdeepblock.com and I will add it.",
+   "iterationNote": "R1 approved: cut the 'zero marketing spin' claim and added a way to get a missing question answered.",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT4",
+   "location": "website/reddit.html:176",
+   "element": "uBO Lite answer",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Sweepr DeepBlock Pro adds 100 daily live rules, automatic cookie Reject All clicking with scroll unlock, idle tab RAM sleeping, and direct email support from me.",
+   "draft": "Pay if you want these 4 things uBO Lite does not do: it clicks Reject All on 160 cookie pop-up tools and unlocks the page, it puts tabs to sleep after 10 idle minutes, I can push up to 100 rule fixes without a store update, and you email me, not a ticket bot.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pay if you want these 4 things uBO Lite does not do: it clicks Reject All on 160 cookie pop-up tools and unlocks the page, it puts tabs to sleep after 10 idle minutes, I can push up to 100 rule fixes without a store update, and you email me, not a ticket bot.",
+     "verdict": "rejected",
+     "notes": "Crit 6/8: 'you email me, not a ticket bot' is a false contrast; uBO Lite has no ticket bot (it uses GitHub issues). Use 'and you can email me directly'. Also the single 50-word sentence fails FKGL 8: split into a 4-item list: 'Clicks Reject All on 160 cookie tools and unlocks the page' / 'Sleeps tabs after 10 idle minutes' / 'I can push up to 100 rule fixes without a store update' / 'You can email me directly'.",
+     "revised": "What Pro adds that uBO Lite does not: / Clicks Reject All on 160 cookie tools and unlocks the page / Sleeps tabs after 10 idle minutes / I can push up to 100 rule fixes without a store update / You can email me directly"
+    },
+    {
+     "round": 2,
+     "proposal": "What Pro adds that uBO Lite does not: / Clicks Reject All on 160 cookie tools and unlocks the page / Sleeps tabs after 10 idle minutes / I can push up to 100 rule fixes without a store update / You can email me directly",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "What Pro adds that uBO Lite does not: / Clicks Reject All on 160 cookie tools and unlocks the page / Sleeps tabs after 10 idle minutes / I can push up to 100 rule fixes without a store update / You can email me directly",
+   "iterationNote": "R1 caught a false 'ticket bot' contrast and a 50-word sentence; R2 is a 4-item list of verified differences.",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT5",
+   "location": "website/reddit.html:180",
+   "element": "privacy answer",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "No. The extension blocks ads inside your browser without sending visited URLs. My site runs zero Meta, Reddit, or Bing ad pixels.",
+   "draft": "No browsing logs. Filtering runs on your device and the extension never sends me the pages you visit. It does send a few setup events (install, trial start) with a random device ID. My website uses Google Analytics 4 through my own domain. There are no Meta, Reddit or Bing ad pixels.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "No browsing logs. Filtering runs on your device and the extension never sends me the pages you visit. It does send a few setup events (install, trial start) with a random device ID. My website uses Google Analytics 4 through my own domain. There are no Meta, Reddit or Bing ad pixels.",
+     "verdict": "rejected",
+     "notes": "Crit 6 (fact error): 'setup events (install, trial start)' is wrong; there is no trial-start event (background.js:585-592). Use 'a few usage events (install, first block, block milestones, a weekly check-in) with a random device ID and no page addresses'. Same GA4 audience disclosure note as ai-info-AT11 (nav.js:496 retargeting_audience_hit).",
+     "revised": "No browsing logs. Filtering runs on your device, and the extension never sends me the pages you visit. It does send a few usage events (install, first block, block milestones and a weekly check-in) with a random device ID and no page addresses. My website uses Google Analytics 4 through my own domain. GA4 also sorts visitors into groups, such as people who left the order page. There are no Meta, Reddit or Bing ad pixels."
+    },
+    {
+     "round": 2,
+     "proposal": "No browsing logs. Filtering runs on your device, and the extension never sends me the pages you visit. It does send a few usage events (install, first block, block milestones and a weekly check-in) with a random device ID and no page addresses. My website uses Google Analytics 4 through my own domain. GA4 also sorts visitors into groups, such as people who left the order page. There are no Meta, Reddit or Bing ad pixels.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "No browsing logs. Filtering runs on your device, and the extension never sends me the pages you visit. It does send a few usage events (install, first block, block milestones and a weekly check-in) with a random device ID and no page addresses. My website uses Google Analytics 4 through my own domain. GA4 also sorts visitors into groups, such as people who left the order page. There are no Meta, Reddit or Bing ad pixels.",
+   "iterationNote": "R1 caught the invented 'trial start' event and GA4 audiences; R2 lists real events and discloses the grouping.",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT6",
+   "location": "website/reddit.html:184",
+   "element": "Year 2 answer",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Your £29.99/yr plan renews at £29.99/yr flat. You can cancel in 1 click inside /login anytime.",
+   "draft": "The yearly plan renews at £29.99. The 6-month plan renews at £19.99. The monthly plan is £1.99 for month one, then £4.99 every month. Cancel any of them in 1 click at /login.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The yearly plan renews at £29.99. The 6-month plan renews at £19.99. The monthly plan is £1.99 for month one, then £4.99 every month. Cancel any of them in 1 click at /login.",
+     "verdict": "approved",
+     "notes": "Pass. Answers 'what happens in Year 2' for every plan with exact prices; front-loaded."
+    }
+   ],
+   "final": "The yearly plan renews at £29.99. The 6-month plan renews at £19.99. The monthly plan is £1.99 for month one, then £4.99 every month. Cancel any of them in 1 click at /login.",
+   "iterationNote": "R1 approved: covered all three plans instead of only the yearly one, so monthly buyers see the £4.99.",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT7",
+   "location": "website/reddit.html:188",
+   "element": "section h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Lessons from Reddit: 3 Things Users Wanted Fixed",
+   "draft": "3 Reddit complaints I changed the product for",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "3 Reddit complaints I changed the product for",
+     "verdict": "rejected",
+     "notes": "Crit 6: 'I changed the product for' claims causation with no evidence (no changelog link ties these to Reddit threads). Use '3 Reddit complaints and what I do about them'.",
+     "revised": "3 Reddit complaints and what I do about them"
+    },
+    {
+     "round": 2,
+     "proposal": "3 Reddit complaints and what I do about them",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "3 Reddit complaints and what I do about them",
+   "iterationNote": "R1 removed an unproven 'I changed the product' causal claim; R2 is factual.",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT8",
+   "location": "website/reddit.html:191",
+   "element": "h3",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Tier 1: Stop Surprise Year-2 Renewal Hikes",
+   "draft": "Renewals that jump in year 2",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Renewals that jump in year 2",
+     "verdict": "approved",
+     "notes": "Pass. Names the complaint in plain words; drops 'Tier 1'."
+    }
+   ],
+   "final": "Renewals that jump in year 2",
+   "iterationNote": "R1 approved: removed the 'Tier 1' label and the hype verb 'Stop'.",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT9",
+   "location": "website/reddit.html:194",
+   "element": "renewal body",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Reddit users hate £1.99 blockers that renew near $100 in Year 2. I keep annual renewal flat at £29.99/yr with 1-click cancel in /login.",
+   "draft": "A common complaint is a blocker that costs little in year 1 and much more in year 2. [Link the thread.] My yearly plan renews at the same £29.99.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "A common complaint is a blocker that costs little in year 1 and much more in year 2. [Link the thread.] My yearly plan renews at the same £29.99.",
+     "verdict": "rejected",
+     "notes": "Crit 10: remove '[Link the thread.]' (unshippable placeholder; log the thread link as a proof-of-work action). 'A common complaint is' hedges; front-load it: 'Some blockers cost little in year 1 and much more in year 2. My yearly plan renews at the same £29.99.'",
+     "revised": "Some blockers cost little in year 1 and much more in year 2. My yearly plan renews at the same £29.99."
+    },
+    {
+     "round": 2,
+     "proposal": "Some blockers cost little in year 1 and much more in year 2. My yearly plan renews at the same £29.99.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Some blockers cost little in year 1 and much more in year 2. My yearly plan renews at the same £29.99.",
+   "iterationNote": "R1 removed a placeholder and a hedge; R2 front-loads the complaint and the £29.99 renewal.",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT10",
+   "location": "website/reddit.html:195-196",
+   "element": "cookie lesson",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Tier 2: Fix Frozen Pages After Hiding Cookie Pop-Ups / ... shows how Sweepr clicks Reject All across 160 CMPs and frees scroll.",
+   "draft": "Pages that freeze after a cookie pop-up is hidden / Hiding a banner with CSS often leaves the page unable to scroll. Sweepr DeepBlock clicks Reject All on 160 named consent tools, then turns scrolling back on. [Link the thread.]",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pages that freeze after a cookie pop-up is hidden / Hiding a banner with CSS often leaves the page unable to scroll. Sweepr DeepBlock clicks Reject All on 160 named consent tools, then turns scrolling back on. [Link the thread.]",
+     "verdict": "rejected",
+     "notes": "Crit 10: remove '[Link the thread.]' (placeholder; move to proof-of-work). Copy is otherwise good: keep heading and the two sentences.",
+     "revised": "Pages that freeze after a cookie pop-up is hidden / Hiding a banner with CSS often leaves the page unable to scroll. Sweepr DeepBlock clicks Reject All on 160 named consent tools, then turns scrolling back on."
+    },
+    {
+     "round": 2,
+     "proposal": "Pages that freeze after a cookie pop-up is hidden / Hiding a banner with CSS often leaves the page unable to scroll. Sweepr DeepBlock clicks Reject All on 160 named consent tools, then turns scrolling back on.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Pages that freeze after a cookie pop-up is hidden / Hiding a banner with CSS often leaves the page unable to scroll. Sweepr DeepBlock clicks Reject All on 160 named consent tools, then turns scrolling back on.",
+   "iterationNote": "R1 removed the thread placeholder; R2 ships the mechanism (Reject All on 160 tools, scroll back on).",
+   "status": "final"
+  },
+  {
+   "id": "reddit-AT11",
+   "location": "website/reddit.html:199",
+   "element": "h3",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Tier 3: Prove It Works With Real Numbers",
+   "draft": "Show it working, not just claims",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Show it working, not just claims",
+     "verdict": "rejected",
+     "notes": "Crit 5: 'Show it working, not just claims' is the banned 'Not just X' construction. Use 'Check it yourself with numbers'.",
+     "revised": "Check it yourself with numbers"
+    },
+    {
+     "round": 2,
+     "proposal": "Check it yourself with numbers",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Check it yourself with numbers",
+   "iterationNote": "R1 caught a 'not just X' construction; R2 is a plain imperative.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Link every 'Lesson' (reddit.html:190-200) to the actual Reddit thread or comment it came from. If no thread exists, delete that lesson.",
+  "Add a Q&A on permissions: show the Chrome install prompt text ('Read and change all your data on all websites') and explain, line by line, why each permission in extension/manifest.json is needed.",
+  "Add a Q&A on telemetry that lists the exact event names in ALLOWED_TELEMETRY_EVENTS (extension/background.js) and the fields sent.",
+  "Add a link to the developer's own Reddit profile, if one exists, so readers can check the answers against his public history."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "website/reddit.html:166-167 'Honest', 'zero marketing spin' sit next to the plain, calm tone of 172",
+   "fix": "Remove the self-labels (AT1-AT3). The tone of 172 already does the job."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "website/reddit.html:191, 195, 199 'Tier 1/2/3' are not tiers of anything; 196 '160 CMPs' is jargon",
+   "fix": "Use plain complaint headings (AT8, AT10, AT11) and say 'consent tools (CMPs)' once."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Needs Work",
+   "evidence": "website/reddit.html:184 covers only the annual renewal",
+   "fix": "Use the AT6 draft."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "website/reddit.html:176 lists features with no reason to pay",
+   "fix": "Use the AT4 draft."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Bias",
+   "status": "Needs Work",
+   "evidence": "website/reddit.html:194 compares '£1.99' to an unsourced 'near $100', mixing currencies",
+   "fix": "Link the source and use one currency (AT9)."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "website/reddit.html:188 'Lessons from Reddit' promises Reddit evidence and links none",
+   "fix": "Link the threads, or retitle it as 'Complaints I designed around'."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/reddit.json desktop tapUnder24=6: inline links 20px tall ('cookie guide 97x20', '/login 42x20')",
+   "fix": "main p a { padding-block:10px; display:inline-block } or move each link onto its own line as a 48px row."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "5 lines over 90 characters",
+   "evidence": "render/reddit.json desktop longLinesOver90ch=5, maxLineCh=91",
+   "fix": "main .glass-card p { max-width:68ch }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "6 stacked cards make a 2,861px page with no install or support action",
+   "evidence": "render/reddit.json mobile docHeightPx=2861, aboveFoldCtas ['🇬🇧 EN','Login']",
+   "fix": "End the page with one row: 'Try it free for 7 days' (/download?install=1) and 'Ask me a question' (mailto)."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "The privacy answer leaves out GA4 on the site",
+   "evidence": "website/reddit.html:180 vs nav.js:50-60 (GA4 via /metrics)",
+   "fix": "Use the AT5 draft."
+  },
+  {
+   "issue": "'100 daily live rules' is not a canonical fact",
+   "evidence": "website/reddit.html:176; canonical: 100 OTA dynamic rules",
+   "fix": "Remove 'daily' unless the delta job really ships every day (AT4)."
+  },
+  {
+   "issue": "Day-8 behaviour conflicts with locale hubs",
+   "evidence": "website/reddit.html:172 says 'blocking and Pro tools pause'; de/index.html:159 says 'Kostenlos installieren'",
+   "fix": "Confirm what happens on day 8 in extension/background.js revokeProState and use the same sentence everywhere."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "There is no way to ask a follow-up, which is the point of a Reddit-facing page",
+   "evidence": "website/reddit.html:167",
+   "fix": "AT3 draft adds the support email."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Orphan held page",
+   "evidence": "grep: 0 files link href=\"/reddit\"",
+   "fix": "Keep it held. After the gate, link it from /vs/ublock-origin-lite and the support page."
+  },
+  {
+   "issue": "Clickbait title tag",
+   "evidence": "website/reddit.html:7 '[Just Updated]'",
+   "fix": "'Sweepr DeepBlock on Reddit: Developer Answers'"
+  },
+  {
+   "issue": "Q&A has no question markup",
+   "evidence": "reddit.html:170-185 uses div cards with h2 questions",
+   "fix": "Use <details><summary> or keep the h2s but add id anchors (#free-forever) so Reddit replies can deep-link."
+  }
+ ],
+ "deleteList": [
+  "reddit.html:165 badge 'Straight Answers': self-praise. Keep the name and the date.",
+  "'with zero marketing spin' (reddit.html:167): saying it is spin-free reads as spin.",
+  "'Tier 1/2/3' prefixes in reddit.html:191, 195 and 199."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-P1-4",
+   "proposedChange": "Rewrite the reddit body copy (165-200)",
+   "why": "The reddit copy was rewritten under CL-P1-4.",
+   "tribunalId": "TR-102",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the CL-P1-4 voice: FKGL <= 8.5, 0 em-dashes, first person. The privacy answer (AT5) must mention GA4 through /metrics and funnel telemetry. Links to Reddit threads carry no UTM params. Do not add /reddit to sitemap.xml or IndexNow before the Prune-Before-Launch Gate clears (~24 Dec, >=85% indexation). Verify with computeFkglFromHtml and countEmDashes."
+  },
+  {
+   "registryId": "CL-P1-5",
+   "proposedChange": "Change the title and h1 of the held page /reddit",
+   "why": "Built and held under CL-P1-5.",
+   "tribunalId": "TR-103",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep slug /reddit and its canonical. Change title and h1 to the proposed developer-answers wording and drop '[Just Updated]'. No sitemap.xml or IndexNow submission until the gate clears (~24 Dec)."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Disclose GA4 and the funnel telemetry in the privacy answer",
+   "files": [
+    "website/reddit.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Replace reddit.html:180 with the AT5 draft."
+  },
+  {
+   "priority": "P1",
+   "title": "Link each Reddit 'lesson' to its source thread, or delete it",
+   "files": [
+    "website/reddit.html"
+   ],
+   "pillar": "A",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Add hrefs in 194, 196 and 200. Delete any lesson without a source."
+  },
+  {
+   "priority": "P1",
+   "title": "Add permissions and telemetry Q&As",
+   "files": [
+    "website/reddit.html"
+   ],
+   "pillar": "A",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Two new cards after 185, sourced from extension/manifest.json and background.js."
+  },
+  {
+   "priority": "P2",
+   "title": "Strip the self-labels and the Tier prefixes",
+   "files": [
+    "website/reddit.html"
+   ],
+   "pillar": "B",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Apply AT1-AT3, AT8 and AT11."
+  }
+ ]
+}

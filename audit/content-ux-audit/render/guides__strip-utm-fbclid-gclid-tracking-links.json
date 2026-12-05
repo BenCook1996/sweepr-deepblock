@@ -1,0 +1,306 @@
+{
+ "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+ "url": "/guides/strip-utm-fbclid-gclid-tracking-links",
+ "viewports": {
+  "desktop": {
+   "title": "Strip utm_source, fbclid & gclid Tracking Links (MV3)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Strip utm_source, fbclid & gclid Tracking Parameters Automatically"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Strip utm_source, fbclid & gclid Tracking Parameters Automatically"
+    },
+    {
+     "l": 2,
+     "t": "How do I automatically strip utm_source, fbclid, and gclid tracking parameters from URLs?"
+    },
+    {
+     "l": 2,
+     "t": "229 Query Parameters Stripped by tracker_params.json (Rule #6)"
+    },
+    {
+     "l": 2,
+     "t": "Do Not Stack ClearURLs or Multiple Redirect-Rule Extensions"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "How do MV3 removeParams DNR rules strip fbclid, gclid, and utm_* links without breaking ch"
+    },
+    {
+     "l": 3,
+     "t": "Can I disable parameter stripping temporarily on a specific site?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 38,
+   "tapUnder24": 1,
+   "tapUnder44": 3,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 82,
+   "fontUnder12": 5,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 91,
+   "longLinesOver90ch": 9,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 318,
+   "docHeightPx": 3728,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 62,
+   "loadMs": 64,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 84,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "tablet": {
+   "title": "Strip utm_source, fbclid & gclid Tracking Links (MV3)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Strip utm_source, fbclid & gclid Tracking Parameters Automatically"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Strip utm_source, fbclid & gclid Tracking Parameters Automatically"
+    },
+    {
+     "l": 2,
+     "t": "How do I automatically strip utm_source, fbclid, and gclid tracking parameters from URLs?"
+    },
+    {
+     "l": 2,
+     "t": "229 Query Parameters Stripped by tracker_params.json (Rule #6)"
+    },
+    {
+     "l": 2,
+     "t": "Do Not Stack ClearURLs or Multiple Redirect-Rule Extensions"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "How do MV3 removeParams DNR rules strip fbclid, gclid, and utm_* links without breaking ch"
+    },
+    {
+     "l": 3,
+     "t": "Can I disable parameter stripping temporarily on a specific site?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 37,
+   "tapUnder24": 1,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 82,
+   "fontUnder12": 5,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 84,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 318,
+   "docHeightPx": 4341,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 55,
+   "loadMs": 55,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 96,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "mobile": {
+   "title": "Strip utm_source, fbclid & gclid Tracking Links (MV3)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "How to Strip utm_source, fbclid & gclid Tracking Parameters Automatically"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "How to Strip utm_source, fbclid & gclid Tracking Parameters Automatically"
+    },
+    {
+     "l": 2,
+     "t": "How do I automatically strip utm_source, fbclid, and gclid tracking parameters from URLs?"
+    },
+    {
+     "l": 2,
+     "t": "229 Query Parameters Stripped by tracker_params.json (Rule #6)"
+    },
+    {
+     "l": 2,
+     "t": "Do Not Stack ClearURLs or Multiple Redirect-Rule Extensions"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "How do MV3 removeParams DNR rules strip fbclid, gclid, and utm_* links without breaking ch"
+    },
+    {
+     "l": 3,
+     "t": "Can I disable parameter stripping temporarily on a specific site?"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 36,
+   "tapUnder24": 1,
+   "tapUnder44": 3,
+   "tapSamples": [
+    "/download 82x20"
+   ],
+   "textElements": 79,
+   "fontUnder12": 5,
+   "fontUnder14": 28,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 45,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "🇬🇧 EN",
+    "Login",
+    "Install Now"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 318,
+   "docHeightPx": 6513,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 46,
+   "loadMs": 48,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 88,
+   "consoleErrors": [],
+   "failedRequests": []
+  }
+ }
+}

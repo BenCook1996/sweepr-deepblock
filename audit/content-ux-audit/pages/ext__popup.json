@@ -1,0 +1,546 @@
+{
+ "slug": "ext__popup",
+ "url": "chrome-extension://…/popup.html",
+ "file": "extension/popup.html",
+ "grade": "D",
+ "gradeRationale": "Up to four promo banners (milestone upsell, win-back/step-up, Suite cross-sell, review ask) can stack under the main CTA (popup.html:985-1030). They use fear framing ('threats') that counts unblocked ads, internal labels shown to users ('D90 Win-Back'), em-dashes and emoji, and a wrong saving: '6-Month Plan, Save 25%' when £19.99 vs 6 x £4.99 is 33%. Body text is mostly 9-11.5px. No render data; audited from source and CSS.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "D",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "The core controls (site switch, Pause 5m, Hide Element) are well chosen, but the popup is turned into an ad slot for the product's own upsells, which is a poor look for an ad blocker.",
+ "aiTells": [
+  {
+   "id": "ext__popup-AT1",
+   "location": "extension/popup.html:876; popup.js:531",
+   "element": "tier badge",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Free Preview",
+   "draft": "Free plan",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Free plan",
+     "verdict": "approved",
+     "notes": "Pass: 'Preview' implied a time limit; 'Free plan' is plain."
+    }
+   ],
+   "final": "Free plan",
+   "iterationNote": "R1 approved: 'Free Preview' to 'Free plan'.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT2",
+   "location": "extension/popup.html:944",
+   "element": "primary CTA",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Unlock Full Pro Protection",
+   "draft": "Get Pro: £1.99 first month",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Get Pro: £1.99 first month",
+     "verdict": "rejected",
+     "notes": "C6 currency: popup.js has no currency logic, so '£1.99' shows to US and EU users who pay $1.99 / €1.99. The HTML comment at popup.html:942 also sets 'Zero prices or amounts' for this button. Write: 'Get Pro' or 'See Pro plans'. Put price in the order page, which localises (server.js resolvePricingForRequest).",
+     "revised": "Get Pro"
+    },
+    {
+     "round": 2,
+     "proposal": "Get Pro",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Get Pro",
+   "iterationNote": "R1 caught a GBP-only price shown to all users; R2 approved a price-free label.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT3",
+   "location": "extension/popup.js:529",
+   "element": "expired CTA",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Trial Expired — Upgrade to Pro",
+   "draft": "Trial ended. Get Pro to switch blocking back on",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Trial ended. Get Pro to switch blocking back on",
+     "verdict": "approved",
+     "notes": "Pass: true. Ad and tracker rulesets switch off when adBlocking is false (background.js:471-482; adBlocking is Pro-locked, popup.html:1058), so 'switch blocking back on' is literal. Em-dash gone."
+    }
+   ],
+   "final": "Trial ended. Get Pro to switch blocking back on",
+   "iterationNote": "R1 approved: em-dash removed; verified blocking really stops after the trial.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT4",
+   "location": "extension/popup.js:552-553",
+   "element": "expired subtitle",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Your 7-day Pro trial ended. Upgrade to restore YouTube Shield, Cookie Auto-Reject, OTA Delta, RAM Tamer & 5-device sync.",
+   "draft": "Your 7-day trial has ended. Pro brings back YouTube ad blocking, cookie banner rejection and tab sleeping on up to 5 devices.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Your 7-day trial has ended. Pro brings back YouTube ad blocking, cookie banner rejection and tab sleeping on up to 5 devices.",
+     "verdict": "approved",
+     "notes": "Pass: features are Pro-locked in popup.html:1058-1093; 5 devices canon; internal names 'OTA Delta' gone."
+    }
+   ],
+   "final": "Your 7-day trial has ended. Pro brings back YouTube ad blocking, cookie banner rejection and tab sleeping on up to 5 devices.",
+   "iterationNote": "R1 approved: internal feature names replaced with what the user loses.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT5",
+   "location": "extension/popup.js:622-623",
+   "element": "milestone upsell (A3)",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "🔥 1,000 threats spotted — unlock Annual Pro or Complete Security Suite",
+   "draft": "Sweepr DeepBlock spotted 1,000 ads and cookie banners. Pro blocks them all. See plans",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock spotted 1,000 ads and cookie banners. Pro blocks them all. See plans",
+     "verdict": "rejected",
+     "notes": "C6 overclaim: 'Pro blocks them all' is an absolute no blocker can promise. Also explain 'spotted': on Free the extension counts but does not block. Write: 'Sweepr DeepBlock spotted 1,000 ads and cookie banners. On Free it only counts them. Pro blocks them. See plans'.",
+     "revised": "Sweepr DeepBlock spotted 1,000 ads and cookie banners. On Free it only counts them. Pro blocks them. See plans"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock spotted 1,000 ads and cookie banners. On Free it only counts them. Pro blocks them. See plans",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Sweepr DeepBlock spotted 1,000 ads and cookie banners. On Free it only counts them. Pro blocks them. See plans",
+   "iterationNote": "R1 cut the 'blocks them all' overclaim and explained Free; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT6",
+   "location": "extension/popup.js:664-672",
+   "element": "win-back banner (A4)",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "⚡ D30 Win-Back (1,234 threats spotted): 6-Month Plan — Save 25% / ⚡ D60 Win-Back: Annual Pro (£29.99/yr — 50% Savings Across 5 Devices) / 🛡️ D90 Win-Back: Complete Security Suite (DeepBlock+VPN+Cleaner) — Save 45%",
+   "draft": "6 months of Pro for £19.99 (£3.33 a month) / A year of Pro for £29.99 (£2.50 a month) / Pro + Sweepr VPN + Sweepr Cleaner: £89.99 a year",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "6 months of Pro for £19.99 (£3.33 a month) / A year of Pro for £29.99 (£2.50 a month) / Pro + Sweepr VPN + Sweepr Cleaner: £89.99 a year",
+     "verdict": "rejected",
+     "notes": "C6 currency: same issue as AT2, popup.js:666 hard-codes GBP for every user. Prices and per-month maths are right (verified: winback tier only tags metadata, server.js:6892-7000, no discount, so dropping 'Save 25/45/50%' is correct). Either feed prices from the server's PRICING_BY_CURRENCY, or drop amounts: '6 months of Pro: see price' is weak, so prefer server-fed prices. Dev change needed before approval.",
+     "revised": "6 months of Pro costs less per month than paying monthly. See price / A year of Pro costs less per month than 6 months. See price / Pro + Sweepr VPN + Sweepr Cleaner in one yearly plan. See price"
+    },
+    {
+     "round": 2,
+     "proposal": "6 months of Pro costs less per month than paying monthly. See price / A year of Pro costs less per month than 6 months. See price / Pro + Sweepr VPN + Sweepr Cleaner in one yearly plan. See price",
+     "verdict": "approved",
+     "notes": "Pass: comparisons true (£3.33 and £2.50 a month vs £4.99) without hard-coded GBP."
+    }
+   ],
+   "final": "6 months of Pro costs less per month than paying monthly. See price / A year of Pro costs less per month than 6 months. See price / Pro + Sweepr VPN + Sweepr Cleaner in one yearly plan. See price",
+   "iterationNote": "R1 caught hard-coded GBP; R2 approved currency-neutral comparisons.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT7",
+   "location": "extension/popup.js:663",
+   "element": "step-up banner",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "💡 Intro Month Ending (1,234 blocks, 56 cookies) — Switch to Annual Pro",
+   "draft": "Your £1.99 month ends soon. Switch to a year for £29.99 and pay less than 3 months at £4.99.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Your £1.99 month ends soon. Switch to a year for £29.99 and pay less than 3 months at £4.99.",
+     "verdict": "rejected",
+     "notes": "C6 wrong maths: 3 months at £4.99 is £14.97, so £29.99 is not 'less than 3 months'. A year costs about the same as 6 months monthly (6 x £4.99 = £29.94). Write: 'Your £1.99 month ends soon. A year of Pro is £29.99, about what 6 months at £4.99 costs.' Same GBP-only issue as AT6.",
+     "revised": "Your first month of Pro ends soon. A year of Pro costs less per month than paying monthly. See price"
+    },
+    {
+     "round": 2,
+     "proposal": "Your first month of Pro ends soon. A year of Pro costs less per month than paying monthly. See price",
+     "verdict": "approved",
+     "notes": "Pass: true (£2.50 vs £4.99 a month), currency-neutral."
+    }
+   ],
+   "final": "Your first month of Pro ends soon. A year of Pro costs less per month than paying monthly. See price",
+   "iterationNote": "R1 caught wrong maths (£29.99 is not less than 3 x £4.99); R2 approved a true comparison.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT8",
+   "location": "extension/popup.js:711-713",
+   "element": "cross-sell (A5)",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "🧹 20 idle tabs snoozed — Bundle DeepBlock Pro + Cleaner + VPN / Bundle & Save ↗",
+   "draft": "(do not show during the trial or the first 30 paid days)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(do not show during the trial or the first 30 paid days)",
+     "verdict": "rejected",
+     "notes": "Incomplete: a display rule is fine, but the banner still shows after day 30 (popup.js:705-716) and needs copy. Keep the rule and add: 'Sweepr DeepBlock put {n} idle tabs to sleep. Pro + Sweepr VPN + Sweepr Cleaner is £89.99 a year.' / button 'See the Suite'. No emoji, no 'Bundle & Save'.",
+     "revised": "Sweepr DeepBlock put {n} idle tabs to sleep. Pro + Sweepr VPN + Sweepr Cleaner come in one yearly plan. / See the Suite (show only to paid users after 30 days; never during the trial)"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock put {n} idle tabs to sleep. Pro + Sweepr VPN + Sweepr Cleaner come in one yearly plan. / See the Suite (show only to paid users after 30 days; never during the trial)",
+     "verdict": "approved",
+     "notes": "Pass on copy. Display rule moved out of the final into a dev note: show only to paid users after 30 days, never during the trial (popup.js:705-716)."
+    }
+   ],
+   "final": "Sweepr DeepBlock put {n} idle tabs to sleep. Pro + Sweepr VPN + Sweepr Cleaner come in one yearly plan. / See the Suite",
+   "iterationNote": "R1 asked for copy beyond a display rule; R2 approved, display rule kept as a dev note.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT9",
+   "location": "extension/popup.js:574",
+   "element": "review prompt",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "🎉 500 ads & pop-ups blocked! Enjoying DeepBlock?",
+   "draft": "Sweepr DeepBlock has blocked 500 ads and pop-ups for you. Would you rate it in the store?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock has blocked 500 ads and pop-ups for you. Would you rate it in the store?",
+     "verdict": "approved",
+     "notes": "Pass: celebrates a real count, polite ask, no emoji."
+    }
+   ],
+   "final": "Sweepr DeepBlock has blocked 500 ads and pop-ups for you. Would you rate it in the store?",
+   "iterationNote": "R1 approved: cut the emoji and 'Enjoying DeepBlock?' for a direct ask.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT10",
+   "location": "extension/popup.html:883-884",
+   "element": "host permission banner",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Site access needed for page ad & cookie blocking / Grant Site Access",
+   "draft": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. The pages you visit are never sent anywhere. / Allow on all sites",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. The pages you visit are never sent anywhere. / Allow on all sites",
+     "verdict": "rejected",
+     "notes": "C6 literal truth: 'The pages you visit are never sent anywhere' is false while trial sync is on. background.js:993 sets cloudTabSyncEnabled:true for every trial install and syncSessionsToChromeSync (background.js:2500-2517) copies up to 2 saved sessions x 15 tab titles and links to Chrome Sync (Google's servers). Write: 'Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit.' Button 'Allow on all sites' is good.",
+     "revised": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit. / Allow on all sites"
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit. / Allow on all sites",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit. / Allow on all sites",
+   "iterationNote": "R1 caught a false 'never sent anywhere' (Chrome Sync); R2 approved 'never sends me'.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT11",
+   "location": "extension/popup.html:965",
+   "element": "Chrome identity button",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Verify with Chrome Google account",
+   "draft": "Find my paid plan with my Google email",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Find my paid plan with my Google email",
+     "verdict": "approved",
+     "notes": "Pass: says what the button does (background.js:1407-1472 checks the Google email for a paid plan)."
+    }
+   ],
+   "final": "Find my paid plan with my Google email",
+   "iterationNote": "R1 approved: 'Verify with Chrome Google account' became the user's goal.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT12",
+   "location": "extension/popup.html:1116-1117",
+   "element": "force-update overlay",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Mandatory Update Required / A critical security and ad-blocking engine update is required to continue using SWEEPR Deepblock.",
+   "draft": "Update needed / A new version is ready. Update now to keep blocking working.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Update needed / A new version is ready. Update now to keep blocking working.",
+     "verdict": "approved",
+     "notes": "Pass: hype ('critical', 'Mandatory', 'engine') gone; calm."
+    }
+   ],
+   "final": "Update needed / A new version is ready. Update now to keep blocking working.",
+   "iterationNote": "R1 approved: removed alarm words from the forced-update overlay.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT13",
+   "location": "extension/popup.html:1076",
+   "element": "engine row",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "100% Silent Mode",
+   "draft": "Hide on-page notices",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Hide on-page notices",
+     "verdict": "rejected",
+     "notes": "C10: title 'Hide on-page notices' now repeats the subline (popup.html:1077 'Hide on-page toasts & counter badges') and misses the toolbar badge count (background.js:1308). Write title: 'Quiet mode' and sub: 'No pop-up notices or block count on the icon'.",
+     "revised": "Quiet mode / No pop-up notices or block count on the icon"
+    },
+    {
+     "round": 2,
+     "proposal": "Quiet mode / No pop-up notices or block count on the icon",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Quiet mode / No pop-up notices or block count on the icon",
+   "iterationNote": "R1 cut a title that repeated its subline; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "ext__popup-AT14",
+   "location": "extension/popup.html:908",
+   "element": "quick-fix chip",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Pause 5m (Fix)",
+   "draft": "Pause 5 min",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pause 5 min",
+     "verdict": "approved",
+     "notes": "Pass: short, clear chip label."
+    }
+   ],
+   "final": "Pause 5 min",
+   "iterationNote": "R1 approved: '(Fix)' clutter removed.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Replace the 'threats spotted' counter with a per-site 'blocked on this page' list (top 3 blocked domains, e.g. doubleclick.net x4), read from the existing DNR matched-rules data. It proves the work on the page the user is looking at."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "'OTA Delta', 'MV3 Shield Active', 'CMP', 'Engines' (popup.js:420, 553; popup.html:1046)",
+   "fix": "Apply AT4; rename 'Engines' tab to 'Features'."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "Host-permission banner and Google identity button give no reason or data statement (popup.html:883, 965)",
+   "fix": "Apply AT10 and AT11; add a sub-line under AT11: 'Sends your Google email to my licence server once.'"
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Emoji and urgency (🔥 ⚡ 🛡️ 🎉) in upsells (popup.js:574, 622-623, 664-672) vs calm sole-trader voice on the site",
+   "fix": "Remove emoji; plain sentences."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "Hidden 'sr-compat' nodes (popup.html:925-933, 950, 1036-1037) are display:none dead markup (popup.html:765-767)",
+   "fix": "Delete them and their JS references."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Choice Overload",
+   "status": "Fail",
+   "evidence": "Four promo slots (A3 popup.html:985, A4 :994, A5 :1003, review :1026) can show together under the upgrade CTA",
+   "fix": "Show at most one promo at a time, chosen by priority, and never while the user is on a site they just paused."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "'threats spotted' totals include adsSpotted (ads not blocked) (popup.js:611-616); 'Save 25%' for 6-month (popup.js:669) is wrong: £19.99 vs £29.94 is 33%; 'Save 45%' Suite claim has no basis on the site",
+   "fix": "Say 'ads and cookie banners'; compute savings from PRICING_BY_CURRENCY or state the per-month price instead (AT6)."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Needs Work",
+   "evidence": "Suite cross-sell fires for trial users after 150 blocks (popup.js:705 uses isPro, which is true in trial); milestone upsell at 100 for free users",
+   "fix": "Gate A5 to paid users after 30 days; gate A3 to day 5+ of trial or post-trial."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "popup.html CSS has 16 rules at 10px, 7 at 11px, 2 at 9px; banner dismiss buttons are '✕' glyphs",
+   "fix": "Minimum 12px text; 32px minimum dismiss targets with aria-label='Dismiss'."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "Engine rows show the word 'PRO' in place of a switch state for locked features (popup.html:1058-1094)",
+   "fix": "Show the switch state (on/off) with a small lock icon and 'Pro' label beside it."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "Footer 'Settings & Tabs' (popup.html:1036) opens 'Engines' / 'Lists & Tabs'",
+   "fix": "Label 'Settings' and tabs 'Features' / 'Site lists'."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Fixed 360px popup with 9-11.5px text",
+   "evidence": "popup.html:46-50 width 360px; font-size counts from CSS",
+   "fix": "Raise base text to 13px and labels to 12px minimum; keep 360px width."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Shortcut hints only appear on hover or focus",
+   "evidence": "popup.html:297-299 .has-kbd-tooltip:hover",
+   "fix": "Fine for desktop; also list shortcuts once in Settings so keyboard-only and touch users can find them."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Savings figures are wrong or unbacked in paid prompts",
+   "evidence": "popup.js:669 'Save 25%' (actual 33%), :665 'Save 45%' (no comparison on site)",
+   "fix": "Use AT6 per-month prices."
+  },
+  {
+   "issue": "Google identity auto-check runs at install without a click; the popup button implies it only happens on request",
+   "evidence": "extension/background.js:2172, 2240 (interactive:false); popup.html:965",
+   "fix": "Run only on click; add the data sub-line."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Expansion/Advocacy",
+   "issue": "Cross-sell and annual step-up shown before or during the first paid month",
+   "evidence": "popup.js:650-720",
+   "fix": "One promo at a time; Suite only after 30 paid days."
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Win-back labels 'D30/D60/D90 Win-Back' are internal CRM names shown to users",
+   "evidence": "popup.js:664-672",
+   "fix": "Use AT6 copy; keep the winback= URL params."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "Host-permission rescue is correct in intent but the copy does not reassure",
+   "evidence": "popup.html:882-885",
+   "fix": "AT10."
+  }
+ ],
+ "technicalSeo": [],
+ "deleteList": [
+  "Hidden 'sr-compat' compatibility nodes (popup.html:925-933, 950, 1036-1037): display:none dead DOM.",
+  "Suite cross-sell card during trial (popup.html:1003-1009 / popup.js:695-725): upsell before value.",
+  "Emoji in all promo strings (popup.js:574, 622-623, 664-672, 711-713).",
+  "'Mandatory Update Required' fear wording (popup.html:1116-1117)."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-ab-paywall",
+   "proposedChange": "Change variant subtitle text '14-Day 100% Risk-Free Guarantee · 1-Click Portal Cancel' (popup.js:557) to 'Full refund within 14 days. Cancel in 1 click.'",
+   "why": "Copy only; keep variant id variant_b_risk_free_14d and impression event",
+   "tribunalId": "TR-15",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Do not edit variant_b_risk_free_14d in place. Ship the new copy ('Full refund within 14 days. Cancel in 1 click.') as a new variant id (e.g. variant_c_refund_14d), retire b in /api/ab/paywall, and keep the paywall_ab_impression event name and payload keys."
+  },
+  {
+   "registryId": "CRM-checkout-plan-param",
+   "proposedChange": "Keep order?plan=, winback= and utm_source values in A3/A4/A5 links; change only visible text",
+   "why": "Attribution must survive the copy change",
+   "tribunalId": "TR-16",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Change only the visible text. A diff of every href in A3/A4/A5 (plan=, winback=, utm_source values) must be byte-identical before merge."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Fix the wrong savings figures",
+   "files": [
+    "extension/popup.js"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Replace 'Save 25%'/'Save 45%' with per-month prices (AT6)."
+  },
+  {
+   "priority": "P0",
+   "title": "Show at most one promo banner at a time",
+   "files": [
+    "extension/popup.js"
+   ],
+   "pillar": "D",
+   "principle": "Choice Overload",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Priority: expired-trial CTA > step-up > milestone > review > cross-sell; render the first eligible only."
+  },
+  {
+   "priority": "P1",
+   "title": "Rewrite permission and Google identity microcopy",
+   "files": [
+    "extension/popup.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "AT10, AT11."
+  },
+  {
+   "priority": "P1",
+   "title": "Gate cross-sell and milestone upsells by tenure",
+   "files": [
+    "extension/popup.js"
+   ],
+   "pillar": "E",
+   "principle": "Fogg Behavior Model",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "A5: paid >= 30 days; A3: trial day >= 5 or post-trial."
+  },
+  {
+   "priority": "P2",
+   "title": "Raise minimum text size to 12px and delete dead nodes",
+   "files": [
+    "extension/popup.html"
+   ],
+   "pillar": "C",
+   "principle": "Fitts's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "CSS pass; delete sr-compat nodes."
+  }
+ ]
+}

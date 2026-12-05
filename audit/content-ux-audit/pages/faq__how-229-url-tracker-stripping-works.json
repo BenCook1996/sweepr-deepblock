@@ -1,0 +1,332 @@
+{
+ "slug": "faq__how-229-url-tracker-stripping-works",
+ "url": "/faq/how-229-url-tracker-stripping-works",
+ "file": "website/faq/how-229-url-tracker-stripping-works.html",
+ "grade": "D",
+ "gradeRationale": "Mechanism and numbers check out against extension/rules/tracker_params.json (229 removeParams, main_frame/sub_frame), which is real proof of work. But \"without breaking carts or login links\" is asserted, not explained; the list is not published; and the rule silently exempts the maker's own sites (excludedRequestDomains sweeprdeepblock.com, sweeprcleaner.com, sweeprvpn.com), which a privacy page must disclose. [Verifier: lowered from C because it omits the same undisclosed self-exemption (excludedRequestDomains sweeprdeepblock.com, sweeprcleaner.com, sweeprvpn.com in extension/rules/tracker_params.json) that holds /guides/strip-utm-fbclid-gclid-tracking-links at D; on a privacy explainer that omission is trust-eroding]",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "Specific and true, but hides a self-exemption and does not show the list it counts.",
+ "aiTells": [
+  {
+   "id": "faq__how-229-url-tracker-stripping-works-AT1",
+   "location": "website/faq/how-229-url-tracker-stripping-works.html:136",
+   "element": "h1",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "How Does 229-Parameter URL Tracker Stripping Work?",
+   "draft": "How Does Sweepr DeepBlock Strip Tracking Tags From Links?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "How Does Sweepr DeepBlock Strip Tracking Tags From Links?",
+     "verdict": "rejected",
+     "notes": "C12/C2: the rewrite drops '229', the number in the slug and the main search term, and the only thing a competitor cannot copy. Keep it: 'How Does Sweepr DeepBlock Strip 229 Tracking Tags From Links?' (61 chars).",
+     "revised": "How Does Sweepr DeepBlock Strip 229 Tracking Tags From Links?"
+    },
+    {
+     "round": 2,
+     "proposal": "How Does Sweepr DeepBlock Strip 229 Tracking Tags From Links?",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "How Does Sweepr DeepBlock Strip 229 Tracking Tags From Links?",
+   "iterationNote": "R1 restored the '229' keyword; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-229-url-tracker-stripping-works-AT2",
+   "location": "website/faq/how-229-url-tracker-stripping-works.html:142",
+   "element": "body paragraph 1",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "When you click a link from search, email, or social feeds, sites add tracking tags to follow you across stores.",
+   "draft": "Ad networks add tags like fbclid or gclid to links so they can tie your click to your profile. Strip the tag and the shop still loads, but the ad network loses that link.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Ad networks add tags like fbclid or gclid to links so they can tie your click to your profile. Strip the tag and the shop still loads, but the ad network loses that link.",
+     "verdict": "approved",
+     "notes": "Pass: names real tags and the outcome."
+    }
+   ],
+   "final": "Ad networks add tags like fbclid or gclid to links so they can tie your click to your profile. Strip the tag and the shop still loads, but the ad network loses that link.",
+   "iterationNote": "R1 approved: added fbclid/gclid and what stripping changes.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-229-url-tracker-stripping-works-AT3",
+   "location": "website/faq/how-229-url-tracker-stripping-works.html:143",
+   "element": "body paragraph 2",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "I built my 229-tag browser rule to strip these trackers right away without breaking carts or login links.",
+   "draft": "It is one browser rule with a list of 229 tag names. Your browser removes them from the address before the page loads. Other parts of the link, like a basket ID or login code, are left alone because they are not on the list.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "It is one browser rule with a list of 229 tag names. Your browser removes them from the address before the page loads. Other parts of the link, like a basket ID or login code, are left alone because they are not on the list.",
+     "verdict": "approved",
+     "notes": "Pass: mechanism exact (1 param-stripping rule, 229 names, canon); explains why carts survive."
+    }
+   ],
+   "final": "It is one browser rule with a list of 229 tag names. Your browser removes them from the address before the page loads. Other parts of the link, like a basket ID or login code, are left alone because they are not on the list.",
+   "iterationNote": "R1 approved: 'without breaking carts' now has its reason.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-229-url-tracker-stripping-works-AT4",
+   "location": "website/faq/how-229-url-tracker-stripping-works.html:141",
+   "element": "answer card h2",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Full Answer and Verified Details",
+   "draft": "Which tags go, and which stay",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Which tags go, and which stay",
+     "verdict": "approved",
+     "notes": "Pass."
+    }
+   ],
+   "final": "Which tags go, and which stay",
+   "iterationNote": "R1 approved: specific heading.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-229-url-tracker-stripping-works-AT5",
+   "location": "website/faq/how-229-url-tracker-stripping-works.html:144-148",
+   "element": "h3 + Key Facts list",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Key Facts at a Glance: \"Strips fbclid, gclid, ttclid, msclkid, and utm tags.\" \"Runs at the network layer before the page opens.\" \"Works during your 7-day trial and every Pro plan.\"",
+   "draft": "Delete the heading and list. The three bullets repeat the two paragraphs above them word for word in meaning.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete the heading and list. The three bullets repeat the two paragraphs above them word for word in meaning.",
+     "verdict": "approved",
+     "notes": "Pass: delete duplicate list."
+    }
+   ],
+   "final": "Delete the heading and list. The three bullets repeat the two paragraphs above them word for word in meaning.",
+   "iterationNote": "R1 approved deletion.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-229-url-tracker-stripping-works-AT6",
+   "location": "website/faq/how-229-url-tracker-stripping-works.html:153-154",
+   "element": "next-step section h2 + intro",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Try or Compare Sweepr DeepBlock Next / Start a 7-day no-card trial, check live test scores, or compare flat annual plans.",
+   "draft": "See the full list / Read my guide to stripping utm, fbclid and gclid tags, with the full list of 229.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "See the full list / Read my guide to stripping utm, fbclid and gclid tags, with the full list of 229.",
+     "verdict": "approved",
+     "notes": "Pass: guide exists (website/guides/strip-utm-fbclid-gclid-tracking-links.html)."
+    }
+   ],
+   "final": "See the full list / Read my guide to stripping utm, fbclid and gclid tags, with the full list of 229.",
+   "iterationNote": "R1 approved after checking the guide exists.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Publish the 229 tag names from extension/rules/tracker_params.json as a collapsible list (details/summary) on this page or link /guides/strip-utm-fbclid-gclid-tracking-links#list.",
+  "A before/after address-bar pair: a real link with fbclid and utm_source, and the same link after the rule fires."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Write Conversationally",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:136 '229-Parameter URL Tracker Stripping' is jargon in a question",
+   "fix": "AT1 draft."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:144-148 'Key Facts at a Glance' bullets restate website/faq/how-229-url-tracker-stripping-works.html:137-143; JSON-LD at website/faq/how-229-url-tracker-stripping-works.html:52 repeats the whole answer a third time",
+   "fix": "Delete the h3 and ul at website/faq/how-229-url-tracker-stripping-works.html:144-148. Keep the answer once in visible copy (JSON-LD may mirror it)."
+  },
+  {
+   "principle": "Practice Progressive Disclosure",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+   "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+   "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/faq__how-229-url-tracker-stripping-works.json tapSamples ['FAQ 23x48'] at all 3 viewports (breadcrumb link website/faq/how-229-url-tracker-stripping-works.html:130) is under the WCAG 2.2 24px minimum width",
+   "fix": "nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; min-width:24px; min-height:24px; padding:0 4px; }"
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:141 h2 'Full Answer and Verified Details' is identical on all 12 answer pages and nothing on the page is shown being verified",
+   "fix": "Use an h2 that names what the section answers (drafts in aiTells)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "One paragraph line exceeds 90 characters despite max-w-prose",
+   "evidence": "render/faq__how-229-url-tracker-stripping-works.json desktop maxLineCh and longLinesOver90ch",
+   "fix": "main p.max-w-prose, main ul.max-w-prose { max-width: 34rem; } (about 70 characters at 16px)"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+   "evidence": "render/faq__how-229-url-tracker-stripping-works.json mobile tapUnder24=1, tapSamples ['FAQ 23x48']",
+   "fix": "nav[aria-label=\"Breadcrumb\"] a { padding: 0 4px; min-width: 24px; display:inline-flex; align-items:center; }"
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Undisclosed exemption: tags are not stripped on the maker's own domains",
+   "evidence": "extension/rules/tracker_params.json rule id 6 condition.excludedRequestDomains [sweeprdeepblock.com, sweeprcleaner.com, sweeprvpn.com]",
+   "fix": "Either remove the exemption or add: 'I do not strip tags on my own sites (sweeprdeepblock.com, sweeprcleaner.com, sweeprvpn.com) so I can see which page sent you. No ad network gets that data.' Verify the last clause against nav.js first."
+  }
+ ],
+ "lifecycle": [],
+ "technicalSeo": [
+  {
+   "issue": "FAQPage JSON-LD re-added on a held page although the tech SEO log records FAQPage schema as removed site-wide; Google only shows FAQ rich results for a small set of authoritative government and health sites, so it earns nothing here",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:52 \"@type\":\"FAQPage\"; registry CL-tech-seo-log",
+   "fix": "Remove the FAQPage node and keep only BreadcrumbList (log as registry conflict CL-tech-seo-log)."
+  },
+  {
+   "issue": "Thin page: about 95 to 140 words of unique answer inside a shared 7-button template; competes with an existing indexed page on the same intent",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:137-148; harness word count of main prose under 140",
+   "fix": "Before the Prune-Before-Launch Gate clears, either add the missing detail listed in contentIssues or fold the answer into the stronger existing page (see registryConflicts). Do not add to sitemap before the gate."
+  },
+  {
+   "issue": "Date pill uses US order on an en-GB page and differs from the site's 'Last verified 4 Dec 2026' card",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:134 'Last Updated: Dec 3, 2026'",
+   "fix": "'Last checked 3 Dec 2026 by Benjamin Cook'"
+  },
+  {
+   "issue": "og:image is the scam-shop search slide, unrelated to link tags",
+   "evidence": "website/faq/how-229-url-tracker-stripping-works.html:26 slide-4-scam-shop-search.png",
+   "fix": "Use the before/after address-bar image once made."
+  },
+  {
+   "issue": "Overlaps /guides/strip-utm-fbclid-gclid-tracking-links (registry SEO-guides__strip-utm-fbclid-gclid-tracking-links)",
+   "evidence": "website/guides/strip-utm-fbclid-gclid-tracking-links.html h1",
+   "fix": "Link the guide as the only secondary link."
+  }
+ ],
+ "deleteList": [
+  "website/faq/how-229-url-tracker-stripping-works.html:144-148 Key Facts list.",
+  "website/faq/how-229-url-tracker-stripping-works.html:157-162 buttons except the tracking-tags guide link."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-tech-seo-log",
+   "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/how-229-url-tracker-stripping-works.html:52, keep BreadcrumbList",
+   "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result.",
+   "tribunalId": "TR-23",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove the FAQPage node from all 13 held FAQ pages; keep BreadcrumbList and the visible Q&A text. Do not apply this sweep to the 1337x winner (needs its own ruling). Verify: grep -c FAQPage website/faq/*.html returns 0 and Rich Results Test is clean."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Replace the generic nextStepHeading block (website/faq/how-229-url-tracker-stripping-works.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+   "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches.",
+   "tribunalId": "TR-20",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Each answer shows 1 primary and 1 secondary button, set from a per-page config (not hand-coded 12 times). The other existing links stay as plain-text internal links, keeping data-sweepr-related. Keep id=nextStepHeading. Verify by crawl diff that internal links from each FAQ to /pricing, /download and /benchmarks are not lost. Ship before the gate."
+  },
+  {
+   "registryId": "CL-P2",
+   "proposedChange": "Change h1 at website/faq/how-229-url-tracker-stripping-works.html:136 and og:image at website/faq/how-229-url-tracker-stripping-works.html:26",
+   "why": "Plain-language question; matching share image.",
+   "tribunalId": "TR-21",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve the meta fixes for browsing-history, YouTube (mid-roll) and cancel. h1/title edits must keep question phrasing and the core terms ('229 URL tracker', 'auto-reject cookie pop-ups'). Each new og:image must be unique per page with a versioned filename. The Tab & RAM Tamer rename follows TR-65's one-sweep rule. Drop 'without losing form text' unless a test shows discarded tabs keep form input. All before the gate."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P1",
+   "title": "Disclose or drop the own-domain exemption",
+   "files": [
+    "website/faq/how-229-url-tracker-stripping-works.html",
+    "extension/rules/tracker_params.json"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Add the disclosure sentence or remove excludedRequestDomains."
+  },
+  {
+   "priority": "P1",
+   "title": "Show the list and a before/after link",
+   "files": [
+    "website/faq/how-229-url-tracker-stripping-works.html"
+   ],
+   "pillar": "A",
+   "principle": "Practice Progressive Disclosure",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "<details><summary>See all 229 tags</summary>...</details> generated from tracker_params.json."
+  },
+  {
+   "priority": "P2",
+   "title": "Remove FAQPage JSON-LD",
+   "files": [
+    "website/faq/how-229-url-tracker-stripping-works.html"
+   ],
+   "pillar": "E",
+   "principle": "Occam's Razor",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Delete the FAQPage object from the @graph at website/faq/how-229-url-tracker-stripping-works.html:52; keep BreadcrumbList. Tribunal: CL-tech-seo-log."
+  },
+  {
+   "priority": "P2",
+   "title": "Delete the Key Facts list and fix the breadcrumb tap target",
+   "files": [
+    "website/faq/how-229-url-tracker-stripping-works.html",
+    "website/style.css"
+   ],
+   "pillar": "B",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Remove website/faq/how-229-url-tracker-stripping-works.html:144-148. Add to style.css: nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; align-items:center; min-width:24px; min-height:24px; padding:0 4px; }"
+  },
+  {
+   "priority": "P2",
+   "title": "Cap prose width and fix date format",
+   "files": [
+    "website/faq/how-229-url-tracker-stripping-works.html",
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "style.css: main p.max-w-prose { max-width: 34rem; }. Pill at website/faq/how-229-url-tracker-stripping-works.html:134: 'Last checked 3 Dec 2026 by Benjamin Cook'."
+  }
+ ]
+}

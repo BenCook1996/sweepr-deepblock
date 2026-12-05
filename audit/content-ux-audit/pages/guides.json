@@ -1,0 +1,542 @@
+{
+ "slug": "guides",
+ "url": "/guides",
+ "file": "website/guides/index.html",
+ "grade": "C",
+ "gradeRationale": "A tidy, correctly counted index (4+4+4+5 = 17 cards matching the h1) with honest-ish card blurbs copied from each meta description. But the hero offers 6 equal-weight buttons, the intro is a spec sheet (FKGL 11.98), cards are grouped by technology rather than by the reader's problem, and the Twitch card promises a fix the guide says the product cannot give.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "C"
+ },
+ "summary": "Works as a list, fails as a router: a reader with \"YouTube keeps lagging\" has to parse 17 technical titles and 6 hero buttons to find their fix.",
+ "aiTells": [
+  {
+   "id": "hub-AT1",
+   "location": "website/guides/index.html:176",
+   "element": "hero intro",
+   "type": "Feature-not-outcome",
+   "swapTestFail": true,
+   "before": "17 field-tested engineering guides built around SWEEPR Deepblock v1.4.1: 20,000 EasyList static ad/tracker DNR rules, 18 cryptominer rules, 229 tracking parameter URL stripping, active GDPR cookie rejection, and Total Tab & RAM Tamer across Chrome, Edge, Brave, Opera, and Firefox.",
+   "draft": "Pick the problem you have. Each guide gives the fix first, then says what Sweepr DeepBlock does and what it can't do. I name the exact rule or file behind every claim.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pick the problem you have. Each guide gives the fix first, then says what Sweepr DeepBlock does and what it can't do. I name the exact rule or file behind every claim.",
+     "verdict": "rejected",
+     "notes": "C2/C6: 'I name the exact rule or file behind every claim' is a promise the guide rewrites now break (they drop rule numbers for plain words), so cut it. 'Pick the problem you have' is fine, but 'Each guide gives the fix first, then...' is a three-part rhythm (C5) that any blog hub could use. Rewrite as: \"17 guides, one problem each. Every guide starts with the fix, then says plainly what Sweepr DeepBlock v1.4.1 can't do, like Twitch mid-rolls.\"",
+     "revised": "17 guides, one problem each. Every guide starts with the fix, then says plainly what Sweepr DeepBlock v1.4.1 can't do, like Twitch mid-rolls."
+    },
+    {
+     "round": 2,
+     "proposal": "17 guides, one problem each. Every guide starts with the fix, then says plainly what Sweepr DeepBlock v1.4.1 can't do, like Twitch mid-rolls.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "17 guides, one problem each. Every guide starts with the fix, then says plainly what Sweepr DeepBlock v1.4.1 can't do, like Twitch mid-rolls.",
+   "iterationNote": "R1 caught: 'I name the exact rule or file behind every claim' is a promise the guide rewrites now break (they drop rule numbers for plain words), so cut it; R2 fixed it and was approved.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT2",
+   "location": "website/guides/index.html:174",
+   "element": "hero badge",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.1 • 36,019 Static DNR Rules",
+   "draft": "Delete. The rule count is repeated in the intro and every guide.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete. The rule count is repeated in the intro and every guide.",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved the deletion: the 36,019 count already appears in every guide, so the badge was pure repetition."
+    }
+   ],
+   "final": "Delete. The rule count is repeated in the intro and every guide.",
+   "iterationNote": "R1 approved the deletion: the 36,019 count already appears in every guide, so the badge was pure repetition.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT3",
+   "location": "website/guides/index.html:190",
+   "element": "category h2",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Streaming Video & Anti-Adblock Stealth",
+   "draft": "YouTube, Twitch and \"turn off your ad blocker\" walls",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "YouTube, Twitch and \"turn off your ad blocker\" walls",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: swaps internal jargon ('SSAI', 'Stealth') for the three problems readers actually search for."
+    }
+   ],
+   "final": "YouTube, Twitch and \"turn off your ad blocker\" walls",
+   "iterationNote": "R1 approved: swaps internal jargon ('SSAI', 'Stealth') for the three problems readers actually search for.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT4",
+   "location": "website/guides/index.html:193",
+   "element": "category description",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Chrome Manifest V3 YouTube filtering, CPU lag diagnostics, Twitch SSAI reality, and anti-adblock overlay bypass.",
+   "draft": "Video ads, a laggy player, and sites that block you for using a blocker.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Video ads, a laggy player, and sites that block you for using a blocker.",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: nav copy that names reader symptoms instead of 'MV3 filtering' and 'SSAI reality'; information scent beats mechanism here."
+    }
+   ],
+   "final": "Video ads, a laggy player, and sites that block you for using a blocker.",
+   "iterationNote": "R1 approved: nav copy that names reader symptoms instead of 'MV3 filtering' and 'SSAI reality'; information scent beats mechanism here.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT5",
+   "location": "website/guides/index.html:205",
+   "element": "Twitch card blurb",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Why generic MV3 adblockers show purple screens on Twitch SSAI mid-rolls, what SWEEPR v1.4.1 blocks vs VAFT / TTV LOL PRO workarounds.",
+   "draft": "Sweepr DeepBlock can't remove Twitch's own mid-roll ads. This guide shows what can, and what each option costs you.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock can't remove Twitch's own mid-roll ads. This guide shows what can, and what each option costs you.",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: leads with the honest limit (no Twitch mid-roll blocking), which matches the Twitch guide and builds trust."
+    }
+   ],
+   "final": "Sweepr DeepBlock can't remove Twitch's own mid-roll ads. This guide shows what can, and what each option costs you.",
+   "iterationNote": "R1 approved: leads with the honest limit (no Twitch mid-roll blocking), which matches the Twitch guide and builds trust.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT6",
+   "location": "website/guides/index.html:216",
+   "element": "category h2",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Search, Finance & Social Feed Filtering",
+   "draft": "Google, Yahoo Finance, Reddit and X",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Google, Yahoo Finance, Reddit and X",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: plain site names replace 'Search, Finance & Social Feed Filtering'."
+    }
+   ],
+   "final": "Google, Yahoo Finance, Reddit and X",
+   "iterationNote": "R1 approved: plain site names replace 'Search, Finance & Social Feed Filtering'.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT7",
+   "location": "website/guides/index.html:219",
+   "element": "category description",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Google Search Sponsored ads & &udm=14, Yahoo Finance Ad-Shield stealth, Reddit Shreddit/Old Reddit, and X / Twitter.",
+   "draft": "Ads in Google, Yahoo Finance, Reddit and X.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Ads in Google, Yahoo Finance, Reddit and X.",
+     "verdict": "rejected",
+     "notes": "C10 redundancy: 'Ads in Google, Yahoo Finance, Reddit and X.' repeats the h2 above it word for word. Use the line to add what the h2 can't: \"Sponsored search results, autoplay finance videos and feed ads, plus the ones no extension can remove, like promoted posts on X.\"",
+     "revised": "Sponsored search results, autoplay finance videos and feed ads, plus the ones no extension can remove, like promoted posts on X."
+    },
+    {
+     "round": 2,
+     "proposal": "Sponsored search results, autoplay finance videos and feed ads, plus the ones no extension can remove, like promoted posts on X.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "Sponsored search results, autoplay finance videos and feed ads, plus the ones no extension can remove, like promoted posts on X.",
+   "iterationNote": "R1 caught: 'Ads in Google, Yahoo Finance, Reddit and X.' repeats the h2 above it word for word; R2 fixed it and was approved.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT8",
+   "location": "website/guides/index.html:245",
+   "element": "category description",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Active GDPR CMP rejection with scroll recovery, client-side Meta Pixel blocking, 229 tracking parameters URL stripping, and shopping retargeting.",
+   "draft": "Cookie banners, the Facebook Pixel, tracking tags in links and shopping ads that follow you.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Cookie banners, the Facebook Pixel, tracking tags in links and shopping ads that follow you.",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: four plain reader problems replace the CMP/param jargon list; no em-dash."
+    }
+   ],
+   "final": "Cookie banners, the Facebook Pixel, tracking tags in links and shopping ads that follow you.",
+   "iterationNote": "R1 approved: four plain reader problems replace the CMP/param jargon list; no em-dash.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT9",
+   "location": "website/guides/index.html:253",
+   "element": "Meta card blurb",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Block client-side connect.facebook.net/fbevents.js via MV3 DNR and strip fbclid links—plus an honest look at server-side Meta Conversions API (CAPI).",
+   "draft": "Block the Meta Pixel and strip fbclid from links. Plus the one kind of Meta tracking no extension can block.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Block the Meta Pixel and strip fbclid from links. Plus the one kind of Meta tracking no extension can block.",
+     "verdict": "rejected",
+     "notes": "C7/C3: 'Plus the one kind of Meta tracking no extension can block.' is a teaser fragment; name it. Change to: \"Block the Meta Pixel and strip fbclid from links. Plus the one thing no extension can block: Meta's server-side Conversions API.\"",
+     "revised": "Block the Meta Pixel and strip fbclid from links. Plus the one thing no extension can block: Meta's server-side Conversions API."
+    },
+    {
+     "round": 2,
+     "proposal": "Block the Meta Pixel and strip fbclid from links. Plus the one thing no extension can block: Meta's server-side Conversions API.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "Block the Meta Pixel and strip fbclid from links. Plus the one thing no extension can block: Meta's server-side Conversions API.",
+   "iterationNote": "R1 caught: 'Plus the one kind of Meta tracking no extension can block.' is a teaser fragment; name it; R2 fixed it and was approved.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT10",
+   "location": "website/guides/index.html:271",
+   "element": "category description",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Tab & RAM Tamer (Alt+Shift+Z), Vivaldi memory tuning, 18 cryptominer DNR rules, fake robot captchas, and popunder tab killing.",
+   "draft": "Slow tabs, hidden miners, fake \"I am not a robot\" pages and pop-under tabs.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Slow tabs, hidden miners, fake \"I am not a robot\" pages and pop-under tabs.",
+     "verdict": "approved",
+     "notes": "Approved: R1 approved: four reader symptoms replace the Alt+Shift+Z / 18-rule spec list."
+    }
+   ],
+   "final": "Slow tabs, hidden miners, fake \"I am not a robot\" pages and pop-under tabs.",
+   "iterationNote": "R1 approved: four reader symptoms replace the Alt+Shift+Z / 18-rule spec list.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT11",
+   "location": "website/guides/index.html:299",
+   "element": "CTA h2",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Test & Install v1.4.1 Across 5 Devices",
+   "draft": "Not sure you need it? Test your browser first",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Not sure you need it? Test your browser first",
+     "verdict": "rejected",
+     "notes": "C4/C1-style opener: 'Not sure you need it?' is a stock sales question. Make it a direct instruction: \"Test your browser before you install anything\".",
+     "revised": "Test your browser before you install anything"
+    },
+    {
+     "round": 2,
+     "proposal": "Test your browser before you install anything",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "Test your browser before you install anything",
+   "iterationNote": "R1 caught: 'Not sure you need it?' is a stock sales question; R2 fixed it and was approved.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT12",
+   "location": "website/guides/index.html:300",
+   "element": "CTA paragraph",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Run our Free Adblock Test Lab or install SWEEPR Deepblock free on Chrome, Edge, Brave, Opera, and Firefox.",
+   "draft": "The test lab shows in 30 seconds which ads and trackers get through your current setup. If you want to try Sweepr DeepBlock, it is free for 7 days with no card. After that, plans start at £1.99 for the first month.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The test lab shows in 30 seconds which ads and trackers get through your current setup. If you want to try Sweepr DeepBlock, it is free for 7 days with no card. After that, plans start at £1.99 for the first month.",
+     "verdict": "rejected",
+     "notes": "C10/C6: cut 'If you want to try Sweepr DeepBlock,' (throat-clearing). 'plans start at £1.99 for the first month' hides the £4.99 renewal price; say both. Name the test: it is the 8-point test lab and the site says 'under 30 seconds'. Rewrite: \"The 8-point test lab shows in under 30 seconds which ads and trackers get through your current setup. Sweepr DeepBlock is free for 7 days with no card, then £1.99 for the first month and £4.99 after.\"",
+     "revised": "The 8-point test lab shows in under 30 seconds which ads and trackers get through your current setup. Sweepr DeepBlock is free for 7 days with no card, then £1.99 for the first month and £4.99 a month after, or £29.99 a year."
+    },
+    {
+     "round": 2,
+     "proposal": "The 8-point test lab shows in under 30 seconds which ads and trackers get through your current setup. Sweepr DeepBlock is free for 7 days with no card, then £1.99 for the first month and £4.99 a month after, or £29.99 a year.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes fully addressed; no clichés, facts match the canonical brief, front-loaded, passes Swap and Topic Swap tests."
+    }
+   ],
+   "final": "The 8-point test lab shows in under 30 seconds which ads and trackers get through your current setup. Sweepr DeepBlock is free for 7 days with no card, then £1.99 for the first month and £4.99 a month after, or £29.99 a year.",
+   "iterationNote": "R1 caught: cut 'If you want to try Sweepr DeepBlock,' (throat-clearing); R2 fixed it and was approved.",
+   "status": "final"
+  },
+  {
+   "id": "hub-AT13",
+   "location": "website/guides/index.html:323",
+   "element": "Next Steps card 3 microcopy",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Keep renewals flat with 1-click portal cancellation.",
+   "draft": "Cancel in one click from your account page.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Cancel in one click from your account page.",
+     "verdict": "rejected",
+     "notes": "C2 Swap Test fail and C9: 'Cancel in one click from your account page' works for any subscription product, and this card links to /pricing under 'Compare Plans', so the reader wants the price. Replace with: \"£1.99 for your first month, then £4.99. Cancel in one click.\" (canonical pricing; keeps the cancel reassurance).",
+     "revised": "£1.99 for your first month, then £4.99 a month or £29.99 a year to keep every guide's fix after day 7. Cancel in one click."
+    },
+    {
+     "round": 2,
+     "proposal": "£1.99 for your first month, then £4.99 a month or £29.99 a year to keep every guide's fix after day 7. Cancel in one click.",
+     "verdict": "rejected",
+     "notes": "C6 overclaim: 'to keep every guide's fix' is false. Several guide fixes are not Sweepr DeepBlock features: &udm=14, notification resets and the Twitch tools are free and need no plan. Rewrite: \"£1.99 for your first month, then £4.99 a month or £29.99 a year to keep Pro features after day 7. Cancel in one click.\"",
+     "revised": "£1.99 for your first month, then £4.99 a month or £29.99 a year to keep Pro features after day 7. Cancel in one click."
+    },
+    {
+     "round": 3,
+     "proposal": "£1.99 for your first month, then £4.99 a month or £29.99 a year to keep Pro features after day 7. Cancel in one click.",
+     "verdict": "approved",
+     "notes": "Approved: overclaim removed; canonical pricing, states the day-8 Pro gate, calm cancel line, fits the card."
+    }
+   ],
+   "final": "£1.99 for your first month, then £4.99 a month or £29.99 a year to keep Pro features after day 7. Cancel in one click.",
+   "iterationNote": "R1 caught a generic cancel line that fit any product; R2 added canonical pricing but overclaimed 'every guide's fix'; R3 scoped it to Pro features after day 7.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "One thumbnail per guide card, cropped from that guide's before/after screenshot (once made), so the index shows results not titles.",
+  "A \"last checked\" date per card, pulled from each guide's dateModified, so \"Verified\" in the h1 means something."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "website/guides/index.html:162-168 status card is the first thing in <main>; screenshots/guides.desktop.fold.jpg shows status card, badge, h1, 4-line intro and 6 buttons before the first guide card at ~y=880.",
+   "fix": "Move #glueStatusCard to the page end; cut the intro to AT1; first category starts above the fold at 1440x900."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "computeFkglFromHtml FKGL 11.98 over 524 words; card blurbs reuse meta descriptions (\"Next.js Ad-Shield anti-adblock containers\", website/guides/index.html:227).",
+   "fix": "Write card blurbs as the reader's symptom (AT5, AT9) rather than reusing meta descriptions."
+  },
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Fail",
+   "evidence": "Category h2s at website/guides/index.html:190, 216, 242, 268 name technologies (\"Anti-Adblock Stealth\", \"Pixels & URL Tracking\").",
+   "fix": "AT3, AT6 rewrites; group by symptom."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "countEmDashes: 1 (website/guides/index.html:253).",
+   "fix": "AT9."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Hick's Law",
+   "status": "Fail",
+   "evidence": "Hero has 6 equal buttons (website/guides/index.html:178-183): trial, test lab, RAM calculator, benchmarks, vs Total Adblock, pricing; screenshot shows \"Pricing\" wrapping alone to a second row.",
+   "fix": "Keep \"Start 7-Day Free Trial\" (.btn-go) and one text link \"Test your browser first\". Delete the other 4."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "Twitch card title \"Blocking Twitch Mid-Roll Ads Without Black or Purple Screens\" (website/guides/index.html:204) leads to a guide that says the product ships zero Twitch SSAI rules (guides/how-to-block-twitch-midroll-commercials-without-black-screen.html:182).",
+   "fix": "AT5 blurb."
+  },
+  {
+   "law": "Chunking",
+   "status": "Needs Work",
+   "evidence": "Category 4 has 5 unrelated guides (RAM, Vivaldi, miners, fake captcha, pop-unders) (website/guides/index.html:268-293).",
+   "fix": "Split into \"Slow browser\" (RAM, Vivaldi, miners) and \"Scam pages and pop-ups\" (captcha, pop-unders)."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Needs Work",
+   "evidence": "The cookie guide, the only UK-specific one and the footer's 2nd guide link, sits 9th in the list (website/guides/index.html:247).",
+   "fix": "Order categories by search demand: YouTube, cookies, slow browser, search/social, scams."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "3 lines over 90ch (max 91ch) in category descriptions (max-w-6xl container).",
+   "evidence": "render/guides.json desktop.longLinesOver90ch",
+   "fix": "section > p.text-sm { max-width: 68ch; }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "6 hero buttons stack to 6 rows on 390px; page is 7481px tall.",
+   "evidence": "render/guides.json mobile.docHeightPx; screenshots/guides.mobile.fold.jpg",
+   "fix": "Hick's Law fix above removes 4 buttons."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "No search or filter for 17 items; acceptable now, needed past ~25.",
+   "evidence": "website/guides/index.html:188-294",
+   "fix": "Add symptom jump links at the top (\"YouTube | Cookies | Slow browser | Scams\") as anchors."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "CTA says \"install SWEEPR Deepblock free\" while every guide relies on Pro features that stop on day 8.",
+   "evidence": "website/guides/index.html:300; extension/background.js:854-862 (buildFullProEntitlementsList: pro_ad_and_video_shield, pro_cookie_autoreject, pro_tracker_param_stripping, pro_element_zapper, pro_tab_and_ram_tamer); website/pricing.html:360",
+   "fix": "AT12 rewrite."
+  },
+  {
+   "issue": "Mobile sticky bar: \"14-Day Money-Back Guarantee\" + \"Install Now\" vs hero \"Start 7-Day Free Trial\".",
+   "evidence": "website/guides/index.html:359-362",
+   "fix": "Sub-line \"Free for 7 days. No card.\", button \"Start free trial\"."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Hub pushes trial before the reader has opened a guide (hero .btn-go first).",
+   "evidence": "website/guides/index.html:178",
+   "fix": "Hub CTA should route to a guide; make the trial a secondary text link."
+  },
+  {
+   "stage": "Adoption",
+   "issue": "No \"after you install\" path; existing users looking for how-to help get the same trial pitch.",
+   "evidence": "website/guides/index.html:296-306",
+   "fix": "Add a line under the h1: \"Already installed? Start with the YouTube or cookie guide.\""
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "CollectionPage JSON-LD has no hasPart/ItemList of the 17 guides; the list exists only in HTML.",
+   "evidence": "website/guides/index.html:36",
+   "fix": "Add an ItemList of 17 URLs to the CollectionPage (registry SEO-guides schema change; tribunal)."
+  },
+  {
+   "issue": "No image in <main>; og:image is generated (/og/guides.png 200).",
+   "evidence": "render/guides.json desktop.images=0",
+   "fix": "Card thumbnails (proofOfWork item 1)."
+  }
+ ],
+ "deleteList": [
+  "4 of 6 hero buttons (website/guides/index.html:180-183: RAM Calculator, Benchmarks, vs Total Adblock, Pricing): off-task on a guide index.",
+  "Hero badge \"SWEEPR Deepblock v1.4.1 • 36,019 Static DNR Rules\" (website/guides/index.html:174): repeats the intro.",
+  "Next Steps section (website/guides/index.html:307-326): duplicates the CTA block directly above it (registry CL-P1-3).",
+  "\"4 Guides\" / \"5 Guides\" count pills (website/guides/index.html:191, 217, 243, 269): the reader can see the cards."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-guides",
+   "proposedChange": "h1 \"Ad-Block, Cookie and RAM Guides: 17 Fixes for Chrome, Edge, Brave, Opera and Firefox\" (drop \"Technical\" and \"Verified\" unless dates are shown).",
+   "why": "\"Verified\" is unbacked on the page; \"Technical\" sets the wrong reader expectation.",
+   "tribunalId": "TR-37",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Hub h1 as drafted (keeps Ad-Block / Cookie / RAM). X/Twitter h1 becomes 'Stop Promoted Posts and Spam Ads on X / Twitter Web: What Works and What Doesn't', keeping 'Spam Ads' and 'Promoted Posts'. Titles unchanged."
+  },
+  {
+   "registryId": "SEO-guides",
+   "proposedChange": "Add ItemList of the 17 guides to CollectionPage JSON-LD.",
+   "why": "Schema matches the visible list.",
+   "tribunalId": "TR-39",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "ItemList URLs must be exactly the 17 canonical sitemap URLs (no 410'd or 301'd slugs). Verify against sitemap.xml and with Rich Results Test."
+  },
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Move #glueStatusCard (website/guides/index.html:162) to the bottom of <main>.",
+   "why": "It is the first element and pushes the list down.",
+   "tribunalId": "TR-31",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Move #glueStatusCard below the answer box (not to the bottom of <main>) on all 18 guides; keep the id; cut its second sentence. Verify with render data: the h1 and answer box appear in the first 390px mobile viewport."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Delete Next Steps (website/guides/index.html:307).",
+   "why": "Duplicate of the CTA block.",
+   "tribunalId": "TR-32",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Merge Next Steps into the CTA block instead of deleting it: at most 3 buttons, other links kept as text with data-sweepr-related. Verify by crawl diff that each guide's internal links to /pricing, /download and /benchmarks stay the same or increase. With links preserved, the edit can ship before the gate."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Cut hero to one primary and one secondary action",
+   "files": [
+    "website/guides/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Hick's Law",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Delete website/guides/index.html:180-183; keep trial button and test-lab link."
+  },
+  {
+   "priority": "P0",
+   "title": "Fix the Twitch card promise",
+   "files": [
+    "website/guides/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT5."
+  },
+  {
+   "priority": "P1",
+   "title": "Regroup cards by symptom and rewrite blurbs",
+   "files": [
+    "website/guides/index.html"
+   ],
+   "pillar": "B",
+   "principle": "Focus on User Outcomes, Not Features",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "AT3-AT10; split category 4; reorder by demand."
+  },
+  {
+   "priority": "P1",
+   "title": "State the day-8 rule in the CTA",
+   "files": [
+    "website/guides/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT12."
+  },
+  {
+   "priority": "P2",
+   "title": "Add card thumbnails",
+   "files": [
+    "website/guides/index.html"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "proofOfWork item 1."
+  }
+ ]
+}

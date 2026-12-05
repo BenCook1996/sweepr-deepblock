@@ -1,0 +1,384 @@
+{
+ "slug": "faq",
+ "url": "/faq",
+ "file": "website/faq/index.html",
+ "grade": "D",
+ "gradeRationale": "Clean, fast and readable (LCP 68-136ms, 0 overflow, 0 contrast fails in render/faq.json), but it is a flat grid of 12 identical cards with no grouping, no visible link affordance, and ledes copied word for word from the answer pages. Two cards repeat false or misleading claims from their pages (index.html:183 \"stores zero web history\"; index.html:163 uBOL as Chrome-only), and the intro promises proof the answer pages do not contain.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "A tidy but templated index that republishes two credibility problems. Group it, add a support route, and fix the two cards.",
+ "aiTells": [
+  {
+   "id": "faq-AT1",
+   "location": "website/faq/index.html:137",
+   "element": "intro paragraph",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "I answer every common question below in plain English. Click any topic to read the full answer and check the proof.",
+   "draft": "Short answers on price, cancelling, refunds, browsers and privacy. Tap a question for the full answer.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Short answers on price, cancelling, refunds, browsers and privacy. Tap a question for the full answer.",
+     "verdict": "approved",
+     "notes": "Pass: lists the topics; short."
+    }
+   ],
+   "final": "Short answers on price, cancelling, refunds, browsers and privacy. Tap a question for the full answer.",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq-AT2",
+   "location": "website/faq/index.html:183",
+   "element": "card: browsing history",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "No. Sweepr DeepBlock stores zero web history, and I run zero Meta, Reddit, or Bing ad pixels on this site.",
+   "draft": "No. I never see the pages you visit, and no web address is sent to my server. Here is exactly what does leave your browser.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "No. I never see the pages you visit, and no web address is sent to my server. Here is exactly what does leave your browser.",
+     "verdict": "approved",
+     "notes": "Pass: true (see track-browsing-history AT1) and points to the full list."
+    }
+   ],
+   "final": "No. I never see the pages you visit, and no web address is sent to my server. Here is exactly what does leave your browser.",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq-AT3",
+   "location": "website/faq/index.html:163",
+   "element": "card: vs uBOL",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Pick free uBlock Origin Lite if you only want Chrome ad blocking. Pick Sweepr DeepBlock if you want cookie clicks, idle tab sleep, and live updates.",
+   "draft": "Pick uBlock Origin Lite for a free ad blocker and nothing more. Pick Sweepr DeepBlock if you also want cookie pop-ups rejected and idle tabs put to sleep.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pick uBlock Origin Lite for a free ad blocker and nothing more. Pick Sweepr DeepBlock if you also want cookie pop-ups rejected and idle tabs put to sleep.",
+     "verdict": "rejected",
+     "notes": "C6 fairness: 'nothing more' undersells uBOL, which also blocks trackers. And the reader should know DeepBlock is paid after 7 days. Write: 'Pick uBlock Origin Lite for a free ad and tracker blocker. Pick Sweepr DeepBlock (paid after a 7-day trial) if you also want cookie pop-ups rejected and idle tabs put to sleep.' Match vs-ublock AT1.",
+     "revised": "Pick uBlock Origin Lite for a free ad and tracker blocker. Pick Sweepr DeepBlock (paid after a 7-day trial) if you also want cookie pop-ups rejected and idle tabs put to sleep."
+    },
+    {
+     "round": 2,
+     "proposal": "Pick uBlock Origin Lite for a free ad and tracker blocker. Pick Sweepr DeepBlock (paid after a 7-day trial) if you also want cookie pop-ups rejected and idle tabs put to sleep.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Pick uBlock Origin Lite for a free ad and tracker blocker. Pick Sweepr DeepBlock (paid after a 7-day trial) if you also want cookie pop-ups rejected and idle tabs put to sleep.",
+   "iterationNote": "R1 fixed an unfair uBOL jab and added the price fact; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq-AT4",
+   "location": "website/faq/index.html:151",
+   "element": "card: devices",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "One Sweepr DeepBlock Pro key covers up to 5 browsers or devices at the same time with zero extra fees.",
+   "draft": "One Pro key covers 5 browsers at once. Each browser you install it in uses one slot.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One Pro key covers 5 browsers at once. Each browser you install it in uses one slot.",
+     "verdict": "approved",
+     "notes": "Pass: slot rule true."
+    }
+   ],
+   "final": "One Pro key covers 5 browsers at once. Each browser you install it in uses one slot.",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq-AT5",
+   "location": "website/faq/index.html:171",
+   "element": "card: RAM Tamer",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Total Tab and RAM Tamer puts idle tabs to sleep after 10 minutes using native browser discard to free laptop RAM.",
+   "draft": "Tab & RAM Tamer puts a tab to sleep after 10 idle minutes so it stops using memory. It reloads when you click it.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Tab & RAM Tamer puts a tab to sleep after 10 idle minutes so it stops using memory. It reloads when you click it.",
+     "verdict": "approved",
+     "notes": "Pass: outcome plus behaviour; 'native browser discard' jargon gone."
+    }
+   ],
+   "final": "Tab & RAM Tamer puts a tab to sleep after 10 idle minutes so it stops using memory. It reloads when you click it.",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq-AT6",
+   "location": "website/faq/index.html:155",
+   "element": "card: cancel",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Open /login, sign in with your checkout email, and click Cancel Auto-Renewal. Your renewal stops in one click.",
+   "draft": "Sign in at sweeprdeepblock.com/login with your email code and click 1-Click Cancel Auto-Renewal. On the trial? There is nothing to cancel.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sign in at sweeprdeepblock.com/login with your email code and click 1-Click Cancel Auto-Renewal. On the trial? There is nothing to cancel.",
+     "verdict": "approved",
+     "notes": "Pass: label verified (login.html:232)."
+    }
+   ],
+   "final": "Sign in at sweeprdeepblock.com/login with your email code and click 1-Click Cancel Auto-Renewal. On the trial? There is nothing to cancel.",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq-AT7",
+   "location": "website/faq/index.html:192",
+   "element": "closing section h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Ready to Test Sweepr DeepBlock?",
+   "draft": "Still have a question?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Still have a question?",
+     "verdict": "rejected",
+     "notes": "C2 Swap Test fail: 'Still have a question?' fits any FAQ. Use the sole-trader fact: 'Ask me directly. I read every email myself.'",
+     "revised": "Ask me directly. I read every email myself."
+    },
+    {
+     "round": 2,
+     "proposal": "Ask me directly. I read every email myself.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Ask me directly. I read every email myself.",
+   "iterationNote": "R1 caught a Swap Test fail; R2 approved the sole-trader line.",
+   "status": "final"
+  },
+  {
+   "id": "faq-AT8",
+   "location": "website/faq/index.html:193-198",
+   "element": "closing section buttons",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Start 7-Day Free Trial / Compare Pro Plans / Run 8/8 Test Lab / View Benchmarks",
+   "draft": "Email me (/support) / Start 7-Day Free Trial (/download) / Customer Portal (/login)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Email me (/support) / Start 7-Day Free Trial (/download) / Customer Portal (/login)",
+     "verdict": "approved",
+     "notes": "Pass: three clear next steps, support first."
+    }
+   ],
+   "final": "Email me (/support) / Start 7-Day Free Trial (/download) / Customer Portal (/login)",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Add one line under the intro linking the outbound-data table from the history answer (\"What leaves your browser\") once it exists; that is the proof most FAQ readers want."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Write for Scannability",
+   "status": "Fail",
+   "evidence": "index.html:140-189 12 ungrouped cards; render/faq.json mobile docHeightPx 3727 (about 5 screens)",
+   "fix": "Group under 4 h2s: Price and trial (free, devices), Billing (cancel, refund), Browsers (Firefox, Safari, YouTube), Privacy and features (history, 229 tags, cookies, RAM Tamer, vs uBOL). Demote question titles to h3."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "index.html:143,147,155,159,163,167,175,179,183,187 are verbatim copies of each answer page's lede (e.g. faq/is-sweepr-deepblock-free.html:137)",
+   "fix": "On the hub show only the question as a link plus a one-line answer of 12 words or fewer; keep the full lede on the answer page."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Needs Work",
+   "evidence": "No support, email or /login link in main (index.html:128-200); only footer",
+   "fix": "Closing block AT7-AT8: 'Still have a question?' with Email me, Start trial, Customer Portal."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "index.html:137 'check the proof' promises evidence no answer page shows",
+   "fix": "AT1 draft."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Hick's Law",
+   "status": "Needs Work",
+   "evidence": "12 equal-weight choices in one grid (index.html:140-189)",
+   "fix": "4 labelled groups as above."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "Cards are whole-block <a> links with only a hover border (hover:border-emerald-400); no arrow or underline, so touch users get no cue (screenshot faq.mobile.fold.jpg)",
+   "fix": ".faq-card h2::after { content: ' \\2192'; color:#047857; } or a visible 'Read answer' text link."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Needs Work",
+   "evidence": "Cancel and refund are cards 4 and 5 (index.html:153-160), mid-grid, where scanning is weakest",
+   "fix": "Put the Billing group first or last."
+  },
+  {
+   "law": "Jakob's Law",
+   "status": "Needs Work",
+   "evidence": "FAQ hubs conventionally use grouped question lists or accordions; this uses marketing cards with h2 inside anchors",
+   "fix": "Grouped list of question links (or <details>) per group."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Page is 3,727px tall for 12 short answers",
+   "evidence": "render/faq.json mobile docHeightPx 3727",
+   "fix": "@media (max-width:767px){ .faq-card p { display:none; } } or grouped <details>."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Sticky 'Install Now' bar shows to customers who came to cancel or ask for a refund",
+   "evidence": "index.html:228-237 #mobileStickyDownloadBtn",
+   "fix": "Keep on the hub (mixed intent) but not on billing answers (see those pages)."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Hub republishes the false 'stores zero web history' claim",
+   "evidence": "index.html:183; contradicted by extension/background.js:2576-2611 and :993",
+   "fix": "AT2 draft."
+  },
+  {
+   "issue": "Hub repeats Chrome-only framing of uBOL",
+   "evidence": "index.html:163",
+   "fix": "AT3 draft."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Existing customers have no direct route to the portal from the FAQ body",
+   "evidence": "index.html:191-199 closing CTAs are all acquisition (trial, pricing, Test Lab, benchmarks)",
+   "fix": "Add 'Customer Portal' (/login) to the closing block."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "FAQPage JSON-LD with 12 questions contradicts the changelog removal of FAQPage schema and duplicates every answer page's own FAQPage",
+   "evidence": "index.html:52; registry CL-tech-seo-log",
+   "fix": "Keep BreadcrumbList; remove FAQPage (or keep it only here and remove it from the 12 answer pages; do not keep both)."
+  },
+  {
+   "issue": "Title is redundant ('Frequently Asked Questions (FAQ)')",
+   "evidence": "index.html:7",
+   "fix": "'Sweepr DeepBlock FAQ: Price, Cancelling, Browsers and Privacy'"
+  },
+  {
+   "issue": "Date pill in US order on an en-GB page",
+   "evidence": "index.html:134 'Updated Dec 3, 2026'",
+   "fix": "'Last checked 3 Dec 2026 by Benjamin Cook'"
+  },
+  {
+   "issue": "Hub links two answers that should be folded into stronger pages at the gate (refund, vs uBOL)",
+   "evidence": "index.html:157,161",
+   "fix": "Point those cards to /refund and /vs/ublock-origin-lite if the 301s are approved."
+  }
+ ],
+ "deleteList": [
+  "index.html:137 'and check the proof' (unmet promise).",
+  "index.html:196-197 'Run 8/8 Test Lab' and 'View Benchmarks' from the closing block (replace with support and portal).",
+  "Card paragraphs at index.html:143-187 on mobile (duplicate ledes; question link is enough).",
+  "FAQPage node in index.html:52 if the answer pages keep theirs (never both)."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-tech-seo-log",
+   "proposedChange": "Remove FAQPage JSON-LD at index.html:52",
+   "why": "Changelog records FAQPage removed site-wide.",
+   "tribunalId": "TR-23",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove the FAQPage node from all 13 held FAQ pages; keep BreadcrumbList and the visible Q&A text. Do not apply this sweep to the 1337x winner (needs its own ruling). Verify: grep -c FAQPage website/faq/*.html returns 0 and Rich Results Test is clean."
+  },
+  {
+   "registryId": "CL-P2",
+   "proposedChange": "Retitle (index.html:7), regroup and rewrite card copy of the staged /faq hub",
+   "why": "Hub was staged under P2-4; copy and structure change before launch.",
+   "tribunalId": "TR-21",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve the meta fixes for browsing-history, YouTube (mid-roll) and cancel. h1/title edits must keep question phrasing and the core terms ('229 URL tracker', 'auto-reject cookie pop-ups'). Each new og:image must be unique per page with a versioned filename. The Tab & RAM Tamer rename follows TR-65's one-sweep rule. Drop 'without losing form text' unless a test shows discarded tabs keep form input. All before the gate."
+  },
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Closing block keeps 'Start 7-Day Free Trial' but adds Email me and Customer Portal; removes Test Lab and Benchmarks buttons",
+   "why": "Support route for a support-intent hub.",
+   "tribunalId": "TR-18",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Only on /faq/how-to-cancel-sweepr-deepblock and /faq/14-day-refund-policy, make the primary CTA 'Email me' (support@sweeprdeepblock.com) or the Customer Portal (/login); the trial CTA may stay as a secondary text link. Keep the trial primary on /faq/how-many-devices-one-license (pre-purchase intent). On the /faq hub, add Email me and Customer Portal, and keep Test Lab and Benchmarks as text links so cta_click (nav.js:533) still fires. Ship before the gate."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Fix the two misleading cards",
+   "files": [
+    "website/faq/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "AT2 (index.html:183) and AT3 (index.html:163)."
+  },
+  {
+   "priority": "P1",
+   "title": "Group the 12 questions into 4 labelled sections, billing first",
+   "files": [
+    "website/faq/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Hick's Law",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "4 h2 groups, questions as h3 links with arrow affordance, one-line answers; hide card paragraphs under 768px."
+  },
+  {
+   "priority": "P1",
+   "title": "Add a support ending",
+   "files": [
+    "website/faq/index.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT7-AT8: h2 'Still have a question?', p 'Email support@sweeprdeepblock.com. I reply to every message myself.', buttons Email me / Start 7-Day Free Trial / Customer Portal."
+  },
+  {
+   "priority": "P2",
+   "title": "Schema, title and date",
+   "files": [
+    "website/faq/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Occam's Razor",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Remove FAQPage (tribunal CL-tech-seo-log); new title; 'Last checked 3 Dec 2026'."
+  }
+ ]
+}

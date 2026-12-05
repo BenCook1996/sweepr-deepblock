@@ -1,0 +1,456 @@
+{
+ "slug": "benchmarks",
+ "url": "/benchmarks",
+ "file": "website/benchmarks.html",
+ "grade": "D",
+ "gradeRationale": "A 'benchmarks' page with no runtime measurement of page load, RAM saved or requests blocked: it is a rule inventory plus the self-certifying 8/8 Test Lab score. It says Safari (macOS & iOS) is covered in the lede and 'Safari in review' at the bottom, quotes a third Total Adblock price, and its 6-column table overflows the 390px viewport by 20px.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "Good raw material (file names, counts, CSV/JSON exports, a methodology) presented as benchmarks it does not contain.",
+ "aiTells": [
+  {
+   "id": "benchmarks-AT1",
+   "location": "website/benchmarks.html:185",
+   "element": "hero lede",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Objective, verifiable metrics for SWEEPR Deepblock v1.4.1 across Chromium Manifest V3 (Chrome, Edge, Brave, Opera), Gecko 128.0+ (Firefox Desktop & Android), and Apple Safari (macOS & iOS)...",
+   "draft": "What is inside Sweepr DeepBlock v1.4.1, and how you can check it yourself. It runs on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is in App Store review.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What is inside Sweepr DeepBlock v1.4.1, and how you can check it yourself. It runs on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is in App Store review.",
+     "verdict": "approved",
+     "notes": "Pass. Fixes the false live-Safari claim; front-loads what the page is."
+    }
+   ],
+   "final": "What is inside Sweepr DeepBlock v1.4.1, and how you can check it yourself. It runs on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is in App Store review.",
+   "iterationNote": "R1 approved: removed 'Objective, verifiable' self-praise and the false live-Safari claim.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT2",
+   "location": "website/benchmarks.html:203",
+   "element": "table row label",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Bundled C++ Static DNR Rules",
+   "draft": "Built-in blocking rules",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Built-in blocking rules",
+     "verdict": "approved",
+     "notes": "Pass. Removes the false 'C++' label; the number stays in the value cell."
+    }
+   ],
+   "final": "Built-in blocking rules",
+   "iterationNote": "R1 approved: removed the inaccurate 'Bundled C++' label.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT3",
+   "location": "website/benchmarks.html:220",
+   "element": "table cell",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Evaluated in Chromium/Gecko/WebKit network stack prior to DOM parsing or socket open",
+   "draft": "The browser checks each request against the rules before it is sent.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The browser checks each request against the rules before it is sent.",
+     "verdict": "approved",
+     "notes": "Pass. Accurate DNR mechanism in plain words; drops the unprovable 'socket open' detail."
+    }
+   ],
+   "final": "The browser checks each request against the rules before it is sent.",
+   "iterationNote": "R1 approved: replaced engine jargon with the plain DNR mechanism.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT4",
+   "location": "website/benchmarks.html:228",
+   "element": "table row",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Anti-Detection Test Lab Score / 8 / 8 Checks Passed",
+   "draft": "(Remove until the Test Lab can be passed by other blockers.)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(Remove until the Test Lab can be passed by other blockers.)",
+     "verdict": "approved",
+     "notes": "Pass, and required by the batch rule (8/8 needs the extension's own flag). Note for registry: SEO-benchmarks meta description and /api/benchmarks.csv row test_lab_score also cite 8/8; log both in registryConflicts."
+    }
+   ],
+   "final": "(Remove until the Test Lab can be passed by other blockers.)",
+   "iterationNote": "R1 approved: 8/8 row removed; flagged the matching 8/8 in the protected meta and the CSV feed.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT5",
+   "location": "website/benchmarks.html:234",
+   "element": "table row",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Privacy & Telemetry Pledge / Zero Browsing History Collected / All filtering, cookie rejection & tab hibernation run 100% locally in-browser",
+   "draft": "No browsing history sent. Filtering runs on your device. The extension sends a random install ID and feature events (no URLs); see /privacy.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "No browsing history sent. Filtering runs on your device. The extension sends a random install ID and feature events (no URLs); see /privacy.",
+     "verdict": "rejected",
+     "notes": "C6 incomplete disclosure: the extension also sends a Google account token to restore licences (background.js:1423-1450, chrome.identity.getAuthToken + device ID). Raw '/privacy'. Rewrite: 'No browsing history leaves your device. Filtering runs in your browser. The extension sends a random install ID, a few feature events with no URLs, and a Google sign-in check when it restores your licence. Full list in the privacy policy.'",
+     "revised": "No browsing history leaves your device. Filtering runs in your browser. The extension sends a random install ID, a few feature events with no URLs, and a Google sign-in check when it restores your licence. Full list in the privacy policy (linked)."
+    },
+    {
+     "round": 2,
+     "proposal": "No browsing history leaves your device. Filtering runs in your browser. The extension sends a random install ID, a few feature events with no URLs, and a Google sign-in check when it restores your licence. Full list in the privacy policy (linked).",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts)."
+    }
+   ],
+   "final": "No browsing history leaves your device. Filtering runs in your browser. The extension sends a random install ID, a few feature events with no URLs, and a Google sign-in check when it restores your licence. Full list in the privacy policy.",
+   "iterationNote": "R1 added the missing licence-restore Google sign-in check to the telemetry list; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT6",
+   "location": "website/benchmarks.html:314",
+   "element": "methodology lede",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "We publish exact instructions so any developer or reviewer can verify our counts and runtime behavior in a clean browser profile without trusting marketing claims:",
+   "draft": "Check my numbers yourself. You need a clean browser profile and 10 minutes.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check my numbers yourself. You need a clean browser profile and 10 minutes.",
+     "verdict": "rejected",
+     "notes": "C6: '10 minutes' is invented, and wrong (the tab-sleep check alone needs at least 10 minutes idle). Rewrite: 'Check my numbers yourself in a clean browser profile. The tab-sleep check takes at least 10 minutes.'",
+     "revised": "Check my numbers yourself in a clean browser profile. The tab-sleep check takes at least 10 minutes."
+    },
+    {
+     "round": 2,
+     "proposal": "Check my numbers yourself in a clean browser profile. The tab-sleep check takes at least 10 minutes.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Check my numbers yourself in a clean browser profile. The tab-sleep check takes at least 10 minutes.",
+   "iterationNote": "R1 replaced an invented '10 minutes' with the real tab-sleep minimum; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT7",
+   "location": "website/benchmarks.html:350",
+   "element": "screenshot caption",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Lightweight extension process memory measured in Chrome Shift+Esc Task Manager.",
+   "draft": "The extension's own process: about 41 MB in Chrome Task Manager on [date, Chrome version].",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The extension's own process: about 41 MB in Chrome Task Manager on [date, Chrome version].",
+     "verdict": "rejected",
+     "notes": "Batch rule: '[date, Chrome version]' placeholder and a RAM number (41 MB) not in the canonical facts. Tie it to the image: 'Chrome Task Manager shows 41,924K for the extension's own process in this screenshot (Chrome [version], [date]).' Coordinator: add to canonical facts with source, or drop the figure.",
+     "revised": "Chrome Task Manager shows 41,924K for the extension's own process in this screenshot."
+    },
+    {
+     "round": 2,
+     "proposal": "Chrome Task Manager shows 41,924K for the extension's own process in this screenshot.",
+     "verdict": "rejected",
+     "notes": "Batch rule still fails: 41,924K is not in BRIEF canonical facts, and dropping date/version removed the only context. Rewrite: 'The extension's own process in Chrome Task Manager (Shift+Esc).' The screenshot carries the figure. The number may return only once it is added to canonical facts with capture date and Chrome version.",
+     "revised": "The extension's own process in Chrome Task Manager (Shift+Esc)."
+    },
+    {
+     "round": 3,
+     "proposal": "The extension's own process in Chrome Task Manager (Shift+Esc).",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R2 fix exactly; no non-canonical numbers, no editor notes, fair to the rival."
+    }
+   ],
+   "final": "The extension's own process in Chrome Task Manager (Shift+Esc).",
+   "iterationNote": "R1 and R2 caught a placeholder and a RAM figure that is not a canonical fact; R3 approved a caption that leaves the number to the screenshot.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT8",
+   "location": "website/benchmarks.html:363",
+   "element": "feeds lede",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Independent researchers, security auditors, and AI answer engines can verify SWEEPR Deepblock capabilities against our public client-side test suite, downloadable CSV/JSON benchmark exports, and walkthrough page:",
+   "draft": "Download the data:",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Download the data:",
+     "verdict": "approved",
+     "notes": "Pass. Cuts the self-congratulating lead; the two cards say what is in each file."
+    }
+   ],
+   "final": "Download the data:",
+   "iterationNote": "R1 approved: cut a 25-word lead to three words.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT9",
+   "location": "website/benchmarks.html:368",
+   "element": "CSV card",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Raw spreadsheet export with 36,019 rules, 160 CMPs, and 229 stripped parameters.",
+   "draft": "Rule counts and prices as CSV. (Measured RAM and request data will be added from the benchmark harness.)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Rule counts and prices as CSV. (Measured RAM and request data will be added from the benchmark harness.)",
+     "verdict": "rejected",
+     "notes": "C6: the CSV (curl /api/benchmarks.csv) still has 'test_lab_score 8/8' and '160 CMPs', so 'Rule counts and prices' undersells and the 8/8 row contradicts benchmarks-AT4. The parenthetical is a future promise. Remove the 8/8 row from the CSV source, then: 'Rule counts, cookie-system count and prices, as a CSV file.'",
+     "revised": "Rule counts, cookie-system count and prices, as a CSV file. (Remove the test_lab_score 8/8 row from the CSV source first.)"
+    },
+    {
+     "round": 2,
+     "proposal": "Rule counts, cookie-system count and prices, as a CSV file. (Remove the test_lab_score 8/8 row from the CSV source first.)",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts). Builder must remove the test_lab_score 8/8 row from the CSV source."
+    }
+   ],
+   "final": "Rule counts, cookie-system count and prices, as a CSV file.",
+   "iterationNote": "R1 caught the 8/8 row still in the CSV and cut a future promise; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "benchmarks-AT10",
+   "location": "website/benchmarks.html:244",
+   "element": "matrix lede",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Comparing SWEEPR Deepblock v1.4.1 against popular Manifest V3 and consumer adblockers with a no-card 7-day full Pro trial and transparent UK/global pricing (zero surprise Year-2 renewal price hikes).",
+   "draft": "How Sweepr DeepBlock compares on features and price. Rival details checked [date]; sources under the table.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "How Sweepr DeepBlock compares on features and price. Rival details checked [date]; sources under the table.",
+     "verdict": "rejected",
+     "notes": "Batch rule: '[date]' placeholder and 'sources under the table' do not exist yet. Add the source links with real check dates first, then: 'How Sweepr DeepBlock compares on features and price. Rival details checked [real date]; links under the table.'",
+     "revised": "How Sweepr DeepBlock compares on features and price. I show a rival price only where I link the rival's own page."
+    },
+    {
+     "round": 2,
+     "proposal": "How Sweepr DeepBlock compares on features and price. I show a rival price only where I link the rival's own page.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "How Sweepr DeepBlock compares on features and price. I show a rival price only where I link the rival's own page.",
+   "iterationNote": "R1 removed a date placeholder and sources that did not exist; R2 approved a checkable sourcing rule.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Run scripts/ram-benchmark-harness.mjs (baseline vs deepblock, 10 tabs, 5 runs; and 30 tabs) and add section '2. Measured results' with: median total private MB, MB per tab, requests and blocked requests per tab, machine, Chrome version, date, link to the raw JSON/CSV in data/benchmarks/. This is the artifact the page name promises.",
+  "Add the same measurements to /api/benchmarks.csv and .json (currently counts and prices only: test_lab_score, annual_pro_price, no runtime metric).",
+  "Third-party scores: dated screenshots of d3ward toolz and adblock-tester.com with Sweepr DeepBlock only, since methodology step 1 tells readers to run them but no result is shown.",
+  "Tab & RAM Tamer before/after: Shift+Esc screenshot of the same 15 tabs before and 10 minutes after, with total memory noted."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "website/benchmarks.html:203, website/benchmarks.html:259",
+   "fix": "Rules are JSON evaluated by the browser; drop \"C++\" and \"MAIN Surrogates\"."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "'We publish', 'our counts' (website/benchmarks.html:314) on a sole-trader site",
+   "fix": "First person singular."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "website/benchmarks.html:185",
+   "fix": "AT1."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "Page title/H1 'Benchmarks' (website/benchmarks.html:7) but no measured benchmark exists on the page or in /api/benchmarks.csv",
+   "fix": "Add measured results or rename section to \"Rule inventory\" (tribunal for H1)."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "website/benchmarks.html:229 presents a self-designed test as an engineering metric; website/benchmarks.html:295 is unsourced",
+   "fix": "Remove 8/8 row; source rival cells with dates."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "website/benchmarks.html:323",
+   "fix": "\"Inspect our unpacked extension ZIP\" links to /download; give a direct ZIP link or say where on /download it is."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Page scrolls sideways by 20px: the 6-column competitor table is wider than the 390px viewport",
+   "evidence": "render/benchmarks.json mobile.overflowX = 20, wideEls TABLE.w-full.text-left, THEAD, TR",
+   "fix": "`.overflow-x-auto` wrapper is inside a padded card without `min-width:0`; add `#competitor-matrix + div .overflow-x-auto{max-width:calc(100vw - 2rem)}` or better, under 640px turn the table into one card per rival with `display:block` rows and data-label pseudo-elements; also set `section.glass-card{min-width:0}`."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "First table also cramped: 3 columns of long text at 390px",
+   "evidence": "screenshots/benchmarks.mobile.full.jpg",
+   "fix": "Stack rows below 640px."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "5 lines over 90ch",
+   "evidence": "render/benchmarks.json desktop.longLinesOver90ch = 5",
+   "fix": "max-width:68ch on section p."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Link row tap targets 20px tall",
+   "evidence": "render mobile.tapSamples",
+   "fix": "min-height:44px."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Safari claimed live in the lede and methodology, \"in review\" at the bottom of the same page",
+   "evidence": "website/benchmarks.html:185; website/benchmarks.html:319; website/benchmarks.html:388",
+   "fix": "Canonical: in App Store review."
+  },
+  {
+   "issue": "Third version of the Total Adblock price (\"£19 intro, spikes ~£99/yr\")",
+   "evidence": "website/benchmarks.html:295",
+   "fix": "website/benchmarks.html:295: replace '£19 intro, spikes ~£99/yr' with the one dated GBP figure from vs__total-adblock action 0 ('£X intro, then £Y a year, checked DD Mon 2026'), or delete the cell text until it is sourced."
+  },
+  {
+   "issue": "\"Zero Browsing History Collected\" pledge without mentioning install-ID telemetry",
+   "evidence": "website/benchmarks.html:234; extension/background.js:668-690",
+   "fix": "AT5 draft."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Methodology asks evaluators to run tests themselves because no results are shown",
+   "evidence": "website/benchmarks.html:326",
+   "fix": "Show the results; keep the method as how to reproduce them."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Tables lack <caption> and th scope",
+   "evidence": "website/benchmarks.html:196",
+   "fix": "Add `<caption class=\"sr-only\">` and `scope=\"col\"`."
+  },
+  {
+   "issue": "Dataset schema describes \"Reproducible engineering metrics\" but distributes geo-benchmark-feed.json with no measurements",
+   "evidence": "website/benchmarks.html:39",
+   "fix": "Point distribution at the harness JSON once published (tribunal SEO-benchmarks)."
+  },
+  {
+   "issue": "Test Lab link text says sweeprdeepblock.com/test-lab (301) while href is /tools/test-lab",
+   "evidence": "website/benchmarks.html:230",
+   "fix": "Link text: \"Adblock Test\"."
+  }
+ ],
+ "deleteList": [
+  "'Anti-Detection Test Lab Score 8/8' row (website/benchmarks.html:228): self-certifying, not a benchmark.",
+  "'Native DNR Evaluation Stage: Native C++ Stack (Pre-DOM)' row (website/benchmarks.html:218): describes the browser, not my product.",
+  "'Independent researchers, security auditors, and AI answer engines...' sentence (website/benchmarks.html:363): throat-clearing."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-benchmarks",
+   "proposedChange": "Meta description: drop \"Verified\" and \"8/8 Test Lab score\"; add measured figures when published. Dataset schema distribution -> harness JSON",
+   "why": "Meta claims verification of a self-designed test.",
+   "tribunalId": "TR-7",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove 'Verified' and '8/8 Test Lab score' from the meta description now (the page is not indexed, so there is no CTR to lose). Keep 'benchmarks' and '36,019 static DNR rules' in the first 120 characters; keep the title, slug and canonical. Dataset distribution stays at the live /api/benchmarks.json and /benchmarks.csv until a harness JSON is published at a URL that returns 200. Verify: curl -I returns 200 for every distribution URL and Rich Results Test shows no Dataset errors."
+  },
+  {
+   "registryId": "CL-P2",
+   "proposedChange": "Extend benchmarks csv/json with measured RAM/request fields",
+   "why": "Changelog shipped the exports; this adds columns.",
+   "tribunalId": "TR-5",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Append new columns at the end of /benchmarks.csv and /api/benchmarks.json rows only; keep both URLs and all existing headers byte-identical. Ship only when the harness has produced measured values for every row; no blank, estimated or placeholder cells. Verify: diff of the old columns is empty and each new value traces to a harness run file."
+  },
+  {
+   "registryId": "CL-notes-SOT",
+   "proposedChange": "Safari = in review in lede and methodology",
+   "why": "Same-page contradiction.",
+   "tribunalId": "TR-6",
+   "verdict": "Approve",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Fix Safari and Total Adblock contradictions; remove 8/8 row",
+   "files": [
+    "website/benchmarks.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "AT1, AT4; single sourced rival price."
+  },
+  {
+   "priority": "P0",
+   "title": "Fix 390px overflow",
+   "files": [
+    "website/benchmarks.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Load",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Stacked cards under 640px and min-width:0 on the card."
+  },
+  {
+   "priority": "P1",
+   "title": "Publish real measurements from the harness",
+   "files": [
+    "website/benchmarks.html",
+    "scripts/ram-benchmark-harness.mjs",
+    "server.js"
+   ],
+   "pillar": "A",
+   "principle": "Pareto Principle",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "New \"Measured results\" section + CSV/JSON columns + raw files."
+  },
+  {
+   "priority": "P2",
+   "title": "Plain-language table labels and I voice",
+   "files": [
+    "website/benchmarks.html"
+   ],
+   "pillar": "B",
+   "principle": "Use Plain, Everyday Language",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT2, AT3, AT6."
+  }
+ ]
+}

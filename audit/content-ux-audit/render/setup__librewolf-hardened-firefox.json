@@ -1,0 +1,326 @@
+{
+ "slug": "setup__librewolf-hardened-firefox",
+ "url": "/setup/librewolf-hardened-firefox",
+ "viewports": {
+  "desktop": {
+   "title": "LibreWolf Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "LibreWolf Hardened Firefox Setup (2026): uBlock Origin Non-Stacking & Cookie Auto-Reject"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "LibreWolf Hardened Firefox Setup (2026): uBlock Origin Non-Stacking & Cookie Auto-Reject"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Does LibreWolf Need Another Blocker, and How Do You Stop Repeated Cookie Po"
+    },
+    {
+     "l": 2,
+     "t": "Important Trade-Offs for Hardened LibreWolf Profiles"
+    },
+    {
+     "l": 2,
+     "t": "Solving Ephemeral Session Cookie-Wall Fatigue"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on LibreWolf"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Does LibreWolf already include an ad blocker by default?"
+    },
+    {
+     "l": 3,
+     "t": "Can I run SWEEPR Deepblock and uBlock Origin together in LibreWolf?"
+    },
+    {
+     "l": 3,
+     "t": "Does SWEEPR override LibreWolf ResistFingerprinting (RFP)?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 42,
+   "tapUnder24": 2,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "Mozilla Add-ons (AMO) 181x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 83,
+   "fontUnder12": 3,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 91,
+   "longLinesOver90ch": 9,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser",
+    "Install via Mozilla AMO →",
+    "Verify in Live Test Lab"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 289,
+   "docHeightPx": 3750,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 60,
+   "loadMs": 65,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 120,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "tablet": {
+   "title": "LibreWolf Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "LibreWolf Hardened Firefox Setup (2026): uBlock Origin Non-Stacking & Cookie Auto-Reject"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "LibreWolf Hardened Firefox Setup (2026): uBlock Origin Non-Stacking & Cookie Auto-Reject"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Does LibreWolf Need Another Blocker, and How Do You Stop Repeated Cookie Po"
+    },
+    {
+     "l": 2,
+     "t": "Important Trade-Offs for Hardened LibreWolf Profiles"
+    },
+    {
+     "l": 2,
+     "t": "Solving Ephemeral Session Cookie-Wall Fatigue"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on LibreWolf"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Does LibreWolf already include an ad blocker by default?"
+    },
+    {
+     "l": 3,
+     "t": "Can I run SWEEPR Deepblock and uBlock Origin together in LibreWolf?"
+    },
+    {
+     "l": 3,
+     "t": "Does SWEEPR override LibreWolf ResistFingerprinting (RFP)?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 41,
+   "tapUnder24": 2,
+   "tapUnder44": 1,
+   "tapSamples": [
+    "Mozilla Add-ons (AMO) 181x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 83,
+   "fontUnder12": 3,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 85,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser",
+    "Install via Mozilla AMO →",
+    "Verify in Live Test Lab"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 289,
+   "docHeightPx": 4277,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 61,
+   "loadMs": 76,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 0,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "mobile": {
+   "title": "LibreWolf Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "LibreWolf Hardened Firefox Setup (2026): uBlock Origin Non-Stacking & Cookie Auto-Reject"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "LibreWolf Hardened Firefox Setup (2026): uBlock Origin Non-Stacking & Cookie Auto-Reject"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: Does LibreWolf Need Another Blocker, and How Do You Stop Repeated Cookie Po"
+    },
+    {
+     "l": 2,
+     "t": "Important Trade-Offs for Hardened LibreWolf Profiles"
+    },
+    {
+     "l": 2,
+     "t": "Solving Ephemeral Session Cookie-Wall Fatigue"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on LibreWolf"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Does LibreWolf already include an ad blocker by default?"
+    },
+    {
+     "l": 3,
+     "t": "Can I run SWEEPR Deepblock and uBlock Origin together in LibreWolf?"
+    },
+    {
+     "l": 3,
+     "t": "Does SWEEPR override LibreWolf ResistFingerprinting (RFP)?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 40,
+   "tapUnder24": 1,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "Mozilla Add-ons (AMO) 181x20"
+   ],
+   "textElements": 80,
+   "fontUnder12": 3,
+   "fontUnder14": 28,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 45,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "🇬🇧 EN",
+    "Login",
+    "Install via Mozilla AMO →",
+    "Verify in Live Test Lab",
+    "Install Now"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 289,
+   "docHeightPx": 6537,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 71,
+   "loadMs": 72,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 96,
+   "consoleErrors": [],
+   "failedRequests": []
+  }
+ }
+}

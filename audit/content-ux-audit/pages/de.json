@@ -1,0 +1,490 @@
+{
+ "slug": "de",
+ "url": "/de",
+ "file": "website/de/index.html",
+ "grade": "D",
+ "gradeRationale": "The hub has real local substance: TDDDG § 25, Usercentrics shadow DOM and an honest 'Pur-Abo' limit note (210-211). But the rendered page is half English (nav, footer, sticky 'Install Now', screenshots/de.mobile.fold.jpg), numbers use English separators ('36,019' reads as 36 in German), and 'Kostenlos installieren' (159) misdescribes a 7-day trial. It also has an em-dash (192).",
+ "pillarGrades": {
+  "A": "C",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "The content work is the best of the locale set, but it ships as a half-translated page with a misleading 'kostenlos' CTA. Translate the template strings and fix the numbers before the noindex is lifted.",
+ "aiTells": [
+  {
+   "id": "de-AT1",
+   "location": "website/de/index.html:83-86,127-129",
+   "element": "top nav labels",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Features / Pricing / Compare & Guides / Login / Add to Browser",
+   "draft": "Funktionen / Preise / Vergleiche & Ratgeber / Anmelden / Zum Browser hinzufügen",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Funktionen / Preise / Vergleiche & Ratgeber / Anmelden / Zum Browser hinzufügen",
+     "verdict": "approved",
+     "notes": "Pass. Idiomatic German UI labels ('Anmelden', 'Zum Browser hinzufügen')."
+    }
+   ],
+   "final": "Funktionen / Preise / Vergleiche & Ratgeber / Anmelden / Zum Browser hinzufügen",
+   "iterationNote": "R1 approved: translated the English nav labels left on the German page.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT2",
+   "location": "website/de/index.html:355,358",
+   "element": "mobile sticky bar",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "14-Day Money-Back Guarantee / Install Now",
+   "draft": "14 Tage Geld zurück / 7 Tage testen",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "14 Tage Geld zurück / 7 Tage testen",
+     "verdict": "rejected",
+     "notes": "Kriterium 9: '7 Tage testen' verschweigt, dass der Test kostenlos ist und keine Karte braucht. Button: '7 Tage gratis testen'. '14 Tage Geld zurück' passt.",
+     "revised": "14 Tage Geld zurück / 7 Tage gratis testen"
+    },
+    {
+     "round": 2,
+     "proposal": "14 Tage Geld zurück / 7 Tage gratis testen",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "14 Tage Geld zurück / 7 Tage gratis testen",
+   "iterationNote": "R1 caught that '7 Tage testen' hid the free trial; R2 added 'gratis'.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT3",
+   "location": "website/de/index.html:327",
+   "element": "footer heading and link labels",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Popular Ad Blocker Guides & Comparisons (and 18 English link labels)",
+   "draft": "Ratgeber & Vergleiche (Linktexte übersetzen; englische Ziele mit „(Englisch)“ kennzeichnen)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Ratgeber & Vergleiche (Linktexte übersetzen; englische Ziele mit „(Englisch)“ kennzeichnen)",
+     "verdict": "rejected",
+     "notes": "Kriterium 10: Entwurf ist Anweisung statt Text. Liefern Sie die Überschrift 'Ratgeber & Vergleiche' plus die 18 übersetzten Linktexte (je mit '(Englisch)', wo das Ziel englisch ist). Die Anweisung gehört in actions.",
+     "revised": "Ratgeber & Vergleiche / Vergleiche (Englisch) / vs. Total Adblock (Englisch) / vs. uBlock Origin Lite (Englisch) / vs. AdGuard (Englisch) / vs. AdBlock Plus (Englisch) / Thorium einrichten (Englisch) / Chrome (MV3) einrichten (Englisch) / Firefox einrichten (Englisch) / Brave auf dem Mac einrichten (Englisch) / YouTube-Werbung blockieren (Englisch) / Cookie-Banner automatisch ablehnen (Englisch) / 8/8-Adblock-Test (Englisch) / RAM-Rechner (Englisch) / MV3-Benchmarks (Englisch) / Fakten und Preise (Englisch) / AGB (Englisch) / Rückerstattung (Englisch) / Support (Englisch)"
+    },
+    {
+     "round": 2,
+     "proposal": "Ratgeber & Vergleiche / Vergleiche (Englisch) / vs. Total Adblock (Englisch) / vs. uBlock Origin Lite (Englisch) / vs. AdGuard (Englisch) / vs. AdBlock Plus (Englisch) / Thorium einrichten (Englisch) / Chrome (MV3) einrichten (Englisch) / Firefox einrichten (Englisch) / Brave auf dem Mac einrichten (Englisch) / YouTube-Werbung blockieren (Englisch) / Cookie-Banner automatisch ablehnen (Englisch) / 8/8-Adblock-Test (Englisch) / RAM-Rechner (Englisch) / MV3-Benchmarks (Englisch) / Fakten und Preise (Englisch) / AGB (Englisch) / Rückerstattung (Englisch) / Support (Englisch)",
+     "verdict": "approved",
+     "notes": "Pass. 18 labels map 1:1 to the footer anchors (de/index.html:327-345); 'AGB' is the natural German label."
+    }
+   ],
+   "final": "Ratgeber & Vergleiche / Vergleiche (Englisch) / vs. Total Adblock (Englisch) / vs. uBlock Origin Lite (Englisch) / vs. AdGuard (Englisch) / vs. AdBlock Plus (Englisch) / Thorium einrichten (Englisch) / Chrome (MV3) einrichten (Englisch) / Firefox einrichten (Englisch) / Brave auf dem Mac einrichten (Englisch) / YouTube-Werbung blockieren (Englisch) / Cookie-Banner automatisch ablehnen (Englisch) / 8/8-Adblock-Test (Englisch) / RAM-Rechner (Englisch) / MV3-Benchmarks (Englisch) / Fakten und Preise (Englisch) / AGB (Englisch) / Rückerstattung (Englisch) / Support (Englisch)",
+   "iterationNote": "R1 rejected an instruction in place of copy; R2 delivered all 18 German link labels marked '(Englisch)'.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT4",
+   "location": "website/de/index.html:159",
+   "element": "primary hero CTA",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Kostenlos installieren →",
+   "draft": "7 Tage kostenlos testen",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "7 Tage kostenlos testen",
+     "verdict": "approved",
+     "notes": "Pass. Nennt Dauer und 'kostenlos'; natürliche Formulierung."
+    }
+   ],
+   "final": "7 Tage kostenlos testen",
+   "iterationNote": "R1 approved: replaced 'Kostenlos installieren' with the trial length the click actually starts.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT5",
+   "location": "website/de/index.html:156",
+   "element": "h1",
+   "type": "Swap Test fail",
+   "swapTestFail": false,
+   "before": "Werbung & Usercentrics Cookie-Banner automatisch ablehnen",
+   "draft": "Werbung blockieren und Usercentrics-Banner automatisch ablehnen",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Werbung blockieren und Usercentrics-Banner automatisch ablehnen",
+     "verdict": "approved",
+     "notes": "Pass. Natürliches Deutsch, korrekte Bindestrich-Komposition 'Usercentrics-Banner', 62 Zeichen; Usercentrics ist im Code unterstützt (deepblock-content.js:14). Title/h1/meta change: log to registryConflicts for tribunal (held page, not a protected winner; no keyword lock)."
+    }
+   ],
+   "final": "Werbung blockieren und Usercentrics-Banner automatisch ablehnen",
+   "iterationNote": "R1 approved: fixed the broken compound ('Usercentrics Cookie-Banner') and added the ad-blocking verb.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT6",
+   "location": "website/de/index.html:157",
+   "element": "hero lede",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Deutsche Nachrichtenseiten und Portale laden komplexe Header-Bidding-Skripte sowie Usercentrics- oder Sourcepoint-Einwilligungsdialoge. SWEEPR Deepblock v1.4.1 lehnt nicht-essenzielle Cookies nach TDDDG § 25 automatisch ab, blockiert 36,019 statische Ad-/Tracker-Muster im C++-Netzwerklayer und schützt bis zu 5 Geräte.",
+   "draft": "Ich baue Sweepr DeepBlock allein in Großbritannien. Die Erweiterung klickt bei Usercentrics und Sourcepoint auf „Alle ablehnen“ und gibt das Scrollen wieder frei. Sie blockiert Werbung mit 36.019 eingebauten Regeln. Eine Lizenz gilt für 5 Geräte.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Ich baue Sweepr DeepBlock allein in Großbritannien. Die Erweiterung klickt bei Usercentrics und Sourcepoint auf „Alle ablehnen“ und gibt das Scrollen wieder frei. Sie blockiert Werbung mit 36.019 eingebauten Regeln. Eine Lizenz gilt für 5 Geräte.",
+     "verdict": "rejected",
+     "notes": "Kriterium 7: Der erste Satz handelt vom Autor, nicht vom Nutzen; 'Ich baue ... allein' klingt holprig. Reihenfolge umdrehen: 'Sweepr DeepBlock klickt bei Usercentrics und Sourcepoint auf „Alle ablehnen“ und gibt das Scrollen wieder frei. Werbung blockiert es mit 36.019 eingebauten Regeln. Eine Lizenz gilt für 5 Geräte. Ich entwickle die Erweiterung allein, als Einzelunternehmer in Großbritannien.' (36.019 im deutschen Format ist korrekt.)",
+     "revised": "Sweepr DeepBlock klickt bei Usercentrics und Sourcepoint auf „Alle ablehnen“ und gibt das Scrollen wieder frei. Werbung blockiert es mit 36.019 eingebauten Regeln. Eine Lizenz gilt für 5 Geräte. Ich entwickle die Erweiterung allein, als Einzelunternehmer in Großbritannien."
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock klickt bei Usercentrics und Sourcepoint auf „Alle ablehnen“ und gibt das Scrollen wieder frei. Werbung blockiert es mit 36.019 eingebauten Regeln. Eine Lizenz gilt für 5 Geräte. Ich entwickle die Erweiterung allein, als Einzelunternehmer in Großbritannien.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Sweepr DeepBlock klickt bei Usercentrics und Sourcepoint auf „Alle ablehnen“ und gibt das Scrollen wieder frei. Werbung blockiert es mit 36.019 eingebauten Regeln. Eine Lizenz gilt für 5 Geräte. Ich entwickle die Erweiterung allein, als Einzelunternehmer in Großbritannien.",
+   "iterationNote": "R1 moved the author line out of the first clause; R2 leads with the Usercentrics/Sourcepoint action and 36.019 rules.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT7",
+   "location": "website/de/index.html:176",
+   "element": "card h3",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 statische + 100 OTA-Regeln vor Socket-Aufbau",
+   "draft": "Werbung wird geblockt, bevor sie lädt",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Werbung wird geblockt, bevor sie lädt",
+     "verdict": "rejected",
+     "notes": "Kriterium 2/3: 'Werbung wird geblockt, bevor sie lädt' ist austauschbar und passiv. Zahl behalten: '36.019 Regeln blocken Werbung, bevor sie lädt'.",
+     "revised": "36.019 Regeln blocken Werbung, bevor sie lädt"
+    },
+    {
+     "round": 2,
+     "proposal": "36.019 Regeln blocken Werbung, bevor sie lädt",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "36.019 Regeln blocken Werbung, bevor sie lädt",
+   "iterationNote": "R1 caught a swappable passive h3; R2 put the 36.019 rule count back in.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT8",
+   "location": "website/de/index.html:192",
+   "element": "Tab Tamer card (em dash)",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Inaktive Hintergrund-Tabs werden nach 10 Minuten über chrome.tabs.discard entladen — aktive, angepinnte, Audio- oder Ausnahmeseiten (neverSnoozeSites) bleiben geschützt.",
+   "draft": "Tabs, die Sie 10 Minuten nicht nutzen, schlafen ein und geben Speicher frei. Angepinnte Tabs, Tabs mit Ton und Ihre Ausnahmen bleiben wach.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Tabs, die Sie 10 Minuten nicht nutzen, schlafen ein und geben Speicher frei. Angepinnte Tabs, Tabs mit Ton und Ihre Ausnahmen bleiben wach.",
+     "verdict": "approved",
+     "notes": "Pass. Kein Gedankenstrich mehr, Ausnahmen stimmen mit background.js:2549 überein, Sie-Form passt zur Seite."
+    }
+   ],
+   "final": "Tabs, die Sie 10 Minuten nicht nutzen, schlafen ein und geben Speicher frei. Angepinnte Tabs, Tabs mit Ton und Ihre Ausnahmen bleiben wach.",
+   "iterationNote": "R1 approved: removed the em dash and the API jargon (neverSnoozeSites) while keeping the exemptions.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT9",
+   "location": "website/de/index.html:244",
+   "element": "price label",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Jahrestarif (-51% vs. Monat) / Flache Verlängerung",
+   "draft": "1 Jahr: €34,99 (halb so teuer wie monatlich) / Verlängert sich zum gleichen Preis",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "1 Jahr: €34,99 (halb so teuer wie monatlich) / Verlängert sich zum gleichen Preis",
+     "verdict": "rejected",
+     "notes": "Kriterium 6/10: deutsches Format ist '34,99 €' (Betrag, Leerzeichen, €), nicht '€34,99'. Der Preis steht schon in Zeile 245; im Label nicht wiederholen. Label: '1 Jahr (rund halb so teuer wie monatlich)' / 'Verlängert sich zum gleichen Preis'. 34,99 vs. 12 × 5,99 = 71,88 €, daher 'rund halb'. Zeile 245 und 246 ebenfalls auf '34,99 €/Jahr' bzw. '2,92 €' umstellen.",
+     "revised": "1 Jahr (rund halb so teuer wie monatlich) / Verlängert sich zum gleichen Preis"
+    },
+    {
+     "round": 2,
+     "proposal": "1 Jahr (rund halb so teuer wie monatlich) / Verlängert sich zum gleichen Preis",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "1 Jahr (rund halb so teuer wie monatlich) / Verlängert sich zum gleichen Preis",
+   "iterationNote": "R1 caught the English '€34,99' format and a repeated price; R2 dropped the price from the label and hedged 'rund halb'.",
+   "status": "final"
+  },
+  {
+   "id": "de-AT10",
+   "location": "website/de/index.html:239",
+   "element": "price section intro",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "... (inklusive Total Tab & RAM Tamer, URL-Stripper für 229 URL-Tracking-Parameter und 7 Tage Offline-Kulanzzeit) ...",
+   "draft": "Jeder Pro-Tarif gilt für 5 Browser. Kündigung mit 1 Klick, Geld zurück innerhalb von 14 Tagen.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Jeder Pro-Tarif gilt für 5 Browser. Kündigung mit 1 Klick, Geld zurück innerhalb von 14 Tagen.",
+     "verdict": "rejected",
+     "notes": "Kriterium 6/Konsistenz: '5 Browser' widerspricht 'Eine Lizenz gilt für 5 Geräte' (de-AT6) und dem Kanon (5 devices). Use 'Jeder Pro-Tarif gilt für 5 Geräte. Kündigung mit 1 Klick, Geld zurück innerhalb von 14 Tagen.'",
+     "revised": "Jeder Pro-Tarif gilt für 5 Geräte. Kündigung mit 1 Klick, Geld zurück innerhalb von 14 Tagen."
+    },
+    {
+     "round": 2,
+     "proposal": "Jeder Pro-Tarif gilt für 5 Geräte. Kündigung mit 1 Klick, Geld zurück innerhalb von 14 Tagen.",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R1 notes exactly; facts checked against canon and source; no AI tells, no em-dashes, fits the element."
+    }
+   ],
+   "final": "Jeder Pro-Tarif gilt für 5 Geräte. Kündigung mit 1 Klick, Geld zurück innerhalb von 14 Tagen.",
+   "iterationNote": "R1 caught '5 Browser' contradicting the 5-device canon; R2 fixed it to 5 Geräte.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "A screenshot of Sweepr DeepBlock rejecting a Usercentrics banner on a named German news site, with the scroll lock removed (before/after), placed in the 'Usercentrics Shadow-DOM' card.",
+  "A short table listing which national CMPs (by name) are in the 160 framework list, with the matcher file in extension/content/ that handles each.",
+  "A note signed by the native-language reviewer who checked the translation (name and date). Until then, keep noindex."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "Rendered page mixes languages: render/de.json desktop aboveFoldCtas 'Features','Pricing','Compare & Guides','Login','Add to Browser'; sticky bar website/de/index.html:355-358 in English; footer website/de/index.html:327",
+   "fix": "Translate the nav, drawer, footer and sticky bar strings (AT1-AT3). Better: drive them from i18n.js so every hub uses one string table."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "website/de/index.html:157, 173-177 'C++', 'DNR', 'OTA', CSS selectors and API names in body copy",
+   "fix": "Keep one plain sentence per card. Move selectors and API names into a <details> block ('Technische Details' / 'Détails techniques' / 'Detalles técnicos')."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "website/de/index.html:159 'free' install CTA; /reddit:172 says blocking and Pro pause on day 8",
+   "fix": "Name the 7-day trial in the CTA (AT4), and add one line under the CTAs explaining what happens on day 8."
+  },
+  {
+   "principle": "Write for Scannability",
+   "status": "Needs Work",
+   "evidence": "render/de.json mobile docHeightPx=7692; 3 technical h2 sections come before pricing",
+   "fix": "Order: hero, how cookie rejection works (1 card), prices, FAQ, then technical details collapsed."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "website/de/index.html:173-177, 225 and 287 repeat the 36,019 breakdown 3 times",
+   "fix": "Give the breakdown once, in the technical <details> block."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Choice Overload",
+   "status": "Fail",
+   "evidence": "website/de/index.html:159-162: 4 hero CTAs (install, annual, suite, Test Lab); render/de.json mobile aboveFoldCtas lists 7",
+   "fix": "Keep 2: the trial install (primary) and 'Preise ansehen / Voir les tarifs / Ver precios' scrolling to the price section. Remove the suite and Test Lab buttons from the hero."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Fail",
+   "evidence": "The language switcher (on 130 pages, e.g. ai-info.html:132-134) always lands on this hub, not on a translation of the current page",
+   "fix": "Label the switcher entries 'Deutsch (Übersicht)' etc., or hide the switcher on pages that have no translation."
+  },
+  {
+   "law": "Jakob's Law",
+   "status": "Needs Work",
+   "evidence": "Numbers in English format inside a de page: '36,019', '20,000' (website/de/index.html:157, 173, 176, 225, 287)",
+   "fix": "Write 36.019 / 20.000 / 12.000 / 4.000 (German thousands separator)."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/de.json desktop tapUnder24 inline links 20px tall",
+   "fix": "main p a { display:inline-block; padding-block:10px }"
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "The page is very long on mobile, and 7 CTAs compete for the first screens",
+   "evidence": "render/de.json mobile docHeightPx and aboveFoldCtas; screenshots/de.mobile.fold.jpg",
+   "fix": "Cut the hero CTAs to 2, collapse the technical sections in <details>, and target under 4,500px."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Lines over 90 characters in the cards",
+   "evidence": "render/de.json desktop longLinesOver90ch 5-6, maxLineCh 91",
+   "fix": "main p { max-width:68ch }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Text under 12px (badges and sticky bar subtitle)",
+   "evidence": "render/de.json fontUnder12=2: website/de/index.html:169 text-[11px], website/de/index.html:355 text-[11px]",
+   "fix": "Raise both to text-xs (12px) minimum, ideally 13px."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Gradient and blur decoration",
+   "evidence": "render/de.json gradientEls=7, blurEls=4",
+   "fix": "Remove the border-l-4 accent cards (style=\"border-left-color:#059669\") at 172-193 and use plain white cards with no left rule."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "The checkout currency comes from the visitor's IP country, not this page, so the € prices shown can differ at checkout",
+   "evidence": "server.js:263-268 COUNTRY_TO_CURRENCY; /de badge 'Deutschland & DACH' (de/index.html:155) shows €34,99 but CH visitors are charged CHF",
+   "fix": "Pass the page currency into checkout: /order?plan=annual&currency=eur (server.js:368 already reads ?currency=). Or add a line: 'Shown in EUR. Checkout uses your local currency.'"
+  },
+  {
+   "issue": "'Free' install wording conflicts with the paid model",
+   "evidence": "website/de/index.html:159 vs reddit.html:172",
+   "fix": "Use AT4."
+  },
+  {
+   "issue": "Badge says 'Deutschland & DACH', but Swiss visitors are charged in CHF",
+   "evidence": "website/de/index.html:155; server.js:266 CH: 'chf' (CHF 32.99/yr)",
+   "fix": "Change the badge to 'für Deutschland und Österreich', or show the CHF prices for CH."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Signup/Checkout",
+   "issue": "The checkout (/order) is English-only, so a de visitor goes from a de hub into English payment screens with no warning",
+   "evidence": "website/de/index.html:160, 248, 256, 264, 272 link /order; order.html is en-GB",
+   "fix": "Add a line under the price cards: 'Die Kasse ist auf Englisch.' / 'Le paiement est en anglais.' / 'El pago está en inglés.' Or translate order.html."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "The post-install welcome language depends on the extension's _locales, not this page",
+   "evidence": "extension/_locales (9 locales)",
+   "fix": "Confirm de/fr/es exist in extension/_locales and say 'The extension is in German' in the FAQ."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "hreflang cluster points to noindex pages and leaves out en-AU/CA/IE/NZ",
+   "evidence": "website/de/index.html:20-24 hreflang en/de/fr/es/x-default; website/de/index.html:16 robots 'noindex, follow'",
+   "fix": "Keep this as is while the hub is noindex. When a native review is done, flip robots to index and add matching return tags. Do not add en-* until those pages pass a Swap Test."
+  },
+  {
+   "issue": "Brand written 3 ways",
+   "evidence": "website/de/index.html:155 'SWEEPR Deepblock', 160 'Deepblock Pro', 7 'Sweepr DeepBlock'",
+   "fix": "Use 'Sweepr DeepBlock' everywhere."
+  },
+  {
+   "issue": "Breadcrumb label is internal jargon",
+   "evidence": "website/de/index.html:152 'Deutsch (DE) Hub'",
+   "fix": "'Auf Deutsch'"
+  }
+ ],
+ "deleteList": [
+  "website/de/index.html:161-162 suite and Test Lab hero buttons: Choice Overload. The suite is already in the price grid at 268-272.",
+  "website/de/index.html:169 '36,019 Static Rules' English badge: it repeats the h3 at 176 and is not translated.",
+  "de/index.html:210-211 keep (honest limit). Nothing else from the Pur-Abo note should be cut."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-tech-seo-log",
+   "proposedChange": "Change the h1/title/meta of /de, translate nav/footer, change number formatting (no SEO-de registry entry exists; the hreflang 5-tag set on locale hubs is logged here)",
+   "why": "Locale hub hreflang and metadata were set in TECHNICAL_SEO_AUDIT_LOG.md.",
+   "tribunalId": "TR-43",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the reciprocal 5-tag hreflang set and canonicals byte-identical. Translated nav and footer keep the same hrefs as the CL-P0-6 footer. Number formatting must not change price values from PRICING_BY_CURRENCY (server.js:242). Translate nav and footer first; change title and h1 in separate releases at least 14 days apart, each after a 14-day GSC CTR baseline."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "Hero CTA text change at website/de/index.html:159 (href /download?install=1 unchanged)",
+   "why": "The CTA is a funnel entry. The href and the cta_click event (nav.js:533) must stay.",
+   "tribunalId": "TR-45",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Href stays /download?install=1. Annotate the label change date, because these clicks are reported as extension_install_started grouped by cta_text (nav.js:514-520)."
+  },
+  {
+   "registryId": "CRM-checkout-plan-param",
+   "proposedChange": "Add &currency=eur to the /order?plan= links at website/de/index.html:160-161, 248, 256, 264, 272",
+   "why": "This changes funnel URLs read by checkout.",
+   "tribunalId": "TR-44",
+   "verdict": "Reject",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Replace the 'free' install CTA with '7-day free trial' wording",
+   "files": [
+    "website/de/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Apply AT4 at line 159, and add the day-8 line under the CTAs."
+  },
+  {
+   "priority": "P1",
+   "title": "Translate the nav, drawer, footer and sticky bar",
+   "files": [
+    "website/de/index.html",
+    "website/i18n.js"
+   ],
+   "pillar": "B",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Apply AT1-AT3 through i18n.js string keys."
+  },
+  {
+   "priority": "P1",
+   "title": "Fix number formatting for the locale",
+   "files": [
+    "website/de/index.html"
+   ],
+   "pillar": "B",
+   "principle": "Jakob's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Replace every '36,019', '20,000', '12,000' and '4,000' in the file."
+  },
+  {
+   "priority": "P1",
+   "title": "Pin the checkout currency to EUR from this hub",
+   "files": [
+    "website/de/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Append &currency=eur to the /order links."
+  },
+  {
+   "priority": "P2",
+   "title": "Cut the hero CTAs to 2 and collapse the technical sections",
+   "files": [
+    "website/de/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Choice Overload",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Remove lines 161-162, and wrap 196-207 in <details>."
+  }
+ ]
+}

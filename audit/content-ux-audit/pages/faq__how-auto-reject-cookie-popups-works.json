@@ -1,0 +1,335 @@
+{
+ "slug": "faq__how-auto-reject-cookie-popups-works",
+ "url": "/faq/how-auto-reject-cookie-popups-works",
+ "file": "website/faq/how-auto-reject-cookie-popups-works.html",
+ "grade": "C",
+ "gradeRationale": "Has a clear engineering opinion (rejecting beats CSS hiding because hiding leaves the scroll lock, line 142) backed by code (extension/content/deepblock-content.js:648-670 scroll-unlock, all_frames:true in manifest). It omits the 5 generic matchers and 9 locales from the canonical facts, says nothing about banners with no Reject All button, uses \"mouse wheel\" (excludes touch), and duplicates a protected guide.",
+ "pillarGrades": {
+  "A": "B",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "C"
+ },
+ "summary": "One of the better answers: a real mechanism and a stance. Add the missing facts and the edge case.",
+ "aiTells": [
+  {
+   "id": "faq__how-auto-reject-cookie-popups-works-AT1",
+   "location": "website/faq/how-auto-reject-cookie-popups-works.html:136",
+   "element": "h1",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "How Does Auto-Reject Cookie Pop-Ups Work?",
+   "draft": "How Does Sweepr DeepBlock Reject Cookie Pop-Ups for You?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "How Does Sweepr DeepBlock Reject Cookie Pop-Ups for You?",
+     "verdict": "rejected",
+     "notes": "C12: drops 'auto-reject', the slug's main term. Write: 'How Does Sweepr DeepBlock Auto-Reject Cookie Pop-Ups?' (51 chars).",
+     "revised": "How Does Sweepr DeepBlock Auto-Reject Cookie Pop-Ups?"
+    },
+    {
+     "round": 2,
+     "proposal": "How Does Sweepr DeepBlock Auto-Reject Cookie Pop-Ups?",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "How Does Sweepr DeepBlock Auto-Reject Cookie Pop-Ups?",
+   "iterationNote": "R1 restored 'auto-reject'; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-auto-reject-cookie-popups-works-AT2",
+   "location": "website/faq/how-auto-reject-cookie-popups-works.html:143",
+   "element": "body paragraph 2",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "My script opens nested page frames, picks Reject All, and resets page scroll so you can read right away.",
+   "draft": "My script runs inside every frame on the page, including the hidden ones many banners load from. It clicks Reject All, then removes the scroll lock the banner left behind.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "My script runs inside every frame on the page, including the hidden ones many banners load from. It clicks Reject All, then removes the scroll lock the banner left behind.",
+     "verdict": "rejected",
+     "notes": "C6: 'the hidden ones' is wrong; consent frames are embedded, not hidden. all_frames:true verified (manifest.json:121). Write: 'My script runs inside every frame on the page, including the embedded frames many banners load from. It clicks Reject All, then removes the scroll lock the banner left behind.'",
+     "revised": "My script runs inside every frame on the page, including the embedded frames many banners load from. It clicks Reject All, then removes the scroll lock the banner left behind."
+    },
+    {
+     "round": 2,
+     "proposal": "My script runs inside every frame on the page, including the embedded frames many banners load from. It clicks Reject All, then removes the scroll lock the banner left behind.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "My script runs inside every frame on the page, including the embedded frames many banners load from. It clicks Reject All, then removes the scroll lock the banner left behind.",
+   "iterationNote": "R1 fixed 'hidden' to 'embedded' frames; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-auto-reject-cookie-popups-works-AT3",
+   "location": "website/faq/how-auto-reject-cookie-popups-works.html:146",
+   "element": "Key Facts bullet 1",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Covers 160 cookie banner tools across UK and EU sites.",
+   "draft": "Knows 160 named cookie tools plus 5 general patterns, in 9 languages.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Knows 160 named cookie tools plus 5 general patterns, in 9 languages.",
+     "verdict": "approved",
+     "notes": "Pass: 160 + 5 + 9 locales all canon."
+    }
+   ],
+   "final": "Knows 160 named cookie tools plus 5 general patterns, in 9 languages.",
+   "iterationNote": "R1 approved: added the 5 generic matchers and 9 languages.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-auto-reject-cookie-popups-works-AT4",
+   "location": "website/faq/how-auto-reject-cookie-popups-works.html:141",
+   "element": "answer card h2",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Full Answer and Verified Details",
+   "draft": "Why rejecting beats hiding",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Why rejecting beats hiding",
+     "verdict": "approved",
+     "notes": "Pass: opinionated heading with a stance."
+    }
+   ],
+   "final": "Why rejecting beats hiding",
+   "iterationNote": "R1 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-auto-reject-cookie-popups-works-AT5",
+   "location": "website/faq/how-auto-reject-cookie-popups-works.html:144-148",
+   "element": "h3 + Key Facts list",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Key Facts at a Glance: \"Covers 160 cookie banner tools across UK and EU sites.\" \"Clicks Reject All instead of just hiding the box.\" \"Fixes page scroll if a banner locks the screen.\"",
+   "draft": "Delete the heading and list. The three bullets repeat the two paragraphs above them word for word in meaning.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete the heading and list. The three bullets repeat the two paragraphs above them word for word in meaning.",
+     "verdict": "approved",
+     "notes": "Pass: delete duplicate list."
+    }
+   ],
+   "final": "Delete the heading and list. The three bullets repeat the two paragraphs above them word for word in meaning.",
+   "iterationNote": "R1 approved deletion.",
+   "status": "final"
+  },
+  {
+   "id": "faq__how-auto-reject-cookie-popups-works-AT6",
+   "location": "website/faq/how-auto-reject-cookie-popups-works.html:153-154",
+   "element": "next-step section h2 + intro",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Try or Compare Sweepr DeepBlock Next / Start a 7-day no-card trial, check live test scores, or compare flat annual plans.",
+   "draft": "Watch it reject a banner / See a 30-second clip, then try it free for 7 days.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Watch it reject a banner / See a 30-second clip, then try it free for 7 days.",
+     "verdict": "rejected",
+     "notes": "C6 invented: the video at /videos/auto-reject-cookie-banners runs 1:04 (VideoObject duration PT1M04S), not 30 seconds. Write: 'Watch it reject a banner / See it in a 1-minute clip, then try it free for 7 days.'",
+     "revised": "Watch it reject a banner / See it in a 1-minute clip, then try it free for 7 days."
+    },
+    {
+     "round": 2,
+     "proposal": "Watch it reject a banner / See it in a 1-minute clip, then try it free for 7 days.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Watch it reject a banner / See it in a 1-minute clip, then try it free for 7 days.",
+   "iterationNote": "R1 corrected an invented 30-second clip to the real 1-minute video; R2 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Embed /videos/auto-reject-cookie-banners with date and version.",
+  "Publish the 160 CMP names (from the content script list) behind a details/summary toggle."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:137-148 no answer for banners without a Reject All button or sites that break",
+   "fix": "Add: 'If a site breaks, press Alt+Shift+S to pause Sweepr DeepBlock on that site.' (manifest.json:55-59). State the no-button behaviour once confirmed in code."
+  },
+  {
+   "principle": "Write Conversationally",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:142 'your mouse wheel stops scrolling'",
+   "fix": "'the page will not scroll'."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:144-148 'Key Facts at a Glance' bullets restate website/faq/how-auto-reject-cookie-popups-works.html:137-143; JSON-LD at website/faq/how-auto-reject-cookie-popups-works.html:52 repeats the whole answer a third time",
+   "fix": "Delete the h3 and ul at website/faq/how-auto-reject-cookie-popups-works.html:144-148. Keep the answer once in visible copy (JSON-LD may mirror it)."
+  },
+  {
+   "principle": "Practice Progressive Disclosure",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+   "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+   "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/faq__how-auto-reject-cookie-popups-works.json tapSamples ['FAQ 23x48'] at all 3 viewports (breadcrumb link website/faq/how-auto-reject-cookie-popups-works.html:130) is under the WCAG 2.2 24px minimum width",
+   "fix": "nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; min-width:24px; min-height:24px; padding:0 4px; }"
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:141 h2 'Full Answer and Verified Details' is identical on all 12 answer pages and nothing on the page is shown being verified",
+   "fix": "Use an h2 that names what the section answers (drafts in aiTells)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "One paragraph line exceeds 90 characters despite max-w-prose",
+   "evidence": "render/faq__how-auto-reject-cookie-popups-works.json desktop maxLineCh and longLinesOver90ch",
+   "fix": "main p.max-w-prose, main ul.max-w-prose { max-width: 34rem; } (about 70 characters at 16px)"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+   "evidence": "render/faq__how-auto-reject-cookie-popups-works.json mobile tapUnder24=1, tapSamples ['FAQ 23x48']",
+   "fix": "nav[aria-label=\"Breadcrumb\"] a { padding: 0 4px; min-width: 24px; display:inline-flex; align-items:center; }"
+  }
+ ],
+ "privacyPricing": [],
+ "lifecycle": [
+  {
+   "stage": "Adoption",
+   "issue": "No recovery step for a broken site",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:137-148",
+   "fix": "Alt+Shift+S sentence above."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "FAQPage JSON-LD re-added on a held page although the tech SEO log records FAQPage schema as removed site-wide; Google only shows FAQ rich results for a small set of authoritative government and health sites, so it earns nothing here",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:52 \"@type\":\"FAQPage\"; registry CL-tech-seo-log",
+   "fix": "Remove the FAQPage node and keep only BreadcrumbList (log as registry conflict CL-tech-seo-log)."
+  },
+  {
+   "issue": "Thin page: about 95 to 140 words of unique answer inside a shared 7-button template; competes with an existing indexed page on the same intent",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:137-148; harness word count of main prose under 140",
+   "fix": "Before the Prune-Before-Launch Gate clears, either add the missing detail listed in contentIssues or fold the answer into the stronger existing page (see registryConflicts). Do not add to sitemap before the gate."
+  },
+  {
+   "issue": "Date pill uses US order on an en-GB page and differs from the site's 'Last verified 4 Dec 2026' card",
+   "evidence": "website/faq/how-auto-reject-cookie-popups-works.html:134 'Last Updated: Dec 3, 2026'",
+   "fix": "'Last checked 3 Dec 2026 by Benjamin Cook'"
+  },
+  {
+   "issue": "Overlaps /guides/how-to-automatically-reject-cookie-banners-uk (registry SEO-guides__how-to-automatically-reject-cookie-banners-uk)",
+   "evidence": "guide h1 'How to Automatically Reject Cookie Banners Without Breaking Page Scroll'",
+   "fix": "Link the guide as the only secondary link; keep this as the short answer."
+  }
+ ],
+ "deleteList": [
+  "website/faq/how-auto-reject-cookie-popups-works.html:144-148 Key Facts list (fold the 160 + 5 + 9 fact into the lede).",
+  "website/faq/how-auto-reject-cookie-popups-works.html:157-162 buttons except the cookie guide link."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-tech-seo-log",
+   "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/how-auto-reject-cookie-popups-works.html:52, keep BreadcrumbList",
+   "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result.",
+   "tribunalId": "TR-23",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove the FAQPage node from all 13 held FAQ pages; keep BreadcrumbList and the visible Q&A text. Do not apply this sweep to the 1337x winner (needs its own ruling). Verify: grep -c FAQPage website/faq/*.html returns 0 and Rich Results Test is clean."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Replace the generic nextStepHeading block (website/faq/how-auto-reject-cookie-popups-works.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+   "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches.",
+   "tribunalId": "TR-20",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Each answer shows 1 primary and 1 secondary button, set from a per-page config (not hand-coded 12 times). The other existing links stay as plain-text internal links, keeping data-sweepr-related. Keep id=nextStepHeading. Verify by crawl diff that internal links from each FAQ to /pricing, /download and /benchmarks are not lost. Ship before the gate."
+  },
+  {
+   "registryId": "CL-P2",
+   "proposedChange": "Change h1 at website/faq/how-auto-reject-cookie-popups-works.html:136",
+   "why": "Grammar ('Auto-Reject Cookie Pop-Ups Work') and plain language.",
+   "tribunalId": "TR-21",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve the meta fixes for browsing-history, YouTube (mid-roll) and cancel. h1/title edits must keep question phrasing and the core terms ('229 URL tracker', 'auto-reject cookie pop-ups'). Each new og:image must be unique per page with a versioned filename. The Tab & RAM Tamer rename follows TR-65's one-sweep rule. Drop 'without losing form text' unless a test shows discarded tabs keep form input. All before the gate."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P1",
+   "title": "Add canonical 160+5+9 fact, edge case and video",
+   "files": [
+    "website/faq/how-auto-reject-cookie-popups-works.html"
+   ],
+   "pillar": "A",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT1-AT3 and the Alt+Shift+S line; embed /videos/auto-reject-cookie-banners."
+  },
+  {
+   "priority": "P2",
+   "title": "Remove FAQPage JSON-LD",
+   "files": [
+    "website/faq/how-auto-reject-cookie-popups-works.html"
+   ],
+   "pillar": "E",
+   "principle": "Occam's Razor",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Delete the FAQPage object from the @graph at website/faq/how-auto-reject-cookie-popups-works.html:52; keep BreadcrumbList. Tribunal: CL-tech-seo-log."
+  },
+  {
+   "priority": "P2",
+   "title": "Delete the Key Facts list and fix the breadcrumb tap target",
+   "files": [
+    "website/faq/how-auto-reject-cookie-popups-works.html",
+    "website/style.css"
+   ],
+   "pillar": "B",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Remove website/faq/how-auto-reject-cookie-popups-works.html:144-148. Add to style.css: nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; align-items:center; min-width:24px; min-height:24px; padding:0 4px; }"
+  },
+  {
+   "priority": "P2",
+   "title": "Cap prose width and fix date format",
+   "files": [
+    "website/faq/how-auto-reject-cookie-popups-works.html",
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "style.css: main p.max-w-prose { max-width: 34rem; }. Pill at website/faq/how-auto-reject-cookie-popups-works.html:134: 'Last checked 3 Dec 2026 by Benjamin Cook'."
+  }
+ ]
+}

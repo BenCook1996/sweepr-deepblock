@@ -1,0 +1,316 @@
+{
+ "slug": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+ "url": "/guides/how-to-reduce-browser-ram-speed-up-slow-tabs",
+ "viewports": {
+  "desktop": {
+   "title": "Fix Chrome Freezing & High RAM Usage (Tab Tamer Guide)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Why Chrome Uses High RAM & How to Reduce Tab Memory Safely"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Why Chrome Uses High RAM & How to Reduce Tab Memory Safely"
+    },
+    {
+     "l": 2,
+     "t": "Why is Chrome freezing and using so much RAM, and how do I reduce browser tab memory?"
+    },
+    {
+     "l": 2,
+     "t": "Three-Step Memory Diagnosis & v1.4.1 Tab Hibernation Architecture"
+    },
+    {
+     "l": 2,
+     "t": "Honest Scope: No Synthetic RAM Percentages & Mobile Browser Limits"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "How does Chrome's built-in Memory Saver compare to SWEEPR's Tab & RAM Tamer (Alt+Shift+Z)?"
+    },
+    {
+     "l": 3,
+     "t": "Will Auto-Hibernate Idle Tabs close my pinned tabs, YouTube Music, or unsaved forms?"
+    },
+    {
+     "l": 3,
+     "t": "Does hibernating tabs help battery life and fan noise on MacBooks, Edge Windows 11, or Sna"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 38,
+   "tapUnder24": 1,
+   "tapUnder44": 3,
+   "tapSamples": [
+    "Browser RAM & Tab Bloat Calculator 279x20"
+   ],
+   "textElements": 88,
+   "fontUnder12": 5,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 91,
+   "longLinesOver90ch": 14,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 335,
+   "docHeightPx": 4161,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 54,
+   "loadMs": 57,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 104,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "tablet": {
+   "title": "Fix Chrome Freezing & High RAM Usage (Tab Tamer Guide)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Why Chrome Uses High RAM & How to Reduce Tab Memory Safely"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Why Chrome Uses High RAM & How to Reduce Tab Memory Safely"
+    },
+    {
+     "l": 2,
+     "t": "Why is Chrome freezing and using so much RAM, and how do I reduce browser tab memory?"
+    },
+    {
+     "l": 2,
+     "t": "Three-Step Memory Diagnosis & v1.4.1 Tab Hibernation Architecture"
+    },
+    {
+     "l": 2,
+     "t": "Honest Scope: No Synthetic RAM Percentages & Mobile Browser Limits"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "How does Chrome's built-in Memory Saver compare to SWEEPR's Tab & RAM Tamer (Alt+Shift+Z)?"
+    },
+    {
+     "l": 3,
+     "t": "Will Auto-Hibernate Idle Tabs close my pinned tabs, YouTube Music, or unsaved forms?"
+    },
+    {
+     "l": 3,
+     "t": "Does hibernating tabs help battery life and fan noise on MacBooks, Edge Windows 11, or Sna"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 37,
+   "tapUnder24": 1,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "Browser RAM & Tab Bloat Calculator 279x20"
+   ],
+   "textElements": 88,
+   "fontUnder12": 5,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 84,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 335,
+   "docHeightPx": 4986,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 50,
+   "loadMs": 50,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 92,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "mobile": {
+   "title": "Fix Chrome Freezing & High RAM Usage (Tab Tamer Guide)",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Why Chrome Uses High RAM & How to Reduce Tab Memory Safely"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Why Chrome Uses High RAM & How to Reduce Tab Memory Safely"
+    },
+    {
+     "l": 2,
+     "t": "Why is Chrome freezing and using so much RAM, and how do I reduce browser tab memory?"
+    },
+    {
+     "l": 2,
+     "t": "Three-Step Memory Diagnosis & v1.4.1 Tab Hibernation Architecture"
+    },
+    {
+     "l": 2,
+     "t": "Honest Scope: No Synthetic RAM Percentages & Mobile Browser Limits"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Setup on Supported Desktop & Firefox Android Browsers"
+    },
+    {
+     "l": 2,
+     "t": "Community Questions & Technical Answers"
+    },
+    {
+     "l": 3,
+     "t": "How does Chrome's built-in Memory Saver compare to SWEEPR's Tab & RAM Tamer (Alt+Shift+Z)?"
+    },
+    {
+     "l": 3,
+     "t": "Will Auto-Hibernate Idle Tabs close my pinned tabs, YouTube Music, or unsaved forms?"
+    },
+    {
+     "l": 3,
+     "t": "Does hibernating tabs help battery life and fan noise on MacBooks, Edge Windows 11, or Sna"
+    },
+    {
+     "l": 2,
+     "t": "Run Clean, Light Manifest V3 Filtering Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Verified Guides & Solutions"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 36,
+   "tapUnder24": 0,
+   "tapUnder44": 3,
+   "tapSamples": [],
+   "textElements": 85,
+   "fontUnder12": 5,
+   "fontUnder14": 28,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 45,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 3,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "🇬🇧 EN",
+    "Login",
+    "Install Now"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 335,
+   "docHeightPx": 7547,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 43,
+   "loadMs": 47,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 80,
+   "consoleErrors": [],
+   "failedRequests": []
+  }
+ }
+}

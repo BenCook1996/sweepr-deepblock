@@ -1,0 +1,226 @@
+{
+ "slug": "ssr__404",
+ "url": "(any unknown URL)",
+ "file": "server.js",
+ "grade": "C",
+ "gradeRationale": "Works, returns a real 404 with noindex, and uses the site styles. But it offers only Home and the Test Lab as exits, speaks as 'we' and 'route', carries an em-dash in the title, and is not measured, so broken inbound links go unnoticed. No render data exists for this server-rendered page; audited from source (server.js:2617-2671).",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "C"
+ },
+ "summary": "A tidy generic 404. It needs useful exits (guides, setup, pricing, support) and a way to log which URLs fail.",
+ "aiTells": [
+  {
+   "id": "ssr__404-AT1",
+   "location": "server.js:2627",
+   "element": "<title>",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Page Not Found (404) — SWEEPR Deepblock",
+   "draft": "Page not found | Sweepr DeepBlock",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Page not found | Sweepr DeepBlock",
+     "verdict": "approved",
+     "notes": "Pass: em-dash gone, brand cased correctly."
+    }
+   ],
+   "final": "Page not found | Sweepr DeepBlock",
+   "iterationNote": "R1 approved: removed the em-dash and fixed the brand casing.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__404-AT2",
+   "location": "server.js:2649",
+   "element": "h1",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "We couldn't find that page",
+   "draft": "This page does not exist",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "This page does not exist",
+     "verdict": "approved",
+     "notes": "Pass: calm, plain, front-loaded. Swap test not applicable to an error state."
+    }
+   ],
+   "final": "This page does not exist",
+   "iterationNote": "R1 approved: 'We couldn't find' to a plain statement; no 'we' in a sole-trader voice.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__404-AT3",
+   "location": "server.js:2650",
+   "element": "body",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "The route you requested does not exist or has moved. Return to the SWEEPR Deepblock homepage or run our live browser adblock test.",
+   "draft": "The link may be old or mistyped. One of these should get you there:",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The link may be old or mistyped. One of these should get you there:",
+     "verdict": "approved",
+     "notes": "Pass: gives a likely cause and leads into the links; 'route you requested' jargon gone."
+    }
+   ],
+   "final": "The link may be old or mistyped. One of these should get you there:",
+   "iterationNote": "R1 approved: cut the developer word 'route' and the duplicated link text.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__404-AT4",
+   "location": "server.js:2648",
+   "element": "badge",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "HTTP 404 • Page Not Found",
+   "draft": "(delete)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(delete)",
+     "verdict": "approved",
+     "notes": "Pass: delete. 'HTTP 404' is developer noise above an h1 that already says it."
+    }
+   ],
+   "final": "(delete)",
+   "iterationNote": "R1 approved deletion of the redundant badge.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__404-AT5",
+   "location": "server.js:2653",
+   "element": "secondary CTA",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Open Live Test Lab",
+   "draft": "Setup guides for your browser",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Setup guides for your browser",
+     "verdict": "approved",
+     "notes": "Pass: label says where it goes. Dev note: href must change from /tools/test-lab to /setup (website/setup/index.html exists) or the label lies."
+    }
+   ],
+   "final": "Setup guides for your browser",
+   "iterationNote": "R1 approved: swapped an off-task test link for setup guides; flagged the href change.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "List the 4 most visited real destinations (from GA4 or server logs) as the recovery links, not a guess."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "'We' and 'our' (server.js:2649-2650) vs 'I' on every other page",
+   "fix": "Use AT2/AT3."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "'route' (server.js:2650)",
+   "fix": "Say 'link' or 'page'."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "Title, badge and h1 all say 'page not found' (server.js:2627, 2648, 2649)",
+   "fix": "Delete the badge."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "Only '/' and '/tools/test-lab' offered (server.js:2652-2653)",
+   "fix": "Add a link list: Setup guides (/setup), Guides (/guides), Pricing (/pricing), Support (/support), plus 'Report this broken link' (mailto with the path)."
+  },
+  {
+   "law": "Peak-End Rule",
+   "status": "Needs Work",
+   "evidence": "No footer, no help path",
+   "fix": "Add a one-line footer with Privacy, Terms, Support."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "'Add to Browser' is hidden below md (server.js:2643 'hidden md:inline-flex'), leaving only 'Pricing' in the header",
+   "evidence": "server.js:2643",
+   "fix": "Acceptable; keep the header light. Make sure the two in-card buttons wrap (they do: flex-wrap at :2651)."
+  }
+ ],
+ "privacyPricing": [],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Visitors from old links get no path to install or guides",
+   "evidence": "server.js:2651-2654",
+   "fix": "Add the link list above."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "404s are not logged, so broken internal or inbound links are invisible",
+   "evidence": "server.js:2617-2671 (no logging)",
+   "fix": "Append path + referrer host (no IP) to a daily 404 counter file or console log; review weekly."
+  },
+  {
+   "issue": "Brand casing 'SWEEPR Deepblock' in title and body",
+   "evidence": "server.js:2627, 2639",
+   "fix": "Use 'Sweepr DeepBlock'."
+  }
+ ],
+ "deleteList": [
+  "'HTTP 404 • Page Not Found' badge (server.js:2648): repeats the h1.",
+  "'Open Live Test Lab' as the only secondary exit (server.js:2653): swap for the link list."
+ ],
+ "registryConflicts": [],
+ "actions": [
+  {
+   "priority": "P1",
+   "title": "Add useful exits and a broken-link report",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "D",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Link list + mailto:support@sweeprdeepblock.com?subject=Broken%20link%20<path>."
+  },
+  {
+   "priority": "P1",
+   "title": "Log 404 paths without IPs",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Counter keyed by path and referrer host."
+  },
+  {
+   "priority": "P2",
+   "title": "Fix voice, casing and em-dash",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "A",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "AT1-AT4."
+  }
+ ]
+}

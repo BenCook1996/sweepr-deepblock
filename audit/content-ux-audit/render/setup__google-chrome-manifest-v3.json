@@ -1,0 +1,340 @@
+{
+ "slug": "setup__google-chrome-manifest-v3",
+ "url": "/setup/google-chrome-manifest-v3",
+ "viewports": {
+  "desktop": {
+   "title": "Chrome MV3 Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Google Chrome Manifest V3 Ad Blocker Setup (Chrome & ChromeOS)"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Google Chrome Manifest V3 Ad Blocker Setup (Chrome & ChromeOS)"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: What Works on Chrome After Manifest V2 Was Retired?"
+    },
+    {
+     "l": 2,
+     "t": "Honest Comparison vs Free uBlock Origin Lite & Non-Stacking Rule"
+    },
+    {
+     "l": 2,
+     "t": "Inside Chrome’s 36,019 Static + 100 OTA DNR Architecture"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Chrome & ChromeOS MV3 Setup"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Why did Google Chrome disable classic uBlock Origin (Manifest V2)?"
+    },
+    {
+     "l": 3,
+     "t": "How does SWEEPR Deepblock differ from uBlock Origin Lite on Chrome MV3?"
+    },
+    {
+     "l": 3,
+     "t": "Does this Chrome setup work identically on ChromeOS Chromebooks?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 45,
+   "tapUnder24": 4,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "uBOL comparison 138x20",
+    "/benchmarks 103x20",
+    "Chrome Web Store 145x20",
+    "Live Anti-Detection Test Lab 219x20"
+   ],
+   "textElements": 87,
+   "fontUnder12": 3,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 91,
+   "longLinesOver90ch": 10,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser",
+    "Install from Chrome Web Store →",
+    "Verify in Live Test Lab"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 293,
+   "docHeightPx": 3862,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 87,
+   "loadMs": 94,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 188,
+   "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 429 (Too Many Requests)"
+   ],
+   "failedRequests": [
+    "429 /api/analytics/event"
+   ]
+  },
+  "tablet": {
+   "title": "Chrome MV3 Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Google Chrome Manifest V3 Ad Blocker Setup (Chrome & ChromeOS)"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Google Chrome Manifest V3 Ad Blocker Setup (Chrome & ChromeOS)"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: What Works on Chrome After Manifest V2 Was Retired?"
+    },
+    {
+     "l": 2,
+     "t": "Honest Comparison vs Free uBlock Origin Lite & Non-Stacking Rule"
+    },
+    {
+     "l": 2,
+     "t": "Inside Chrome’s 36,019 Static + 100 OTA DNR Architecture"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Chrome & ChromeOS MV3 Setup"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Why did Google Chrome disable classic uBlock Origin (Manifest V2)?"
+    },
+    {
+     "l": 3,
+     "t": "How does SWEEPR Deepblock differ from uBlock Origin Lite on Chrome MV3?"
+    },
+    {
+     "l": 3,
+     "t": "Does this Chrome setup work identically on ChromeOS Chromebooks?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 44,
+   "tapUnder24": 5,
+   "tapUnder44": 1,
+   "tapSamples": [
+    "uBOL comparison 138x20",
+    "/benchmarks 103x20",
+    "Chrome Web Store 145x20",
+    "Live Anti-Detection Test Lab 219x20",
+    "v1.4.1 Benchmarks 143x20"
+   ],
+   "textElements": 87,
+   "fontUnder12": 3,
+   "fontUnder14": 26,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 85,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "Features",
+    "Pricing",
+    "Compare & Guides",
+    "🇬🇧 EN",
+    "Login",
+    "Add to Browser",
+    "Install from Chrome Web Store →",
+    "Verify in Live Test Lab"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 293,
+   "docHeightPx": 4459,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 97,
+   "loadMs": 105,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 0,
+   "consoleErrors": [],
+   "failedRequests": []
+  },
+  "mobile": {
+   "title": "Chrome MV3 Ad Blocker Setup | Sweepr DeepBlock",
+   "overflowX": 0,
+   "wideEls": [],
+   "h1Count": 1,
+   "h1": [
+    "Google Chrome Manifest V3 Ad Blocker Setup (Chrome & ChromeOS)"
+   ],
+   "h1Clipped": false,
+   "headingSkips": 0,
+   "headings": [
+    {
+     "l": 1,
+     "t": "Google Chrome Manifest V3 Ad Blocker Setup (Chrome & ChromeOS)"
+    },
+    {
+     "l": 2,
+     "t": "Direct Answer: What Works on Chrome After Manifest V2 Was Retired?"
+    },
+    {
+     "l": 2,
+     "t": "Honest Comparison vs Free uBlock Origin Lite & Non-Stacking Rule"
+    },
+    {
+     "l": 2,
+     "t": "Inside Chrome’s 36,019 Static + 100 OTA DNR Architecture"
+    },
+    {
+     "l": 2,
+     "t": "Step-by-Step Chrome & ChromeOS MV3 Setup"
+    },
+    {
+     "l": 2,
+     "t": "Frequently Asked Questions"
+    },
+    {
+     "l": 3,
+     "t": "Why did Google Chrome disable classic uBlock Origin (Manifest V2)?"
+    },
+    {
+     "l": 3,
+     "t": "How does SWEEPR Deepblock differ from uBlock Origin Lite on Chrome MV3?"
+    },
+    {
+     "l": 3,
+     "t": "Does this Chrome setup work identically on ChromeOS Chromebooks?"
+    },
+    {
+     "l": 2,
+     "t": "Block Ads, Cookie Banners & Trackers Across 5 Devices"
+    },
+    {
+     "l": 2,
+     "t": "Related Browser Setups & Guides"
+    },
+    {
+     "l": 2,
+     "t": "Next Steps"
+    }
+   ],
+   "interactive": 43,
+   "tapUnder24": 5,
+   "tapUnder44": 2,
+   "tapSamples": [
+    "uBOL comparison 138x20",
+    "/benchmarks 103x20",
+    "Chrome Web Store 145x20",
+    "Live Anti-Detection Test Lab 219x20",
+    "v1.4.1 Benchmarks 143x20"
+   ],
+   "textElements": 84,
+   "fontUnder12": 3,
+   "fontUnder14": 28,
+   "bodyFontPx": 16,
+   "contrastFails": 0,
+   "contrastSamples": [],
+   "maxLineCh": 45,
+   "longLinesOver90ch": 0,
+   "images": 0,
+   "imgFormats": {},
+   "imgNoDims": 0,
+   "imgNoAlt": 0,
+   "imgOversized": 0,
+   "animations": 0,
+   "gradientEls": 4,
+   "blurEls": 4,
+   "aboveFoldCtas": [
+    "🇬🇧 EN",
+    "Login",
+    "Install from Chrome Web Store →",
+    "Verify in Live Test Lab",
+    "Pro Plans (£1.99 Intro)",
+    "Install Now"
+   ],
+   "navLinks": 13,
+   "iconOnlyTitleTooltips": 0,
+   "domNodes": 293,
+   "docHeightPx": 6744,
+   "jsBytes": 8326,
+   "cssBytes": 10448,
+   "imgBytes": 0,
+   "domContentLoadedMs": 53,
+   "loadMs": 70,
+   "thirdPartyHosts": [],
+   "cls": 0,
+   "lcpMs": 84,
+   "consoleErrors": [],
+   "failedRequests": []
+  }
+ }
+}

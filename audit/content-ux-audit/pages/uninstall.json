@@ -1,0 +1,340 @@
+{
+ "slug": "uninstall",
+ "url": "/uninstall",
+ "file": "website/uninstall.html",
+ "grade": "D",
+ "gradeRationale": "The tone is human and the quick fixes are useful, but the free-text 'site URL or note' field is sent to Google Analytics as an event parameter (uninstall.html:184-186 to nav.js sweeprTrackEvent to server.js /api/analytics/event ep.site), the page never warns that removing the extension does not stop a subscription, and the reason list misses price, privacy and 'switched to another blocker'.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "A good idea with a privacy leak and a billing trap: users who uninstall may think they have cancelled.",
+ "aiTells": [
+  {
+   "id": "uninstall-AT1",
+   "location": "website/uninstall.html:146",
+   "element": "h1",
+   "type": "AI cliche",
+   "swapTestFail": false,
+   "before": "Sorry to See You Go",
+   "draft": "Sweepr DeepBlock is removed",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock is removed",
+     "verdict": "approved",
+     "notes": "Pass: calm, factual state, no guilt. Tone fits uninstall (C11)."
+    }
+   ],
+   "final": "Sweepr DeepBlock is removed",
+   "iterationNote": "R1 approved: replaced 'Sorry to See You Go' cliche with a plain state.",
+   "status": "final"
+  },
+  {
+   "id": "uninstall-AT2",
+   "location": "website/uninstall.html:147",
+   "element": "intro",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "I am Benjamin Cook, the sole developer of Sweepr DeepBlock. If something broke or looked wrong, tell me below so I can fix it.",
+   "draft": "I'm Benjamin Cook, and I build Sweepr DeepBlock on my own. Pick the reason you removed it. I use the totals to decide what to fix first.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I'm Benjamin Cook, and I build Sweepr DeepBlock on my own. Pick the reason you removed it. I use the totals to decide what to fix first.",
+     "verdict": "approved",
+     "notes": "Pass: first-person sole-trader voice, says what happens to the answer, no upsell."
+    }
+   ],
+   "final": "I'm Benjamin Cook, and I build Sweepr DeepBlock on my own. Pick the reason you removed it. I use the totals to decide what to fix first.",
+   "iterationNote": "R1 approved: tightened and added what the answer is used for.",
+   "status": "final"
+  },
+  {
+   "id": "uninstall-AT3",
+   "location": "website/uninstall.html:157-159",
+   "element": "form buttons (missing warning)",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Send Feedback / Cancel Subscription",
+   "draft": "Removing the extension does not cancel a paid plan. To stop renewal, cancel in the Customer Portal. [Send reason] [Cancel my renewal]",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Removing the extension does not cancel a paid plan. To stop renewal, cancel in the Customer Portal. [Send reason] [Cancel my renewal]",
+     "verdict": "approved",
+     "notes": "Pass: the missing billing warning is now first, matches canon (uninstalling does not cancel billing; cancel at /login), labels say what happens. No upsell."
+    }
+   ],
+   "final": "Removing the extension does not cancel a paid plan. To stop renewal, cancel in the Customer Portal. [Send reason] [Cancel my renewal]",
+   "iterationNote": "R1 approved: added the uninstall-does-not-cancel warning and action labels.",
+   "status": "final"
+  },
+  {
+   "id": "uninstall-AT4",
+   "location": "website/uninstall.html:150-153",
+   "element": "reason options",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Ads still showed / A website layout or login broke / 7-day Pro trial ended / Background tabs slept too soon",
+   "draft": "Ads still showed / A site broke / My trial ended / Too expensive / Worried about permissions or privacy / Switched to another blocker / Tabs slept too soon / Something else",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Ads still showed / A site broke / My trial ended / Too expensive / Worried about permissions or privacy / Switched to another blocker / Tabs slept too soon / Something else",
+     "verdict": "approved",
+     "notes": "Pass: neutral options, includes price and privacy reasons. Registry note: new radio values change CRM-event-extension_uninstalled_feedback reason values; log in registryConflicts."
+    }
+   ],
+   "final": "Ads still showed / A site broke / My trial ended / Too expensive / Worried about permissions or privacy / Switched to another blocker / Tabs slept too soon / Something else",
+   "iterationNote": "R1 approved: added the missing price, privacy and switched-blocker reasons; flagged the CRM event change.",
+   "status": "final"
+  },
+  {
+   "id": "uninstall-AT5",
+   "location": "website/uninstall.html:161",
+   "element": "ack message",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Saved. For a quick 14-day refund or fix, email support@sweeprdeepblock.com.",
+   "draft": "Thanks. If you paid in the last 14 days, email support@sweeprdeepblock.com with your checkout email for a full refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Thanks. If you paid in the last 14 days, email support@sweeprdeepblock.com with your checkout email for a full refund.",
+     "verdict": "approved",
+     "notes": "Pass: calm, true (14-day refund), tells them what to include. No upsell."
+    }
+   ],
+   "final": "Thanks. If you paid in the last 14 days, email support@sweeprdeepblock.com with your checkout email for a full refund.",
+   "iterationNote": "R1 approved: 'Saved. For a quick ... refund or fix' became one clear refund instruction.",
+   "status": "final"
+  },
+  {
+   "id": "uninstall-AT6",
+   "location": "website/uninstall.html:166",
+   "element": "quick fix: site broke",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Reinstall and press Alt+Shift+S to pause one host while keeping other sites clean.",
+   "draft": "Reinstall, open the site that broke, and press Alt+Shift+S. Sweepr DeepBlock pauses on that site only.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Reinstall, open the site that broke, and press Alt+Shift+S. Sweepr DeepBlock pauses on that site only.",
+     "verdict": "rejected",
+     "notes": "C6: Mac users press Control+Shift+S (manifest.json:58 'MacCtrl+Shift+S'), not Alt+Shift+S. Write: 'Reinstall, open the site that broke, and press Alt+Shift+S (Control+Shift+S on a Mac). Sweepr DeepBlock pauses on that site only.'",
+     "revised": "Reinstall, open the site that broke, and press Alt+Shift+S (Control+Shift+S on a Mac). Sweepr DeepBlock pauses on that site only."
+    },
+    {
+     "round": 2,
+     "proposal": "Reinstall, open the site that broke, and press Alt+Shift+S (Control+Shift+S on a Mac). Sweepr DeepBlock pauses on that site only.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Reinstall, open the site that broke, and press Alt+Shift+S (Control+Shift+S on a Mac). Sweepr DeepBlock pauses on that site only.",
+   "iterationNote": "R1 added the Mac shortcut; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "uninstall-AT7",
+   "location": "website/uninstall.html:155",
+   "element": "free-text label",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Optional site URL or note",
+   "draft": "Which site broke? (site name only, for example bbc.co.uk)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Which site broke? (site name only, for example bbc.co.uk)",
+     "verdict": "rejected",
+     "notes": "C9/C8: the field is optional (no required attr, uninstall.html:156) and the label no longer says so. Write: 'Which site broke? (optional, site name only, for example bbc.co.uk)'. Privacy note: this text is sent to Google Analytics via sweeprTrackEvent, so 'site name only' is the right ask.",
+     "revised": "Which site broke? (optional, site name only, for example bbc.co.uk)"
+    },
+    {
+     "round": 2,
+     "proposal": "Which site broke? (optional, site name only, for example bbc.co.uk)",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Which site broke? (optional, site name only, for example bbc.co.uk)",
+   "iterationNote": "R1 restored 'optional'; R2 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Publish a monthly 'Why people uninstalled' tally (top 3 reasons and what I changed) on /releases once the gate opens, built from this form's real counts."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "No statement that uninstalling leaves billing active; 'Cancel Subscription' button (uninstall.html:159) has no context",
+   "fix": "Add the AT3 sentence above the buttons."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "'Sorry to See You Go' (uninstall.html:146) is a stock exit phrase",
+   "fix": "Use AT1: state what happened, calmly."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "Customer Portal linked twice (uninstall.html:159, :167) and Support twice (:168, :172)",
+   "fix": "Keep the form buttons; drop the second pair in Common Quick Fixes."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Error Prevention",
+   "status": "Fail",
+   "evidence": "Free text sent to GA4 can contain emails or full URLs (uninstall.html:184-186; server.js:8382-8392 copies params into ep.*)",
+   "fix": "Restrict to a domain (strip path/query with new URL()), reject '@', and send to /api/support instead of GA4."
+  },
+  {
+   "law": "Peak-End Rule",
+   "status": "Needs Work",
+   "evidence": "The last thing a leaving user sees is a big green 'Reinstall Sweepr DeepBlock' and an 18-link SEO footer (uninstall.html:171, footer)",
+   "fix": "Make Reinstall secondary; end with the refund line and a plain footer."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "Header 'Add to Browser' plus 'Reinstall' plus 'Cancel Subscription' plus 'Send Feedback' (render/uninstall.json tablet aboveFoldCtas)",
+   "fix": "Remove the header CTA on /uninstall."
+  },
+  {
+   "law": "Hick's Law",
+   "status": "Needs Work",
+   "evidence": "Four reasons force mis-categorisation; no 'Other'",
+   "fix": "Use the 8 reasons in AT4 with 'Something else'."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Radio inputs 13x13px; inline 'Support page' link 105x20",
+   "evidence": "render/uninstall.json mobile tapSamples",
+   "fix": "Labels are 48px so targets pass; set radios to 20px; make standalone links min-height 44px."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Line length reaches 90ch",
+   "evidence": "render/uninstall.json desktop maxLineCh 90",
+   "fix": "max-w-[72ch] on main p and li."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "User-typed text goes to Google Analytics as event parameter 'site'",
+   "evidence": "uninstall.html:185 sweeprTrackEvent('extension_uninstalled_feedback',{reason, site}); nav.js:20-46; server.js:8360-8392",
+   "fix": "Drop the 'site' param from the GA4 event; send reason + domain to /api/support (category 'uninstall')."
+  },
+  {
+   "issue": "No Privacy link in the footer",
+   "evidence": "grep href=\"/privacy\" uninstall.html returns 0",
+   "fix": "Add Privacy to the footer."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Uninstall does not cancel billing and the page does not say so, which invites chargebacks",
+   "evidence": "uninstall.html:157-160",
+   "fix": "AT3 warning; if the visitor has a portal session, show the renewal date."
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "Feedback ends in analytics, not in a support queue, so 'site broke' reports never become rule fixes",
+   "evidence": "uninstall.html:184-186",
+   "fix": "Route 'ads_missed' and 'site_broken' with the domain to /api/support so they land in the same queue as support.html tickets."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "noindex correct (CL-P1-5)",
+   "evidence": "uninstall.html head",
+   "fix": "No change."
+  }
+ ],
+ "deleteList": [
+  "Header 'Add to Browser' CTA on /uninstall (uninstall.html:124).",
+  "Second Customer Portal and Support links in Common Quick Fixes (uninstall.html:167-168).",
+  "'site' free-text param in the GA4 event (uninstall.html:185)."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-event-extension_uninstalled_feedback",
+   "proposedChange": "Keep the event and reason param; drop the free-text 'site' param; add new reason values",
+   "why": "Stops personal data reaching GA4; new values widen the reason taxonomy",
+   "tribunalId": "TR-157",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep event extension_uninstalled_feedback and the reason param; remove the free-text site param from the GA4 payload; map new reason values to existing buckets in reports."
+  },
+  {
+   "registryId": "CRM-uninstall-url",
+   "proposedChange": "No URL change",
+   "why": "Guardrail only: chrome.runtime.setUninstallURL target stays /uninstall",
+   "tribunalId": "TR-158",
+   "verdict": "Approve",
+   "guardrails": null
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Stop sending free text to GA4",
+   "files": [
+    "website/uninstall.html"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove 'site' from the event; POST reason + domain to /api/support."
+  },
+  {
+   "priority": "P0",
+   "title": "Warn that uninstalling does not cancel billing",
+   "files": [
+    "website/uninstall.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "AT3 above the buttons."
+  },
+  {
+   "priority": "P1",
+   "title": "Widen the reason list and fix the headline",
+   "files": [
+    "website/uninstall.html"
+   ],
+   "pillar": "B",
+   "principle": "Hick's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT1, AT4."
+  },
+  {
+   "priority": "P2",
+   "title": "Make Reinstall secondary and trim footer",
+   "files": [
+    "website/uninstall.html"
+   ],
+   "pillar": "C",
+   "principle": "Peak-End Rule",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Swap btn-go to outline style; Privacy/Terms/Support footer."
+  }
+ ]
+}

@@ -1,0 +1,189 @@
+{
+ "slug": "ssr__410",
+ "url": "(retired URLs, 1,645)",
+ "file": "server.js",
+ "grade": "D",
+ "gradeRationale": "A bare unstyled HTML string with no viewport meta, no site header and one link home (server.js:2685). It is served for every retired /guides, /solutions, /setup, /vs and /glossary URL (isGone410Route, server.js:2439-2452), so visitors from old search results or Reddit links hit a dead end that looks broken on phones. No render data; audited from source.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "D",
+  "C": "F",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "Correct status code, failed page. Keep the 410, but give it the site design and topic-aware exits.",
+ "aiTells": [
+  {
+   "id": "ssr__410-AT1",
+   "location": "server.js:2685",
+   "element": "h1",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "410 Gone",
+   "draft": "I removed this page",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I removed this page",
+     "verdict": "approved",
+     "notes": "Pass: plain, first-person, calm."
+    }
+   ],
+   "final": "I removed this page",
+   "iterationNote": "R1 approved: '410 Gone' status code became a human sentence.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__410-AT2",
+   "location": "server.js:2685",
+   "element": "body",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "This page has been permanently removed. Visit Sweepr DeepBlock.",
+   "draft": "I removed this page while cleaning up the site. What you wanted is probably here:",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I removed this page while cleaning up the site. What you wanted is probably here:",
+     "verdict": "rejected",
+     "notes": "C10 redundancy: 'I removed this page' repeats the h1 word for word. Cut to the useful part: 'It was cut while I cleaned up the site. What you wanted is probably here:'. Or just: 'What you wanted is probably here:'.",
+     "revised": "It was cut while I cleaned up the site. What you wanted is probably here:"
+    },
+    {
+     "round": 2,
+     "proposal": "It was cut while I cleaned up the site. What you wanted is probably here:",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "It was cut while I cleaned up the site. What you wanted is probably here:",
+   "iterationNote": "R1 cut a line that repeated the h1; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "ssr__410-AT3",
+   "location": "server.js:2685",
+   "element": "<title>",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "410 Gone | Sweepr DeepBlock",
+   "draft": "Page removed | Sweepr DeepBlock",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Page removed | Sweepr DeepBlock",
+     "verdict": "approved",
+     "notes": "Pass: plain title, no status code."
+    }
+   ],
+   "final": "Page removed | Sweepr DeepBlock",
+   "iterationNote": "R1 approved: dropped '410 Gone' from the title.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "For each retired prefix, link the live hub that replaced it (e.g. retired /guides/* to /guides), using the consolidation maps already in server.js (EXPLICIT_CONSOLIDATION_REDIRECTS, PILLAR_CONSOLIDATION_TARGETS)."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "'410 Gone' as the h1 (server.js:2685)",
+   "fix": "Use AT1."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "One link to '/' only",
+   "fix": "Show 3-5 links chosen by path prefix (/guides, /setup, /vs, /solutions) plus Support."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Flow",
+   "status": "Fail",
+   "evidence": "Dead end for 1,645 retired URLs (manifest url field; server.js:2276-2295 and :2439-2452)",
+   "fix": "Prefix-aware links as above."
+  },
+  {
+   "law": "Jakob's Law",
+   "status": "Fail",
+   "evidence": "No header, nav, logo or CSS (server.js:2685)",
+   "fix": "Reuse the 404 template from sendNotFoundPage (server.js:2621-2660) with 410 copy."
+  },
+  {
+   "law": "Aesthetic-Usability Effect",
+   "status": "Fail",
+   "evidence": "Default browser serif text on white",
+   "fix": "Load /sweepr-tailwind.min.css and /style.css as the 404 does."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "No viewport meta, so phones render a 980px-wide page with tiny text",
+   "evidence": "server.js:2685 (head has only charset and robots)",
+   "fix": "Add <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">."
+  }
+ ],
+ "privacyPricing": [],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Inbound visitors from old search snippets are lost before they see the product",
+   "evidence": "server.js:2685",
+   "fix": "Topic-aware links and an 'Add to Browser' button."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Keep status 410 and noindex (CL-P0-3); only the body changes",
+   "evidence": "server.js:2674-2681",
+   "fix": "No change to headers. Do not switch to 301 or 200."
+  },
+  {
+   "issue": "Cache-Control public, max-age=86400 on a page that will now vary by prefix",
+   "evidence": "server.js:2679",
+   "fix": "Keep caching; the variation is by URL so CDN keys already differ."
+  }
+ ],
+ "deleteList": [
+  "Nothing to cut: the page is one sentence and one link. It needs the site template and 3-5 exits added, not removal."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-P0-3",
+   "proposedChange": "Change the 410 body HTML only; status code, X-Robots-Tag and the retired path list stay",
+   "why": "Guardrail: the purge decision is protected; the page experience is not",
+   "tribunalId": "TR-137",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Status 410, X-Robots-Tag and the 1,645-path list unchanged. New body: viewport meta, links to / , /download and /support only; no canonical, no meta robots index, no JSON-LD, no links to held routes. Verify with gsc-consolidation-redirect-guard.mjs --check --strict and a curl -I on 3 retired paths."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P1",
+   "title": "Give the 410 page the site template and topic-aware exits",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "D",
+   "principle": "Flow",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Render the 404 template with AT1-AT3 and prefix-based links."
+  },
+  {
+   "priority": "P0",
+   "title": "Add a viewport meta to the 410 body",
+   "files": [
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "One-line fix at server.js:2685."
+  }
+ ]
+}

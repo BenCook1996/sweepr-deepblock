@@ -1,0 +1,687 @@
+{
+ "slug": "setup__brave-browser-deepstealth",
+ "url": "/setup/brave-browser-deepstealth",
+ "file": "website/setup/brave-browser-deepstealth.html",
+ "grade": "C",
+ "gradeRationale": "Strong opinionated stance (\"Brave Shields alone may be all you need\") and a concrete brave://settings/shields step. Its line that DeepBlock \"does not bundle shopping-review scanners or search-rewrite\" (line 189) is accurate (BRIEF correction: no AI-slop or fake-shop features in v1.4.1). It overclaims \"5-device cross-browser sync\" (only a licence backup in chrome.storage.sync, background.js:1184-1195), the slug promises DeepStealth which the body never mentions, and FKGL is 11.81.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "C"
+ },
+ "summary": "The most honest Brave advice on the site, undercut by a sync overclaim and a slug that promises DeepStealth content the page does not have.",
+ "aiTells": [
+  {
+   "id": "setup__brave-browser-deepstealth-AT1",
+   "location": "website/setup/brave-browser-deepstealth.html:174",
+   "element": "hero subhead p",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Brave already includes a fast Rust-based ad blocker. Never stack Brave Aggressive Shields with another network blocker—here is when Brave Shields alone is enough and how to add SWEEPR Deepblock cleanly without breaking YouTube.",
+   "draft": "Brave Shields already blocks most ads. If that is all you want, you do not need me. Add Sweepr DeepBlock for cookie banner Reject clicks and idle tab sleep, and set Shields to Standard first.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Brave Shields already blocks most ads. If that is all you want, you do not need me. Add Sweepr DeepBlock for cookie banner Reject clicks and idle tab sleep, and set Shields to Standard first.",
+     "verdict": "rejected",
+     "notes": "Good POV ('you do not need me'). Browser Swap/accuracy: Brave already hides many cookie notices and has its own Memory Saver, so 'cookie banner Reject clicks and idle tab sleep' oversells the gap. State the real difference: \"Brave Shields already blocks most ads and can hide cookie notices. If that is enough, you do not need me. Add Sweepr DeepBlock if you want Reject clicked for you on 160 cookie consent tools, and set Shields to Standard first.\"",
+     "revised": "Brave Shields already blocks most ads and can hide cookie notices. If that is enough, you do not need me. Add Sweepr DeepBlock if you want Reject clicked for you on 160 cookie consent tools, and set Shields to Standard first."
+    },
+    {
+     "round": 2,
+     "proposal": "Brave Shields already blocks most ads and can hide cookie notices. If that is enough, you do not need me. Add Sweepr DeepBlock if you want Reject clicked for you on 160 cookie consent tools, and set Shields to Standard first.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Brave Shields already blocks most ads and can hide cookie notices. If that is enough, you do not need me. Add Sweepr DeepBlock if you want Reject clicked for you on 160 cookie consent tools, and set Shields to Standard first.",
+   "iterationNote": "R1 caught the oversold gap (Shields hides cookie notices, Brave has Memory Saver); R2 approved with the 160 consent tools.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT2",
+   "location": "website/setup/brave-browser-deepstealth.html:184",
+   "element": "Direct Answer paragraph",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "(a top complaint on r/brave_browser)",
+   "draft": "(link the r/brave_browser thread, or cut this aside)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(link the r/brave_browser thread, or cut this aside)",
+     "verdict": "rejected",
+     "notes": "An instruction to the editor is not copy. Decide: no thread is cited anywhere in the repo, so cut the aside. Final: delete '(a top complaint on r/brave_browser)' from :184.",
+     "revised": "[DELETE] No r/brave_browser thread is cited anywhere; remove the aside '(a top complaint on r/brave_browser)' from the Direct Answer."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] No r/brave_browser thread is cited anywhere; remove the aside '(a top complaint on r/brave_browser)' from the Direct Answer.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "[DELETE] No r/brave_browser thread is cited anywhere; remove the aside '(a top complaint on r/brave_browser)' from the Direct Answer.",
+   "iterationNote": "R1 refused an editor note as copy; R2 approved deleting the uncited Reddit aside.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT3",
+   "location": "website/setup/brave-browser-deepstealth.html:188",
+   "element": "callout h2",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Candid Guidance: When Brave Shields Alone Is Enough",
+   "draft": "When Brave Shields alone is enough",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "When Brave Shields alone is enough",
+     "verdict": "rejected",
+     "notes": "Criterion 4: a headline here should give the answer, not just the topic. Suggest: \"Brave Shields alone is enough if you only want ads gone\".",
+     "revised": "Brave Shields alone is enough if you only want ads gone"
+    },
+    {
+     "round": 2,
+     "proposal": "Brave Shields alone is enough if you only want ads gone",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Brave Shields alone is enough if you only want ads gone",
+   "iterationNote": "R1 asked the h2 to give the answer; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT4",
+   "location": "website/setup/brave-browser-deepstealth.html:189",
+   "element": "callout bullet 1",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "do not want 5-device cross-browser sync (Chrome, Edge, Firefox, Opera)",
+   "draft": "do not need one licence that also covers Chrome, Edge, Firefox and Opera",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "do not need one licence that also covers Chrome, Edge, Firefox and Opera",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: '5-device cross-browser sync' jargon replaced with the licence fact, naming the four other live browsers."
+    }
+   ],
+   "final": "do not need one licence that also covers Chrome, Edge, Firefox and Opera",
+   "iterationNote": "R1 approved: '5-device cross-browser sync' jargon replaced with the licence fact, naming the four other live browsers.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT5",
+   "location": "website/setup/brave-browser-deepstealth.html:189",
+   "element": "callout bullet 2",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.1 does not bundle shopping-review scanners or search-rewrite clutter; its value on Brave is active CMP Reject-All automation, Element Zapper, URL param stripping, and unified Pro sync.",
+   "draft": "On Brave, what Shields does not do is the part I built: Reject clicks on cookie banners, tracking tags cut from links, fake-shop warnings and idle tab sleep.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "On Brave, what Shields does not do is the part I built: Reject clicks on cookie banners, tracking tags cut from links, fake-shop warnings and idle tab sleep.",
+     "verdict": "rejected",
+     "notes": "Criterion 6 automatic FAIL: 'fake-shop warnings' are not implemented in v1.4.1 (BRIEF updated; background.js only stores an unused extraSlopDomains list). 'idle tab sleep' also fails the Browser Swap Test: Brave has its own Memory Saver. Use features that exist and Shields lacks: \"On Brave, the part I built is what Shields does not do: click Reject on 160 cookie consent tools, cut 229 tracking tags from links, and zap page elements you pick.\"",
+     "revised": "On Brave, the part I built is what Shields does not do: click Reject on 160 cookie consent tools, cut 229 tracking tags from links, and zap page elements you pick."
+    },
+    {
+     "round": 2,
+     "proposal": "On Brave, the part I built is what Shields does not do: click Reject on 160 cookie consent tools, cut 229 tracking tags from links, and zap page elements you pick.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "On Brave, the part I built is what Shields does not do: click Reject on 160 cookie consent tools, cut 229 tracking tags from links, and zap page elements you pick.",
+   "iterationNote": "R1 rejected 'fake-shop warnings' (not built in v1.4.1) and tab sleep (Brave has Memory Saver); R2 approved with real features.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT6",
+   "location": "website/setup/brave-browser-deepstealth.html:195",
+   "element": "architecture card badge",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Zero Scriptlet Race",
+   "draft": "One blocker on YouTube",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One blocker on YouTube",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: 'One blocker on YouTube' fits any browser. The badge should name the Brave step: \"Shields off on YouTube only\".",
+     "revised": "Shields off on YouTube only"
+    },
+    {
+     "round": 2,
+     "proposal": "Shields off on YouTube only",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Shields off on YouTube only",
+   "iterationNote": "R1 caught a browser-swappable badge; R2 approved with the Brave step.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT7",
+   "location": "website/setup/brave-browser-deepstealth.html:197",
+   "element": "architecture card paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "When Brave Shields is set to Disabled on YouTube (or Standard globally with SWEEPR handling active cookie/cosmetic cleanup), only one DOM stealth layer executes per page.",
+   "draft": "With Shields off on YouTube, only Sweepr DeepBlock touches the video player. That is what stops the \"ad blockers are not allowed\" pop-up. This part is called DeepStealth.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "With Shields off on YouTube, only Sweepr DeepBlock touches the video player. That is what stops the \"ad blockers are not allowed\" pop-up. This part is called DeepStealth.",
+     "verdict": "rejected",
+     "notes": "Criterion 6: 'That is what stops the \"ad blockers are not allowed\" pop-up' is an absolute promise; YouTube changes its checks. Criterion 7: lead with the action. Rewrite: \"Turn Shields off for youtube.com only. Then just Sweepr DeepBlock touches the player, so YouTube sees one blocker, not two. That part is called DeepStealth.\"",
+     "revised": "Turn Shields off for youtube.com only. Then just Sweepr DeepBlock touches the player, so YouTube sees one blocker, not two. That part is called DeepStealth."
+    },
+    {
+     "round": 2,
+     "proposal": "Turn Shields off for youtube.com only. Then just Sweepr DeepBlock touches the player, so YouTube sees one blocker, not two. That part is called DeepStealth.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Turn Shields off for youtube.com only. Then just Sweepr DeepBlock touches the player, so YouTube sees one blocker, not two. That part is called DeepStealth.",
+   "iterationNote": "R1 cut the absolute 'stops the pop-up' promise and front-loaded the action; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT8",
+   "location": "website/setup/brave-browser-deepstealth.html:224",
+   "element": "install step 3",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Your no-card 7-day full Pro trial starts automatically on install (with automated cookie banner rejection, URL tracking parameter stripping, Element Zapper, and Alt+Shift+Z Tab & RAM Tamer active; activate your Pro key before day 7 to keep Pro unlocked), then verify at Live Anti-Detection Test Lab.",
+   "draft": "Your 7-day Pro trial starts on install, no card. Open the 8-point test lab to check it works.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Your 7-day Pro trial starts on install, no card. Open the 8-point test lab to check it works.",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: the same sentence is drafted word for word on the Edge guide. Add the Brave step: \"Your 7-day Pro trial starts on install, no card. Then open the 8-point test lab with Shields on Standard to check only one blocker is running.\"",
+     "revised": "Your 7-day Pro trial starts on install, no card. Then open the 8-point test lab with Shields on Standard to check only one blocker is running."
+    },
+    {
+     "round": 2,
+     "proposal": "Your 7-day Pro trial starts on install, no card. Then open the 8-point test lab with Shields on Standard to check only one blocker is running.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Your 7-day Pro trial starts on install, no card. Then open the 8-point test lab with Shields on Standard to check only one blocker is running.",
+   "iterationNote": "R1 caught a step copied word for word on Edge; R2 approved with the Shields on Standard check.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT9",
+   "location": "website/setup/brave-browser-deepstealth.html:166",
+   "element": "#glueStatusCard p (above h1)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Tested against live ad scripts, cookie pop-ups, and tab memory limits.",
+   "draft": "Check it on your own Brave: the 8-point test lab takes 30 seconds.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check it on your own Brave: the 8-point test lab takes 30 seconds.",
+     "verdict": "rejected",
+     "notes": "Criterion 2 + Browser Swap Test FAIL: swap 'Brave' for any other browser and \"Check it on your own Brave: the 8-point test lab takes 30 seconds.\" still works. Criterion 10 FAIL: the same <p> already ends 'Run the 8-point adblock test lab in 30 seconds', so the card now names the lab twice. Replace the whole <p> (keep the /tools/test-lab link on 'test lab') with one line that carries a Brave fact, e.g. \"Set Shields to Standard first, then run the 8-point test lab in Brave to see what Sweepr DeepBlock adds.\"",
+     "revised": "Set Shields to Standard first, then run the 8-point test lab in Brave to see what Sweepr DeepBlock adds."
+    },
+    {
+     "round": 2,
+     "proposal": "Set Shields to Standard first, then run the 8-point test lab in Brave to see what Sweepr DeepBlock adds.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Set Shields to Standard first, then run the 8-point test lab in Brave to see what Sweepr DeepBlock adds.",
+   "iterationNote": "R1 caught a browser-swappable status line that named the test lab twice; R2 approved with a browser-specific step as the whole <p>.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT10",
+   "location": "website/setup/brave-browser-deepstealth.html:249",
+   "element": "closing CTA block h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Block Ads, Cookie Banners & Trackers Across 5 Devices",
+   "draft": "One licence covers Brave and 4 more devices",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One licence covers Brave and 4 more devices",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: \"One licence covers Brave and 4 more devices\" works on all 17 guides by changing one word; only the browser name is specific. Criterion 4: no stance. Use a Brave-only fact and keep under ~60 chars, e.g. \"Keep Shields on Standard and add the Reject clicks\"",
+     "revised": "Keep Shields on Standard and add the Reject clicks"
+    },
+    {
+     "round": 2,
+     "proposal": "Keep Shields on Standard and add the Reject clicks",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Keep Shields on Standard and add the Reject clicks",
+   "iterationNote": "R1 caught a browser-swappable h2; R2 approved with a browser-only fact.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT11",
+   "location": "website/setup/brave-browser-deepstealth.html:250",
+   "element": "closing CTA block paragraph",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "36,019 static declarativeNetRequest rules (20,000 EasyList ads & trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 queryTransform stripping 229 tracking parameters) plus 100 OTA delta rules and 10-minute background tab hibernation.",
+   "draft": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try every Pro feature free for 7 days. No card. Then £1.99 for the first month and £4.99 a month after, or £29.99 a year. You get a 14-day refund.",
+     "verdict": "rejected",
+     "notes": "Facts check out against BRIEF (7 days, no card, £1.99/£4.99/£29.99, 14-day refund). But Browser Swap Test FAIL: the paragraph is identical on all 17 guides and never says how to get it onto Brave. Criterion 7: front-load the Brave install route (the Chrome Web Store), then the price. Suggest: \"Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.\"",
+     "revised": "Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund.",
+   "iterationNote": "R1 caught a paragraph identical on all guides; R2 approved with the browser's install route first, prices per BRIEF.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT12",
+   "location": "website/setup/brave-browser-deepstealth.html:290",
+   "element": "Next Steps card 2 body",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Install in 1 click with no credit card needed.",
+   "draft": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: vague '1 click' claim replaced with Brave's real store (Chrome Web Store); no-card trial kept."
+    }
+   ],
+   "final": "Add it from the Chrome Web Store. The 7-day trial needs no card.",
+   "iterationNote": "R1 approved: vague '1 click' claim replaced with Brave's real store (Chrome Web Store); no-card trial kept.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT13",
+   "location": "website/setup/brave-browser-deepstealth.html:295",
+   "element": "Next Steps card 3 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Keep renewals flat with 1-click portal cancellation.",
+   "draft": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+     "verdict": "rejected",
+     "notes": "Browser Swap Test FAIL: identical on every guide, no Brave fact. Criterion 8: '/login' is a URL path, not words; write 'from your account' and link it to /login. Card title is 'See Flat Pricing', so keep the price first. Suggest: \"£1.99 for month one, then £4.99 a month for Brave and 4 more devices. Cancel in 1 click from your account.\"",
+     "revised": "£1.99 for month one, then £4.99 a month for Brave and 4 more devices. Cancel in 1 click from your account."
+    },
+    {
+     "round": 2,
+     "proposal": "£1.99 for month one, then £4.99 a month for Brave and 4 more devices. Cancel in 1 click from your account.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "£1.99 for month one, then £4.99 a month for Brave and 4 more devices. Cancel in 1 click from your account.",
+   "iterationNote": "R1 replaced the raw '/login' path and added a browser fact; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup__brave-browser-deepstealth-AT14",
+   "location": "website/setup/brave-browser-deepstealth.html:331",
+   "element": "mobile sticky bar subline + \"Install Now\" button",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "14-Day Money-Back Guarantee",
+   "draft": "Brave is a desktop browser. Copy the link for your computer.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Brave is a desktop browser. Copy the link for your computer.",
+     "verdict": "rejected",
+     "notes": "'Brave is a desktop browser' is false: Brave ships on Android and iOS, it just cannot add extensions there. Criterion 10 FAIL (fit): the subline is a 11px .truncate div beside the 44px button; at 390px about 40 characters fit, and \"Brave is a desktop browser. Copy the link for your computer.\" is 60 so it gets cut mid-sentence. Use a short Brave-specific subline, e.g. \"Brave on phones cannot add extensions\" (37 chars), and rename the button 'Copy install link' so the label says what happens (criterion 9). The href change is already logged as CRM-install-param.",
+     "revised": "Subline: \"Brave on phones cannot add extensions\". Button: \"Copy install link\"."
+    },
+    {
+     "round": 2,
+     "proposal": "Subline: \"Brave on phones cannot add extensions\". Button: \"Copy install link\".",
+     "verdict": "rejected",
+     "notes": "Measured at 390px with Playwright (fallback fonts): with the proposed 'Copy install link' button the .truncate subline gets 171px. 'Brave on phones cannot add extensions' needs 212px and gets cut. Use: Subline: \"Brave phone apps: no add-ons\" (163px). Button: \"Copy install link\".",
+     "revised": "Subline: \"Brave phone apps: no add-ons\". Button: \"Copy install link\"."
+    },
+    {
+     "round": 3,
+     "proposal": "Subline: \"Brave phone apps: no add-ons\". Button: \"Copy install link\".",
+     "verdict": "approved",
+     "notes": "Approved: R2 notes addressed exactly; A-grade on CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Subline: \"Brave phone apps: no add-ons\". Button: \"Copy install link\".",
+   "iterationNote": "R1 caught a false or cut-off 'desktop browser' subline; R2 caught truncation beside 'Copy install link' (Playwright, 390px); R3 approved, fits within the 171px subline. Copy-link button is a proposal (CRM-install-param).",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Screen recording on Brave: Shields Standard, YouTube with Shields off on that site, video plays with no warning. Date-stamp it.",
+  "Screenshot of brave://settings/shields with \"Trackers & ads blocking: Standard\" highlighted, inside step 1.",
+  "Annotated screenshot of the real Chrome Web Store listing and its permission dialog on Brave (WebP, 1200px wide, alt text) placed inside step 1.",
+  "A 10-second screen recording (WebM/MP4, muted, poster frame) of a clean Brave profile: install, pin icon, open a cookie-banner site, banner rejected. Place after the steps."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Focus on User Outcomes, Not Features",
+   "status": "Needs Work",
+   "evidence": "website/setup/brave-browser-deepstealth.html:189 is accurate on scope (no scanners, matches v1.4.1) but lists mechanisms (\"CMP Reject-All automation, Element Zapper, URL param stripping, and unified Pro sync\") instead of what a Brave user gets, and \"unified Pro sync\" overstates a licence backup.",
+   "fix": "Replace with aiTells final setup__brave-browser-deepstealth-AT5: \"On Brave, the part I built is what Shields does not do: click Reject on 160 cookie consent tools, cut 229 tracking tags from links, and zap page elements you pick.\" Do not add fake-shop or search-filtering claims."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "Install steps <ol> at website/setup/brave-browser-deepstealth.html:221 start at y=3254px of 6809px on mobile 390 (3.9 screens down) and y=1863px on desktop 1440 (measured with headless Chrome against localhost:3456). Glue card, header, Direct Answer, caveats, architecture card and table all come first.",
+   "fix": "Move the <ol> section directly under </header> and rename it \"Install on Brave in 3 steps\". Push the architecture card and table below the FAQ."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "FKGL 11.81 on main prose (computeFkglFromHtml, target <= 8). Jargon in body: \"declarativeNetRequest\", \"queryTransform\", \"Shadow-DOM\", \"OTA delta rules\", \"scriptlet\". CTA block paragraph website/setup/brave-browser-deepstealth.html:250 is one 50-word sentence.",
+   "fix": "Keep one plain sentence per mechanism (\"It blocks ad requests before they load\"). Move rule counts and API names into a <details> \"Technical detail\" block. Re-run computeFkglFromHtml until <= 8."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "No sentence on this page explains the permissions the Chrome Web Store prompt will show. extension/manifest.json:16-32 requests host_permissions <all_urls>, tabs, scripting, identity and identity.email.",
+   "fix": "Add above the install step: \"Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\" Link to /privacy."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "The 36,019-rule breakdown appears in the Direct Answer or architecture card and again in the CTA block (website/setup/brave-browser-deepstealth.html:250). Three CTA zones close the page: CTA block, \"Related Browser Setups\" (website/setup/brave-browser-deepstealth.html:259), \"Next Steps\" (website/setup/brave-browser-deepstealth.html:280).",
+   "fix": "State the rule count once, in the technical <details>. Keep one closing block: the Next Steps grid, with the install card first."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "Body says \"SWEEPR Deepblock\" while nav (website/setup/brave-browser-deepstealth.html:91) and sticky bar say \"Sweepr DeepBlock\". The page speaks as a faceless brand; no first-person maker voice. 3 em-dashes in main prose (countEmDashes).",
+   "fix": "Replace every \"SWEEPR Deepblock\" with \"Sweepr DeepBlock\". Write tips as the maker: \"I tested this on ...\" only where a test exists. Replace each em-dash with a full stop or comma."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "Slug /setup/brave-browser-deepstealth and meta promise DeepStealth (anti-adblock); \"DeepStealth\" appears 0 times in body copy (grep: only <head> lines 19-36). | One tool, four names on this page: \"8-point adblock test lab\" (website/setup/brave-browser-deepstealth.html:166), \"Verify in Live Test Lab\", \"Live Anti-Detection Test Lab\", \"Run 8/8 Adblock Test Lab\".",
+   "fix": "Name the feature once where YouTube warnings are explained (draft for the architecture paragraph). Slug stays (SEO-setup__brave-browser-deepstealth). | Use one label everywhere: \"8-point test lab\"."
+  },
+  {
+   "law": "Paradox of the Active User",
+   "status": "Fail",
+   "evidence": "Users scan for \"how do I install on Brave\". The numbered steps start 3.9 mobile screens down (y=3254px). The first screen is a status card plus a 3-line H1.",
+   "fix": "Put the 3-4 install steps in the first screen, with the store button inside step 1."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "Mobile first screen CTAs (render/setup__brave-browser-deepstealth.json mobile.aboveFoldCtas): ['🇬🇧 EN', 'Login', 'Install from Chrome Web Store →', 'Verify in Live Test Lab', 'Pro Plans (£1.99 Intro)', 'Install Now']. Hero row website/setup/brave-browser-deepstealth.html:176 offers install, test lab and \"Pro Plans (£1.99 Intro)\" side by side.",
+   "fix": "One primary button (store install). Demote the test lab to a text link after the steps. Delete the pricing button from the hero."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/setup__brave-browser-deepstealth.json mobile.tapUnder24=3, tapUnder44=2; samples ['SWEEPR vs Brave Shields comparison 294x20', 'Chrome Web Store 145x20', 'Live Anti-Detection Test Lab 219x20']. Inline store links inside steps are 20px tall.",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; } and make the in-step store link a full .btn (min-height:48px)."
+  },
+  {
+   "law": "Mental Model",
+   "status": "Needs Work",
+   "evidence": "nav.js:398 already detects the browser (detectedPlatform) but this page never uses it. No official store badge, no screenshot of the Chrome Web Store listing.",
+   "fix": "If detectedPlatform does not match Brave, show a one-line note above step 1: \"You are on X. Use the X guide instead.\" Add the official Chrome Web Store badge as the step-1 button."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Needs Work",
+   "evidence": "Next Steps grid (website/setup/brave-browser-deepstealth.html:283) puts \"Verify Now\" (test lab) first and install second, so the first card asks a visitor without the extension to test it.",
+   "fix": "Order: 1. Install on Brave, 2. Run the test lab, 3. See prices."
+  },
+  {
+   "law": "Occam's Razor",
+   "status": "Needs Work",
+   "evidence": "Three link farms after the FAQ: CTA block, Related Browser Setups (website/setup/brave-browser-deepstealth.html:259), Next Steps, then an 18-link footer. Mobile doc height 6809px.",
+   "fix": "Delete the CTA block. Keep Next Steps (3 cards). Trim Related to 2 links that are true alternatives for Brave users."
+  },
+  {
+   "law": "Fogg Behavior Model",
+   "status": "Fail",
+   "evidence": "Ability is lowered at the moment of the prompt: the Chrome Web Store dialog asks for \"read and change all your data on all websites\" with no prior reassurance on this page (no privacy copy anywhere between website/setup/brave-browser-deepstealth.html:173 and the step list).",
+   "fix": "Put the permission explainer and the \"filtering runs on your device\" line directly above the install button."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "Body lines run past 90 characters (9 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+   "evidence": "render/setup__brave-browser-deepstealth.json desktop.maxLineCh=91, longLinesOver90ch=9",
+   "fix": "main p, main li { max-width: 72ch; } (the callout <div> and .glass-card sections have no max-width on their text)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "3 inline links under 24px tall, below WCAG 2.2 target size.",
+   "evidence": "render/setup__brave-browser-deepstealth.json mobile.tapSamples=['SWEEPR vs Brave Shields comparison 294x20', 'Chrome Web Store 145x20', 'Live Anti-Detection Test Lab 219x20']",
+   "fix": "main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px; }"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "3 text elements under 12px (text-[10px]/text-[11px] badge pills) and 28 under 14px.",
+   "evidence": "render/setup__brave-browser-deepstealth.json mobile.fontUnder12=3, fontUnder14=28",
+   "fix": "Replace text-[10px] and text-[11px] with text-xs (12px) on badges; set table cells to text-[15px] on < 640px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Page is 6809px tall on a 844px screen and the install steps sit at y=3254px.",
+   "evidence": "headless Chrome 390x844 measurement; render/setup__brave-browser-deepstealth.json mobile.docHeightPx=6809",
+   "fix": "Move the steps under the header (see Front-Load fix). Collapse the table and architecture card into <details> on < 768px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Brave extensions cannot be installed from a phone, yet the hero button and the sticky \"Install Now\" are the same as on desktop. Mobile Chrome/Safari users hit a store page they cannot use.",
+   "evidence": "website/setup/brave-browser-deepstealth.html:333 links /download?install=1; server.js /download handler only redirects desktop Chromium/Firefox UAs.",
+   "fix": "On < 768px swap the sticky button for \"Copy link for desktop\" (navigator.share with clipboard fallback). Keep the href for desktop."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "\"5-device cross-browser sync\" and \"unified Pro sync\" suggest settings sync; the code only backs up the licence key to chrome.storage.sync.",
+   "evidence": "website/setup/brave-browser-deepstealth.html:189; extension/background.js:1184-1195",
+   "fix": "Say \"one licence for 5 devices\"."
+  },
+  {
+   "issue": "The page sells tracker blocking but loads GA4 (G-01MNBQSL9K) through a first-party /metrics proxy, and never says so.",
+   "evidence": "website/setup/brave-browser-deepstealth.html:37-68 (gtag config with transport_url /metrics, lazy /metrics/js loader)",
+   "fix": "Add one line in the footer of setup pages: \"This site counts visits with Google Analytics, sent through my own server. No ad pixels.\" Link /privacy. (GA4 transport itself is registry CRM-ga4-firstparty; do not change it here.)"
+  },
+  {
+   "issue": "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable.",
+   "evidence": "extension/manifest.json:24-25 (identity, identity.email); extension/background.js:1354-1372 getProfileUserInfo",
+   "fix": "In the permission explainer add: \"It can read your browser account email only to restore your licence. It is not used for ads.\""
+  },
+  {
+   "issue": "\"See Flat Pricing\" and \"Keep renewals flat\" contradict the real price step from £1.99 to £4.99 a month.",
+   "evidence": "website/setup/brave-browser-deepstealth.html:294, website/setup/brave-browser-deepstealth.html:295",
+   "fix": "\"See what you pay after the trial\" / \"£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.\""
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Time to Value: a visitor scrolls 3.9 mobile screens past 5 blocks before the first install step.",
+   "evidence": "steps at y=3254px (mobile), y=1863px (desktop)",
+   "fix": "Steps first, explanation after."
+  },
+  {
+   "stage": "Onboarding",
+   "issue": "No \"what happens after you click Add\" block: the welcome tab, the toolbar pin, the trial start and the day-8 Pro lock are not shown in order.",
+   "evidence": "steps website/setup/brave-browser-deepstealth.html:221 mention the trial in a parenthetical only",
+   "fix": "Add a 3-line \"After install\" list: \"A welcome tab opens. Pin the icon from the puzzle menu. Your 7-day Pro trial starts now; on day 8 Pro features lock unless you pick a plan.\""
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "No troubleshooting or support exit: nothing for \"the store button does nothing\" or \"YouTube still shows ads\".",
+   "evidence": "no link to /support between the steps and the FAQ",
+   "fix": "Add after the steps: \"Stuck? Email support@sweeprdeepblock.com with your Brave version. A person replies, not a bot.\""
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Topic overlap with /setup/brave-macos-apple-silicon and /vs/brave-shields (all three answer \"should I stack with Shields\"), and the two setup pages give different Shields advice (\"Standard\" here vs \"Allow all trackers & ads\" on the Mac page).",
+   "evidence": "website/setup/brave-browser-deepstealth.html:184; website/setup/brave-macos-apple-silicon.html:198",
+   "fix": "Keep this page as the general Brave guide; make the Mac page link here for the Shields setting and keep its own content to Apple Silicon. Align on \"Standard, Shields off on YouTube\"."
+  },
+  {
+   "issue": "TechArticle dateModified is 2026-11-23 but the visible card says verified 4 Dec 2026.",
+   "evidence": "website/setup/brave-browser-deepstealth.html:36 JSON-LD dateModified vs website/setup/brave-browser-deepstealth.html:163",
+   "fix": "Set dateModified to the date of the last real content change on this page; keep the two in sync from one build value. (Schema change: registry conflict.)"
+  },
+  {
+   "issue": "Setup article carries a SoftwareApplication with a 4-offer AggregateOffer that duplicates /pricing; it adds pricing noise to a how-to result.",
+   "evidence": "website/setup/brave-browser-deepstealth.html:36 offers AggregateOffer lowPrice 1.99 highPrice 89.99",
+   "fix": "Keep SoftwareApplication @id reference only; let /pricing own offers. (Schema change: registry conflict.)"
+  }
+ ],
+ "deleteList": [
+  "\"Zero Scriptlet Race\" badge (website/setup/brave-browser-deepstealth.html:195): decorative claim with no evidence.",
+  "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/brave-browser-deepstealth.html:178): pricing before install splits attention; pricing is 1 click away in the nav.",
+  "Closing CTA block section (website/setup/brave-browser-deepstealth.html:250): repeats the rule breakdown and duplicates Next Steps.",
+  "\"Related Browser Setups & Guides\" grid (website/setup/brave-browser-deepstealth.html:259): third link farm before an 18-link footer; keep at most 2 links inside the FAQ instead."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Change the static \"Last verified\" card body on this page to a Brave-specific line and move the card below the install steps.",
+   "why": "The card (added this session) pushes the H1 to y=393px on mobile and its body text is identical on all setup pages.",
+   "tribunalId": "TR-46",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Move the card below the install steps; keep its id. Wording must stay true: 'v1.4.1 release tests' unless that browser was actually tested, never 'tested on <browser>' without a test record. Exclude the protected /setup/thorium-chromium-browser and /setup/brave-macos-apple-silicon."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "On mobile only, replace the sticky /download?install=1 button with a copy-link action on desktop-only browser pages",
+   "why": "The sticky button sends phone visitors to a store they cannot install from.",
+   "tribunalId": "TR-50",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Exclude kiwi-browser-android and mozilla-firefox-desktop-android (and any browser that installs extensions on Android); also exclude the protected setup winners. Implement as one body-class switch, mobile only. 'Copy install link' fires a new event install_link_copied, not extension_install_started. Template ?install=1 hrefs stay intact."
+  },
+  {
+   "registryId": "SEO-setup__brave-browser-deepstealth",
+   "proposedChange": "Set TechArticle dateModified to the real last-edit date and drop the AggregateOffer from this page.",
+   "why": "Visible date and schema date disagree; offers duplicate /pricing.",
+   "tribunalId": "TR-51",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Set each page's TechArticle dateModified to the real last-edit date (git). Replace the AggregateOffer with one Offer: price 1.99 GBP, description 'First month, then £4.99/month', matching CL-notes-SOT. Never add ratings or reviews to make the page eligible. Exclude thorium and brave-macos-apple-silicon. Verify with Rich Results Test."
+  },
+  {
+   "registryId": "CRM-install-param",
+   "proposedChange": "Mobile sticky button: replace 'Install Now' -> /download?install=1 with a new 'Copy install link' action that copies the /download?install=1 URL (fire the existing install-intent event on copy).",
+   "why": "This browser cannot add extensions on a phone; the copy-iteration final (sticky aiTell) removes a link to a store the visitor cannot use.",
+   "tribunalId": "TR-50",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Exclude kiwi-browser-android and mozilla-firefox-desktop-android (and any browser that installs extensions on Android); also exclude the protected setup winners. Implement as one body-class switch, mobile only. 'Copy install link' fires a new event install_link_copied, not extension_install_started. Template ?install=1 hrefs stay intact."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Rewrite the callout scope line as outcomes (keep the no-scanner fact)",
+   "files": [
+    "website/setup/brave-browser-deepstealth.html"
+   ],
+   "pillar": "A",
+   "principle": "Focus on User Outcomes, Not Features",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "website/setup/brave-browser-deepstealth.html:189: replace with the aiTells final AT5 (not the round-1 draft, which wrongly mentioned fake-shop warnings). Keep the meaning that DeepBlock has no shopping-review scanner or search rewriting."
+  },
+  {
+   "priority": "P0",
+   "title": "Move the Brave install steps into the first screen",
+   "files": [
+    "website/setup/brave-browser-deepstealth.html"
+   ],
+   "pillar": "D",
+   "principle": "Paradox of the Active User",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Cut the <section> containing <ol> (website/setup/brave-browser-deepstealth.html:221) and paste it directly after </header>. Put the store button inside step 1."
+  },
+  {
+   "priority": "P1",
+   "title": "Add a permission explainer above the store button",
+   "files": [
+    "website/setup/brave-browser-deepstealth.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Insert a <p class=\"text-sm\"> with: \"Chrome Web Store will ask to read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device. I do not see the pages you visit.\""
+  },
+  {
+   "priority": "P1",
+   "title": "Replace template CTA and Next Steps copy with the drafts in aiTells",
+   "files": [
+    "website/setup/brave-browser-deepstealth.html"
+   ],
+   "pillar": "A",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete the CTA block; reorder Next Steps to install, test lab, prices; replace \"1 click\" and \"flat\" claims."
+  },
+  {
+   "priority": "P2",
+   "title": "Cap line length and fix tap targets",
+   "files": [
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Fitts's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "main p, main li { max-width:72ch } and main :is(p,li,td) a { display:inline-block; min-height:24px; line-height:24px }; badges text-xs."
+  },
+  {
+   "priority": "P1",
+   "title": "Mobile fallback for a desktop-only browser",
+   "files": [
+    "website/setup/brave-browser-deepstealth.html"
+   ],
+   "pillar": "E",
+   "principle": "Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "At < 768px show: \"Brave add-ons install on a computer. Copy this page link and open it there.\" with a navigator.share/clipboard button; hide the store button."
+  }
+ ]
+}

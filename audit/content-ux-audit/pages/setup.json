@@ -1,0 +1,564 @@
+{
+ "slug": "setup",
+ "url": "/setup",
+ "file": "website/setup/index.html",
+ "grade": "F",
+ "gradeRationale": "The hub is where people check \"does it work on my browser\", and it answers \"Yes\" for iOS and Safari four times (lines 175, 186, 229, 233) while the canonical fact is that Safari is still in App Store review. Line 233 contradicts itself in one sentence (\"Yes ... ships ... (App Store submission in progress)\"). It also lists Arc, Thorium, Vivaldi and Ungoogled Chromium as officially supported, beyond the five live stores. 17 plain text links with no browser detection or logos.",
+ "pillarGrades": {
+  "A": "F",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "D"
+ },
+ "summary": "A link list that gives a false answer to the one question the hub exists to answer: will it work on my device today.",
+ "aiTells": [
+  {
+   "id": "setup-AT1",
+   "location": "website/setup/index.html:174",
+   "element": "hero lead p",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Choose your desktop or Android Firefox browser below for tailored installation instructions across Windows, macOS Apple Silicon, Linux, and Android Firefox.",
+   "draft": "Pick your browser. Each guide shows the store to use and the steps, in under a minute.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pick your browser. Each guide shows the store to use and the steps, in under a minute.",
+     "verdict": "rejected",
+     "notes": "Criterion 6 FAIL: 'in under a minute' is an unbacked time claim; cut it. Criterion 2 FAIL: 'Each guide shows the store to use and the steps' works for uBlock Origin Lite's docs too. Name what these guides do that a store page does not: \"Pick your browser below. Each guide names its store, the menu to open, and the built-in blocker to turn off so you run one blocker, not two.\"",
+     "revised": "Pick your browser below. Each guide names its store, the menu to open, and the built-in blocker to turn off so you run one blocker, not two."
+    },
+    {
+     "round": 2,
+     "proposal": "Pick your browser below. Each guide names its store, the menu to open, and the built-in blocker to turn off so you run one blocker, not two.",
+     "verdict": "rejected",
+     "notes": "Accuracy: Floorp, Zen and Waterfox have no built-in blocker, so 'the built-in blocker to turn off' is wrong on those guides. Use: \"Pick your browser below. Each guide names its store, the menu to open, and any built-in blocker to turn off so you run one blocker, not two.\"",
+     "revised": "Pick your browser below. Each guide names its store, the menu to open, and any built-in blocker to turn off so you run one blocker, not two."
+    },
+    {
+     "round": 3,
+     "proposal": "Pick your browser below. Each guide names its store, the menu to open, and any built-in blocker to turn off so you run one blocker, not two.",
+     "verdict": "approved",
+     "notes": "Approved: R2 notes addressed exactly; A-grade on CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Pick your browser below. Each guide names its store, the menu to open, and any built-in blocker to turn off so you run one blocker, not two.",
+   "iterationNote": "R1 cut 'in under a minute' and the generic claim; R2 fixed 'the built-in blocker' (Floorp, Zen, Waterfox have none); R3 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT2",
+   "location": "website/setup/index.html:175",
+   "element": "hero second p",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "Every browser engine handles content blocking differently—from Chrome, Edge, Brave, and Opera Manifest V3 declarativeNetRequest rulesets (36,019 static rules + 100 OTA delta rules) to Mozilla Firefox (Desktop & Android), privacy forks like Floorp, Zen, LibreWolf, and Waterfox, and Apple Safari (macOS & iOS).",
+   "draft": "It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Forks of those use the same stores. Safari is in App Store review.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Forks of those use the same stores. Safari is in App Store review.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: draft dropped the false 'Apple Safari (macOS & iOS)' availability, the em-dash and the rule-count dump; Safari now reads 'in App Store review'."
+    }
+   ],
+   "final": "It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Forks of those use the same stores. Safari is in App Store review.",
+   "iterationNote": "R1 approved: draft dropped the false 'Apple Safari (macOS & iOS)' availability, the em-dash and the rule-count dump; Safari now reads 'in App Store review'.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT3",
+   "location": "website/setup/index.html:186",
+   "element": "Platform Ground Truth callout",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Verified distribution channels: Chrome Web Store (Chromium 116+), Microsoft Edge Add-ons (Edge 116+), Opera Add-ons, Mozilla Add-ons (Gecko 128.0+ Desktop & Android), Apple Safari Web Extension (macOS & iOS), and offline .zip at /download.",
+   "draft": "Where to get it: Chrome Web Store, Edge Add-ons, Opera Add-ons, Firefox Add-ons (desktop and Android) or the offline ZIP. Safari: in App Store review, not live yet.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Where to get it: Chrome Web Store, Edge Add-ons, Opera Add-ons, Firefox Add-ons (desktop and Android) or the offline ZIP. Safari: in App Store review, not live yet.",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: removed 'Apple Safari Web Extension (macOS & iOS)' as a live channel and the 'Verified' label; every store is real and Safari is marked not live."
+    }
+   ],
+   "final": "Where to get it: Chrome Web Store, Edge Add-ons, Opera Add-ons, Firefox Add-ons (desktop and Android) or the offline ZIP. Safari: in App Store review, not live yet.",
+   "iterationNote": "R1 approved: removed 'Apple Safari Web Extension (macOS & iOS)' as a live channel and the 'Verified' label; every store is real and Safari is marked not live.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT4",
+   "location": "website/setup/index.html:185",
+   "element": "callout h2",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Platform Ground Truth for SWEEPR Deepblock v1.4.1",
+   "draft": "Where Sweepr DeepBlock v1.4.1 is live today",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Where Sweepr DeepBlock v1.4.1 is live today",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: 'Platform Ground Truth' jargon replaced with a plain h2 that front-loads 'live today'."
+    }
+   ],
+   "final": "Where Sweepr DeepBlock v1.4.1 is live today",
+   "iterationNote": "R1 approved: 'Platform Ground Truth' jargon replaced with a plain h2 that front-loads 'live today'.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT5",
+   "location": "website/setup/index.html:229",
+   "element": "FAQ 1 answer",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock v1.4.1 ships for Chromium 116+ browsers (Chrome, Microsoft Edge, Brave, Opera, Opera GX, Vivaldi, Arc, Thorium, Ungoogled Chromium, Linux Chromium), Gecko 128.0+ browsers via Mozilla Add-ons (Firefox Desktop & Android, Floorp, Zen Browser, Waterfox, LibreWolf), and native Apple Safari (macOS & iOS).",
+   "draft": "It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Browsers built on them, such as Vivaldi or Zen, install from the same stores. I test the five live ones. Safari is in App Store review.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Browsers built on them, such as Vivaldi or Zen, install from the same stores. I test the five live ones. Safari is in App Store review.",
+     "verdict": "rejected",
+     "notes": "Criterion 6 FAIL: 'I test the five live ones' is a claim with no test log behind it in BRIEF; cut it or link a dated log. Accuracy: 'Browsers built on them' is loose (Vivaldi is built on Chromium, not Chrome). Rewrite: \"It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Chromium browsers such as Vivaldi install from the Chrome Web Store; Firefox forks such as Zen use Firefox Add-ons. Safari is in App Store review.\"",
+     "revised": "It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Chromium browsers such as Vivaldi install from the Chrome Web Store; Firefox forks such as Zen use Firefox Add-ons. Safari is in App Store review."
+    },
+    {
+     "round": 2,
+     "proposal": "It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Chromium browsers such as Vivaldi install from the Chrome Web Store; Firefox forks such as Zen use Firefox Add-ons. Safari is in App Store review.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Chromium browsers such as Vivaldi install from the Chrome Web Store; Firefox forks such as Zen use Firefox Add-ons. Safari is in App Store review.",
+   "iterationNote": "R1 cut the unbacked 'I test the five live ones' and fixed 'built on them' (Chromium, not Chrome); R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT6",
+   "location": "website/setup/index.html:233",
+   "element": "FAQ 2 answer",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Yes. SWEEPR Deepblock v1.4.1 ships a native Apple Safari Web Extension for macOS and iOS (App Store submission in progress), covered under your no-card 7-day full Pro trial and 5-device license.",
+   "draft": "Not yet. The Safari version is in App Store review. On Android, use Firefox and add Sweepr DeepBlock from Firefox Add-ons.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Not yet. The Safari version is in App Store review. On Android, use Firefox and add Sweepr DeepBlock from Firefox Add-ons.",
+     "verdict": "rejected",
+     "notes": "Safari status now correct, but the question at :232 is 'Does it work on iOS or Apple browsers today?' and the second sentence answers Android, which no iPhone reader can use (criterion 10). Rewrite: \"Not yet. The Safari version is in App Store review, so there is nothing to install on iPhone or iPad today. On a Mac, use Chrome, Edge, Brave or Firefox.\"",
+     "revised": "Not yet. The Safari version is in App Store review, so there is nothing to install on iPhone or iPad today. On a Mac, use Chrome, Edge, Brave or Firefox."
+    },
+    {
+     "round": 2,
+     "proposal": "Not yet. The Safari version is in App Store review, so there is nothing to install on iPhone or iPad today. On a Mac, use Chrome, Edge, Brave or Firefox.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Not yet. The Safari version is in App Store review, so there is nothing to install on iPhone or iPad today. On a Mac, use Chrome, Edge, Brave or Firefox.",
+   "iterationNote": "R1 caught an Android answer to an iPhone question; R2 approved with Safari not live and a Mac fallback.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT7",
+   "location": "website/setup/index.html:245",
+   "element": "closing CTA h2",
+   "type": "Hype adjective",
+   "swapTestFail": true,
+   "before": "Zero Ads. Automated Cookie Auto-Reject. 36,019 Static MV3 Rules.",
+   "draft": "One licence, 5 devices, any of the live browsers",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "One licence, 5 devices, any of the live browsers",
+     "verdict": "rejected",
+     "notes": "'any of the live browsers' is vague (criterion 3): name them. Suggest: \"One licence covers 5 devices on Chrome, Edge, Brave, Opera and Firefox\" (or drop 'Opera' to fit ~60 chars).",
+     "revised": "One licence covers 5 devices on Chrome, Edge, Brave, Opera and Firefox"
+    },
+    {
+     "round": 2,
+     "proposal": "One licence covers 5 devices on Chrome, Edge, Brave, Opera and Firefox",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "One licence covers 5 devices on Chrome, Edge, Brave, Opera and Firefox",
+   "iterationNote": "R1 replaced vague 'any of the live browsers' with the five names; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT8",
+   "location": "website/setup/index.html:173",
+   "element": "h1 suffix",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Browser & OS Setup Guides for SWEEPR Deepblock (17 Verified Guides)",
+   "draft": "Sweepr DeepBlock Setup Guides for 17 Browsers",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock Setup Guides for 17 Browsers",
+     "verdict": "rejected",
+     "notes": "Criterion 6 FAIL: '17 Browsers' is wrong. The 17 guides cover 16 browsers (Brave has two guides: deepstealth and macOS). Criterion 12: the h1 is registry-listed (SEO-setup, primary keyword 'Browser ... Setup Guides'); draft drops 'Browser' from the front and is not logged in registryConflicts. Suggest: \"Browser Setup Guides for Sweepr DeepBlock (17 guides)\" and log the change under SEO-setup.",
+     "revised": "Browser Setup Guides for Sweepr DeepBlock (17 guides)"
+    },
+    {
+     "round": 2,
+     "proposal": "Browser Setup Guides for Sweepr DeepBlock (17 guides)",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Browser Setup Guides for Sweepr DeepBlock (17 guides)",
+   "iterationNote": "R1 caught the false '17 Browsers' (16 browsers, 17 guides) and the dropped keyword; R2 approved, keeps 'Browser Setup Guides'. Registry SEO-setup h1 change: log in registryConflicts.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT9",
+   "location": "website/setup/index.html:281",
+   "element": "Next Steps card 2 body",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Install in 1 click with no credit card needed.",
+   "draft": "Add it from your browser's store. The 7-day trial needs no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from your browser's store. The 7-day trial needs no card.",
+     "verdict": "rejected",
+     "notes": "Criterion 2 FAIL: 'Add it from your browser's store' fits any extension. Criterion 10: the card title already says 'Start 7-Day Trial', so 'The 7-day trial' repeats it. Name the stores: \"Get it from the Chrome Web Store, Edge, Opera or Firefox Add-ons. No card needed.\"",
+     "revised": "Get it from Chrome Web Store, Edge Add-ons, Opera Add-ons or Firefox Add-ons. No card needed."
+    },
+    {
+     "round": 2,
+     "proposal": "Get it from Chrome Web Store, Edge Add-ons, Opera Add-ons or Firefox Add-ons. No card needed.",
+     "verdict": "rejected",
+     "notes": "Grammar: 'the' goes before Chrome Web Store (my R1 note was wrong to say store names never take it). Use: \"Get it from the Chrome Web Store, Edge Add-ons, Opera Add-ons or Firefox Add-ons. No card needed.\"",
+     "revised": "Get it from the Chrome Web Store, Edge Add-ons, Opera Add-ons or Firefox Add-ons. No card needed."
+    },
+    {
+     "round": 3,
+     "proposal": "Get it from the Chrome Web Store, Edge Add-ons, Opera Add-ons or Firefox Add-ons. No card needed.",
+     "verdict": "approved",
+     "notes": "Approved: R2 notes addressed exactly; A-grade on CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Get it from the Chrome Web Store, Edge Add-ons, Opera Add-ons or Firefox Add-ons. No card needed.",
+   "iterationNote": "R1 named the four stores; R2 restored 'the' before Chrome Web Store; R3 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT10",
+   "location": "website/setup/index.html:286",
+   "element": "Next Steps card 3 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": true,
+   "before": "Keep renewals flat with 1-click portal cancellation.",
+   "draft": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "£1.99 for month one, then £4.99 a month. Cancel in 1 click at /login.",
+     "verdict": "rejected",
+     "notes": "Criterion 8: '/login' is a URL, not words; write 'from your account' and link it to /login. Card title is 'See Flat Pricing' yet only the monthly price shows: add the year. Suggest: \"£1.99 for month one, then £4.99 a month or £29.99 a year. Cancel in 1 click from your account.\"",
+     "revised": "£1.99 for month one, then £4.99 a month or £29.99 a year. Cancel in 1 click from your account."
+    },
+    {
+     "round": 2,
+     "proposal": "£1.99 for month one, then £4.99 a month or £29.99 a year. Cancel in 1 click from your account.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "£1.99 for month one, then £4.99 a month or £29.99 a year. Cancel in 1 click from your account.",
+   "iterationNote": "R1 swapped the raw '/login' path for 'from your account' and added the yearly price; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT11",
+   "location": "website/setup/index.html:166",
+   "element": "#glueStatusCard p",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Tested against live ad scripts, cookie pop-ups, and tab memory limits.",
+   "draft": "Check your browser in 30 seconds with the 8-point test lab.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check your browser in 30 seconds with the 8-point test lab.",
+     "verdict": "rejected",
+     "notes": "Criterion 10 FAIL: the same <p> already ends 'Run the 8-point adblock test lab in 30 seconds', so the draft makes the card say it twice. Replace the whole <p>: \"Open the 8-point test lab in the browser you use now. It shows which ads, trackers and cookie banners get through.\"",
+     "revised": "Open the 8-point test lab in the browser you use now. It shows which ads, trackers and cookie banners get through."
+    },
+    {
+     "round": 2,
+     "proposal": "Open the 8-point test lab in the browser you use now. It shows which ads, trackers and cookie banners get through.",
+     "verdict": "approved",
+     "notes": "Approved: R1 notes addressed; passes CRITIC criteria 1-12 and the Browser Swap Test."
+    }
+   ],
+   "final": "Open the 8-point test lab in the browser you use now. It shows which ads, trackers and cookie banners get through.",
+   "iterationNote": "R1 caught the card naming the test lab twice; R2 approved as a full replacement of the <p>.",
+   "status": "final"
+  },
+  {
+   "id": "setup-AT12",
+   "location": "website/setup/index.html:322",
+   "element": "mobile sticky subline",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "14-Day Money-Back Guarantee",
+   "draft": "Free 7-day trial, no card",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Free 7-day trial, no card",
+     "verdict": "approved",
+     "notes": "Approved: passes CRITIC criteria 1-12 and the Browser Swap Test. R1 approved: replaced a refund line with the 7-day no-card trial, which is what a phone visitor needs at the install button; 25 chars fits the truncating subline."
+    }
+   ],
+   "final": "Free 7-day trial, no card",
+   "iterationNote": "R1 approved: replaced a refund line with the 7-day no-card trial, which is what a phone visitor needs at the install button; 25 chars fits the truncating subline.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "A browser matrix table at the top: rows = Chrome, Edge, Brave, Opera, Firefox desktop, Firefox Android, Safari; columns = store, status (Live / In review), last tested date. Only real test dates.",
+  "Official browser logos (brand-approved SVGs) on each guide card so users find their browser by shape, not by reading 17 labels."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "No \"which guide is for me\" answer in the first screen; mobile first screen CTAs are ['🇬🇧 EN', 'Login', 'Install Now'] (render/setup.json) and the list starts below two paragraphs, 4 buttons and a callout.",
+   "fix": "Under the H1 show the detected browser: \"You are on Firefox. Your guide: Firefox setup\" using nav.js:398 detectedPlatform; list below."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "FKGL 11.84 (computeFkglFromHtml). \"declarativeNetRequest rulesets\", \"OTA delta rules\", \"Gecko 128.0+\" in the intro (website/setup/index.html:175).",
+   "fix": "Use the aiTells drafts; keep version floors inside each guide."
+  },
+  {
+   "principle": "Write for Scannability",
+   "status": "Needs Work",
+   "evidence": "17 text-only cards in 3 groups (website/setup/index.html:190, website/setup/index.html:206, website/setup/index.html:218); labels mix \"Setup\", \"AdBlock & RAM Setup\", \"Ad Blocker\", \"Archive & Firefox Guide\".",
+   "fix": "Uniform label \"<Browser>\" + small store name under it (e.g. \"Vivaldi / Chrome Web Store\")."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Needs Work",
+   "evidence": "\"SWEEPR Deepblock\" in body vs \"Sweepr DeepBlock\" in nav and footer; breadcrumb says \"Browser & OS Setup Guides\" here but \"Browser Setups\" on every child page.",
+   "fix": "One brand spelling; one hub name (\"Setup guides\")."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "\"Explore SWEEPR Deepblock Directories & Tools\" (website/setup/index.html:256) duplicates the footer; CTA block and Next Steps both offer download and pricing.",
+   "fix": "Delete the directories block and the CTA block."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Mental Model",
+   "status": "Fail",
+   "evidence": "Extension sites conventionally detect the browser and show one store button; this hub shows 17 links and 4 generic hero buttons. nav.js:398 already computes detectedPlatform.",
+   "fix": "Detected-browser banner with the right store badge; \"Other browsers\" list below."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Fail",
+   "evidence": "Hero offers 4 buttons including \"Complete Suite (£89.99/yr)\" (website/setup/index.html:180) on a setup hub, then 17 cards, then 2 more CTA zones.",
+   "fix": "Remove pricing and Suite buttons from the hero; one action: \"Find my browser\"."
+  },
+  {
+   "law": "Hick's Law",
+   "status": "Needs Work",
+   "evidence": "17 equal-weight options; the 5 live-store browsers are not separated from forks.",
+   "fix": "Group 1 \"Live stores\" (Chrome, Edge, Brave, Opera, Firefox); group 2 \"Built on those\" (forks); group 3 \"Not available yet\" (Safari, iOS)."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "Group heading \"Firefox, Gecko Forks & macOS WebKit\" (website/setup/index.html:206) includes Orion; \"Android Mobile & Migration Advisories (1)\" holds only a dead browser (Kiwi), with no positive Android link.",
+   "fix": "Add \"Firefox for Android\" as the Android card; Kiwi becomes \"Moving from Kiwi\"."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "\"17 Verified Guides\" (website/setup/index.html:173) and \"Verified distribution channels\" while Safari is not live and fork guides are untested.",
+   "fix": "Drop \"Verified\" unless each guide shows a dated test."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/setup.json mobile.tapUnder24=9: ['/download 82x20', 'AdBlocker Comparisons (/vs) 199x20', 'Platform Solutions (/solutions) 205x20', 'Browser Setups (/setup) 164x20', 'Technical Guides (/guides) 181x20']",
+   "fix": "Directory links: display:inline-block; min-height:24px (or delete the block)."
+  },
+  {
+   "law": "Serial Position Effect",
+   "status": "Needs Work",
+   "evidence": "Next Steps (website/setup/index.html:274) puts the test lab before install.",
+   "fix": "Reorder the Next Steps cards at website/setup/index.html:274 to: 1. Install (href /download?install=1, unchanged), 2. Run the adblock test (/tools/test-lab), 3. See prices (/pricing)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "6 lines over 90ch (max 91).",
+   "evidence": "render/setup.json desktop.maxLineCh=91",
+   "fix": "main p { max-width:72ch } (hero p uses max-w-4xl)."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "9 links under 24px tall in the directories block.",
+   "evidence": "render/setup.json mobile.tapSamples=['/download 82x20', 'AdBlocker Comparisons (/vs) 199x20', 'Platform Solutions (/solutions) 205x20', 'Browser Setups (/setup) 164x20', 'Technical Guides (/guides) 181x20', 'Diagnostic Tools (/tools) 165x20']",
+   "fix": "Delete the block or set min-height:24px."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "First screen shows only the status card and the H1; no browser card visible (screenshots/setup.mobile.fold.jpg).",
+   "evidence": "screenshots/setup.mobile.fold.jpg",
+   "fix": "Move the status card below the list; show the detected-browser card first."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Safari/iOS presented as available on a page users rely on for compatibility.",
+   "evidence": "website/setup/index.html:175, website/setup/index.html:186, website/setup/index.html:229, website/setup/index.html:233",
+   "fix": "aiTells drafts; Safari = \"in App Store review\"."
+  },
+  {
+   "issue": "\"Keep renewals flat\" while monthly moves £1.99 to £4.99.",
+   "evidence": "website/setup/index.html:286",
+   "fix": "Draft in aiTells."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Mobile Visitor to Desktop Install journey: an iPhone visitor is told Safari \"ships\", taps \"Install Now\" and lands on /download?ios=coming-soon.",
+   "evidence": "website/setup/index.html:233; website/setup/index.html:324; server.js /download handler",
+   "fix": "Honest iOS card plus a \"Copy link for your computer\" button."
+  },
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Suite checkout button (£89.99) on a setup hub before the visitor has installed anything.",
+   "evidence": "website/setup/index.html:180",
+   "fix": "Delete the Suite checkout button (£89.99) at website/setup/index.html:180; keep one hero action, 'Find your browser' (#browser-grid anchor)."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Meta description lists Thorium, Floorp, Zen and LibreWolf (forks) but not Opera desktop or Safari status; fine for SEO, but H1 \"17 Verified Guides\" is a claim the content does not back.",
+   "evidence": "website/setup/index.html:15, :173",
+   "fix": "H1 change is a registry conflict (SEO-setup)."
+  }
+ ],
+ "deleteList": [
+  "Hero button \"Complete Suite (£89.99/yr)\" (website/setup/index.html:180): upsell before install on a setup hub.",
+  "\"Explore SWEEPR Deepblock Directories & Tools\" block (website/setup/index.html:256): duplicates the footer.",
+  "Closing CTA section (website/setup/index.html:245): duplicates Next Steps.",
+  "Second hero paragraph (website/setup/index.html:175): jargon plus a false Safari claim; replaced by the browser matrix."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "SEO-setup",
+   "proposedChange": "H1 \"Browser & OS Setup Guides for SWEEPR Deepblock (17 Verified Guides)\" to \"Sweepr DeepBlock Setup Guides for 17 Browsers\" (keeps \"Setup Guides\" keyword).",
+   "why": "\"Verified\" is unproven; brand spelling.",
+   "tribunalId": "TR-52",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Hub h1: 'Sweepr DeepBlock Setup Guides for 17 Browsers' (keeps 'Setup Guides'). Orion h1 keeps 'Orion' and 'iOS'. Titles, slugs and canonicals unchanged."
+  },
+  {
+   "registryId": "CL-notes-SOT",
+   "proposedChange": "Rewrite four Safari/iOS availability statements to \"in App Store review\".",
+   "why": "Canonical: Safari not live.",
+   "tribunalId": "TR-47",
+   "verdict": "Approve",
+   "guardrails": null
+  },
+  {
+   "registryId": "CRM-checkout-plan-param",
+   "proposedChange": "Remove the hero /order?plan=suite_annual button from this page (link elsewhere unchanged).",
+   "why": "Upsell before install; does not rename the param.",
+   "tribunalId": "TR-48",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Move the /order?plan=suite_annual button below the browser list; do not delete it. Keep the exact param. Compare select_item with source_page=/setup for 14 days before and after."
+  },
+  {
+   "registryId": "CL-2026-12-04",
+   "proposedChange": "Move the static \"Last verified\" card below the browser list on the hub.",
+   "why": "Pushes H1 down; adds nothing to browser choice.",
+   "tribunalId": "TR-46",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Move the card below the install steps; keep its id. Wording must stay true: 'v1.4.1 release tests' unless that browser was actually tested, never 'tested on <browser>' without a test record. Exclude the protected /setup/thorium-chromium-browser and /setup/brave-macos-apple-silicon."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Remove all false Safari/iOS availability claims from the hub",
+   "files": [
+    "website/setup/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Lines 175, 186, 229, 233 per aiTells drafts (tribunal CL-notes-SOT)."
+  },
+  {
+   "priority": "P0",
+   "title": "Detected-browser banner with the right store button",
+   "files": [
+    "website/setup/index.html",
+    "website/nav.js"
+   ],
+   "pillar": "D",
+   "principle": "Mental Model",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Read detectedPlatform (nav.js:398) and render \"You are on <X>. Install from <store>\" above the list, with a link to the matching guide."
+  },
+  {
+   "priority": "P1",
+   "title": "Regroup the 17 cards: live stores, built on those, not yet available",
+   "files": [
+    "website/setup/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Hick's Law",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Three sections; add store name under each label; add a Safari card marked \"In review\"."
+  },
+  {
+   "priority": "P1",
+   "title": "Cut the hero to one action and delete duplicate link blocks",
+   "files": [
+    "website/setup/index.html"
+   ],
+   "pillar": "C",
+   "principle": "Choice Overload",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Delete Suite, pricing and test lab hero buttons; delete directories block and CTA section."
+  },
+  {
+   "priority": "P2",
+   "title": "Browser logos and 72ch line cap",
+   "files": [
+    "website/setup/index.html",
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Med",
+   "impact": "Low",
+   "fix": "Inline SVG logos 24px on each card; main p { max-width:72ch }."
+  }
+ ]
+}

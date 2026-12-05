@@ -1,0 +1,281 @@
+{
+ "slug": "app__android-companion",
+ "url": "Android companion app",
+ "file": "mobile/android/assets/index.html",
+ "grade": "C",
+ "gradeRationale": "Unusually honest: it says plainly it 'does not run a local VPN or filter non-browser app traffic'. But the honest line is buried on secondary tabs, the home screen is a decorative 'orb', 'Activate Pro on This Device' spends one of 5 licence seats on an app that blocks nothing, the PRO ACTIVE badge is set from localStorage before verification (index.html:599), and pinch-zoom is disabled. No render data; audited from source.",
+ "pillarGrades": {
+  "A": "C",
+  "B": "C",
+  "C": "C",
+  "D": "D",
+  "E": "C"
+ },
+ "summary": "A status shell whose main job should be: 'This app does not block ads. Use Firefox with the add-on.' Say that first and stop spending licence seats.",
+ "aiTells": [
+  {
+   "id": "app__android-companion-AT1",
+   "location": "mobile/android/assets/index.html:7",
+   "element": "<title>",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock — Android Companion",
+   "draft": "Sweepr DeepBlock for Android",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock for Android",
+     "verdict": "approved",
+     "notes": "Pass: em-dash gone."
+    }
+   ],
+   "final": "Sweepr DeepBlock for Android",
+   "iterationNote": "R1 approved: removed the em-dash.",
+   "status": "final"
+  },
+  {
+   "id": "app__android-companion-AT2",
+   "location": "mobile/android/assets/index.html:357-359",
+   "element": "status pill + subline",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "COMPANION APP • FIREFOX + PRIVATE DNS / Firefox for Android add-on + lightweight Private DNS & license companion app (no local VPN)",
+   "draft": "This app does not block ads by itself. To block ads on your phone, use Firefox with the Sweepr DeepBlock add-on.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "This app does not block ads by itself. To block ads on your phone, use Firefox with the Sweepr DeepBlock add-on.",
+     "verdict": "rejected",
+     "notes": "C7: the subline now only says what the app does not do. Front-load what it does, then the limit: 'This app checks your Private DNS and links your phone to your Pro licence. It does not block ads itself. For that, use Firefox with the Sweepr DeepBlock add-on.'",
+     "revised": "This app checks your Private DNS and links your phone to your Pro licence. It does not block ads itself. For that, use Firefox with the Sweepr DeepBlock add-on."
+    },
+    {
+     "round": 2,
+     "proposal": "This app checks your Private DNS and links your phone to your Pro licence. It does not block ads itself. For that, use Firefox with the Sweepr DeepBlock add-on.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "This app checks your Private DNS and links your phone to your Pro licence. It does not block ads itself. For that, use Firefox with the Sweepr DeepBlock add-on.",
+   "iterationNote": "R1 front-loaded what the app does; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "app__android-companion-AT3",
+   "location": "mobile/android/assets/index.html:396",
+   "element": "coverage row",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Android Private DNS Status Check  ACTIVE",
+   "draft": "Private DNS check: available",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Private DNS check: available",
+     "verdict": "approved",
+     "notes": "Pass: plain, no shouty 'ACTIVE'."
+    }
+   ],
+   "final": "Private DNS check: available",
+   "iterationNote": "R1 approved: status row made plain.",
+   "status": "final"
+  },
+  {
+   "id": "app__android-companion-AT4",
+   "location": "mobile/android/assets/index.html:397",
+   "element": "roadmap row",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "System-Wide VPN / DoH Adblocking  NOT IN THIS APP (PLANNED)",
+   "draft": "(delete)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "(delete)",
+     "verdict": "approved",
+     "notes": "Pass: delete a roadmap promise from a shipping app."
+    }
+   ],
+   "final": "(delete)",
+   "iterationNote": "R1 approved deletion of a 'planned' row.",
+   "status": "final"
+  },
+  {
+   "id": "app__android-companion-AT5",
+   "location": "mobile/android/assets/index.html:520",
+   "element": "DNS active message",
+   "type": "Em-dash",
+   "swapTestFail": false,
+   "before": "DoT: dns.example — Use Firefox for Android + DeepBlock add-on for browser ad blocking.",
+   "draft": "Private DNS is on (dns.example). For ad blocking in your browser, use Firefox with the Sweepr DeepBlock add-on.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Private DNS is on (dns.example). For ad blocking in your browser, use Firefox with the Sweepr DeepBlock add-on.",
+     "verdict": "approved",
+     "notes": "Pass: em-dash gone, says the state and the next step."
+    }
+   ],
+   "final": "Private DNS is on (dns.example). For ad blocking in your browser, use Firefox with the Sweepr DeepBlock add-on.",
+   "iterationNote": "R1 approved: removed the em-dash and DoT jargon.",
+   "status": "final"
+  },
+  {
+   "id": "app__android-companion-AT6",
+   "location": "mobile/android/assets/index.html:411-414",
+   "element": "activate Pro card",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Activate Pro Device / ... (up to 5 devices) / Activate Pro on This Device",
+   "draft": "Link this phone to your licence. It uses 1 of your 5 devices. / Link this phone",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Link this phone to your licence. It uses 1 of your 5 devices. / Link this phone",
+     "verdict": "approved",
+     "notes": "Pass: says the cost (1 of 5 devices), button says the action."
+    }
+   ],
+   "final": "Link this phone to your licence. It uses 1 of your 5 devices. / Link this phone",
+   "iterationNote": "R1 approved: explained the device-slot cost.",
+   "status": "final"
+  },
+  {
+   "id": "app__android-companion-AT7",
+   "location": "mobile/android/assets/index.html:570",
+   "element": "activation success",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Pro Activated! Returning to Companion Status...",
+   "draft": "Pro is linked to this phone.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pro is linked to this phone.",
+     "verdict": "approved",
+     "notes": "Pass: calm success state."
+    }
+   ],
+   "final": "Pro is linked to this phone.",
+   "iterationNote": "R1 approved: cut the exclamation and the 'Returning...' noise.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Put a screenshot of Firefox for Android with the add-on blocking a real page on the home screen, with one 'Open Firefox add-on page' button."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "The key fact ('does not run a local VPN') is on the Firefox tab (index.html:398) and DNS tab (:404), not on the home screen",
+   "fix": "Use AT2 as the home headline."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "'Private DNS', 'DoT', 'DoH', 'AMO', 'MV3', 'ptk_' (index.html:357-414)",
+   "fix": "Explain once or drop: 'Private DNS (a phone setting some people use to block ads system-wide)'."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Mental Model",
+   "status": "Fail",
+   "evidence": "Users installing an ad-blocker app expect it to block ads; the app filters nothing (index.html:398)",
+   "fix": "Lead with AT2 and a single Firefox button."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "proBadge set to 'PRO ACTIVE' from stored key before verification, and up to 12 hours stale (index.html:597-601, SESSION_RECHECK_MS)",
+   "fix": "Show 'Checking...' until verify returns; then Pro or Free."
+  },
+  {
+   "law": "Occam's Razor",
+   "status": "Needs Work",
+   "evidence": "Power orb, drawer menu duplicating bottom nav, theme toggle",
+   "fix": "Delete all three; 2 tabs are enough (Status, Licence)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Pinch-zoom disabled",
+   "evidence": "index.html:5 'maximum-scale=1,user-scalable=no'",
+   "fix": "Remove maximum-scale and user-scalable."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "10px uppercase labels",
+   "evidence": "index.html:373 inline font-size:10px",
+   "fix": "12px minimum."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Activating Pro spends a licence seat on an app with no Pro feature",
+   "evidence": "index.html:411-414 vs :398",
+   "fix": "Remove activation from the app, or make it free of seat cost (server: platform 'android_companion' not counted)."
+  },
+  {
+   "issue": "No privacy policy link in the app",
+   "evidence": "index.html (no /privacy link)",
+   "fix": "Add a footer link to https://sweeprdeepblock.com/privacy (also needed for the Play Store data-safety form)."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Adoption",
+   "issue": "Multi-device setup: the app does not move the user to the place where blocking happens (Firefox add-on)",
+   "evidence": "index.html home view",
+   "fix": "One primary button 'Open Firefox add-on page'."
+  }
+ ],
+ "technicalSeo": [],
+ "deleteList": [
+  "Power orb (index.html:362-367).",
+  "Drawer and theme toggle (index.html:340-352).",
+  "'System-Wide VPN / DoH ... PLANNED' row (index.html:397)."
+ ],
+ "registryConflicts": [],
+ "actions": [
+  {
+   "priority": "P1",
+   "title": "Lead with the honest 'this app does not block ads' line",
+   "files": [
+    "mobile/android/assets/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Mental Model",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "AT2 as home headline + Firefox button."
+  },
+  {
+   "priority": "P1",
+   "title": "Stop spending a licence seat on the companion",
+   "files": [
+    "mobile/android/assets/index.html",
+    "server.js"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Remove activation or exclude platform from seat count."
+  },
+  {
+   "priority": "P2",
+   "title": "Re-enable zoom and fix badge timing",
+   "files": [
+    "mobile/android/assets/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Visibility of System Status",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Viewport meta; 'Checking...' state."
+  }
+ ]
+}

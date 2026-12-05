@@ -1,0 +1,928 @@
+{
+ "slug": "order",
+ "url": "/order",
+ "file": "website/order.html",
+ "grade": "F",
+ "gradeRationale": "The checkout breaks the site's own pricing promise and uses dark patterns. /order?plan=monthly charges £4.99 today (order.html:1050, 1528-1530) although every plan card promises £1.99 for the first month; the £1.99 only appears through a 90-second inactivity or exit-intent 'Special Introductory Offer' modal (1910-1941) that silently switches an annual buyer to monthly (1951). Both consent boxes are pre-ticked (711, 718) and wallet buttons tick them in code (1970-1971, 2015-2016). The consent says 'Prices may change with notice' (713) against 'Locked-In £29.99/yr Rate' (327). The header ticker shows '38,231+ Ad & Tracker Rules • 36019 C++ DNR Rules' (nav.js:155, screenshot) against the canonical 36,019. Email is posted to the CRM on blur before any purchase or consent (2179-2200).",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "D",
+  "D": "F",
+  "E": "F"
+ },
+ "summary": "A Stripe Elements checkout with real wallets wrapped in pre-ticked consent, a fake intro-offer modal, contradictory price promises and wrong product numbers; fix before any paid traffic.",
+ "aiTells": [
+  {
+   "id": "order-AT1",
+   "location": "website/order.html:324",
+   "element": "#bannerTitle (data-ab-paywall-headline)",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Get Complete Ad & Pop-Up Protection for 2026",
+   "draft": "Your Sweepr DeepBlock order",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Your Sweepr DeepBlock order",
+     "verdict": "approved",
+     "notes": "R1 approved: calm, factual checkout header; log in registryConflicts as the control arm of CRM-ab-paywall (data-ab-paywall-headline)."
+    }
+   ],
+   "final": "Your Sweepr DeepBlock order",
+   "iterationNote": "R1 approved: calm, factual checkout header; log in registryConflicts as the control arm of CRM-ab-paywall (data-ab-paywall-headline).",
+   "status": "final"
+  },
+  {
+   "id": "order-AT2",
+   "location": "website/order.html:327",
+   "element": "#bannerSubtitle",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Block Ads, Cookie Pop-Ups & Trackers with Locked-In £29.99/yr Rate and 14-Day Guarantee.",
+   "draft": "5 browsers. Cancel in 1 click. Full refund within 14 days.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "5 browsers. Cancel in 1 click. Full refund within 14 days.",
+     "verdict": "rejected",
+     "notes": "C6: \"5 browsers\" should be 5 devices. C5: three clipped fragments is a rhythm triplet. Direction: \"One key covers 5 devices. Cancel at /login in 1 click, or ask for a full refund within 14 days.\" Note activateDiscountOffer rewrites this subtitle (order.html:1958); keep both in step.",
+     "revised": "One key covers 5 devices. Cancel at /login in 1 click, or ask for a full refund within 14 days. (Apply the same line in activateDiscountOffer, order.html:1958-1960.)"
+    },
+    {
+     "round": 2,
+     "proposal": "One key covers 5 devices. Cancel at /login in 1 click, or ask for a full refund within 14 days. (Apply the same line in activateDiscountOffer, order.html:1958-1960.)",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy; final is the clean text. R1 fixed \"5 browsers\" and a rhythm triplet; R2 approved, also to be applied in activateDiscountOffer (order.html:1958-1960)."
+    }
+   ],
+   "final": "One key covers 5 devices. Cancel at /login in 1 click, or ask for a full refund within 14 days.",
+   "iterationNote": "R1 fixed \"5 browsers\" and a rhythm triplet; R2 approved, also to be applied in activateDiscountOffer (order.html:1958-1960).",
+   "status": "final"
+  },
+  {
+   "id": "order-AT3",
+   "location": "website/order.html:329 + nav.js:155",
+   "element": "data-live-proof-ticker",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "Verified Live: 38,231+ Ad & Tracker Rules • 36019 C++ DNR Rules • Automated Cookie Auto-Reject",
+   "draft": "36,019 blocking rules · 160 cookie banner tools · v1.4.1",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "36,019 blocking rules · 160 cookie banner tools · v1.4.1",
+     "verdict": "approved",
+     "notes": "R1 approved: removed the false \"38,231+\" and \"C++\" claims; source copy lives at nav.js:155."
+    }
+   ],
+   "final": "36,019 blocking rules · 160 cookie banner tools · v1.4.1",
+   "iterationNote": "R1 approved: removed the false \"38,231+\" and \"C++\" claims; source copy lives at nav.js:155.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT4",
+   "location": "website/order.html:321",
+   "element": "data-ab-paywall-badge",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "✓ 5-Device Pro (£29.99/yr) or 4-App Complete Security Suite (£89.99/yr)",
+   "draft": "Delete (plan tabs below already show the choice)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete (plan tabs below already show the choice)",
+     "verdict": "approved",
+     "notes": "R1 approved deletion: the plan tabs already show the choice; log removal of data-ab-paywall-badge under CRM-ab-paywall."
+    }
+   ],
+   "final": "Delete (plan tabs below already show the choice)",
+   "iterationNote": "R1 approved deletion: the plan tabs already show the choice; log removal of data-ab-paywall-badge under CRM-ab-paywall.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT5",
+   "location": "website/order.html:398",
+   "element": "product h2",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "SWEEPR Deepblock Pro All-Access",
+   "draft": "Sweepr DeepBlock Pro",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock Pro",
+     "verdict": "approved",
+     "notes": "R1 approved: correct brand name, \"All-Access\" hype cut; check the h2 switches for the Suite plan."
+    }
+   ],
+   "final": "Sweepr DeepBlock Pro",
+   "iterationNote": "R1 approved: correct brand name, \"All-Access\" hype cut; check the h2 switches for the Suite plan.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT6",
+   "location": "website/order.html:427-444",
+   "element": "summary rows 'Included Free'",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "URL Tracking Parameter Stripper ... INCLUDED FREE / Private Browsing Protection: Stops hidden companies from tracking what you search ... INCLUDED FREE",
+   "draft": "What you get: ads and YouTube ads blocked, cookie banners rejected, 229 tracking tags stripped from links, idle tabs put to sleep. 5 browsers.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What you get: ads and YouTube ads blocked, cookie banners rejected, 229 tracking tags stripped from links, idle tabs put to sleep. 5 browsers.",
+     "verdict": "rejected",
+     "notes": "C6: \"5 browsers\" should be 5 devices. C10: \"ads and YouTube ads\" repeats itself. Pillar B scannability: turning itemised rows into one run-on sentence makes the order summary harder to check. Keep rows; replace each \"INCLUDED FREE\" (nothing is free here) with \"Included\", and use row names: \"Ads and YouTube ads blocked\", \"Cookie banners rejected\", \"229 tracking tags stripped from links\", \"Idle tabs put to sleep\".",
+     "revised": "Rows, each tagged 'Included': Ads and YouTube ads blocked / Cookie banners rejected / 229 tracking tags stripped from links / Idle tabs put to sleep"
+    },
+    {
+     "round": 2,
+     "proposal": "Rows, each tagged 'Included': Ads and YouTube ads blocked / Cookie banners rejected / 229 tracking tags stripped from links / Idle tabs put to sleep",
+     "verdict": "approved",
+     "notes": "Approved. R1 kept scannable rows, cut the false \"INCLUDED FREE\" and the \"ads and YouTube ads\" repeat; R2 approved."
+    }
+   ],
+   "final": "Rows, each tagged 'Included': Ads and YouTube ads blocked / Cookie banners rejected / 229 tracking tags stripped from links / Idle tabs put to sleep",
+   "iterationNote": "R1 kept scannable rows, cut the false \"INCLUDED FREE\" and the \"ads and YouTube ads\" repeat; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT7",
+   "location": "website/order.html:453-466",
+   "element": "RAM Tamer card",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "⚡ INCLUDED IN PRO / Included Free / ✓ Included. Total Tab & RAM Tamer: Browser Speed & Memory Optimizer",
+   "draft": "Delete the card; RAM Tamer is one line in the list above.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete the card; RAM Tamer is one line in the list above.",
+     "verdict": "approved",
+     "notes": "R1 approved deletion: the card triple-labels one feature already in the list."
+    }
+   ],
+   "final": "Delete the card; RAM Tamer is one line in the list above.",
+   "iterationNote": "R1 approved deletion: the card triple-labels one feature already in the list.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT8",
+   "location": "website/order.html:519-527",
+   "element": "trust badges",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "14-DAY REFUND 100% RISK-FREE / BANK-GRADE SECURITY 256-BIT SSL ENCRYPTED",
+   "draft": "Card details go straight to Stripe. I never see them. / Refund within 14 days: email me.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Card details go straight to Stripe. I never see them. / Refund within 14 days: email me.",
+     "verdict": "rejected",
+     "notes": "C10: the same two facts appear in order-AT9 (header \"Payments by Stripe\") and order-AT14 (refund line by the button); three times on one page is noise. Delete these badges. If kept, \"go straight to Stripe\" is wrong for PayPal (order.html:547).",
+     "revised": "[DELETE] Repeats the Stripe and refund facts already in the header badge (AT9) and guarantee line (AT14)."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] Repeats the Stripe and refund facts already in the header badge (AT9) and guarantee line (AT14).",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught the third repeat of the Stripe and refund facts plus a PayPal error; R2 approved deletion."
+    }
+   ],
+   "final": "[DELETE] Repeats the Stripe and refund facts already in the header badge (AT9) and guarantee line (AT14).",
+   "iterationNote": "R1 caught the third repeat of the Stripe and refund facts plus a PayPal error; R2 approved deletion.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT9",
+   "location": "website/order.html:315",
+   "element": "header badge",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "256-Bit SSL Encrypted Checkout",
+   "draft": "Payments by Stripe",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Payments by Stripe",
+     "verdict": "rejected",
+     "notes": "C6: PayPal does not go through Stripe (order.html:547, 1896). Say \"Card payments by Stripe\".",
+     "revised": "Card payments by Stripe"
+    },
+    {
+     "round": 2,
+     "proposal": "Card payments by Stripe",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught \"Payments by Stripe\" being wrong for PayPal; R2 approved."
+    }
+   ],
+   "final": "Card payments by Stripe",
+   "iterationNote": "R1 caught \"Payments by Stripe\" being wrong for PayPal; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT10",
+   "location": "website/order.html:541-542",
+   "element": "express header",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "⚡ 1-Click Express Checkout / Instant Activation",
+   "draft": "Pay with a wallet",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pay with a wallet",
+     "verdict": "approved",
+     "notes": "R1 approved: cut \"1-Click\" and \"Instant Activation\" hype; plain label over the PayPal/Google Pay/Apple Pay buttons."
+    }
+   ],
+   "final": "Pay with a wallet",
+   "iterationNote": "R1 approved: cut \"1-Click\" and \"Instant Activation\" hype; plain label over the PayPal/Google Pay/Apple Pay buttons.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT11",
+   "location": "website/order.html:649",
+   "element": "email label hint",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Email Address (For instant license key)",
+   "draft": "Email (I send your key here)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Email (I send your key here)",
+     "verdict": "approved",
+     "notes": "R1 approved: says why the email is needed, in plain words."
+    }
+   ],
+   "final": "Email (I send your key here)",
+   "iterationNote": "R1 approved: says why the email is needed, in plain words.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT12",
+   "location": "website/order.html:713",
+   "element": "terms consent text",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "I agree to pay £29.99 today which will auto renew at £29.99 annually unless I cancel before my next renewal. I can cancel anytime via my online portal. Prices may change with notice.",
+   "draft": "Pay £29.99 today. Renews at £29.99 on this date next year unless you cancel at sweeprdeepblock.com/login before then.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pay £29.99 today. Renews at £29.99 on this date next year unless you cancel at sweeprdeepblock.com/login before then.",
+     "verdict": "rejected",
+     "notes": "C11 legal: this is a consent checkbox label; keep the first-person \"I agree to pay...\" form so the tick is an agreement. C6: the static text is overwritten per plan (order.html:1165-1209); the Monthly variant must say £1.99 today then £4.99 monthly. Registry: billing consent copy, log under CRM-forms. Direction (annual): \"I agree to pay £29.99 today. It renews at £29.99 each year until I cancel at /login.\"; give the 6-month and monthly variants too.",
+     "revised": "Annual: I agree to pay £29.99 today. It renews at £29.99 each year until I cancel at /login. / 6-month: I agree to pay £19.99 today. It renews at £19.99 every 6 months until I cancel at /login. / Monthly: I agree to pay £1.99 today. From month 2 it renews at £4.99 a month until I cancel at /login. (Billing consent copy: log under CRM-forms.)"
+    },
+    {
+     "round": 2,
+     "proposal": "Annual: I agree to pay £29.99 today. It renews at £29.99 each year until I cancel at /login. / 6-month: I agree to pay £19.99 today. It renews at £19.99 every 6 months until I cancel at /login. / Monthly: I agree to pay £1.99 today. From month 2 it renews at £4.99 a month until I cancel at /login. (Billing consent copy: log under CRM-forms.)",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy; final is the clean text. R1 restored the first-person consent form and caught the missing Monthly variant; R2 approved per-plan text (CRM-forms; build from localized pricing; owner to confirm dropping \"Prices may change with notice\")."
+    }
+   ],
+   "final": "Annual: I agree to pay £29.99 today. It renews at £29.99 each year until I cancel at /login. / 6-month: I agree to pay £19.99 today. It renews at £19.99 every 6 months until I cancel at /login. / Monthly: I agree to pay £1.99 today. From month 2 it renews at £4.99 a month until I cancel at /login.",
+   "iterationNote": "R1 restored the first-person consent form and caught the missing Monthly variant; R2 approved per-plan text (CRM-forms; build from localized pricing; owner to confirm dropping \"Prices may change with notice\").",
+   "status": "final"
+  },
+  {
+   "id": "order-AT13",
+   "location": "website/order.html:731",
+   "element": "submit button",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Complete Secure Order",
+   "draft": "Pay £29.99 and get my key",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Pay £29.99 and get my key",
+     "verdict": "approved",
+     "notes": "R1 approved: says what happens next; build it from totalFormatted (order.html:1337) so Monthly reads \"Pay £1.99...\"; wallet labels unchanged."
+    }
+   ],
+   "final": "Pay £29.99 and get my key",
+   "iterationNote": "R1 approved: says what happens next; build it from totalFormatted (order.html:1337) so Monthly reads \"Pay £1.99...\"; wallet labels unchanged.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT14",
+   "location": "website/order.html:737",
+   "element": "guarantee strip",
+   "type": "AI cliche",
+   "swapTestFail": false,
+   "before": "🛡️ 14-Day 100% Money-Back Guarantee · Cancel Anytime in 1 Click",
+   "draft": "Changed your mind? Email me within 14 days for a full refund.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Changed your mind? Email me within 14 days for a full refund.",
+     "verdict": "rejected",
+     "notes": "C7: \"Changed your mind?\" before the person has paid is back to front; lead with the promise. The draft also drops \"cancel in 1 click\", a canonical fact that matters at this point. Direction: \"Full refund if you ask within 14 days. Cancel in 1 click at /login.\"",
+     "revised": "Full refund if you ask within 14 days. Cancel in 1 click at /login."
+    },
+    {
+     "round": 2,
+     "proposal": "Full refund if you ask within 14 days. Cancel in 1 click at /login.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught a back-to-front \"Changed your mind?\" lead and the dropped 1-click cancel; R2 approved."
+    }
+   ],
+   "final": "Full refund if you ask within 14 days. Cancel in 1 click at /login.",
+   "iterationNote": "R1 caught a back-to-front \"Changed your mind?\" lead and the dropped 1-click cancel; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT15",
+   "location": "website/order.html:785-788",
+   "element": "discount modal",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "SPECIAL INTRODUCTORY OFFER. Get 1st Month of SWEEPR Deepblock for Just £1.99",
+   "draft": "Delete the modal. The £1.99 first month is the normal monthly price and belongs on the Monthly tab.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete the modal. The £1.99 first month is the normal monthly price and belongs on the Monthly tab.",
+     "verdict": "rejected",
+     "notes": "C6 billing hook: the £1.99 first month is only applied when this modal sets isDiscountApplied = true (order.html:1952 -> applyDiscount, server.js:4929). Deleting the modal alone would charge £4.99 for month 1, breaking the canonical price. Fix: make applyDiscount default true for the Monthly plan, then delete the modal; log as a billing-hook registry conflict.",
+     "revised": "[DELETE] Remove the modal only after applyDiscount defaults to true for the Monthly plan (order.html:1528, server.js:4929); log under CRM-stripe-coupon."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] Remove the modal only after applyDiscount defaults to true for the Monthly plan (order.html:1528, server.js:4929); log under CRM-stripe-coupon.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught that deleting the modal would drop the £1.99 first month (isDiscountApplied gates applyDiscount); R2 approved deletion only after Monthly defaults applyDiscount to true (CRM-stripe-coupon)."
+    }
+   ],
+   "final": "[DELETE] Remove the modal only after applyDiscount defaults to true for the Monthly plan (order.html:1528, server.js:4929); log under CRM-stripe-coupon.",
+   "iterationNote": "R1 caught that deleting the modal would drop the £1.99 first month (isDiscountApplied gates applyDiscount); R2 approved deletion only after Monthly defaults applyDiscount to true (CRM-stripe-coupon).",
+   "status": "final"
+  },
+  {
+   "id": "order-AT16",
+   "location": "website/order.html:886",
+   "element": "modal mock popup button",
+   "type": "AI cliche",
+   "swapTestFail": true,
+   "before": "Boost Browser Speed Now",
+   "draft": "Delete (fake UI)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete (fake UI)",
+     "verdict": "approved",
+     "notes": "R1 approved deletion: fake UI inside a mock popup."
+    }
+   ],
+   "final": "Delete (fake UI)",
+   "iterationNote": "R1 approved deletion: fake UI inside a mock popup.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT17",
+   "location": "website/order.html:2054",
+   "element": "processing state",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "PROCESSING SECURE PAYMENT...",
+   "draft": "Taking payment. Do not close this tab.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Taking payment. Do not close this tab.",
+     "verdict": "approved",
+     "notes": "R1 approved: tells the person what is happening and what not to do; drop the \"uppercase\" class so it is not shouted."
+    }
+   ],
+   "final": "Taking payment. Do not close this tab.",
+   "iterationNote": "R1 approved: tells the person what is happening and what not to do; drop the \"uppercase\" class so it is not shouted.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT18",
+   "location": "website/order.html:2083/2155",
+   "element": "generic error",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Unable to process payment. Please verify your payment details.",
+   "draft": "That payment did not go through and you have not been charged. Check the card details or try another method. Still stuck? Email support@sweeprdeepblock.com.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "That payment did not go through and you have not been charged. Check the card details or try another method. Still stuck? Email support@sweeprdeepblock.com.",
+     "verdict": "rejected",
+     "notes": "C6: this message is thrown on the wallet path (order.html:2155, PayPal/express), not card entry, so \"Check the card details\" is wrong here. Registry: the text is sent as error_message in order_payment_error (CRM-event-order_payment_error), so note the payload change. Direction: \"That payment did not go through and you have not been charged. Try again or pick another way to pay. Still stuck? Email support@sweeprdeepblock.com.\"",
+     "revised": "That payment did not go through and you have not been charged. Try again or pick another way to pay. Still stuck? Email support@sweeprdeepblock.com. (Changes the order_payment_error error_message payload: CRM-event-order_payment_error.)"
+    },
+    {
+     "round": 2,
+     "proposal": "That payment did not go through and you have not been charged. Try again or pick another way to pay. Still stuck? Email support@sweeprdeepblock.com. (Changes the order_payment_error error_message payload: CRM-event-order_payment_error.)",
+     "verdict": "approved",
+     "notes": "Approved. Critic moved the implementation note out of the copy; final is the clean text. R1 caught card advice on the wallet path and the analytics payload change; R2 approved (CRM-event-order_payment_error)."
+    }
+   ],
+   "final": "That payment did not go through and you have not been charged. Try again or pick another way to pay. Still stuck? Email support@sweeprdeepblock.com.",
+   "iterationNote": "R1 caught card advice on the wallet path and the analytics payload change; R2 approved (CRM-event-order_payment_error).",
+   "status": "final"
+  },
+  {
+   "id": "order-AT19",
+   "location": "website/order.html:2146",
+   "element": "redirect error",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Blocked unsafe checkout redirect URL.",
+   "draft": "Something went wrong on my side and you have not been charged. Please refresh and try again.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Something went wrong on my side and you have not been charged. Please refresh and try again.",
+     "verdict": "rejected",
+     "notes": "C6: this fires after /api/create-subscription succeeded (order.html:2143-2146), and a licenseKey may already exist, so \"you have not been charged\" can be false. Do not promise it. Direction: \"Something went wrong on my side. Please do not pay again. Email support@sweeprdeepblock.com and I will check your order.\"",
+     "revised": "Something went wrong on my side. Please do not pay again. Email support@sweeprdeepblock.com and I will check your order."
+    },
+    {
+     "round": 2,
+     "proposal": "Something went wrong on my side. Please do not pay again. Email support@sweeprdeepblock.com and I will check your order.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught a \"not charged\" promise after the subscription exists; R2 approved a safe recovery step."
+    }
+   ],
+   "final": "Something went wrong on my side. Please do not pay again. Email support@sweeprdeepblock.com and I will check your order.",
+   "iterationNote": "R1 caught a \"not charged\" promise after the subscription exists; R2 approved a safe recovery step.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT20",
+   "location": "website/order.html:2123",
+   "element": "Stripe loading error",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Secure card payment form is still loading. Please wait a moment or refresh the page.",
+   "draft": "The card form is still loading. Wait a few seconds, then press Pay again.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The card form is still loading. Wait a few seconds, then press Pay again.",
+     "verdict": "rejected",
+     "notes": "C9: \"press Pay again\" depends on order-AT13 shipping and breaks for wallet labels (\"Continue with...\"). Use \"then try again\".",
+     "revised": "The card form is still loading. Wait a few seconds, then try again."
+    },
+    {
+     "round": 2,
+     "proposal": "The card form is still loading. Wait a few seconds, then try again.",
+     "verdict": "approved",
+     "notes": "Approved. R1 caught \"press Pay again\" breaking with wallet labels; R2 approved."
+    }
+   ],
+   "final": "The card form is still loading. Wait a few seconds, then try again.",
+   "iterationNote": "R1 caught \"press Pay again\" breaking with wallet labels; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "order-AT21",
+   "location": "website/order.html:359",
+   "element": "mobile summary hint",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Tap to expand itemized summary & plan breakdown ↓",
+   "draft": "Show what is included",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Show what is included",
+     "verdict": "approved",
+     "notes": "R1 approved: short action label; swap to \"Hide what is included\" when open."
+    }
+   ],
+   "final": "Show what is included",
+   "iterationNote": "R1 approved: short action label; swap to \"Hide what is included\" when open.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "Replace the fake 'PRO EDITION 2026' software box (376-389) with a real cropped screenshot of the popup in its Pro state.",
+  "Under the Chrome Web Store reviews link (747), show the real rating and review count captured on the publish date, or drop the link if there are few reviews.",
+  "Add a real sample confirmation email screenshot ('What happens after you pay') so buyers know the key arrives by email and how to activate."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "Terms text omits the renewal date (713); no line explains that wallet buttons accept the terms; errors are raw Stripe messages (2102)",
+   "fix": "Use AT12 with the computed renewal date; add 'By paying with a wallet you agree to the terms above' under the express row; map Stripe decline codes to plain messages (AT18)."
+  },
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "Brand 'SWEEPR Deepblock' (307, 398, 474, 788) vs 'Sweepr DeepBlock' in title/h1; uppercase shouting labels (519-527)",
+   "fix": "'Sweepr DeepBlock' everywhere; sentence case."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Fail",
+   "evidence": "'Included' stated 6 times for 3 features (431, 444, 454, 457, 467, 483); refund stated 5 times (363, 519, 737, 807, 840)",
+   "fix": "One 'What you get' list and one refund line."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Needs Work",
+   "evidence": "'256-Bit SSL', 'Bank-grade', 'Stripe Link 1-Click', 'Semi-Annual'",
+   "fix": "Use AT8/AT9."
+  },
+  {
+   "principle": "Front-Load Information",
+   "status": "Needs Work",
+   "evidence": "Price and form start under a 4-row plan tab stack on mobile (screenshots/order.mobile.fold.jpg)",
+   "fix": "Make plan tabs a 2x2 grid with prices on mobile."
+  },
+  {
+   "principle": "Prioritize Action-Oriented Labels",
+   "status": "Needs Work",
+   "evidence": "Submit 'Complete Secure Order' (731) hides the amount",
+   "fix": "AT13 with live price."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "Exit-intent and 90 s inactivity modal (1910-1941) presents the standard £1.99 intro as a 'Special Introductory Offer' with 'Regular £4.99' strikethrough (815)",
+   "fix": "Delete the modal and its timers; apply the intro on the Monthly tab by default."
+  },
+  {
+   "law": "Error Prevention",
+   "status": "Fail",
+   "evidence": "activateDiscountOffer sets selectedPlan='monthly' (1951) so an annual buyer who clicks 'Apply Intro Offer' is moved to monthly without being told",
+   "fix": "Never change the plan from a modal."
+  },
+  {
+   "law": "Flow",
+   "status": "Fail",
+   "evidence": "Modal interrupts checkout after 90 s idle (1912) or when the cursor leaves the window (1927)",
+   "fix": "Remove both triggers."
+  },
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "4 plan tabs + 6 payment methods (PayPal, Google Pay, Apple Pay, card, Revolut Pay, Amazon Pay) above the email field",
+   "fix": "Show 3 tabs (annual, monthly, suite via link); express row max 2 wallets by device; card form default; Revolut/Amazon under 'More ways to pay'."
+  },
+  {
+   "law": "Working Memory",
+   "status": "Needs Work",
+   "evidence": "Plan tabs show no price (338-349)",
+   "fix": "Tab labels 'Annual £29.99', 'Monthly £1.99 then £4.99', '6 months £19.99', 'Suite £89.99'."
+  },
+  {
+   "law": "Law of Similarity",
+   "status": "Needs Work",
+   "evidence": "Hand-drawn brand marks: Google letters coloured individually (557), text 'stripe' logo (606), text 'amazon pay' (625)",
+   "fix": "Use the official Google Pay / Apple Pay buttons from the Payment Request API and official logo assets."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "Card fields have no inline validation messages; errors appear in a single box that scrolls (2167)",
+   "fix": "Use Stripe Element 'change' events to show per-field errors under each field with aria-live=polite."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "Checkboxes 13x16 px (render/order.json tapSamples 'INPUT 13x16')",
+   "fix": "Remove the checkboxes (see Error Prevention) or make the label row min-h-[44px] with a 20px box."
+  },
+  {
+   "law": "Aesthetic-Usability Effect",
+   "status": "Fail",
+   "evidence": "Fake software box, laptop mock, blur orbs (773-774), 8 contrast fails (render/order.json desktop.contrastFails=8)",
+   "fix": "Delete decoration; fix contrast to 4.5:1."
+  },
+  {
+   "law": "Peak-End Rule",
+   "status": "Needs Work",
+   "evidence": "Last thing before paying is a stack of uppercase trust badges",
+   "fix": "End with the amount, renewal date and refund line."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "Plan tabs stack 4 full-width rows and fill the first screen; form is below the fold",
+   "evidence": "screenshots/order.mobile.fold.jpg; order.html:337 grid-cols-1",
+   "fix": "grid-cols-2 at base, sm:grid-cols-4."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Header badge wraps to 2 lines beside a 2-line logo",
+   "evidence": "screenshots/order.mobile.fold.jpg; order.html:313",
+   "fix": "Hide the SSL badge below sm."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Line length up to 184ch",
+   "evidence": "render/order.json desktop.maxLineCh=184",
+   "fix": "max-w-prose on consent and summary text."
+  },
+  {
+   "viewport": "tablet",
+   "issue": "5 contrast fails at 11-12px (e.g. '1-CLICK EXPRESS CHECKOUT 2.54:1')",
+   "evidence": "render/order.json tablet.contrastSamples",
+   "fix": "text-gray-600 minimum, 14px minimum."
+  },
+  {
+   "viewport": "mobile",
+   "issue": "CVV help is a hover-only tooltip",
+   "evidence": "order.html:677-682 .tooltip-wrapper",
+   "fix": "Put the hint as visible helper text under the CVC field."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Monthly plan charges £4.99 on first payment by default although every page promises £1.99",
+   "evidence": "order.html:1050, 1528-1530; pricing.html:271",
+   "fix": "Default isDiscountApplied=true for plan=monthly; server keeps one-per-email guard (server.js eligibleForIntroDiscount)."
+  },
+  {
+   "issue": "Pre-ticked consent checkboxes and auto-ticking on wallet click",
+   "evidence": "order.html:711, 718, 1970-1971, 2015-2016",
+   "fix": "Remove the checkboxes and show the consent sentence above the Pay button ('By paying you agree...'), which is clearer than a pre-ticked box."
+  },
+  {
+   "issue": "'Prices may change with notice' contradicts 'Locked-In £29.99/yr Rate' and pricing FAQ 'I never raise prices'",
+   "evidence": "order.html:713 vs 327 vs pricing.html:491",
+   "fix": "Delete the sentence or the lock promise."
+  },
+  {
+   "issue": "Email sent to CRM as a lead on blur before purchase, with no notice",
+   "evidence": "order.html:2179-2206, server.js:4824-4859",
+   "fix": "Add 'I use this email only to send your key and receipts' under the field; do not create a CRM lead until payment, or disclose abandoned-checkout emails and give an opt-out."
+  },
+  {
+   "issue": "Tracking on checkout: GA4 loaded eagerly (288) and retargeting_audience_hit 'Order_Page_Abandoners' fires on every page load (nav.js:490-499)",
+   "evidence": "order.html:288; nav.js:496",
+   "fix": "Remove retargeting_audience_hit and GA4 from /order; keep the first-party begin_checkout/purchase beacon only."
+  },
+  {
+   "issue": "'Instant Activation', 'Instant Key' while key can fall back to 'Check your confirmation email'",
+   "evidence": "order.html:542, 745; server.js:3090",
+   "fix": "Say 'Your key shows on the next page and by email'."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Signup/Checkout",
+   "issue": "Plan switch modal and pre-ticked boxes create chargeback and refund risk",
+   "evidence": "order.html:1949-1965, 711-718",
+   "fix": "Delete the plan-switch modal (website/order.html:1949-1965) and remove the checked attribute from the pre-ticked boxes at website/order.html:711-718 so each consent is an explicit opt-in."
+  },
+  {
+   "stage": "Signup/Checkout",
+   "issue": "No renewal date shown before payment",
+   "evidence": "order.html:713",
+   "fix": "Compute and show the date."
+  },
+  {
+   "stage": "Retention/Renewal",
+   "issue": "winback=tier_d60 param read then ignored (1497, 1508)",
+   "evidence": "order.html:1496-1508",
+   "fix": "Delete dead winback code or document it."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Visible headline is a <p> (323); h1 is sr-only (336)",
+   "evidence": "order.html:323, 336; render/order.json h1Clipped=true",
+   "fix": "Make the visible title the h1 and drop the sr-only h1."
+  },
+  {
+   "issue": "Stripe field labels are not associated with inputs (no for= on 659, 670, 676)",
+   "evidence": "order.html:659-684",
+   "fix": "Add aria-labelledby on the mounted Stripe containers or use Stripe's built-in label option."
+  },
+  {
+   "issue": "CheckoutPage JSON-LD on a noindex page",
+   "evidence": "order.html:36",
+   "fix": "Delete the JSON-LD."
+  },
+  {
+   "issue": "Purchase value for monthly is reported as intro price even when £4.99 was charged",
+   "evidence": "server.js:3111",
+   "fix": "Use the actual invoice amount from Stripe."
+  }
+ ],
+ "deleteList": [
+  "#discountModal and its inactivity/exit-intent triggers (order.html:770-895, 1909-1941): dark pattern.",
+  "Fake software box (376-389) and laptop mock with 'Boost Browser Speed Now' (845-891): decoration posing as product.",
+  "'Included Free' rows and RAM Tamer card (420-469, 478-484): fake add-on stacking.",
+  "Uppercase trust badges 'BANK-GRADE SECURITY', '100% RISK-FREE' (515-530).",
+  "data-live-proof-ticker line (329): shows '38,231+' and 'C++ DNR Rules', both wrong.",
+  "Pre-ticked consent checkboxes (709-723): replace with a plain consent sentence.",
+  "Blur orbs in modal (773-774).",
+  "Dead winback/D60 variables (902-903, 1496-1508)."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-forms",
+   "proposedChange": "Remove the two consent checkboxes; replace with consent sentence; stop /api/lead on blur",
+   "why": "Order form fields are protected.",
+   "tribunalId": "TR-90",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove the pre-ticked boxes and the auto-tick on wallet click (order.html:711/718, 1970-1971, 2015-2016) now. Replace them with one unticked marketing opt-in checkbox whose state is sent with the order. Keep /api/lead on email blur only with a visible line under the email field saying the address is saved to send a checkout reminder, and do not send marketing unless the box is ticked. Keep the email and Stripe Elements field contract. Verify: page loads and wallet clicks leave the box unticked."
+  },
+  {
+   "registryId": "CRM-stripe-coupon",
+   "proposedChange": "Apply intro coupon by default on plan=monthly; remove modal path",
+   "why": "Billing hook.",
+   "tribunalId": "TR-92",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Before the default ships, change the catch at server.js:528-530 so a failed coupon creation never returns STRIPE_COUPON 'sweepr_intro_gbp_300' for a non-GBP currency: return the currency's own coupon id via a retry, or fail with a logged error and show the full price with a message. Keep coupon ID naming sweepr_intro_<currency>_<amount>, keep the eligibility check at server.js:4937-4942. Verify in Stripe test mode with coupon creation forced to fail for GBP, USD, EUR, CAD, AUD and JPY (zero-decimal) that no checkout errors and no GBP coupon is attached to a non-GBP subscription."
+  },
+  {
+   "registryId": "CRM-event-order_plan_switched",
+   "proposedChange": "Plan switching via modal removed; event still fires from tabs",
+   "why": "Event volume changes.",
+   "tribunalId": "TR-88",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Only ships if TR-86 ships. Before the modal is disabled, add a source param ('tab' or 'modal') to order_plan_switched (order.html:1246); keep the event name. Annotate GA4/CRM on the same day as TR-86."
+  },
+  {
+   "registryId": "CRM-event-add_payment_info",
+   "proposedChange": "Fire on Pay click instead of email blur",
+   "why": "Event timing changes.",
+   "tribunalId": "TR-87",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the event name add_payment_info but fire it on the first Stripe Elements card-field change, not email blur (order.html:2187). Add a new email_entered event on email blur so the email-step drop-off stays visible. Annotate GA4 on deploy day. Verify in GA4 DebugView: email blur fires email_entered only; card entry fires add_payment_info once."
+  },
+  {
+   "registryId": "CRM-event-retargeting_audience_hit",
+   "proposedChange": "Stop firing on /order",
+   "why": "Analytics event.",
+   "tribunalId": "TR-89",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Before removal, check the CRM and any scheduled job for reads of audience_segment 'Order_Page_Abandoners' and record the result. Then delete the /order and /checkout branch in nav.js:483-499. Keep begin_checkout without purchase as the abandon signal. Verify: loading /order fires no retargeting_audience_hit in DebugView."
+  },
+  {
+   "registryId": "CRM-ga4-firstparty",
+   "proposedChange": "Remove GA4 /metrics script from /order",
+   "why": "Analytics transport.",
+   "tribunalId": "TR-91",
+   "verdict": "Reject",
+   "guardrails": null
+  },
+  {
+   "registryId": "CRM-ab-paywall",
+   "proposedChange": "Replace data-ab-paywall-headline/subheadline copy with AT1/AT2 for all variants",
+   "why": "A/B bandit owns these slots.",
+   "tribunalId": "TR-85",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Do not overwrite existing arms. Add the AT1/AT2 copy as new arms in /api/ab/paywall with new arm IDs, retire the flagged arms explicitly (weight 0, logged with date), and keep event name paywall_ab_impression and its params unchanged. Any retired arm that makes a false claim (features not in v1.4.1, wrong price) must be retired at once, not left to the bandit. Verify: arm list shows old IDs retired and new IDs live."
+  },
+  {
+   "registryId": "CL-notes-SOT",
+   "proposedChange": "Ticker must show 36,019 not 38,231+",
+   "why": "Canonical rule count.",
+   "tribunalId": "TR-84",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Change the source string behind data-live-proof-ticker (nav.js:155) once, to '36,019', not the /order markup. Leave paywall_ab_impression and other nav.js code untouched. Verify: grep the built site for '38,231' returns 0 hits."
+  },
+  {
+   "registryId": "CRM-checkout-plan-param",
+   "proposedChange": "order.html:1528-1530: apply the £1.99 intro by default when /order?plan=monthly is opened by a first-time buyer; delete the plan-switch modal.",
+   "why": "Changes what the ?plan=monthly funnel URL charges and shows.",
+   "tribunalId": "TR-86",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Ship as one release with TR-92/TR-93/TR-95: /order?plan=monthly sends applyDiscount=true by default for first-time buyers (server eligibility at server.js:4937-4942 unchanged). Keep the ?plan= values, preselection logic and begin_checkout (order.html:1537) name and params. Keep the modal code behind a disabled flag for one billing cycle, then delete. Requires the TR-92 coupon fallback fix first. Add a dated GA4/CRM annotation for the begin_checkout value step (4.99 to 1.99). Verify: a fresh-email /order?plan=monthly checkout in test mode charges the intro price in GBP, USD, EUR and CAD."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Charge £1.99 first month on plan=monthly",
+   "files": [
+    "website/order.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "order.html:1528-1530: set isDiscountApplied=true for first-time monthly; delete modal."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove pre-ticked consent and auto-ticking",
+   "files": [
+    "website/order.html"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Delete checkboxes 709-723 and lines 1968-1971, 2003-2017; show consent sentence above #submitBtn."
+  },
+  {
+   "priority": "P0",
+   "title": "Delete the exit-intent/inactivity modal",
+   "files": [
+    "website/order.html"
+   ],
+   "pillar": "D",
+   "principle": "Flow",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove 770-895 and 1909-1965 (keep URL ?offer=intro handling as a direct monthly-intro selection)."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove 'Prices may change with notice' or the price-lock claims",
+   "files": [
+    "website/order.html",
+    "website/pricing.html",
+    "website/terms.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Delete 'Prices may change with notice.' at website/order.html:713, and add to website/terms.html pricing section: 'Your renewal price stays the same as the price you signed up at while your subscription stays active.' If the owner will not commit to that, delete 'I never raise prices in Year 2' at website/pricing.html:491 instead."
+  },
+  {
+   "priority": "P0",
+   "title": "Fix the rule-count ticker",
+   "files": [
+    "website/order.html",
+    "website/nav.js"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Delete data-live-proof-ticker or change nav.js:155 to the static canonical string."
+  },
+  {
+   "priority": "P1",
+   "title": "Stop pre-purchase lead capture and checkout retargeting",
+   "files": [
+    "website/order.html",
+    "website/nav.js"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "Delete captureOrderLead blur listeners (2203-2206); remove /order from nav.js audience segments; drop GA4 script 288-297."
+  },
+  {
+   "priority": "P1",
+   "title": "Show renewal date and amount on the Pay button",
+   "files": [
+    "website/order.html"
+   ],
+   "pillar": "B",
+   "principle": "Prioritize Action-Oriented Labels",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT12, AT13."
+  },
+  {
+   "priority": "P1",
+   "title": "Plain-English error mapping",
+   "files": [
+    "website/order.html"
+   ],
+   "pillar": "B",
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "Map Stripe codes (card_declined, insufficient_funds, expired_card, incorrect_cvc) to short messages that all say 'You have not been charged'."
+  },
+  {
+   "priority": "P2",
+   "title": "Official wallet buttons and logos",
+   "files": [
+    "website/order.html"
+   ],
+   "pillar": "C",
+   "principle": "Law of Similarity",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "Use Stripe Payment Request Button; remove hand-drawn logos."
+  },
+  {
+   "priority": "P2",
+   "title": "Mobile plan tabs 2x2 with prices",
+   "files": [
+    "website/order.html"
+   ],
+   "pillar": "C",
+   "principle": "Working Memory",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "grid-cols-2; add prices to labels."
+  }
+ ]
+}

@@ -1,0 +1,589 @@
+{
+ "slug": "vs",
+ "url": "/vs",
+ "file": "website/vs/index.html",
+ "grade": "D",
+ "gradeRationale": "The hub states Total Adblock's price differently from the flagship page (£1.99 intro vs £19), lists Safari as live twice, and its uBOL card promises content (element picker, uBO vs uBOL) that the uBOL page does not have. The lead is a 130-word spec dump.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "A useful 8-row matrix buried under a spec paragraph and undermined by cross-page contradictions.",
+ "aiTells": [
+  {
+   "id": "vs-AT1",
+   "location": "website/vs/index.html:169",
+   "element": "hero sub (spec dump)",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Shipped ground truth: SWEEPR Deepblock v1.4.1 runs 36,019 static declarativeNetRequest rules across 5 rulesets (...) ... with 1-click portal cancellation and a 14-day money-back guarantee.",
+   "draft": "Every page below says when you are better off with the other tool. If you want the numbers behind Sweepr DeepBlock, they are on /benchmarks.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Every page below says when you are better off with the other tool. If you want the numbers behind Sweepr DeepBlock, they are on /benchmarks.",
+     "verdict": "rejected",
+     "notes": "C10: repeats vs-AT2 almost word for word ('when you are better off with the other tool' vs 'when to keep the other one'). Raw '/benchmarks' path. Keep only the new fact. Rewrite: 'The rule counts and prices behind Sweepr DeepBlock are on the benchmarks page.' (link text, not the path)",
+     "revised": "The rule counts and prices behind Sweepr DeepBlock are on the benchmarks page. (Link text 'benchmarks page', not the path.)"
+    },
+    {
+     "round": 2,
+     "proposal": "The rule counts and prices behind Sweepr DeepBlock are on the benchmarks page. (Link text 'benchmarks page', not the path.)",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts)."
+    }
+   ],
+   "final": "The rule counts and prices behind Sweepr DeepBlock are on the benchmarks page.",
+   "iterationNote": "R1 cut a lede that repeated vs-AT2 and replaced the raw path with link text; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT2",
+   "location": "website/vs/index.html:168",
+   "element": "hero lede",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Each guide below compares SWEEPR Deepblock v1.4.1 against one real competitor on Manifest V3 architecture, renewal pricing, cookie-banner automation, and when you are genuinely better off keeping the alternative.",
+   "draft": "I compare Sweepr DeepBlock with 8 other blockers. Each page tells you when to keep the other one.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "I compare Sweepr DeepBlock with 8 other blockers. Each page tells you when to keep the other one.",
+     "verdict": "approved",
+     "notes": "Pass. Strong, fair POV; 8 matches the comparisons listed."
+    }
+   ],
+   "final": "I compare Sweepr DeepBlock with 8 other blockers. Each page tells you when to keep the other one.",
+   "iterationNote": "R1 approved: cut the jargon list and led with the stance that each page says when to keep the rival.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT3",
+   "location": "website/vs/index.html:186",
+   "element": "matrix cell: Total Adblock price",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Free 7-day trial, then top-15k site paywall; £1.99 intro -> ~$99/yr renewal",
+   "draft": "[Same sourced GBP figure as /vs/total-adblock, checked date]",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "[Same sourced GBP figure as /vs/total-adblock, checked date]",
+     "verdict": "rejected",
+     "notes": "Batch rule: '[Same sourced GBP figure...]' placeholder; the before has an undated '~$99/yr' rival price. Ship 'See the Total Adblock page for prices I checked, with dates' until the dated figure exists on /vs/total-adblock.",
+     "revised": "See the Total Adblock page for prices I checked, with dates"
+    },
+    {
+     "round": 2,
+     "proposal": "See the Total Adblock page for prices I checked, with dates",
+     "verdict": "rejected",
+     "notes": "C6 contradiction: the Total Adblock page now says 'Not checked yet' for prices (vs__total-adblock-AT2), so 'prices I checked, with dates' points to nothing. Rewrite: 'Price not checked yet'.",
+     "revised": "Price not checked yet"
+    },
+    {
+     "round": 3,
+     "proposal": "Price not checked yet",
+     "verdict": "approved",
+     "notes": "Pass. Applies the R2 fix exactly; no non-canonical numbers, no editor notes, fair to the rival."
+    }
+   ],
+   "final": "Price not checked yet",
+   "iterationNote": "R1 banned an undated rival price; R2 caught a pointer to prices that were never checked; R3 approved 'Price not checked yet'.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT4",
+   "location": "website/vs/index.html:190",
+   "element": "matrix cell: Pie trade-off",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Monetized via ad-rewards network and Ryan Hudson / Honey co-founder lineage",
+   "draft": "Paid by advertisers and shops, not by you",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Paid by advertisers and shops, not by you",
+     "verdict": "rejected",
+     "notes": "Fairness: 'Paid by advertisers and shops' is our inference. Use Pie's own words with a link. Rewrite: 'Earns from opt-in ads and shopping offers (Pie's own site)'.",
+     "revised": "Earns from opt-in ads and shopping offers (Pie's own site, linked)"
+    },
+    {
+     "round": 2,
+     "proposal": "Earns from opt-in ads and shopping offers (Pie's own site, linked)",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts). Kept the attribution visible as '(per Pie's own site)', linked."
+    }
+   ],
+   "final": "Earns from opt-in ads and shopping offers (per Pie's own site)",
+   "iterationNote": "R1 replaced our inference about Pie's revenue with Pie's own words, attributed; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT5",
+   "location": "website/vs/index.html:225",
+   "element": "uBOL card body",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Candid breakdown of what uBOL kept vs classic uBO, store-bundled list updates, element picker support, and when a paid suite adds value.",
+   "draft": "Free and open source. Where it is enough, and where cookie pop-ups and idle tabs make paying worth it.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Free and open source. Where it is enough, and where cookie pop-ups and idle tabs make paying worth it.",
+     "verdict": "approved",
+     "notes": "Pass. Fair to uBOL ('Free and open source', 'where it is enough'); swap test passes as a uBOL-specific card."
+    }
+   ],
+   "final": "Free and open source. Where it is enough, and where cookie pop-ups and idle tabs make paying worth it.",
+   "iterationNote": "R1 approved: cut 'Candid breakdown' throat-clearing; card now says where uBOL is enough.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT6",
+   "location": "website/vs/index.html:258",
+   "element": "CTA band h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Flat £29.99/yr Renewal. 5 Devices. 1-Click Cancellation.",
+   "draft": "£29.99 a year, the same at renewal. Cancel in 1 click.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "£29.99 a year, the same at renewal. Cancel in 1 click.",
+     "verdict": "approved",
+     "notes": "Pass. Price matches PRICING_BY_CURRENCY (server.js:243, single annualAmount, so renewal is flat). 1-click cancel matches BRIEF."
+    }
+   ],
+   "final": "£29.99 a year, the same at renewal. Cancel in 1 click.",
+   "iterationNote": "R1 approved: removed Title Case slogan rhythm; kept price, renewal and cancel facts.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT7",
+   "location": "website/vs/index.html:259",
+   "element": "CTA band body",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Try the extension with a no-card 7-day full Pro trial across Chrome, Edge, Firefox, Safari, Brave, or Opera plus a 14-day money-back guarantee and zero Year-2 price hikes.",
+   "draft": "Try every Pro feature free for 7 days, no card, on Chrome, Edge, Brave, Opera or Firefox. Safari is in App Store review. 14-day refund if you pay and change your mind.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Try every Pro feature free for 7 days, no card, on Chrome, Edge, Brave, Opera or Firefox. Safari is in App Store review. 14-day refund if you pay and change your mind.",
+     "verdict": "approved",
+     "notes": "Pass. Fixes the false live-Safari claim; all facts match BRIEF."
+    }
+   ],
+   "final": "Try every Pro feature free for 7 days, no card, on Chrome, Edge, Brave, Opera or Firefox. Safari is in App Store review. 14-day refund if you pay and change your mind.",
+   "iterationNote": "R1 approved: removed live-Safari claim and 'zero Year-2 hikes' hype; kept trial and refund facts.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT8",
+   "location": "website/vs/index.html:172",
+   "element": "hero primary button",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Flagship: vs Total Adblock",
+   "draft": "Switching from Total Adblock?",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Switching from Total Adblock?",
+     "verdict": "rejected",
+     "notes": "C9: a button label must say what happens next; a question does not. Rewrite: 'Compare with Total Adblock →'.",
+     "revised": "Compare with Total Adblock →"
+    },
+    {
+     "round": 2,
+     "proposal": "Compare with Total Adblock →",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Compare with Total Adblock →",
+   "iterationNote": "R1 turned a question button into an action label; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT9",
+   "location": "website/vs/index.html:314",
+   "element": "demo step 1 desc",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Install in Chrome or Edge with no credit card needed.",
+   "draft": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+     "verdict": "approved",
+     "notes": "Pass. Facts match BRIEF (5 live browsers, 7-day no-card Pro trial). Fixes the understated 'Chrome or Edge' only. Front-loaded verb, plain, second person. Swap test passes on the no-card 7-day Pro trial. Step title above ('1. Pin & Start Your 7-Day Trial') does not clash."
+    }
+   ],
+   "final": "Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.",
+   "iterationNote": "R1 approved: replaced 'Install in Chrome or Edge' (2 of 5 live browsers) with the full live list and the no-card Pro trial.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT10",
+   "location": "website/vs/index.html:315",
+   "element": "demo step 2 title",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "2. YouTube Ads Blocked Native",
+   "draft": "2. YouTube ads stopped before the video plays",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "2. YouTube ads stopped before the video plays",
+     "verdict": "rejected",
+     "notes": "C6/C3 fail: 'stopped before the video plays' is false for v1.4.1. extension/content/deepblock-content.js:847-916 (initYouTubeAdShield) waits for the player's 'ad-showing' class, then mutes the ad, jumps to its end and clicks Skip. It does not stop the ad before playback. Rewrite: '2. YouTube video ads muted and skipped'. Also fix the matching desc in the same steps array ('Pre-roll video ads are blocked before playback starts.') to 'When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.' Registry: demo step titles are sent as step_name in demo_step_completed (CRM-event-demo_step_completed); log a registryConflicts entry or add a stable step_id before renaming.",
+     "revised": "2. YouTube video ads muted and skipped / matching desc: When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal)."
+    },
+    {
+     "round": 2,
+     "proposal": "2. YouTube video ads muted and skipped / matching desc: When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal).",
+     "verdict": "approved",
+     "notes": "Pass. Matches initYouTubeAdShield (deepblock-content.js:847-916: mute, jump to end, click Skip). Registry note stays out of the copy: CRM-event-demo_step_completed step_name change goes to tribunal."
+    }
+   ],
+   "final": "2. YouTube video ads muted and skipped / When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.",
+   "iterationNote": "R1 caught the false 'stopped before the video plays' (code mutes and skips); R2 approved the real mechanism, registry note moved out of the copy.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT11",
+   "location": "website/vs/index.html:316",
+   "element": "demo step 3 desc",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "The extension rejects tracking cookies across 160 frameworks.",
+   "draft": "Sweepr DeepBlock clicks Reject All on 160 named cookie pop-up systems, plus 5 generic ones, so you never tap through a banner.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock clicks Reject All on 160 named cookie pop-up systems, plus 5 generic ones, so you never tap through a banner.",
+     "verdict": "rejected",
+     "notes": "C6/C3 fail: 'so you never tap through a banner' is an absolute you cannot back. The 160 entries are CSS-selector matches (extension/content/deepblock-content.js:9 CMP_FRAMEWORKS) and will miss redesigned banners. '5 generic ones' are generic matchers, not 'cookie pop-up systems' (BRIEF: '160 named CMP frameworks + 5 generic matchers'). Rewrite: 'Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch many others.'",
+     "revised": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name."
+    },
+    {
+     "round": 2,
+     "proposal": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name.",
+   "iterationNote": "R1 cut the 'never tap through a banner' absolute and separated 160 named systems from 5 generic matchers; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT12",
+   "location": "website/vs/index.html:317",
+   "element": "demo step 4 title + desc",
+   "type": "Hype adjective",
+   "swapTestFail": false,
+   "before": "4. AI Search Slop Cleansed / Low-quality spam domains are stripped from Google results.",
+   "draft": "4. AI spam and fake shops flagged in search / Sweepr DeepBlock filters AI-written spam and warns you about fake shops in your results.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "4. AI spam and fake shops flagged in search / Sweepr DeepBlock filters AI-written spam and warns you about fake shops in your results.",
+     "verdict": "rejected",
+     "notes": "C6 automatic reject (invented feature; coordinator fact correction, BRIEF updated): AI-slop/scam search filtering and fake-shop warnings are NOT implemented in v1.4.1. background.js:290-300 only stores an unused extraSlopDomains list; no content script touches search results. Title and desc also disagree ('flagged' vs 'filters'). Fix: delete step 4 and its /store-assets/slide-4-scam-shop-search.png image and renumber (update the 'Step N of 6' counter), or replace with a shipped feature plus a matching real screenshot, e.g. '4. \"Turn off your ad blocker\" walls removed / DeepStealth hides Sweepr DeepBlock from anti-adblock scripts, so the article stays open.' Registry: demo step titles are sent as step_name in demo_step_completed (CRM-event-demo_step_completed); log a registryConflicts entry or add a stable step_id before renaming.",
+     "revised": "[DELETE] AI-slop search filtering and fake-shop warnings are not in v1.4.1 (BRIEF correction; background.js:290-300 only stores a list). Remove step 4, its '4. AI Slop' button and /store-assets/slide-4-scam-shop-search.png; renumber to 5 steps and set the counter to 'Step N of 5'. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal)."
+    },
+    {
+     "round": 2,
+     "proposal": "[DELETE] AI-slop search filtering and fake-shop warnings are not in v1.4.1 (BRIEF correction; background.js:290-300 only stores a list). Remove step 4, its '4. AI Slop' button and /store-assets/slide-4-scam-shop-search.png; renumber to 5 steps and set the counter to 'Step N of 5'. Registry: this changes step_name (and for step 4, step_index) sent in demo_step_completed; add a stable step_id first (CRM-event-demo_step_completed, CL-P1-3, tribunal).",
+     "verdict": "approved",
+     "notes": "Pass. Deletion is the honest fix: the feature is not in v1.4.1 (BRIEF correction). Registry: demo_step_completed step_name/step_index change (CRM-event-demo_step_completed) must go to tribunal; add a stable step_id first."
+    }
+   ],
+   "final": "[DELETE] Step 4 sells AI-slop search filtering and fake-shop warnings, which v1.4.1 does not have. Remove the step, its button and image, and renumber to 5 steps.",
+   "iterationNote": "R1 rejected the AI-slop/fake-shop step as an invented feature (not in v1.4.1); R2 approved deleting the step.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT13",
+   "location": "website/vs/index.html:319",
+   "element": "demo step 6 desc",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Over 229 UTM and fbclid tags are removed automatically.",
+   "draft": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+     "verdict": "approved",
+     "notes": "Pass. 229 matches BRIEF; utm_source and fbclid are in extension/rules/tracker_params.json:13-17. 'Before the page loads' is true: it is a DNR redirect/queryTransform rule on main_frame and sub_frame (tracker_params.json:254-257), so the URL is rewritten before the request leaves. Cuts the wrong 'Over' (229 is exact)."
+    }
+   ],
+   "final": "Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.",
+   "iterationNote": "R1 approved: cut the wrong 'Over 229', named two real tags and said when stripping happens (DNR redirect on navigation).",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT14",
+   "location": "website/vs/index.html:358",
+   "element": "next-step card 2 body",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Install in 1 click with no credit card required.",
+   "draft": "Add it from your browser store. No card needed for the 7-day Pro trial.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Add it from your browser store. No card needed for the 7-day Pro trial.",
+     "verdict": "rejected",
+     "notes": "C10 redundancy: the card title is already 'Start 7-Day Trial →', so 'for the 7-day Pro trial' repeats it. Spend the words on the one fact a trial-taker is never told here: what happens on day 8 (BRIEF: 'day 8 gates Pro features'). Rewrite: 'Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.'",
+     "revised": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe."
+    },
+    {
+     "round": 2,
+     "proposal": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Add it from your browser store. No card needed. Pro features lock on day 8 unless you subscribe.",
+   "iterationNote": "R1 cut the repeated '7-day' and added the day-8 lock from BRIEF; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "vs-AT15",
+   "location": "website/vs/index.html:352",
+   "element": "next-step card 1 title",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Run 8/8 Adblock Test Lab →",
+   "draft": "See what your current blocker lets through →",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "See what your current blocker lets through →",
+     "verdict": "rejected",
+     "notes": "Batch fairness rule fail: the Test Lab is not a fair test of 'your current blocker'. Checks 1 and 7 need Sweepr DeepBlock's own page flag (website/tools/test-lab.html:448 and :596-598, dataset.sweeprExtensionActive), so every rival fails at least 2 of 8 whatever it blocks. This label turns those built-in fails into competitive proof. Rewrite title: 'Run the 8-check Test Lab →'. Rewrite the card body: 'Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.' Revisit once checks 1 and 7 are blocker-neutral.",
+     "revised": "Run the 8-check Test Lab → / card body: Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz."
+    },
+    {
+     "round": 2,
+     "proposal": "Run the 8-check Test Lab → / card body: Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts)."
+    }
+   ],
+   "final": "Run the 8-check Test Lab → / Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.",
+   "iterationNote": "R1 caught the Test Lab being sold as a fair test of rivals (checks 1 and 7 need Sweepr DeepBlock); R2 approved a label and body that disclose it.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "A \"Sources and check dates\" column (or footnotes) on #comparison-matrix with one link per rival to its own pricing or store page.",
+  "One measured row once the harness runs: \"Memory, 10 heavy tabs (median of 3)\" for each rival you can load unpacked."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "website/vs/index.html:169",
+   "fix": "Move the spec paragraph to /benchmarks; lead with the matrix (AT1, AT2)."
+  },
+  {
+   "principle": "Practice Progressive Disclosure",
+   "status": "Fail",
+   "evidence": "website/vs/index.html:169",
+   "fix": "Put the ruleset breakdown in a <details><summary>What is inside Sweepr DeepBlock</summary> below the matrix."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "website/vs/index.html:200: the 8 cards repeat the 8 matrix rows above",
+   "fix": "Make matrix competitor names links and delete the three card grids."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "website/vs/index.html:316 shows /screenshots/devtools-network-blocked-real.png (a DevTools network panel) for the Cookies step and website/vs/index.html:319 reuses the same image; /store-assets/slide-3-cookie-autoreject.png exists and is unused here",
+   "fix": "In the steps array set step 3 img to '/store-assets/slide-3-cookie-autoreject.png' and step 5 to '/store-assets/slide-5-ram-tamer-privacy.png'. For step 6 capture a real before/after of a link with ?utm_source=x&fbclid=y being cleaned (address bar crop) and save as /screenshots/param-strip-real.webp."
+  },
+  {
+   "law": "Visibility of System Status",
+   "status": "Needs Work",
+   "evidence": "website/vs/index.html:331: on step change only src/title/desc change; the img alt stays 'Sweepr DeepBlock popup...', #demoStepCounter has no aria-live and buttons have no aria-pressed",
+   "fix": "Add `alt` to each steps[] entry and set `img.alt = s.alt`; add aria-live=\"polite\" to #demoStepCounter; set aria-pressed=\"true\"/\"false\" on .demo-step-btn in the same loop that swaps className."
+  },
+  {
+   "law": "Information Scent",
+   "status": "Fail",
+   "evidence": "website/vs/index.html:225 and website/vs/index.html:205: cards promise topics (element picker, Firefox availability) absent from the target pages",
+   "fix": "Rewrite each card from the target page's actual H2s."
+  },
+  {
+   "law": "Law of Similarity",
+   "status": "Needs Work",
+   "evidence": "website/vs/index.html:200",
+   "fix": "AdGuard (free extension) sits under \"Paid & Mainstream\"; regroup as \"Paid blockers\", \"Free blockers\", \"Built into a browser or VPN\"."
+  },
+  {
+   "law": "Cognitive Load",
+   "status": "Fail",
+   "evidence": "render/vs.json desktop: 4-column matrix with 32-35 text nodes under 14px",
+   "fix": "Cut matrix to 3 columns: Competitor, Price (sourced), Pick them if."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "website/vs/index.html:352 Next Steps card \"Run 8/8 Adblock Test Lab\" invites a rival comparison on a test DeepBlock wins by construction: website/tools/test-lab.html:448 (and :598) only pass when document.documentElement.dataset.sweeprExtensionActive === '1', a flag only this extension sets, so any rival scores below 8/8.",
+   "fix": "At website/vs/index.html:352 apply aiTells final vs-AT15: card title and body become \"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\" Keep href=\"/tools/test-lab\". Use \"8/8\" again only after the extension-flag checks are removed from scoring (see tools__test-lab actions)."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "4-column matrix scrolls sideways inside its card at 390px",
+   "evidence": "render/vs.json mobile fontUnder14 = 37",
+   "fix": "Stacked-card media query on #comparison-matrix."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Spec paragraph exceeds 90ch",
+   "evidence": "render/vs.json desktop.longLinesOver90ch = 2",
+   "fix": "max-width:68ch."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "Safari listed as live twice",
+   "evidence": "website/vs/index.html:169; website/vs/index.html:259",
+   "fix": "website/vs/index.html:169 and :259: replace the Safari mention with the canonical list: 'Live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is in App Store review.'"
+  },
+  {
+   "issue": "Total Adblock price differs from /vs/total-adblock and /benchmarks",
+   "evidence": "website/vs/index.html:186",
+   "fix": "website/vs/index.html:186: replace the Total Adblock price with the one dated GBP figure chosen in vs__total-adblock action 0 (from a checkout screenshot), written as '£X intro, then £Y a year (checked DD Mon 2026)'. Until that screenshot exists, delete the price cell text and write 'See their pricing page'."
+  },
+  {
+   "issue": "Retargeting segment fires on /vs/* (hub path /vs does not start with /vs/, so check: it does not fire here, but fires on every child page linked from here)",
+   "evidence": "website/nav.js:488-499 (retargeting_audience_hit fires with audience_segment \"Competitor_VS_Readers\" and page_path on every /vs/ page for visitors without a licence key)",
+   "fix": "website/nav.js:488-499: delete the branch that sends retargeting_audience_hit for page_path starting \"/vs/\" and \"/tools/\" (audience_segment \"Competitor_VS_Readers\" / \"TestLab_Runners_NoPurchase\"). If the owner keeps it, add this line to the footer of /vs/* and /tools/*: \"This site counts visits with first-party analytics and groups visitors who read comparison pages. The extension sends no browsing history.\" Tribunal: CRM-event-retargeting_audience_hit."
+  },
+  {
+   "issue": "False feature claim: demo step 4 sells AI-slop search filtering (\"4. AI Search Slop Cleansed: Low-quality spam domains are stripped from Google results.\"), which v1.4.1 does not have. A reader comparing blockers is told about a feature they will not get.",
+   "evidence": "website/vs/index.html:297 (step button \"4. AI Slop\"), website/vs/index.html:317 (steps[3] title/desc, slide-4-scam-shop-search.png); BRIEF correction (4 Dec): AI-slop/scam search filtering and fake-shop warnings are not implemented in v1.4.1; extension/background.js:290-300 only stores a remote extraSlopDomains list and no content script filters results or warns about shops.",
+   "fix": "Delete the step-4 button at website/vs/index.html:297 and the steps[3] object at website/vs/index.html:317; renumber the remaining buttons \"1.\"-\"5.\" and set #demoStepCounter to \"of 5\". Do not reuse slide-4-scam-shop-search.png anywhere on the page."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Hub has 3 hero buttons, an 8-row matrix, 8 cards, a CTA band, 4 related cards, a 6-step demo and 3 next-step cards: 30+ choices",
+   "evidence": "render/vs.json desktop.navLinks + card count",
+   "fix": "Matrix + one CTA band + demo; delete card grids and related grid."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "No dateModified in JSON-LD although the matrix carries rival prices",
+   "evidence": "website/vs/index.html:36 (no dateModified found)",
+   "fix": "Add dateModified and a visible \"Rival facts checked DD Mon 2026\"."
+  }
+ ],
+ "deleteList": [
+  "Three card grids 'Paid & Mainstream', 'FOSS, MV3 & Privacy', 'Built-in Browser & DNS' (website/vs/index.html:200 to website/vs/index.html:240): duplicate the matrix.",
+  "Spec paragraph 'Shipped ground truth' (website/vs/index.html:169): belongs on /benchmarks.",
+  "Section count badges '(3)', '(2)' (website/vs/index.html:200): noise."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-notes-SOT",
+   "proposedChange": "Remove Safari from live-browser lists",
+   "why": "Contradicts canonical fact.",
+   "tribunalId": "TR-71",
+   "verdict": "Approve",
+   "guardrails": null
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Fix demo images/copy",
+   "why": "Logged demo.",
+   "tribunalId": "TR-68",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Delete step 4 'AI Search Slop Cleansed' on all 9 /vs pages now, before the gate. Approve the Test Lab card retitle with the checks 1 and 7 disclosure (hrefs unchanged). Reject moving #interactiveDemo above the explainers. demo_step_completed keeps its name and payload, with indices per TR-72."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "6-step demo becomes 5 steps (delete step 4 \"AI Search Slop Cleansed\", website/vs/index.html:317); Next Steps card 1 retitled per aiTells final vs-AT15 (\"Run the 8-check Test Lab\" + disclosure that checks 1 and 7 need Sweepr DeepBlock) (website/vs/index.html:352), href unchanged.",
+   "why": "Step 4 sells a feature v1.4.1 does not have; \"8/8\" cites a test only this extension can pass.",
+   "tribunalId": "TR-68",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Delete step 4 'AI Search Slop Cleansed' on all 9 /vs pages now, before the gate. Approve the Test Lab card retitle with the checks 1 and 7 disclosure (hrefs unchanged). Reject moving #interactiveDemo above the explainers. demo_step_completed keeps its name and payload, with indices per TR-72."
+  },
+  {
+   "registryId": "CRM-event-demo_step_completed",
+   "proposedChange": "Event name and payload keys unchanged; step values become 1-5 after the AI-slop step is deleted.",
+   "why": "Dashboards keyed on step 4-6 will shift by one.",
+   "tribunalId": "TR-72",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep the original step_index values (1,2,3,5,6); never reuse 4. Add demo_version='5step-2026-12' to the payload. Annotate the dashboards on ship day."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Unify Total Adblock price and fix Safari claims",
+   "files": [
+    "website/vs/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Use the sourced figure from /vs/total-adblock; canonical browser list."
+  },
+  {
+   "priority": "P1",
+   "title": "Rebuild the hub as matrix-first",
+   "files": [
+    "website/vs/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Hick's Law",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "Delete spec paragraph and card grids; link competitor names in the matrix; one CTA band."
+  },
+  {
+   "priority": "P1",
+   "title": "Rewrite hub cards to match target pages",
+   "files": [
+    "website/vs/index.html"
+   ],
+   "pillar": "D",
+   "principle": "Information Scent",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "Draft from each page's H2s (AT5)."
+  },
+  {
+   "priority": "P0",
+   "title": "Remove the AI-slop demo step and the 8/8 framing",
+   "files": [
+    "website/vs/index.html"
+   ],
+   "pillar": "A",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "1) Delete website/vs/index.html:297 and the steps[3] entry at website/vs/index.html:317; renumber to 5 steps. 2) At website/vs/index.html:352 apply aiTells final vs-AT15 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
+  }
+ ]
+}

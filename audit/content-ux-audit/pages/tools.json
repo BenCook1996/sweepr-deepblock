@@ -1,0 +1,345 @@
+{
+ "slug": "tools",
+ "url": "/tools",
+ "file": "website/tools/index.html",
+ "grade": "D",
+ "gradeRationale": "The hub promises 'zero browsing history logged' and answers 'Does running a diagnostic test log my IP address?' with 'No', while nav.js tags every /tools/ visitor into a 'TestLab_Runners_NoPurchase' retargeting audience and GA4 loads via the first-party /metrics proxy. It also calls the same tool by three names.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "C",
+  "C": "C",
+  "D": "C",
+  "E": "D"
+ },
+ "summary": "A thin hub whose privacy promise is contradicted by the site's own tracking code.",
+ "aiTells": [
+  {
+   "id": "tools-AT1",
+   "location": "website/tools/index.html:166",
+   "element": "hero eyebrow",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "SWEEPR Interactive Diagnostics · v1.4.1 · 100% Client-Side",
+   "draft": "Free tools. They run in your browser.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Free tools. They run in your browser.",
+     "verdict": "rejected",
+     "notes": "C10: the h1 already says 'Free' and the lede (tools-AT2) already says the checks run in your browser, so this eyebrow repeats both. Swap test also fails. Delete the eyebrow; final copy '(delete)'.",
+     "revised": "(delete eyebrow)"
+    },
+    {
+     "round": 2,
+     "proposal": "(delete eyebrow)",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "[DELETE] The eyebrow repeats 'Free' from the h1 and 'runs in your browser' from the lede.",
+   "iterationNote": "R1 flagged the eyebrow as repeating the h1 and lede; R2 approved deleting it.",
+   "status": "final"
+  },
+  {
+   "id": "tools-AT2",
+   "location": "website/tools/index.html:168",
+   "element": "hero lede",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Inspect your browser protection and memory footprint locally. All diagnostics run inside your browser with zero browsing history logged.",
+   "draft": "Check what your browser lets through, and estimate how much memory your tabs use. The checks run in your browser. This site counts visits with first-party analytics; see /privacy.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check what your browser lets through, and estimate how much memory your tabs use. The checks run in your browser. This site counts visits with first-party analytics; see /privacy.",
+     "verdict": "rejected",
+     "notes": "Fairness + C9: 'Check what your browser lets through' misdescribes the Test Lab, which tests anti-adblock detection and has 2 checks that need Sweepr DeepBlock (test-lab.html:448, :596). Raw '/privacy' is a path, not words; make it a link. Rewrite: 'Test whether sites can detect your ad blocker, and estimate how much memory your tabs use. Both run in your browser. This site counts visits with first-party analytics (see the privacy policy).'",
+     "revised": "Test whether sites can detect your ad blocker, and estimate how much memory your tabs use. Both run in your browser. This site counts visits with first-party analytics (see the privacy policy, linked)."
+    },
+    {
+     "round": 2,
+     "proposal": "Test whether sites can detect your ad blocker, and estimate how much memory your tabs use. Both run in your browser. This site counts visits with first-party analytics (see the privacy policy, linked).",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts)."
+    }
+   ],
+   "final": "Test whether sites can detect your ad blocker, and estimate how much memory your tabs use. Both run in your browser. This site counts visits with first-party analytics (see the privacy policy).",
+   "iterationNote": "R1 stopped the Test Lab being described as a blocker leak test and swapped the raw /privacy path for words; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools-AT3",
+   "location": "website/tools/index.html:177",
+   "element": "RAM card body",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Model Chromium multi-process renderer memory across 5–120 open tabs and see how blocking Prebid/OpenRTB auctions plus 10-minute idle tab discarding reduces RAM pressure.",
+   "draft": "Move a slider to your tab count and get a rough estimate of the memory ads and idle tabs use. (Estimate only until my benchmark runs are published.)",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Move a slider to your tab count and get a rough estimate of the memory ads and idle tabs use. (Estimate only until my benchmark runs are published.)",
+     "verdict": "rejected",
+     "notes": "C10: 'rough estimate' and '(Estimate only...)' say the same thing twice. Name what is guessed instead. Rewrite: 'Move a slider to your tab count to get a rough memory estimate. The saving figure is a fixed guess until I publish measured runs.'",
+     "revised": "Move a slider to your tab count to get a rough memory estimate. The saving figure is a fixed guess until I publish measured runs."
+    },
+    {
+     "round": 2,
+     "proposal": "Move a slider to your tab count to get a rough memory estimate. The saving figure is a fixed guess until I publish measured runs.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Move a slider to your tab count to get a rough memory estimate. The saving figure is a fixed guess until I publish measured runs.",
+   "iterationNote": "R1 cut the doubled 'estimate' and named what is guessed; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools-AT4",
+   "location": "website/tools/index.html:195",
+   "element": "Benchmarks card body",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "Inspect our Manifest V3 declarativeNetRequest rule breakdown (36019 static rules + 100 OTA delta rules) and compare memory footprint against legacy blockers.",
+   "draft": "See exactly what is inside Sweepr DeepBlock: 36,019 built-in rules, 100 rules I can update between releases, and how I test them.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "See exactly what is inside Sweepr DeepBlock: 36,019 built-in rules, 100 rules I can update between releases, and how I test them.",
+     "verdict": "approved",
+     "notes": "Pass. 36,019 and 100 match BRIEF; drops the unmeasured 'compare memory footprint against legacy blockers' promise; first-person voice. 'exactly' is borderline filler but earns its place against the benchmarks card."
+    }
+   ],
+   "final": "See exactly what is inside Sweepr DeepBlock: 36,019 built-in rules, 100 rules I can update between releases, and how I test them.",
+   "iterationNote": "R1 approved: cut the unmeasured 'compare memory against legacy blockers' claim and kept the two canonical rule counts.",
+   "status": "final"
+  },
+  {
+   "id": "tools-AT5",
+   "location": "website/tools/index.html:215",
+   "element": "CTA band h2",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Block Ads, Trackers & Idle Tab Bloat Automatically",
+   "draft": "Fix what the tests found",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Fix what the tests found",
+     "verdict": "rejected",
+     "notes": "C2 swap fail and fairness: 'Fix what the tests found' implies Sweepr DeepBlock fixes real gaps, but checks 1 and 7 fail by design for every other blocker. Rewrite: 'Try Pro free for 7 days, no card'.",
+     "revised": "Try Pro free for 7 days, no card"
+    },
+    {
+     "round": 2,
+     "proposal": "Try Pro free for 7 days, no card",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Try Pro free for 7 days, no card",
+   "iterationNote": "R1 caught a CTA that sold fixes for checks rivals fail by design; R2 approved a plain trial offer.",
+   "status": "final"
+  },
+  {
+   "id": "tools-AT6",
+   "location": "website/tools/index.html:232",
+   "element": "FAQ answer",
+   "type": "Feature-not-outcome",
+   "swapTestFail": false,
+   "before": "Installing the SWEEPR Deepblock browser extension (v1.4.1) enables 36019 static Manifest V3 declarativeNetRequest rulesets for ads, trackers, cryptominers, and 229 URL tracking parameters alongside automatic GDPR cookie banner rejection.",
+   "draft": "First check you run only one blocker. If checks still fail, Sweepr DeepBlock blocks the ads, trackers and pop-up walls these tests look for. Try it free for 7 days.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "First check you run only one blocker. If checks still fail, Sweepr DeepBlock blocks the ads, trackers and pop-up walls these tests look for. Try it free for 7 days.",
+     "verdict": "rejected",
+     "notes": "Fairness fail: tells users Sweepr DeepBlock fixes the checks because it 'blocks the ads, trackers and pop-up walls these tests look for'. The real reason rivals fail checks 1 and 7 is that those checks look for Sweepr DeepBlock's own page flag (test-lab.html:448, :596). Answer the question honestly. Rewrite: 'Run only one blocker, and check it is not paused on this site. Checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers always fail those two.'",
+     "revised": "Run only one blocker, and check it is not paused on this site. Checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers always fail those two."
+    },
+    {
+     "round": 2,
+     "proposal": "Run only one blocker, and check it is not paused on this site. Checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers always fail those two.",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code."
+    }
+   ],
+   "final": "Run only one blocker, and check it is not paused on this site. Checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers always fail those two.",
+   "iterationNote": "R1 replaced a misleading 'install us to pass' answer with the disclosure that checks 1 and 7 need Sweepr DeepBlock; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "tools-AT7",
+   "location": "website/tools/index.html:237",
+   "element": "FAQ answer (privacy)",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "No. Our diagnostic checks run client-side in your browser DOM and never log browsing history or personal URLs.",
+   "draft": "The checks run in your browser and send no URLs. The site does record that a test ran and your score (first-party analytics, which sees your IP like any web server). Details: /privacy.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "The checks run in your browser and send no URLs. The site does record that a test ran and your score (first-party analytics, which sees your IP like any web server). Details: /privacy.",
+     "verdict": "rejected",
+     "notes": "C7: the question is yes/no ('Does running a test log my IP or history?'); the answer must lead with it. 'send no URLs' is untrue for the page itself: analytics records the page you are on. Raw '/privacy' path. Rewrite: 'Not your browsing history. The checks run in your browser. The site does log that a test ran and your score (test_lab_benchmark_completed), through first-party analytics that sees your IP like any web server. See the privacy policy.'",
+     "revised": "Not your browsing history. The checks run in your browser. The site does log that a test ran and your score, through first-party analytics that sees your IP like any web server. See the privacy policy (linked)."
+    },
+    {
+     "round": 2,
+     "proposal": "Not your browsing history. The checks run in your browser. The site does log that a test ran and your score, through first-party analytics that sees your IP like any web server. See the privacy policy (linked).",
+     "verdict": "approved",
+     "notes": "Pass. All R1 notes addressed; facts match BRIEF and the cited code. Editor/registry/code note in the revised text moved out of the final copy (keep it in actions/registryConflicts)."
+    }
+   ],
+   "final": "Not your browsing history. The checks run in your browser. The site does log that a test ran and your score, through first-party analytics that sees your IP like any web server. See the privacy policy.",
+   "iterationNote": "R1 put the direct answer first and removed the untrue 'send no URLs'; R2 approved.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "A screenshot or short clip of each tool in use (result state, not empty state) on its card, so the hub shows what you get.",
+  "Link to the published harness output (data/benchmarks/ram-benchmark-*.json) from the RAM card once it exists."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "status": "Fail",
+   "evidence": "Same tool called 'Live Anti-Detection Test Lab' (website/tools/index.html:15), 'Free Adblock Test Lab' (website/tools/index.html:185) and '8/8 Adblock Test Lab' (footer)",
+   "fix": "Use one name everywhere: \"Adblock Test\"."
+  },
+  {
+   "principle": "Use Plain, Everyday Language",
+   "status": "Fail",
+   "evidence": "website/tools/index.html:177",
+   "fix": "Replace Prebid/OpenRTB, renderer, declarativeNetRequest with \"ad auctions\", \"tabs\", \"built-in rules\"."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "website/tools/index.html:237",
+   "fix": "Answer the IP question truthfully (AT7)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "website/tools/index.html:168 vs website/nav.js:488-499 (retargeting_audience_hit with audience_segment \"TestLab_Runners_NoPurchase\" and page_path fires on /tools/* for visitors without a licence key)",
+   "fix": "Disclose or remove the segment (registry conflict)."
+  },
+  {
+   "law": "Law of Similarity",
+   "status": "Needs Work",
+   "evidence": "website/tools/index.html:173: 4 cards look identical but 2 are tools and 2 are articles (benchmarks, param guide)",
+   "fix": "Split into \"Tools\" (2 cards) and \"Read more\" (text links)."
+  },
+  {
+   "law": "Von Restorff Effect",
+   "status": "Needs Work",
+   "evidence": "The RAM calculator card is highlighted (emerald border) over the Test Lab even though the Test Lab is the primary diagnostic",
+   "fix": "Highlight none until the tools are fixed; then highlight the one with real data."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "mobile",
+   "issue": "5 text nodes under 12px (badges)",
+   "evidence": "render/tools.json mobile.fontUnder12 = 5",
+   "fix": "`text-[11px]` -> `text-xs`."
+  },
+  {
+   "viewport": "desktop",
+   "issue": "Lede/FAQ lines over 90ch",
+   "evidence": "render/tools.json desktop.longLinesOver90ch = 2",
+   "fix": "max-width:68ch."
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "\"Zero browsing history logged\" / \"never log\" while /tools/* visitors are put in a retargeting audience and GA4 loads via /metrics",
+   "evidence": "website/tools/index.html:168; website/nav.js:488-499 (retargeting_audience_hit with audience_segment \"TestLab_Runners_NoPurchase\" and page_path fires on /tools/* for visitors without a licence key); website/tools/index.html:37-60 (gtag + /metrics loader)",
+   "fix": "Remove the segment for /tools/*, or reword both claims (AT2, AT7)."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "Hub is an SEO page with no TTV: no tool runs here",
+   "evidence": "website/tools/index.html",
+   "fix": "Embed the Test Lab score widget at the top of /tools so the visitor sees a result in 2 seconds."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "Rule count written \"36019\" (no thousands separator) three times",
+   "evidence": "website/tools/index.html:195, website/tools/index.html:216",
+   "fix": "Write 36,019."
+  },
+  {
+   "issue": "Meta description names \"Live Anti-Detection Test Lab\", a name the H1/cards do not use",
+   "evidence": "website/tools/index.html:15",
+   "fix": "Align naming (tribunal SEO-tools)."
+  }
+ ],
+ "deleteList": [
+  "Benchmarks and parameter-guide cards from the tool grid (website/tools/index.html:191, website/tools/index.html:200): they are articles; move to a text-link row.",
+  "'More Browser Diagnostics & Guides' grid (website/tools/index.html:243): repeats the Test Lab and Benchmarks cards already above."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CRM-event-retargeting_audience_hit",
+   "proposedChange": "Stop tagging /tools/* visitors as TestLab_Runners_NoPurchase, or disclose it",
+   "why": "Contradicts the page's privacy promise.",
+   "tribunalId": "TR-147",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Delete the /tools/* branch in nav.js:487-489 only. Keep test_lab_benchmark_completed (test-lab.html:643) and test_lab_referral_shared. Verify /tools pages fire no retargeting_audience_hit."
+  },
+  {
+   "registryId": "SEO-tools",
+   "proposedChange": "Meta description: \"Live Anti-Detection Test Lab\" -> \"Adblock Test\"",
+   "why": "One name per tool.",
+   "tribunalId": "TR-148",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Keep 'RAM' and 'v1.4.1 MV3' in the meta; use 'Adblock Test' as the tool name consistently."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Make the privacy claims true",
+   "files": [
+    "website/tools/index.html",
+    "website/nav.js"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Remove /tools/ from the retargeting branch in nav.js:488 or rewrite AT2/AT7; tribunal."
+  },
+  {
+   "priority": "P1",
+   "title": "One name per tool; plain card copy",
+   "files": [
+    "website/tools/index.html"
+   ],
+   "pillar": "B",
+   "principle": "Keep Voice Consistent, Adapt Tone to Context",
+   "effort": "Low",
+   "impact": "Med",
+   "fix": "AT3, AT4 drafts; \"Adblock Test\" everywhere."
+  },
+  {
+   "priority": "P2",
+   "title": "Split tools from articles",
+   "files": [
+    "website/tools/index.html"
+   ],
+   "pillar": "C",
+   "principle": "Law of Similarity",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Two tool cards, one text-link row."
+  }
+ ]
+}

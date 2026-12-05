@@ -1,0 +1,453 @@
+{
+ "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+ "url": "/faq/does-sweepr-deepblock-track-browsing-history",
+ "file": "website/faq/does-sweepr-deepblock-track-browsing-history.html",
+ "grade": "F",
+ "gradeRationale": "On a privacy product, the privacy answer is contradicted by the code: \"stores zero web history\" is false (background.js:2576-2611 keeps up to 5 snapshots of 30 tab titles and URLs in chrome.storage.local, and trial installs default cloudTabSyncEnabled:true at background.js:993, copying them to chrome.storage.sync at background.js:2500-2517), and \"only checks your key status\" is false (persistent device_id telemetry at background.js:660-690, paywall A/B call at background.js:2827). It also answers about the website's ad pixels while omitting the GA4 tag nav.js:51-60 routes through /metrics specifically to get past tracker blockers.",
+ "pillarGrades": {
+  "A": "D",
+  "B": "D",
+  "C": "C",
+  "D": "D",
+  "E": "F"
+ },
+ "summary": "The headline \"No\" is broadly right (no URLs reach the Sweepr server) but the supporting claims are false or incomplete. Replace absolutes with a precise list of what leaves the browser.",
+ "aiTells": [
+  {
+   "id": "faq__does-sweepr-deepblock-track-browsing-history-AT1",
+   "location": "website/faq/does-sweepr-deepblock-track-browsing-history.html:137",
+   "element": "lede (answer sentence)",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "No. Sweepr DeepBlock stores zero web history, and I run zero Meta, Reddit, or Bing ad pixels on this site.",
+   "draft": "No. I never see the pages you visit. Ad, tracker and cookie filtering runs inside your browser, and the extension never sends a web address to my server.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "No. I never see the pages you visit. Ad, tracker and cookie filtering runs inside your browser, and the extension never sends a web address to my server.",
+     "verdict": "approved",
+     "notes": "Pass: literally true: telemetry strips url/domain/hostname keys (background.js:671, server.js:7883), and no other extension fetch sends a URL. 'to my server' is the right scope; AT2 covers Chrome Sync."
+    }
+   ],
+   "final": "No. I never see the pages you visit. Ad, tracker and cookie filtering runs inside your browser, and the extension never sends a web address to my server.",
+   "iterationNote": "R1 approved after checking every extension fetch for URL fields.",
+   "status": "final"
+  },
+  {
+   "id": "faq__does-sweepr-deepblock-track-browsing-history-AT2",
+   "location": "website/faq/does-sweepr-deepblock-track-browsing-history.html:143",
+   "element": "body paragraph 2",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "When you enter a Pro key, the app only checks your key status and saves it offline for 7 days. It never sends visited links.",
+   "draft": "Three things do leave your browser. Your key and a random device ID go to my server to check your plan. Six install-health pings send your browser, OS and language, never a web address. If Chrome Sync is on, Tab & RAM Tamer copies your last 15 tab titles and links to your Google account so you can restore them. Turn that off in the popup under Sync Saved Tab Sessions.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Three things do leave your browser. Your key and a random device ID go to my server to check your plan. Six install-health pings send your browser, OS and language, never a web address. If Chrome Sync is on, Tab & RAM Tamer copies your last 15 tab titles and links to your Google account so you can restore them. Turn that off in the popup under Sync Saved Tab Sessions.",
+     "verdict": "rejected",
+     "notes": "C6 accuracy, three fixes. 1) It is four things, not three: the Chrome identity check sends a Google sign-in token and your install ID to my licence server on install and at browser start when Pro is off (background.js:2172, 2240, 1460-1472). 2) 'last 15 tab titles and links' is wrong: it is up to 2 saved sessions, 15 tabs each (background.js:2509-2514). 3) 'If Chrome Sync is on' hides that the trial switches this on by default (background.js:993). Also call the ID 'an install ID that stays the same until you uninstall' and say the pings include a country guess from your time zone.",
+     "revised": "Four things leave your browser. First, your key and an install ID that stays the same until you uninstall go to my server to check your plan. Second, when Pro is off, a Google sign-in token and that install ID go to my licence server on install and when your browser starts. Third, six install-health pings send your browser, OS, language, a country guess from your time zone and the install ID. They do not include the pages you visit. Fourth, the trial turns on Sync Saved Tab Sessions, which copies up to 2 saved sessions of 15 tab titles and links each to your Google account through Chrome Sync. Turn it off in the popup under Sync Saved Tab Sessions."
+    },
+    {
+     "round": 2,
+     "proposal": "Four things leave your browser. First, your key and an install ID that stays the same until you uninstall go to my server to check your plan. Second, when Pro is off, a Google sign-in token and that install ID go to my licence server on install and when your browser starts. Third, six install-health pings send your browser, OS, language, a country guess from your time zone and the install ID. They do not include the pages you visit. Fourth, the trial turns on Sync Saved Tab Sessions, which copies up to 2 saved sessions of 15 tab titles and links each to your Google account through Chrome Sync. Turn it off in the popup under Sync Saved Tab Sessions.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Four things leave your browser. First, your key and an install ID that stays the same until you uninstall go to my server to check your plan. Second, when Pro is off, a Google sign-in token and that install ID go to my licence server on install and when your browser starts. Third, six install-health pings send your browser, OS, language, a country guess from your time zone and the install ID. They do not include the pages you visit. Fourth, the trial turns on Sync Saved Tab Sessions, which copies up to 2 saved sessions of 15 tab titles and links each to your Google account through Chrome Sync. Turn it off in the popup under Sync Saved Tab Sessions.",
+   "iterationNote": "R1 caught a missing identity check, wrong tab counts and the hidden default-on sync; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__does-sweepr-deepblock-track-browsing-history-AT3",
+   "location": "website/faq/does-sweepr-deepblock-track-browsing-history.html:146-147",
+   "element": "Key Facts bullets 1-2",
+   "type": "Hedged/neutral",
+   "swapTestFail": false,
+   "before": "100% local filtering inside your browser. / Zero Meta, Reddit, Bing, or OpenAI ad pixels on site.",
+   "draft": "This website counts visits with Google Analytics 4, sent through my own domain. It sets no ad cookies and runs no Meta, Reddit, Bing or OpenAI pixels. Full list in my privacy policy.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "This website counts visits with Google Analytics 4, sent through my own domain. It sets no ad cookies and runs no Meta, Reddit, Bing or OpenAI pixels. Full list in my privacy policy.",
+     "verdict": "rejected",
+     "notes": "C6 literal truth: 'It sets no ad cookies' must go. GA4 sets first-party _ga cookies and my server forwards your IP to Google as _uip (server.js:8319, 8389); nav.js:496 tags visits with a retargeting_audience_hit event. Write: 'This website counts visits with Google Analytics 4, sent through my own domain. It sets first-party _ga cookies and passes your IP address to Google. It runs no Meta, Reddit, Bing or OpenAI pixels. Full list in my privacy policy.'",
+     "revised": "This website counts visits with Google Analytics 4, sent through my own domain. It sets first-party _ga cookies and passes your IP address to Google. It runs no Meta, Reddit, Bing or OpenAI pixels. Full list in my privacy policy."
+    },
+    {
+     "round": 2,
+     "proposal": "This website counts visits with Google Analytics 4, sent through my own domain. It sets first-party _ga cookies and passes your IP address to Google. It runs no Meta, Reddit, Bing or OpenAI pixels. Full list in my privacy policy.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "This website counts visits with Google Analytics 4, sent through my own domain. It sets first-party _ga cookies and passes your IP address to Google. It runs no Meta, Reddit, Bing or OpenAI pixels. Full list in my privacy policy.",
+   "iterationNote": "R1 removed 'no ad cookies' and disclosed _ga and the IP forward; R2 approved.",
+   "status": "final"
+  },
+  {
+   "id": "faq__does-sweepr-deepblock-track-browsing-history-AT4",
+   "location": "website/faq/does-sweepr-deepblock-track-browsing-history.html:148",
+   "element": "Key Facts bullet 3",
+   "type": "Filler",
+   "swapTestFail": false,
+   "before": "Built and supported by Benjamin Cook in London.",
+   "draft": "Delete. \"London\" appears nowhere else on the site or in the terms, and it does not answer the question.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete. \"London\" appears nowhere else on the site or in the terms, and it does not answer the question.",
+     "verdict": "approved",
+     "notes": "Pass: delete. Verified 'London' appears only on this page in website/."
+    }
+   ],
+   "final": "Delete. \"London\" appears nowhere else on the site or in the terms, and it does not answer the question.",
+   "iterationNote": "R1 approved deletion after confirming the claim appears nowhere else.",
+   "status": "final"
+  },
+  {
+   "id": "faq__does-sweepr-deepblock-track-browsing-history-AT5",
+   "location": "website/faq/does-sweepr-deepblock-track-browsing-history.html:141",
+   "element": "answer card h2",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Full Answer and Verified Details",
+   "draft": "What leaves your browser, exactly",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "What leaves your browser, exactly",
+     "verdict": "approved",
+     "notes": "Pass: specific heading."
+    }
+   ],
+   "final": "What leaves your browser, exactly",
+   "iterationNote": "R1 approved: generic heading replaced.",
+   "status": "final"
+  },
+  {
+   "id": "faq__does-sweepr-deepblock-track-browsing-history-AT6",
+   "location": "website/faq/does-sweepr-deepblock-track-browsing-history.html:144-148",
+   "element": "h3 + Key Facts list",
+   "type": "Filler",
+   "swapTestFail": true,
+   "before": "Key Facts at a Glance (heading) + list",
+   "draft": "Delete the heading; replace the list with the \"What leaves your browser\" table in proofOfWork.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Delete the heading; replace the list with the \"What leaves your browser\" table in proofOfWork.",
+     "verdict": "approved",
+     "notes": "Pass: structural; a table of what leaves the browser is the right proof artifact."
+    }
+   ],
+   "final": "Delete the heading; replace the list with the \"What leaves your browser\" table in proofOfWork.",
+   "iterationNote": "R1 approved replacing a vague list with the data table.",
+   "status": "final"
+  },
+  {
+   "id": "faq__does-sweepr-deepblock-track-browsing-history-AT7",
+   "location": "website/faq/does-sweepr-deepblock-track-browsing-history.html:153-154",
+   "element": "next-step section h2 + intro",
+   "type": "Swap Test fail",
+   "swapTestFail": true,
+   "before": "Try or Compare Sweepr DeepBlock Next / Start a 7-day no-card trial, check live test scores, or compare flat annual plans.",
+   "draft": "Check it yourself / Open DevTools on any page with Sweepr DeepBlock on and watch the Network tab. Or read the full privacy policy.",
+   "rounds": [
+    {
+     "round": 1,
+     "proposal": "Check it yourself / Open DevTools on any page with Sweepr DeepBlock on and watch the Network tab. Or read the full privacy policy.",
+     "verdict": "rejected",
+     "notes": "C6 misleading: a page's DevTools Network tab does not show extension traffic. Extension requests come from the service worker, so the reader would see nothing either way. Write: 'Check it yourself / Open chrome://extensions, turn on Developer mode, click service worker under Sweepr DeepBlock and watch the Network tab. Or read the full privacy policy.'",
+     "revised": "Check it yourself / Open chrome://extensions, turn on Developer mode, click service worker under Sweepr DeepBlock and watch the Network tab. Or read the full privacy policy."
+    },
+    {
+     "round": 2,
+     "proposal": "Check it yourself / Open chrome://extensions, turn on Developer mode, click service worker under Sweepr DeepBlock and watch the Network tab. Or read the full privacy policy.",
+     "verdict": "approved",
+     "notes": "Pass: R1 notes applied; checked against code and canon, no new issues."
+    }
+   ],
+   "final": "Check it yourself / Open chrome://extensions, turn on Developer mode, click service worker under Sweepr DeepBlock and watch the Network tab. Or read the full privacy policy.",
+   "iterationNote": "R1 caught that page DevTools cannot show extension traffic; R2 approved the service-worker route.",
+   "status": "final"
+  }
+ ],
+ "proofOfWork": [
+  "A 4-row \"What leaves your browser\" table: /api/telemetry (6 events, fields event_name, browser, os, locale, country_hint, device_id, app_version; background.js:585-592, 660-690), licence check (key + device_id; background.js:1600), /api/ab/paywall (device_id; background.js:2827), OTA rules download every 12 hours (no user data; background.js:203, 2225). Each row: what, when, why, how to turn off.",
+  "A real DevTools Network screenshot from a 5-minute browsing session filtered to sweeprdeepblock.com, showing the only requests made (the og:image devtools-network-blocked-real.png is a different capture and should not be reused as proof)."
+ ],
+ "contentIssues": [
+  {
+   "principle": "Front-Load Information",
+   "status": "Fail",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:137 first sentence makes an absolute claim ('stores zero web history') that background.js:2576-2611 contradicts, then switches subject to the website's pixels",
+   "fix": "AT1 draft: answer only the extension question in sentence 1, precisely."
+  },
+  {
+   "principle": "Provide Helpful Microcopy at Friction Points",
+   "status": "Fail",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:143 'only checks your key status' omits telemetry with a persistent device_id (background.js:668,686) and default-on tab sync (background.js:993)",
+   "fix": "AT2 draft listing the 3 outbound flows and the off switch (popup.html:1088 'Sync Saved Tab Sessions')."
+  },
+  {
+   "principle": "Eliminate Redundancy",
+   "status": "Needs Work",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:144-148 'Key Facts at a Glance' bullets restate website/faq/does-sweepr-deepblock-track-browsing-history.html:137-143; JSON-LD at website/faq/does-sweepr-deepblock-track-browsing-history.html:52 repeats the whole answer a third time",
+   "fix": "Delete the h3 and ul at website/faq/does-sweepr-deepblock-track-browsing-history.html:144-148. Keep the answer once in visible copy (JSON-LD may mirror it)."
+  },
+  {
+   "principle": "Practice Progressive Disclosure",
+   "status": "Needs Work",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:156-162: 7 equal-weight next-step buttons (trial, pricing, Test Lab, benchmarks, vs Total Adblock, RAM calculator, vs uBOL) shown on every answer regardless of the question",
+   "fix": "Replace the 7-button grid with 1 primary action that fits the question plus 1 text link (see this page's actions)."
+  }
+ ],
+ "uxLawIssues": [
+  {
+   "law": "Choice Overload",
+   "status": "Needs Work",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:156-162 7 CTAs in a 3-column grid after a ~100-word answer; render aboveFoldCtas desktop lists 8 controls",
+   "fix": "Cut to 1 primary + 1 secondary link chosen for this question."
+  },
+  {
+   "law": "Fitts's Law",
+   "status": "Needs Work",
+   "evidence": "render/faq__does-sweepr-deepblock-track-browsing-history.json tapSamples ['FAQ 23x48'] at all 3 viewports (breadcrumb link website/faq/does-sweepr-deepblock-track-browsing-history.html:130) is under the WCAG 2.2 24px minimum width",
+   "fix": "nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; min-width:24px; min-height:24px; padding:0 4px; }"
+  },
+  {
+   "law": "Information Scent",
+   "status": "Needs Work",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:141 h2 'Full Answer and Verified Details' is identical on all 12 answer pages and nothing on the page is shown being verified",
+   "fix": "Use an h2 that names what the section answers (drafts in aiTells)."
+  },
+  {
+   "law": "Cognitive Bias",
+   "status": "Fail",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:147 'Zero ... ad pixels on site' frames the site as tracker-free while nav.js:51 comments that GA4 is proxied to work 'even in Brave ... strict tracker-blocking browsers' and nav.js:496 fires 'retargeting_audience_hit'",
+   "fix": "Disclose GA4 by name (AT3) and stop routing analytics around the visitor's blocker, or honour Global Privacy Control before loading /metrics/js."
+  }
+ ],
+ "responsive": [
+  {
+   "viewport": "desktop",
+   "issue": "One paragraph line exceeds 90 characters despite max-w-prose",
+   "evidence": "render/faq__does-sweepr-deepblock-track-browsing-history.json desktop maxLineCh and longLinesOver90ch",
+   "fix": "main p.max-w-prose, main ul.max-w-prose { max-width: 34rem; } (about 70 characters at 16px)"
+  },
+  {
+   "viewport": "mobile",
+   "issue": "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+   "evidence": "render/faq__does-sweepr-deepblock-track-browsing-history.json mobile tapUnder24=1, tapSamples ['FAQ 23x48']",
+   "fix": "nav[aria-label=\"Breadcrumb\"] a { padding: 0 4px; min-width: 24px; display:inline-flex; align-items:center; }"
+  }
+ ],
+ "privacyPricing": [
+  {
+   "issue": "'Stores zero web history' is false for the extension",
+   "evidence": "extension/background.js:2576-2611 (cloudTabSessions, 5 x 30 titles+URLs, local), :993 (trial default cloudTabSyncEnabled:true), :2500-2517 (2 x 15 copied to chrome.storage.sync)",
+   "fix": "Make tab sync opt-in (set cloudTabSyncEnabled:false at background.js:993 and welcome.js:63,115,631) and disclose local tab snapshots on this page and in website/privacy.html:183."
+  },
+  {
+   "issue": "Privacy policy says pings contain no 'personal IDs' while each ping carries a persistent random device_id",
+   "evidence": "website/privacy.html:203 vs extension/background.js:668,686",
+   "fix": "privacy.html:203: 'Each ping carries a random device ID made on install. It is not linked to your email unless you activate a Pro key.' (Verify the linkage claim against server.js before publishing.)"
+  },
+  {
+   "issue": "Site analytics are built to bypass visitors' tracker blockers, and an event is named for retargeting audiences, on a site that sells tracker blocking",
+   "evidence": "website/nav.js:51-60 comment and /metrics transport_url; website/nav.js:486-499 retargeting_audience_hit",
+   "fix": "Respect navigator.globalPrivacyControl and an explicit opt-out before loading /metrics/js; rename the event to a neutral segment label (registry CRM-event-retargeting_audience_hit, CRM-ga4-firstparty)."
+  },
+  {
+   "issue": "'Built ... in London' is an unverified location claim",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:148; 'London' appears in 1 HTML file site-wide",
+   "fix": "Delete the bullet."
+  }
+ ],
+ "lifecycle": [
+  {
+   "stage": "Discovery",
+   "issue": "A privacy-minded evaluator who checks DevTools will see telemetry the page says does not exist, which ends the evaluation",
+   "evidence": "extension/background.js:679 POST /api/telemetry",
+   "fix": "Publish the outbound-data table (proofOfWork) and link it from /privacy and this answer."
+  }
+ ],
+ "technicalSeo": [
+  {
+   "issue": "FAQPage JSON-LD re-added on a held page although the tech SEO log records FAQPage schema as removed site-wide; Google only shows FAQ rich results for a small set of authoritative government and health sites, so it earns nothing here",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:52 \"@type\":\"FAQPage\"; registry CL-tech-seo-log",
+   "fix": "Remove the FAQPage node and keep only BreadcrumbList (log as registry conflict CL-tech-seo-log)."
+  },
+  {
+   "issue": "Thin page: about 95 to 140 words of unique answer inside a shared 7-button template; competes with an existing indexed page on the same intent",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:137-148; harness word count of main prose under 140",
+   "fix": "Before the Prune-Before-Launch Gate clears, either add the missing detail listed in contentIssues or fold the answer into the stronger existing page (see registryConflicts). Do not add to sitemap before the gate."
+  },
+  {
+   "issue": "Date pill uses US order on an en-GB page and differs from the site's 'Last verified 4 Dec 2026' card",
+   "evidence": "website/faq/does-sweepr-deepblock-track-browsing-history.html:134 'Last Updated: Dec 3, 2026'",
+   "fix": "'Last checked 3 Dec 2026 by Benjamin Cook'"
+  }
+ ],
+ "deleteList": [
+  "website/faq/does-sweepr-deepblock-track-browsing-history.html:148 'Built and supported by Benjamin Cook in London.' (unverified, off-topic).",
+  "website/faq/does-sweepr-deepblock-track-browsing-history.html:157-162 six secondary buttons (Test Lab, Benchmarks, vs pages, RAM calculator) unrelated to privacy.",
+  "website/faq/does-sweepr-deepblock-track-browsing-history.html:137 clause 'and I run zero Meta, Reddit, or Bing ad pixels on this site' (answers a different question; move to the list with GA4 disclosed)."
+ ],
+ "registryConflicts": [
+  {
+   "registryId": "CL-tech-seo-log",
+   "proposedChange": "Remove the FAQPage node from JSON-LD at website/faq/does-sweepr-deepblock-track-browsing-history.html:52, keep BreadcrumbList",
+   "why": "Changelog says FAQPage schema was removed site-wide; this held page re-adds it and earns no rich result.",
+   "tribunalId": "TR-23",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Remove the FAQPage node from all 13 held FAQ pages; keep BreadcrumbList and the visible Q&A text. Do not apply this sweep to the 1337x winner (needs its own ruling). Verify: grep -c FAQPage website/faq/*.html returns 0 and Rich Results Test is clean."
+  },
+  {
+   "registryId": "CL-P1-3",
+   "proposedChange": "Replace the generic nextStepHeading block (website/faq/does-sweepr-deepblock-track-browsing-history.html:152-162) with a question-specific block of 1 primary + 1 secondary action",
+   "why": "Same 7 buttons on all 12 answers fails Choice Overload and Information Scent; keep id=nextStepHeading so any tracking selector still matches.",
+   "tribunalId": "TR-20",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Each answer shows 1 primary and 1 secondary button, set from a per-page config (not hand-coded 12 times). The other existing links stay as plain-text internal links, keeping data-sweepr-related. Keep id=nextStepHeading. Verify by crawl diff that internal links from each FAQ to /pricing, /download and /benchmarks are not lost. Ship before the gate."
+  },
+  {
+   "registryId": "SEO-privacy",
+   "proposedChange": "Edit website/privacy.html:183 and :203 to disclose local tab snapshots, opt-in sync and the device_id in pings",
+   "why": "Current body copy is contradicted by the extension code.",
+   "tribunalId": "TR-28",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "privacy.html:183 and :203: disclose local tab snapshots, opt-in sync and device_id in pings now, as a P0 that does not wait for the gate. Align the SEO-privacy meta ('zero browsing logs uploaded') in the same commit; keep the /privacy slug, title and canonical. The two FAQ 301s follow TR-19 (decided at the gate, 301 never 410)."
+  },
+  {
+   "registryId": "CRM-ga4-firstparty",
+   "proposedChange": "Honour Global Privacy Control / opt-out before loading the first-party GA4 tag",
+   "why": "Routing analytics around blockers contradicts the product's privacy claim.",
+   "tribunalId": "TR-26",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "In nav.js, when navigator.globalPrivacyControl === true, do not load /metrics/js and send no GA4 hits (page_view, audience and checkout events). Purchases are still recorded server-side through Stripe, so revenue is not lost. Before ship, log only a count of requests carrying Sec-GPC: 1 on /metrics for 14 days (no IDs) to size the loss. Keep the P0-5 !BOT_UA_RE gate and all event names. Disclose GPC handling on /privacy in the same release. Verify with GPC on in Firefox/Brave: zero /metrics requests."
+  },
+  {
+   "registryId": "CRM-event-retargeting_audience_hit",
+   "proposedChange": "Rename event to a neutral name (e.g. audience_segment_seen) or drop it",
+   "why": "A 'retargeting' event on a site claiming zero ad tracking is an irony risk if a reviewer reads nav.js.",
+   "tribunalId": "TR-24",
+   "verdict": "Reject",
+   "guardrails": null
+  },
+  {
+   "registryId": "CL-P2",
+   "proposedChange": "Rewrite meta description at website/faq/does-sweepr-deepblock-track-browsing-history.html:15",
+   "why": "Current meta repeats the absolute claim; new: 'No. Filtering runs in your browser and no web address reaches my server. Here is the full list of what does leave it.'",
+   "tribunalId": "TR-21",
+   "verdict": "Approve with Guardrails",
+   "guardrails": "Approve the meta fixes for browsing-history, YouTube (mid-roll) and cancel. h1/title edits must keep question phrasing and the core terms ('229 URL tracker', 'auto-reject cookie pop-ups'). Each new og:image must be unique per page with a versioned filename. The Tab & RAM Tamer rename follows TR-65's one-sweep rule. Drop 'without losing form text' unless a test shows discarded tabs keep form input. All before the gate."
+  }
+ ],
+ "actions": [
+  {
+   "priority": "P0",
+   "title": "Remove the false absolutes and list what leaves the browser",
+   "files": [
+    "website/faq/does-sweepr-deepblock-track-browsing-history.html",
+    "website/faq/index.html"
+   ],
+   "pillar": "E",
+   "principle": "Front-Load Information",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Apply AT1-AT4 here and to the hub card at website/faq/index.html:183."
+  },
+  {
+   "priority": "P0",
+   "title": "Make tab-session sync opt-in",
+   "files": [
+    "extension/background.js",
+    "extension/welcome.js"
+   ],
+   "pillar": "E",
+   "principle": "Error Prevention",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "Set cloudTabSyncEnabled:false in trial defaults (background.js:993) and welcome.js:63,115,631; keep the popup toggle (popup.html:1088)."
+  },
+  {
+   "priority": "P1",
+   "title": "Fix privacy policy contradictions",
+   "files": [
+    "website/privacy.html"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Low",
+   "impact": "High",
+   "fix": "privacy.html:183 and :203 as in privacyPricing. Tribunal: SEO-privacy."
+  },
+  {
+   "priority": "P1",
+   "title": "Publish the outbound-data table",
+   "files": [
+    "website/faq/does-sweepr-deepblock-track-browsing-history.html",
+    "website/privacy.html"
+   ],
+   "pillar": "A",
+   "principle": "Chunking",
+   "effort": "Med",
+   "impact": "High",
+   "fix": "4-row table built from background.js:585-690, 1600, 2827, 203 as described in proofOfWork."
+  },
+  {
+   "priority": "P1",
+   "title": "Respect GPC before loading analytics",
+   "files": [
+    "website/nav.js"
+   ],
+   "pillar": "E",
+   "principle": "Cognitive Bias",
+   "effort": "Med",
+   "impact": "Med",
+   "fix": "Wrap the gtag config and /metrics/js loader at nav.js:51-70 in if (!navigator.globalPrivacyControl). Tribunal: CRM-ga4-firstparty."
+  },
+  {
+   "priority": "P2",
+   "title": "Remove FAQPage JSON-LD",
+   "files": [
+    "website/faq/does-sweepr-deepblock-track-browsing-history.html"
+   ],
+   "pillar": "E",
+   "principle": "Occam's Razor",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Delete the FAQPage object from the @graph at website/faq/does-sweepr-deepblock-track-browsing-history.html:52; keep BreadcrumbList. Tribunal: CL-tech-seo-log."
+  },
+  {
+   "priority": "P2",
+   "title": "Delete the Key Facts list and fix the breadcrumb tap target",
+   "files": [
+    "website/faq/does-sweepr-deepblock-track-browsing-history.html",
+    "website/style.css"
+   ],
+   "pillar": "B",
+   "principle": "Eliminate Redundancy",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "Remove website/faq/does-sweepr-deepblock-track-browsing-history.html:144-148. Add to style.css: nav[aria-label=\"Breadcrumb\"] a { display:inline-flex; align-items:center; min-width:24px; min-height:24px; padding:0 4px; }"
+  },
+  {
+   "priority": "P2",
+   "title": "Cap prose width and fix date format",
+   "files": [
+    "website/faq/does-sweepr-deepblock-track-browsing-history.html",
+    "website/style.css"
+   ],
+   "pillar": "C",
+   "principle": "Aesthetic-Usability Effect",
+   "effort": "Low",
+   "impact": "Low",
+   "fix": "style.css: main p.max-w-prose { max-width: 34rem; }. Pill at website/faq/does-sweepr-deepblock-track-browsing-history.html:134: 'Last checked 3 Dec 2026 by Benjamin Cook'."
+  }
+ ]
+}
