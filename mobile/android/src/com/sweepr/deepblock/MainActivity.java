@@ -24,9 +24,9 @@ import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 
 /**
- * SWEEPR Deepblock Android Companion App.
- * Provides Android Private DNS status checks and 5-device Pro license pairing alongside the
- * SWEEPR Deepblock Firefox for Android MV3 add-on (does not run a local VPN or system-wide adblock).
+ * Sweepr DeepBlock Android companion app.
+ * Checks Android Private DNS status and points people to the Sweepr DeepBlock add-on for
+ * Firefox for Android. It does not block ads, run a local VPN or use a Pro licence seat.
  */
 public class MainActivity extends Activity {
     private static final String BASE_APP_URL = "https://sweeprdeepblock.com/app/";
@@ -104,7 +104,7 @@ public class MainActivity extends Activity {
             }
             return new String(out.toByteArray(), StandardCharsets.UTF_8);
         } catch (Exception e) {
-            return "<!DOCTYPE html><html><body style='font-family:sans-serif;background:#070b14;color:#f8fafc;padding:24px'><h2>SWEEPR Deepblock Companion for Firefox for Android</h2><p>Unable to load companion app assets. This lightweight Private DNS &amp; license companion app pairs with the SWEEPR Deepblock Firefox for Android add-on (not a local VPN adblocker).</p></body></html>";
+            return "<!DOCTYPE html><html><body style='font-family:sans-serif;background:#070b14;color:#f8fafc;padding:24px'><h2>Sweepr DeepBlock companion app</h2><p>Could not load this screen. This app does not block ads. Use Firefox for Android with the Sweepr DeepBlock add-on.</p></body></html>";
         }
     }
 

@@ -36,7 +36,7 @@ const CANONICAL_LOCALES = {
       uiHideElement: 'Hide Element',
       uiSettingsTabs: 'Settings & Tabs',
       uiLiveTest: 'Live Shield Test',
-      uiGrantPermissions: 'Grant Site Access to Activate Shield',
+      uiGrantPermissions: 'Allow on all sites',
       uiHaveKey: 'Have a Pro License Key?'
     },
     languageLabel: 'English (UK / US)',

@@ -3,17 +3,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const adsCountEl = document.getElementById('adsCount');
   const adsMetricLabelEl = document.getElementById('adsMetricLabel');
   const cookieCountEl = document.getElementById('cookieCount');
-  const adsBlockedTextEl = document.getElementById('adsBlockedText');
   const tierBadgeEl = document.getElementById('tierBadge');
   const hostPermBannerEl = document.getElementById('hostPermBanner');
   const grantHostPermBtn = document.getElementById('grantHostPermBtn');
   const ramHeadlineEl = document.getElementById('ramHeadlineMetric');
-  const ramDescEl = document.getElementById('ramDescriptionText');
-  const ramBarFillEl = document.getElementById('ramBarFill');
   const reclaimRamBtn = document.getElementById('reclaimRamBtn');
-  const keepSiteAwakeBtn = document.getElementById('keepSiteAwakeBtn');
-  const autoRamToggleBtn = document.getElementById('autoRamToggleBtn');
-  const savedTabsCountEl = document.getElementById('savedTabsCount');
   const upgradeCtaBtn = document.getElementById('upgradeCtaBtn');
   const siteBarEl = document.getElementById('siteBar');
   const currentSiteLabelEl = document.getElementById('currentSiteLabel');
@@ -21,20 +15,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const sitePauseBtn = document.getElementById('sitePauseBtn');
   const pause5MinBtn = document.getElementById('pause5MinBtn');
   const storeSafetyCard = document.getElementById('storeSafetyCard');
-  const storeSafetyTitle = document.getElementById('storeSafetyTitle');
-  const storeSafetySub = document.getElementById('storeSafetySub');
   const storeSafetyPill = document.getElementById('storeSafetyPill');
   const toggleLicenseDrawerBtn = document.getElementById('toggleLicenseDrawerBtn');
   const licenseDrawerEl = document.getElementById('licenseDrawer');
   const licenseKeyInput = document.getElementById('licenseKeyInput');
-  const activateKeyBtn = document.getElementById('activateKeyBtn');
   const licenseFeedbackEl = document.getElementById('licenseFeedback');
   const openTestLabBtn = document.getElementById('openTestLabBtn');
-  const openDashboardBtn = document.getElementById('openDashboardBtn');
-  const openFullSessionsBtn = document.getElementById('openFullSessionsBtn');
   const openCustomModulesBtn = document.getElementById('openCustomModulesBtn');
   const startZapperBtn = document.getElementById('startZapperBtn');
   const popupChromeAutoVerifyBtn = document.getElementById('popupChromeAutoVerifyBtn');
+  const popupChromeAutoVerifyNote = document.getElementById('popupChromeAutoVerifyNote');
   const popupMainView = document.getElementById('popupMainView');
   const popupMenuView = document.getElementById('popupMenuView');
   const popupMenuBackBtn = document.getElementById('popupMenuBackBtn');
@@ -374,36 +364,19 @@ document.addEventListener('DOMContentLoaded', () => {
         pause5MinBtn.appendChild(sp);
       }
     }
-
-    if (keepSiteAwakeBtn) {
-      const keptAwake =
-        currentHostname &&
-        Array.isArray(currentState.neverSnoozeSites) &&
-        currentState.neverSnoozeSites.includes(currentHostname);
-      keepSiteAwakeBtn.textContent = keptAwake ? '✓ Kept Awake' : 'Keep Site Awake';
-      keepSiteAwakeBtn.style.borderColor = keptAwake ? '#10b981' : '';
-      keepSiteAwakeBtn.style.color = keptAwake ? '#059669' : '';
-    }
   }
 
   function renderStoreSafety(state) {
-    if (!storeSafetyCard || !storeSafetyTitle || !storeSafetySub || !storeSafetyPill) return;
+    if (!storeSafetyCard || !storeSafetyPill) return;
     storeSafetyCard.classList.remove('scam-alert');
     const trialInfo = deriveTrialState(state);
     const isPro = trialInfo.isPro;
-    const hasBonus = Number(state && state.bonusProDaysEarned) > 0;
     if (isPro && state && state.plan === 'referral_trial_14d') {
-      storeSafetyTitle.textContent = 'MV3 Shield Active';
-      storeSafetySub.textContent = 'Ads, cookies, and URL trackers shielded';
       storeSafetyPill.textContent = '14d Trial';
       storeSafetyPill.className = 'store-pill';
       return;
     }
     if (trialInfo.isActiveTrial) {
-      storeSafetyTitle.textContent = '7-Day Pro Trial Active';
-      storeSafetySub.textContent = trialInfo.remainingShort
-        ? `Full Pro protection active · ${trialInfo.remainingShort}`
-        : 'Full Pro protection active';
       storeSafetyPill.textContent = trialInfo.remainingShort
         ? `Trial · ${trialInfo.remainingShort}`
         : '7-Day Pro Trial';
@@ -411,18 +384,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (trialInfo.isTrialExpired) {
-      storeSafetyTitle.textContent = 'Trial Expired';
-      storeSafetySub.textContent = '7-day Pro trial ended — upgrade to restore protection';
       storeSafetyPill.textContent = 'Trial Expired';
       storeSafetyPill.className = 'store-pill expired';
       return;
     }
-    storeSafetyTitle.textContent = isPro ? 'MV3 Shield Active' : 'Free Preview Mode';
-    storeSafetySub.textContent = isPro
-      ? hasBonus
-        ? `Pro active · +${Number(state.bonusProDaysEarned)} bonus referral days`
-        : 'Ads, cookies, and URL trackers shielded'
-      : 'Activate Pro to unlock full MV3 protection';
     storeSafetyPill.textContent = isPro ? 'Shield Active' : 'Free Preview';
     storeSafetyPill.className = 'store-pill';
   }
@@ -474,16 +439,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (adsCountEl) adsCountEl.textContent = String(ads);
     if (adsMetricLabelEl) adsMetricLabelEl.textContent = isPro ? 'Ads' : 'Spotted';
     if (cookieCountEl) cookieCountEl.textContent = String(cookies);
-    if (adsBlockedTextEl) {
-      adsBlockedTextEl.textContent = isPro
-        ? `${ads + cookies} blocked ✓`
-        : trialInfo.isTrialExpired
-        ? `${ads + cookies} spotted · Trial Expired`
-        : `${ads + cookies} spotted · Free Preview`;
-    }
-
-    const sessions = Array.isArray(currentState.cloudTabSessions) ? currentState.cloudTabSessions : [];
-    if (savedTabsCountEl) savedTabsCountEl.textContent = String(sessions.length);
 
     const popupAutoRamRow = document.getElementById('popupAutoRamRow');
     if (currentState.ramMetrics) {
@@ -498,35 +453,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       ramHeadlineEl.textContent =
         discardSupported && discardedCount > 0 ? `${discardedCount} sleeping` : `${totalTabs} tabs`;
-      const scaleRatio = isPro && discardSupported ? Math.min(0.85, Math.max(0.18, (totalTabs * 4) / 100)) : 0;
-      ramBarFillEl.style.transform = `scaleX(${scaleRatio.toFixed(2)})`;
-      const autoOn = !currentState.settings || currentState.settings.autoRamTamer !== false;
-      if (autoRamToggleBtn) {
-        if (!isPro) {
-          autoRamToggleBtn.textContent = '🔒 Auto-Pilot';
-          autoRamToggleBtn.className = 'store-pill';
-        } else if (!discardSupported) {
-          autoRamToggleBtn.textContent = 'Tab Hibernation Unavailable';
-          autoRamToggleBtn.className = 'store-pill';
-        } else if (autoOn) {
-          autoRamToggleBtn.textContent = '● Auto-Pilot ON';
-          autoRamToggleBtn.className = 'store-pill';
-        } else {
-          autoRamToggleBtn.textContent = '○ Auto-Pilot Paused';
-          autoRamToggleBtn.className = 'store-pill risk';
-        }
-      }
-      ramDescEl.textContent = !discardSupported
-        ? `Tab hibernation is not supported in this browser · ${totalTabs} open tab${totalTabs === 1 ? '' : 's'}.`
-        : !isPro
-        ? trialInfo.isTrialExpired
-          ? 'Trial expired — upgrade to restore automatic tab hibernation.'
-          : 'Unlock Pro to automatically hibernate idle background tabs.'
-        : !autoOn
-        ? 'Auto-Pilot paused. Enable Auto-Hibernate or click Boost Browser Speed Now to snooze idle tabs.'
-        : discardedCount > 0
-        ? `Auto-Pilot active · ${discardedCount} background tab${discardedCount === 1 ? ' is' : 's are'} sleeping.`
-        : `Auto-Pilot active · ${totalTabs} open tabs monitored in background.`;
     }
 
     const upgradeCtaTextEl = document.getElementById('upgradeCtaText');
@@ -543,17 +469,22 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       tierBadgeEl.className = 'status-pill pro';
       upgradeCtaBtn.style.display = 'none';
-      toggleLicenseDrawerBtn.style.display = 'none';
-      licenseDrawerEl.classList.remove('open');
-      if (popupChromeAutoVerifyBtn) popupChromeAutoVerifyBtn.style.display = 'none';
+      // P1-37: during the install trial a paid user may still need to link their plan,
+      // so keep the licence drawer and the Google button reachable until the trial is replaced.
+      const showTrialLink = Boolean(trialInfo.isActiveTrial && hasChromeIdentity);
+      document.body.classList.toggle('trial-link-mode', showTrialLink);
+      toggleLicenseDrawerBtn.style.display = showTrialLink ? 'flex' : 'none';
+      if (!showTrialLink) licenseDrawerEl.classList.remove('open');
+      if (popupChromeAutoVerifyBtn) popupChromeAutoVerifyBtn.style.display = showTrialLink ? 'block' : 'none';
+      if (popupChromeAutoVerifyNote) popupChromeAutoVerifyNote.style.display = showTrialLink ? 'block' : 'none';
     } else {
       document.body.classList.add('unactivated-mode');
-      document.body.classList.remove('pro-mode');
+      document.body.classList.remove('pro-mode', 'trial-link-mode');
       document.body.classList.toggle('trial-expired-mode', trialInfo.isTrialExpired);
       if (trialInfo.isTrialExpired) {
         tierBadgeEl.textContent = 'Trial Expired';
         tierBadgeEl.className = 'status-pill expired';
-        if (upgradeCtaTextEl) upgradeCtaTextEl.textContent = 'Trial Expired — Upgrade to Pro';
+        if (upgradeCtaTextEl) upgradeCtaTextEl.textContent = 'Trial ended. Get Pro to switch blocking back on';
       } else {
         tierBadgeEl.textContent = getMsg('uiFreePreview', 'Free Preview');
         tierBadgeEl.className = 'status-pill';
@@ -564,7 +495,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (popupChromeAutoVerifyBtn) {
         popupChromeAutoVerifyBtn.style.display = hasChromeIdentity ? 'block' : 'none';
       }
+      if (popupChromeAutoVerifyNote) {
+        popupChromeAutoVerifyNote.style.display = hasChromeIdentity ? 'block' : 'none';
+      }
       if (currentState.chromeAutoActivateResult && currentState.chromeAutoActivateResult.status === 'device_limit_reached') {
+        // The user already pressed the button to get here; hide the note so the message has room.
+        if (popupChromeAutoVerifyNote) popupChromeAutoVerifyNote.style.display = 'none';
         licenseDrawerEl.classList.add('open');
         licenseFeedbackEl.style.display = 'block';
         licenseFeedbackEl.style.color = '#d97706';
@@ -575,7 +511,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (upgradeSubtitleEl) {
         if (trialInfo.isTrialExpired) {
           upgradeSubtitleEl.textContent =
-            'Your 7-day Pro trial ended. Upgrade to restore YouTube Shield, Cookie Auto-Reject, OTA Delta, RAM Tamer & 5-device sync.';
+            'Your 7-day trial has ended, so blocking is paused. Pro brings back YouTube ad blocking, cookie banner rejection and tab sleeping on up to 5 devices.';
         } else {
           upgradeSubtitleEl.textContent =
             currentState.abVariant === 'variant_b_risk_free_14d'
@@ -589,175 +525,211 @@ document.addEventListener('DOMContentLoaded', () => {
     renderStoreSafety(currentState);
     renderPopupMenu(currentState);
 
+    // Promo banners: show at most ONE at a time (Choice Overload).
+    // Priority: expired-trial CTA > trial final day (P1-2) > step-up / win-back (A4) > milestone (A3) > review ask > cross-sell (A5).
+    // Order URLs (plan=, winback=, utm_source=, utm_medium=) are unchanged (TR-16).
     const reviewMilestoneBanner = document.getElementById('reviewMilestoneBanner');
     const reviewMilestoneText = document.getElementById('reviewMilestoneText');
     const reviewRateBtn = document.getElementById('reviewRateBtn');
     const reviewDismissBtn = document.getElementById('reviewDismissBtn');
-    if (reviewMilestoneBanner) {
-      const totalBlocked = ads + cookies;
-      chrome.storage.local.get(['reviewPromptDismissed'], (rStore) => {
-        if (!rStore?.reviewPromptDismissed && isPro && totalBlocked >= 500) {
-          if (reviewMilestoneText) {
-            reviewMilestoneText.textContent = `🎉 ${totalBlocked.toLocaleString()} ads & pop-ups blocked! Enjoying DeepBlock?`;
-          }
-          reviewMilestoneBanner.style.display = 'flex';
-          if (reviewRateBtn) {
-            reviewRateBtn.onclick = () => {
-              chrome.storage.local.set({ reviewPromptDismissed: true });
-              reviewMilestoneBanner.style.display = 'none';
-              const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
-              let reviewUrl = 'https://chromewebstore.google.com/detail/bkdfhdgmglfancgpkcbdceinfdlccmpc/reviews';
-              if (/Firefox\//i.test(ua)) {
-                reviewUrl = 'https://addons.mozilla.org/en-US/firefox/addon/sweepr-deepblock/reviews/';
-              } else if (/Edg\//i.test(ua)) {
-                reviewUrl = 'https://microsoftedge.microsoft.com/addons/detail/pbidlabhfmaoghmofkaegcgjgmaajhop';
-              } else if (/OPR\/|Opera\//i.test(ua)) {
-                reviewUrl = 'https://addons.opera.com/en/extensions/details/sweepr-deepblock/';
-              }
-              chrome.tabs.create({ url: reviewUrl });
-            };
-          }
-          if (reviewDismissBtn) {
-            reviewDismissBtn.onclick = () => {
-              chrome.storage.local.set({ reviewPromptDismissed: true });
-              reviewMilestoneBanner.style.display = 'none';
-            };
-          }
-        } else {
-          reviewMilestoneBanner.style.display = 'none';
-        }
-      });
-    }
-
-    // Automation A3: Value Receipt & Milestone Upgrade Card (Free Users at 100 / 1,000 threats)
     const milestoneActionCard = document.getElementById('milestoneActionCard');
     const milestoneActionText = document.getElementById('milestoneActionText');
     const a3MilestoneUpgradeBtn = document.getElementById('a3MilestoneUpgradeBtn');
     const a3MilestoneDismissBtn = document.getElementById('a3MilestoneDismissBtn');
-    const mState = state.milestoneState || {
+    const trialEndingCard = document.getElementById('trialEndingCard');
+    const trialEndingText = document.getElementById('trialEndingText');
+    const trialEndingPlansBtn = document.getElementById('trialEndingPlansBtn');
+    const trialEndingDismissBtn = document.getElementById('trialEndingDismissBtn');
+    const stepUpAndWinbackBanner = document.getElementById('stepUpAndWinbackBanner');
+    const stepUpAndWinbackText = document.getElementById('stepUpAndWinbackText');
+    const a4SwitchPlanBtn = document.getElementById('a4SwitchPlanBtn');
+    const a4DismissBtn = document.getElementById('a4DismissBtn');
+    const ecosystemCrossSellCard = document.getElementById('ecosystemCrossSellCard');
+    const ecosystemCrossSellText = document.getElementById('ecosystemCrossSellText');
+    const a5CrossSellCtaBtn = document.getElementById('a5CrossSellCtaBtn');
+    const a5CrossSellDismissBtn = document.getElementById('a5CrossSellDismissBtn');
+    const promoState = currentState || {};
+    const mState = promoState.milestoneState || {
       totalThreats:
         (Number(stats.adsBlocked) || 0) +
         (Number(stats.adsSpotted) || 0) +
         (Number(stats.cookiePromptsDetected) || 0)
     };
-    if (milestoneActionCard) {
-      chrome.storage.local.get(['a3MilestoneDismissedAt'], (a3Store) => {
-        const dismissedRecent = a3Store && a3Store.a3MilestoneDismissedAt && Date.now() - Number(a3Store.a3MilestoneDismissedAt) < 7 * 86400 * 1000;
-        if (!hasPaymentIssue && !isPro && mState.totalThreats >= 100 && !dismissedRecent) {
-          const isHighMilestone = mState.totalThreats >= 1000;
-          if (milestoneActionText) {
-            milestoneActionText.textContent = isHighMilestone
-              ? `🔥 ${mState.totalThreats.toLocaleString()} threats spotted — unlock Annual Pro or Complete Security Suite`
-              : `🛡️ ${mState.totalThreats.toLocaleString()} threats spotted — unlock Full Pro protection`;
+    const promoBanners = [trialEndingCard, stepUpAndWinbackBanner, milestoneActionCard, reviewMilestoneBanner, ecosystemCrossSellCard];
+    if (promoBanners.some(Boolean)) {
+      chrome.storage.local.get(
+        ['a4DismissedAt', 'a3MilestoneDismissedAt', 'reviewPromptDismissed', 'a5DismissedAt', 'trialEndingDismissedAt'],
+        (promoStore) => {
+          const ps = promoStore || {};
+          const now = Date.now();
+          const dismissedWithin = (ts, days) => Boolean(ts) && now - Number(ts) < days * 86400 * 1000;
+          for (const el of promoBanners) {
+            if (el) el.style.display = 'none';
           }
-          if (a3MilestoneUpgradeBtn) {
-            a3MilestoneUpgradeBtn.textContent = isHighMilestone ? 'Unlock Pro / Suite' : 'Unlock Pro';
-            a3MilestoneUpgradeBtn.onclick = () => {
-              const targetPlanUrl = isHighMilestone
-                ? 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a3_1000'
-                : 'https://sweeprdeepblock.com/order?plan=monthly&intro=1&utm_source=extension_a3_100';
-              chrome.tabs.create({ url: targetPlanUrl });
-            };
-          }
-          milestoneActionCard.style.display = 'flex';
-          if (a3MilestoneDismissBtn) {
-            a3MilestoneDismissBtn.onclick = () => {
-              chrome.storage.local.set({ a3MilestoneDismissedAt: Date.now() });
-              milestoneActionCard.style.display = 'none';
-            };
-          }
-        } else {
-          milestoneActionCard.style.display = 'none';
-        }
-      });
-    }
 
-    // Automation A4 + Phase 3 Step 3.3: Escalating D30 / D60 / D90 In-Extension Win-Back & Step-Up Banner (Zero Emails)
-    const stepUpAndWinbackBanner = document.getElementById('stepUpAndWinbackBanner');
-    const stepUpAndWinbackText = document.getElementById('stepUpAndWinbackText');
-    const a4SwitchPlanBtn = document.getElementById('a4SwitchPlanBtn');
-    const a4DismissBtn = document.getElementById('a4DismissBtn');
-    if (stepUpAndWinbackBanner) {
-      chrome.storage.local.get(['a4DismissedAt'], (a4Store) => {
-        const dismissedRecent = a4Store && a4Store.a4DismissedAt && Date.now() - Number(a4Store.a4DismissedAt) < 7 * 86400 * 1000;
-        if ((state.stepUpSaveEligible || state.winbackEligible) && !dismissedRecent) {
-          const wbTier = state.winbackTier || 'tier_d30';
-          const countVerb = isPro ? 'blocks' : 'threats spotted';
-          let bannerCopy = `💡 Intro Month Ending (${mState.totalThreats.toLocaleString()} ${countVerb}, ${cookies} cookies) — Switch to Annual Pro`;
-          let targetUrl = 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a4';
-          if (state.winbackEligible) {
-            if (wbTier === 'tier_d90') {
-              bannerCopy = '🛡️ D90 Win-Back: Complete Security Suite (DeepBlock+VPN+Cleaner) — Save 45%';
-              targetUrl = 'https://sweeprdeepblock.com/order?plan=suite_annual&winback=tier_d90&utm_source=extension_d90';
-            } else if (wbTier === 'tier_d60') {
-              bannerCopy = '⚡ D60 Win-Back: Annual Pro (£29.99/yr — 50% Savings Across 5 Devices)';
-              targetUrl = 'https://sweeprdeepblock.com/order?plan=annual&winback=tier_d60&utm_source=extension_d60';
-            } else {
-              bannerCopy = `⚡ D30 Win-Back (${mState.totalThreats.toLocaleString()} ${countVerb}): 6-Month Plan — Save 25%`;
-              targetUrl = 'https://sweeprdeepblock.com/order?plan=six_month&winback=tier_d30&utm_source=extension_d30';
+          // 1. Expired trial: the main CTA already asks for the upgrade, so no promo banner.
+          if (trialInfo.isTrialExpired) return;
+
+          // 1b. P1-2: last 24 hours of the trial. No price here: the intro price differs by currency.
+          const trialMsLeft = trialInfo.isActiveTrial ? trialInfo.expiresAtMs - now : 0;
+          if (
+            trialEndingCard &&
+            trialMsLeft > 0 &&
+            trialMsLeft <= 24 * 3600 * 1000 &&
+            !dismissedWithin(ps.trialEndingDismissedAt, 1)
+          ) {
+            const hoursLeft = Math.max(1, Math.ceil(trialMsLeft / 3600000));
+            if (trialEndingText) {
+              trialEndingText.textContent = `Your free trial ends in ${hoursLeft} hour${hoursLeft === 1 ? '' : 's'}. After that, ads come back until you pick a plan.`;
             }
+            if (trialEndingPlansBtn) {
+              trialEndingPlansBtn.onclick = () => {
+                chrome.tabs.create({ url: 'https://sweeprdeepblock.com/pricing?src=popup' });
+              };
+            }
+            if (trialEndingDismissBtn) {
+              trialEndingDismissBtn.onclick = () => {
+                chrome.storage.local.set({ trialEndingDismissedAt: Date.now() });
+                trialEndingCard.style.display = 'none';
+              };
+            }
+            trialEndingCard.style.display = 'flex';
+            return;
           }
-          if (stepUpAndWinbackText) {
-            stepUpAndWinbackText.textContent = bannerCopy;
-          }
-          stepUpAndWinbackBanner.style.display = 'flex';
-          if (a4SwitchPlanBtn) {
-            a4SwitchPlanBtn.onclick = () => {
-              chrome.tabs.create({ url: targetUrl });
-            };
-          }
-          if (a4DismissBtn) {
-            a4DismissBtn.onclick = () => {
-              chrome.storage.local.set({ a4DismissedAt: Date.now() });
-              stepUpAndWinbackBanner.style.display = 'none';
-            };
-          }
-        } else {
-          stepUpAndWinbackBanner.style.display = 'none';
-        }
-      });
-    }
 
-    // Automation A5: Sweepr Ecosystem Cross-Sell Router (Sweepr Complete Security Suite / Cleaner / VPN)
-    const ecosystemCrossSellCard = document.getElementById('ecosystemCrossSellCard');
-    const ecosystemCrossSellText = document.getElementById('ecosystemCrossSellText');
-    const a5CrossSellCtaBtn = document.getElementById('a5CrossSellCtaBtn');
-    const a5CrossSellDismissBtn = document.getElementById('a5CrossSellDismissBtn');
-    if (ecosystemCrossSellCard) {
-      chrome.storage.local.get(['a5DismissedAt'], (a5Store) => {
-        const dismissedRecent = a5Store && a5Store.a5DismissedAt && Date.now() - Number(a5Store.a5DismissedAt) < 14 * 86400 * 1000;
-        const tabsHib = Number(stats.tabsHibernated) || 0;
-        const totalProtected = ads + cookies;
-        const triggerCleaner = state.plan !== 'suite_annual' && tabsHib >= 20;
-        const triggerVpn = state.plan !== 'suite_annual' && isPro && totalProtected >= 150;
-        if (!hasPaymentIssue && !dismissedRecent && (triggerCleaner || triggerVpn)) {
-          const targetUrl = triggerCleaner
-            ? 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=ram_trigger'
-            : 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=dns_trigger';
-          if (ecosystemCrossSellText) {
-            ecosystemCrossSellText.textContent = triggerCleaner
-              ? `🧹 ${tabsHib} idle tabs snoozed — Bundle DeepBlock Pro + Cleaner + VPN`
-              : '🔒 Protect up to 5 devices with the Sweepr Complete Security Suite';
+          // 2. A4: step-up (intro month ending) or D30 / D60 / D90 win-back.
+          if (
+            stepUpAndWinbackBanner &&
+            (promoState.stepUpSaveEligible || promoState.winbackEligible) &&
+            !dismissedWithin(ps.a4DismissedAt, 7)
+          ) {
+            const wbTier = promoState.winbackTier || 'tier_d30';
+            let bannerCopy = 'Your first month of Pro ends soon. A year of Pro costs less per month than paying monthly.';
+            let targetUrl = 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a4';
+            if (promoState.winbackEligible) {
+              if (wbTier === 'tier_d90') {
+                bannerCopy = 'Pro + Sweepr VPN + Sweepr Cleaner in one yearly plan.';
+                targetUrl = 'https://sweeprdeepblock.com/order?plan=suite_annual&winback=tier_d90&utm_source=extension_d90';
+              } else if (wbTier === 'tier_d60') {
+                bannerCopy = 'A year of Pro costs less per month than 6 months.';
+                targetUrl = 'https://sweeprdeepblock.com/order?plan=annual&winback=tier_d60&utm_source=extension_d60';
+              } else {
+                bannerCopy = '6 months of Pro costs less per month than paying monthly.';
+                targetUrl = 'https://sweeprdeepblock.com/order?plan=six_month&winback=tier_d30&utm_source=extension_d30';
+              }
+            }
+            if (stepUpAndWinbackText) stepUpAndWinbackText.textContent = bannerCopy;
+            if (a4SwitchPlanBtn) {
+              a4SwitchPlanBtn.textContent = 'See price';
+              a4SwitchPlanBtn.onclick = () => {
+                chrome.tabs.create({ url: targetUrl });
+              };
+            }
+            if (a4DismissBtn) {
+              a4DismissBtn.onclick = () => {
+                chrome.storage.local.set({ a4DismissedAt: Date.now() });
+                stepUpAndWinbackBanner.style.display = 'none';
+              };
+            }
+            stepUpAndWinbackBanner.style.display = 'flex';
+            return;
           }
-          if (a5CrossSellCtaBtn) {
-            a5CrossSellCtaBtn.textContent = 'Bundle & Save ↗';
+
+          // 3. A3: value receipt and milestone upgrade card (free users at 100 / 1,000).
+          if (
+            milestoneActionCard &&
+            !hasPaymentIssue &&
+            !isPro &&
+            mState.totalThreats >= 100 &&
+            !dismissedWithin(ps.a3MilestoneDismissedAt, 7)
+          ) {
+            const isHighMilestone = mState.totalThreats >= 1000;
+            if (milestoneActionText) {
+              milestoneActionText.textContent = isHighMilestone
+                ? `🔥 ${mState.totalThreats.toLocaleString()} threats spotted — unlock Annual Pro or Complete Security Suite`
+                : `🛡️ ${mState.totalThreats.toLocaleString()} threats spotted — unlock Full Pro protection`;
+            }
+            if (a3MilestoneUpgradeBtn) {
+              a3MilestoneUpgradeBtn.textContent = isHighMilestone ? 'Unlock Pro / Suite' : 'Unlock Pro';
+              a3MilestoneUpgradeBtn.onclick = () => {
+                const targetPlanUrl = isHighMilestone
+                  ? 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a3_1000'
+                  : 'https://sweeprdeepblock.com/order?plan=monthly&intro=1&utm_source=extension_a3_100';
+                chrome.tabs.create({ url: targetPlanUrl });
+              };
+            }
+            if (a3MilestoneDismissBtn) {
+              a3MilestoneDismissBtn.onclick = () => {
+                chrome.storage.local.set({ a3MilestoneDismissedAt: Date.now() });
+                milestoneActionCard.style.display = 'none';
+              };
+            }
+            milestoneActionCard.style.display = 'flex';
+            return;
           }
-          ecosystemCrossSellCard.style.display = 'flex';
-          if (a5CrossSellCtaBtn) {
-            a5CrossSellCtaBtn.onclick = () => {
-              chrome.tabs.create({ url: targetUrl });
-            };
+
+          // 4. Review ask (Pro users after 500 blocks).
+          const totalBlocked = ads + cookies;
+          if (reviewMilestoneBanner && !ps.reviewPromptDismissed && isPro && totalBlocked >= 500) {
+            if (reviewMilestoneText) {
+              reviewMilestoneText.textContent = `🎉 ${totalBlocked.toLocaleString()} ads & pop-ups blocked! Enjoying DeepBlock?`;
+            }
+            if (reviewRateBtn) {
+              reviewRateBtn.onclick = () => {
+                chrome.storage.local.set({ reviewPromptDismissed: true });
+                reviewMilestoneBanner.style.display = 'none';
+                const ua = typeof navigator !== 'undefined' ? navigator.userAgent || '' : '';
+                let reviewUrl = 'https://chromewebstore.google.com/detail/bkdfhdgmglfancgpkcbdceinfdlccmpc/reviews';
+                if (/Firefox\//i.test(ua)) {
+                  reviewUrl = 'https://addons.mozilla.org/en-US/firefox/addon/sweepr-deepblock/reviews/';
+                } else if (/Edg\//i.test(ua)) {
+                  reviewUrl = 'https://microsoftedge.microsoft.com/addons/detail/pbidlabhfmaoghmofkaegcgjgmaajhop';
+                } else if (/OPR\/|Opera\//i.test(ua)) {
+                  reviewUrl = 'https://addons.opera.com/en/extensions/details/sweepr-deepblock/';
+                }
+                chrome.tabs.create({ url: reviewUrl });
+              };
+            }
+            if (reviewDismissBtn) {
+              reviewDismissBtn.onclick = () => {
+                chrome.storage.local.set({ reviewPromptDismissed: true });
+                reviewMilestoneBanner.style.display = 'none';
+              };
+            }
+            reviewMilestoneBanner.style.display = 'flex';
+            return;
           }
-          if (a5CrossSellDismissBtn) {
-            a5CrossSellDismissBtn.onclick = () => {
-              chrome.storage.local.set({ a5DismissedAt: Date.now() });
-              ecosystemCrossSellCard.style.display = 'none';
-            };
+
+          // 5. A5: Sweepr Complete Security Suite cross-sell.
+          const tabsHib = Number(stats.tabsHibernated) || 0;
+          const totalProtected = ads + cookies;
+          const triggerCleaner = promoState.plan !== 'suite_annual' && tabsHib >= 20;
+          const triggerVpn = promoState.plan !== 'suite_annual' && isPro && totalProtected >= 150;
+          if (ecosystemCrossSellCard && !hasPaymentIssue && !dismissedWithin(ps.a5DismissedAt, 14) && (triggerCleaner || triggerVpn)) {
+            const targetUrl = triggerCleaner
+              ? 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=ram_trigger'
+              : 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=dns_trigger';
+            if (ecosystemCrossSellText) {
+              ecosystemCrossSellText.textContent = triggerCleaner
+                ? `Sweepr DeepBlock put ${tabsHib.toLocaleString()} idle tabs to sleep. Pro + Sweepr VPN + Sweepr Cleaner come in one yearly plan.`
+                : 'Pro + Sweepr VPN + Sweepr Cleaner come in one yearly plan.';
+            }
+            if (a5CrossSellCtaBtn) {
+              a5CrossSellCtaBtn.textContent = 'See the Suite';
+              a5CrossSellCtaBtn.onclick = () => {
+                chrome.tabs.create({ url: targetUrl });
+              };
+            }
+            if (a5CrossSellDismissBtn) {
+              a5CrossSellDismissBtn.onclick = () => {
+                chrome.storage.local.set({ a5DismissedAt: Date.now() });
+                ecosystemCrossSellCard.style.display = 'none';
+              };
+            }
+            ecosystemCrossSellCard.style.display = 'flex';
           }
-        } else {
-          ecosystemCrossSellCard.style.display = 'none';
         }
-      });
+      );
     }
 
     const upd = state.extensionUpdateStatus;
@@ -892,53 +864,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 1-Click "Keep Site Awake" Whitelist Toggle for Tab & RAM Tamer
-  if (keepSiteAwakeBtn) {
-    keepSiteAwakeBtn.addEventListener('click', () => {
-      if (!isUiProActive()) {
-        if (currentState.proActive) {
-          currentState.proActive = false;
-          renderState(currentState);
-        }
-        openProRequiredPrompt();
-        return;
-      }
-      if (!currentHostname) return;
-      chrome.runtime.sendMessage({ type: 'TOGGLE_NEVER_SNOOZE_SITE', hostname: currentHostname }, (res) => {
-        if (res && res.requiresPro) {
-          currentState.proActive = false;
-          renderState(currentState);
-          openProRequiredPrompt(res.error);
-          return;
-        }
-        if (res && res.ok) {
-          currentState.neverSnoozeSites = res.neverSnoozeSites;
-          updateSiteBarState();
-        }
-      });
-    });
-  }
-
-  // 1-Click Auto-Pilot Background RAM Tamer Toggle
-  if (autoRamToggleBtn) {
-    autoRamToggleBtn.addEventListener('click', () => {
-      if (!isUiProActive()) {
-        if (currentState.proActive) {
-          currentState.proActive = false;
-          renderState(currentState);
-        }
-        openProRequiredPrompt('🔒 Tab & RAM Tamer Auto-Pilot requires an active Pro subscription.');
-        return;
-      }
-      chrome.runtime.sendMessage({ type: 'TOGGLE_SETTING', settingKey: 'autoRamTamer' }, (res) => {
-        if (res && res.ok && res.settings) {
-          currentState.settings = res.settings;
-          renderState(currentState);
-        }
-      });
-    });
-  }
-
   if (upgradeCtaBtn) {
     upgradeCtaBtn.addEventListener('click', () => {
       chrome.tabs.create({ url: 'https://sweeprdeepblock.com/order?utm_source=extension&utm_medium=popup' });
@@ -976,7 +901,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (tabsTotal > 0) {
           ramHeadlineEl.textContent = `${tabsTotal} tabs`;
         }
-        ramBarFillEl.style.transform = 'scaleX(0.18)';
         if (ramHeadlineEl.animate) {
           ramHeadlineEl.animate(
             [
@@ -991,14 +915,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           currentState.settings = { ...(currentState.settings || {}), autoRamTamer: true };
         }
-        if (autoRamToggleBtn) {
-          autoRamToggleBtn.textContent = '● Auto-Pilot ON';
-          autoRamToggleBtn.className = 'store-pill';
-        }
-        if (res.sessions && savedTabsCountEl) {
-          currentState.cloudTabSessions = res.sessions;
-          savedTabsCountEl.textContent = String(res.sessions.length);
-        }
+        if (res.sessions) currentState.cloudTabSessions = res.sessions;
       }
     });
   });
@@ -1083,7 +1000,7 @@ document.addEventListener('DOMContentLoaded', () => {
               cookieAutoClose: true,
               trackerProtection: true,
               adBlocking: true,
-              silentMode: true,
+              silentMode: false,
               autoRamTamer: true,
               cloudTabSyncEnabled: Boolean(currentState && currentState.settings && currentState.settings.cloudTabSyncEnabled)
             };
@@ -1160,8 +1077,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     popupActivationInFlight = true;
-    activateKeyBtn.textContent = '...';
-    activateKeyBtn.disabled = true;
     licenseFeedbackEl.style.display = 'block';
     licenseFeedbackEl.style.color = '#9ca3af';
     licenseFeedbackEl.textContent = 'Verifying subscription...';
@@ -1170,8 +1085,6 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const finalRes =
           res && typeof res === 'object' ? res : await directVerifyFromPopup(key);
-        activateKeyBtn.textContent = 'Unlock';
-        activateKeyBtn.disabled = false;
         if (finalRes && finalRes.ok && finalRes.valid) {
           await chrome.storage.local.set({ draftLicenseKey: '', licenseDrawerOpen: false });
           currentState.proActive = true;
@@ -1181,7 +1094,7 @@ document.addEventListener('DOMContentLoaded', () => {
               cookieAutoClose: true,
               trackerProtection: true,
               adBlocking: true,
-              silentMode: true,
+              silentMode: false,
               autoRamTamer: true,
               cloudTabSyncEnabled: Boolean(currentState && currentState.settings && currentState.settings.cloudTabSyncEnabled)
             };
@@ -1208,20 +1121,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  activateKeyBtn.addEventListener('click', handlePopupActivate);
   if (popupChromeAutoVerifyBtn && hasChromeIdentity) {
     popupChromeAutoVerifyBtn.addEventListener('click', () => {
       if (popupActivationInFlight) return;
       popupActivationInFlight = true;
       popupChromeAutoVerifyBtn.disabled = true;
       popupChromeAutoVerifyBtn.textContent = 'Checking Chrome account...';
+      // The note has done its job once the button is pressed; hide it so the feedback line has room.
+      if (popupChromeAutoVerifyNote) popupChromeAutoVerifyNote.style.display = 'none';
       licenseFeedbackEl.style.display = 'block';
       licenseFeedbackEl.style.color = '#9ca3af';
       licenseFeedbackEl.textContent = 'Verifying paid subscription via Google account...';
       chrome.runtime.sendMessage({ type: 'CHROME_GOOGLE_AUTO_ACTIVATE', interactive: true }, (res) => {
         popupActivationInFlight = false;
         popupChromeAutoVerifyBtn.disabled = false;
-        popupChromeAutoVerifyBtn.textContent = 'Verify with Chrome Google account';
+        popupChromeAutoVerifyBtn.textContent = 'Find my paid plan with my Google email';
         if (res && res.ok && res.valid) {
           licenseFeedbackEl.style.display = 'block';
           licenseFeedbackEl.style.color = '#10b981';
@@ -1269,7 +1183,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!popupQrSvg) return;
     popupQrSvg.textContent = '';
     const span = document.createElement('span');
-    span.style.fontSize = '10px';
+    span.style.fontSize = '12px';
     span.style.color = color;
     span.textContent = text;
     popupQrSvg.appendChild(span);
@@ -1362,7 +1276,7 @@ document.addEventListener('DOMContentLoaded', () => {
             cookieAutoClose: true,
             trackerProtection: true,
             adBlocking: true,
-            silentMode: true,
+            silentMode: false,
             autoRamTamer: true,
             cloudTabSyncEnabled: Boolean(currentState && currentState.settings && currentState.settings.cloudTabSyncEnabled)
           };
@@ -1687,14 +1601,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (openDashboardBtn) openDashboardBtn.addEventListener('click', () => setPopupMenuVisible(true));
-  if (openFullSessionsBtn) {
-    openFullSessionsBtn.addEventListener('click', () => {
-      setPopupMenuTab('lists');
-      setPopupListSubTab('sessions');
-      setPopupMenuVisible(true);
-    });
-  }
   if (openCustomModulesBtn) openCustomModulesBtn.addEventListener('click', () => setPopupMenuVisible(true));
 
   if (openTestLabBtn) {

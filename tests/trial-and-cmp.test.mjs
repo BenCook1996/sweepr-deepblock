@@ -409,7 +409,11 @@ function runUiHarness(fileRel, { dashboardState = {}, storageState = {}, nowMs =
     'welcomeTrialBannerTitle', 'welcomeTrialBannerDesc', 'welcomeBuyTitle',
     'welcomeBuyDesc', 'welcomeBuyCtaText', 'welcomeHostPermBanner',
     'welcomeGrantPermBtn', 'welcomeShortcutsFooter', 'welcomeChromeAutoBanner',
-    'welcomeChromeAutoBannerText', 'welcomeChromeAutoPortalLink', 'welcomeChromeAutoVerifyBtn'
+    'welcomeChromeAutoBannerText', 'welcomeChromeAutoPortalLink', 'welcomeChromeAutoVerifyBtn',
+    // P0-20 setup checklist IDs
+    'welcomeTabSetup', 'welcomePanelSetup', 'welcomeSetupCount', 'welcomeStepPin', 'welcomeStepPinStatus',
+    'welcomeStepPinManualBtn', 'welcomeStepAccess', 'welcomeStepAccessStatus', 'welcomeStepAccessBtn',
+    'welcomeStepSee', 'welcomeStepSeeStatus'
   ];
 
   const byId = new Map();
@@ -564,6 +568,18 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     }
 
     assert.equal(trialStartCalls, 1);
+    const welcomeTabs = online.tabsCreated.filter((t) => String(t.url || '').endsWith('/welcome.html'));
+    assert.equal(welcomeTabs.length, 1, 'install opens exactly one welcome tab');
+    assert.equal(welcomeTabs[0].active, true, 'welcome tab opens in the foreground on install (P0-20 / TR-17)');
+    for (const fn of online.listeners.onInstalled) {
+      await fn({ reason: 'update', previousVersion: '1.4.0' });
+    }
+    assert.equal(trialStartCalls, 1, 'update must not start another trial');
+    assert.equal(
+      online.tabsCreated.filter((t) => String(t.url || '').endsWith('/welcome.html')).length,
+      1,
+      'update must not open a second welcome tab'
+    );
     assert.equal(online.localStore.proActive, true);
     assert.equal(online.localStore.subscriptionStatus, 'trialing');
     assert.equal(online.localStore.plan, 'trial_7d');
@@ -574,7 +590,7 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.equal(online.localStore.settings.adBlocking, true);
     assert.equal(online.localStore.settings.cookieAutoClose, true);
     assert.equal(online.localStore.settings.trackerProtection, true);
-    assert.equal(online.localStore.settings.silentMode, true);
+    assert.equal(online.localStore.settings.silentMode, false, 'trial shows the block count by default (P1-2)');
     assert.equal(online.localStore.settings.autoRamTamer, true);
     assert.equal(online.localStore.settings.cloudTabSyncEnabled, false);
     for (const id of ALL_5_RULESETS) {
@@ -582,6 +598,12 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     }
     assert.ok(online.registeredScripts.has('deepstealth-main'), 'deepstealth-main must be registered during active trial');
     assert.ok(online.alarmsCreated.has('trialExpiryCheck'), 'trialExpiryCheck alarm must be scheduled');
+    assert.ok(online.alarmsCreated.has('trialEndingSoon'), 'trialEndingSoon warning alarm must be scheduled (P1-2)');
+    assert.equal(
+      online.alarmsCreated.get('trialEndingSoon').when,
+      online.localStore.trialExpiresAt - 24 * 60 * 60 * 1000,
+      'warning fires 24 hours before the trial ends'
+    );
 
     // 1b. Offline fresh install -> local fallback trial still activates immediately
     const offline = createBackgroundHarness({
@@ -602,6 +624,151 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
       assert.ok(offline.enabledRulesets.has(id), `Offline install must enable ${id}`);
     }
     assert.ok(offline.registeredScripts.has('deepstealth-main'));
+  });
+
+  test('P1-37: install and browser start never call Google identity; the button does', async () => {
+    let trialStartCalls = 0;
+    const trialFetch = async (url, init, nowMs) => {
+      if (url.endsWith('/api/trial/start')) {
+        trialStartCalls += 1;
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ok: true,
+            requiresCard: false,
+            trialKey: 'SWEEPR-DB-7D01-AAAA-BBBB',
+            status: 'trialing',
+            plan: 'trial_7d',
+            trialStartedAt: nowMs,
+            trialExpiresAt: nowMs + 7 * DAY_MS,
+            maxDevices: 5
+          })
+        };
+      }
+      if (url.includes('license-verify') || url.includes('verify-key')) {
+        // Model the real verify endpoint: the server trial key is valid and trialing.
+        const key = new URL(url).searchParams.get('key');
+        if (key === 'SWEEPR-DB-7D01-AAAA-BBBB') {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              valid: true,
+              status: 'trialing',
+              plan: 'trial_7d',
+              licenseKey: key,
+              expiresAt: new Date(nowMs + 7 * DAY_MS).toISOString(),
+              devices_used: 1,
+              devices_max: 5
+            })
+          };
+        }
+        if (key === 'SWEEPR-DB-PAID-CCCC-DDDD') {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              valid: true,
+              status: 'active',
+              plan: 'annual',
+              licenseKey: key,
+              expiresAt: '2027-12-01T00:00:00.000Z',
+              devices_used: 1,
+              devices_max: 5
+            })
+          };
+        }
+        return { ok: false, status: 404, json: async () => ({ valid: false }) };
+      }
+      if (url.includes('chrome-auto-activate')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            valid: true,
+            licenseKey: 'SWEEPR-DB-PAID-CCCC-DDDD',
+            status: 'active',
+            plan: 'annual',
+            expiresAt: '2027-12-01T00:00:00.000Z',
+            email_masked: 'p***@example.com',
+            devices_used: 1,
+            devices_max: 5
+          })
+        };
+      }
+      return { ok: false, status: 404, json: async () => ({ ok: false }) };
+    };
+    const countIdentity = (h, grantToken = '') => {
+      const counts = { profile: 0, token: 0 };
+      const identity = h.ctx.chrome.identity;
+      const origProfile = identity.getProfileUserInfo;
+      const origToken = identity.getAuthToken;
+      identity.getProfileUserInfo = (...args) => {
+        counts.profile += 1;
+        return origProfile(...args);
+      };
+      identity.getAuthToken = (...args) => {
+        counts.token += 1;
+        if (grantToken) return args[1](grantToken);
+        return origToken(...args);
+      };
+      return counts;
+    };
+
+    const h = createBackgroundHarness({ fetchHandler: trialFetch });
+    const counts = countIdentity(h, 'fake-google-token');
+    await h.ctx.enforceStoredSubscriptionIntegrity();
+    for (const fn of h.listeners.onInstalled) {
+      await fn({ reason: 'install' });
+    }
+    for (const fn of h.listeners.onStartup) {
+      await fn();
+    }
+    assert.equal(counts.profile, 0, 'install and startup must not read the Chrome profile email');
+    assert.equal(counts.token, 0, 'install and startup must not request a Google token');
+    assert.equal(
+      h.fetchCalls.filter((c) => c.url.includes('chrome-auto-activate')).length,
+      0,
+      'install and startup must not call the Google auto-activate endpoint'
+    );
+    assert.equal(trialStartCalls, 1, 'install still starts the 7-day trial');
+    assert.equal(h.localStore.subscriptionStatus, 'trialing');
+
+    // A paid user who reinstalled is now on the install trial. Pressing the button must still ask Google
+    // and let the paid licence replace the trial (no "alreadyActive" short-circuit for trial keys).
+    const trialKeyBefore = h.localStore.licenseKey;
+    assert.equal(trialKeyBefore, 'SWEEPR-DB-7D01-AAAA-BBBB', 'install stored the server trial key');
+    assert.equal(
+      h.syncStore.sweeprLicenseBackup && h.syncStore.sweeprLicenseBackup.licenseKey,
+      'SWEEPR-DB-7D01-AAAA-BBBB',
+      'trial-start sync backed up the server trial key (the realistic state before a press)'
+    );
+    const pressed = await h.sendPopupMessage({ type: 'CHROME_GOOGLE_AUTO_ACTIVATE', interactive: true });
+    assert.equal(counts.token, 1, 'pressing the button during the trial requests a Google token once');
+    assert.equal(
+      h.fetchCalls.filter((c) => c.url.includes('chrome-auto-activate')).length,
+      1,
+      'pressing the button during the trial calls the auto-activate endpoint once'
+    );
+    assert.ok(pressed && pressed.ok && pressed.valid, 'button press succeeds');
+    assert.notEqual(pressed.alreadyActive, true, 'trial must not be reported as already active');
+    assert.notEqual(h.localStore.licenseKey, trialKeyBefore);
+    assert.equal(h.localStore.licenseKey, 'SWEEPR-DB-PAID-CCCC-DDDD', 'paid licence replaces the trial key');
+    assert.equal(h.localStore.subscriptionStatus, 'active');
+    assert.equal(h.localStore.plan, 'annual');
+    assert.equal(h.localStore.proActive, true);
+
+    // Once on the paid plan, a second press is a no-op and does not ask Google again.
+    const again = await h.sendPopupMessage({ type: 'CHROME_GOOGLE_AUTO_ACTIVATE', interactive: true });
+    assert.equal(again && again.alreadyActive, true);
+    assert.equal(counts.token, 1, 'a paid user is not sent to Google again');
+
+    // The user-initiated button path still asks Chrome for a Google token (fresh, non-Pro install).
+    const h2 = createBackgroundHarness();
+    const counts2 = countIdentity(h2);
+    await h2.sendPopupMessage({ type: 'CHROME_GOOGLE_AUTO_ACTIVATE', interactive: true });
+    assert.equal(counts2.token, 1, 'pressing the button requests a Google token once');
   });
 
   test('2. Active trial allows RAM Tamer, 5-device sync, OTA delta, and gates all 5 Pro features on simulated 7-day expiry (immediate, alarm, and cold restart)', async () => {
@@ -858,7 +1025,7 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.equal(popExpired.bodyEl.classList.contains('unactivated-mode'), true);
     assert.equal(popExpired.byId.get('tierBadge').textContent, 'Trial Expired');
     assert.equal(popExpired.byId.get('storeSafetyPill').textContent, 'Trial Expired');
-    assert.match(popExpired.byId.get('upgradeCtaText').textContent, /Trial Expired/);
+    assert.match(popExpired.byId.get('upgradeCtaText').textContent, /^Trial ended\. Get Pro to switch blocking back on$/);
     assert.equal(popExpired.settingSwitches.every((sw) => sw.classList.contains('pro-lock') && sw.textContent === 'PRO'), true);
 
     // 4c. Active trial in welcome.js (must NOT display "Paid Pro Subscription Verified!")
@@ -869,13 +1036,44 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
         licenseKey: 'SWEEPR-DB-7D01-AAAA-BBBB',
         subscriptionStatus: 'trialing',
         plan: 'trial_7d',
-        trialStartedAt: nowMs - 3 * DAY_MS,
+        trialStartedAt: expFuture - 7 * DAY_MS,
         trialExpiresAt: expFuture
       }
     });
-    assert.match(welActive.byId.get('welcomeStatusBadge').textContent, /7-Day Pro Trial/);
-    assert.match(welActive.byId.get('welcomeTrialBannerTitle').textContent, /4 days, 5 hours remaining/);
+    assert.match(
+      welActive.byId.get('welcomeStatusBadge').textContent,
+      /^Your 7-day trial is on\. Day 8: blocking pauses unless you subscribe\.$/
+    );
+    assert.match(welActive.byId.get('welcomeTrialBannerTitle').textContent, /^Pro trial: 4 days 5 hours left$/);
     assert.equal(welActive.byId.get('welcomeKeyFeedback').textContent.includes('Paid Pro Subscription Verified'), false);
+    assert.equal(welActive.byId.get('welcomeTabSetup').classList.contains('active'), true, 'day 3 of trial defaults to Set up');
+    assert.equal(welActive.byId.get('welcomePanelBuy').classList.contains('hidden'), true);
+    assert.equal(
+      welActive.sentMessages.some((m) => /trial/i.test(String(m && m.type))),
+      false,
+      'welcome page sends no trial message'
+    );
+
+    // 4c2. Bonus-day trial (9 days): badge gives the real end date, never "Day 8"
+    const welBonus = runUiHarness('extension/welcome.js', {
+      nowMs,
+      storageState: {
+        proActive: true,
+        licenseKey: 'SWEEPR-DB-7D01-AAAA-BBBB',
+        subscriptionStatus: 'trialing',
+        plan: 'trial_7d',
+        bonusProDaysEarned: 2,
+        trialStartedAt: nowMs - 2 * DAY_MS,
+        trialExpiresAt: nowMs + 7 * DAY_MS
+      }
+    });
+    const bonusBadge = welBonus.byId.get('welcomeStatusBadge').textContent;
+    assert.match(
+      bonusBadge,
+      /^Your Pro trial is on\. Blocking pauses on \d{1,2} [A-Z][a-z]+ unless you subscribe\.$/
+    );
+    assert.equal(bonusBadge.includes('Day 8'), false, 'bonus-day trial badge must not say Day 8');
+    assert.equal(welBonus.byId.get('welcomeTabSetup').classList.contains('active'), true, 'bonus trial with 7 days left defaults to Set up');
 
     // 4d. Expired trial in welcome.js (must NOT prefill expired trial key)
     const welExpired = runUiHarness('extension/welcome.js', {
@@ -892,6 +1090,32 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.match(welExpired.byId.get('welcomeStatusBadge').textContent, /Trial Expired/);
     assert.match(welExpired.byId.get('welcomeTrialBannerTitle').textContent, /Expired/);
     assert.equal(welExpired.byId.get('welcomeLicenseInput').value || '', '');
+
+    // 4e. Trial day 5 (last 3 days): Buy becomes the default tab
+    const welDay5 = runUiHarness('extension/welcome.js', {
+      nowMs,
+      storageState: {
+        proActive: true,
+        licenseKey: 'SWEEPR-DB-7D01-AAAA-BBBB',
+        subscriptionStatus: 'trialing',
+        plan: 'trial_7d',
+        trialStartedAt: nowMs - 4 * DAY_MS - 3600000,
+        trialExpiresAt: nowMs + 3 * DAY_MS - 3600000
+      }
+    });
+    assert.equal(welDay5.byId.get('welcomeTabBuy').classList.contains('active'), true, 'trial day 5 defaults to Get Pro');
+    assert.equal(welDay5.byId.get('welcomePanelSetup').classList.contains('hidden'), true);
+
+    // 4f. Expired trial defaults to Get Pro
+    assert.equal(welExpired.byId.get('welcomeTabBuy').classList.contains('active'), true, 'expired trial defaults to Get Pro');
+    assert.equal(welExpired.byId.get('welcomePanelSetup').classList.contains('hidden'), true);
+
+    // 4g. Source guards (TR-17, TR-161)
+    const welSrc = fs.readFileSync(path.join(ROOT, 'extension/welcome.js'), 'utf8');
+    assert.doesNotMatch(welSrc, /trial\/start/, 'welcome.js must never call /api/trial/start');
+    assert.match(welSrc, /'welcome_tab_choice'/);
+    const welHtml = fs.readFileSync(path.join(ROOT, 'extension/welcome.html'), 'utf8');
+    assert.match(welHtml, /href="https:\/\/sweeprdeepblock\.com\/welcome[?#"]/, 'extension welcome links to /welcome (TR-161)');
   });
 
   describe('5. Server /api/trial/start, 5-device cap, /api/license/verify expiry, and v1.4.1 default', () => {
