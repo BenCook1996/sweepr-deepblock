@@ -9,6 +9,7 @@
 - **Engine:** `v1.4.1` | `36,019` static DNR rules (`5` rulesets) | `100` OTA rules | `160` CMPs | `229` stripped query params
 - **Pricing (GBP):** 7-day no-card Pro trial -> Day 8 gates; £1.99 1st mo -> £4.99/mo | £19.99/6mo | £29.99/yr flat | £89.99/yr Complete Suite | 5 devices | 14-day refund | 1-click `/login` cancel
 - **Platforms:** Live on Chrome, Edge, Brave, Opera, Firefox (Desktop & Android). Safari (macOS & iOS) = App Store review.
+- **Not in `v1.4.1`:** AI-slop/scam search-result filtering and fake-shop warnings. `extension/background.js:290-300` only stores a remote `extraSlopDomains` list; no content script uses it. Never claim these features (correction 4 Dec 2026; site claims removed in `P0-7`).
 
 ## 2. Prune-Before-Launch Gate Status
 - [x] `P0-1` (Live Verified `6bf5064f` / `18999fe5`): Ad pixels (`fbq`, `rdt`, `uetq`, `oaiq`), cross-site UTMs & `sweepr-vpn-*` removed (`56b0b38e`) and verified `0` hits on live `/pricing` & `/`.

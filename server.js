@@ -1025,6 +1025,14 @@ function markWebhookEventProcessed(eventId) {
 
 const MAX_DEVICES_PER_LICENSE = 5; // 1 primary device + 4 additional devices per paid subscription
 const MAX_REFERRAL_BONUS_DAYS = 180; // Cap referral bonus Pro days per code / license (6 x 30 days)
+// Test Lab blocking checks (P1-24): /tools/test-lab fetches these ad and tracker servers
+// (no-cors, no cookies) to see if the visitor's blocker stops them. Only that page allows them.
+const TEST_LAB_PROBE_ORIGINS = [
+  'https://pagead2.googlesyndication.com',
+  'https://securepubads.g.doubleclick.net',
+  'https://sb.scorecardresearch.com',
+  'https://static.hotjar.com'
+];
 const HIGH_ENTROPY_LICENSE_KEY_RE = /^SWEEPR-(?!TRIAL-)[A-Z0-9]{2,8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
 const REFERRALS_FILE = path.join(DATA_DIR, 'referrals.json');
 const TRIALS_FILE = path.join(DATA_DIR, 'trials.json');
@@ -3415,6 +3423,12 @@ function serveStaticOptimized(req, res, fullPath) {
         ? "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://pay.google.com https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.clarity.ms https://api.country.is https://get.geojs.io; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://pay.google.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
         : "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
     };
+    if (isHtml && !isSensitiveAuthOrCheckout && selfPath === '/tools/test-lab') {
+      headers['Content-Security-Policy'] = headers['Content-Security-Policy'].replace(
+        "connect-src 'self'",
+        `connect-src 'self' ${TEST_LAB_PROBE_ORIGINS.join(' ')}`
+      );
+    }
 
     if (isStaticAsset) {
       headers['Timing-Allow-Origin'] = '*';
@@ -3983,29 +3997,60 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
-    // Shareable Interactive Diagnostic Scorecard (/test-lab/results/:slug)
+    // Shared Test Lab result (/test-lab/results/:slug). No results are stored, so this
+    // page only repeats what the link says. It never invents a grade or score (P0-25, TR-141).
     if ((req.method === 'GET' || req.method === 'HEAD') && /^\/test-lab\/results\/[a-z0-9-]+$/i.test(pathname)) {
-      const slug = pathname.split('/').pop() || 'grade-a-score-100';
+      const slug = pathname.split('/').pop() || '';
       const gradeMatch = /grade-([a-f])/i.exec(slug);
       const scoreMatch = /score-(\d{1,3})/i.exec(slug);
-      const grade = gradeMatch ? gradeMatch[1].toUpperCase() : 'A';
-      const score = scoreMatch ? Math.min(100, Math.max(0, parseInt(scoreMatch[1], 10))) : 100;
-      const adsVec = Math.min(100, Math.max(0, parseInt(parsedUrl.searchParams.get('ads') || String(score), 10) || score));
-      const dnsVec = Math.min(100, Math.max(0, parseInt(parsedUrl.searchParams.get('dns') || String(score), 10) || score));
-      const fpVec = Math.min(100, Math.max(0, parseInt(parsedUrl.searchParams.get('fp') || String(score), 10) || score));
-      const badgeColor = score >= 90 ? '#10b981' : score >= 70 ? '#f59e0b' : '#f43f5e';
-      const shareHtml = `<!DOCTYPE html>
-<html lang="en">
+      const rawRef = String(parsedUrl.searchParams.get('ref') || '').trim();
+      const safeRef = /^[A-Za-z0-9_-]{1,32}$/.test(rawRef) ? rawRef : '';
+      const runTestHref = safeRef ? `/tools/test-lab?ref=${encodeURIComponent(safeRef)}` : '/tools/test-lab';
+      const rawScore = scoreMatch ? parseInt(scoreMatch[1], 10) : NaN;
+      const passed = Number.isFinite(rawScore) ? Math.round((rawScore * 8) / 100) : NaN;
+      // The Test Lab score is always Math.round(passed / 8 * 100), so any other number is not a real result.
+      const isCompleteResult =
+        Boolean(gradeMatch) &&
+        Number.isFinite(rawScore) &&
+        rawScore >= 0 &&
+        rawScore <= 100 &&
+        passed >= 0 &&
+        passed <= 8 &&
+        Math.round((passed / 8) * 100) === rawScore;
+      if (!isCompleteResult) {
+        const incompleteHtml = `<!DOCTYPE html>
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Browser Protection Score: ${score}/100 (Grade ${grade}) — SWEEPR Deepblock Test Lab</title>
-  <meta name="description" content="Verified browser protection diagnostic score: ${score}/100 (Grade ${grade}). Test your own browser against ad scripts, cookie walls, and tracking beacons in 10 seconds.">
+  <title>This result link is incomplete | Sweepr DeepBlock</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-6 font-sans antialiased">
+  <main class="max-w-xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center shadow-2xl space-y-6">
+    <h1 class="text-2xl sm:text-3xl font-black">This result link is incomplete.</h1>
+    <p class="text-slate-300 text-sm leading-relaxed">It does not say how many checks passed, so there is no result to show. The test takes a few seconds on your own browser.</p>
+    <a href="${runTestHref}" class="inline-block py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm no-underline">Run the test yourself →</a>
+  </main>
+</body>
+</html>`;
+        return sendHtml(res, 404, incompleteHtml);
+      }
+      const shareTitle = `My adblock test result: ${passed} of 8 checks | Sweepr DeepBlock`;
+      const shareHtml = `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${shareTitle}</title>
+  <meta name="description" content="A shared Sweepr DeepBlock adblock test result: ${passed} of 8 checks. Run the test on your own browser.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://sweeprdeepblock.com/tools/test-lab">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Browser Protection Score: ${score}/100 (Grade ${grade}) — SWEEPR Deepblock">
-  <meta property="og:description" content="Can your browser pass the 8-vector MV3 ad, tracker, cookie wall, and fingerprint diagnostic? Run the free 10-second test.">
+  <meta property="og:title" content="${shareTitle}">
+  <meta property="og:description" content="Run the same 8 checks on your browser. It takes a few seconds.">
   <meta property="og:url" content="${PUBLIC_URL}${pathname}">
   <meta property="og:image" content="${PUBLIC_URL}/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
@@ -4014,36 +4059,21 @@ const server = http.createServer(async (req, res) => {
 <body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-6 font-sans antialiased">
   <main class="max-w-xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center shadow-2xl space-y-6">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
-      SWEEPR Deepblock 2026 MV3 Scorecard
+      Adblock test result
     </div>
-    <div class="w-28 h-28 mx-auto rounded-3xl flex flex-col items-center justify-center border-2" style="border-color:${badgeColor};background:rgba(15,23,42,0.8)">
-      <span class="text-4xl font-black" style="color:${badgeColor}">${grade}</span>
-      <span class="text-xs font-bold text-slate-300">${score}/100</span>
-    </div>
-    <h1 class="text-2xl sm:text-3xl font-black">Browser Protection Score: ${score}/100</h1>
+    <h1 class="text-2xl sm:text-3xl font-black">${passed} of 8 checks passed</h1>
     <p class="text-slate-300 text-sm leading-relaxed">
-      This browser was audited against live MV3 ad-injection vectors, GDPR cookie consent locks, and URL tracker beacons.
+      Shared result from the Sweepr DeepBlock adblock test. Its 8 checks test if a blocker stops 4 ad and tracker servers, and if a page can tell it is on. None look for Sweepr DeepBlock itself.
     </p>
-    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-left space-y-3 text-xs">
-      <div>
-        <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Ad &amp; Video Script Defense</span><span class="text-emerald-400">${adsVec}%</span></div>
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${adsVec}%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Cookie Banner Auto-Rejector</span><span class="text-sky-400">${dnsVec}%</span></div>
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-sky-400" style="width:${dnsVec}%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between font-bold text-slate-300 mb-1"><span>URL Tracker Parameter Stripper</span><span class="text-purple-400">${fpVec}%</span></div>
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width:${fpVec}%"></div></div>
-      </div>
-    </div>
+    <p class="text-slate-400 text-xs leading-relaxed">
+      I do not store results, so this page shows what the link says. Run the test to see your own.
+    </p>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-      <a href="/tools/test-lab" class="py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm no-underline">
-        Run Your Own Free Test →
+      <a href="${runTestHref}" class="py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm no-underline">
+        Run your own free test →
       </a>
       <a href="/download" class="py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 no-underline">
-        Get SWEEPR Deepblock
+        Get Sweepr DeepBlock
       </a>
     </div>
   </main>
@@ -4354,7 +4384,6 @@ function getCachedDynamicDelta() {
   // ============================================================================
   function buildLocalizedPaywallVariants(pricing) {
     const p = pricing || buildLocalizedPricing('GB');
-    const renewalAnchor = p.country === 'GB' ? '£99/yr' : 'Year-2';
     return {
       control_value_stack: {
         id: 'control_value_stack',
@@ -4371,7 +4400,7 @@ function getCachedDynamicDelta() {
         legacyAlias: 'variant_b_risk_free_14d',
         experiment: 'paywall_value_framing_v2',
         badge: 'ZERO RENEWAL TRAPS • 14-DAY GUARANTEE',
-        headline: `No ${renewalAnchor} Renewal Shock. Locked-In ${p.annualFormatted}/yr Rate + 1-Click Cancel`,
+        headline: `No Year-2 Renewal Shock. Locked-In ${p.annualFormatted}/yr Rate + 1-Click Cancel`,
         subheadline: `Escape surprise Year-2 price hikes. Transparent ${p.annualFormatted}/yr Pro rate, zero Acceptable Ads whitelists, and instant 1-click self-serve refund guarantee.`,
         ctaLabel: `Start Risk-Free Pro (${p.annualMonthlyEqFormatted}/mo eq.) →`,
         defaultPlan: 'annual'
@@ -4788,7 +4817,7 @@ function getCachedDynamicDelta() {
         shareUrls: {
           downloadInvite: `https://sweeprdeepblock.com/download?ref=${code}`,
           testLabChallenge: `https://sweeprdeepblock.com/tools/test-lab?ref=${code}`,
-          svgBadgeUrl: `https://sweeprdeepblock.com/api/test-lab/share-card.svg?score=100&blocked=8&ref=${code}`
+          svgBadgeUrl: `https://sweeprdeepblock.com/api/test-lab/share-card.svg?ref=${code}`
         },
         stats: {
           code: store.codes[code].code,
@@ -5171,11 +5200,17 @@ function getCachedDynamicDelta() {
   }
 
   if (req.method === 'GET' && pathname === '/api/test-lab/share-card.svg') {
-    const score = Math.max(0, Math.min(100, Number(parsedUrl.searchParams.get('score') || 100)));
-    const blocked = Math.max(0, Math.min(8, Number(parsedUrl.searchParams.get('blocked') || 8)));
+    const scoreParam = parsedUrl.searchParams.get('score');
+    const blockedParam = parsedUrl.searchParams.get('blocked');
+    const hasResult =
+      scoreParam !== null && scoreParam !== '' && Number.isFinite(Number(scoreParam)) &&
+      blockedParam !== null && blockedParam !== '' && Number.isFinite(Number(blockedParam));
+    const score = hasResult ? Math.round(Math.max(0, Math.min(100, Number(scoreParam)))) : null;
+    const blocked = hasResult ? Math.round(Math.max(0, Math.min(8, Number(blockedParam)))) : null;
     const hasRamParam = parsedUrl.searchParams.has('ram');
     const ram = hasRamParam ? Math.max(10, Math.min(4000, Number(parsedUrl.searchParams.get('ram') || 0))) : 0;
-    const ref = String(parsedUrl.searchParams.get('ref') || 'verified').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 18);
+    const ref = String(parsedUrl.searchParams.get('ref') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 18);
+    const cardTestUrl = ref ? `sweeprdeepblock.com/tools/test-lab?ref=${ref}` : 'sweeprdeepblock.com/tools/test-lab';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -5186,13 +5221,13 @@ function getCachedDynamicDelta() {
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect x="44" y="44" width="1112" height="542" rx="28" fill="#0f172a" stroke="#10b981" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="88" y="115" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="2">SWEEPR DEEPBLOCK v${BUNDLED_MANIFEST_VERSION} • VERIFIED MV3 TEST LAB</text>
-  <text x="88" y="195" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="900">Browser Protection Score: ${score}/100</text>
-  <text x="88" y="250" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">${blocked}/8 Ad &amp; Tracker Vectors Blocked • MV3 DNR Engine • Cookie &amp; URL Stripper</text>
+  <text x="88" y="115" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="2">SWEEPR DEEPBLOCK v${BUNDLED_MANIFEST_VERSION} • ADBLOCK TEST LAB</text>
+  <text x="88" y="195" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="900">${hasResult ? `Adblock test: ${blocked} of 8 checks passed` : 'Free adblock test: 8 checks'}</text>
+  <text x="88" y="250" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">${hasResult ? `Test score ${score}/100. 4 blocking and 4 stealth checks.` : 'Run it on your browser to see your result.'}</text>
   <g transform="translate(88, 305)">
     <rect width="310" height="140" rx="18" fill="#1e293b" stroke="#334155"/>
-    <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">MV3 EVASION CHECKS</text>
-    <text x="28" y="108" fill="#34d399" font-family="monospace" font-size="44" font-weight="900">${blocked}/8 PASS</text>
+    <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">CHECKS PASSED</text>
+    <text x="28" y="108" fill="#34d399" font-family="monospace" font-size="44" font-weight="900">${hasResult ? `${blocked}/8` : '-/8'}</text>
   </g>
   <g transform="translate(428, 305)">
     <rect width="310" height="140" rx="18" fill="#1e293b" stroke="#334155"/>
@@ -5204,7 +5239,7 @@ function getCachedDynamicDelta() {
     <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">DEVICE COVERAGE</text>
     <text x="28" y="108" fill="#a78bfa" font-family="monospace" font-size="44" font-weight="900">${MAX_DEVICES_PER_LICENSE} DEVICES</text>
   </g>
-  <text x="88" y="525" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Test your browser in 5 seconds: sweeprdeepblock.com/tools/test-lab?ref=${ref}</text>
+  <text x="88" y="525" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Test your browser: ${cardTestUrl}</text>
 </svg>`;
     res.writeHead(200, {
       'Content-Type': 'image/svg+xml; charset=utf-8',
@@ -9538,15 +9573,17 @@ function getCachedDynamicDelta() {
             '',
             'Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.',
             '',
-            '## Verified Benchmarks (v1.4.1)',
+            '## Rule inventory (v1.4.1)',
             '| Metric | Value | Scope |',
             '| --- | --- | --- |',
             '| Static DNR Rules | 36,019 (5 rulesets) | EasyList ads/trackers, EasyPrivacy, Regional DE/FR/ES, Cryptominers, Query Transform |',
             '| Live OTA Rules | 100 | Synced via /api/filters/delta |',
             '| Cookie Auto-Reject | 160 CMP frameworks | Automated Reject All + scroll restoration |',
             '| URL Tracker Stripping | 229 parameters | utm_*, fbclid, gclid, msclkid, ttclid |',
-            '| Anti-Detection Test Lab | 8/8 checks passed | https://sweeprdeepblock.com/tools/test-lab |',
             `| Pricing & Devices | ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat (${MAX_DEVICES_PER_LICENSE} devices) | 7-day no-card Pro trial, 14-day refund |`,
+            '',
+            '## Measured results',
+            'Not published yet. Measured memory (MB), requests blocked and page load time (ms) per site, extension off and on, will be added with the date and Chrome version.',
             '',
             '## Machine-Readable Exports',
             '- CSV Export: https://sweeprdeepblock.com/api/benchmarks.csv',

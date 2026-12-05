@@ -578,7 +578,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     }
   });
 
-  test('T1-11 (P1-3): Real-Time Glue Card, 6-step clickable demo & Next-Step 3-card grid', { skip: modeSkipReason(['http', 'cdp']) }, async () => {
+  test('T1-11 (P1-3): Real-Time Glue Card, 5-step clickable demo & Next-Step 3-card grid', { skip: modeSkipReason(['http', 'cdp']) }, async () => {
     if (shouldRunMode('http') && httpTarget) {
       for (const r of ['/', '/download', '/pricing', '/setup/google-chrome-manifest-v3', '/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026']) {
         const res = await httpRequest(httpTarget.baseUrl, r);
@@ -606,7 +606,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
 
       const stepCheck = await page.evaluate(`(async () => {
         const btns = Array.from(document.querySelectorAll('.demo-step-btn'));
-        if (btns.length !== 6) return { ok: false, count: btns.length };
+        if (btns.length !== 5) return { ok: false, count: btns.length };
         const counters = [];
         for (let i = 0; i < btns.length; i += 1) {
           btns[i].click();
@@ -622,8 +622,8 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
           imgSrc: img?.getAttribute('src') || ''
         };
       })()`);
-      assert.equal(stepCheck.ok, true, `Expected 6 demo steps, got ${stepCheck.count}`);
-      assert.deepEqual(stepCheck.counters, ['Step 1 of 6', 'Step 2 of 6', 'Step 3 of 6', 'Step 4 of 6', 'Step 5 of 6', 'Step 6 of 6']);
+      assert.equal(stepCheck.ok, true, `Expected 5 demo steps, got ${stepCheck.count}`);
+      assert.deepEqual(stepCheck.counters, ['Step 1 of 5', 'Step 2 of 5', 'Step 3 of 5', 'Step 4 of 5', 'Step 5 of 5']);
     }
   });
 
@@ -653,16 +653,25 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     }
 
     const pricingHtml = readRepoText('website/pricing.html');
-    assert.match(extractTitle(pricingHtml), /\[Just Updated\]/);
+    assert.doesNotMatch(extractTitle(pricingHtml), /\[Just Updated\]/, 'pricing <title> must not carry [Just Updated] (TR-96)');
+    assert.match(extractTitle(pricingHtml), /Sweepr DeepBlock Pricing & 7-Day Trial Plans/, 'pricing title keyword kept (TR-96)');
     assert.doesNotMatch(extractTitle(pricingHtml), /£|\$/);
     assert.doesNotMatch(pricingHtml, /<div\b[^>]*\bonclick=/i, 'pricing.html must have 0 <div onclick>');
 
     const downloadHtml = readRepoText('website/download.html');
-    assert.match(extractTitle(downloadHtml), /\[Just Updated\]/);
+    assert.doesNotMatch(extractTitle(downloadHtml), /\[Just Updated\]/, 'download <title> must not carry [Just Updated] (TR-14)');
+    assert.match(extractTitle(downloadHtml), /Download Sweepr DeepBlock Extension v1\.4\.1/, 'download title keyword kept (TR-14)');
     assert.doesNotMatch(extractMainHtml(downloadHtml) || '', /<details\b/i, 'download.html <main> must have 0 <details>');
 
     for (const vsRel of ['website/vs/total-adblock.html', 'website/vs/ublock-origin-lite.html']) {
       assert.match(extractTitle(readRepoText(vsRel)), /\[Just Updated\]/, `${vsRel} <title> must include [Just Updated]`);
+    }
+
+    // TR-70: every /vs page points at its own versioned 1200x630 table card in website/og/.
+    for (const vsSlug of ['index', 'adblock-plus', 'adguard-extension', 'brave-shields', 'ghostery-privacy-ad-blocker', 'pie-adblock', 'total-adblock', 'ublock-origin-lite', 'windscribe-robert-adblock']) {
+      const vsOg = extractOgImage(readRepoText(`website/vs/${vsSlug}.html`)) || '';
+      assert.match(vsOg, /\/og\/vs(-[a-z0-9-]+)?\.v\d+\.png$/, `website/vs/${vsSlug}.html og:image must be a versioned /og/vs card (TR-70)`);
+      assert.ok(fs.existsSync(path.join(ROOT, 'website', 'og', path.basename(vsOg))), `website/og/${path.basename(vsOg)} must exist`);
     }
 
     const orderHtml = readRepoText('website/order.html');

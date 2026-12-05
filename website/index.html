@@ -187,7 +187,7 @@
       <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
       <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Adblock Test</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
@@ -305,16 +305,15 @@
     <div class="lg:col-span-7 w-full">
       <div id="interactiveDemo" class="glass-card rounded-3xl p-4 sm:p-6 bg-white border border-gray-200 shadow-sm text-gray-900">
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <h2 class="text-lg font-extrabold text-gray-900">See Sweepr DeepBlock in 6 Steps</h2>
-          <span class="text-xs font-semibold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full" id="demoStepCounter">Step 1 of 6</span>
+          <h2 class="text-lg font-extrabold text-gray-900">See Sweepr DeepBlock in 5 Steps</h2>
+          <span class="text-xs font-semibold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full" id="demoStepCounter" aria-live="polite">Step 1 of 5</span>
         </div>
-        <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mb-3">
-          <button type="button" data-step="0" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-emerald-700 bg-emerald-700 text-white text-xs font-bold cursor-pointer">1. Install</button>
-          <button type="button" data-step="1" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">2. YouTube</button>
-          <button type="button" data-step="2" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">3. Cookies</button>
-          <button type="button" data-step="3" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">4. AI Slop</button>
-          <button type="button" data-step="4" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">5. RAM</button>
-          <button type="button" data-step="5" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">6. Links</button>
+        <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 mb-3">
+          <button type="button" data-step="0" aria-pressed="true" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-emerald-700 bg-emerald-700 text-white text-xs font-bold cursor-pointer">1. Install</button>
+          <button type="button" data-step="1" aria-pressed="false" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">2. YouTube</button>
+          <button type="button" data-step="2" aria-pressed="false" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">3. Cookies</button>
+          <button type="button" data-step="3" aria-pressed="false" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">4. RAM</button>
+          <button type="button" data-step="4" aria-pressed="false" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">5. Links</button>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
           <div class="md:col-span-7 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
@@ -371,13 +370,14 @@
   </main>
   <script>
     (function(){
+      var DEMO_VERSION = '5step-2026-12';
+      // 2026-12-05 (P1-32): step_title strings and step images changed; step_index (1,2,3,5,6) and demo_version unchanged (TR-72/TR-78). Annotate dashboards on ship day.
       var steps = [
-        { img: '/screenshots/deepblock-popup-real.png', title: '1. Pin & Start Your 7-Day Trial', desc: 'Install in Chrome or Edge. No credit card or email is required to block ads right away.' },
-        { img: '/store-assets/slide-1-hero-before-after.png', title: '2. YouTube Ads Blocked Native', desc: 'Pre-roll ads and sidebar promos are stripped before video playback begins.' },
-        { img: '/screenshots/devtools-network-blocked-real.png', title: '3. Cookie Banners Auto-Rejected', desc: 'The extension picks Reject All across 160 cookie pop-up frameworks without clicking.' },
-        { img: '/store-assets/slide-4-scam-shop-search.png', title: '4. AI Search Slop Cleansed', desc: 'Low-quality AI spam domains are filtered out of Google search results.' },
-        { img: '/screenshots/chrome-task-manager-ram-real.png', title: '5. Tab & RAM Tamer Saves Memory', desc: 'Idle background tabs sleep cleanly so your laptop stays fast and cool.' },
-        { img: '/screenshots/devtools-network-blocked-real.png', title: '6. Trackers Stripped From Links', desc: 'Over 229 UTM and fbclid tracking parameters are removed before requests leave your device.' }
+        { stepIndex: 1, img: '/screenshots/deepblock-popup-real.png', alt: 'Sweepr DeepBlock extension popup running in Chrome', title: '1. Pin & Start Your 7-Day Trial', desc: 'Install in Chrome or Edge. No credit card or email is required to block ads right away.' },
+        { stepIndex: 2, img: '/store-assets/slide-1-hero-before-after.png', alt: 'Store graphic: a YouTube video page without and with Sweepr DeepBlock', title: '2. YouTube video ads muted and skipped', desc: 'When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.' },
+        { stepIndex: 3, img: '/store-assets/slide-3-cookie-autoreject.png', alt: 'Store graphic: Sweepr DeepBlock clicking Reject All on a cookie banner, next to the extension popup', title: '3. Cookie Banners Auto-Rejected', desc: 'It finds the Reject All button on 160 named cookie banner tools and clicks it for you.' },
+        { stepIndex: 5, img: '/store-assets/slide-5-ram-tamer-privacy.png', alt: 'Store graphic: Tab and RAM Tamer putting tabs idle for 10 minutes to sleep, next to the extension popup', title: '4. Tab & RAM Tamer Saves Memory', desc: 'Leave a tab alone for 10 minutes and Sweepr DeepBlock puts it to sleep with your browser\'s own tab discard, so it stops using memory.' },
+        { stepIndex: 6, img: '/screenshots/devtools-network-blocked-real.png', alt: 'Chrome DevTools Network panel showing ad and tracker scripts blocked on a test page', title: '5. Trackers Stripped From Links', desc: '229 tracking tags such as utm_source, fbclid and gclid are cut from links before the request leaves your browser.' }
       ];
       var i = 0;
       var btns = document.querySelectorAll('.demo-step-btn');
@@ -389,11 +389,12 @@
         var desc = document.getElementById('demoStepDesc');
         var counter = document.getElementById('demoStepCounter');
         if (webpSrc) webpSrc.srcset = s.img.replace(/\.png$/i, '.webp');
-        if (img) img.src = s.img;
+        if (img) { img.src = s.img; img.alt = s.alt; }
         if (title) title.textContent = s.title;
         if (desc) desc.textContent = s.desc;
         if (counter) counter.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
         btns.forEach(function(b, idx) {
+          b.setAttribute('aria-pressed', idx === i ? 'true' : 'false');
           if (idx === i) {
             b.className = 'demo-step-btn min-h-[48px] px-2 rounded-xl border border-emerald-700 bg-emerald-700 text-white text-xs font-bold cursor-pointer';
           } else {
@@ -401,7 +402,7 @@
           }
         });
         if (typeof window.sweeprTrackEvent === 'function') {
-          window.sweeprTrackEvent('demo_step_completed', { step_index: i + 1, step_title: s.title });
+          window.sweeprTrackEvent('demo_step_completed', { step_index: s.stepIndex, step_title: s.title, demo_version: DEMO_VERSION });
         }
       }
       btns.forEach(function(b, idx) {
@@ -416,8 +417,8 @@
 
   <section id="features" class="py-12 sm:py-16 px-4 sm:px-6 bg-gray-50/70 border-y border-gray-200/70">
     <div class="max-w-6xl mx-auto text-center">
-      <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mb-3 tracking-tight">Everything You Need for a Cleaner, Safer Web</h2>
-      <p class="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto mb-8 sm:mb-12">Works quietly in the background without slowing down your computer, keeping your browsing fast and private across all your devices.</p>
+      <h2 class="text-2xl sm:text-4xl font-black text-gray-900 mb-3 tracking-tight">Your browser runs all 36,019 rules. Your pages never reach my servers.</h2>
+      <p class="text-sm sm:text-base text-gray-600 max-w-2xl mx-auto mb-8 sm:mb-12">Filtering runs inside your browser, so your pages are never sent to me. In my Chrome Task Manager test it used about 41 MB (see the capture above).</p>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
         <div class="glass-card p-6 sm:p-7 bg-white border-emerald-300/80">
@@ -425,10 +426,9 @@
             <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636"/></svg>
             </div>
-            <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Included in Pro</span>
           </div>
           <h3 class="text-lg font-extrabold mb-2 text-gray-900">Ad, Video &amp; Cookie Pop-Up Blocker</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">Stops annoying video ads and flashing banners while automatically closing cookie pop-ups for you so pages never freeze.</p>
+          <p class="text-sm text-gray-600 leading-relaxed">Blocks ad and tracker requests, including YouTube and other video ads, with 36,019 rules that your browser runs itself. Clicks Reject All on 160 cookie banner systems.</p>
         </div>
 
         <div class="glass-card p-6 sm:p-7 bg-white border-emerald-300/80">
@@ -436,7 +436,6 @@
             <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             </div>
-            <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Included in Pro</span>
           </div>
           <h3 class="text-lg font-extrabold mb-2 text-gray-900">URL Tracker &amp; Parameter Stripper</h3>
           <p class="text-sm text-gray-600 leading-relaxed">Automatically strips hidden referral, click-tracking, and telemetry parameters (<code class="font-mono text-xs bg-gray-100 px-1 rounded">utm_*</code>, <code class="font-mono text-xs bg-gray-100 px-1 rounded">fbclid</code>, <code class="font-mono text-xs bg-gray-100 px-1 rounded">gclid</code>) in the background before requests leave your browser.</p>
@@ -447,10 +446,9 @@
             <div class="w-11 h-11 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center">
               <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
             </div>
-            <span class="text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800">Included in Pro</span>
           </div>
           <h3 class="text-lg font-extrabold mb-2 text-gray-900">Anti-Adblock Stealth &amp; Total Tab &amp; RAM Tamer</h3>
-          <p class="text-sm text-gray-600 leading-relaxed">Keeps playback smooth against anti-adblock overlays, hides stubborn page distractions with 1-click Element Zapper, and automatically hibernates idle background tabs to save memory.</p>
+          <p class="text-sm text-gray-600 leading-relaxed">Stops sites spotting the blocker, so 'turn off your ad blocker' walls do not load. Right-click any box to hide it. Tabs you have not touched for 10 minutes go to sleep and free their memory.</p>
         </div>
       </div>
 
@@ -490,7 +488,7 @@
           <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
           <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
           <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
-          <a href="/tools/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
+          <a href="/tools/test-lab" class="hover:text-emerald-700">Adblock Test</a>
           <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
           <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>
           <a href="/ai-info" class="hover:text-emerald-700">Product Facts &amp; AI Info</a>

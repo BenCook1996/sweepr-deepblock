@@ -228,7 +228,7 @@ describe('Tier 3 — Cross-Feature Combinations (T3-01..T3-18)', () => {
     }
   });
 
-  test('T3-09 (P1-3 + P2-1): Homepage & /vs/total-adblock 6-step demo & Glue Card reference valid local WebP assets (200 image/webp)', { skip: modeSkipReason('http') }, async () => {
+  test('T3-09 (P1-3 + P2-1): Homepage & /vs/total-adblock 5-step demo & Glue Card reference valid local WebP assets (200 image/webp)', { skip: modeSkipReason('http') }, async () => {
     for (const route of ['/', '/vs/total-adblock']) {
       const res = await httpRequest(httpTarget.baseUrl, route);
       assert.equal(res.status, 200);

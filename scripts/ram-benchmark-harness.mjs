@@ -14,9 +14,18 @@
  * and finally writes medians plus the suggested calculator constants.
  *
  * Usage:
- *   node scripts/ram-benchmark-harness.mjs [--tabs=10] [--runs=3] [--settle=25] [--urls=file.txt]
+ *   node scripts/ram-benchmark-harness.mjs [--tabs=50] [--runs=3] [--settle=25] [--urls=file.txt]
  *                                         [--chrome="C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe"]
- *                                         [--headful] [--out=data/benchmarks]
+ *                                         [--headful] [--out=data/benchmarks] [--per-site]
+ *
+ *   --tabs     number of tabs (max 50). With more tabs than URLs, the URL list is cycled.
+ *   --per-site measure each unique URL on its own (extension off and on) and write a per-site
+ *              table: memory (MB), requests, requests blocked and page load time (ms) per site.
+ *
+ * Owner run for /benchmarks (same day, same machine, plugged in, other heavy apps closed):
+ *   node scripts/ram-benchmark-harness.mjs --tabs=50 --runs=3 --settle=40
+ *   node scripts/ram-benchmark-harness.mjs --per-site --runs=3 --settle=25
+ * Publish nothing from a per-site file that prints an "Incomplete" warning (TR-5: no blank cells).
  *
  * Notes:
  *  - Close other heavy apps first; keep the machine plugged in.
@@ -47,16 +56,17 @@ const DEFAULT_URLS = [
 ];
 
 function parseArgs(argv) {
-  const o = { tabs: 10, runs: 3, settle: 25, urls: '', chrome: '', headful: false, out: path.join(ROOT, 'data', 'benchmarks'), modes: ['baseline', 'deepblock'] };
+  const o = { tabs: 10, perSite: false, runs: 3, settle: 25, urls: '', chrome: '', headful: false, out: path.join(ROOT, 'data', 'benchmarks'), modes: ['baseline', 'deepblock'] };
   for (const a of argv) {
     const [k, ...rest] = a.replace(/^--/, '').split('=');
     const v = rest.join('=');
-    if (k === 'tabs') o.tabs = Math.max(1, Math.min(40, Number(v) || 10));
+    if (k === 'tabs') o.tabs = Math.max(1, Math.min(50, Number(v) || 10));
     else if (k === 'runs') o.runs = Math.max(1, Math.min(10, Number(v) || 3));
     else if (k === 'settle') o.settle = Math.max(5, Math.min(180, Number(v) || 25));
     else if (k === 'urls') o.urls = v;
     else if (k === 'chrome') o.chrome = v;
     else if (k === 'headful') o.headful = true;
+    else if (k === 'per-site') o.perSite = true;
     else if (k === 'out') o.out = path.resolve(v);
     else if (k === 'modes') o.modes = v.split(',').filter((m) => m === 'baseline' || m === 'deepblock');
   }
@@ -243,13 +253,25 @@ async function measureRun(bin, mode, urls, opts) {
     for (const url of urls) {
       const { targetId } = await cdp.send('Target.createTarget', { url: 'about:blank' });
       const { sessionId } = await cdp.send('Target.attachToTarget', { targetId, flatten: true });
-      perTab.set(sessionId, { url, requests: 0, blocked: 0 });
+      perTab.set(sessionId, { url, requests: 0, blocked: 0, loadMs: null });
       await cdp.send('Network.enable', {}, sessionId);
       await cdp.send('Page.enable', {}, sessionId);
       cdp.send('Page.navigate', { url }, sessionId).catch(() => {});
       await sleep(800);
     }
     await sleep(opts.settle * 1000);
+    // Page load time per tab (navigation start to load event end), read from the page itself.
+    for (const [sessionId, s] of perTab) {
+      try {
+        const r = await cdp.send('Runtime.evaluate', {
+          expression: "(() => { const n = performance.getEntriesByType('navigation')[0]; return n && n.loadEventEnd > 0 ? Math.round(n.loadEventEnd - n.startTime) : null; })()",
+          returnByValue: true
+        }, sessionId);
+        s.loadMs = r?.result?.value ?? null;
+      } catch {
+        s.loadMs = null;
+      }
+    }
     const info = await cdp.send('SystemInfo.getProcessInfo');
     const pids = (info.processInfo || []).map((p) => p.id).filter(Boolean);
     const mem = privateMemoryBytes(pids);
@@ -270,6 +292,7 @@ async function measureRun(bin, mode, urls, opts) {
       byProcessTypeMb: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, +(v / 1048576).toFixed(1)])),
       requestsTotal: tabs.reduce((a, t) => a + t.requests, 0),
       requestsBlockedTotal: tabs.reduce((a, t) => a + t.blocked, 0),
+      medianLoadMs: medianOrNull(tabs.map((t) => t.loadMs)),
       perTabRequests: tabs
     };
   } finally {
@@ -283,16 +306,80 @@ const median = (xs) => {
   return s.length % 2 ? s[m] : +((s[m - 1] + s[m]) / 2).toFixed(1);
 };
 
+// Median of the finite values only; null when none were measured (never a guessed value).
+const medianOrNull = (xs) => {
+  const v = xs.filter((x) => Number.isFinite(x));
+  return v.length ? median(v) : null;
+};
+
+// Per-site table: each URL measured alone, extension off and on, medians across runs.
+async function runPerSite(bin, urls, opts, environment) {
+  const rows = [];
+  for (let r = 1; r <= opts.runs; r++) {
+    for (const url of urls) {
+      for (const mode of opts.modes) {
+        process.stdout.write(`[RAM-BENCH] run ${r}/${opts.runs} ${mode} ${url}... `);
+        const res = await measureRun(bin, mode, [url], opts);
+        rows.push({ site: url, run: r, mode, totalPrivateMb: res.totalPrivateMb, requests: res.requestsTotal, blocked: res.requestsBlockedTotal, loadMs: res.medianLoadMs });
+        console.log(`${res.totalPrivateMb} MB, ${res.requestsTotal} requests, ${res.requestsBlockedTotal} blocked, load ${res.medianLoadMs ?? 'n/a'} ms`);
+      }
+    }
+  }
+  const pick = (site, mode, key) => medianOrNull(rows.filter((x) => x.site === site && x.mode === mode).map((x) => x[key]));
+  const perSite = urls.map((site) => ({
+    site,
+    baselineMb: pick(site, 'baseline', 'totalPrivateMb'),
+    deepblockMb: pick(site, 'deepblock', 'totalPrivateMb'),
+    baselineRequests: pick(site, 'baseline', 'requests'),
+    deepblockRequests: pick(site, 'deepblock', 'requests'),
+    deepblockBlocked: pick(site, 'deepblock', 'blocked'),
+    baselineLoadMs: pick(site, 'baseline', 'loadMs'),
+    deepblockLoadMs: pick(site, 'deepblock', 'loadMs')
+  }));
+  // TR-5 gate: publishable only when every cell of every row was measured.
+  const complete = perSite.every((row) => Object.entries(row).filter(([k]) => k !== 'site').every(([, v]) => Number.isFinite(v)));
+
+  const stamp = new Date().toISOString().replace(/[:.]/g, '-');
+  fs.mkdirSync(opts.out, { recursive: true });
+  const report = {
+    generatedAt: new Date().toISOString(),
+    method: 'Each site measured alone in a fresh isolated Chrome profile, extension off (baseline) and on (deepblock); private memory of all Chrome processes after a fixed settle time; DevTools Network events; page load time from the Navigation Timing load event. Medians across runs.',
+    environment,
+    settings: { sites: urls.length, runs: opts.runs, settleSeconds: opts.settle, modes: opts.modes, urls },
+    complete,
+    perSite,
+    rows
+  };
+  const jsonPath = path.join(opts.out, `ram-benchmark-per-site-${stamp}.json`);
+  fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2));
+  const cell = (v) => (v == null ? '' : v);
+  const csv = [
+    'site,baseline_mb,deepblock_mb,baseline_requests,deepblock_requests,deepblock_blocked,baseline_load_ms,deepblock_load_ms',
+    ...perSite.map((x) => [x.site, x.baselineMb, x.deepblockMb, x.baselineRequests, x.deepblockRequests, x.deepblockBlocked, x.baselineLoadMs, x.deepblockLoadMs].map(cell).join(','))
+  ].join('\n');
+  fs.writeFileSync(jsonPath.replace(/\.json$/, '.csv'), csv + '\n');
+  if (!complete) console.log('[RAM-BENCH] Incomplete: some sites have missing values. Do not publish (TR-5).');
+  console.log(`[RAM-BENCH] Wrote ${path.relative(ROOT, jsonPath)} (+ .csv)`);
+}
+
 async function main() {
   const opts = parseArgs(process.argv.slice(2));
   const bin = findChrome(opts.chrome);
-  let urls = opts.urls ? fs.readFileSync(opts.urls, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => /^https?:\/\//.test(l)) : DEFAULT_URLS;
-  urls = urls.slice(0, opts.tabs);
+  const list = opts.urls ? fs.readFileSync(opts.urls, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter((l) => /^https?:\/\//.test(l)) : DEFAULT_URLS;
+  if (!list.length) throw new Error('No URLs to test.');
+  // Per-site mode uses each unique URL once; otherwise cycle the list to reach --tabs.
+  const urls = Array.from({ length: opts.perSite ? list.length : opts.tabs }, (_, i) => list[i % list.length]);
   const chromeVersion = (() => {
     try { return execFileSync(bin, ['--version'], { encoding: 'utf8' }).trim(); } catch { return 'unknown (Windows does not print --version)'; }
   })();
   const extVersion = JSON.parse(fs.readFileSync(path.join(ROOT, 'extension', 'manifest.json'), 'utf8')).version;
-  console.log(`[RAM-BENCH] ${chromeVersion} | extension v${extVersion} | ${urls.length} tabs x ${opts.runs} runs | settle ${opts.settle}s`);
+  console.log(`[RAM-BENCH] ${chromeVersion} | extension v${extVersion} | ${urls.length} ${opts.perSite ? 'sites (one tab each)' : 'tabs'} x ${opts.runs} runs | settle ${opts.settle}s`);
+  const environment = { platform: `${os.type()} ${os.release()} (${process.arch})`, cpu: os.cpus()[0]?.model, ramGb: +(os.totalmem() / 1073741824).toFixed(1), chromeVersion, extensionVersion: extVersion, headless: !opts.headful };
+
+  if (opts.perSite) {
+    await runPerSite(bin, urls, opts, environment);
+    return;
+  }
 
   const runs = [];
   for (let r = 1; r <= opts.runs; r++) {
@@ -311,7 +398,8 @@ async function main() {
       medianTotalPrivateMb: median(rs.map((x) => x.totalPrivateMb)),
       medianPerTabMb: median(rs.map((x) => x.perTabMb)),
       medianRequests: median(rs.map((x) => x.requestsTotal)),
-      medianBlocked: median(rs.map((x) => x.requestsBlockedTotal))
+      medianBlocked: median(rs.map((x) => x.requestsBlockedTotal)),
+      medianLoadMs: medianOrNull(rs.map((x) => x.medianLoadMs))
     };
   }
   let suggested = null;
@@ -332,7 +420,7 @@ async function main() {
   const report = {
     generatedAt: new Date().toISOString(),
     method: 'Fresh isolated Chrome profile per run; N real ad-supported pages in separate tabs; private memory of all Chrome processes after a fixed settle time; DevTools Network events per tab.',
-    environment: { platform: `${os.type()} ${os.release()} (${process.arch})`, cpu: os.cpus()[0]?.model, ramGb: +(os.totalmem() / 1073741824).toFixed(1), chromeVersion, extensionVersion: extVersion, headless: !opts.headful },
+    environment,
     settings: { tabs: urls.length, runs: opts.runs, settleSeconds: opts.settle, urls },
     summary,
     suggestedCalculatorConstants: suggested,
@@ -340,7 +428,7 @@ async function main() {
   };
   const jsonPath = path.join(opts.out, `ram-benchmark-${stamp}.json`);
   fs.writeFileSync(jsonPath, JSON.stringify(report, null, 2));
-  const csv = ['run,mode,tabs,total_private_mb,per_tab_mb,requests,blocked', ...runs.map((x) => [x.run, x.mode, x.tabs, x.totalPrivateMb, x.perTabMb, x.requestsTotal, x.requestsBlockedTotal].join(','))].join('\n');
+  const csv = ['run,mode,tabs,total_private_mb,per_tab_mb,requests,blocked,median_load_ms', ...runs.map((x) => [x.run, x.mode, x.tabs, x.totalPrivateMb, x.perTabMb, x.requestsTotal, x.requestsBlockedTotal, x.medianLoadMs ?? ''].join(','))].join('\n');
   fs.writeFileSync(jsonPath.replace(/\.json$/, '.csv'), csv + '\n');
   console.log(`[RAM-BENCH] Summary: ${JSON.stringify(summary)}`);
   if (suggested) console.log(`[RAM-BENCH] Suggested calculator constants (review first): ${JSON.stringify(suggested)}`);

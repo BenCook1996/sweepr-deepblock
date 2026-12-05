@@ -410,14 +410,14 @@ describe('Tier 2 — Boundary & Corner Cases (T2-01..T2-32)', () => {
     }
   });
 
-  test('T2-21 (P1-3): 6-Step Demo out-of-order click boundary (5 -> 0 -> 3) updates DOM with 0 errors', { skip: modeSkipReason('cdp') }, async () => {
+  test('T2-21 (P1-3): 5-Step Demo out-of-order click boundary (4 -> 0 -> 3) updates DOM with 0 errors', { skip: modeSkipReason('cdp') }, async () => {
     const page = await browserMgr.ensurePage();
     await browserMgr.setDesktopViewport(page);
     const { audit } = await browserMgr.navigateAndAuditSafe(`${httpTarget.baseUrl}/`, httpTarget.origin);
     assertCleanCdpAudit(audit, 'T2-21 /');
 
     const res = await page.evaluate(`(async () => {
-      const order = [5, 0, 3];
+      const order = [4, 0, 3];
       const out = [];
       for (const idx of order) {
         const btn = document.querySelector('.demo-step-btn[data-step="' + idx + '"]');
@@ -435,9 +435,9 @@ describe('Tier 2 — Boundary & Corner Cases (T2-01..T2-32)', () => {
       return { ok: true, out };
     })()`);
     assert.equal(res.ok, true, 'Demo step buttons must exist');
-    assert.equal(res.out[0].counter, 'Step 6 of 6');
-    assert.equal(res.out[1].counter, 'Step 1 of 6');
-    assert.equal(res.out[2].counter, 'Step 4 of 6');
+    assert.equal(res.out[0].counter, 'Step 5 of 5');
+    assert.equal(res.out[1].counter, 'Step 1 of 5');
+    assert.equal(res.out[2].counter, 'Step 4 of 5');
     assert.ok(res.out[0].src && res.out[1].src && res.out[2].src);
   });
 
@@ -480,7 +480,7 @@ describe('Tier 2 — Boundary & Corner Cases (T2-01..T2-32)', () => {
     }
   });
 
-  test('T2-25 (P1-6): /test-lab, /test-lab.html, /tools/is-my-adblocker-working -> /tools/test-lab & /test-lab/results/demo-slug', { skip: modeSkipReason('http') }, async () => {
+  test('T2-25 (P1-6): /test-lab, /test-lab.html, /tools/is-my-adblocker-working -> /tools/test-lab & /test-lab/results (complete 200, incomplete 404)', { skip: modeSkipReason('http') }, async () => {
     for (const r of ['/test-lab', '/test-lab.html', '/tools/is-my-adblocker-working']) {
       const res = await httpRequest(httpTarget.baseUrl, r);
       assert.equal(res.status, 301, `${r} must 301 to /tools/test-lab, got ${res.status}`);
@@ -491,9 +491,18 @@ describe('Tier 2 — Boundary & Corner Cases (T2-01..T2-32)', () => {
     assert.equal(lab.status, 200);
     assert.equal(extractCanonical(lab.bodyText), `${CANONICAL_ORIGIN}/tools/test-lab`);
 
-    const ssr = await httpRequest(httpTarget.baseUrl, '/test-lab/results/demo-slug');
+    const ssr = await httpRequest(httpTarget.baseUrl, '/test-lab/results/grade-b-score-75');
     assert.equal(ssr.status, 200);
     assert.equal(extractCanonical(ssr.bodyText), `${CANONICAL_ORIGIN}/tools/test-lab`);
+    assert.match(ssr.bodyText, /6 of 8 checks passed/);
+
+    const forged = await httpRequest(httpTarget.baseUrl, '/test-lab/results/grade-b-score-75?ads=100&dns=100&fp=100');
+    assert.doesNotMatch(forged.bodyText, /100%/);
+
+    const incomplete = await httpRequest(httpTarget.baseUrl, '/test-lab/results/demo-slug');
+    assert.equal(incomplete.status, 404);
+    assert.match(incomplete.bodyText, /This result link is incomplete/);
+    assert.doesNotMatch(incomplete.bodyText, /Grade A|100\/100/);
   });
 
   test('T2-26 (P2-1): Every <img src> & srcset on / and /vs/total-adblock resolves 200 OK + max-age=31536000', { skip: modeSkipReason('http') }, async () => {

@@ -331,7 +331,7 @@ for (const filePath of htmlFiles) {
       .replace(/discontinued[^.<]*[.<]/gi, '')
       .replace(/does\s+not\s+(?:include|ship|offer)[^.<]*[.<]/gi, '');
     if (
-      /\b(?:Fake\s+Online\s+Shop|fakeShopAlerts|AI\s+Slop\s+(?:Search\s+)?(?:Cleanser|Filter|Purifier)|hideSearchSpam|Recipe[^<]{0,40}Clutter\s+Stripper|processRecipeAndNewsClutter|DoH\s+DNS\s+proxy)\b/i.test(
+      /\b(?:Fake\s+Online\s+Shop|fakeShopAlerts|AI\s+Slop\s+(?:Search\s+)?(?:Cleanser|Filter|Purifier)|AI\s+Search\s+Slop\s+Cleansed|filters\s+AI\s+spam|filtering\s+AI\s+slop|AI\s+slop\s+and\s+sponsored\s+malvertising|AI\s+Slop\s*&(?:amp;)?\s*Scam\s+Shield|hideSearchSpam|Recipe[^<]{0,40}Clutter\s+Stripper|processRecipeAndNewsClutter|DoH\s+DNS\s+proxy)\b/i.test(
         strippedForClaimCheck
       ) ||
       /\.mobileconfig/i.test(strippedForClaimCheck)

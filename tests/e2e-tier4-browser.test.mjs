@@ -373,7 +373,7 @@ test('Tier 4: Headless browser desktop (1440x900) & mobile (390x844) runtime, ov
   );
 });
 
-test('Tier 4 M5-P2: homepage #interactiveDemo steps 1-6 respond cleanly and content-effort-audit.html exportBtn filters false state keys + /favicon.ico 204', async () => {
+test('Tier 4 M5-P2: homepage #interactiveDemo steps 1-5 respond cleanly and content-effort-audit.html exportBtn filters false state keys + /favicon.ico 204', async () => {
   await page.setViewport({ width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
   const homeAudit = await page.navigateAndAudit(`${srv.baseUrl}/`, srv.baseUrl);
   assert.deepEqual(homeAudit.pageExceptions, []);
@@ -390,10 +390,10 @@ test('Tier 4 M5-P2: homepage #interactiveDemo steps 1-6 respond cleanly and cont
     const afterNext = counter ? counter.textContent.trim() : '';
     return { count: btns.length, initial, afterStep3, afterNext };
   })()`);
-  assert.equal(demoRes.count, 6, 'Expected 6 clickable demo steps on /');
-  assert.equal(demoRes.initial, 'Step 1 of 6');
-  assert.equal(demoRes.afterStep3, 'Step 3 of 6');
-  assert.equal(demoRes.afterNext, 'Step 4 of 6');
+  assert.equal(demoRes.count, 5, 'Expected 5 clickable demo steps on /');
+  assert.equal(demoRes.initial, 'Step 1 of 5');
+  assert.equal(demoRes.afterStep3, 'Step 3 of 5');
+  assert.equal(demoRes.afterNext, 'Step 4 of 5');
 
   const port = await new Promise((resolve, reject) => {
     const s = net.createServer();
