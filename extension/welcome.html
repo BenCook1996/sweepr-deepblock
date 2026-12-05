@@ -673,6 +673,40 @@
       box-shadow: var(--focus-ring);
     }
 
+    .support-context {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .support-context-summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .support-context-note {
+      margin: 4px 0 8px;
+    }
+
+    .support-context-list {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 12px;
+      margin: 0;
+    }
+
+    .support-context-list dt {
+      font-weight: 600;
+    }
+
+    .support-context-list dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
     .support-topic-chips {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -934,13 +968,18 @@
           </div>
         </div>
         <div class="support-field" style="margin-bottom: 12px;">
-          <label for="welcomeSupportMessage" class="support-label">Diagnostic details</label>
-          <textarea id="welcomeSupportMessage" class="support-input" rows="3" autocomplete="off" style="resize: vertical;" placeholder="Include website URL or steps to reproduce..."></textarea>
+          <label for="welcomeSupportMessage" class="support-label">What happened?</label>
+          <textarea id="welcomeSupportMessage" class="support-input" rows="3" autocomplete="off" style="resize: vertical;" placeholder="Which site, and what did you see?"></textarea>
         </div>
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <button type="button" id="welcomeSupportSendBtn" class="support-btn">Send Message to Support</button>
-          <span id="welcomeSupportFeedback" style="font-size: 12.5px; font-weight: 600; display: none;"></span>
+          <button type="button" id="welcomeSupportSendBtn" class="support-btn">Send my message</button>
+          <span id="welcomeSupportFeedback" role="status" aria-live="polite" style="font-size: 12.5px; font-weight: 600; display: none;"></span>
         </div>
+        <details class="support-context">
+          <summary class="support-context-summary">Sent with your message: browser, operating system, extension version, plan and site access</summary>
+          <p class="support-context-note">This saves me asking. It never includes your licence key or the pages you visit.</p>
+          <dl id="welcomeSupportContext" class="support-context-list"></dl>
+        </details>
       </div>
     </details>
   </div>

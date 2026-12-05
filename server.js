@@ -706,6 +706,44 @@ async function requestSweeprCrm(pathAndQuery, { method = 'GET', body, extraHeade
   }
 }
 
+// Audit P1-21 (TR-143): the support forms attach browser, OS, extension version and plan so the
+// first reply is not a question. The CRM /api/support/contact schema is not yet confirmed to
+// accept new fields, so (per TR-143) they travel as a plain block at the end of `message` and the
+// ticket payload keeps its existing keys. Values are sanitised here, whatever the client sent:
+// single line, safe characters only, capped at 80 chars, and any licence-key-shaped text removed.
+const SUPPORT_CONTEXT_FIELDS = [
+  ['browser', 'Browser'],
+  ['os', 'OS'],
+  ['extension_version', 'Extension version'],
+  ['plan_state', 'Plan'],
+  ['site_access', 'Site access']
+];
+
+function cleanSupportContextValue(value) {
+  if (typeof value !== 'string') return '';
+  return value
+    .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+    .replace(/[^\w .,:()\/+\-\[\]]+/g, ' ')
+    .replace(/SWEEPR[\s_-]*[A-Z0-9]{2,8}(?:[\s_-]*[A-Z0-9]{4}){3}/gi, '[key removed]')
+    .replace(/SWEEPR-[A-Z0-9-]{4,}/gi, '[key removed]')
+    .replace(/ptk_[A-Za-z0-9_-]{6,}/gi, '[key removed]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80)
+    .trim();
+}
+
+function buildSupportContextBlock(data) {
+  const lines = [];
+  for (const [key, label] of SUPPORT_CONTEXT_FIELDS) {
+    const value = cleanSupportContextValue(data && data[key]);
+    if (!value) continue;
+    if (key === 'os' && value === 'browser_extension') continue; // old extension builds send this placeholder
+    lines.push(`${label}: ${value}`);
+  }
+  return lines.length ? `\n\n--- Sent with this message ---\n${lines.join('\n')}` : '';
+}
+
 // Audit P1-3: shared by /api/support and the portal refund request. Sends the ticket to the CRM, or
 // queues it in the support DLQ when the CRM is down. Returns { status, body } for sendJson.
 async function submitSupportTicket(ticketPayload) {
@@ -8488,14 +8526,15 @@ function getCachedDynamicDelta() {
     if (!data || !isValidEmail(String(data.email || '').trim()) || !data.subject || !data.message) {
       return sendJson(res, 400, { ok: false, error: 'email_subject_and_message_required' }, {}, req);
     }
+    const supportContextBlock = buildSupportContextBlock(data);
     const ticketPayload = {
       project_id: 'deepblock',
       email: String(data.email).trim().toLowerCase(),
       name: typeof data.name === 'string' ? data.name.trim().slice(0, 120) : '',
       subject: String(data.subject).slice(0, 200),
-      message: String(data.message).slice(0, 4000),
+      message: String(data.message).slice(0, 4000 - supportContextBlock.length) + supportContextBlock,
       category: typeof data.category === 'string' ? data.category.slice(0, 64) : 'general',
-      os: typeof data.os === 'string' ? data.os.slice(0, 64) : 'browser_extension'
+      os: cleanSupportContextValue(data.os).slice(0, 64) || 'browser_extension'
     };
     const ticketResult = await submitSupportTicket(ticketPayload);
     return sendJson(res, ticketResult.status, ticketResult.body, {}, req);
