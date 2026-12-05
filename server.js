@@ -2602,7 +2602,10 @@ const EXPLICIT_CONSOLIDATION_REDIRECTS = new Map([
   ['/glossary/url-tracking-parameters-utm-fbclid-gclid', '/guides/strip-utm-fbclid-gclid-tracking-links'],
   ['/stories/switching-from-total-adblock-renewal-shock', '/vs/total-adblock'],
   ['/stories/youtube-mv3-zero-warning-playback', '/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock'],
-  ['/tools/is-my-adblocker-working', '/tools/test-lab']
+  ['/tools/is-my-adblocker-working', '/tools/test-lab'],
+  // P2-13 / TR-19, owner decision 5 Dec 2026: fold the 2 FAQ duplicates into their stronger pages (301, never 410)
+  ['/faq/14-day-refund-policy', '/refund'],
+  ['/faq/sweepr-deepblock-vs-ublock-origin-lite', '/vs/ublock-origin-lite']
 ]);
 
 const PILLAR_CONSOLIDATION_TARGETS = new Map([
@@ -2829,8 +2832,6 @@ const KEPT_HTML_ROUTES = new Set([
   '/faq/does-sweepr-deepblock-work-on-youtube',
   '/faq/how-many-devices-one-license',
   '/faq/how-to-cancel-sweepr-deepblock',
-  '/faq/14-day-refund-policy',
-  '/faq/sweepr-deepblock-vs-ublock-origin-lite',
   '/faq/how-auto-reject-cookie-popups-works',
   '/faq/what-is-total-tab-and-ram-tamer',
   '/faq/does-sweepr-deepblock-work-on-firefox',
