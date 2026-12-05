@@ -85,6 +85,21 @@
       }]
     }
   </script>
+  <style>
+    /* P2-6: under 640px each comparison row becomes a card. Desktop keeps the table. */
+    @media (max-width: 639px) {
+      #comparison-table table, #comparison-table tbody, #comparison-table tbody tr { display: block; width: 100%; }
+      #comparison-table thead { display: none; }
+      #comparison-table tbody tr { display: grid; gap: 10px; padding: 16px; }
+      #comparison-table td { display: block; padding: 0; font-size: 15px; line-height: 1.5; }
+      #comparison-table td:first-child { font-size: 16px; font-weight: 700; color: #111827; }
+      #comparison-table td:not(:first-child)::before { display: block; margin-bottom: 2px; font-size: 13px; font-weight: 700; color: #4b5563; }
+      #comparison-table td:nth-child(2)::before { content: "Sweepr DeepBlock v1.4.1"; }
+      #comparison-table td:nth-child(3)::before { content: "AdGuard MV3 Extension (Free)"; }
+      #comparison-table td:nth-child(4)::before { content: "AdGuard Desktop App (Paid)"; }
+      #comparison-table td:nth-child(2)::before { color: #047857; }
+    }
+  </style>
 </head>
 <body class="text-gray-800">
     <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between">
