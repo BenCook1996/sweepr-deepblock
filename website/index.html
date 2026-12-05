@@ -210,7 +210,7 @@
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-14 sm:pb-20 px-4 sm:px-6 max-w-6xl mx-auto space-y-12">
     <section class="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 sm:gap-10 text-left">
     <div class="lg:col-span-5 w-full">
-      <div id="glueStatusCard" class="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div id="glueStatusCard" class="hidden sm:block mb-4 rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
           <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
@@ -218,9 +218,9 @@
         <p class="mt-1 text-gray-700 leading-relaxed">I test Sweepr DeepBlock v1.4.1 against YouTube, Google search, and cookie banners. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in under 30 seconds.</p>
       </div>
 
-      <div class="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-200 mb-5">
+      <div class="hidden md:inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-200 mb-5">
         <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
-        <span id="heroDeviceBadgeText">Chrome, Edge, Firefox, Brave &amp; Opera (Safari in review) &middot; 5 Devices</span>
+        <span data-hero-device-badge>Chrome, Edge, Firefox, Brave &amp; Opera (Safari in review) &middot; 5 Devices</span>
       </div>
       <h1 class="text-3xl sm:text-5xl lg:text-[46px] font-black mb-5 leading-[1.08] tracking-tight text-gray-900">
         Watch YouTube &amp; Browse <span style="color: var(--accent);">Without Ads or Cookie Pop-Ups.</span>
@@ -258,6 +258,10 @@
       <p class="mt-3 text-gray-600 leading-relaxed">
         Every Pro tool is free for 7 days, no card. <strong class="text-gray-800">On day 8 blocking pauses until you add a key.</strong> <a href="/pricing" class="font-semibold text-emerald-700 hover:underline">Plans</a> start at £1.99 for month 1, then £4.99 a month. 14-day refund.
       </p>
+      <div class="md:hidden mt-3 inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-bold text-emerald-900 bg-emerald-100/90 border border-emerald-200">
+        <span class="w-2 h-2 rounded-full bg-emerald-600 shrink-0"></span>
+        <span id="heroDeviceBadgeText" data-hero-device-badge>Chrome, Edge, Firefox, Brave &amp; Opera (Safari in review) &middot; 5 Devices</span>
+      </div>
       <p id="permissionNote" class="mt-2 text-sm text-gray-600 leading-relaxed">When you add it, your browser will ask to let Sweepr DeepBlock read and change data on all sites. That is how it blocks ads and cookie banners. <a href="/download#permissions" class="font-semibold text-emerald-700 hover:underline">See every permission and why</a>.</p>
 
       <div id="heroLiveScannerCard" class="mt-5 pt-4 border-t border-gray-200/80 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-600">
@@ -286,11 +290,14 @@
             var isIos = /iphone|ipad|ipod/.test(ua) || isIpadOs;
             var isAndroid = ua.indexOf('android') !== -1 || (ua.indexOf('linux') !== -1 && navigator.maxTouchPoints > 0);
             var isMobile = isIos || isAndroid || /mobile|iemobile|opera mini/.test(ua);
-            var badgeEl = document.getElementById('heroDeviceBadgeText');
-            if (isMobile && badgeEl) {
-              badgeEl.textContent = isIos
+            if (isMobile) {
+              var badgeText = isIos
                 ? 'Chrome, Edge, Firefox, Brave & Opera (Safari in review) · 5 Devices'
                 : 'Works in Firefox for Android · 5 Devices';
+              var badgeEls = Array.prototype.slice.call(document.querySelectorAll('[data-hero-device-badge]'));
+              var badgeById = document.getElementById('heroDeviceBadgeText');
+              if (badgeById && badgeEls.indexOf(badgeById) === -1) badgeEls.push(badgeById);
+              badgeEls.forEach(function(el) { el.textContent = badgeText; });
             }
             setTimeout(function() {
               if (document.documentElement.dataset.sweeprExtensionActive === '1') {
