@@ -302,6 +302,28 @@ const STRIPE_COUPON = (process.env.STRIPE_COUPON || 'sweepr_intro_gbp_300').trim
 const BOT_UA_RE =
   /googlebot|bingbot|gptbot|o(?:a)i-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-user|claude-web|anthropic-ai|perplexitybot|perplexity-user|applebot|applebot-extended|duckduckbot|duckassistbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed|headlesschrome|playwright|puppeteer/i;
 
+// TR-26: Global Privacy Control opt-out is built but stays off until the owner sets HONOR_GPC=1
+// (after 14 days of [gpc-count] data). Off: GPC browsers are treated like any other visitor.
+const HONOR_GPC = /^(1|true|yes|on)$/i.test(String(process.env.HONOR_GPC || '').trim());
+// /privacy shows this paragraph in place of its HONOR_GPC-off version (li[data-gpc-copy="off"]) when the flag is on.
+const PRIVACY_GPC_ON_COPY = '<li id="global-privacy-control"><strong>Global Privacy Control:</strong> If your browser sends the Global Privacy Control signal (some browsers, such as Brave, send it by default), this site loads no Google Analytics code, shows no analytics bar and sends nothing to Google. My server still notes which page you viewed or button you clicked, for my own stats. It does not keep an ID for this. I also count how many requests carry the signal. I keep only the daily total, nothing about you.</li>';
+
+// TR-26: daily totals of requests that carry Sec-GPC: 1. No IDs, IPs or paths are kept. Remove after the 14-day count.
+const gpcCounts = { day: '', metrics: 0, pages: 0 };
+function countGpcRequest(kind) {
+  const day = new Date().toISOString().slice(0, 10);
+  if (gpcCounts.day !== day) {
+    if (gpcCounts.day) console.log(`[gpc-count] ${gpcCounts.day} metrics=${gpcCounts.metrics} pages=${gpcCounts.pages}`);
+    gpcCounts.day = day;
+    gpcCounts.metrics = 0;
+    gpcCounts.pages = 0;
+  }
+  gpcCounts[kind] += 1;
+}
+setInterval(() => {
+  if (gpcCounts.day) console.log(`[gpc-count] ${gpcCounts.day} so-far metrics=${gpcCounts.metrics} pages=${gpcCounts.pages}`);
+}, 3600000).unref();
+
 // ============================================================================
 // Multi-Currency Geo-Pricing Engine (50% Annual Savings & .99 Charm Pricing)
 // ============================================================================
@@ -2845,6 +2867,9 @@ function serveStaticOptimized(req, res, fullPath) {
     const rawClarityId = String(process.env.CLARITY_PROJECT_ID || '').trim();
     const clarityId = /^[a-zA-Z0-9_-]{4,32}$/.test(rawClarityId) ? rawClarityId : '';
     const shouldInjectClarity = isHtml && !isSensitiveAuthOrCheckout && fileNameLower !== 'ios-app.html' && Boolean(clarityId);
+    // HONOR_GPC=1 tells the inline GA4 block and nav.js to honour Global Privacy Control (TR-26).
+    const shouldInjectGpcFlag = isHtml && HONOR_GPC;
+    const shouldTransformHtml = shouldInjectClarity || shouldInjectGpcFlag;
 
     if (isHtml) {
       const relFromWebsite = path.relative(path.resolve(WEBSITE_DIR), fullPath).replace(/\\/g, '/');
@@ -2881,8 +2906,8 @@ function serveStaticOptimized(req, res, fullPath) {
     }
 
     // ETag & 304 Not Modified conditional cache verification
-    const etag = shouldInjectClarity
-      ? `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}-cl:${clarityId.slice(0, 8)}"`
+    const etag = shouldTransformHtml
+      ? `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}${shouldInjectClarity ? `-cl:${clarityId.slice(0, 8)}` : ''}${shouldInjectGpcFlag ? '-gpc' : ''}"`
       : `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}"`;
     const lastModified = stats.mtime.toUTCString();
 
@@ -3010,16 +3035,32 @@ function serveStaticOptimized(req, res, fullPath) {
 
     // Native Brotli / Gzip / Deflate Compression for text & vector assets
     const acceptEncoding = String(req.headers['accept-encoding'] || '');
-    if (shouldInjectClarity) {
+    if (shouldTransformHtml) {
       return fs.readFile(fullPath, 'utf8', (readErr, rawHtml) => {
         if (readErr) {
           if (!res.headersSent) res.writeHead(500);
           return res.end();
         }
-        const claritySnippet = `<script>if(!/^\\/(order|login|checkout)/.test(location.pathname)){window.addEventListener('load',function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});},{once:true});}</script>`;
-        const htmlWithClarity = /<\/head>/i.test(rawHtml)
-          ? rawHtml.replace(/<\/head>/i, `${claritySnippet}</head>`)
-          : rawHtml + claritySnippet;
+        const clarityGpcCheck = HONOR_GPC ? '&&navigator.globalPrivacyControl!==true' : '';
+        const claritySnippet = `<script>if(!/^\\/(order|login|checkout)/.test(location.pathname)${clarityGpcCheck}&&(function(){try{return localStorage.getItem('sweepr_consent')==='granted'}catch(e){return false}})()){window.addEventListener('load',function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});},{once:true});}</script>`;
+        let htmlWithClarity = rawHtml;
+        if (shouldInjectGpcFlag) {
+          // Must run before the inline GA4 block in <head>.
+          const gpcFlagScript = '<script>window.__sweeprHonorGpc=true;</script>';
+          htmlWithClarity = /<head(\s[^>]*)?>/i.test(htmlWithClarity)
+            ? htmlWithClarity.replace(/<head(\s[^>]*)?>/i, (m) => m + gpcFlagScript)
+            : gpcFlagScript + htmlWithClarity;
+          // /privacy: swap the HONOR_GPC-off GPC paragraph for the on version.
+          htmlWithClarity = htmlWithClarity.replace(
+            /<li id="global-privacy-control" data-gpc-copy="off">[\s\S]*?<\/li>/,
+            () => PRIVACY_GPC_ON_COPY
+          );
+        }
+        if (shouldInjectClarity) {
+          htmlWithClarity = /<\/head>/i.test(htmlWithClarity)
+            ? htmlWithClarity.replace(/<\/head>/i, `${claritySnippet}</head>`)
+            : htmlWithClarity + claritySnippet;
+        }
         let outBuf = Buffer.from(htmlWithClarity, 'utf8');
         headers['Vary'] = headers['Vary'] ? (headers['Vary'].includes('Accept-Encoding') ? headers['Vary'] : headers['Vary'] + ', Accept-Encoding') : 'Accept-Encoding';
         if (/\bbr\b/i.test(acceptEncoding) && typeof zlib.brotliCompressSync === 'function') {
@@ -3189,15 +3230,30 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
   <title>You're Activated 🎉 — SWEEPR Deepblock Pro</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <script async src="/metrics/js?id=G-01MNBQSL9K"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprHonorGpc = ${HONOR_GPC ? 'true' : 'false'};
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
+    if (!window.__sweeprGpc) {
+      (function(){
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = '/metrics/js?id=G-01MNBQSL9K';
+        document.head.appendChild(s);
+      })();
+    }
     try {
       const txKey = 'sweepr_ga4_purchased_' + ${JSON.stringify(txId)};
       if (!sessionStorage.getItem(txKey)) {
@@ -3515,6 +3571,11 @@ const server = http.createServer(async (req, res) => {
     res.once('finish', () => {
       reportToSweeprCrm('/api/crm/seo/bot-hit?project=deepblock', { user_agent: ua, path: pathname, status: res.statusCode || 200 });
     });
+  }
+
+  if (String(req.headers['sec-gpc'] || '').trim() === '1' && !BOT_UA_RE.test(ua)) {
+    if (pathname.startsWith('/metrics')) countGpcRequest('metrics');
+    else if (req.method === 'GET' && String(req.headers.accept || '').includes('text/html')) countGpcRequest('pages');
   }
 
   // Capture Affiliate / Partner ?ref= or ?aff= into a 90-day sweepr_ref cookie and report click to Central CRM
@@ -8378,7 +8439,7 @@ function getCachedDynamicDelta() {
   ) {
     try {
       const ua = String(req.headers['user-agent'] || '');
-      if (!BOT_UA_RE.test(ua)) {
+      if (!BOT_UA_RE.test(ua) && !(HONOR_GPC && String(req.headers['sec-gpc'] || '').trim() === '1')) {
         const rawPost = req.method === 'POST' ? await readRawBody(req, 64 * 1024).catch(() => '') : '';
         const anonIp = truncateIpForAnalytics(getClientIp(req));
         const qs = new URLSearchParams(parsedUrl.search || '');
@@ -8451,6 +8512,8 @@ function getCachedDynamicDelta() {
     const clientIp = getClientIp(req);
     const anonIp = truncateIpForAnalytics(clientIp);
     const ua = String(req.headers['user-agent'] || 'Mozilla/5.0');
+    const gpcSignal = HONOR_GPC && (String(req.headers['sec-gpc'] || '').trim() === '1' || body.gpc === true);
+    const gaConsented = body.consent === 'granted' && !gpcSignal;
     const gaCookieMatch = String(req.headers.cookie || '').match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)/);
     const cid = String(
       body.clientId ||
@@ -8480,11 +8543,13 @@ function getCachedDynamicDelta() {
       }
     }
     if (!BOT_UA_RE.test(ua)) {
-      fetch(`https://region1.google-analytics.com/g/collect?${gaQs.toString()}`, {
-        method: 'POST',
-        headers: { 'User-Agent': ua, ...(anonIp ? { 'X-Forwarded-For': anonIp } : {}) },
-        signal: AbortSignal.timeout(3000)
-      }).catch(() => {});
+      if (gaConsented) {
+        fetch(`https://region1.google-analytics.com/g/collect?${gaQs.toString()}`, {
+          method: 'POST',
+          headers: { 'User-Agent': ua, ...(anonIp ? { 'X-Forwarded-For': anonIp } : {}) },
+          signal: AbortSignal.timeout(3000)
+        }).catch(() => {});
+      }
 
       reportToSweeprCrm('/v1/telemetry/event', {
         event_name: `ga4_${eventName}`,

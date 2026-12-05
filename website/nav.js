@@ -1,5 +1,10 @@
 // Navigation, First-Party GA4 Funnel Telemetry & OS/Browser Smart CTA Controller
 (function initSweeprAnalyticsAndDraftBanner() {
+  // GPC is honoured only when the server sets window.__sweeprHonorGpc (env HONOR_GPC=1, TR-26).
+  const sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+  function readSweeprConsent() {
+    try { return localStorage.getItem('sweepr_consent'); } catch (e) { return null; }
+  }
   function getClientId() {
     try {
       let cid = sessionStorage.getItem('sweepr_session_cid');
@@ -20,7 +25,7 @@
     if (!eventName) return;
     const safeParams = Object.assign({}, params || {});
     try {
-      if (typeof window.gtag === 'function') {
+      if (!sweeprGpc && typeof window.gtag === 'function') {
         window.gtag('event', eventName, safeParams);
       }
     } catch (e) {}
@@ -32,7 +37,9 @@
         path: window.location.pathname || '/',
         url: window.location.href,
         title: document.title || 'SWEEPR Deepblock',
-        referrer: document.referrer || ''
+        referrer: document.referrer || '',
+        consent: (!sweeprGpc && readSweeprConsent() === 'granted') ? 'granted' : 'denied',
+        gpc: sweeprGpc
       });
       if (navigator.sendBeacon) {
         const blob = new Blob([payload], { type: 'application/json' });
@@ -48,18 +55,27 @@
     } catch (e) {}
   };
 
-  // Ensure first-party GA4 collection works even in Brave, Thorium, Floorp, or strict tracker-blocking browsers
+  // GA4 goes through my own /metrics path so Google gets a shortened IP. No GA4 cookies until the visitor presses Yes; nothing loads under Global Privacy Control once HONOR_GPC is on (TR-100, TR-26).
   try {
     window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag !== 'function') {
       window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    }
+    if (!window.__sweeprGaInit) {
+      window.__sweeprGaInit = true;
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: (!sweeprGpc && readSweeprConsent() === 'granted') ? 'granted' : 'denied'
+      });
     }
     window.gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     const hasFirstPartyTag = document.querySelector('script[src*="/metrics/js"]');
-    if (!hasFirstPartyTag && !window.__sweeprMetricsScheduled) {
+    if (!sweeprGpc && !hasFirstPartyTag && !window.__sweeprMetricsScheduled) {
       window.__sweeprMetricsScheduled = true;
       let loadedMetrics = false;
       const loadMetrics = () => {
@@ -158,8 +174,119 @@
         .catch(() => {});
     } catch (e) {}
   }
+
+  // Google Analytics choice bar (TR-100). Its own try/catch so it can never break the CTA code.
+  function clearGaCookies() {
+    try {
+      String(document.cookie || '').split(';').forEach((part) => {
+        const name = part.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0) {
+          const expired = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          document.cookie = expired;
+          document.cookie = expired + '; domain=.sweeprdeepblock.com';
+        }
+      });
+    } catch (e) {}
+  }
+  function updateGaConsent(value) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: value });
+    } catch (e) {}
+  }
+  function initSweeprConsentBar(force) {
+    try {
+      if (!document.body || sweeprGpc) return;
+      if (force !== true) {
+        const stored = readSweeprConsent();
+        if (stored === 'granted' || stored === 'denied') return;
+      }
+      if (document.getElementById('sweeprConsentBar')) return;
+
+      const bar = document.createElement('div');
+      bar.id = 'sweeprConsentBar';
+      bar.setAttribute('role', 'region');
+      bar.setAttribute('aria-label', 'Google Analytics choice');
+      bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#ffffff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 16px rgba(0,0,0,0.08);padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;box-sizing:border-box;max-width:100vw;font-size:16px;line-height:1.5;color:#111827';
+
+      const text = document.createElement('p');
+      text.style.cssText = 'margin:0';
+      text.appendChild(document.createTextNode('Can I count your visit with Google Analytics? '));
+      const link = document.createElement('a');
+      link.href = '/privacy#site-analytics';
+      link.textContent = 'How I use it';
+      link.style.cssText = 'color:#047857;text-decoration:underline;display:inline-flex;align-items:center;min-height:48px';
+      text.appendChild(link);
+      bar.appendChild(text);
+
+      const buttons = document.createElement('div');
+      buttons.style.cssText = 'display:flex;gap:8px';
+      [['Yes', 'granted'], ['No', 'denied']].forEach(([label, value]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        btn.setAttribute('data-consent', value);
+        btn.style.cssText = 'min-height:48px;min-width:96px;padding:0 20px;border:2px solid #111827;border-radius:10px;background:#ffffff;color:#111827;font-weight:700;font-size:16px;cursor:pointer';
+        buttons.appendChild(btn);
+      });
+      bar.appendChild(buttons);
+      document.body.appendChild(bar);
+
+      const oldPadding = document.body.style.paddingBottom;
+      function findStickyCta() {
+        const cta = document.getElementById('mobileStickyDownloadBtn');
+        let el = cta ? cta.parentElement : null;
+        while (el && el !== document.body) {
+          if (window.getComputedStyle(el).position === 'fixed') return el;
+          el = el.parentElement;
+        }
+        return null;
+      }
+      function place() {
+        try {
+          const sticky = findStickyCta();
+          const h = sticky ? sticky.getBoundingClientRect().height : 0;
+          bar.style.bottom = (h > 0 ? Math.round(h) : 0) + 'px';
+          document.body.style.paddingBottom = Math.round(bar.getBoundingClientRect().height + (h > 0 ? h : 0)) + 'px';
+        } catch (e) {}
+      }
+      place();
+      window.addEventListener('resize', place, { passive: true });
+
+      function close() {
+        window.removeEventListener('resize', place);
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingBottom = oldPadding;
+      }
+      bar.addEventListener('click', (event) => {
+        const btn = event.target && event.target.closest ? event.target.closest('button[data-consent]') : null;
+        if (!btn) return;
+        const value = btn.getAttribute('data-consent') === 'granted' ? 'granted' : 'denied';
+        try { localStorage.setItem('sweepr_consent', value); } catch (e) {}
+        updateGaConsent(value);
+        if (value === 'denied') clearGaCookies();
+        close();
+      });
+    } catch (e) {}
+  }
+  try {
+    document.addEventListener('click', (event) => {
+      try {
+        const btn = event.target && event.target.closest ? event.target.closest('[data-sweepr-consent-reset]') : null;
+        if (!btn) return;
+        if (sweeprGpc) {
+          btn.textContent = 'Your browser sends Global Privacy Control, so Google Analytics is off.';
+          return;
+        }
+        try { localStorage.removeItem('sweepr_consent'); } catch (e) {}
+        updateGaConsent('denied');
+        clearGaCookies();
+        initSweeprConsentBar(true);
+      } catch (e) {}
+    });
+  } catch (e) {}
   window.addEventListener('DOMContentLoaded', initPaywallAbTest);
   window.addEventListener('DOMContentLoaded', initLiveProofTelemetry);
+  window.addEventListener('DOMContentLoaded', initSweeprConsentBar);
 })();
 
 document.addEventListener('DOMContentLoaded', () => {

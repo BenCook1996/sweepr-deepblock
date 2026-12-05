@@ -34,7 +34,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://sweeprdeepblock.com/privacy"}]},{"@type":"SoftwareApplication","@id":"https://sweeprdeepblock.com/#software","name":"Sweepr DeepBlock","softwareVersion":"1.4.1","url":"https://sweeprdeepblock.com/privacy","downloadUrl":"https://sweeprdeepblock.com/download","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","applicationCategory":"SecurityApplication","featureList":"36,019 static Manifest V3 declarativeNetRequest rules, GDPR cookie consent auto-rejection, URL tracking parameter stripping, Element Zapper, Anti-Adblock stealth, Total Tab & RAM Tamer","publisher":{"@type":"Person","name":"Benjamin Cook","alternateName":"Sweepr DeepBlock","email":"support@sweeprdeepblock.com","url":"https://sweeprdeepblock.com/"},"offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"89.99","priceCurrency":"GBP","offerCount":"4","url":"https://sweeprdeepblock.com/pricing","priceValidUntil":"2027-12-31","validFrom":"2026-01-01"}},{"@type":"WebPage","name":"Privacy Policy & Data Protection | Sweepr DeepBlock","url":"https://sweeprdeepblock.com/privacy","description":"Sweepr DeepBlock Privacy Policy by Benjamin Cook."}]}</script>
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="speculationrules">
     {
@@ -55,13 +55,20 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -197,8 +204,8 @@
             </tr>
           </thead>
           <tbody class="text-gray-700">
-            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Site visits and clicks</strong> Pages you view, buttons you click, a Google Analytics cookie ID, and a shortened IP address. Page addresses keep only the plan, ref, src, install and utm_ tags.</td><td class="p-3">Each time you use sweeprdeepblock.com</td><td class="p-3">My server (/metrics), then Google Analytics 4</td><td class="p-3">Event-level data: the period set in my Google Analytics account (2 or 14 months). I will put the exact period here.</td></tr>
-            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>How you use a page (only if switched on)</strong> How you scroll, click and move around a page, recorded by Microsoft Clarity. Clarity may set its own cookies.</td><td class="p-3">On site pages, only while I have Microsoft Clarity switched on. Never on the order, checkout or login pages.</td><td class="p-3">Microsoft Clarity</td><td class="p-3">As long as Microsoft keeps Clarity data. I have not set a shorter limit.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Site visits and clicks</strong> Pages you view, buttons you click and a shortened IP address. A Google Analytics cookie ID only if you press Yes on the analytics bar. Page addresses keep only the plan, ref, src, install and utm_ tags.</td><td class="p-3">Each time you use sweeprdeepblock.com. See Global Privacy Control in section 1.</td><td class="p-3">My server (/metrics), then Google Analytics 4. My server also keeps the event name and page, with no ID, in my customer records system.</td><td class="p-3">Event-level data: the period set in my Google Analytics account (2 or 14 months). I will put the exact period here. The copy in my customer records system: no time limit is set yet. Ask me and I will delete it.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>How you use a page (only if switched on)</strong> How you scroll, click and move around a page, recorded by Microsoft Clarity. Clarity may set its own cookies.</td><td class="p-3">On site pages, only while I have Microsoft Clarity switched on, and only after you press Yes on the analytics bar. Never on the order, checkout or login pages.</td><td class="p-3">Microsoft Clarity</td><td class="p-3">As long as Microsoft keeps Clarity data. I have not set a shorter limit.</td></tr>
             <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Extension status pings</strong> The 6 pings listed in section 1A, with your install ID, browser, OS, language and a country guess.</td><td class="p-3">At install, after each update, on your first block, at block milestones, on onboarding choices and once a week</td><td class="p-3">My server, then my customer records system on Railway, with your IP address</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
             <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Trial and licence checks</strong> Your install ID, browser, OS and extension version. Your Pro key, if you have one.</td><td class="p-3">When the trial starts, then every 12 hours</td><td class="p-3">My licence server (on my own domain, or on Railway if that is down), then my customer records system on Railway, with your IP address</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
             <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Google account check</strong> A Google sign-in token, your install ID, OS and extension version. My licence server uses the token to see if your Google email has a paid plan.</td><td class="p-3">At install and when the browser starts, only if you are signed into Chrome and do not have Pro</td><td class="p-3">My licence server, then my customer records system on Railway, with your IP address</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
@@ -226,7 +233,9 @@
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Account &amp; Licensing (Pro Only):</strong> When you buy Pro or sign into <code class="text-emerald-700 font-semibold">/login</code>, I save your email and plan tier. I also keep login codes and a one-way device hash for your 5-device limit.</li>
           <li><strong>Billing &amp; Payments:</strong> Stripe and PayPal handle all card, Apple Pay, Google Pay, and PayPal orders. Both follow PCI-DSS Level 1 rules. I never see or store your card number or CVV.</li>
-          <li id="site-analytics"><strong>Site analytics (Google Analytics 4):</strong> I count page visits and button clicks. Google Analytics sets first-party <code class="font-mono text-xs">_ga</code> cookies. My server sends Google a shortened form of your IP address with each hit, so it can guess your country. The last part of the address is cut off first. Page addresses keep only the plan, ref, src, install and utm_ tags. Google does not get your name or email.</li>
+          <li id="site-analytics"><strong>Site analytics (Google Analytics 4):</strong> I ask first. A bar at the bottom of the page asks if I can count your visit with Google Analytics. If you press Yes, Google Analytics sets first-party <code class="font-mono text-xs">_ga</code> cookies and I count your page visits and button clicks. If you press No, or have not chosen yet, no <code class="font-mono text-xs">_ga</code> cookie is set. Google then gets only visit pings with no cookie ID, which it uses to estimate totals. Either way, my server sends Google a shortened form of your IP address, so it can guess your country. The last part of the address is cut off first. Page addresses keep only the plan, ref, src, install and utm_ tags. Google does not get your name or email.
+            <br><button type="button" data-sweepr-consent-reset style="display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:0 16px;border:2px solid #111827;border-radius:10px;background:#ffffff;color:#111827;font-weight:700;cursor:pointer">Change my choice</button></li>
+          <li id="global-privacy-control" data-gpc-copy="off"><strong>Global Privacy Control:</strong> Some browsers, such as Brave, send a Global Privacy Control signal. For now this site treats it like any other visit. I count how many requests carry the signal. I keep only the daily total, nothing about you. After 14 days of counts I plan to stop loading Google Analytics for browsers that send it, and I will update this page when I do.</li>
           <li><strong>Support Emails:</strong> When you write to support@sweeprdeepblock.com, I read your name, email, and note. I use them only to help you.</li>
           <li><strong>Your browsing:</strong> The extension never sends me the links you visit, page text or searches.</li>
         </ul>
@@ -268,11 +277,11 @@
         <h2 class="text-xl font-extrabold text-gray-900">4. Who else handles your data</h2>
         <p>The extension contains no third-party code or trackers. This website uses these companies:</p>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Google Analytics 4 (Measurement ID <code class="text-xs">G-01MNBQSL9K</code>):</strong> Requests go to my own domain first (<code class="text-xs">/metrics</code>), then on to Google with the shortened IP address. I do this so analytics still loads when a browser blocks Google domains.</li>
+          <li><strong>Google Analytics 4 (Measurement ID <code class="text-xs">G-01MNBQSL9K</code>):</strong> Requests go to my own domain first (<code class="text-xs">/metrics</code>). My server cuts your IP address short and removes most link tags before passing them on to Google. Google Analytics cookies are set only after you press Yes (see section 1).</li>
           <li><strong>Stripe, Inc. &amp; PayPal:</strong> Handle checkout payments, billing addresses and fraud checks. Stripe's payment form sets its own cookies on the order page to spot fraud.</li>
           <li><strong>No advertising pixels:</strong> There are no Meta, Reddit, Microsoft UET or other ad pixels on <code class="text-emerald-700 font-semibold">sweeprdeepblock.com</code> or in the extension. I tag some visits by page group, such as comparison pages or the order page, to see where people stop. These tags stay in Google Analytics with the rest of my site stats.</li>
           <li><strong>Cloudflare &amp; Railway:</strong> Provide HTTPS encryption, CDN caching, and backend API hosting.</li>
-          <li><strong>Microsoft Clarity (only while switched on):</strong> If I switch it on, Clarity records how you scroll, click and move around site pages, so I can see where pages confuse people. It never runs on the order, checkout or login pages.</li>
+          <li><strong>Microsoft Clarity (only while switched on):</strong> If I switch it on, Clarity records how you scroll, click and move around site pages, so I can see where pages confuse people. It only runs after you press Yes on the analytics bar, and never on the order, checkout or login pages.</li>
         </ul>
         <p>Google, Microsoft, Stripe, PayPal, Cloudflare and Railway are US companies, so your data may be stored or handled in the US.</p>
         <p>I never sell, rent, or trade your personal data to brokers or marketers.</p>
@@ -303,7 +312,8 @@
           <li><strong>To give you what you paid for (contract):</strong> your email, plan, Pro key, device limit, receipts and support replies.</li>
           <li><strong>Because the law says so (legal obligation):</strong> billing records for HMRC.</li>
           <li><strong>To keep the product working and fair (legitimate interests):</strong> extension status pings, trial and licence checks, the Google account check and stopping key sharing.</li>
-          <li><strong>To see which pages help people (legitimate interests):</strong> site analytics, and Microsoft Clarity while it is switched on. You can object at any time by emailing me.</li>
+          <li><strong>To see which pages help people (your consent):</strong> Google Analytics cookies, and Microsoft Clarity while it is switched on, only after you press Yes on the analytics bar. You can change your mind at any time with the Change my choice button in section 1.</li>
+          <li><strong>To count visits without cookies (legitimate interests):</strong> the visit pings with no cookie ID that go to Google before you choose or after you press No, and the page and click counts my server keeps. You can object at any time by emailing me.</li>
         </ul>
       </section>
 
@@ -313,6 +323,7 @@
           <li><strong>See your data:</strong> Ask for a copy of what I hold about you.</li>
           <li><strong>Fix or delete:</strong> Ask me to correct or erase your account record, device hashes and support messages.</li>
           <li><strong>Object:</strong> Ask me to stop using your data for analytics or pings.</li>
+          <li><strong>Withdraw consent:</strong> Press Change my choice in section 1, then No. Your Google Analytics cookies are deleted straight away.</li>
           <li><strong>No data sale:</strong> Benjamin Cook (trading as Sweepr DeepBlock) never sells personal data.</li>
         </ul>
         <p>To use any right, open the <a href="/support" class="text-emerald-700 underline font-semibold">Support page</a> or email <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-700 underline font-semibold">support@sweeprdeepblock.com</a>.</p>

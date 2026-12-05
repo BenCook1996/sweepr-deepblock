@@ -25,6 +25,7 @@ export {
 
 export const SITE_ORIGIN = 'https://sweeprdeepblock.com';
 export const ASSET_VERSION = '20261122';
+export const NAV_JS_VERSION = '20261205';
 
 export const PRODUCT_FACTS = Object.freeze({
   name: 'SWEEPR Deepblock',
@@ -423,18 +424,25 @@ ${hreflangLinks}  <meta property="og:type" content="${safeOgType}">
   <meta name="twitter:image" content="${safeOgImage}">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=${escapeHtml(assetVersion)}">
   <link rel="stylesheet" href="/style.css?v=${escapeHtml(assetVersion)}">
-  <script src="/nav.js?v=${escapeHtml(assetVersion)}" defer></script>
+  <script src="/nav.js?v=${escapeHtml(NAV_JS_VERSION)}" defer></script>
   <script src="/i18n.js" defer></script>
 ${speculationScript}${jsonLdBlock}  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {

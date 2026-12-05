@@ -36,19 +36,26 @@
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/de.png">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Sweepr DeepBlock Deutsch: Werbeblocker & Cookie-Blocker (MV3)","description":"Blockieren Sie Werbung, Tracker und Usercentrics/Sourcepoint Cookie-Banner nach TDDDG § 25 automatisch ohne eingefrorenes Scrollen.","inLanguage":"de-DE","url":"https://sweeprdeepblock.com/de","datePublished":"2026-10-15","dateModified":"2026-11-23","publisher":{"@type":"Person","@id":"https://sweeprdeepblock.com/#person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"Sweepr DeepBlock","email":"support@sweeprdeepblock.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Startseite","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Deutsch (DE) Hub","item":"https://sweeprdeepblock.com/de"}]},{"@type":"SoftwareApplication","name":"Sweepr DeepBlock","softwareVersion":"1.4.1","applicationCategory":"SecurityApplication","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","url":"https://sweeprdeepblock.com/de","downloadUrl":"https://sweeprdeepblock.com/download","offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"99.99","priceCurrency":"EUR","offerCount":"4","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/pricing"}}]}</script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
