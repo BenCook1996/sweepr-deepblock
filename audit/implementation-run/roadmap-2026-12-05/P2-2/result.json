@@ -1,12 +1,13 @@
 {
  "id": "P2-2",
- "status": "partial",
- "completedAt": "2026-12-05 11:09 UTC",
- "statusNote": "Removed 186 decorative pills on 36 /solutions pages and the hub, the /order software box, laptop mock, blur orbs and modal gradients, and the body, suite card and pricing card gradients. style.css now turns off all backdrop blur. Measured blur went from 3.72 to 0 elements per page and gradients from 3.88 to 2.76 (only primary buttons remain). Browser support is kept as one plain line on the 25 pages where the pill was the only place it was named.",
- "ownerStep": "After the ~24 Dec Prune-Before-Launch Gate and a 14-day GSC CTR baseline (TR-127/128/131/133), delete the same 5 pill lines on the protected fandom-game-wikis-reduce-browser-ram-usage, geeksforgeeks-dev-portals-block-video-ads and investing-tradingview-charts-filter-ai-slop-and-scams pages, adding 'Works in Chrome, Edge, Brave, Opera and Firefox.' where the setup section does not name all five.",
- "review": "Approved in round 1: critic confirmed the browser line is accurate, needed on all 25 pages (Edge/Opera absent elsewhere on 17), and not duplicated; mutation-tested T1-06 still rejects invented rule/CMP counts; 4-width re-measure showed 0 overflow and unchanged home/pricing/order checkout boxes.",
+ "status": "done",
+ "completedAt": "2026-12-05 13:28 UTC",
+ "statusNote": "Removed 186 decorative pills on 36 /solutions pages and the hub, the /order software box, laptop mock, blur orbs and modal gradients, and the body, suite card and pricing card gradients. style.css now turns off all backdrop blur. Measured blur went from 3.72 to 0 elements per page and gradients from 3.88 to 2.76 (only primary buttons remain). Browser support is kept as one plain line on the 25 pages where the pill was the only place it was named. D5 (owner decision 15): the 5 pill lines are gone from the protected fandom, geeksforgeeks and investing-tradingview pages (browser line added on fandom and geeksforgeeks), the eyebrow and 3 pills from brave-macos and thorium, and the 1337x eyebrow pill. The site-wide 'v1.4.1 Live' status pill (TR-132) stays.",
+ "ownerStep": null,
+ "review": "Approved in round 1: critic confirmed the browser line is accurate, needed on all 25 pages (Edge/Opera absent elsewhere on 17), and not duplicated; mutation-tested T1-06 still rejects invented rule/CMP counts; 4-width re-measure showed 0 overflow and unchanged home/pricing/order checkout boxes. D5 review 1: re-probed all 6 pages at 5 widths (0 overflow), tag balance unchanged; approved.",
  "commits": [
-  "29d5bf4"
+  "29d5bf4",
+  "7fb1505"
  ],
  "regrades": [
   {
@@ -388,6 +389,59 @@
    "why": "The nav blur was the last part of this issue; the other open issues keep it at C.",
    "resolved": [
     "Glass card and blurred nav on a plain data page"
+   ]
+  },
+  {
+   "slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "AT8 eyebrow pill",
+    "'v1.4.x Architecture' pill: no reader value",
+    "Aesthetic-Usability Effect (pills)"
+   ]
+  },
+  {
+   "slug": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "to": "D",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "AT7 eyebrow pill",
+    "'v1.4.x Architecture' pill: no reader value",
+    "Aesthetic-Usability Effect (pills)"
+   ]
+  },
+  {
+   "slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "AT12 eyebrow pill",
+    "'v1.4.x Architecture' pill: no reader value"
+   ]
+  },
+  {
+   "slug": "setup__brave-macos-apple-silicon",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "Decorative eyebrow and badge pills ('ARM64 Native', '4 Steps', CTA version pill)"
+   ]
+  },
+  {
+   "slug": "setup__thorium-chromium-browser",
+   "to": "D",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "Decorative eyebrow and badge pills ('Chromium 116+ MV3', '3 Steps', CTA version pill)"
+   ]
+  },
+  {
+   "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "AT1 eyebrow pill"
    ]
   }
  ]

@@ -564,17 +564,15 @@
  "baselineGrade": "D",
  "gradeHistory": [
   {
-   "date": "2026-12-05 05:48 UTC",
-   "actionId": "P1-26",
+   "date": "2026-12-05 10:52 UTC",
+   "actionId": "P2-1",
    "from": "D",
    "to": "C",
-   "why": "Every fact named in the grade rationale is now right and HTML and markdown share one source; held-page footer links, no Product schema, the no-store markdown and small tap targets remain, so it stops at C."
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade."
   }
  ],
  "resolved": [
-  "Not in v1.4.1 fact added",
-  "The privacy row leaves out the analytics this page itself runs",
-  "'Zero browsing logs uploaded' is true, but the extension does send funnel telemetry",
+  "The body link '/login' is a 44x20 tap target",
   "Two hand-maintained copies of the fact sheet have already drifted apart",
   "GA4 is configured twice",
   "The renewal price is missing from the HTML but present in the markdown",
@@ -587,7 +585,10 @@
   "Cognitive Bias",
   "Mental Model",
   "Fogg Behavior Model",
-  "The body link '/login' is a 44x20 tap target",
-  "Glass card and blurred nav on a plain data page"
+  "'Verified' self-label in meta, og, twitter and schema descriptions",
+  "Not in v1.4.1 fact added",
+  "Glass card and blurred nav on a plain data page",
+  "The privacy row leaves out the analytics this page itself runs",
+  "'Zero browsing logs uploaded' is true, but the extension does send funnel telemetry"
  ]
 }

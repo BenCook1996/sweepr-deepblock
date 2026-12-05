@@ -1,18 +1,19 @@
 {
  "id": "P1-5",
  "status": "partial",
- "completedAt": "2026-12-05 05:45 UTC",
- "statusNote": "The checkout success page now shows a receipt read from the verified Stripe subscription: amount paid today, renewal date and price, a link to turn off auto-renew, and the 14-day refund email, falling back to the per-plan renewal line when Stripe data is missing. Suite buyers are told their plan includes Sweepr VPN and Sweepr Cleaner and to sign in with the same email; the h1, intro and plan list use the critic-approved copy and the GA4 purchase block is unchanged.",
- "ownerStep": "1) Confirm Complete Suite buyers can sign in to Sweepr VPN and Sweepr Cleaner with the same email, and that the CRM emails the licence key at purchase. 2) Set SUITE_VPN_DOWNLOAD_URL and SUITE_CLEANER_DOWNLOAD_URL on Railway to the real download pages (until then no app links show). 3) In Stripe test mode buy Monthly, 6-month, Annual and Suite and check the paid amount, renewal date/price and (Suite) app links on the success page.",
- "review": "1 round; critic verified every figure traces to Stripe or the AT3 per-plan fallback, escaping holds against hostile Stripe values, and the head/GA4 scripts are byte-identical to HEAD; noted only non-blocking edge cases.",
+ "completedAt": "2026-12-05 13:18 UTC",
+ "statusNote": "The checkout success page now shows a receipt read from the verified Stripe subscription: amount paid today, renewal date and price, a link to turn off auto-renew, and the 14-day refund email, falling back to the per-plan renewal line when Stripe data is missing. Suite buyers are told their plan includes Sweepr VPN and Sweepr Cleaner and to sign in with the same email; the h1, intro and plan list use the critic-approved copy and the GA4 purchase block is unchanged. D3 (owner decision 7): Suite buyers now get 'Download Sweepr VPN' and 'Download Sweepr Cleaner' buttons that point at the right file or store page for their OS, with the download hubs as the default and no-JS fallback (no env var needed).",
+ "ownerStep": "1) Confirm Complete Suite buyers can sign in to Sweepr VPN and Sweepr Cleaner with the same email, and that the CRM emails the licence key at purchase. 2) In Stripe test mode buy Monthly, 6-month, Annual and Suite and check the paid amount and renewal date/price on the success page. 3) After deploy, buy the Suite (test mode) on Windows, macOS, iPhone and Android and check each Download button opens the right file or store page.",
+ "review": "1 round; critic verified every figure traces to Stripe or the AT3 per-plan fallback, escaping holds against hostile Stripe values, and the head/GA4 scripts are byte-identical to HEAD; noted only non-blocking edge cases. D3: 2 rounds; critic caught that the SUITE_*_DOWNLOAD_URL overrides accepted any https host, now limited to sweeprvpn.com / sweeprcleaner.com.",
  "commits": [
-  "5b1d552"
+  "5b1d552",
+  "faf545c"
  ],
  "regrades": [
   {
    "slug": "ssr__checkout-success",
-   "to": "D",
-   "why": "Receipt facts, renewal/cancel info and Suite fulfilment now present, but the emoji title, dark off-brand theme, 'SWEEPR Deepblock' spelling, Copy-button status bug, missing activation ack and invented fallback email remain.",
+   "to": "C",
+   "why": "Current grade kept (set by P2-9). Receipt, renewal/cancel facts and per-OS Suite download links are present; Front-Load Information, no activation acknowledgement, no 'another browser' onboarding line and the invented fallback account email remain.",
    "resolved": [
     "Provide Helpful Microcopy at Friction Points",
     "Peak-End Rule",

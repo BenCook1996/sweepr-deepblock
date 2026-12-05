@@ -40,13 +40,14 @@
    "fix": "Delete `checked` from #termsConsent and #legalConsent and the auto-tick code at 1968-1971 and 2003-2017; replace both boxes with one sentence above #submitBtn: 'By paying you agree to the Terms and Privacy Policy. Your plan renews at £X on <date> until you cancel in 1 click at /login.' Add one unticked checkbox 'Email me tips and offers (optional)'. Under the email field: 'I save this address to send you one reminder if you do not finish.'",
    "sourcePages": 1,
    "status": "partial",
-   "statusNote": "/order no longer has pre-ticked consent boxes or any auto-tick on wallet or card checkout; a plain sentence above Pay states the terms and renewal prices, and a note under the wallet buttons says paying there accepts the terms. One unticked 'Email me tips and offers (optional)' box is sent with every order and lead and kept in step when ticked or unticked, and a line under the email field says the address is saved for one checkout reminder.",
-   "ownerStep": "Configure sweepr_crm to send at most one checkout reminder and marketing only where marketing_opt_in is true; confirm dropping 'Prices may change with notice' from checkout; before deploy, in Stripe test mode check card, Google Pay and PayPal orders carry marketing_opt_in metadata matching the box and that wallet clicks leave it unticked.",
-   "review": "2 rounds; critic caught the lead opt-in going stale (a withdrawn tick could stay true in the CRM); fixed with a re-post on checkbox change.",
+   "statusNote": "/order no longer has pre-ticked consent boxes or any auto-tick on wallet or card checkout; a plain sentence above Pay states the terms and renewal prices, and a note under the wallet buttons says paying there accepts the terms. One unticked 'Email me tips and offers (optional)' box is sent with every order and lead and kept in step when ticked or unticked, and a line under the email field says the address is saved for one checkout reminder. D1: 'Prices may change with notice' is removed from checkout (not legally required there; /terms section 5 covers Monthly price changes).",
+   "ownerStep": "Configure sweepr_crm to send at most one checkout reminder and marketing only where marketing_opt_in is true. Before deploy, in Stripe test mode check that card, Google Pay and PayPal orders carry marketing_opt_in metadata matching the box and that wallet clicks leave it unticked.",
+   "review": "2 rounds; critic caught the lead opt-in going stale (a withdrawn tick could stay true in the CRM); fixed with a re-post on checkbox change. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
    "commits": [
-    "53a50b4"
+    "53a50b4",
+    "4ac99d3"
    ],
-   "completedAt": "2026-12-05 03:26 UTC"
+   "completedAt": "2026-12-05 13:06 UTC"
   },
   {
    "id": "P0-3",
@@ -119,23 +120,19 @@
    "fix": "privacy.html: apply AT1-AT13; add a 'What leaves your browser' table (data, when, where, retention) covering GA4 via /metrics, extension telemetry device_id, tab-session snapshots (local, opt-in sync) and support tickets; add lawful basis, retention periods, ICO complaint route and controller address. index.html:281 -> 'The extension collects no browsing data. This site uses Google Analytics through my own server (see Privacy).' faq/does-sweepr-deepblock-track-browsing-history: replace the absolutes with the same table; make tab-session sync opt-in (default off).",
    "sourcePages": 6,
    "status": "partial",
-   "statusNote": "privacy.html now has a full 'What leaves your browser' table (when, where, retention) covering GA4, Microsoft Clarity if switched on, extension pings, licence and Google account checks, tab-list sync, order-page email capture, sign-in, referral codes and support, plus lawful basis, transfers and ICO route. False 'zero data' claims were removed from home, the browsing-history FAQ, glossary, reddit, ai-info, tools and download. Tab-session sync is now opt-in (off by default) in the extension, with a test that sync stays empty while off.",
-   "ownerStep": "Confirm whether CLARITY_PROJECT_ID is set in Railway production (if not and never will be, approve removing the Clarity injection and its privacy row together); set the GA4 data retention period and put the exact figure in the privacy table; ship the opt-in sync build to every store (Safari included), then remove the 'Version 1.4.1 turns this on during the trial...' sentence from privacy row 7, the FAQ table and the FAQ JSON-LD.",
-   "review": "2 rounds; critic caught undisclosed Microsoft Clarity, contradictory sync copy, missing order-page lead, sign-in and referral flows, understated licence/Google-check destinations, incomplete ping lists, generator dropping the privacy link, and no negative test for sync-off; all fixed.",
+   "statusNote": "privacy.html now has a full 'What leaves your browser' table (when, where, retention) covering GA4, Microsoft Clarity if switched on, extension pings, licence and Google account checks, tab-list sync, order-page email capture, sign-in, referral codes and support, plus lawful basis, transfers and ICO route. False 'zero data' claims were removed from home, the browsing-history FAQ, glossary, reddit, ai-info, tools and download. Tab-session sync is now opt-in (off by default) in the extension, with a test that sync stays empty while off. D2 (owner decisions 8, 9): the privacy page now states Microsoft Clarity as in use (only after Yes on the analytics bar, never on order, checkout or login pages, matching the server.js consent gate) and GA4 event-level retention as exactly 14 months; the fact sheet, reddit and tools hub use the same Clarity wording.",
+   "ownerStep": "Set CLARITY_PROJECT_ID in Railway production (the privacy page now says Clarity is in use; it only loads once the ID is set); confirm GA4 Admin > Data settings > Data retention is 14 months; ship the opt-in sync build to every store (Safari included), then remove the 'Version 1.4.1 turns this on during the trial...' sentence from privacy row 7, the FAQ table and the FAQ JSON-LD.",
+   "review": "2 rounds; critic caught undisclosed Microsoft Clarity, contradictory sync copy, missing order-page lead, sign-in and referral flows, understated licence/Google-check destinations, incomplete ping lists, generator dropping the privacy link, and no negative test for sync-off; all fixed. D2 review 1: reviewer confirmed the Clarity copy matches the consent-gated injection code and approved.",
    "commits": [
-    "bea4db0"
+    "bea4db0",
+    "7df867f"
    ],
-   "completedAt": "2026-12-05 03:15 UTC",
+   "completedAt": "2026-12-05 13:31 UTC",
    "regraded": [
     {
-     "slug": "privacy",
-     "from": "F",
-     "to": "D"
-    },
-    {
      "slug": "faq__does-sweepr-deepblock-track-browsing-history",
-     "from": "F",
-     "to": "D"
+     "from": "D",
+     "to": "C"
     }
    ]
   },
@@ -162,7 +159,14 @@
    "commits": [
     "e2c0079"
    ],
-   "completedAt": "2026-12-05 04:20 UTC"
+   "completedAt": "2026-12-05 04:20 UTC",
+   "regraded": [
+    {
+     "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+     "from": "F",
+     "to": "D"
+    }
+   ]
   },
   {
    "id": "P0-7",
@@ -183,65 +187,14 @@
    "fix": "Delete index.html:340 and steps[3] at :403; delete the 'AI Search Slop Cleansed' step (vs/index.html:317 and the same block on 8 /vs pages); pricing.html:404 -> 'Strips 229 tracking tags from the links you click.' and :403 heading -> 'Clean Links'; delete the slide-4 figure 'Low-quality AI slop ... filtered cleanly' on the 9 /solutions pages and roblox:256; investing-tradingview :190/:208/:256 -> 'Blocks ads, trackers and cookie banners on these sites.' Add to /ai-info: 'Not in v1.4.1: search-result filtering, scam or fake-shop warnings.'",
    "sourcePages": 23,
    "status": "done",
-   "statusNote": "The AI-slop demo step is gone from the homepage and all 9 /vs pages (5 steps now; step_index keeps 1,2,3,5,6 and the event adds demo_version='5step-2026-12'). The pricing card, the slide-4 AI-slop figure on 10 /solutions pages, the investing winner's body copy and the Roblox/MangaDex metas no longer claim AI-slop, scam or fake-shop filtering; /ai-info (HTML and markdown) and notes.md now say these are not in v1.4.1, and the SEO audit fails if the retired phrases return.",
-   "ownerStep": "On ship day, annotate GA4/CRM dashboards for the 5-step demo (step_index 4 retired, new demo_version param; register it as a GA4 custom dimension) and add the TR-33 correction to the Railway CRM changelog. After the ~24 Dec gate, take the investing-tradingview meta, og/twitter and JSON-LD description ('Hide sponsored clutter, AI slop ...', frozen by TR-58) to the tribunal, and decide the Roblox/MangaDex slug 301s after 28 days of GSC data.",
-   "review": "1 round; the critic found no blocking issues and logged the investing JSON-LD description (still says 'AI slop', frozen with the meta) as an owner step.",
+   "statusNote": "The AI-slop demo step is gone from the homepage and all 9 /vs pages (5 steps now; step_index keeps 1,2,3,5,6 and the event adds demo_version='5step-2026-12'). The pricing card, the slide-4 AI-slop figure on 10 /solutions pages, the investing winner's body copy and the Roblox/MangaDex metas no longer claim AI-slop, scam or fake-shop filtering; /ai-info (HTML and markdown) and notes.md now say these are not in v1.4.1, and the SEO audit fails if the retired phrases return. D5 (owner decision 15): the investing-tradingview meta, og, twitter and TechArticle descriptions no longer say 'AI slop' or '8/8' ('Hide sponsored clutter and malvertising redirects ... Blocks ad hosts before they load ...'); 'AI slop' remains only in the protected slug.",
+   "ownerStep": "On ship day, annotate GA4/CRM dashboards for the 5-step demo (step_index 4 retired, new demo_version param; register it as a GA4 custom dimension) and add the TR-33 correction to the Railway CRM changelog. Decide the Roblox/MangaDex slug 301s after 28 days of GSC data.",
+   "review": "1 round; the critic found no blocking issues and logged the investing JSON-LD description (still says 'AI slop', frozen with the meta) as an owner step. D5 review 1: title/og:title/twitter:title byte-identical, registry baseline re-synced; approved.",
    "commits": [
-    "06b06da"
+    "06b06da",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 03:02 UTC",
-   "regraded": [
-    {
-     "slug": "home",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "vs__adblock-plus",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "vs__adguard-extension",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "vs__brave-shields",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "vs__ghostery-privacy-ad-blocker",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "vs__ublock-origin-lite",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "vs__windscribe-robert-adblock",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
-     "from": "D",
-     "to": "C"
-    },
-    {
-     "slug": "solutions__dex-token-screeners-block-video-ads",
-     "from": "D",
-     "to": "C"
-    }
-   ]
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P0-8",
@@ -264,13 +217,14 @@
    "fix": "test-lab.html lede (AT2): 'Checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers cannot score 8 of 8 here. For a neutral test, try d3ward toolz.' Nav/footer label '8/8 Adblock Test Lab' -> 'Adblock test' in nav.js; remove the '8/8' row from the /benchmarks table; 1337x '0 Video Ads (8/8 Anti-Detection)' -> '0 video ads in my test'.",
    "sourcePages": 11,
    "status": "done",
-   "statusNote": "The Test Lab now says checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers cannot score 8 of 8, and points to d3ward toolz for a neutral test; checks 1 and 7 are renamed and the 'cookie banners' claim is gone from its meta and JSON-LD. The nav and footer label is 'Adblock Test' site-wide, 44 Next Steps cards read 'Run the 8-check Test Lab' with the disclosure, the /benchmarks meta and 8/8 table row are fixed, and the '8/8' phrases on the 1337x winner are removed (TR-122).",
-   "ownerStep": "Non-blocking follow-ups: tribunal decision on the '8/8' copy on protected investing-tradingview (meta + body + card) and the brave-macos / thorium Next Steps cards, and on the held walkthrough title; change testLabScore in /api/benchmarks.json, the CSV and geo-benchmark-feed.json with P1-23/P1-24; annotate GA4 on ship day because cta_click.cta_text for Test Lab links changes.",
-   "review": "1 round; critic approved, agreed with dropping the unevidenced 'in my test' on 1337x and the releases changelog relabel, and logged setup-page 'Live Anti-Detection Test Lab' naming and cookie wording as a follow-up.",
+   "statusNote": "The Test Lab now says checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers cannot score 8 of 8, and points to d3ward toolz for a neutral test; checks 1 and 7 are renamed and the 'cookie banners' claim is gone from its meta and JSON-LD. The nav and footer label is 'Adblock Test' site-wide, 44 Next Steps cards read 'Run the 8-check Test Lab' with the disclosure, the /benchmarks meta and 8/8 table row are fixed, and the '8/8' phrases on the 1337x winner are removed (TR-122). D5 (owner decision 15): the '8/8' copy is gone from the protected investing-tradingview page (description, hero, bullet, table, step 3, FAQ, Next Steps card) and the brave-macos and thorium Next Steps cards now read 'Run the 8-check Test Lab' with the disclosure.",
+   "ownerStep": "Get a tribunal ruling on the held walkthrough title; change testLabScore in /api/benchmarks.json, the CSV and geo-benchmark-feed.json with P1-23/P1-24; annotate GA4 on ship day because cta_click.cta_text for Test Lab links changes.",
+   "review": "1 round; critic approved, agreed with dropping the unevidenced 'in my test' on 1337x and the releases changelog relabel, and logged setup-page 'Live Anti-Detection Test Lab' naming and cookie wording as a follow-up. D5 review 1: 0 '8/8' and no 'passes the Test Lab' claim on the 6 pages; card text matches /tools/test-lab; approved.",
    "commits": [
-    "e63607d"
+    "e63607d",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 03:17 UTC"
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P0-9",
@@ -311,14 +265,15 @@
    "guardrails": "TR-128: on the protected geeksforgeeks page rename only the h2 at :246 (e.g. 'Store screenshots'); FAQ and CTA rewrites wait until after the gate. On the protected 1337x, Fandom and investing-tradingview pages the caption change is not in their closed lists (TR-120, TR-124, TR-133): log a CL-notes-winners conflict and ship there only after its ruling.",
    "fix": "Replace the h2 'Verified screenshots' / 'Verified captures' and figcaptions 'Verified' with 'Store screenshots (marketing images)' on every /solutions page; remove the word 'Verified' from any caption whose image is not a dated capture of that site.",
    "sourcePages": 39,
-   "status": "partial",
-   "statusNote": "On 37 /solutions pages the 'Verified ... Captures' h2 now reads 'Mock-ups and captures (none taken on <site>)' (geeksforgeeks h2 only, per TR-128); 60 store-slide figcaptions start 'Store mock-up: ' and 5 undated capture captions no longer say 'verifying'. Fandom and investing-tradingview are unchanged pending a tribunal ruling.",
-   "ownerStep": "Tribunal/owner: rule on the CL-notes-winners conflict in impl/P0-10/conflict-CL-notes-winners.md (same h2/caption change on protected fandom and investing-tradingview pages), then apply it there.",
-   "review": "1 round; critic approved, re-verified every gallery figure and corrected a stale line reference in the conflict note.",
+   "status": "done",
+   "statusNote": "On 37 /solutions pages the 'Verified ... Captures' h2 now reads 'Mock-ups and captures (none taken on <site>)' (geeksforgeeks h2 only, per TR-128); 60 store-slide figcaptions start 'Store mock-up: ' and 5 undated capture captions no longer say 'verifying'. Fandom and investing-tradingview are unchanged pending a tribunal ruling. D5 (owner decision 15): fandom and investing-tradingview now carry the same change (h2 'Mock-ups and captures (none taken on Fandom / Investing.com)', 'Store mock-up: ' on store-slide captions, 'verifying' -> 'showing'); geeksforgeeks store-slide captions labelled too; 'Verified Research' pills, 'Related Verified Guides' h2s and the 1337x 'Verified Guide' pill and 'Explore verified' intro are gone.",
+   "ownerStep": null,
+   "review": "1 round; critic approved, re-verified every gallery figure and corrected a stale line reference in the conflict note. D5 review 1: every gallery figure re-checked (store-assets slides only relabelled); approved.",
    "commits": [
-    "61eb937"
+    "61eb937",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 03:04 UTC"
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P0-11",
@@ -388,21 +343,15 @@
    "guardrails": "TR-22, TR-47, TR-71, TR-6 approved. TR-33: change only the Safari line at the cookie guide :221. TR-119: on the protected 1337x page replace tokens in place ('150+' -> '160', Safari removed or 'in App Store review'); keep every '1337x' mention, title, h1. TR-25 rejected a new Safari-notify email field: point readers to the support form with a preset 'Safari notify' subject instead.",
    "fix": "Replace every 'Available Now' / 'ships' / 'verified channel' Safari statement with 'Safari: in App Store review. Not live yet.' ios-app.html:411 -> split into 'Desktop extension (Chrome, Edge, Firefox, Brave, Opera): Live' and 'Safari: In App Store review'; vs/pie-adblock.html:209 -> 'Chrome, Edge, Brave, Opera, Firefox (desktop and Android). Safari in App Store review.'; remove Safari from benchmarks.html:185 and :319; 'Get notified' link -> /support?subject=Safari%20notify.",
    "sourcePages": 14,
-   "status": "partial",
-   "statusNote": "Every page that said Safari was live now says Sweepr DeepBlock is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android), with Safari in App Store review. This covers 18 files: ios-app, the setup hub and guides, the vs pages, benchmarks, terms, the cookie guide, the 1337x body tokens, README and the Mac Safari download button. The Safari FAQ now links to the support form with a 'Safari notify' subject filled in.",
-   "ownerStep": "Decide whether to remove iOS and Safari from the JSON-LD operatingSystem on the protected 1337x page (TR-119 only covers body text), and check the new browser list wording in terms.html.",
-   "review": "2 review rounds; the critic caught a leftover 'Safari Web Extension & macOS Setup' label on the download button for Mac Safari visitors, which was fixed in round 2.",
+   "status": "done",
+   "statusNote": "Every page that said Safari was live now says Sweepr DeepBlock is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android), with Safari in App Store review. This covers 18 files: ios-app, the setup hub and guides, the vs pages, benchmarks, terms, the cookie guide, the 1337x body tokens, README and the Mac Safari download button. The Safari FAQ now links to the support form with a 'Safari notify' subject filled in. D5 (owner decision 15): the protected 1337x JSON-LD operatingSystem no longer lists iOS or Safari. The terms.html browser line (rewritten under D1) was re-checked and matches the canonical list.",
+   "ownerStep": null,
+   "review": "2 review rounds; the critic caught a leftover 'Safari Web Extension & macOS Setup' label on the download button for Mac Safari visitors, which was fixed in round 2. D5 review 1: confirmed the 1337x JSON-LD parses without iOS/Safari and the terms browser line is accurate; approved.",
    "commits": [
-    "dbcd1c4"
+    "dbcd1c4",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 04:00 UTC",
-   "regraded": [
-    {
-     "slug": "setup",
-     "from": "F",
-     "to": "D"
-    }
-   ]
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P0-13",
@@ -425,13 +374,14 @@
    "fix": "'Install Free Extension' / 'Free Extension' / 'install ... free' -> 'Start 7-day free trial'; privacy.html:191 -> 'Installing the extension and starting the trial needs no account'; de:159 'Kostenlos installieren' -> '7 Tage kostenlos testen'; fr:159 'Installer gratuitement' -> 'Essai gratuit de 7 jours'; es:159 -> 'Prueba gratis 7 días'.",
    "sourcePages": 9,
    "status": "partial",
-   "statusNote": "Install CTA labels on /de, /fr, /es (and their generator), the geeksforgeeks winner, the solutions and guides hub closing copy and privacy.html now use 7-day trial wording with day-8 pricing where the copy speaks to it; all hrefs unchanged. A TR-45 annotation row was added to notes.md.",
-   "ownerStep": "Tribunal/owner: rule on impl/P0-13/conflict-CL-notes-winners.md (Fandom :295 'Install Free Extension', 1337x :76 'Free Extension'), then apply the label. On deploy day replace PENDING in the notes.md P0-13 row with the live date and add a GA4 annotation so extension_install_started by cta_text is split (TR-45).",
-   "review": "1 round; approved first pass. Critic noted the stale build-category-hubs.mjs template still carries 'Download Free Extension' (non-blocking, generator out of sync).",
+   "statusNote": "Install CTA labels on /de, /fr, /es (and their generator), the geeksforgeeks winner, the solutions and guides hub closing copy and privacy.html now use 7-day trial wording with day-8 pricing where the copy speaks to it; all hrefs unchanged. A TR-45 annotation row was added to notes.md. D5 (owner decision 15): Fandom's closing CTA now reads 'Start 7-Day Free Trial' (href unchanged) and the 1337x header link 'Free Extension' now reads 'Download'; the notes.md TR-45 row lists Fandom.",
+   "ownerStep": "On deploy day replace PENDING in the notes.md P0-13 row with the live date and add a GA4 annotation so extension_install_started by cta_text is split (TR-45); the row now includes the Fandom CTA.",
+   "review": "1 round; approved first pass. Critic noted the stale build-category-hubs.mjs template still carries 'Download Free Extension' (non-blocking, generator out of sync). D5 review 1: confirmed no 'Free Extension' left on the 6 protected pages and hrefs unchanged; approved.",
    "commits": [
-    "b86f533"
+    "b86f533",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 03:55 UTC"
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P0-14",
@@ -455,7 +405,14 @@
    "commits": [
     "2a7c643"
    ],
-   "completedAt": "2026-12-05 04:01 UTC"
+   "completedAt": "2026-12-05 04:01 UTC",
+   "regraded": [
+    {
+     "slug": "home",
+     "from": "D",
+     "to": "C"
+    }
+   ]
   },
   {
    "id": "P0-15",
@@ -668,13 +625,21 @@
    "fix": "Add POST /api/portal/billing-session that creates a Stripe Billing Portal session for the verified customer and returns its URL; add an 'Update card' button in login.html beside Cancel. Until it ships, change login.html:156 to 'Manage your plan and devices. To change your card, email support@sweeprdeepblock.com.' and meta :12 to match.",
    "sourcePages": 1,
    "status": "partial",
-   "statusNote": "New POST /api/portal/billing-session opens Stripe's card-update page, but only for a session proven by the emailed 6-digit code; it picks the Stripe customer from stored ids or the licence-key subscription, and lets past_due and unpaid customers through. The /login portal has an Update card button with an announced status line, and the subtitle and 4 meta descriptions now promise only what exists.",
-   "ownerStep": "In the Stripe Dashboard (test mode, then live), save a Customer Portal configuration with 'Customers can update payment methods' on; turn off customer information update and invoice history if you do not want them shown. After deploy, sign in at /login with the emailed code on a test paid account, click Update card, change the card to 4242 4242 4242 4242 and confirm you land back on /login.",
-   "review": "2 rounds; the critic caught that a shared licence key alone could open the payer's Stripe portal, that the email fallback could pick the wrong Stripe customer, and that past_due customers were locked out. All were fixed and covered by a new test file.",
+   "statusNote": "New POST /api/portal/billing-session opens Stripe's card-update page, but only for a session proven by the emailed 6-digit code; it picks the Stripe customer from stored ids or the licence-key subscription, and lets past_due and unpaid customers through. The /login portal has an Update card button with an announced status line, and the subtitle and 4 meta descriptions now promise only what exists. D1: /login also has an 'Invoices and billing details' button (billing_home flow) that opens the Stripe portal home with invoice history and customer details, behind the same emailed-code gate; a key-only or body-only request gets 401.",
+   "ownerStep": "In the Stripe Dashboard (test mode, then live), save a Customer Portal configuration with payment method update, invoice history and customer information update all on. After deploy, sign in at /login with the emailed code on a test paid account: click Update card, change the card to 4242 4242 4242 4242 and confirm you land back on /login; then click Invoices and billing details and confirm the invoice list shows.",
+   "review": "2 rounds; the critic caught that a shared licence key alone could open the payer's Stripe portal, that the email fallback could pick the wrong Stripe customer, and that past_due customers were locked out. All were fixed and covered by a new test file. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
    "commits": [
-    "a196d74"
+    "a196d74",
+    "4ac99d3"
    ],
-   "completedAt": "2026-12-05 03:28 UTC"
+   "completedAt": "2026-12-05 13:06 UTC",
+   "regraded": [
+    {
+     "slug": "login",
+     "from": "D",
+     "to": "C"
+    }
+   ]
   },
   {
    "id": "P0-24",
@@ -838,14 +803,15 @@
    "guardrails": "TR-58: remove 'Playwire' from the CurseForge meta (no rule file contains it). TR-124/TR-127: on the protected Fandom page change only the step 2 sentence at :222 and remove the ABP-protection clauses (:187, :212); intro rewrites wait until after the gate. TR-53: Arc gets no body or hero swap before the gate; source the dates or remove them. TR-54: the Crunchyroll status card must say the release tests were not run on crunchyroll.com.",
    "fix": "Reddit guide: replace 'hides Reddit promoted posts automatically' and table rows 208-209 with the Zapper path (AT2/AT3); guides hub Twitch card -> AT5; X/Twitter guide :182 -> AT2 (honest limit in the answer box); Temu guide :181 -> temu-AT1 ('it does not judge whether a shop is a scam'); delete the abp_filter_list.txt clauses (crunchyroll :182, :194) and ESPN :175 ABP sentence; CurseForge :169, :175, :200 remove Playwire; Fandom :222 and Fextralife :187/:212/:234-235 -> 'Zaps apply to the wiki you zapped on'; Arc: link The Browser Company announcement beside the first date or delete the dates; Brave DeepStealth :189 -> aiTells final AT5 (keeps 'no shopping-review scanner'); cookie video :162 -> AT9; Test Lab video lines 160-161 -> AT7/AT8 and meta (15/25/30) -> AT10.",
    "sourcePages": 13,
-   "status": "partial",
-   "statusNote": "Unbacked mechanism and scope claims are removed on 13 guides, solutions, setup and video pages. These were the unloaded abp_filter_list.txt mechanism, Playwire on CurseForge, automatic Reddit promoted-post hiding, site-wide Zapper scope on Fandom and Fextralife, the unsourced Arc 15 December cut-off and server-auth claim, and Test Lab video lines that did not match the checks. The honest limits now sit in the X and Temu answer boxes. The Crunchyroll card says the release tests were not run on crunchyroll.com, and the Brave and cookie video copy now uses the critic finals.",
-   "ownerStep": "Confirm a source for the Arc 22 Dec 2026 shutdown date (for example The Browser Company's own post) and add the link beside the first body date on /setup/arc-browser-windows-mac.",
-   "review": "2 rounds. The critic caught a missed abp_filter_list.txt clause on the X/Twitter guide, and a Brave line that falsely said Shields cannot strip tracking tags or hide elements. Both are fixed.",
+   "status": "done",
+   "statusNote": "Unbacked mechanism and scope claims are removed on 13 guides, solutions, setup and video pages. These were the unloaded abp_filter_list.txt mechanism, Playwire on CurseForge, automatic Reddit promoted-post hiding, site-wide Zapper scope on Fandom and Fextralife and the Arc server-auth claim, and Test Lab video lines that did not match the checks. The honest limits now sit in the X and Temu answer boxes. The Crunchyroll card says the release tests were not run on crunchyroll.com, and the Brave and cookie video copy now uses the critic finals. D2 (owner decision 12): the Arc page now links TechCrunch (22 Oct 2026) beside the first 22 December 2026 date, and the 15 December date is kept as the reported last day to request a copy of Arc account data, sourced to Unite.ai.",
+   "ownerStep": null,
+   "review": "2 rounds. The critic caught a missed abp_filter_list.txt clause on the X/Twitter guide, and a Brave line that falsely said Shields cannot strip tracking tags or hide elements. Both are fixed. D2 review 1: reviewer re-fetched TechCrunch (22 Dec shutdown) and Unite.ai (15 Dec data-request deadline); both support the copy; approved.",
    "commits": [
-    "8988446"
+    "8988446",
+    "7df867f"
    ],
-   "completedAt": "2026-12-05 03:03 UTC"
+   "completedAt": "2026-12-05 12:40 UTC"
   },
   {
    "id": "P0-29",
@@ -876,6 +842,11 @@
      "slug": "faq__how-229-url-tracker-stripping-works",
      "from": "D",
      "to": "C"
+    },
+    {
+     "slug": "privacy",
+     "from": "F",
+     "to": "D"
     }
    ]
   },
@@ -919,14 +890,22 @@
    "guardrails": "TR-94: plan cards and view_item_list stay unchanged; this edit touches labels and claims only.",
    "fix": "Delete 'Prices may change with notice.' at order.html:713 and add to terms.html pricing section: 'Your renewal price stays the same as the price you signed up at while your subscription stays active.' (if the owner will not commit, delete 'I never raise prices in Year 2' at pricing.html:491 instead). pricing.html:205 'Most Popular · Best Value' -> 'Lowest monthly cost' (true: £2.50/mo); delete the unnamed 'Typical Competitor' row at :449 until a dated, sourced figure exists. index.html: delete 212-223 and 43-64; if a real unfinished order exists show 'You left an order unfinished. Resume order ->' with no scarcity wording.",
    "sourcePages": 3,
-   "status": "partial",
-   "statusNote": "Pricing drops the unbacked 'Most Popular' ribbon (now '£2.50 a month, paid yearly') and the unnamed 'Typical Competitor' row and £19/£99 line; every renewal claim on /pricing, its meta and the /vs hub is now scoped to what terms section 3 backs, and 'I never raise prices in Year 2' is gone. The homepage 'offer is still reserved' banner is now neutral resume copy that only shows for a real order draft and resumes the chosen plan.",
-   "ownerStep": "Decide whether to add an explicit Price Lock clause to /terms section 3 (suggested wording in P0-31/exec.md); it is a new legal commitment and needs your sign-off.",
-   "review": "2 rounds; critic caught three unscoped 'every plan flat' / 'never raise' / 'zero Year-2 hikes' promises (pricing glue card, FAQ, meta tags) that covered Monthly beyond terms section 3, plus a wrong reading in the notes; all fixed, plus the same claim on /vs.",
+   "status": "done",
+   "statusNote": "Owner chose to remove price-lock claims rather than add a clause. Every 'Locked-In' claim is gone (order.html static subheadline, its currency swap, and the renewal_transparency A/B arm in server.js), and 'flat' pricing wording is scoped to yearly and 6-month renewals that terms section 3 backs. Earlier: 'Most Popular', the competitor anchor and 'I never raise prices in Year 2' were removed.",
+   "ownerStep": null,
+   "review": "2 rounds; critic caught three unscoped 'every plan flat' / 'never raise' / 'zero Year-2 hikes' promises (pricing glue card, FAQ, meta tags) that covered Monthly beyond terms section 3, plus a wrong reading in the notes; all fixed, plus the same claim on /vs. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
    "commits": [
-    "4d8566a"
+    "4d8566a",
+    "4ac99d3"
    ],
-   "completedAt": "2026-12-05 05:17 UTC"
+   "completedAt": "2026-12-05 13:31 UTC",
+   "regraded": [
+    {
+     "slug": "order",
+     "from": "F",
+     "to": "D"
+    }
+   ]
   },
   {
    "id": "P1-1",
@@ -946,13 +925,14 @@
    "fix": "1) Webhook: handle invoice.payment_failed -> mark account 'payment_issue', keep Pro 7 days. 2) server.js:6153-6154: past_due -> 200 {status:'past_due', graceUntil} instead of 403. 3) background.js:1637-1666: on past_due show popup card 'Your last payment failed. Update your card to keep blocking on. Update card ->' linking /login?action=update_card (Stripe Billing Portal). 4) Turn on Stripe Smart Retries and Stripe failed-payment emails until the CRM sends its own. 5) Handle invoice.upcoming (7 days before annual renewal): email 'Your Sweepr DeepBlock plan renews at £X on <date>. Cancel in 1 click at /login.' and state the reminder on refund.html.",
    "sourcePages": 2,
    "status": "partial",
-   "statusNote": "A failed renewal (past_due) now keeps Pro on for 7 days from the first unpaid invoice, then the server answers 403 past_due and the extension pauses Pro with 'Your last payment failed' and an Update card link to /login?action=update_card. The Stripe webhook handles invoice.payment_failed and invoice.paid, /login shows a payment-failed status, and refund.html has a Failed Payment bullet. No renewal reminder email or copy was published, because it depends on Stripe settings that are not yet on.",
-   "ownerStep": "In Stripe (test then live): turn on Smart Retries, failed-payment and expiring-card emails, and upcoming-renewal emails at 7 days with Manage link https://sweeprdeepblock.com/login; add invoice.payment_failed, invoice.paid and invoice.upcoming to the /api/webhooks/stripe endpoint; set 'If all retries for a payment fail' to cancel or mark unpaid; confirm the P0-23 Customer Portal config. Then add the Renewal Reminder bullet to refund.html (exec.md owner step 2), have the CRM return grace_until for past_due, and release the extension update to the stores.",
-   "review": "2 rounds; critic caught the grace restarting each billing period while Stripe left the sub past_due, refund copy promising a card page that depends on an unconfirmed portal setting, the JWS offline path granting lapsed past_due tokens, and the offline-session path ignoring lapsed grace; all fixed.",
+   "statusNote": "A failed renewal (past_due) now keeps Pro on for 7 days from the first unpaid invoice, then the server answers 403 past_due and the extension pauses Pro with 'Your last payment failed' and an Update card link to /login?action=update_card. The Stripe webhook handles invoice.payment_failed and invoice.paid, /login shows a payment-failed status, and refund.html has a Failed Payment bullet. D1: terms, refund and pricing now say Pro keeps working for 7 days, carries on or turns back on if a later try works, and the plan is cancelled if the last try fails. No renewal reminder copy is published yet, because it depends on Stripe settings that are not yet on.",
+   "ownerStep": "In Stripe (test then live): turn on Smart Retries with a retry window of at least 7 days (so Pro's 7-day grace always ends before the plan is cancelled), and set 'If all retries for a payment fail' to cancel the subscription, so it is cancelled after the last failed retry. Turn on failed-payment and expiring-card emails and upcoming-renewal emails at 7 days with Manage link https://sweeprdeepblock.com/login; add invoice.payment_failed, invoice.paid and invoice.upcoming to the /api/webhooks/stripe endpoint. Then add the Renewal Reminder bullet to refund.html (P1-1/exec.md owner step 2), have the CRM return grace_until for past_due, and release the extension update to the stores.",
+   "review": "2 rounds; critic caught the grace restarting each billing period while Stripe left the sub past_due, refund copy promising a card page that depends on an unconfirmed portal setting, the JWS offline path granting lapsed past_due tokens, and the offline-session path ignoring lapsed grace; all fixed. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
    "commits": [
-    "22c387a"
+    "22c387a",
+    "4ac99d3"
    ],
-   "completedAt": "2026-12-05 05:04 UTC"
+   "completedAt": "2026-12-05 13:06 UTC"
   },
   {
    "id": "P1-2",
@@ -994,20 +974,14 @@
    "fix": "verify-otp returns plan name, current_period_end and next amount; render 'Annual plan · renews at £29.99 on 12 Jan 2027' above Cancel. Add 'Switch plan' calling /api/portal/switch-plan. Cancel shows an inline confirm 'Cancel auto-renew? You keep Pro until <date>.' and a 'Resume auto-renew' button afterwards. For orders under 14 days add 'Request refund' that opens a billing ticket with the order ID and confirms 'Refund requested. I will reply within 1 working day.' Add autocomplete='email' and autocomplete='one-time-code' and submit on the 6th digit; device 'Remove' asks 'Remove this browser? It will stop blocking.'",
    "sourcePages": 3,
    "status": "partial",
-   "statusNote": "A customer who signs in with the emailed code now sees their plan name, next charge date and amount, all read from Stripe. They also get 'Request refund' for orders under 14 days (opens a billing ticket), 'Switch plan' (Stripe portal subscription_update) and 'Resume auto-renew' after cancelling. Device Remove now asks to confirm. Sign-in follows TR-83: one generic reply, autocomplete attributes, and 'I already have a code' that makes no network call. The cancel button label 'Cancel renewal' now matches across the FAQ, the FAQ hub, terms and refund, including JSON-LD.",
-   "ownerStep": "Turn on plan switching in the Stripe Customer Portal configuration (test, then live). Run Stripe test mode for the summary, cancel, resume, refund request and switch. Do a manual OTP run with a paying email and a non-existent email to confirm the TR-83 identical reply. Confirm whether renewals are refundable from the portal.",
-   "review": "2 rounds. The critic caught the old '1-Click Cancel Auto-Renewal' label still given as the step on 4 pages (2 of them in FAQPage JSON-LD) and one old resend error line. Both are fixed. Security (OTP-only billing actions, no email-based Stripe lookup) passed in round 1.",
+   "statusNote": "A customer who signs in with the emailed code now sees their plan name, next charge date and amount, all read from Stripe. They also get 'Request refund' for orders under 14 days (opens a billing ticket), 'Switch plan' (Stripe portal subscription_update) and 'Resume auto-renew' after cancelling. Device Remove now asks to confirm. Sign-in follows TR-83: one generic reply, autocomplete attributes, and 'I already have a code' that makes no network call. The cancel button label 'Cancel renewal' now matches across the FAQ, the FAQ hub, terms and refund, including JSON-LD. D1: refund requests from the portal are confirmed by the owner and the refund, pricing and terms copy describe the Request refund button (orders under 14 days) and the invoices page.",
+   "ownerStep": "Turn on plan switching in the Stripe Customer Portal configuration (test, then live), listing only the Pro monthly, 6-month and annual prices. Run Stripe test mode for the summary, cancel, resume, refund request, invoices page and switch. Do a manual OTP run with a paying email and a non-existent email to confirm the TR-83 identical reply.",
+   "review": "2 rounds. The critic caught the old '1-Click Cancel Auto-Renewal' label still given as the step on 4 pages (2 of them in FAQPage JSON-LD) and one old resend error line. Both are fixed. Security (OTP-only billing actions, no email-based Stripe lookup) passed in round 1. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
    "commits": [
-    "d0f1b09"
+    "d0f1b09",
+    "4ac99d3"
    ],
-   "completedAt": "2026-12-05 05:43 UTC",
-   "regraded": [
-    {
-     "slug": "login",
-     "from": "D",
-     "to": "C"
-    }
-   ]
+   "completedAt": "2026-12-05 13:06 UTC"
   },
   {
    "id": "P1-4",
@@ -1048,13 +1022,14 @@
    "fix": "server.js:3123-3210: add 'Charged £X today. Renews at £Y on <date>. 14-day refund: email support@sweeprdeepblock.com.'; for plan==='suite_annual' add 'Your Suite includes Sweepr VPN (<download link>) and Sweepr Cleaner (<download link>). Sign in with the same email.'",
    "sourcePages": 1,
    "status": "partial",
-   "statusNote": "The checkout success page now shows a receipt read from the verified Stripe subscription: amount paid today, renewal date and price, a link to turn off auto-renew, and the 14-day refund email, falling back to the per-plan renewal line when Stripe data is missing. Suite buyers are told their plan includes Sweepr VPN and Sweepr Cleaner and to sign in with the same email; the h1, intro and plan list use the critic-approved copy and the GA4 purchase block is unchanged.",
-   "ownerStep": "1) Confirm Complete Suite buyers can sign in to Sweepr VPN and Sweepr Cleaner with the same email, and that the CRM emails the licence key at purchase. 2) Set SUITE_VPN_DOWNLOAD_URL and SUITE_CLEANER_DOWNLOAD_URL on Railway to the real download pages (until then no app links show). 3) In Stripe test mode buy Monthly, 6-month, Annual and Suite and check the paid amount, renewal date/price and (Suite) app links on the success page.",
-   "review": "1 round; critic verified every figure traces to Stripe or the AT3 per-plan fallback, escaping holds against hostile Stripe values, and the head/GA4 scripts are byte-identical to HEAD; noted only non-blocking edge cases.",
+   "statusNote": "The checkout success page now shows a receipt read from the verified Stripe subscription: amount paid today, renewal date and price, a link to turn off auto-renew, and the 14-day refund email, falling back to the per-plan renewal line when Stripe data is missing. Suite buyers are told their plan includes Sweepr VPN and Sweepr Cleaner and to sign in with the same email; the h1, intro and plan list use the critic-approved copy and the GA4 purchase block is unchanged. D3 (owner decision 7): Suite buyers now get 'Download Sweepr VPN' and 'Download Sweepr Cleaner' buttons that point at the right file or store page for their OS, with the download hubs as the default and no-JS fallback (no env var needed).",
+   "ownerStep": "1) Confirm Complete Suite buyers can sign in to Sweepr VPN and Sweepr Cleaner with the same email, and that the CRM emails the licence key at purchase. 2) In Stripe test mode buy Monthly, 6-month, Annual and Suite and check the paid amount and renewal date/price on the success page. 3) After deploy, buy the Suite (test mode) on Windows, macOS, iPhone and Android and check each Download button opens the right file or store page.",
+   "review": "1 round; critic verified every figure traces to Stripe or the AT3 per-plan fallback, escaping holds against hostile Stripe values, and the head/GA4 scripts are byte-identical to HEAD; noted only non-blocking edge cases. D3: 2 rounds; critic caught that the SUITE_*_DOWNLOAD_URL overrides accepted any https host, now limited to sweeprvpn.com / sweeprcleaner.com.",
    "commits": [
-    "5b1d552"
+    "5b1d552",
+    "faf545c"
    ],
-   "completedAt": "2026-12-05 05:45 UTC"
+   "completedAt": "2026-12-05 13:18 UTC"
   },
   {
    "id": "P1-6",
@@ -1101,7 +1076,39 @@
    "commits": [
     "ad61d9e"
    ],
-   "completedAt": "2026-12-05 05:04 UTC"
+   "completedAt": "2026-12-05 05:04 UTC",
+   "regraded": [
+    {
+     "slug": "vs__adblock-plus",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "vs__adguard-extension",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "vs__brave-shields",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "vs__ghostery-privacy-ad-blocker",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "vs__windscribe-robert-adblock",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "vs__ublock-origin-lite",
+     "from": "D",
+     "to": "C"
+    }
+   ]
   },
   {
    "id": "P1-8",
@@ -1289,7 +1296,14 @@
    "commits": [
     "20f61c7"
    ],
-   "completedAt": "2026-12-05 05:50 UTC"
+   "completedAt": "2026-12-05 05:50 UTC",
+   "regraded": [
+    {
+     "slug": "setup",
+     "from": "F",
+     "to": "D"
+    }
+   ]
   },
   {
    "id": "P1-16",
@@ -1312,7 +1326,24 @@
    "commits": [
     "c1326c2"
    ],
-   "completedAt": "2026-12-05 05:05 UTC"
+   "completedAt": "2026-12-05 05:05 UTC",
+   "regraded": [
+    {
+     "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "solutions__dex-token-screeners-block-video-ads",
+     "from": "D",
+     "to": "C"
+    }
+   ]
   },
   {
    "id": "P1-17",
@@ -1356,13 +1387,14 @@
    "fix": "Replace 'SWEEPR Deepblock', 'SWEEPR DeepBlock' and 'SWEEPR DEEPBLOCK' with 'Sweepr DeepBlock'; 'Total Tab & RAM Tamer', 'Tab & RAM Saver', 'Tab Sleeper', 'Tab Tamer', 'RAM Tamer' with 'Tab & RAM Tamer'; popup.html:1083 'Hibernate Idle Tabs' -> 'Tab & RAM Tamer: sleep idle tabs after 10 min'; terms.html:196 -> 'Benjamin Cook, a UK sole trader trading as Sweepr DeepBlock (\"I\", \"me\", \"my\")'.",
    "sourcePages": 22,
    "status": "partial",
-   "statusNote": "'Total Tab & RAM Tamer' and its variants are now 'Tab & RAM Tamer' across site copy, JSON-LD featureList, extension popup/welcome/background, store listing text, pad.xml, geo-benchmark-feed.json and the Chocolatey nuspec, and body copy uses one brand spelling, 'Sweepr DeepBlock'. GA4 cta_text values are pinned with data-cta-text so reporting does not break.",
-   "ownerStep": "Paste the updated dist/store-listings/<locale>.md feature lines into Chrome, Edge, Firefox and Opera listings and ship the extension string changes in the next store release; re-render slide-5-ram-tamer-privacy.png and other creatives showing the old names; get a tribunal ruling before recasing 'SWEEPR Deepblock' in registry/held page heads, store extName and generator templates.",
-   "review": "2 rounds; critic caught the old feature name left in the served pad.xml and geo-benchmark-feed.json and in the Chocolatey nuspec description; all fixed.",
+   "statusNote": "'Total Tab & RAM Tamer' and its variants are now 'Tab & RAM Tamer' across site copy, JSON-LD featureList, extension popup/welcome/background, store listing text, pad.xml, geo-benchmark-feed.json and the Chocolatey nuspec, and body copy uses one brand spelling, 'Sweepr DeepBlock'. GA4 cta_text values are pinned with data-cta-text so reporting does not break. D5 (owner decision 15): on the 6 protected winners 'SWEEPR Deepblock' is now 'Sweepr DeepBlock' in meta, og:site_name, og/twitter descriptions, author and JSON-LD; <title>, og:title, twitter:title and data-cta-text values keep the old casing for ranking and GA4 continuity.",
+   "ownerStep": "Paste the updated dist/store-listings/<locale>.md feature lines into Chrome, Edge, Firefox and Opera listings and ship the extension string changes in the next store release; re-render slide-5-ram-tamer-privacy.png and other creatives showing the old names; get a tribunal ruling before recasing 'SWEEPR Deepblock' in the non-protected registry/held page heads, store extName and generator templates (the 6 protected winners are done).",
+   "review": "2 rounds; critic caught the old feature name left in the served pad.xml and geo-benchmark-feed.json and in the Chocolatey nuspec description; all fixed. D5 review 1: confirmed the only remaining old casing is in pinned title/og:title/twitter:title and data-cta-text; approved.",
    "commits": [
-    "87d01cb"
+    "87d01cb",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 09:23 UTC"
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P1-19",
@@ -1383,14 +1415,22 @@
    "guardrails": "TR-66: one GBP figure with its source URL and access date across /vs/total-adblock:179, :208 and the video page; title, h1, slug untouched. TR-69: edits limited to sourcing and price cells plus removing false or unsourced statements; keep FKGL <= 8.5, 'I' voice, title, h1, slug. TR-76: /vs/total-adblock and /vs/ublock-origin-lite titles drop '[Just Updated]' and 'Honest MV3 Test' -> 'Honest MV3 Comparison'.",
    "fix": "Replace every '£99 / ~$99 / near $100' Year-2 claim with 'about £99 in year 2 (checked <date>, screenshot)' linking a dated checkout screenshot under /img/proof/; if no screenshot exists, delete the figure. Remove all '$' figures on UK pages; source or delete the '$40/yr ABP Premium' claim and the named-individual claims on /vs/pie-adblock.",
    "sourcePages": 9,
-   "status": "partial",
-   "statusNote": "Unsourced Total Adblock year-2 prices were removed site-wide (cells now say 'Not checked yet'), USD figures and the 'Typical Competitor' row are gone from UK pages, and the named-individual claims on /vs/pie-adblock were deleted. ABP Premium and Pie claims now link dated sources (adblockplus.org/premium, pie.org, Pie's 3 Dec 2025 blog), and the TR-75 meta swaps were applied without touching titles, h1s or slugs.",
-   "ownerStep": "From a UK browser, save a dated Total Adblock checkout screenshot as website/img/proof/total-adblock-checkout-YYYY-MM-DD.png, then put one GBP year-2 figure with that link into all TR-66 places at once (vs/total-adblock price cell, video transcript 00:00, plus vs/index and benchmarks cells); re-check adblockplus.org/premium, pie.org and the blog.pie.org rewards post before merge.",
-   "review": "2 rounds; critic re-fetched all 3 external sources and caught an unsupported 'rewards ended in Dec 2025' date claim in 2 places, fixed in round 2.",
+   "status": "done",
+   "statusNote": "Owner chose to show no competitor price. Unsourced Total Adblock year-2 prices, USD figures and the 'Typical Competitor' row are gone; the remaining cells now say 'Not shown here' (vs/total-adblock points to Total Adblock's own site), and a site-wide scan finds only Sweepr DeepBlock's own prices. Named-individual claims on /vs/pie-adblock were removed and ABP Premium and Pie claims link dated sources.",
+   "ownerStep": null,
+   "review": "2 rounds; critic re-fetched all 3 external sources and caught an unsupported 'rewards ended in Dec 2025' date claim in 2 places, fixed in round 2. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
    "commits": [
-    "14f7a67"
+    "14f7a67",
+    "4ac99d3"
    ],
-   "completedAt": "2026-12-05 05:04 UTC"
+   "completedAt": "2026-12-05 13:32 UTC",
+   "regraded": [
+    {
+     "slug": "videos__total-adblock-cancel-comparison",
+     "from": "F",
+     "to": "D"
+    }
+   ]
   },
   {
    "id": "P1-20",
@@ -1468,13 +1508,14 @@
    "fix": "order.html header: remove the fixed height/overflow-hidden so 'Complete Your Sweepr DeepBlock Order' wraps; fix the 8 order and 13 site contrast pairs to >= 4.5:1; 1337x links color #0f5132 on white; welcome DIV.flex.flex-wrap add min-width:0 and A.btn max-width:100%; benchmarks table wrap in <div class='overflow-x-auto'> or stack rows under 640px; investing-tradingview remove the 83px fixed-width element at tablet; nav link group md:flex -> lg:flex and hamburger md:hidden -> lg:hidden.",
    "sourcePages": 5,
    "status": "done",
-   "statusNote": "The desktop nav now switches to the hamburger menu below 1024px on all 130 nav pages, nav.js and the page shell, so the 768px logo and language-switcher collisions are gone. The order page h1 is visible, contrast fails on order, 1337x (CSS only) and welcome are fixed, and sideways overflow on benchmarks, investing-tradingview, refund, the MV3 YouTube guide and the RAM calculator is gone. Rendered failures dropped from 93 to 5 (all intentional test-lab ad bait) plus the 1337x item below.",
-   "ownerStep": "Follow-up under TR-118: solutions/1337x-torrent-indexer-block-video-ads has <main> 18px wider than a 360px screen. It is a protected winner where only the CSS contrast fix was allowed before the ~24 Dec Prune-Before-Launch Gate; fix it in the post-gate template port (or get a tribunal ruling first).",
-   "review": "2 rounds; critic caught long refund links overflowing at 320-360px and a nowrap CTA on the MV3 YouTube guide pushing 38px past a 320px screen; both fixed and re-measured clean at 320/360/390.",
+   "statusNote": "The desktop nav now switches to the hamburger menu below 1024px on all 130 nav pages, nav.js and the page shell, so the 768px logo and language-switcher collisions are gone. The order page h1 is visible, contrast fails on order, 1337x (CSS only) and welcome are fixed, and sideways overflow on benchmarks, investing-tradingview, refund, the MV3 YouTube guide and the RAM calculator is gone. Rendered failures dropped from 93 to 5 (all intentional test-lab ad bait) plus the 1337x item below. D5 (owner decision 15): the 1337x follow-up is fixed with one CSS rule in the page's own head style (main fills the width minus its 48px padding); 0 overflow at 320/360/390/768 and the 1440 desktop box is unchanged.",
+   "ownerStep": null,
+   "review": "2 rounds; critic caught long refund links overflowing at 320-360px and a nowrap CTA on the MV3 YouTube guide pushing 38px past a 320px screen; both fixed and re-measured clean at 320/360/390. D5 review 1: re-measured in headless Chrome against HEAD (main 0..378 at 360 before, 0..360 after; 216..1224 at 1440 both); approved.",
    "commits": [
-    "c84534e"
+    "c84534e",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 10:17 UTC"
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P1-23",
@@ -1517,20 +1558,14 @@
    "fix": "Split checks into Blocking (ad and tracker requests, no extension DOM flag) and Stealth (anti-adblock detection); drop the dataset.sweeprExtensionActive requirement from check 1 (test-lab.html:448, :598); raise timeouts (IMA 300ms -> 3000ms, GPT 40ms -> 2000ms); publish a dated table of 4 blockers run on the same Chrome version the same day with screenshots; cut the referral card to two actions (Copy link, Share) and create the code on click (TR-154).",
    "sourcePages": 1,
    "status": "blocked",
-   "statusNote": "The Test Lab now scores 4 blocking checks and 4 stealth checks. Check 6 is a built-in function integrity check, so 8/8 can be reached. No check reads a Sweepr DeepBlock flag. Timeouts are 3 s, the referral card has 2 actions and discloses the 14-day trial and 180-day cap, and the probe CSP is scoped to /tools/test-lab. The 44 Next Steps cards, the shared result page, benchmarks and the Dailymotion page now describe the checks correctly. Product note: Sweepr DeepBlock itself currently scores 'Detected' on check 6 (free and Pro), because DeepStealth's getComputedStyle, getBoundingClientRect and offset* wrappers are not masked with markNative. Fixing that needs a separate extension action. The '8-check Test Lab to confirm full DeepStealth protection' wording at 1337x:141 needs a tribunal decision (TR-120/TR-122).",
-   "ownerStep": "After deploy, purge the Cloudflare cache for /tools/test-lab. Then, on one machine on the same day and Chrome version, run the test in fresh default profiles for uBlock Origin Lite, AdGuard, AdBlock Plus, Sweepr DeepBlock (Pro trial) and no blocker, and screenshot the score card and all 8 cards. Check that network-only blockers show check 6 'Not detected'; if every profile shows 'Detected', the live gtag.js or a Cloudflare-injected script is changing a built-in. Then publish the dated table in 'How other blockers score' and update testLabScore in /api/benchmarks.json, /benchmarks.csv and geo-benchmark-feed.json. Also add the GA4 ship-day annotation and ask the tribunal to rule on 1337x:141.",
-   "review": "3 rounds. Round 1 caught that check 6 rewarded DeepStealth's detectable stand-in, plus stale 'needs Sweepr DeepBlock' copy on 3 pages. Round 2 caught that check 6 mirrored check 1, so 8/8 could not be reached. Round 3 confirmed 8/8 in headless Chrome, with check 6 independent of check 1 and no third-party script.",
+   "statusNote": "The Test Lab now scores 4 blocking checks and 4 stealth checks. Check 6 is a built-in function integrity check, so 8/8 can be reached. No check reads a Sweepr DeepBlock flag. Timeouts are 3 s, the referral card has 2 actions and discloses the 14-day trial and 180-day cap, and the probe CSP is scoped to /tools/test-lab. The 44 Next Steps cards, the shared result page, benchmarks and the Dailymotion page now describe the checks correctly. Product note: Sweepr DeepBlock itself currently scores 'Detected' on check 6 (free and Pro), because DeepStealth's getComputedStyle, getBoundingClientRect and offset* wrappers are not masked with markNative. Fixing that needs a separate extension action. The '8-check Test Lab to confirm full DeepStealth protection' wording at 1337x:141 needs a tribunal decision (TR-120/TR-122). D5 (owner decision 15): the 1337x setup step no longer says the Test Lab confirms full DeepStealth protection; it now says 'run the 8-check Test Lab to test your ad blocker in this browser'.",
+   "ownerStep": "After deploy, purge the Cloudflare cache for /tools/test-lab. Then, on one machine on the same day and Chrome version, run the test in fresh default profiles for uBlock Origin Lite, AdGuard, AdBlock Plus, Sweepr DeepBlock (Pro trial) and no blocker, and screenshot the score card and all 8 cards. Check that network-only blockers show check 6 'Not detected'; if every profile shows 'Detected', the live gtag.js or a Cloudflare-injected script is changing a built-in. Then publish the dated table in 'How other blockers score' and update testLabScore in /api/benchmarks.json, /benchmarks.csv and geo-benchmark-feed.json. Also add the GA4 ship-day annotation.",
+   "review": "3 rounds. Round 1 caught that check 6 rewarded DeepStealth's detectable stand-in, plus stale 'needs Sweepr DeepBlock' copy on 3 pages. Round 2 caught that check 6 mirrored check 1, so 8/8 could not be reached. Round 3 confirmed 8/8 in headless Chrome, with check 6 independent of check 1 and no third-party script. D5 review 1: confirmed the 1337x line makes no result claim; the real-browser run is still the blocker.",
    "commits": [
-    "43da02d"
+    "43da02d",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 06:06 UTC",
-   "regraded": [
-    {
-     "slug": "tools__test-lab",
-     "from": "F",
-     "to": "D"
-    }
-   ]
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P1-25",
@@ -1572,20 +1607,14 @@
    "fix": "Create FACT_SHEET in server.js feeding both ai-info.html and the markdown route; add the missing facts (renewal £4.99, day-8 pause, Firefox Android, 160 CMPs vs 36,019 rules, no lifetime plan, 'Not in v1.4.1: search-result filtering, scam or fake-shop warnings').",
    "sourcePages": 1,
    "status": "partial",
-   "statusNote": "One FACT_SHEET object now builds both the /ai-info HTML and its Accept: text/markdown version, so they cannot drift; it adds the £4.99 renewal, the day-8 lock, Firefox Android, CMPs (not rules), DeepStealth, the element zapper, the Not in v1.4.1 row and an install link, under four plain h2 sections. The clickbait title, 'Verified' badge, glass card and duplicate GA4 block are gone, dateModified is set, and a test checks every fact against notes.md section 1 and the extension files.",
-   "ownerStep": "Deploy before the ~24 Dec gate; recheck the Accept: text/markdown response for /ai-info through Cloudflare; check GA4 DebugView shows exactly one page_view on /ai-info and on one /faq page; run the Rich Results Test; if the deploy is after 5 Dec 2026, update UPDATED in scripts/lib/fact-sheet.cjs and dateModified in ai-info.html to the real edit date and rerun node scripts/build-ai-info.mjs. Decide whether to drop 'Verified' from the meta description.",
-   "review": "1 round; critic checked every fact against notes.md and code (prices, trial/day 8, 36,019 rules, 160 CMPs, Safari, AI-slop/fake-shop absent), confirmed no sitemap/IndexNow entry and that the nav.js gtag('js') guard keeps consent-default first on all pages; approved with 3 non-blocking notes.",
+   "statusNote": "One FACT_SHEET object now builds both the /ai-info HTML and its Accept: text/markdown version, so they cannot drift; it adds the £4.99 renewal, the day-8 lock, Firefox Android, CMPs (not rules), DeepStealth, the element zapper, the Not in v1.4.1 row and an install link, under four plain h2 sections. The clickbait title, 'Verified' badge, glass card and duplicate GA4 block are gone, dateModified is set, and a test checks every fact against notes.md section 1 and the extension files. D2 (owner decision 11): 'Verified' is dropped from the meta, og, twitter and JSON-LD descriptions, now 'Fact sheet for Sweepr DeepBlock v1.4.1: rule counts, prices, browser support and what data leaves your browser.', with a test that the page never says Verified.",
+   "ownerStep": "Deploy before the ~24 Dec gate; recheck the Accept: text/markdown response for /ai-info through Cloudflare; check GA4 DebugView shows exactly one page_view on /ai-info and on one /faq page; run the Rich Results Test; if the deploy is after 5 Dec 2026, update UPDATED in scripts/lib/fact-sheet.cjs and dateModified in ai-info.html to the real edit date and rerun node scripts/build-ai-info.mjs.",
+   "review": "1 round; critic checked every fact against notes.md and code (prices, trial/day 8, 36,019 rules, 160 CMPs, Safari, AI-slop/fake-shop absent), confirmed no sitemap/IndexNow entry and that the nav.js gtag('js') guard keeps consent-default first on all pages; approved with 3 non-blocking notes. D2 review 1: 'Verified' gone from all 4 descriptions, build --check and tests pass; approved.",
    "commits": [
-    "352104c"
+    "352104c",
+    "7df867f"
    ],
-   "completedAt": "2026-12-05 05:48 UTC",
-   "regraded": [
-    {
-     "slug": "ai-info",
-     "from": "D",
-     "to": "C"
-    }
-   ]
+   "completedAt": "2026-12-05 12:40 UTC"
   },
   {
    "id": "P1-27",
@@ -1713,18 +1742,19 @@
    "fix": "Apply the terms aiTells finals; add a 5-bullet summary box with anchors; add the digital-content consent line at checkout ('You get access straight away. You can still cancel within 14 days for a full refund.') consistent with the 14-day refund; trading name per the brand action.",
    "sourcePages": 1,
    "status": "partial",
-   "statusNote": "/terms is rewritten in plain English (FKGL 18.7 to 4.6) in first-person voice. It has a 5-bullet summary box, anchored numbered sections and the TR-146 'Sweepr DeepBlock' casing in the head. Every clause restates the old terms or describes what the product already does. Checkout now shows 'You get access straight away. You can still ask for a full refund within 14 days.'",
-   "ownerStep": "Review audit/implementation-run/terms-new-clauses-for-owner.md with a lawyer and approve, reword or drop each held clause (30-day Monthly price-change notice, suspension of keys, ending Pro by you, changes to terms, express consent to immediate supply, and the other held items). Add your postal address to the terms (Consumer Contracts Regulations 2013). If you deploy after 5 December 2026, update the 'Last updated' and change-log date.",
-   "review": "2 rounds; the critic caught a narrowed scope clause (installers and related services dropped), a checkout line implying 'cancel' gives a refund, and a dropped customer-responsibility sentence; all fixed.",
+   "statusNote": "The six held clauses are now reworded in plain English and live in /terms: Monthly price changes with 30 days' email notice and the right to cancel (section 5), ending Pro with a pro-rata refund (section 6), key suspension only for abuse, fraud or sharing beyond 5 devices with notice and appeal (section 7), consumer-rights liability wording (section 9), changes to terms with 30 days' notice (section 10) and immediate-supply consent that keeps the 14-day refund (section 3). The postal address 87 Upper Brighton Road, BN14 9HZ, United Kingdom is in sections 1 and 11, and the date and change log are 5 December 2026.",
+   "ownerStep": "If you deploy after 5 December 2026, update the 'Last updated' line and the change-log date in /terms. Send Monthly price-change notices (30 days ahead) and key-suspension notices by hand when they apply. Optional: a lawyer's read of /terms.",
+   "review": "2 rounds; the critic caught a narrowed scope clause (installers and related services dropped), a checkout line implying 'cancel' gives a refund, and a dropped customer-responsibility sentence; all fixed. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
    "commits": [
-    "58f7dde"
+    "58f7dde",
+    "4ac99d3"
    ],
-   "completedAt": "2026-12-05 08:22 UTC",
+   "completedAt": "2026-12-05 13:06 UTC",
    "regraded": [
     {
      "slug": "terms",
-     "from": "D",
-     "to": "C"
+     "from": "C",
+     "to": "B"
     }
    ]
   },
@@ -1896,7 +1926,24 @@
    "commits": [
     "a001ebb"
    ],
-   "completedAt": "2026-12-05 10:52 UTC"
+   "completedAt": "2026-12-05 10:52 UTC",
+   "regraded": [
+    {
+     "slug": "ai-info",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "terms",
+     "from": "D",
+     "to": "C"
+    },
+    {
+     "slug": "tools__test-lab",
+     "from": "F",
+     "to": "D"
+    }
+   ]
   },
   {
    "id": "P2-2",
@@ -1914,14 +1961,15 @@
    "guardrails": null,
    "fix": "Delete decorative pills on /solutions (19 pages), the 'Verified' badge and glass card on /ai-info, the blur orbs and software-box mock on /order (773-774); cap gradients to the primary button only (mean 3.2 gradient and 3.8 blur elements per page today).",
    "sourcePages": 21,
-   "status": "partial",
-   "statusNote": "Removed 186 decorative pills on 36 /solutions pages and the hub, the /order software box, laptop mock, blur orbs and modal gradients, and the body, suite card and pricing card gradients. style.css now turns off all backdrop blur. Measured blur went from 3.72 to 0 elements per page and gradients from 3.88 to 2.76 (only primary buttons remain). Browser support is kept as one plain line on the 25 pages where the pill was the only place it was named.",
-   "ownerStep": "After the ~24 Dec Prune-Before-Launch Gate and a 14-day GSC CTR baseline (TR-127/128/131/133), delete the same 5 pill lines on the protected fandom-game-wikis-reduce-browser-ram-usage, geeksforgeeks-dev-portals-block-video-ads and investing-tradingview-charts-filter-ai-slop-and-scams pages, adding 'Works in Chrome, Edge, Brave, Opera and Firefox.' where the setup section does not name all five.",
-   "review": "Approved in round 1: critic confirmed the browser line is accurate, needed on all 25 pages (Edge/Opera absent elsewhere on 17), and not duplicated; mutation-tested T1-06 still rejects invented rule/CMP counts; 4-width re-measure showed 0 overflow and unchanged home/pricing/order checkout boxes.",
+   "status": "done",
+   "statusNote": "Removed 186 decorative pills on 36 /solutions pages and the hub, the /order software box, laptop mock, blur orbs and modal gradients, and the body, suite card and pricing card gradients. style.css now turns off all backdrop blur. Measured blur went from 3.72 to 0 elements per page and gradients from 3.88 to 2.76 (only primary buttons remain). Browser support is kept as one plain line on the 25 pages where the pill was the only place it was named. D5 (owner decision 15): the 5 pill lines are gone from the protected fandom, geeksforgeeks and investing-tradingview pages (browser line added on fandom and geeksforgeeks), the eyebrow and 3 pills from brave-macos and thorium, and the 1337x eyebrow pill. The site-wide 'v1.4.1 Live' status pill (TR-132) stays.",
+   "ownerStep": null,
+   "review": "Approved in round 1: critic confirmed the browser line is accurate, needed on all 25 pages (Edge/Opera absent elsewhere on 17), and not duplicated; mutation-tested T1-06 still rejects invented rule/CMP counts; 4-width re-measure showed 0 overflow and unchanged home/pricing/order checkout boxes. D5 review 1: re-probed all 6 pages at 5 widths (0 overflow), tag balance unchanged; approved.",
    "commits": [
-    "29d5bf4"
+    "29d5bf4",
+    "7fb1505"
    ],
-   "completedAt": "2026-12-05 11:09 UTC"
+   "completedAt": "2026-12-05 13:28 UTC"
   },
   {
    "id": "P2-3",
@@ -1968,7 +2016,7 @@
    "sourcePages": 33,
    "status": "done",
    "statusNote": "FAQPage JSON-LD is gone from the 13 held FAQ pages; BreadcrumbList and the visible answers are unchanged. The 20 TR-59 /solutions pages now point SoftwareApplication.url at the homepage and say the £1.99 Offer is the first month before £4.99. The 32 guide and setup pages now have a dateModified and a visible 'Last updated' card that match each page's last content commit (28 at 5 Dec, 4 at 26 Nov). Setup pages carry one £1.99 Offer, and /pricing now has the monthly £4.99 ListPrice. Glossary DefinedTerms were already in sync from P2-10.",
-   "ownerStep": "After deploy, paste /faq/14-day-refund-policy, /solutions/lyrics-and-chords-tabs-block-video-ads, /setup/google-chrome-manifest-v3, /guides/how-to-block-youtube-ads-chrome-manifest-v3-2026, /guides/how-to-block-sponsored-ads-on-google-search-2026 and /pricing into Google's Rich Results Test and confirm there are no errors. Then record /pricing GSC impressions and CTR for 14 days from the deploy date (TR-96).",
+   "ownerStep": "After deploy, paste /solutions/lyrics-and-chords-tabs-block-video-ads, /setup/google-chrome-manifest-v3, /guides/how-to-block-youtube-ads-chrome-manifest-v3-2026, /guides/how-to-block-sponsored-ads-on-google-search-2026 and /pricing into Google's Rich Results Test and confirm there are no errors. Then record /pricing GSC impressions and CTR for 14 days from the deploy date (TR-96).",
    "review": "1 round, approved. The critic re-checked all 133 JSON-LD blocks, deep-diffed each file against HEAD, matched every GBP price to PRICING_BY_CURRENCY and checked card dates against dateModified on 32 pages. Its own word-diffs on 11 pages confirmed the dates; it raised only non-blocking notes (sitemap lastmod, hub cards, CTA rule on the 4 pages dated 26 Nov).",
    "commits": [
     "94b25a4"
@@ -2062,14 +2110,14 @@
    "guardrails": "TR-94: do not demote the 6-month card until 28 days of select_item share by plan exist; view_item_list must still list monthly, six_month, annual and suite_annual and select_item must still fire for six_month via a text link. TR-96: title edit only removes '[Just Updated]'.",
    "fix": "Fold the 3-year table into one sentence under the annual card; add under each plan button '<p class=\"text-xs text-gray-600 mt-2\">14-day refund. Cancel in 1 click at /login. Paid via Stripe.</p>'; after 28 days of data, if six_month share < 10%, move it to a text link.",
    "sourcePages": 1,
-   "status": "partial",
-   "statusNote": "The 3-year table on /pricing (and its £269.97 Suite row) is gone; the annual card now says '£29.99 today. £29.99 again in 12 months. Covers 5 devices. Over 3 years you pay £89.97 in total.' Every plan button now has '14-day refund. Cancel in 1 click at /login. Paid via Stripe.' under it, and 'Choose Semi-Annual Plan' is now 'Choose 6-Month Plan'.",
-   "ownerStep": "After 28 days of GA4 select_item data on /pricing from the deploy date, work out the share by plan from the destination param. If six_month is under 10%, move it to a text link to /order?plan=six_month, keeping view_item_list and select_item (TR-94).",
-   "review": "1 round; critic approved with no blocking issues, checked £89.97 = 3 x £29.99 against terms section 3, confirmed the refund/cancel/Stripe line against refund.html, terms and server.js, and found P0-14 and P0-31 copy intact.",
+   "status": "done",
+   "statusNote": "The 3-year table on /pricing (and its £269.97 Suite row) is gone; the annual card now says '£29.99 today. £29.99 again in 12 months. Covers 5 devices. Over 3 years you pay £89.97 in total.' Every plan button now has '14-day refund. Cancel in 1 click at /login. Paid via Stripe.' under it, and 'Choose Semi-Annual Plan' is now 'Choose 6-Month Plan'. Owner decision 13 (5 Dec 2026): the 6-month plan stays as a full plan card; the TR-94 28-day demotion test is dropped, so nothing is left to do.",
+   "ownerStep": null,
+   "review": "1 round; critic approved with no blocking issues, checked £89.97 = 3 x £29.99 against terms section 3, confirmed the refund/cancel/Stripe line against refund.html, terms and server.js, and found P0-14 and P0-31 copy intact. D6: closed by owner decision 13; no code change.",
    "commits": [
     "e0bc276"
    ],
-   "completedAt": "2026-12-05 06:39 UTC"
+   "completedAt": "2026-12-05 13:33 UTC"
   },
   {
    "id": "P2-9",
@@ -2193,14 +2241,15 @@
    "guardrails": "TR-19: decide at the gate review (~24 Dec), not before; default is to leave both out of the gate sitemap and 301 /faq/14-day-refund-policy -> /refund and /faq/sweepr-deepblock-vs-ublock-origin-lite -> /vs/ublock-origin-lite; never 410; override only if GSC/PAA data shows a query neither target answers.",
    "fix": "At the gate review apply the default 301s in the server redirect map and remove both URLs from the held set.",
    "sourcePages": 2,
-   "status": "blocked",
-   "statusNote": "Gate checklist (both copies) now has a TR-19 decision step and submits only 10 Wave 1 FAQ pages. A tested gate patch (audit/implementation-run/gate-P2-13-faq-duplicates.patch) adds the two 301s to /refund and /vs/ublock-origin-lite, drops both pages from the held set and the FAQ hub; nothing is live yet.",
-   "ownerStep": "At the gate review (~24 Dec 2026, after Gate 0 clears): check GSC/PAA; unless a real query is answered by neither /refund nor /vs/ublock-origin-lite (record it in notes.md), run git apply --3way audit/implementation-run/gate-P2-13-faq-duplicates.patch, run node scripts/faq-next-steps.mjs --check and node scripts/gsc-consolidation-redirect-guard.mjs --check --strict, commit, deploy, submit only the 10 remaining Wave 1 FAQ pages, and confirm both old URLs 301.",
-   "review": "1 round: critic applied the patch in a throwaway worktree and confirmed clean apply, single-hop 301s, guard/SEO audit pass and e2e parity with baseline; no issues raised.",
+   "status": "done",
+   "statusNote": "Owner decision 14 applied now instead of at the gate: /faq/14-day-refund-policy 301s to /refund and /faq/sweepr-deepblock-vs-ublock-origin-lite 301s to /vs/ublock-origin-lite (never 410). Both pages are deleted and out of KEPT_HTML_ROUTES and faq-next-steps; the FAQ hub cards link straight to the stronger pages, and neither old URL is in any sitemap or IndexNow.",
+   "ownerStep": "After the next deploy, check both old URLs return a single 301 with the right Location, and /refund and /vs/ublock-origin-lite return 200.",
+   "review": "D4, 1 round, approved. The critic re-ran the redirect guard, faq-next-steps --check, technical SEO audit, e2e tiers 1-4 and a local 301 smoke test, and confirmed the browsing-history FAQ's _ga/Clarity wording matches nav.js consent (denied by default, granted on Yes). Earlier gate-patch round (2ea2c23) also passed.",
    "commits": [
-    "2ea2c23"
+    "2ea2c23",
+    "5014e00"
    ],
-   "completedAt": "2026-12-05 07:24 UTC"
+   "completedAt": "2026-12-05 12:47 UTC"
   }
  ]
 }

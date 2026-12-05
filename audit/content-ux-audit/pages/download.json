@@ -666,13 +666,11 @@
  "baselineGrade": "D",
  "gradeHistory": [],
  "resolved": [
-  "'Zero telemetry' claim for Opera is false: the extension posts funnel events with a device_id to /api/telemetry",
-  "'Nothing leaves your browser' is false for license checks and telemetry",
-  "identity.email permission (reads the signed-in browser account email) is not disclosed",
   "Flow (iOS /pricing dead end)",
   "Prioritize Action-Oriented Labels (iOS label)",
   "Mobile sticky same-page loop on iOS",
   "Provide Helpful Microcopy at Friction Points",
+  "identity.email permission (reads the signed-in browser account email) is not disclosed",
   "Visibility of System Status",
   "Choice Overload",
   "Information Scent",
@@ -680,6 +678,8 @@
   "download-AT12",
   "download-AT13",
   "'[Just Updated]' in title and og:title",
-  "download-AT1"
+  "download-AT1",
+  "'Zero telemetry' claim for Opera is false: the extension posts funnel events with a device_id to /api/telemetry",
+  "'Nothing leaves your browser' is false for license checks and telemetry"
  ]
 }

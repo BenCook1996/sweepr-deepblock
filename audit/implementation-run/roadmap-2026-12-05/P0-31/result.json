@@ -1,14 +1,41 @@
 {
  "id": "P0-31",
- "status": "partial",
- "completedAt": "2026-12-05 05:17 UTC",
- "statusNote": "Pricing drops the unbacked 'Most Popular' ribbon (now '£2.50 a month, paid yearly') and the unnamed 'Typical Competitor' row and £19/£99 line; every renewal claim on /pricing, its meta and the /vs hub is now scoped to what terms section 3 backs, and 'I never raise prices in Year 2' is gone. The homepage 'offer is still reserved' banner is now neutral resume copy that only shows for a real order draft and resumes the chosen plan.",
- "ownerStep": "Decide whether to add an explicit Price Lock clause to /terms section 3 (suggested wording in P0-31/exec.md); it is a new legal commitment and needs your sign-off.",
- "review": "2 rounds; critic caught three unscoped 'every plan flat' / 'never raise' / 'zero Year-2 hikes' promises (pricing glue card, FAQ, meta tags) that covered Monthly beyond terms section 3, plus a wrong reading in the notes; all fixed, plus the same claim on /vs.",
- "commits": ["4d8566a"],
+ "status": "done",
+ "completedAt": "2026-12-05 13:31 UTC",
+ "statusNote": "Owner chose to remove price-lock claims rather than add a clause. Every 'Locked-In' claim is gone (order.html static subheadline, its currency swap, and the renewal_transparency A/B arm in server.js), and 'flat' pricing wording is scoped to yearly and 6-month renewals that terms section 3 backs. Earlier: 'Most Popular', the competitor anchor and 'I never raise prices in Year 2' were removed.",
+ "ownerStep": null,
+ "review": "2 rounds; critic caught three unscoped 'every plan flat' / 'never raise' / 'zero Year-2 hikes' promises (pricing glue card, FAQ, meta tags) that covered Monthly beyond terms section 3, plus a wrong reading in the notes; all fixed, plus the same claim on /vs. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
+ "commits": [
+  "4d8566a",
+  "4ac99d3"
+ ],
  "regrades": [
-  {"slug": "pricing", "to": "D", "why": "Competitor anchor, 'Most Popular' and the unbacked price-lock wording are fixed, but the day-8 ad-block pause is still not disclosed and '100 live daily updates' remains.", "resolved": ["Remove unbacked 'Most Popular' and unnamed competitor anchor", "Reconcile price-lock promise with checkout consent", "'I never raise prices in Year 2' conflicts with checkout consent 'Prices may change with notice'"]},
-  {"slug": "home", "to": "C", "why": "Fake scarcity banner removed, but generic feature copy, the mismatched demo captions and the iPhone loop remain.", "resolved": ["Remove fake 'offer reserved' banner"]},
-  {"slug": "order", "to": "F", "why": "The price-lock contradiction is resolved, but the other checkout issues in the rationale still need their own actions.", "resolved": ["Remove 'Prices may change with notice' or the price-lock claims"]}
+  {
+   "slug": "pricing",
+   "to": "D",
+   "why": "Competitor anchor, 'Most Popular' and the unbacked price-lock wording are fixed, but the day-8 ad-block pause is still not disclosed and '100 live daily updates' remains.",
+   "resolved": [
+    "Remove unbacked 'Most Popular' and unnamed competitor anchor",
+    "Reconcile price-lock promise with checkout consent",
+    "'I never raise prices in Year 2' conflicts with checkout consent 'Prices may change with notice'"
+   ]
+  },
+  {
+   "slug": "home",
+   "to": "C",
+   "why": "Fake scarcity banner removed, but generic feature copy, the mismatched demo captions and the iPhone loop remain.",
+   "resolved": [
+    "Remove fake 'offer reserved' banner"
+   ]
+  },
+  {
+   "slug": "order",
+   "to": "D",
+   "why": "D6 re-assessment: the stated F reasons are gone in code (Locked-In rate removed by D1, intro modal off, ticker fixed, consent unticked, h1 and contrast fixed), so nothing on the page now contradicts terms or the charge. It stays D, not C: '100% RISK-FREE' and 'BANK-GRADE SECURITY' badges, 'Included Free' add-on stacking, 'Instant License Key' and the generic 'Get Complete Ad & Pop-Up Protection for 2026' headline remain, the disabled modal markup is not deleted, and the JSON-LD and wallet merchantName still say 'SWEEPR Deepblock'.",
+   "resolved": [
+    "Remove 'Prices may change with notice' or the price-lock claims",
+    "'Locked-In' price wording"
+   ]
+  }
  ]
 }

@@ -564,16 +564,14 @@
  "baselineGrade": "F",
  "gradeHistory": [
   {
-   "date": "2026-12-05 04:00 UTC",
-   "actionId": "P0-12",
+   "date": "2026-12-05 05:50 UTC",
+   "actionId": "P1-15",
    "from": "F",
    "to": "D",
-   "why": "The F came from the hub saying 'Yes' to Safari/iOS four times and naming forks as officially supported. Both are fixed. The 'Keep renewals flat' pricing contradiction, the Suite checkout and 17 flat links remain, so D (the same level as the Firefox guide, which has the same pricing issue)."
+   "why": "Closing block merged and Suite button moved below the browser list, but hub hero choice count, regrouping and other copy issues remain."
   }
  ],
  "resolved": [
-  "Safari/iOS presented as available on a page users rely on for compatibility.",
-  "Mobile Visitor to Desktop Install journey: an iPhone visitor is told Safari \"ships\", taps \"Install Now\" and lands on /download?ios=coming-soon.",
   "setup-AT7 closing CTA h2",
   "setup-AT9 / setup-AT10 closing copy",
   "deleteList: Closing CTA section",
@@ -583,6 +581,8 @@
   "Detected-browser banner with the right store button",
   "setup-AT12",
   "6 lines over 90ch (max 91).",
-  "9 links under 24px tall in the directories block."
+  "9 links under 24px tall in the directories block.",
+  "Safari/iOS presented as available on a page users rely on for compatibility.",
+  "Mobile Visitor to Desktop Install journey: an iPhone visitor is told Safari \"ships\", taps \"Install Now\" and lands on /download?ios=coming-soon."
  ]
 }

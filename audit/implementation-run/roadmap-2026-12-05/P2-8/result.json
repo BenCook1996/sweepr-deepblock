@@ -1,12 +1,22 @@
 {
  "id": "P2-8",
- "status": "partial",
- "completedAt": "2026-12-05 06:39 UTC",
- "statusNote": "The 3-year table on /pricing (and its £269.97 Suite row) is gone; the annual card now says '£29.99 today. £29.99 again in 12 months. Covers 5 devices. Over 3 years you pay £89.97 in total.' Every plan button now has '14-day refund. Cancel in 1 click at /login. Paid via Stripe.' under it, and 'Choose Semi-Annual Plan' is now 'Choose 6-Month Plan'.",
- "ownerStep": "After 28 days of GA4 select_item data on /pricing from the deploy date, work out the share by plan from the destination param. If six_month is under 10%, move it to a text link to /order?plan=six_month, keeping view_item_list and select_item (TR-94).",
- "review": "1 round; critic approved with no blocking issues, checked £89.97 = 3 x £29.99 against terms section 3, confirmed the refund/cancel/Stripe line against refund.html, terms and server.js, and found P0-14 and P0-31 copy intact.",
- "commits": ["e0bc276"],
+ "status": "done",
+ "completedAt": "2026-12-05 13:33 UTC",
+ "statusNote": "The 3-year table on /pricing (and its £269.97 Suite row) is gone; the annual card now says '£29.99 today. £29.99 again in 12 months. Covers 5 devices. Over 3 years you pay £89.97 in total.' Every plan button now has '14-day refund. Cancel in 1 click at /login. Paid via Stripe.' under it, and 'Choose Semi-Annual Plan' is now 'Choose 6-Month Plan'. Owner decision 13 (5 Dec 2026): the 6-month plan stays as a full plan card; the TR-94 28-day demotion test is dropped, so nothing is left to do.",
+ "ownerStep": null,
+ "review": "1 round; critic approved with no blocking issues, checked £89.97 = 3 x £29.99 against terms section 3, confirmed the refund/cancel/Stripe line against refund.html, terms and server.js, and found P0-14 and P0-31 copy intact. D6: closed by owner decision 13; no code change.",
+ "commits": [
+  "e0bc276"
+ ],
  "regrades": [
-  {"slug": "pricing", "to": "D", "why": "Pricing now shows plan cards and one compare table with trust lines on every button, but '100 live daily updates', the tablet nav collision, front-loading and the time-gated 6-month demotion remain.", "resolved": ["Law of Prägnanz", "Fogg Behavior Model"]}
+  {
+   "slug": "pricing",
+   "to": "D",
+   "why": "Pricing now shows plan cards and one compare table with trust lines on every button, but '100 live daily updates', the tablet nav collision and front-loading remain. (The 6-month demotion is no longer planned: owner decision 13.)",
+   "resolved": [
+    "Law of Prägnanz",
+    "Fogg Behavior Model"
+   ]
+  }
  ]
 }

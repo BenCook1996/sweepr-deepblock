@@ -1,35 +1,29 @@
 {
  "id": "P1-31",
  "status": "partial",
- "completedAt": "2026-12-05 08:22 UTC",
- "statusNote": "/terms is rewritten in plain English (FKGL 18.7 to 4.6) in first-person voice. It has a 5-bullet summary box, anchored numbered sections and the TR-146 'Sweepr DeepBlock' casing in the head. Every clause restates the old terms or describes what the product already does. Checkout now shows 'You get access straight away. You can still ask for a full refund within 14 days.'",
- "ownerStep": "Review audit/implementation-run/terms-new-clauses-for-owner.md with a lawyer and approve, reword or drop each held clause (30-day Monthly price-change notice, suspension of keys, ending Pro by you, changes to terms, express consent to immediate supply, and the other held items). Add your postal address to the terms (Consumer Contracts Regulations 2013). If you deploy after 5 December 2026, update the 'Last updated' and change-log date.",
- "review": "2 rounds; the critic caught a narrowed scope clause (installers and related services dropped), a checkout line implying 'cancel' gives a refund, and a dropped customer-responsibility sentence; all fixed.",
+ "completedAt": "2026-12-05 13:06 UTC",
+ "statusNote": "The six held clauses are now reworded in plain English and live in /terms: Monthly price changes with 30 days' email notice and the right to cancel (section 5), ending Pro with a pro-rata refund (section 6), key suspension only for abuse, fraud or sharing beyond 5 devices with notice and appeal (section 7), consumer-rights liability wording (section 9), changes to terms with 30 days' notice (section 10) and immediate-supply consent that keeps the 14-day refund (section 3). The postal address 87 Upper Brighton Road, BN14 9HZ, United Kingdom is in sections 1 and 11, and the date and change log are 5 December 2026.",
+ "ownerStep": "If you deploy after 5 December 2026, update the 'Last updated' line and the change-log date in /terms. Send Monthly price-change notices (30 days ahead) and key-suspension notices by hand when they apply. Optional: a lawyer's read of /terms.",
+ "review": "2 rounds; the critic caught a narrowed scope clause (installers and related services dropped), a checkout line implying 'cancel' gives a refund, and a dropped customer-responsibility sentence; all fixed. D1 (owner decisions, 5 Dec 2026): 2 review rounds; critic caught the renewal card dropping the 6-month plan, failed-payment copy that was wrong once retries run past day 7, missing billing_home refusal tests and missing TR-162/registry logging; all fixed.",
  "commits": [
-  "58f7dde"
+  "58f7dde",
+  "4ac99d3"
  ],
  "regrades": [
   {
    "slug": "terms",
-   "to": "C",
-   "why": "The D drivers (FKGL 18.74, 90-word bullets, EULA boilerplate, em-dash, we/us voice, false Safari claim, 391 figure) are all gone. It stays C, not B, because there is still no trader postal address and the price-change, suspension and terms-change clauses are held for owner sign-off.",
+   "to": "B",
+   "why": "The C was held only by the missing trader address and the held clauses; both are now live in plain English (address, price changes, ending the contract, suspension, terms changes, immediate-supply consent), so every audited terms issue is closed. Not A: only a lawyer's read could confirm it and the page is plain rather than exemplary.",
    "resolved": [
-    "Use Plain, Everyday Language",
-    "Write for Scannability",
-    "Keep Voice Consistent, Adapt Tone to Context",
-    "Cognitive Load",
-    "Jakob's Law",
-    "Chunking",
-    "Title and meta description use 'SWEEPR Deepblock' while the site brand is 'Sweepr DeepBlock'",
-    "Section headings have no id anchors, so the refund page cannot deep-link to clause 3",
-    "Feature and rule-count list inside the licence grant (terms.html:206-207): marketing copy that will drift from the pricing page.",
-    "'zero Year-2 renewal-shock markups' and 'engineered' (terms.html:218, 225): sales language in a contract."
+    "Provide Helpful Microcopy at Friction Points",
+    "No digital-content consent wording, though the trial starts and paid Pro unlocks immediately",
+    "No price-change or renewal-notice clause"
    ]
   },
   {
    "slug": "order",
    "to": "F",
-   "why": "The access-and-refund line is added at checkout, but pre-ticked consent boxes, 'Prices may change' vs 'Locked-In', pre-purchase CRM email capture and eager tracking remain.",
+   "why": "The access-and-refund line is at checkout and 'Locked-In'/'Prices may change' are gone, but other checkout issues keep the F.",
    "resolved": []
   }
  ]

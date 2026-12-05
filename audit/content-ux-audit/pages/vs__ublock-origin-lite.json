@@ -520,16 +520,14 @@
  "baselineGrade": "D",
  "gradeHistory": [
   {
-   "date": "2026-12-05 03:02 UTC",
-   "actionId": "P0-7",
+   "date": "2026-12-05 05:04 UTC",
+   "actionId": "P1-7",
    "from": "D",
    "to": "C",
-   "why": "Verifier lowered C to D only for demo step 4, now deleted; missing test and unproven OTA claim remain."
+   "why": "Event renamed and disclosed on /privacy (TR-73 remedy); other open issues keep the grade."
   }
  ],
  "resolved": [
-  "AI Search Slop Cleansed demo step",
-  "vs__ublock-origin-lite-AT12: 'Run 8/8 Adblock Test Lab' Next Steps card",
   "Retargeting segment fires on this page",
   "Visibility of System Status (alt, aria-live, aria-pressed)",
   "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
@@ -537,6 +535,8 @@
   "vs__ublock-origin-lite-AT7",
   "vs__ublock-origin-lite-AT8",
   "vs__ublock-origin-lite-AT10",
-  "Images oversized for slot"
+  "Images oversized for slot",
+  "AI Search Slop Cleansed demo step",
+  "vs__ublock-origin-lite-AT12: 'Run 8/8 Adblock Test Lab' Next Steps card"
  ]
 }

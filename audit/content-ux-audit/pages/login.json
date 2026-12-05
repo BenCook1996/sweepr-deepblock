@@ -547,11 +547,11 @@
  "baselineGrade": "D",
  "gradeHistory": [
   {
-   "date": "2026-12-05 05:43 UTC",
-   "actionId": "P1-3",
+   "date": "2026-12-05 13:06 UTC",
+   "actionId": "P0-23",
    "from": "D",
    "to": "C",
-   "why": "With P0-3 and P0-23, every Fail-level login issue is now closed (silent cancel, no card update, microcopy, email enumeration). What remains is Needs Work: the h1/title mismatch, the brand spelling, QR wording, mobile empty space and nav collision, the key in localStorage, and lang/og tags. That reads as functional but generic, not high friction."
+   "why": "Card update and invoice history now work from /login; later P1-3 work holds login at C (h1/title mismatch, brand spelling, QR wording, mobile spacing remain)."
   }
  ],
  "resolved": [
@@ -560,6 +560,7 @@
   "Provide Helpful Microcopy at Friction Points (cancel half)",
   "Information Scent",
   "No renewal date, no receipt link, no card update: involuntary churn risk when cards expire (card update part)",
+  "No renewal date, no receipt link, no card update: involuntary churn risk when cards expire (receipt link part)",
   "Focus on User Outcomes, Not Features",
   "Use Plain, Everyday Language",
   "Provide Helpful Microcopy at Friction Points (device-removal half)",

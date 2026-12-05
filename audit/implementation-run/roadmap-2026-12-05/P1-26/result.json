@@ -1,18 +1,19 @@
 {
  "id": "P1-26",
  "status": "partial",
- "completedAt": "2026-12-05 05:48 UTC",
- "statusNote": "One FACT_SHEET object now builds both the /ai-info HTML and its Accept: text/markdown version, so they cannot drift; it adds the £4.99 renewal, the day-8 lock, Firefox Android, CMPs (not rules), DeepStealth, the element zapper, the Not in v1.4.1 row and an install link, under four plain h2 sections. The clickbait title, 'Verified' badge, glass card and duplicate GA4 block are gone, dateModified is set, and a test checks every fact against notes.md section 1 and the extension files.",
- "ownerStep": "Deploy before the ~24 Dec gate; recheck the Accept: text/markdown response for /ai-info through Cloudflare; check GA4 DebugView shows exactly one page_view on /ai-info and on one /faq page; run the Rich Results Test; if the deploy is after 5 Dec 2026, update UPDATED in scripts/lib/fact-sheet.cjs and dateModified in ai-info.html to the real edit date and rerun node scripts/build-ai-info.mjs. Decide whether to drop 'Verified' from the meta description.",
- "review": "1 round; critic checked every fact against notes.md and code (prices, trial/day 8, 36,019 rules, 160 CMPs, Safari, AI-slop/fake-shop absent), confirmed no sitemap/IndexNow entry and that the nav.js gtag('js') guard keeps consent-default first on all pages; approved with 3 non-blocking notes.",
+ "completedAt": "2026-12-05 12:40 UTC",
+ "statusNote": "One FACT_SHEET object now builds both the /ai-info HTML and its Accept: text/markdown version, so they cannot drift; it adds the £4.99 renewal, the day-8 lock, Firefox Android, CMPs (not rules), DeepStealth, the element zapper, the Not in v1.4.1 row and an install link, under four plain h2 sections. The clickbait title, 'Verified' badge, glass card and duplicate GA4 block are gone, dateModified is set, and a test checks every fact against notes.md section 1 and the extension files. D2 (owner decision 11): 'Verified' is dropped from the meta, og, twitter and JSON-LD descriptions, now 'Fact sheet for Sweepr DeepBlock v1.4.1: rule counts, prices, browser support and what data leaves your browser.', with a test that the page never says Verified.",
+ "ownerStep": "Deploy before the ~24 Dec gate; recheck the Accept: text/markdown response for /ai-info through Cloudflare; check GA4 DebugView shows exactly one page_view on /ai-info and on one /faq page; run the Rich Results Test; if the deploy is after 5 Dec 2026, update UPDATED in scripts/lib/fact-sheet.cjs and dateModified in ai-info.html to the real edit date and rerun node scripts/build-ai-info.mjs.",
+ "review": "1 round; critic checked every fact against notes.md and code (prices, trial/day 8, 36,019 rules, 160 CMPs, Safari, AI-slop/fake-shop absent), confirmed no sitemap/IndexNow entry and that the nav.js gtag('js') guard keeps consent-default first on all pages; approved with 3 non-blocking notes. D2 review 1: 'Verified' gone from all 4 descriptions, build --check and tests pass; approved.",
  "commits": [
-  "352104c"
+  "352104c",
+  "7df867f"
  ],
  "regrades": [
   {
    "slug": "ai-info",
    "to": "C",
-   "why": "Every fact named in the grade rationale is now right and HTML and markdown share one source; held-page footer links, no Product schema, the no-store markdown and small tap targets remain, so it stops at C.",
+   "why": "Every fact named in the grade rationale is now right and HTML and markdown share one source; held-page footer links, no Product schema, the no-store markdown and small tap targets remain, so it stops at C. D2: 'Verified' self-label removed from meta/og/twitter/schema; deploy-dependent checks remain.",
    "resolved": [
     "Two hand-maintained copies of the fact sheet have already drifted apart",
     "GA4 is configured twice",
@@ -25,7 +26,8 @@
     "Keep Voice Consistent, Adapt Tone to Context",
     "Cognitive Bias",
     "Mental Model",
-    "Fogg Behavior Model"
+    "Fogg Behavior Model",
+    "'Verified' self-label in meta, og, twitter and schema descriptions"
    ]
   }
  ]

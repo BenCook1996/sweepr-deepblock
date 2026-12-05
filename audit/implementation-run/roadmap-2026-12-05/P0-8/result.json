@@ -1,25 +1,153 @@
 {
  "id": "P0-8",
  "status": "done",
- "completedAt": "2026-12-05 03:17 UTC",
- "statusNote": "The Test Lab now says checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers cannot score 8 of 8, and points to d3ward toolz for a neutral test; checks 1 and 7 are renamed and the 'cookie banners' claim is gone from its meta and JSON-LD. The nav and footer label is 'Adblock Test' site-wide, 44 Next Steps cards read 'Run the 8-check Test Lab' with the disclosure, the /benchmarks meta and 8/8 table row are fixed, and the '8/8' phrases on the 1337x winner are removed (TR-122).",
- "ownerStep": "Non-blocking follow-ups: tribunal decision on the '8/8' copy on protected investing-tradingview (meta + body + card) and the brave-macos / thorium Next Steps cards, and on the held walkthrough title; change testLabScore in /api/benchmarks.json, the CSV and geo-benchmark-feed.json with P1-23/P1-24; annotate GA4 on ship day because cta_click.cta_text for Test Lab links changes.",
- "review": "1 round; critic approved, agreed with dropping the unevidenced 'in my test' on 1337x and the releases changelog relabel, and logged setup-page 'Live Anti-Detection Test Lab' naming and cookie wording as a follow-up.",
- "commits": ["e63607d"],
+ "completedAt": "2026-12-05 13:28 UTC",
+ "statusNote": "The Test Lab now says checks 1 and 7 look for Sweepr DeepBlock itself, so other blockers cannot score 8 of 8, and points to d3ward toolz for a neutral test; checks 1 and 7 are renamed and the 'cookie banners' claim is gone from its meta and JSON-LD. The nav and footer label is 'Adblock Test' site-wide, 44 Next Steps cards read 'Run the 8-check Test Lab' with the disclosure, the /benchmarks meta and 8/8 table row are fixed, and the '8/8' phrases on the 1337x winner are removed (TR-122). D5 (owner decision 15): the '8/8' copy is gone from the protected investing-tradingview page (description, hero, bullet, table, step 3, FAQ, Next Steps card) and the brave-macos and thorium Next Steps cards now read 'Run the 8-check Test Lab' with the disclosure.",
+ "ownerStep": "Get a tribunal ruling on the held walkthrough title; change testLabScore in /api/benchmarks.json, the CSV and geo-benchmark-feed.json with P1-23/P1-24; annotate GA4 on ship day because cta_click.cta_text for Test Lab links changes.",
+ "review": "1 round; critic approved, agreed with dropping the unevidenced 'in my test' on 1337x and the releases changelog relabel, and logged setup-page 'Live Anti-Detection Test Lab' naming and cookie wording as a follow-up. D5 review 1: 0 '8/8' and no 'passes the Test Lab' claim on the 6 pages; card text matches /tools/test-lab; approved.",
+ "commits": [
+  "e63607d",
+  "7fb1505"
+ ],
  "regrades": [
-  {"slug": "tools__test-lab", "to": "F", "why": "Disclosure and honest check 1/7 names added, but checks 1, 4 and 5 still pass only via DeepStealth spoofing and the share card/referral issues remain.", "resolved": ["Meta description promises cookie-banner checks; none exist", "Cognitive Bias: hero, pass headline and fail subtext presented 8/8 as protection without disclosing checks 1 and 7"]},
-  {"slug": "benchmarks", "to": "D", "why": "Self-designed 8/8 row and 'Verified' meta removed, but no measured benchmark data is published yet.", "resolved": ["Cognitive Bias: self-designed test presented as an engineering metric", "Test Lab link text says sweeprdeepblock.com/test-lab (301) while href is /tools/test-lab"]},
-  {"slug": "tools", "to": "D", "why": "One tool name in meta and FAQ, but the hub still has no TTV and other naming gaps.", "resolved": ["Meta description names \"Live Anti-Detection Test Lab\", a name the H1/cards do not use"]},
-  {"slug": "solutions__1337x-torrent-indexer-block-video-ads", "to": "F", "why": "'8/8' phrases removed, but 'native C++ DNR', the unsourced table numbers and the 62% RAM claim remain.", "resolved": ["Cognitive Bias: '0 Video Ads (8/8 Anti-Detection)' cited as proof"]},
-  {"slug": "videos__test-lab-8-of-8-walkthrough", "to": "F", "why": "CTA relabelled, but the video is not recorded and the transcript describes checks that do not exist.", "resolved": ["AT4: 'Run 8/8 Live Test Lab' CTA"]},
-  {"slug": "vs", "to": "D", "why": "One card among many open issues.", "resolved": ["vs-AT15: 'Run 8/8 Adblock Test Lab' Next Steps card"]},
-  {"slug": "vs__adblock-plus", "to": "C", "why": "One card among many open issues.", "resolved": ["vs__adblock-plus-AT15: 'Run 8/8 Adblock Test Lab' Next Steps card"]},
-  {"slug": "vs__adguard-extension", "to": "C", "why": "One card among many open issues.", "resolved": ["vs__adguard-extension-AT14: 'Run 8/8 Adblock Test Lab' Next Steps card"]},
-  {"slug": "vs__brave-shields", "to": "C", "why": "One card among many open issues.", "resolved": ["vs__brave-shields-AT14: 'Run 8/8 Adblock Test Lab' Next Steps card"]},
-  {"slug": "vs__ghostery-privacy-ad-blocker", "to": "C", "why": "One card among many open issues.", "resolved": ["vs__ghostery-privacy-ad-blocker-AT13: 'Run 8/8 Adblock Test Lab' Next Steps card"]},
-  {"slug": "vs__pie-adblock", "to": "D", "why": "One card among many open issues.", "resolved": ["vs__pie-adblock-AT15: 'Run 8/8 Adblock Test Lab' Next Steps card"]},
-  {"slug": "vs__total-adblock", "to": "D", "why": "One card among many open issues.", "resolved": ["vs__total-adblock-AT16: 'Run 8/8 Adblock Test Lab' Next Steps card"]},
-  {"slug": "vs__ublock-origin-lite", "to": "C", "why": "One card among many open issues.", "resolved": ["vs__ublock-origin-lite-AT12: 'Run 8/8 Adblock Test Lab' Next Steps card"]},
-  {"slug": "vs__windscribe-robert-adblock", "to": "C", "why": "One card among many open issues.", "resolved": ["vs__windscribe-robert-adblock-AT14: 'Run 8/8 Adblock Test Lab' Next Steps card"]}
+  {
+   "slug": "tools__test-lab",
+   "to": "D",
+   "why": "Disclosure and honest check 1/7 names added, but checks 1, 4 and 5 still pass only via DeepStealth spoofing and the share card/referral issues remain.",
+   "resolved": [
+    "Meta description promises cookie-banner checks; none exist",
+    "Cognitive Bias: hero, pass headline and fail subtext presented 8/8 as protection without disclosing checks 1 and 7"
+   ]
+  },
+  {
+   "slug": "benchmarks",
+   "to": "D",
+   "why": "Self-designed 8/8 row and 'Verified' meta removed, but no measured benchmark data is published yet.",
+   "resolved": [
+    "Cognitive Bias: self-designed test presented as an engineering metric",
+    "Test Lab link text says sweeprdeepblock.com/test-lab (301) while href is /tools/test-lab"
+   ]
+  },
+  {
+   "slug": "tools",
+   "to": "D",
+   "why": "One tool name in meta and FAQ, but the hub still has no TTV and other naming gaps.",
+   "resolved": [
+    "Meta description names \"Live Anti-Detection Test Lab\", a name the H1/cards do not use"
+   ]
+  },
+  {
+   "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+   "to": "F",
+   "why": "'8/8' phrases removed, but 'native C++ DNR', the unsourced table numbers and the 62% RAM claim remain.",
+   "resolved": [
+    "Cognitive Bias: '0 Video Ads (8/8 Anti-Detection)' cited as proof"
+   ]
+  },
+  {
+   "slug": "videos__test-lab-8-of-8-walkthrough",
+   "to": "F",
+   "why": "CTA relabelled, but the video is not recorded and the transcript describes checks that do not exist.",
+   "resolved": [
+    "AT4: 'Run 8/8 Live Test Lab' CTA"
+   ]
+  },
+  {
+   "slug": "vs",
+   "to": "D",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs-AT15: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "vs__adblock-plus",
+   "to": "C",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs__adblock-plus-AT15: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "vs__adguard-extension",
+   "to": "C",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs__adguard-extension-AT14: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "vs__brave-shields",
+   "to": "C",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs__brave-shields-AT14: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "vs__ghostery-privacy-ad-blocker",
+   "to": "C",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs__ghostery-privacy-ad-blocker-AT13: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "vs__pie-adblock",
+   "to": "D",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs__pie-adblock-AT15: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "vs__total-adblock",
+   "to": "D",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs__total-adblock-AT16: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "vs__ublock-origin-lite",
+   "to": "C",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs__ublock-origin-lite-AT12: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "vs__windscribe-robert-adblock",
+   "to": "C",
+   "why": "One card among many open issues.",
+   "resolved": [
+    "vs__windscribe-robert-adblock-AT14: 'Run 8/8 Adblock Test Lab' Next Steps card"
+   ]
+  },
+  {
+   "slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "'8/8' anti-detection claims in meta, hero, bullet, table, step 3, FAQ and Next Steps card",
+    "AT9 '8/8 Test Lab Pass' table cell"
+   ]
+  },
+  {
+   "slug": "setup__brave-macos-apple-silicon",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "Next Steps card 'Run 8/8 Adblock Test Lab'"
+   ]
+  },
+  {
+   "slug": "setup__thorium-chromium-browser",
+   "to": "D",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "Next Steps card 'Run 8/8 Adblock Test Lab'"
+   ]
+  }
  ]
 }

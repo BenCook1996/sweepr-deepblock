@@ -589,27 +589,27 @@
  "baselineGrade": "F",
  "gradeHistory": [
   {
-   "date": "2026-12-05 06:06 UTC",
-   "actionId": "P1-24",
+   "date": "2026-12-05 10:52 UTC",
+   "actionId": "P2-1",
    "from": "F",
    "to": "D",
-   "why": "The test no longer certifies itself: no scored check needs Sweepr DeepBlock, a network blocker can score 8/8, timeouts are fair and the referral terms are disclosed. Still open: no published multi-blocker results, the score shown in several boxes, a weak low-score CTA, the og:image, and mobile tap and font sizes."
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade."
   }
  ],
  "resolved": [
-  "Meta description promises cookie-banner checks; none exist",
-  "Cognitive Bias: hero, pass headline and fail subtext presented 8/8 as protection without disclosing checks 1 and 7",
   "Visibility of System Status: '0 / 100' green boxes and score=100 share badge before any check runs",
   "Device ID stored in localStorage and POSTed to /api/referral/create on every test run, before the user chooses to share",
   "Visitors tagged TestLab_Runners_NoPurchase for retargeting",
   "Registry conflict CRM-event-retargeting_audience_hit (TR-152)",
+  "8 text nodes under 12px (10px status pills)",
+  "Meta description promises cookie-banner checks; none exist",
+  "Cognitive Bias: hero, pass headline and fail subtext presented 8/8 as protection without disclosing checks 1 and 7",
   "Cognitive Bias: pass requires my extension's DOM flag",
   "Error Prevention: 300ms IMA and 40ms GPT timeouts",
   "Choice Overload: referral block has 6 buttons/links",
   "Focus on User Outcomes, Not Features: check names promise outcomes the code does not test",
   "Provide Helpful Microcopy at Friction Points: vague failure details",
   "Referral: friend gets a 14-day trial while every other page says 7 days (now disclosed with the 180-day cap)",
-  "Share card advertises a score the test rigged",
-  "8 text nodes under 12px (10px status pills)"
+  "Share card advertises a score the test rigged"
  ]
 }

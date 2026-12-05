@@ -800,17 +800,14 @@
  "baselineGrade": "D",
  "gradeHistory": [
   {
-   "date": "2026-12-05 03:02 UTC",
-   "actionId": "P0-7",
+   "date": "2026-12-05 04:01 UTC",
+   "actionId": "P0-14",
    "from": "D",
    "to": "C",
-   "why": "The verifier lowered home from C to D only for the AI-slop demo step, which is now deleted; the other issues it graded at C remain."
+   "why": "The day-8 gate is now stated before install, but the CTA below the 390px fold, repeated bands, footer and GA4 wording issues remain."
   }
  ],
  "resolved": [
-  "False feature claim on the homepage: demo step 4 'AI Search Slop Cleansed'",
-  "Delete the AI-slop demo step",
-  "'Zero browsing data collected' sits next to a GA4 tag proxied through /metrics so it works even in Brave and strict blockers",
   "Provide Helpful Microcopy at Friction Points",
   "Day-8 gate not disclosed before install",
   "Hero does not say what happens on day 8, so the first gate surprises users",
@@ -820,7 +817,6 @@
   "Correct suite app count",
   "Flow (iPhone hero loop)",
   "Prioritize Action-Oriented Labels (iPhone half, home-AT17)",
-  "Remove fake 'offer reserved' banner",
   "Mental Model (demo step 3 showed DevTools image; partly, step 6 pending capture)",
   "Per-card 'Included in Pro' badges",
   "Keep Voice Consistent (features band)",
@@ -836,6 +832,10 @@
   "Hero CTA is below the fold; first screen is the glue card, badge, h1 and bullets",
   "Get the CTA above the mobile fold",
   "Sticky 'Install Now' bar on a phone promises an install that cannot happen on iOS",
-  "4 small text links under 24px tall"
+  "4 small text links under 24px tall",
+  "False feature claim on the homepage: demo step 4 'AI Search Slop Cleansed'",
+  "Delete the AI-slop demo step",
+  "Remove fake 'offer reserved' banner",
+  "'Zero browsing data collected' sits next to a GA4 tag proxied through /metrics so it works even in Brave and strict blockers"
  ]
 }

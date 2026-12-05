@@ -586,24 +586,26 @@
  "baselineGrade": "F",
  "gradeHistory": [
   {
-   "date": "2026-12-05 03:15 UTC",
-   "actionId": "P0-5",
+   "date": "2026-12-05 03:19 UTC",
+   "actionId": "P0-29",
    "from": "F",
    "to": "D",
-   "why": "All causes of the F (false cookieless/no-ID claims, compliance badge, no lawful basis/ICO/transfers/retention) are fixed; GA4 before consent, the install-time Google check and some jargon remain."
+   "why": "Own-site link-tag exemption now listed under Data I Collect; GA4 before consent and other remaining issues keep it at D."
   }
  ],
  "resolved": [
   "Visitor IP is forwarded to Google Analytics as _uip and X-Forwarded-For, undisclosed",
   "Extension telemetry claims 'no IPs or personal IDs' but sends a persistent device_id, locale and country_hint, and the server forwards the IP to the CRM",
-  "'Cookieless' claim is false: gtag.js is proxied from googletagmanager.com and sets _ga cookies; the server reads them",
-  "Country.is and GeoJS are listed but no code calls them",
-  "Meta description claims 'zero browsing logs uploaded, and full GDPR, UK DPA 2018, and CCPA compliance'",
   "Own-domain exemption from tracking-parameter stripping is not disclosed",
-  "'Installing the free extension' wording at :191",
   "GA4 loads before any consent on every page, which UK PECR requires for analytics cookies, on a site that sells cookie-banner rejection",
   "Event named retargeting_audience_hit with segments like 'Order_Page_Abandoners' contradicts 'Zero Third-Party Advertising Pixels' framing",
   "Sales sticky bar on the privacy page",
-  "14 lines exceed 90 characters (max 91ch)"
+  "14 lines exceed 90 characters (max 91ch)",
+  "'Installing the free extension' wording at :191",
+  "'Cookieless' claim is false: gtag.js is proxied from googletagmanager.com and sets _ga cookies; the server reads them",
+  "Country.is and GeoJS are listed but no code calls them",
+  "Meta description claims 'zero browsing logs uploaded, and full GDPR, UK DPA 2018, and CCPA compliance'",
+  "No retention period for analytics (GA4 now 14 months)",
+  "Clarity disclosed only as conditional (\"only if switched on\")"
  ]
 }

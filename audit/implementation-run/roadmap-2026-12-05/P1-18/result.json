@@ -1,12 +1,13 @@
 {
  "id": "P1-18",
  "status": "partial",
- "completedAt": "2026-12-05 09:23 UTC",
- "statusNote": "'Total Tab & RAM Tamer' and its variants are now 'Tab & RAM Tamer' across site copy, JSON-LD featureList, extension popup/welcome/background, store listing text, pad.xml, geo-benchmark-feed.json and the Chocolatey nuspec, and body copy uses one brand spelling, 'Sweepr DeepBlock'. GA4 cta_text values are pinned with data-cta-text so reporting does not break.",
- "ownerStep": "Paste the updated dist/store-listings/<locale>.md feature lines into Chrome, Edge, Firefox and Opera listings and ship the extension string changes in the next store release; re-render slide-5-ram-tamer-privacy.png and other creatives showing the old names; get a tribunal ruling before recasing 'SWEEPR Deepblock' in registry/held page heads, store extName and generator templates.",
- "review": "2 rounds; critic caught the old feature name left in the served pad.xml and geo-benchmark-feed.json and in the Chocolatey nuspec description; all fixed.",
+ "completedAt": "2026-12-05 13:28 UTC",
+ "statusNote": "'Total Tab & RAM Tamer' and its variants are now 'Tab & RAM Tamer' across site copy, JSON-LD featureList, extension popup/welcome/background, store listing text, pad.xml, geo-benchmark-feed.json and the Chocolatey nuspec, and body copy uses one brand spelling, 'Sweepr DeepBlock'. GA4 cta_text values are pinned with data-cta-text so reporting does not break. D5 (owner decision 15): on the 6 protected winners 'SWEEPR Deepblock' is now 'Sweepr DeepBlock' in meta, og:site_name, og/twitter descriptions, author and JSON-LD; <title>, og:title, twitter:title and data-cta-text values keep the old casing for ranking and GA4 continuity.",
+ "ownerStep": "Paste the updated dist/store-listings/<locale>.md feature lines into Chrome, Edge, Firefox and Opera listings and ship the extension string changes in the next store release; re-render slide-5-ram-tamer-privacy.png and other creatives showing the old names; get a tribunal ruling before recasing 'SWEEPR Deepblock' in the non-protected registry/held page heads, store extName and generator templates (the 6 protected winners are done).",
+ "review": "2 rounds; critic caught the old feature name left in the served pad.xml and geo-benchmark-feed.json and in the Chocolatey nuspec description; all fixed. D5 review 1: confirmed the only remaining old casing is in pinned title/og:title/twitter:title and data-cta-text; approved.",
  "commits": [
-  "87d01cb"
+  "87d01cb",
+  "7fb1505"
  ],
  "regrades": [
   {
@@ -47,6 +48,54 @@
    "why": "Title and body now say 'Sweepr DeepBlock'; other issues keep the grade.",
    "resolved": [
     "Brand casing 'SWEEPR Deepblock' in title and body"
+   ]
+  },
+  {
+   "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "'SWEEPR Deepblock' brand casing in meta and JSON-LD"
+   ]
+  },
+  {
+   "slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "Brand written as 'SWEEPR Deepblock' (meta, og, JSON-LD)"
+   ]
+  },
+  {
+   "slug": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "to": "D",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "Brand written as 'SWEEPR Deepblock' (meta, og, JSON-LD)"
+   ]
+  },
+  {
+   "slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "Brand written as 'SWEEPR Deepblock' (meta, og, JSON-LD)"
+   ]
+  },
+  {
+   "slug": "setup__brave-macos-apple-silicon",
+   "to": "F",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "'SWEEPR Deepblock' brand casing in meta and JSON-LD"
+   ]
+  },
+  {
+   "slug": "setup__thorium-chromium-browser",
+   "to": "D",
+   "why": "D5 fixes on this protected winner; larger content and proof issues keep the grade.",
+   "resolved": [
+    "'SWEEPR Deepblock' brand casing in meta and JSON-LD"
    ]
   }
  ]
