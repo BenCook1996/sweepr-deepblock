@@ -911,6 +911,11 @@
       amountTodayPence: 2999,
       amountRegularPence: 2999
     };
+    // P0-18 (TR-86/TR-88): the exit-intent and 90 s inactivity intro modal is switched off.
+    // The £1.99 first month is applied on the Monthly tab and ?plan=monthly, so nothing depends on it.
+    // Kept dark for one billing cycle after deploy, then delete #discountModal (markup + CSS),
+    // the timer/exit-intent functions below and this flag.
+    const ENABLE_INTRO_MODAL = false;
     let discountModalShown = false;
     let inactivityTimer = null;
     let paymentRequestInstance = null;
@@ -1240,6 +1245,7 @@
         if (orderDraftTouched) saveOrderDraft(true, false);
         if (typeof window.sweeprTrackEvent === 'function') {
           window.sweeprTrackEvent('order_plan_switched', {
+            source: 'tab',
             plan: selectedPlan,
             value: Number((calculateTotalPence() / 100).toFixed(2)),
             currency: String(checkoutConfig?.currencyCode || 'GBP').toUpperCase()
@@ -1479,8 +1485,10 @@
 
       applyGeoPaymentLayout();
       setupFallbackInputMasks();
-      startInactivityTimer();
-      setupExitIntent();
+      if (ENABLE_INTRO_MODAL) {
+        startInactivityTimer();
+        setupExitIntent();
+      }
 
       const params = new URLSearchParams(window.location.search);
       const savedPlan = sessionStorage.getItem('deepblock_selected_plan');
@@ -1507,14 +1515,17 @@
         showError('Your payment was cancelled or not completed. No charge was made. Please try again below.');
       }
 
-      if (
+      const introLink =
         offerParam === 'intro' ||
         discountParam === '1' ||
         params.get('intro') === '1' ||
-        p === 'intro' ||
-        (restoredDraft && restoredDraft.isDiscountApplied && (!params.get('plan') || p === 'monthly'))
-      ) {
-        activateDiscountOffer();
+        p === 'intro';
+
+      if (introLink) {
+        // Intro links are a direct Monthly selection with the £1.99 first month (P0-18).
+        selectedPlan = 'monthly';
+        isDiscountApplied = true;
+        updateOrderUI();
       } else if (p === 'suite_annual' || p === 'suite' || p === 'bundle') {
         selectedPlan = 'suite_annual';
         updateOrderUI();
@@ -1909,22 +1920,24 @@
     // 4. Legacy Fallback Input Masks removed. Stripe Elements enforces PCI iframe isolation.
     function setupFallbackInputMasks() {}
 
-    // 5. Inactivity Timer (90 Seconds) & Exit Intent Popup
+    // 5. Inactivity timer (90 s) and exit-intent popup: disabled by ENABLE_INTRO_MODAL (P0-18)
     function startInactivityTimer() {
       clearTimeout(inactivityTimer);
       inactivityTimer = setTimeout(() => showDiscountModal(), 90000);
     }
 
     function resetInactivityTimer() {
-      if (!discountModalShown && !isDiscountApplied) {
+      if (ENABLE_INTRO_MODAL && !discountModalShown && !isDiscountApplied) {
         clearTimeout(inactivityTimer);
         inactivityTimer = setTimeout(() => showDiscountModal(), 90000);
       }
     }
 
-    ['mousemove', 'keydown', 'scroll', 'touchstart'].forEach((event) => {
-      window.addEventListener(event, resetInactivityTimer, { passive: true });
-    });
+    if (ENABLE_INTRO_MODAL) {
+      ['mousemove', 'keydown', 'scroll', 'touchstart'].forEach((event) => {
+        window.addEventListener(event, resetInactivityTimer, { passive: true });
+      });
+    }
 
     function setupExitIntent() {
       document.addEventListener('mouseleave', (e) => {
@@ -1935,6 +1948,7 @@
     }
 
     function showDiscountModal(force = false) {
+      if (!ENABLE_INTRO_MODAL) return;
       if (introUsedBefore) return;
       if (!force && (discountModalShown || isDiscountApplied)) return;
       discountModalShown = true;
@@ -1950,22 +1964,13 @@
       modal.classList.add('hidden-modal');
     }
 
+    // Applies the intro price only when the buyer is already on Monthly. It never changes the plan (P0-18).
     function activateDiscountOffer() {
       closeDiscountModal();
-      selectedPlan = 'monthly';
+      if (selectedPlan !== 'monthly' || introUsedBefore) return;
       isDiscountApplied = true;
-
-      const p = checkoutConfig && checkoutConfig.pricing;
-      const introFmt = p?.introMonthlyFormatted ?? '£1.99';
-      const monthlyFmt = p?.monthlyFormatted ?? '£4.99';
-      const bannerTitle = document.getElementById('bannerTitle');
-      const bannerSubtitle = document.getElementById('bannerSubtitle');
-      if (bannerTitle) bannerTitle.innerHTML = `Special Introductory Offer - <span class="text-emerald-400 font-black">1st Month for ${introFmt}</span>`;
-      if (bannerSubtitle) bannerSubtitle.innerHTML = `⚡ Full Pro Protection across up to 5 Devices. Renews at standard ${monthlyFmt}/mo; cancel anytime in 1 click.`;
-
       updateOrderUI();
       if (orderDraftTouched) saveOrderDraft(true, false);
-      document.getElementById('checkoutBox')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function triggerApplePay() {
