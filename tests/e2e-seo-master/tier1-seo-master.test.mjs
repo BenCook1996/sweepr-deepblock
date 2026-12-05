@@ -653,16 +653,25 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     }
 
     const pricingHtml = readRepoText('website/pricing.html');
-    assert.match(extractTitle(pricingHtml), /\[Just Updated\]/);
+    assert.doesNotMatch(extractTitle(pricingHtml), /\[Just Updated\]/, 'pricing <title> must not carry [Just Updated] (TR-96)');
+    assert.match(extractTitle(pricingHtml), /Sweepr DeepBlock Pricing & 7-Day Trial Plans/, 'pricing title keyword kept (TR-96)');
     assert.doesNotMatch(extractTitle(pricingHtml), /£|\$/);
     assert.doesNotMatch(pricingHtml, /<div\b[^>]*\bonclick=/i, 'pricing.html must have 0 <div onclick>');
 
     const downloadHtml = readRepoText('website/download.html');
-    assert.match(extractTitle(downloadHtml), /\[Just Updated\]/);
+    assert.doesNotMatch(extractTitle(downloadHtml), /\[Just Updated\]/, 'download <title> must not carry [Just Updated] (TR-14)');
+    assert.match(extractTitle(downloadHtml), /Download Sweepr DeepBlock Extension v1\.4\.1/, 'download title keyword kept (TR-14)');
     assert.doesNotMatch(extractMainHtml(downloadHtml) || '', /<details\b/i, 'download.html <main> must have 0 <details>');
 
     for (const vsRel of ['website/vs/total-adblock.html', 'website/vs/ublock-origin-lite.html']) {
       assert.match(extractTitle(readRepoText(vsRel)), /\[Just Updated\]/, `${vsRel} <title> must include [Just Updated]`);
+    }
+
+    // TR-70: every /vs page points at its own versioned 1200x630 table card in website/og/.
+    for (const vsSlug of ['index', 'adblock-plus', 'adguard-extension', 'brave-shields', 'ghostery-privacy-ad-blocker', 'pie-adblock', 'total-adblock', 'ublock-origin-lite', 'windscribe-robert-adblock']) {
+      const vsOg = extractOgImage(readRepoText(`website/vs/${vsSlug}.html`)) || '';
+      assert.match(vsOg, /\/og\/vs(-[a-z0-9-]+)?\.v\d+\.png$/, `website/vs/${vsSlug}.html og:image must be a versioned /og/vs card (TR-70)`);
+      assert.ok(fs.existsSync(path.join(ROOT, 'website', 'og', path.basename(vsOg))), `website/og/${path.basename(vsOg)} must exist`);
     }
 
     const orderHtml = readRepoText('website/order.html');
