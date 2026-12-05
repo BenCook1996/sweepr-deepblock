@@ -1317,7 +1317,14 @@ describe('Tier 5C: /download UA matrix, live APIs & migrated F8/F9.5/F10/F11.4 c
     });
     await androidDl.body?.cancel().catch(() => {});
     assert.equal(androidDl.status, 200);
-    assert.match(androidDl.headers.get('content-type') || '', /application\/vnd\.android\.package-archive/i);
+    assert.match(androidDl.headers.get('content-type') || '', /text\/html/i);
+
+    const androidApk = await fetch(`${server.baseUrl}/download?platform=apk`, {
+      headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Mobile Safari/537.36' }
+    });
+    await androidApk.body?.cancel().catch(() => {});
+    assert.equal(androidApk.status, 200);
+    assert.match(androidApk.headers.get('content-type') || '', /application\/vnd\.android\.package-archive/i);
 
     const iosDl = await fetch(`${server.baseUrl}/download?platform=ios`, {
       redirect: 'manual',

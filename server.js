@@ -8722,8 +8722,10 @@ function getCachedDynamicDelta() {
       !reqPlat &&
       /chrome\/|chromium\//i.test(uaLower) &&
       !/edg\/|firefox\/|fxios\//i.test(uaLower);
+    // ?platform=android shows the download page (Firefox for Android steps; download.html handles it).
+    // The .apk is only sent for ?platform=apk, ?direct=1 on Android, or /download/SWEEPRDeepblock.apk.
     const wantsAndroidBinary =
-      !isBot && (reqPlat === 'android' || reqPlat === 'apk' || (isDirect && isAndroidReq));
+      !isBot && (reqPlat === 'apk' || (isDirect && isAndroidReq));
     const isGetOrHead = req.method === 'GET' || req.method === 'HEAD';
 
     if (isGetOrHead && !isBot && (reqStore === 'firefox' || (isAutoInstall && isFirefoxBrowser))) {

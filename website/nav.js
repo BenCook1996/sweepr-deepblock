@@ -534,7 +534,10 @@ document.addEventListener('DOMContentLoaded', () => {
         osBtnLbl.textContent = 'Add to Firefox (7-Day Pro Trial)';
       }
     } else if (!isBot && isMobile) {
-      const targetHref = isIos ? '/download?platform=ios' : '/download?platform=android&direct=1';
+      // Android in Firefox goes straight to Mozilla Add-ons. Other Android browsers go to the
+      // download page (Firefox for Android steps), never to the .apk file.
+      const amoUrl = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
+      const targetHref = isIos ? '/download?platform=ios' : isFirefox ? amoUrl : '/download?platform=android';
       document.querySelectorAll('a[href="/download?install=1"], a#downloadBtn, a#mobileStickyDownloadBtn').forEach((a) => {
         if (!a.getAttribute('download')) {
           a.setAttribute('href', targetHref);
@@ -542,7 +545,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = isIos ? 'Safari (iOS Status) & Downloads' : 'Install on Firefox for Android';
+        osBtnLbl.textContent = isIos ? 'Safari (iOS Status) & Downloads' : isFirefox ? 'Add to Firefox (7-Day Pro Trial)' : 'Install on Firefox for Android';
       }
     } else if (!isBot && /chrome\/|chromium\//.test(ua) && !/edg\/|firefox\/|fxios\//.test(ua) && currentPath !== '/download' && currentPath !== '/download.html') {
       const cwsUrl = 'https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc';

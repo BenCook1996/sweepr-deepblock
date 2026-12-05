@@ -689,6 +689,7 @@ test('E16: /download serves 200 text/html with Vary: Accept-Encoding to bots and
     ['/download?install=1', DESKTOP_GOOGLEBOT],
     ['/download', ANDROID_CHROME],
     ['/download?install=1', ANDROID_CHROME],
+    ['/download?platform=android', ANDROID_CHROME],
     ['/download?platform=ios', IOS_SAFARI]
   ];
 
@@ -723,8 +724,7 @@ test('E17: /download explicit binary and desktop ?install=1 redirects work for n
   for (const [reqPath, method] of [
     ['/download?platform=android&direct=1', 'GET'],
     ['/download?platform=android&direct=1', 'HEAD'],
-    ['/download?platform=apk', 'GET'],
-    ['/download?platform=android', 'GET']
+    ['/download?platform=apk', 'GET']
   ]) {
     const res = await fetch(`${baseUrl}${reqPath}`, {
       method,
@@ -976,10 +976,28 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
 
   {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: ANDROID_CHROME, extraScripts: [navJs] });
-    assert.equal(byId.get('downloadBtn').getAttribute('href'), '/download?platform=android&direct=1');
-    assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), '/download?platform=android&direct=1');
+    assert.equal(byId.get('downloadBtn').getAttribute('href'), '/download?platform=android');
+    assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), '/download?platform=android');
+    assert.equal(byId.get('osDownloadText').textContent, 'Install on Firefox for Android');
     const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
     assert.equal(footerBenchmarks.getAttribute('href'), '/benchmarks', 'Footer /benchmarks link must remain unmutated on mobile');
+  }
+
+  {
+    const FIREFOX_ANDROID = 'Mozilla/5.0 (Android 14; Mobile; rv:132.0) Gecko/132.0 Firefox/132.0';
+    const AMO_URL = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
+    const { byId } = runPageScripts(indexHtml, { userAgent: FIREFOX_ANDROID, extraScripts: [navJs] });
+    assert.equal(byId.get('downloadBtn').getAttribute('href'), AMO_URL, 'Firefox Android hero CTA must open Mozilla Add-ons');
+    assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), AMO_URL, 'Firefox Android sticky CTA must open Mozilla Add-ons');
+    const dlSticky = runPageScripts('<a href="/download?install=1" id="mobileStickyDownloadBtn"><span>Install Now</span></a>', {
+      userAgent: FIREFOX_ANDROID,
+      pathname: '/download',
+      extraScripts: [navJs]
+    });
+    assert.equal(dlSticky.byId.get('mobileStickyDownloadBtn').getAttribute('href'), AMO_URL, 'Firefox Android sticky on /download must open Mozilla Add-ons, not the .apk');
+    assert.ok(!indexHtml.includes('direct=1'), 'Home must not link to the direct .apk route');
+    assert.ok(!navJs.includes('direct=1'), 'nav.js must not rewrite CTAs to the direct .apk route');
+    assert.ok(!indexHtml.includes('Install for Firefox on Android'), 'Home must not carry the conflicting CTA label');
   }
 
   {

@@ -240,7 +240,13 @@ describe('Tier 4 — Real-World End-to-End Crawl & Pipeline Scenarios (Scenario 
       assert.match(ffInstall.location, /addons\.mozilla\.org/i);
       assert.match(ffInstall.vary, /\buser-agent\b/i);
 
-      for (const androidUrl of ['/download?platform=android', '/download?direct=1']) {
+      const androidPage = await httpRequest(srv.baseUrl, '/download?platform=android', {
+        headers: { 'User-Agent': HUMAN_USER_AGENTS.androidChrome }
+      });
+      assert.equal(androidPage.status, 200);
+      assert.match(androidPage.contentType, /^text\/html\b/i);
+
+      for (const androidUrl of ['/download?platform=apk', '/download?direct=1']) {
         const res = await httpRequest(srv.baseUrl, androidUrl, {
           headers: { 'User-Agent': HUMAN_USER_AGENTS.androidChrome }
         });

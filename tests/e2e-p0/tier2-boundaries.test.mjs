@@ -568,11 +568,16 @@ describe('Tier 2 — Boundary & Corner Cases (>=5 per feature)', () => {
       assert.match(apkHtml, /COMPANION\s+APP/i);
     });
 
-    test('T2-P0-7.5: /download ?platform=android returns APK binary while ?platform=ios returns HTML roadmap cleanly', async () => {
-      const androidRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=android`);
+    test('T2-P0-7.5: /download ?platform=apk returns APK binary; ?platform=android and ?platform=ios return HTML', async () => {
+      const androidRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=apk`);
       await androidRes.body?.cancel().catch(() => {});
       assert.equal(androidRes.status, 200);
       assert.equal(androidRes.headers.get('content-type'), 'application/vnd.android.package-archive');
+
+      const androidPageRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=android`);
+      await androidPageRes.body?.cancel().catch(() => {});
+      assert.equal(androidPageRes.status, 200);
+      assert.match(androidPageRes.headers.get('content-type') || '', /^text\/html/i);
 
       const iosRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=ios`);
       assert.equal(iosRes.status, 200);
