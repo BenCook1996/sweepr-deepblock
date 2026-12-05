@@ -321,8 +321,10 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     const orderHtml = readRepoText('website/order.html');
     assert.match(orderHtml, /<html[^>]*\blang=["']en-GB["']/i);
     assert.doesNotMatch(orderHtml, /1,482|319\s+tracker|1\.8\s*GB\s*Saved/i);
-    assert.match(orderHtml, /36,019/);
-    assert.match(orderHtml, /160/);
+    // P2-2: the laptop mock that showed "Rules: 36,019" was decoration and is gone. Any rule count
+    // that comes back on /order must still be the real one.
+    for (const m of orderHtml.matchAll(/Rules:\s*(?:<[^>]+>)?\s*([\d,]+)/gi)) assert.equal(m[1], '36,019');
+    for (const m of orderHtml.matchAll(/CMPs:\s*(?:<[^>]+>)?\s*([\d,]+)/gi)) assert.equal(m[1], '160');
     assert.match(orderHtml, /5\s*Devices/i);
 
     const padXml = readRepoText('website/pad.xml');

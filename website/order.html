@@ -41,70 +41,6 @@
     #moreWaysToPay > summary::-webkit-details-marker { display: none; }
     #moreWaysToPay > summary::after { content: '+'; margin-left: 0.5rem; font-weight: 700; }
     #moreWaysToPay[open] > summary::after { content: '\2212'; }
-    /* 3D Box Mockup (SweeprCleaner Style) */
-    .software-box {
-      width: 76px;
-      height: 104px;
-      position: relative;
-      perspective: 600px;
-      filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.16));
-    }
-    .box-face {
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(145deg, #064e3b 0%, #022c22 100%);
-      border-radius: 4px 6px 6px 4px;
-      border: 1px solid rgba(16, 185, 129, 0.35);
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: 8px 7px;
-      color: white;
-      transform: rotateY(-18deg);
-      transform-style: preserve-3d;
-    }
-    .box-face::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0; bottom: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.25) 0%, transparent 60%);
-      pointer-events: none;
-    }
-    .box-spine {
-      position: absolute;
-      left: -11px;
-      top: 2px;
-      width: 13px;
-      height: 100px;
-      background: #022c22;
-      border-radius: 4px 0 0 4px;
-      border: 1px solid rgba(16, 185, 129, 0.25);
-      transform: rotateY(-72deg);
-      transform-origin: right center;
-    }
-    .box-badge {
-      background: #10b981;
-      color: #022c22;
-      font-size: 7px;
-      font-weight: 800;
-      padding: 1px 4px;
-      border-radius: 2px;
-      align-self: flex-start;
-      text-transform: uppercase;
-    }
-    .box-title {
-      font-size: 8.5px;
-      font-weight: 800;
-      line-height: 1.1;
-    }
-    .box-year {
-      font-size: 7px;
-      color: #6ee7b7;
-      font-weight: 600;
-    }
-
     /* Stripe custom element container styling */
     .stripe-input-box {
       background-color: #ffffff;
@@ -201,46 +137,6 @@
     #discountModal.visible-modal .modal-card {
       transform: scale(1) translateY(0);
       opacity: 1;
-    }
-    .laptop-frame {
-      position: relative;
-      width: 100%;
-      max-width: 380px;
-      margin: 0 auto;
-    }
-    .laptop-screen {
-      background: #0b1120;
-      border: 3px solid #27272a;
-      border-bottom: none;
-      border-radius: 12px 12px 0 0;
-      padding: 6px;
-      position: relative;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.25);
-    }
-    .laptop-notch {
-      width: 4px;
-      height: 4px;
-      background: #52525b;
-      border-radius: 50%;
-      margin: 0 auto 4px auto;
-    }
-    .laptop-base {
-      height: 10px;
-      background: linear-gradient(180deg, #71717a 0%, #3f3f46 100%);
-      border-radius: 0 0 10px 10px;
-      position: relative;
-      box-shadow: 0 8px 18px rgba(0,0,0,0.2);
-    }
-    .laptop-base::after {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 50px;
-      height: 4px;
-      background: #27272a;
-      border-radius: 0 0 4px 4px;
     }
   </style>
   <script src="/nav.js?v=20261205" defer></script>
@@ -365,21 +261,6 @@
         
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 border-b border-gray-100 pb-4">
           <div class="flex items-start gap-3.5">
-            <div class="software-box shrink-0 mt-0.5 ml-1 sm:ml-0">
-              <div class="box-spine"></div>
-              <div class="box-face">
-                <div class="flex items-center justify-between w-full">
-                  <img src="/logo.svg" alt="Sweepr DeepBlock" width="16" height="16" class="w-4 h-4 rounded-sm" />
-                  <div class="box-badge">2026</div>
-                </div>
-                <div>
-                  <div class="box-title">Sweepr DeepBlock</div>
-                  <div class="box-year">PRO EDITION</div>
-                </div>
-                <div style="font-size: 6.5px; color: #a7f3d0; font-weight: 700;">ALL-IN-ONE</div>
-              </div>
-            </div>
-
             <div class="min-w-0 flex-1">
               <div id="productTag" class="mb-1">
                 <span id="productTagContent" class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-md text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300">
@@ -719,25 +600,23 @@
   </footer>
 
   
-  <div id="discountModal" class="hidden-modal fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-md">
+  <div id="discountModal" class="hidden-modal fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75">
     <div class="modal-card bg-[#141820] text-white rounded-2xl max-w-2xl sm:max-w-3xl w-full overflow-hidden p-5 sm:p-8 relative shadow-2xl border border-emerald-500/25">
       
-      <div class="absolute -top-24 -left-24 w-56 h-56 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none"></div>
-      <div class="absolute -bottom-24 -right-24 w-56 h-56 bg-teal-500/10 rounded-full blur-3xl pointer-events-none"></div>
 
       
       <button type="button" onclick="closeDiscountModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white p-1.5 rounded-lg transition-colors cursor-pointer z-20" aria-label="Close dialog">
         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
 
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
-        <div class="md:col-span-7 space-y-4 text-left">
+      <div class="grid grid-cols-1 gap-6 items-center relative z-10">
+        <div class="space-y-4 text-left">
           <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold text-emerald-400 bg-emerald-500/15 border border-emerald-500/30">
             <span>⚡</span>
             <span>SPECIAL INTRODUCTORY OFFER</span>
           </div>
           <h2 class="text-2xl sm:text-3xl font-black text-white tracking-tight leading-tight">
-            Get 1st Month of <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-teal-300">Sweepr DeepBlock</span> for Just <span id="discountModalTitlePrice">£1.99</span>
+            Get 1st Month of <span class="text-emerald-400">Sweepr DeepBlock</span> for Just <span id="discountModalTitlePrice">£1.99</span>
           </h2>
           <ul class="space-y-2.5 text-xs sm:text-sm text-gray-300 font-medium">
             <li class="flex items-center gap-2.5">
@@ -773,7 +652,7 @@
             </div>
           </div>
           <div>
-            <button type="button" onclick="activateDiscountOffer()" class="w-full py-3.5 px-6 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5">
+            <button type="button" onclick="activateDiscountOffer()" class="w-full py-3.5 px-6 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-black text-sm sm:text-base tracking-wide flex items-center justify-center gap-2 cursor-pointer shadow-lg shadow-emerald-500/25 transition-all transform hover:-translate-y-0.5">
               <svg class="w-4 h-4 text-white fill-current shrink-0" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
               </svg>
@@ -791,55 +670,6 @@
               <span class="text-gray-600 hidden sm:inline">•</span>
               <span class="whitespace-nowrap flex items-center gap-1">🛡️ 14-Day Refund</span>
             </div>
-          </div>
-        </div>
-        <div class="hidden md:block md:col-span-5">
-          <div class="laptop-frame">
-            <div class="laptop-screen">
-              <div class="laptop-notch"></div>
-              
-              <div class="rounded-xl p-3 text-slate-900 text-left font-sans border border-slate-200 shadow-inner" style="background: radial-gradient(circle at 12% 10%, rgba(209, 250, 229, 0.65) 0%, rgba(248, 250, 252, 0) 55%), #f8fafc;">
-                
-                <div class="flex items-center justify-between mb-2">
-                  <div class="flex items-center gap-1.5">
-                    <img src="/logo.svg" width="16" height="16" class="w-4 h-4 rounded" alt="Sweepr DeepBlock">
-                    <span class="text-[10px] font-black tracking-tight text-slate-900">Sweepr <span class="text-emerald-600">DeepBlock</span></span>
-                  </div>
-                  <div class="flex items-center gap-1">
-                    <span class="text-[7.5px] px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-extrabold tracking-wide uppercase">PRO ACTIVE</span>
-                  </div>
-                </div>
-
-                
-                <div class="bg-white border border-slate-200 rounded-xl p-2.5 mb-2 shadow-2xs">
-                  <div class="flex items-center justify-between gap-2">
-                    <div>
-                      <div class="text-[10px] font-black text-slate-900">youtube.com</div>
-                      <div class="text-[8px] font-bold text-emerald-600 mt-0.5">Site Shield ON · Ads &amp; Cookies Blocked</div>
-                    </div>
-                    <div class="w-8 h-4.5 rounded-full bg-emerald-500 p-0.5 flex items-center justify-end shadow-inner flex-shrink-0">
-                      <div class="w-3.5 h-3.5 rounded-full bg-white shadow"></div>
-                    </div>
-                  </div>
-                  <div class="grid grid-cols-2 gap-1.5 mt-2 pt-1.5 border-t border-slate-100 text-[8px] font-extrabold text-slate-700">
-                    <div class="bg-slate-50 border border-slate-200 rounded-md py-1 px-1.5 text-center">Pause 5m (Fix Page)</div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-md py-1 px-1.5 text-center">Hide Element</div>
-                  </div>
-                </div>
-
-                
-                <div class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 mb-2 flex items-center justify-between text-[8.5px] font-bold text-slate-600">
-                  <span>Rules: <strong class="text-emerald-600">36,019</strong> · CMPs: <strong class="text-emerald-600">160</strong> · <strong class="text-emerald-600">5 Devices</strong></span>
-                  <span class="text-[7.5px] px-1.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 font-extrabold">MV3</span>
-                </div>
-
-                
-                <div class="w-full py-2 px-3 rounded-xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white font-extrabold text-[9px] text-center shadow-sm">
-                  Boost Browser Speed Now
-                </div>
-              </div>
-            </div>
-            <div class="laptop-base"></div>
           </div>
         </div>
       </div>
