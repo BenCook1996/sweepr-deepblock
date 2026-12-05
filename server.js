@@ -3691,7 +3691,6 @@ function getCachedDynamicDelta() {
   // ============================================================================
   function buildLocalizedPaywallVariants(pricing) {
     const p = pricing || buildLocalizedPricing('GB');
-    const renewalAnchor = p.country === 'GB' ? '£99/yr' : 'Year-2';
     return {
       control_value_stack: {
         id: 'control_value_stack',
@@ -3708,7 +3707,7 @@ function getCachedDynamicDelta() {
         legacyAlias: 'variant_b_risk_free_14d',
         experiment: 'paywall_value_framing_v2',
         badge: 'ZERO RENEWAL TRAPS • 14-DAY GUARANTEE',
-        headline: `No ${renewalAnchor} Renewal Shock. Locked-In ${p.annualFormatted}/yr Rate + 1-Click Cancel`,
+        headline: `No Year-2 Renewal Shock. Locked-In ${p.annualFormatted}/yr Rate + 1-Click Cancel`,
         subheadline: `Escape surprise Year-2 price hikes. Transparent ${p.annualFormatted}/yr Pro rate, zero Acceptable Ads whitelists, and instant 1-click self-serve refund guarantee.`,
         ctaLabel: `Start Risk-Free Pro (${p.annualMonthlyEqFormatted}/mo eq.) →`,
         defaultPlan: 'annual'
