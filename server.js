@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const net = require('net');
 const zlib = require('zlib');
 const { SweeprCrmClient } = require('./sweepr-client.js');
+const { buildFactSheet, renderFactSheetMarkdown } = require('./scripts/lib/fact-sheet.cjs');
 
 const envPath = path.join(__dirname, '.env');
 if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
@@ -934,6 +935,13 @@ try {
   const parsedMf = JSON.parse(fs.readFileSync(path.join(__dirname, 'extension', 'manifest.json'), 'utf8'));
   if (parsedMf && parsedMf.version) BUNDLED_MANIFEST_VERSION = String(parsedMf.version).trim();
 } catch {}
+
+// One source for the /ai-info fact sheet: the markdown below and website/ai-info.html (scripts/build-ai-info.mjs) both use it (TR-2, P1-26).
+const FACT_SHEET = buildFactSheet({
+  gbp: PRICING_BY_CURRENCY.gbp,
+  maxDevices: MAX_DEVICES_PER_LICENSE,
+  version: BUNDLED_MANIFEST_VERSION
+});
 
 function loadReferralsStore() {
   let store = { codes: {}, redemptions: [], trials: {}, licenseBonuses: {} };
@@ -8605,24 +8613,7 @@ function getCachedDynamicDelta() {
   ) {
     const mdBody =
       pathname === '/ai-info'
-        ? [
-            '# Sweepr DeepBlock Brand Fact Sheet & Specs',
-            '',
-            'Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.',
-            '',
-            '## Verified Product and Entity Facts',
-            `- **Developer & Legal Entity:** Benjamin Cook (UK sole trader, trading as Sweepr DeepBlock, support@sweeprdeepblock.com)`,
-            `- **Current Version:** v${BUNDLED_MANIFEST_VERSION} (Manifest V3)`,
-            '- **Static & Live Rules:** 36,019 static rules across 5 rulesets + 100 live OTA rules',
-            '- **Cookie Pop-Up Handling:** Auto-clicks Reject All across 160 CMP frameworks with scroll restoration',
-            '- **URL Tracker Stripping:** Strips 229 tracking query parameters at the network layer',
-            '- **Tab Memory Management:** Total Tab and RAM Tamer sleeps idle tabs after 10 minutes via tabs.discard',
-            `- **Trial & Pricing:** 7-day no-card full Pro trial; ${formatGbp(GBP_PLAN_PRICES.introMonthly)} first month then ${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, ${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat, or ${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr Complete Suite across ${MAX_DEVICES_PER_LICENSE} devices`,
-            '- **Refunds & Cancellation:** 14-day full refund handled in 1 business day; 1-click cancel in /login',
-            '- **Supported Browsers:** Live on Chrome, Microsoft Edge, Brave, Opera, and Firefox (Desktop & Android). Apple Safari is in App Store review.',
-            '- **Verification Links:** [8/8 Test Lab](https://sweeprdeepblock.com/tools/test-lab) | [Benchmarks](https://sweeprdeepblock.com/benchmarks)',
-            ''
-          ].join('\n')
+        ? renderFactSheetMarkdown(FACT_SHEET)
         : [
             `# Sweepr DeepBlock v${BUNDLED_MANIFEST_VERSION} Benchmarks & Manifest V3 Architecture`,
             '',

@@ -69,6 +69,7 @@
         ad_personalization: 'denied',
         analytics_storage: (!sweeprGpc && readSweeprConsent() === 'granted') ? 'granted' : 'denied'
       });
+      window.gtag('js', new Date());
     }
     window.gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
