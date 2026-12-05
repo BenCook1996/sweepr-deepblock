@@ -5711,6 +5711,41 @@ function getCachedDynamicDelta() {
     const localizedPricing = resolvePricingForRequest(req, parsedUrl, body);
     const existingAcc = accountsByEmail.get(email);
     const wasAlreadyActive = Boolean(existingAcc && (existingAcc.status === 'active' || existingAcc.status === 'trialing'));
+    // Audit P1-4: an email that already pays must not start a second subscription. Send it to
+    // /login to switch plan instead. Local status says paid; Stripe confirms a live subscription.
+    // No live subscription in Stripe (none, canceled, deleted) lets checkout go on. Any other
+    // Stripe error blocks, so a Stripe outage can never cause a double charge. Runs before the
+    // intro check and before anything is written. An email with no paid local account (a new
+    // buyer) never reaches the Stripe lookup, so it is never blocked here.
+    const hasPaidStatusLocally = Boolean(
+      existingAcc && ['active', 'trialing', 'past_due'].includes(String(existingAcc.status || ''))
+    );
+    if (hasPaidStatusLocally) {
+      let liveSub = null;
+      let lookupFailed = false;
+      try {
+        liveSub = await findPortalStripeSubscription(existingAcc);
+      } catch (err) {
+        if (!(err && (err.status === 404 || err.code === 'resource_missing'))) {
+          lookupFailed = true;
+          console.error('[create-subscription] existing plan check failed:', err?.status || '', err?.code || err?.message || 'unknown');
+        }
+      }
+      if (lookupFailed || (liveSub && PORTAL_SUBSCRIPTION_STATUSES.has(String(liveSub.status || '')))) {
+        return sendJson(
+          res,
+          409,
+          {
+            ok: false,
+            code: 'existing_plan',
+            error: 'This email already has a plan. Sign in to change it, so you do not pay twice.',
+            redirect: `/login?switch=${plan}`
+          },
+          {},
+          req
+        );
+      }
+    }
     const canonicalEmail = canonicalizeEmailForDiscount(email);
     const eligibleForIntroDiscount =
       applyDiscount &&
@@ -8190,7 +8225,8 @@ function getCachedDynamicDelta() {
             error: 'billing_upgrade_required',
             currentPlan,
             targetPlan,
-            checkoutUrl: `/order?plan=${encodeURIComponent(targetPlan)}`,
+            // Audit P1-4: /order would start a second subscription; send upgrades to the portal switch.
+            checkoutUrl: `/login?switch=${encodeURIComponent(targetPlan)}`,
             message: 'Upgrading to a higher-tier plan requires verified Stripe billing checkout.'
           },
           {},

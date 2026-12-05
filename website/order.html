@@ -666,7 +666,7 @@
             <p id="orderTermsNote" class="leading-snug">
               By paying you agree to the <a href="/terms" class="text-blue-600 underline font-medium">Terms</a>, <a href="/privacy" class="text-blue-600 underline font-medium">Privacy Policy</a> and <a href="/refund" class="text-blue-600 underline font-medium">Refund Policy</a>.
               <span id="renewalNote">You pay £29.99 today. Your plan renews at £29.99 each year until you cancel.</span>
-              Cancel in 1 click at <a href="/login" class="text-blue-600 underline font-medium">/login</a>.
+              <span class="block">Cancel in 1 click at <a href="/login" class="inline-flex items-center min-h-[48px] text-blue-600 underline font-medium">/login</a>.</span>
             </p>
           </div>
 
@@ -1709,6 +1709,10 @@
           })
         });
         const data = await res.json();
+        if (isExistingPlanReply(res, data)) {
+          goToPlanSwitch(data);
+          return;
+        }
         if (isIntroFallback(data)) {
           applyIntroFallback(data);
           return;
@@ -1805,6 +1809,11 @@
                 })
               });
               const data = await res.json();
+              if (isExistingPlanReply(res, data)) {
+                ev.complete('fail');
+                goToPlanSwitch(data);
+                return;
+              }
               if (isIntroFallback(data)) {
                 ev.complete('fail');
                 applyIntroFallback(data);
@@ -1859,6 +1868,15 @@
       } catch (err) {
         console.warn('PaymentRequest initialization error:', err);
       }
+    }
+
+    // Audit P1-4: the server answers 409 existing_plan when this email already pays.
+    // Send the buyer to sign in and switch plan, instead of starting a second plan.
+    function isExistingPlanReply(res, data) {
+      return Boolean(res && res.status === 409 && data && data.code === 'existing_plan');
+    }
+    function goToPlanSwitch(data) {
+      window.location.href = safeRedirectUrl((data && data.redirect) || '/login', '/login');
     }
 
     function safeRedirectUrl(rawUrl, fallback = '/checkout/success?web=1') {
@@ -2025,6 +2043,11 @@
           });
 
           const subData = await subRes.json();
+          if (isExistingPlanReply(subRes, subData)) {
+            restoreButtons();
+            goToPlanSwitch(subData);
+            return;
+          }
           if (isIntroFallback(subData)) {
             restoreButtons();
             applyIntroFallback(subData);
@@ -2092,6 +2115,11 @@
         });
 
         const subData = await subRes.json();
+        if (isExistingPlanReply(subRes, subData)) {
+          restoreButtons();
+          goToPlanSwitch(subData);
+          return;
+        }
         if (isIntroFallback(subData)) {
           restoreButtons();
           applyIntroFallback(subData);

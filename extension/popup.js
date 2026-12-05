@@ -103,6 +103,76 @@ document.addEventListener('DOMContentLoaded', () => {
     return { isPro, isActiveTrial, isTrialExpired, expiresAtMs: expMs, remainingShort, remainingVerbose };
   }
 
+  /* P1-4 helpers: start */
+  // Audit P1-4: only users on a paid plan (not a trial) are sent to /login?switch= (TR-16).
+  const P14_TRIAL_PLANS = ['trial_7d', 'referral_trial_14d'];
+  function isPaidPlanState(state, trialInfo) {
+    const st = state || {};
+    const info = trialInfo || {};
+    const status = String(st.subscriptionStatus || '').toLowerCase();
+    const plan = String(st.plan || '').toLowerCase();
+    return (
+      Boolean(st.proActive) &&
+      !info.isActiveTrial &&
+      !info.isTrialExpired &&
+      status !== 'trialing' &&
+      !P14_TRIAL_PLANS.includes(plan)
+    );
+  }
+
+  // A paying user who opens /order starts a second subscription. Send paid users to the plan
+  // switch at /login instead. plan= becomes switch=; utm_source and utm_medium values are kept
+  // byte-identical. Everyone else gets the order URL unchanged.
+  function upgradeUrlFor(orderUrl, state, trialInfo) {
+    if (!isPaidPlanState(state, trialInfo)) return orderUrl;
+    try {
+      const u = new URL(orderUrl);
+      if (u.pathname !== '/order') return orderUrl;
+      const out = new URL('https://sweeprdeepblock.com/login');
+      out.searchParams.set('switch', u.searchParams.get('plan') || 'annual');
+      for (const k of ['utm_source', 'utm_medium']) {
+        const v = u.searchParams.get(k);
+        if (v) out.searchParams.set(k, v);
+      }
+      return out.toString();
+    } catch (e) {
+      return orderUrl;
+    }
+  }
+
+  // Short tag of the licence key, so a new key restarts the paid-days count without storing the key twice.
+  function keyTag(key) {
+    let h = 5381;
+    const s = String(key || '');
+    for (let i = 0; i < s.length; i++) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0;
+    return h.toString(16);
+  }
+
+  // Days on the current paid key, counted from the first time the popup saw it paid. That can
+  // only be later than the real purchase, so the Suite offer can come late but never early.
+  // Returns -1 when not on a paid plan or no key is known.
+  function paidTenureDays(state, trialInfo, store, now, persist) {
+    if (!isPaidPlanState(state, trialInfo)) return -1;
+    const key = String((state && state.licenseKey) || '');
+    if (!key) return -1;
+    const tag = keyTag(key);
+    const since = Number(store && store.paidSinceAt) || 0;
+    if (!since || since > now || !store || store.paidSinceKey !== tag) {
+      if (typeof persist === 'function') persist({ paidSinceAt: now, paidSinceKey: tag });
+      return 0;
+    }
+    return Math.floor((now - since) / 86400000);
+  }
+
+  // Day of the trial (day 1 = first 24 hours). 0 when no trial is running.
+  function trialDayNumber(state, trialInfo, now) {
+    if (!trialInfo || !trialInfo.isActiveTrial) return 0;
+    const started = Number(state && state.trialStartedAt) || 0;
+    if (!started || started > now) return 1;
+    return Math.floor((now - started) / 86400000) + 1;
+  }
+  /* P1-4 helpers: end */
+
   function isUiProActive(st = currentState) {
     return Boolean(st && st.proActive) && !deriveTrialState(st).isTrialExpired;
   }
@@ -558,11 +628,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const promoBanners = [trialEndingCard, stepUpAndWinbackBanner, milestoneActionCard, reviewMilestoneBanner, ecosystemCrossSellCard];
     if (promoBanners.some(Boolean)) {
       chrome.storage.local.get(
-        ['a4DismissedAt', 'a3MilestoneDismissedAt', 'reviewPromptDismissed', 'a5DismissedAt', 'trialEndingDismissedAt'],
+        ['a4DismissedAt', 'a3MilestoneDismissedAt', 'reviewPromptDismissed', 'a5DismissedAt', 'trialEndingDismissedAt', 'paidSinceAt', 'paidSinceKey'],
         (promoStore) => {
           const ps = promoStore || {};
           const now = Date.now();
           const dismissedWithin = (ts, days) => Boolean(ts) && now - Number(ts) < days * 86400 * 1000;
+          // Audit P1-4: no upgrade promo in trial days 1-4 (Fogg: ask once the user has seen the value).
+          const trialUpsellReady = !trialInfo.isActiveTrial || trialDayNumber(promoState, trialInfo, now) >= 5;
+          // Audit P1-4: days on the current paid plan (-1 when not paid). Starts the clock the first time it is seen.
+          const paidDays = paidTenureDays(promoState, trialInfo, ps, now, (v) => chrome.storage.local.set(v));
           for (const el of promoBanners) {
             if (el) el.style.display = 'none';
           }
@@ -600,6 +674,7 @@ document.addEventListener('DOMContentLoaded', () => {
           // 2. A4: step-up (intro month ending) or D30 / D60 / D90 win-back.
           if (
             stepUpAndWinbackBanner &&
+            trialUpsellReady &&
             (promoState.stepUpSaveEligible || promoState.winbackEligible) &&
             !dismissedWithin(ps.a4DismissedAt, 7)
           ) {
@@ -622,7 +697,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (a4SwitchPlanBtn) {
               a4SwitchPlanBtn.textContent = 'See price';
               a4SwitchPlanBtn.onclick = () => {
-                chrome.tabs.create({ url: targetUrl });
+                chrome.tabs.create({ url: upgradeUrlFor(targetUrl, promoState, trialInfo) });
               };
             }
             if (a4DismissBtn) {
@@ -639,6 +714,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (
             milestoneActionCard &&
             !hasPaymentIssue &&
+            trialUpsellReady &&
             !isPro &&
             mState.totalThreats >= 100 &&
             !dismissedWithin(ps.a3MilestoneDismissedAt, 7)
@@ -655,7 +731,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 const targetPlanUrl = isHighMilestone
                   ? 'https://sweeprdeepblock.com/order?plan=annual&utm_source=extension_a3_1000'
                   : 'https://sweeprdeepblock.com/order?plan=monthly&intro=1&utm_source=extension_a3_100';
-                chrome.tabs.create({ url: targetPlanUrl });
+                chrome.tabs.create({ url: upgradeUrlFor(targetPlanUrl, promoState, trialInfo) });
               };
             }
             if (a3MilestoneDismissBtn) {
@@ -705,7 +781,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const totalProtected = ads + cookies;
           const triggerCleaner = promoState.plan !== 'suite_annual' && tabsHib >= 20;
           const triggerVpn = promoState.plan !== 'suite_annual' && isPro && totalProtected >= 150;
-          if (ecosystemCrossSellCard && !hasPaymentIssue && !dismissedWithin(ps.a5DismissedAt, 14) && (triggerCleaner || triggerVpn)) {
+          // Audit P1-4: the Suite offer is for paid users on day 30+ only (not trials, not free users).
+          if (
+            ecosystemCrossSellCard &&
+            paidDays >= 30 &&
+            !hasPaymentIssue &&
+            !dismissedWithin(ps.a5DismissedAt, 14) &&
+            (triggerCleaner || triggerVpn)
+          ) {
             const targetUrl = triggerCleaner
               ? 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=ram_trigger'
               : 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=dns_trigger';
@@ -717,7 +800,7 @@ document.addEventListener('DOMContentLoaded', () => {
             if (a5CrossSellCtaBtn) {
               a5CrossSellCtaBtn.textContent = 'See the Suite';
               a5CrossSellCtaBtn.onclick = () => {
-                chrome.tabs.create({ url: targetUrl });
+                chrome.tabs.create({ url: upgradeUrlFor(targetUrl, promoState, trialInfo) });
               };
             }
             if (a5CrossSellDismissBtn) {

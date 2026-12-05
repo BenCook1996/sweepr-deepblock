@@ -289,6 +289,12 @@
     const CANCEL_LABEL = 'Cancel renewal';
     let portalBilling = null;
     let portalPlanKey = '';
+    // Audit P1-4: checkout and the extension send people who already pay to /login?switch=<plan>,
+    // so they change plan here instead of buying a second plan.
+    const switchTarget = (() => {
+      const p = String(new URLSearchParams(window.location.search).get('switch') || '').toLowerCase();
+      return Object.prototype.hasOwnProperty.call(PLAN_LABELS, p) ? p : '';
+    })();
 
     function formatPortalDate(sec) {
       const n = Number(sec);
@@ -467,6 +473,7 @@
         cancelBtn.disabled = false;
       }
       renderPlanSummary(data.billing, cancelled);
+      showSwitchHint(data.billing, cancelled, data.status);
       resEl.classList.remove('hidden');
       renderPortalDevices(data.devices || [], data.devices_used ?? (data.devices ? data.devices.length : 0), data.devices_max || 5);
     }
@@ -758,6 +765,9 @@
     if (new URLSearchParams(window.location.search).get('switched') === '1') {
       showMessage('Your plan change is done. Sign in to see your new plan and renewal date.', 'success');
     }
+    if (switchTarget) {
+      showMessage('You already have a plan with this email. Sign in to change it here, so you do not pay twice.', 'success');
+    }
 
     loginForm.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -1031,6 +1041,32 @@
         box.appendChild(document.createTextNode('I could not open the card page. Email '));
         box.appendChild(link);
         box.appendChild(document.createTextNode(' and I will help you change your card.'));
+      }
+      region.appendChild(box);
+    }
+
+    // Audit P1-4: after sign-in from /login?switch=<plan>, say what to do next. Moves to the Suite
+    // are done by hand: Stripe's plan page cannot add the Suite apps to an account.
+    function showSwitchHint(billing, cancelled, status) {
+      if (!switchTarget || cancelled) return;
+      if (['past_due', 'unpaid'].includes(String(status || '').toLowerCase())) return;
+      const region = document.getElementById('billingStatus');
+      if (!region) return;
+      const target = PLAN_LABELS[switchTarget];
+      const box = document.createElement('p');
+      box.className = 'mt-2.5 text-xs font-semibold p-3 rounded-xl border bg-emerald-50 text-emerald-800 border-emerald-200';
+      if (billing && billing.plan === switchTarget) {
+        box.textContent = 'You are already on the ' + target + '.';
+      } else if (billing && billing.canSwitchPlan && switchTarget !== 'suite_annual') {
+        box.textContent = 'Use Switch plan below to move to the ' + target + '. You keep one plan and one bill.';
+      } else if (billing) {
+        box.appendChild(document.createTextNode('To move to the ' + target + ', email '));
+        box.appendChild(supportLink('Please move me to the ' + target));
+        box.appendChild(document.createTextNode(' and I will switch it for you.'));
+      } else {
+        box.appendChild(document.createTextNode('To switch plan, sign in with the code I email you. Still stuck? Email '));
+        box.appendChild(supportLink('Please switch my plan'));
+        box.appendChild(document.createTextNode(' and I will switch it for you.'));
       }
       region.appendChild(box);
     }
