@@ -427,6 +427,32 @@ document.addEventListener('DOMContentLoaded', () => {
     storeSafetyPill.className = 'store-pill';
   }
 
+  // Audit P1-1: a failed renewal shows one plain card with an Update card button (Stripe card page via /login).
+  const PAYMENT_UPDATE_URL = 'https://sweeprdeepblock.com/login?action=update_card';
+  function renderPaymentIssueCard(st, isPro) {
+    const card = document.getElementById('paymentIssueCard');
+    const text = document.getElementById('paymentIssueText');
+    const btn = document.getElementById('paymentIssueBtn');
+    if (!card || !text) return false;
+    const status = String((st && st.subscriptionStatus) || '').toLowerCase();
+    if (status !== 'past_due') {
+      card.style.display = 'none';
+      return false;
+    }
+    const graceMs = Number((st && st.paymentGraceUntil) || 0);
+    if (isPro && graceMs > Date.now()) {
+      const day = new Date(graceMs).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
+      text.textContent = `Your last payment failed. Update your card to keep blocking on. Pro stays on until ${day}.`;
+    } else if (isPro) {
+      text.textContent = 'Your last payment failed. Update your card to keep blocking on.';
+    } else {
+      text.textContent = 'Your last payment failed, so blocking is paused. Update your card to turn it back on.';
+    }
+    if (btn) btn.onclick = () => chrome.tabs.create({ url: PAYMENT_UPDATE_URL });
+    card.style.display = 'flex';
+    return true;
+  }
+
   function renderState(state) {
     currentState = state || currentState;
     const trialInfo = deriveTrialState(currentState);
@@ -443,6 +469,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (hostPermBannerEl) {
       hostPermBannerEl.style.display = currentState.hostPermissionsGranted === false ? 'flex' : 'none';
     }
+    const hasPaymentIssue = renderPaymentIssueCard(currentState, isPro);
 
     if (adsCountEl) adsCountEl.textContent = String(ads);
     if (adsMetricLabelEl) adsMetricLabelEl.textContent = isPro ? 'Ads' : 'Spotted';
@@ -616,7 +643,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (milestoneActionCard) {
       chrome.storage.local.get(['a3MilestoneDismissedAt'], (a3Store) => {
         const dismissedRecent = a3Store && a3Store.a3MilestoneDismissedAt && Date.now() - Number(a3Store.a3MilestoneDismissedAt) < 7 * 86400 * 1000;
-        if (!isPro && mState.totalThreats >= 100 && !dismissedRecent) {
+        if (!hasPaymentIssue && !isPro && mState.totalThreats >= 100 && !dismissedRecent) {
           const isHighMilestone = mState.totalThreats >= 1000;
           if (milestoneActionText) {
             milestoneActionText.textContent = isHighMilestone
@@ -703,7 +730,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const totalProtected = ads + cookies;
         const triggerCleaner = state.plan !== 'suite_annual' && tabsHib >= 20;
         const triggerVpn = state.plan !== 'suite_annual' && isPro && totalProtected >= 150;
-        if (!dismissedRecent && (triggerCleaner || triggerVpn)) {
+        if (!hasPaymentIssue && !dismissedRecent && (triggerCleaner || triggerVpn)) {
           const targetUrl = triggerCleaner
             ? 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=ram_trigger'
             : 'https://sweeprdeepblock.com/order?plan=suite_annual&utm_source=extension_a5&utm_medium=dns_trigger';

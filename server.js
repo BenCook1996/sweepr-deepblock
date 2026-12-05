@@ -1252,6 +1252,129 @@ async function getCachedActiveStripeSubs() {
   return stripeActiveSubsCache.inflight;
 }
 
+// Audit P1-1: when a renewal payment fails (Stripe status past_due), Pro stays on for 7 days
+// while Stripe retries the card. The grace is anchored on the failed renewal, never on "now".
+const PAYMENT_GRACE_MS = 7 * 24 * 60 * 60 * 1000;
+const PAST_DUE_GRACE_CACHE_TTL_MS = 10 * 60 * 1000;
+const pastDueGraceCache = new Map(); // UPPER licence key -> { anchorMs, checkedAt }
+
+function toEpochMs(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return n < 1e12 ? n * 1000 : n;
+}
+
+function findLocalAccountByLicenseKey(key) {
+  const upperKey = String(key || '').trim().toUpperCase();
+  if (!upperKey) return null;
+  for (const acc of accountsById.values()) {
+    if (acc && String(acc.licenseKey || '').toUpperCase() === upperKey) return acc;
+  }
+  return null;
+}
+
+function clearPaymentIssue(acc) {
+  if (!acc) return;
+  acc.paymentIssue = false;
+  acc.paymentIssueSince = 0;
+  if (acc.licenseKey) pastDueGraceCache.delete(String(acc.licenseKey).toUpperCase());
+}
+
+// The grace is anchored on the oldest unpaid (open) invoice of the past_due subscription, so it
+// ends 7 days after the first failed payment however many billing periods Stripe opens after it.
+// current_period_start is only used when Stripe lists no open invoice. Throws on any lookup error
+// so the caller fails closed.
+async function getPastDueAnchorFromStripe(sub) {
+  if (!sub || sub.status !== 'past_due') return 0;
+  const subId = String(sub.id || '').trim();
+  if (!subId) throw new Error('past_due subscription has no id');
+  const res = await stripeRequest(
+    'GET',
+    'invoices',
+    { subscription: subId, status: 'open', limit: 100 },
+    { timeoutMs: 4000, maxRetries: 0 }
+  );
+  if (!res || !Array.isArray(res.data)) throw new Error('invoice list unavailable');
+  let oldestMs = 0;
+  for (const inv of res.data) {
+    const createdMs = toEpochMs(inv && inv.created);
+    if (createdMs && (!oldestMs || createdMs < oldestMs)) oldestMs = createdMs;
+  }
+  return oldestMs || toEpochMs(sub.current_period_start);
+}
+
+function rememberPastDueAnchor(upperKey, anchorMs) {
+  if (!upperKey) return;
+  if (pastDueGraceCache.size >= 2000) {
+    const firstKey = pastDueGraceCache.keys().next().value;
+    if (firstKey) pastDueGraceCache.delete(firstKey);
+  }
+  pastDueGraceCache.set(upperKey, { anchorMs, checkedAt: Date.now() });
+}
+
+async function getPastDueGrace(key, acc, { liveSub = null, crmGraceUntil = 0 } = {}) {
+  const fromCrm = toEpochMs(crmGraceUntil);
+  if (fromCrm) return { graceUntil: fromCrm, inGrace: Date.now() < fromCrm };
+  const upperKey = String(key || '').trim().toUpperCase();
+  let anchorMs = toEpochMs(acc && acc.paymentIssueSince);
+  if (!anchorMs && upperKey) {
+    const cached = pastDueGraceCache.get(upperKey);
+    if (cached && cached.anchorMs && Date.now() - cached.checkedAt < PAST_DUE_GRACE_CACHE_TTL_MS) {
+      anchorMs = cached.anchorMs;
+    }
+  }
+  if (!anchorMs && liveSub && liveSub.status === 'past_due') {
+    try {
+      anchorMs = await getPastDueAnchorFromStripe(liveSub);
+    } catch {
+      return null; // fail closed: no anchor we can trust
+    }
+    rememberPastDueAnchor(upperKey, anchorMs);
+  }
+  if (!anchorMs && HIGH_ENTROPY_LICENSE_KEY_RE.test(upperKey)) {
+    const cached = pastDueGraceCache.get(upperKey);
+    if (cached && Date.now() - cached.checkedAt < PAST_DUE_GRACE_CACHE_TTL_MS) {
+      anchorMs = cached.anchorMs;
+    } else if (STRIPE_SECRET_KEY) {
+      try {
+        let sub = null;
+        if (acc && acc.stripe_subscription_id) {
+          sub = await stripeRequest(
+            'GET',
+            `subscriptions/${encodeURIComponent(acc.stripe_subscription_id)}`,
+            undefined,
+            { timeoutMs: 4000, maxRetries: 0 }
+          );
+        }
+        if (!sub || sub.status !== 'past_due') {
+          const found = await stripeRequest(
+            'GET',
+            'subscriptions/search',
+            { query: `metadata['license_key']:'${upperKey}'`, limit: 20 },
+            { timeoutMs: 4000, maxRetries: 0 }
+          );
+          const subs = Array.isArray(found?.data) ? found.data : [];
+          sub =
+            subs.find(
+              (s) => String(s?.metadata?.license_key || '').trim().toUpperCase() === upperKey && s?.status === 'past_due'
+            ) || null;
+        }
+        anchorMs = await getPastDueAnchorFromStripe(sub);
+      } catch {
+        return null; // fail closed: a Stripe or invoice lookup error never grants grace
+      }
+      rememberPastDueAnchor(upperKey, anchorMs);
+    }
+  }
+  if (!anchorMs) return null;
+  if (acc && !acc.paymentIssueSince) {
+    acc.paymentIssueSince = anchorMs;
+    acc.paymentIssue = true;
+  }
+  const graceUntil = anchorMs + PAYMENT_GRACE_MS;
+  return { graceUntil, inGrace: Date.now() < graceUntil };
+}
+
 function timingSafeStringMatch(a, b) {
   if (!a || !b) return false;
   const digestA = crypto.createHash('sha256').update(String(a)).digest();
@@ -5488,6 +5611,7 @@ function getCachedDynamicDelta() {
               status: subStatus
             });
             syncedAcc.cancelAtPeriodEnd = cancelAtPeriodEnd;
+            if (subStatus === 'active') clearPaymentIssue(syncedAcc);
             await syncPayPalCustomerEmail(obj, syncedAcc);
             if (obj.metadata?.ref) syncedAcc.ref = obj.metadata.ref;
             await syncSubscriptionWithSweeprCrm(syncedAcc, {
@@ -5577,6 +5701,34 @@ function getCachedDynamicDelta() {
               notes: `Stripe Checkout Session Completed (${sub.id})`
             });
             syncedViaApi = true;
+          }
+        }
+      } else if (
+        event.type === 'invoice.payment_failed' ||
+        event.type === 'invoice.paid' ||
+        event.type === 'invoice.payment_succeeded'
+      ) {
+        // Audit P1-1: a failed renewal marks the account 'payment_issue' and starts the 7-day grace
+        // (Pro stays on while Stripe Smart Retries run). A paid invoice clears it. syncedViaApi stays
+        // false, so the raw event is still forwarded to the CRM below for its own emails.
+        const invSubId = typeof obj.subscription === 'string' ? obj.subscription : obj.subscription?.id;
+        const invCustId = typeof obj.customer === 'string' ? obj.customer : obj.customer?.id;
+        const invEmail = String(obj.customer_email || '').trim().toLowerCase();
+        const invAcc =
+          (invSubId && accountsBySubscriptionId.get(invSubId)) ||
+          (invEmail && accountsByEmail.get(invEmail)) ||
+          (invCustId ? Array.from(accountsById.values()).find((a) => a.stripe_customer_id === invCustId) : null) ||
+          null;
+        if (invAcc) {
+          if (event.type === 'invoice.payment_failed') {
+            if (obj.billing_reason !== 'subscription_create') {
+              if (!invAcc.paymentIssueSince) {
+                invAcc.paymentIssueSince = (Number(obj.created) || Math.floor(Date.now() / 1000)) * 1000;
+              }
+              invAcc.paymentIssue = true;
+            }
+          } else {
+            clearPaymentIssue(invAcc);
           }
         }
       } else if (event.type === 'charge.refunded' || event.type === 'charge.dispute.created') {
@@ -5938,6 +6090,19 @@ function getCachedDynamicDelta() {
     if (isJwsToken && crm.publicKeySpki) {
       const offline = crm.verifyLicenseTokenOffline(key, deviceId || undefined);
       if (offline.valid && offline.claims) {
+        // Audit P1-1: a past_due token only stays valid inside its signed grace window (fail closed).
+        if (String(offline.claims.status || '') === 'past_due') {
+          const tokenGraceUntilMs = Number(offline.claims.grace_until) * 1000;
+          if (!(tokenGraceUntilMs > Date.now())) {
+            return sendJson(res, 403, {
+              valid: false,
+              status: 'past_due',
+              error: 'subscription_inactive',
+              paymentIssue: true,
+              ...(tokenGraceUntilMs > 0 ? { graceUntil: tokenGraceUntilMs } : {})
+            });
+          }
+        }
         const planName = offline.claims.plan || 'annual';
         return sendJson(
           res,
@@ -5949,7 +6114,10 @@ function getCachedDynamicDelta() {
             plan: planName,
             ramTamerAddon: true,
             entitlements: buildDeepblockEntitlements(true, planName === 'suite_annual'),
-            status: offline.claims.status || 'active'
+            status: offline.claims.status || 'active',
+            ...(String(offline.claims.status || '') === 'past_due' && Number(offline.claims.grace_until) > 0
+              ? { paymentIssue: true, graceUntil: Number(offline.claims.grace_until) * 1000 }
+              : {})
           })
         );
       }
@@ -6108,12 +6276,22 @@ function getCachedDynamicDelta() {
         message: crmVerify.data.message || 'Device limit reached for this license key.'
       });
     }
-    if (crmVerify.ok && crmVerify.data && typeof crmVerify.data.valid === 'boolean') {
+    const crmSaysPastDue = String(crmVerify.data?.status || '').toLowerCase() === 'past_due';
+    if ((crmVerify.ok || (crmVerify.status === 403 && crmSaysPastDue)) && crmVerify.data && typeof crmVerify.data.valid === 'boolean') {
       const crmStatus = String(crmVerify.data.status || 'active').toLowerCase();
-      if (crmVerify.data.valid && (crmStatus === 'active' || crmStatus === 'trialing')) {
+      // Audit P1-1: a failed renewal (past_due) keeps Pro for 7 days while Stripe retries the card.
+      const pastDueGrace =
+        crmStatus === 'past_due'
+          ? await getPastDueGrace(key, licenses.get(key) || findLocalAccountByLicenseKey(key), {
+              crmGraceUntil: crmVerify.data.grace_until ?? crmVerify.data.graceUntil
+            })
+          : null;
+      const inPaymentGrace = Boolean(pastDueGrace && pastDueGrace.inGrace);
+      if ((crmVerify.data.valid && (crmStatus === 'active' || crmStatus === 'trialing')) || inPaymentGrace) {
         const addonsList = Array.isArray(crmVerify.data.addons) ? crmVerify.data.addons : [];
         const rawLocalRec = licenses.get(key) || licenses.get(key.toUpperCase()) || null;
         const localRec = rawLocalRec && !evictExpiredTrialAccountIfNeeded(rawLocalRec) ? rawLocalRec : null;
+        if (!inPaymentGrace) clearPaymentIssue(localRec);
         if (localRec) {
           const seatCheck = registerLocalDeviceForAccount(localRec, deviceId, { deviceName, platform });
           if (!seatCheck.ok) {
@@ -6142,6 +6320,7 @@ function getCachedDynamicDelta() {
             addons: addonsList.includes('ram_tamer') ? addonsList : [...addonsList, 'ram_tamer'],
             entitlements: buildDeepblockEntitlements(true, resolvedPlan === 'suite_annual'),
             status: crmStatus,
+            ...(inPaymentGrace ? { paymentIssue: true, graceUntil: pastDueGrace.graceUntil } : {}),
             cancelAtPeriodEnd: Boolean(crmVerify.data.cancelAtPeriodEnd || crmVerify.data.cancel_at_period_end),
             expiresAt: crmVerify.data.expiresAt || localRec?.expiresAt,
             token: crmVerify.data.token,
@@ -6152,7 +6331,12 @@ function getCachedDynamicDelta() {
         );
       }
       if (crmStatus === 'canceled' || crmStatus === 'expired' || crmStatus === 'unpaid' || crmStatus === 'past_due') {
-        return sendJson(res, 403, { valid: false, status: crmStatus, error: 'subscription_inactive' });
+        return sendJson(res, 403, {
+          valid: false,
+          status: crmStatus,
+          error: 'subscription_inactive',
+          ...(crmStatus === 'past_due' && pastDueGrace ? { paymentIssue: true, graceUntil: pastDueGrace.graceUntil } : {})
+        });
       }
     }
 
@@ -6160,6 +6344,12 @@ function getCachedDynamicDelta() {
     if (record && evictExpiredTrialAccountIfNeeded(record)) {
       expiredHydratedTrial = record;
       record = null;
+    }
+    // Audit P1-1: a paid account whose renewal failed is dropped from the active licence map; find it
+    // so the 7-day grace still applies.
+    if (!record && !referralTrialRec && !trialRec && isHighEntropyKey) {
+      const pastDueAcc = findLocalAccountByLicenseKey(key);
+      if (pastDueAcc && pastDueAcc.status === 'past_due') record = pastDueAcc;
     }
 
     const negExpiresAt = negativeLicenseCache.get(key.toUpperCase());
@@ -6205,18 +6395,24 @@ function getCachedDynamicDelta() {
       }
 
       // If tied to a Stripe subscription, verify live that the subscription is still active/paid
+      let pastDueLiveSub = null;
       if (record.stripe_subscription_id && STRIPE_SECRET_KEY) {
         try {
           const liveSub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(record.stripe_subscription_id)}`);
-          if (liveSub.status !== 'active' && liveSub.status !== 'trialing') {
+          if (liveSub.status === 'past_due') {
+            record.status = 'past_due';
+            pastDueLiveSub = liveSub;
+          } else if (liveSub.status !== 'active' && liveSub.status !== 'trialing') {
             record.status = liveSub.status || 'canceled';
             return sendJson(res, 403, {
               valid: false,
               status: record.status,
               error: 'subscription_inactive'
             });
+          } else {
+            record.status = 'active';
+            clearPaymentIssue(record);
           }
-          record.status = 'active';
         } catch {}
       }
 
@@ -6252,7 +6448,10 @@ function getCachedDynamicDelta() {
         });
       }
 
-      if (record.status === 'active' || record.status === 'trialing') {
+      const localPastDueGrace =
+        record.status === 'past_due' ? await getPastDueGrace(key, record, { liveSub: pastDueLiveSub }) : null;
+      const localInPaymentGrace = Boolean(localPastDueGrace && localPastDueGrace.inGrace);
+      if (record.status === 'active' || record.status === 'trialing' || localInPaymentGrace) {
         const seatCheck = registerLocalDeviceForAccount(record, deviceId, { deviceName, platform });
         if (!seatCheck.ok) {
           return sendJson(res, 403, {
@@ -6276,6 +6475,7 @@ function getCachedDynamicDelta() {
             ramTamerAddon: true,
             entitlements: buildDeepblockEntitlements(true, record.plan === 'suite_annual'),
             status: record.status,
+            ...(localInPaymentGrace ? { paymentIssue: true, graceUntil: localPastDueGrace.graceUntil } : {}),
             ...(record.expiresAt ? { expiresAt: record.expiresAt } : {}),
             devices_used: record.devices.size,
             devices_max: MAX_DEVICES_PER_LICENSE,
@@ -6283,7 +6483,12 @@ function getCachedDynamicDelta() {
           }, record.referralBonusDaysApplied || 0)
         );
       }
-      return sendJson(res, 403, { valid: false, status: record.status, error: 'subscription_inactive' });
+      return sendJson(res, 403, {
+        valid: false,
+        status: record.status,
+        error: 'subscription_inactive',
+        ...(localPastDueGrace ? { paymentIssue: true, graceUntil: localPastDueGrace.graceUntil } : {})
+      });
     }
 
     if (expiredHydratedTrial) {

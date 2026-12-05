@@ -1069,7 +1069,8 @@ async function preserveOfflineGraceSession() {
     'trialStartedAt',
     'trialExpiresAt',
     'licenseExpiresAt',
-    'bonusProDaysEarned'
+    'bonusProDaysEarned',
+    'paymentGraceUntil'
   ]);
   if (isLocalTrialExpired(stored)) {
     return null;
@@ -1077,6 +1078,10 @@ async function preserveOfflineGraceSession() {
   const storedKey = String(stored.licenseKey || '').trim();
   const storedPlan = String(stored.plan || '').toLowerCase();
   const storedStatus = String(stored.subscriptionStatus || '').toLowerCase();
+  // Audit P1-1: a failed renewal whose 7-day grace has ended never keeps Pro on offline.
+  if (storedStatus === 'past_due' && Number(stored.paymentGraceUntil || 0) <= Date.now()) {
+    return null;
+  }
   if (isLocalTrialKey(storedKey)) {
     if (storedStatus !== 'trialing' || storedPlan !== 'trial_7d' || !isValidStoredTrial7d(stored)) {
       return null;
@@ -1262,6 +1267,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
       licenseToken: (data && (data.token || data.license_token)) || '',
       crmAccountId: (data && data.account_id) || '',
       subscriptionStatus: subStatus,
+      paymentGraceUntil: subStatus === 'past_due' ? Number((data && data.graceUntil) || 0) : 0,
       plan: planName,
       licenseExpiresAt: (data && data.expiresAt) || CHROME_AUTO_ACTIVATE_DEFAULT_EXPIRES,
       trialExpiresAt: verifiedSession.trialExpiresAt,
@@ -1615,7 +1621,9 @@ async function verifyLicenseWithServer(rawKey, options = {}) {
 
           if (res.ok && data && data.valid === true) {
             const subStatus = String(data.status || 'active').toLowerCase();
-            if (subStatus === 'active' || subStatus === 'trialing') {
+            // Audit P1-1: a failed renewal keeps Pro on until the server's graceUntil.
+            const inPaymentGrace = subStatus === 'past_due' && Number(data.graceUntil || 0) > Date.now();
+            if (subStatus === 'active' || subStatus === 'trialing' || inPaymentGrace) {
               return await applyVerifiedLicenseActivation(data, key);
             }
           }
@@ -1643,6 +1651,7 @@ async function verifyLicenseWithServer(rawKey, options = {}) {
                 statusReason === 'canceled' ||
                 statusReason === 'expired' ||
                 statusReason === 'trial_expired' ||
+                statusReason === 'past_due' ||
                 statusReason === 'unpaid');
             if (isExplicitlyInactive) {
               if (revokeOnInvalid || !verifiedSession.proActive || verifiedSession.licenseKey === key) {
@@ -1655,6 +1664,8 @@ async function verifyLicenseWithServer(rawKey, options = {}) {
                 error:
                   statusReason === 'trial_expired'
                     ? 'Your 7-day Pro trial has expired. Please upgrade to restore Pro features.'
+                    : statusReason === 'past_due'
+                    ? 'Your last payment failed, so Pro is paused. Update your card at sweeprdeepblock.com/login to turn it back on.'
                     : 'Your Pro subscription is no longer active. Please renew to unlock Pro features.'
               };
             }
@@ -1729,6 +1740,7 @@ async function revokeProState(reason = 'inactive', options = {}) {
         ? (existing?.previousLicenseKey || '')
         : (existing?.previousLicenseKey || existing?.licenseKey || ''),
       subscriptionStatus: reasonStr,
+      ...(reasonStr === 'past_due' ? {} : { paymentGraceUntil: 0 }),
       churnedAt: existing?.churnedAt || Date.now(),
       licenseVerifiedAt: Date.now(),
       ...(options.resetTrialWindow
@@ -1920,11 +1932,13 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
       'licenseExpiresAt',
       'bonusProDaysEarned',
       'trialSyncedWithServer',
-      'entitlements'
+      'entitlements',
+      'paymentGraceUntil'
     ]);
     const key = String(store.licenseKey || '').trim();
     const subStatus = String(store.subscriptionStatus || '').toLowerCase();
     const planName = String(store.plan || '').toLowerCase();
+    const paymentGraceLapsed = subStatus === 'past_due' && Number(store.paymentGraceUntil || 0) <= Date.now();
 
     // Immediate trial expiry check (beats cache TTL and offline grace)
     if (isLocalTrialExpired(store)) {
@@ -2007,7 +2021,7 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
 
     const verifiedAt = Number(store.licenseVerifiedAt || 0);
     const ageMs = Date.now() - verifiedAt;
-    if (!force && verifiedSession.coldChecked && verifiedAt > 0 && ageMs >= 0 && ageMs < VERIFIED_SESSION_CACHE_TTL_MS) {
+    if (!force && !paymentGraceLapsed && verifiedSession.coldChecked && verifiedAt > 0 && ageMs >= 0 && ageMs < VERIFIED_SESSION_CACHE_TTL_MS) {
       verifiedSession.proActive = true;
       verifiedSession.ramTamerActive = true;
       verifiedSession.licenseKey = key;
@@ -2036,7 +2050,8 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
         !clockRolledBack &&
         graceElapsed >= -60000 &&
         graceElapsed <= OFFLINE_GRACE_MS &&
-        !isLocalTrialExpired(store);
+        !isLocalTrialExpired(store) &&
+        !paymentGraceLapsed;
       if (!withinOfflineGrace || !store.proActive || !key) {
         await revokeProState(clockRolledBack ? 'clock_tampered' : 'offline_grace_expired', { preserveLicenseKey: true });
         return { proActive: false, ramTamerActive: false };
@@ -2789,7 +2804,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           'previousLicenseKey',
           'churnedAt',
           'abVariantOverride',
-          'deviceId'
+          'deviceId',
+          'paymentGraceUntil'
         ]),
         getRamSpeedometerMetrics(),
         chrome.tabs.query({ active: true, currentWindow: true })
