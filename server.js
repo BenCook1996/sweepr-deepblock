@@ -706,6 +706,58 @@ async function requestSweeprCrm(pathAndQuery, { method = 'GET', body, extraHeade
   }
 }
 
+// Audit P1-3: shared by /api/support and the portal refund request. Sends the ticket to the CRM, or
+// queues it in the support DLQ when the CRM is down. Returns { status, body } for sendJson.
+async function submitSupportTicket(ticketPayload) {
+  const crmRes = await requestSweeprCrm('/api/support/contact', {
+    method: 'POST',
+    body: ticketPayload
+  });
+  const fallbackTicketNo = 'DB-' + crypto.randomInt(100000, 999999);
+  if (crmRes.ok) {
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        ticket_number: crmRes.data?.ticket_number || crmRes.data?.id || fallbackTicketNo,
+        ...(crmRes.data && typeof crmRes.data === 'object' ? crmRes.data : {})
+      }
+    };
+  }
+  try {
+    let existingQueue = [];
+    if (fs.existsSync(SUPPORT_DLQ_FILE)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(SUPPORT_DLQ_FILE, 'utf8'));
+        if (Array.isArray(parsed)) existingQueue = parsed;
+      } catch {}
+    }
+    existingQueue.push({
+      ticket_number: fallbackTicketNo,
+      queuedAt: new Date().toISOString(),
+      crmStatus: crmRes.status || 0,
+      payload: ticketPayload
+    });
+    fs.mkdirSync(path.dirname(SUPPORT_DLQ_FILE), { recursive: true });
+    const tmpDlq = `${SUPPORT_DLQ_FILE}.tmp`;
+    fs.writeFileSync(tmpDlq, JSON.stringify(existingQueue, null, 2), 'utf8');
+    fs.renameSync(tmpDlq, SUPPORT_DLQ_FILE);
+    return {
+      status: 202,
+      body: { ok: true, queued: true, ticket_number: fallbackTicketNo, message: 'Support request queued for delivery.' }
+    };
+  } catch {
+    return {
+      status: 503,
+      body: {
+        ok: false,
+        error: 'support_unavailable',
+        message: 'Support ticketing is temporarily unavailable. Please try again shortly.'
+      }
+    };
+  }
+}
+
 async function syncSubscriptionWithSweeprCrm(acc, { amountCents, currency = 'gbp', ref, notes, canceledAt, cancelReason, skipInvoice } = {}) {
   if (!acc || !acc.email) return acc;
   const syncPayload = {
@@ -1373,6 +1425,189 @@ async function getPastDueGrace(key, acc, { liveSub = null, crmGraceUntil = 0 } =
   }
   const graceUntil = anchorMs + PAYMENT_GRACE_MS;
   return { graceUntil, inGrace: Date.now() < graceUntil };
+}
+
+// Audit P1-3: the portal shows the plan, the next charge date and amount, and a refund request for
+// orders under 14 days. Every fact comes from Stripe; on any Stripe error the summary is null and
+// the portal shows less. Nothing is guessed.
+const PORTAL_REFUND_WINDOW_SEC = 14 * 24 * 60 * 60;
+const PORTAL_PLAN_LABELS = Object.freeze({
+  monthly: 'Monthly plan',
+  six_month: '6-month plan',
+  annual: 'Annual plan',
+  suite_annual: 'Complete Suite plan'
+});
+const PORTAL_SUBSCRIPTION_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid']);
+const PORTAL_STRIPE_OPTS = Object.freeze({ timeoutMs: 4000, maxRetries: 0 });
+
+function formatPortalAmount(amountMinor, currency) {
+  const n = Number(amountMinor);
+  if (!Number.isFinite(n) || n < 0) return null;
+  const cur = String(currency || '').toLowerCase();
+  const cfg = ownProp(PRICING_BY_CURRENCY, cur);
+  if (cfg) return formatAmount(n, cfg);
+  if (!/^[a-z]{3}$/.test(cur)) return null;
+  return `${(n / 100).toFixed(2)} ${cur.toUpperCase()}`;
+}
+
+// Plan from what Stripe actually bills (interval), so a plan switched in the Stripe portal shows
+// correctly even though subscription metadata.plan still holds the original plan.
+function portalPlanFromStripeSub(sub, fallbackPlan) {
+  const item = sub?.items?.data?.[0];
+  const rec = item?.price?.recurring || item?.plan || null;
+  const interval = String(rec?.interval || '');
+  const count = Number(rec?.interval_count || 1);
+  const metaPlan = String(sub?.metadata?.plan || fallbackPlan || '').toLowerCase();
+  if (interval === 'year' && count === 1) return metaPlan === 'suite_annual' ? 'suite_annual' : 'annual';
+  if (interval === 'month' && count === 6) return 'six_month';
+  if (interval === 'month' && count === 1) return 'monthly';
+  return Object.hasOwn(PORTAL_PLAN_LABELS, metaPlan) ? metaPlan : null;
+}
+
+function portalStripeCustomerOf(obj) {
+  const id = typeof obj?.customer === 'string' ? obj.customer : String(obj?.customer?.id || '');
+  return /^cus_[A-Za-z0-9]+$/.test(id) ? id : '';
+}
+
+// This account's Stripe subscription, with latest_invoice expanded. Same anchors as
+// /api/portal/billing-session (audit P0-23): the stored subscription id, else the stored customer
+// id, else the subscription that carries this account's licence key (and, when set, its email).
+// Never a bare email search. When a customer id is stored, the subscription must belong to it.
+// Throws on Stripe errors.
+async function findPortalStripeSubscription(acc) {
+  if (!acc || !STRIPE_SECRET_KEY) return null;
+  const SUB_ID_RE = /^sub_[A-Za-z0-9]+$/;
+  const storedCustomer = /^cus_[A-Za-z0-9]+$/.test(String(acc.stripe_customer_id || '')) ? String(acc.stripe_customer_id) : '';
+  const accKey = String(acc.licenseKey || '').trim().toUpperCase();
+  const accEmail = String(acc.email || '').trim().toLowerCase();
+  let subId = SUB_ID_RE.test(String(acc.stripe_subscription_id || '')) ? String(acc.stripe_subscription_id) : '';
+  if (!subId && storedCustomer) {
+    const list = await stripeRequest(
+      'GET',
+      'subscriptions',
+      { customer: storedCustomer, status: 'all', limit: 20 },
+      PORTAL_STRIPE_OPTS
+    );
+    const subs = Array.isArray(list?.data) ? list.data : [];
+    const match = subs.find((s) => {
+      if (!PORTAL_SUBSCRIPTION_STATUSES.has(String(s?.status || ''))) return false;
+      if (portalStripeCustomerOf(s) !== storedCustomer) return false;
+      const metaKey = String(s?.metadata?.license_key || '').trim().toUpperCase();
+      if (metaKey && accKey && metaKey !== accKey) return false;
+      return SUB_ID_RE.test(String(s?.id || ''));
+    });
+    if (match) subId = String(match.id);
+  }
+  if (!subId) {
+    if (!HIGH_ENTROPY_LICENSE_KEY_RE.test(accKey)) return null;
+    const found = await stripeRequest(
+      'GET',
+      'subscriptions/search',
+      { query: `metadata['license_key']:'${accKey}'`, limit: 20 },
+      PORTAL_STRIPE_OPTS
+    );
+    const subs = Array.isArray(found?.data) ? found.data : [];
+    const match = subs.find((s) => {
+      if (String(s?.metadata?.license_key || '').trim().toUpperCase() !== accKey) return false;
+      if (!PORTAL_SUBSCRIPTION_STATUSES.has(String(s?.status || ''))) return false;
+      const metaEmail = String(s?.metadata?.email || '').trim().toLowerCase();
+      if (metaEmail && metaEmail !== accEmail) return false;
+      if (storedCustomer && portalStripeCustomerOf(s) !== storedCustomer) return false;
+      return SUB_ID_RE.test(String(s?.id || ''));
+    });
+    if (!match) return null;
+    subId = String(match.id);
+  }
+  const sub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(subId)}`, { expand: ['latest_invoice'] }, PORTAL_STRIPE_OPTS);
+  if (!sub || sub.id !== subId) return null;
+  if (storedCustomer && portalStripeCustomerOf(sub) !== storedCustomer) return null;
+  return sub;
+}
+
+async function buildPortalBillingSummary(acc) {
+  try {
+    const sub = await findPortalStripeSubscription(acc);
+    const status = String(sub?.status || '');
+    if (!sub || !PORTAL_SUBSCRIPTION_STATUSES.has(status)) return null;
+    const plan = portalPlanFromStripeSub(sub, acc?.plan);
+    const periodEnd = Number(sub.current_period_end || sub.items?.data?.[0]?.current_period_end || 0);
+    const cancelAtPeriodEnd = Boolean(sub.cancel_at_period_end);
+    let currency = String(sub.currency || '').toLowerCase();
+    let nextAmountMinor = null;
+    if (!cancelAtPeriodEnd) {
+      try {
+        const upcoming = await stripeRequest('GET', 'invoices/upcoming', { subscription: sub.id }, PORTAL_STRIPE_OPTS);
+        const due = Number(upcoming?.amount_due);
+        if (upcoming && Number.isFinite(due) && due >= 0) {
+          nextAmountMinor = due;
+          if (upcoming.currency) currency = String(upcoming.currency).toLowerCase();
+        }
+      } catch {}
+      const hasDiscount = Boolean(sub.discount) || (Array.isArray(sub.discounts) && sub.discounts.length > 0);
+      if (nextAmountMinor === null && !hasDiscount) {
+        const items = Array.isArray(sub.items?.data) ? sub.items.data : [];
+        const total = items.reduce((sum, it) => sum + Number(it?.price?.unit_amount ?? NaN) * Number(it?.quantity || 1), 0);
+        if (items.length > 0 && Number.isFinite(total) && total >= 0) nextAmountMinor = total;
+      }
+    }
+    const inv = sub.latest_invoice && typeof sub.latest_invoice === 'object' ? sub.latest_invoice : null;
+    const paidAt = Number(inv?.status_transitions?.paid_at || 0);
+    const latestOrder =
+      inv && inv.status === 'paid' && Number(inv.amount_paid) > 0 && paidAt > 0
+        ? {
+            id: String(inv.number || inv.id || ''),
+            invoiceId: String(inv.id || ''),
+            amountFormatted: formatPortalAmount(inv.amount_paid, inv.currency || currency),
+            paidAt
+          }
+        : null;
+    const refundUntil = latestOrder ? latestOrder.paidAt + PORTAL_REFUND_WINDOW_SEC : null;
+    return {
+      plan,
+      planLabel: plan ? PORTAL_PLAN_LABELS[plan] : 'Pro plan',
+      status,
+      currentPeriodEnd: Number.isFinite(periodEnd) && periodEnd > 0 ? periodEnd : null,
+      cancelAtPeriodEnd,
+      currency: currency || null,
+      nextAmountMinor,
+      nextAmountFormatted: nextAmountMinor === null ? null : formatPortalAmount(nextAmountMinor, currency),
+      latestOrder,
+      refundEligible: Boolean(latestOrder && latestOrder.invoiceId && Math.floor(Date.now() / 1000) < refundUntil),
+      refundUntil,
+      canSwitchPlan: status === 'active' && !cancelAtPeriodEnd && plan !== null && plan !== 'suite_annual'
+    };
+  } catch (err) {
+    console.error('[portal/billing-summary] Stripe lookup failed:', err?.status || '', err?.code || err?.message || 'unknown');
+    return null;
+  }
+}
+
+// Shared by /api/portal/billing-session, /api/portal/refund-request and /api/portal/resume. Only a
+// session proven by the emailed 6-digit code (amr: 'otp', audit P0-23) counts; a licence key never
+// does, and lookup/key/email fields in the request body are never read.
+async function resolveOtpSessionAccount(req) {
+  const sess = verifySessionCookie(req);
+  if (!sess || sess.amr !== 'otp' || !sess.sub) return null;
+  const sessEmail = String(sess.email || '').trim().toLowerCase();
+  let acc = accountsById.get(sess.sub) || (sessEmail ? accountsByEmail.get(sessEmail) : null) || null;
+  if (acc && sessEmail && String(acc.email || '').trim().toLowerCase() !== sessEmail) acc = null;
+  if (!acc && isValidEmail(sessEmail) && !String(sess.sub).startsWith('trial_')) {
+    try {
+      const crmLookup = await crm.portalLookup(sessEmail, '', getClientIp(req));
+      if (crmLookup && crmLookup.ok && crmLookup.data?.ok) {
+        const d = crmLookup.data;
+        acc = upsertLocalAccount({
+          email: sessEmail,
+          plan: d.plan || 'annual',
+          ramTamerAddon: true,
+          status: d.status || 'active',
+          ...(d.licenseKey || d.license_key ? { licenseKey: String(d.licenseKey || d.license_key) } : {})
+        });
+      }
+    } catch {}
+  }
+  if (acc && evictExpiredTrialAccountIfNeeded(acc)) acc = null;
+  return acc;
 }
 
 function timingSafeStringMatch(a, b) {
@@ -6693,15 +6928,22 @@ function getCachedDynamicDelta() {
       }
     } catch {}
 
-    if (!crmOtpSent && (!isSignedUp || crmReachable)) {
-      return sendJson(res, 404, {
+    // TR-83: the same status and text whether or not this email has an account, so the form cannot
+    // be used to find out who is a customer. otpSent here means "request accepted", not "mail sent".
+    // Only a CRM outage differs, and that says nothing about the email.
+    if (!crmOtpSent && !crmReachable) {
+      return sendJson(res, 503, {
         ok: false,
         otpSent: false,
-        error: 'No account found for this email address. Please sign up first or check your email.'
+        error: 'I could not send a code just now. Please try again in a few minutes.'
       });
     }
 
-    return sendJson(res, 200, { ok: true, otpSent: true });
+    return sendJson(res, 200, {
+      ok: true,
+      otpSent: true,
+      message: 'If this email has a paid plan, I have sent it a 6-digit code. Check your inbox and spam folder.'
+    });
   }
 
   // API 3b-1: Customer Portal 6-Digit Login Code / OTP Verification
@@ -6844,12 +7086,17 @@ function getCachedDynamicDelta() {
       email,
       /^\d{6}$/.test(code) ? { amr: 'otp' } : {}
     );
+    // Audit P1-3: plan, next charge date and amount, and refund eligibility, read from Stripe. Only for
+    // the emailed-code sign-in, the same proof the card, refund, resume and switch actions need.
+    const billing = /^\d{6}$/.test(code) && localAcc ? await buildPortalBillingSummary(localAcc) : null;
     const isHttps = PUBLIC_URL.startsWith('https://') || req.headers['x-forwarded-proto'] === 'https';
     return sendJson(
       res,
       200,
       {
         ...verifiedData,
+        ...(billing ? { cancelAtPeriodEnd: billing.cancelAtPeriodEnd } : {}),
+        billing,
         devices_used: localAcc && localAcc.devices instanceof Set ? localAcc.devices.size : 0,
         devices_max: MAX_DEVICES_PER_LICENSE,
         devices: localAcc ? listAccountDevices(localAcc) : [],
@@ -7140,34 +7387,17 @@ function getCachedDynamicDelta() {
     const noCardMessage =
       'I could not find a card on this plan. If you pay for Sweepr DeepBlock, email support@sweeprdeepblock.com and I will help.';
     const emailCodeMessage = 'To change your card, sign in with the code I email you.';
+    const wantsSwitch = body.flow === 'switch_plan';
+    const switchFailedMessage =
+      'I could not open the plan page. Email support@sweeprdeepblock.com and I will switch your plan for you.';
+    const codeRequiredMessage = wantsSwitch ? 'To switch plan, sign in with the code I email you.' : emailCodeMessage;
     // Only a session proven by the emailed 6-digit code may open the card page. A licence key alone
     // (shared across devices and family) is never enough, so body lookup/key fields are ignored here,
-    // and the shared resolver used by other routes is deliberately not used.
-    const sess = verifySessionCookie(req);
-    if (!sess || sess.amr !== 'otp' || !sess.sub) {
-      return sendJson(res, 401, { ok: false, error: 'email_code_required', message: emailCodeMessage }, {}, req);
-    }
-    const sessEmail = String(sess.email || '').trim().toLowerCase();
-    let acc = accountsById.get(sess.sub) || (sessEmail ? accountsByEmail.get(sessEmail) : null) || null;
-    if (acc && sessEmail && String(acc.email || '').trim().toLowerCase() !== sessEmail) acc = null;
-    if (!acc && isValidEmail(sessEmail) && !String(sess.sub).startsWith('trial_')) {
-      try {
-        const crmLookup = await crm.portalLookup(sessEmail, '', getClientIp(req));
-        if (crmLookup && crmLookup.ok && crmLookup.data?.ok) {
-          const d = crmLookup.data;
-          acc = upsertLocalAccount({
-            email: sessEmail,
-            plan: d.plan || 'annual',
-            ramTamerAddon: true,
-            status: d.status || 'active',
-            ...(d.licenseKey || d.license_key ? { licenseKey: String(d.licenseKey || d.license_key) } : {})
-          });
-        }
-      } catch {}
-    }
-    if (acc && evictExpiredTrialAccountIfNeeded(acc)) acc = null;
+    // and the lookup/key resolver used by other routes is deliberately not used (audit P1-3 shares
+    // this OTP-only resolver with the refund and resume routes).
+    const acc = await resolveOtpSessionAccount(req);
     if (!acc) {
-      return sendJson(res, 401, { ok: false, error: 'email_code_required', message: emailCodeMessage }, {}, req);
+      return sendJson(res, 401, { ok: false, error: 'email_code_required', message: codeRequiredMessage }, {}, req);
     }
     // past_due and unpaid are the customers whose renewal already failed: they need this most.
     const BILLABLE_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid']);
@@ -7182,6 +7412,46 @@ function getCachedDynamicDelta() {
       const id = typeof obj?.customer === 'string' ? obj.customer : String(obj?.customer?.id || '');
       return CUSTOMER_ID_RE.test(id) ? id : '';
     };
+    // Audit P1-3: 'Switch plan' opens Stripe's own plan-change page, so Stripe changes the price and
+    // prorates. /api/portal/switch-plan is not used here: it changes the plan locally without billing.
+    // The subscription is found with the same anchors as the card flow (never a bare email search).
+    if (wantsSwitch) {
+      let switchSub = null;
+      try {
+        switchSub = await findPortalStripeSubscription(acc);
+      } catch (err) {
+        console.error('[portal/billing-session] Stripe plan lookup failed:', err?.status || '', err?.code || err?.message || 'unknown');
+      }
+      const switchCustomer = switchSub ? customerOf(switchSub) : '';
+      if (
+        !switchSub ||
+        !switchCustomer ||
+        String(switchSub.status || '') !== 'active' ||
+        switchSub.cancel_at_period_end ||
+        portalPlanFromStripeSub(switchSub, acc.plan) === 'suite_annual'
+      ) {
+        return sendJson(res, 404, { ok: false, error: 'switch_unavailable', message: switchFailedMessage }, {}, req);
+      }
+      let switchSession = null;
+      try {
+        switchSession = await stripeRequest('POST', 'billing_portal/sessions', {
+          customer: switchCustomer,
+          return_url: `${resolveTrustedOrigin(req)}/login`,
+          flow_data: {
+            type: 'subscription_update',
+            subscription_update: { subscription: switchSub.id },
+            after_completion: { type: 'redirect', redirect: { return_url: `${resolveTrustedOrigin(req)}/login?switched=1` } }
+          }
+        });
+      } catch (err) {
+        console.error('[portal/billing-session] Stripe plan switch session failed:', err?.status || '', err?.code || err?.message || 'unknown');
+      }
+      const switchUrl = String(switchSession?.url || '');
+      if (!/^https:\/\/[^\s]+$/.test(switchUrl)) {
+        return sendJson(res, 502, { ok: false, error: 'switch_session_failed', message: switchFailedMessage }, {}, req);
+      }
+      return sendJson(res, 200, { ok: true, url: switchUrl }, {}, req);
+    }
     let customerId = CUSTOMER_ID_RE.test(String(acc.stripe_customer_id || '')) ? String(acc.stripe_customer_id) : '';
     try {
       if (!customerId && acc.stripe_subscription_id) {
@@ -7231,6 +7501,142 @@ function getCachedDynamicDelta() {
       return sendJson(res, 502, { ok: false, error: 'billing_session_failed', message: billingFailedMessage }, {}, req);
     }
     return sendJson(res, 200, { ok: true, url: portalUrl }, {}, req);
+  }
+
+  // Audit P1-3: 'Request refund' opens a billing ticket with the order ID. Only for an emailed-code
+  // session and a paid order under 14 days old. The refund itself stays my decision, made by hand.
+  // Lookup/key/email fields in the body are never read: the account comes from the OTP session only.
+  if (req.method === 'POST' && pathname === '/api/portal/refund-request') {
+    if (!isSameOriginWriteRequest(req)) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'portal_refund_request', 5, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    const refundFailedMessage =
+      'I could not send your request. Email support@sweeprdeepblock.com with your order number and I will help.';
+    const acc = await resolveOtpSessionAccount(req);
+    if (!acc) {
+      return sendJson(
+        res,
+        401,
+        { ok: false, error: 'email_code_required', message: 'To ask for a refund, sign in with the code I email you.' },
+        {},
+        req
+      );
+    }
+    const accEmail = String(acc.email || '').trim().toLowerCase();
+    if (!checkRateLimit(req, `portal_refund_email:${accEmail}`, 3, 86400000, false)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded', message: refundFailedMessage }, {}, req);
+    }
+    const summary = await buildPortalBillingSummary(acc);
+    const order = summary?.latestOrder || null;
+    if (!order || !order.invoiceId) {
+      return sendJson(res, 404, { ok: false, error: 'no_recent_order', message: refundFailedMessage }, {}, req);
+    }
+    if (!summary.refundEligible) {
+      return sendJson(
+        res,
+        403,
+        {
+          ok: false,
+          error: 'refund_window_closed',
+          message: 'This order is more than 14 days old, so I cannot refund it from here. Email support@sweeprdeepblock.com if something went wrong.'
+        },
+        {},
+        req
+      );
+    }
+    const requested = Array.isArray(acc.refundRequestedInvoiceIds) ? acc.refundRequestedInvoiceIds : [];
+    if (requested.includes(order.invoiceId)) {
+      return sendJson(res, 200, { ok: true, alreadyRequested: true, orderId: order.id }, {}, req);
+    }
+    const ticketResult = await submitSupportTicket({
+      project_id: 'deepblock',
+      email: accEmail,
+      name: typeof acc.name === 'string' ? acc.name.slice(0, 120) : '',
+      subject: `Refund request: order ${order.id}`.slice(0, 200),
+      message: [
+        'Refund request from the customer portal (/login).',
+        `Order: ${order.id}`,
+        `Stripe invoice: ${order.invoiceId}`,
+        `Paid: ${order.amountFormatted || 'amount not shown'} on ${new Date(order.paidAt * 1000).toISOString().slice(0, 10)}`,
+        `Plan: ${summary.planLabel}`,
+        `Account: ${acc.crm_account_id || acc.id || 'unknown'}`
+      ].join('\n'),
+      category: 'billing',
+      os: 'web_portal'
+    });
+    if (!ticketResult.body || ticketResult.body.ok !== true) {
+      return sendJson(res, 503, { ok: false, error: 'refund_request_failed', message: refundFailedMessage }, {}, req);
+    }
+    acc.refundRequestedInvoiceIds = [...requested, order.invoiceId].slice(-20);
+    return sendJson(
+      res,
+      200,
+      { ok: true, orderId: order.id, ticket_number: ticketResult.body.ticket_number || null },
+      {},
+      req
+    );
+  }
+
+  // Audit P1-3: 'Resume auto-renew' undoes a scheduled cancel. Turning billing back on needs an
+  // emailed-code session (a shared licence key is not enough), and only Stripe's answer counts.
+  // Lookup/key/email fields in the body are never read: the account comes from the OTP session only.
+  if (req.method === 'POST' && pathname === '/api/portal/resume') {
+    if (!isSameOriginWriteRequest(req)) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'portal_resume', 10, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    const resumeFailedMessage =
+      'I could not turn renewal back on. Email support@sweeprdeepblock.com and I will do it for you.';
+    const acc = await resolveOtpSessionAccount(req);
+    if (!acc) {
+      return sendJson(
+        res,
+        401,
+        { ok: false, error: 'email_code_required', message: 'To turn renewal back on, sign in with the code I email you.' },
+        {},
+        req
+      );
+    }
+    if (!STRIPE_SECRET_KEY) {
+      return sendJson(res, 503, { ok: false, error: 'billing_unavailable', message: resumeFailedMessage }, {}, req);
+    }
+    let sub = null;
+    try {
+      sub = await findPortalStripeSubscription(acc);
+    } catch (err) {
+      console.error('[portal/resume] Stripe lookup failed:', err?.status || '', err?.code || err?.message || 'unknown');
+    }
+    if (!sub || !['active', 'trialing', 'past_due'].includes(String(sub.status || ''))) {
+      return sendJson(res, 404, { ok: false, error: 'resume_unavailable', message: resumeFailedMessage }, {}, req);
+    }
+    if (sub.cancel_at_period_end) {
+      let updated = null;
+      try {
+        updated = await stripeRequest('POST', `subscriptions/${encodeURIComponent(sub.id)}`, {
+          cancel_at_period_end: 'false'
+        });
+      } catch (err) {
+        console.error('[portal/resume] Stripe resume failed:', err?.status || '', err?.code || err?.message || 'unknown');
+      }
+      if (!updated || updated.cancel_at_period_end !== false) {
+        return sendJson(res, 502, { ok: false, error: 'stripe_resume_failed', message: resumeFailedMessage }, {}, req);
+      }
+    }
+    acc.cancelAtPeriodEnd = false;
+    // The customer.subscription.updated webhook reports 'cancellation_reactivated'; this sync only
+    // clears a CRM-side cancel flag and never creates an invoice.
+    syncSubscriptionWithSweeprCrm(acc, { skipInvoice: true, notes: 'Renewal resumed in the customer portal' }).catch(() => {});
+    const billing = await buildPortalBillingSummary(acc);
+    return sendJson(res, 200, { ok: true, cancelAtPeriodEnd: false, billing }, {}, req);
   }
 
   // Automation A4 + Phase 3 Step 3.3: In-Portal & In-Extension 1-Click Plan Switch & Escalating D30/D60/D90 Win-Back (Zero Emails)
@@ -8091,68 +8497,8 @@ function getCachedDynamicDelta() {
       category: typeof data.category === 'string' ? data.category.slice(0, 64) : 'general',
       os: typeof data.os === 'string' ? data.os.slice(0, 64) : 'browser_extension'
     };
-    const crmRes = await requestSweeprCrm('/api/support/contact', {
-      method: 'POST',
-      body: ticketPayload
-    });
-    const fallbackTicketNo = 'DB-' + crypto.randomInt(100000, 999999);
-    if (crmRes.ok) {
-      return sendJson(
-        res,
-        200,
-        {
-          ok: true,
-          ticket_number: crmRes.data?.ticket_number || crmRes.data?.id || fallbackTicketNo,
-          ...(crmRes.data && typeof crmRes.data === 'object' ? crmRes.data : {})
-        },
-        {},
-        req
-      );
-    }
-
-    try {
-      let existingQueue = [];
-      if (fs.existsSync(SUPPORT_DLQ_FILE)) {
-        try {
-          const parsed = JSON.parse(fs.readFileSync(SUPPORT_DLQ_FILE, 'utf8'));
-          if (Array.isArray(parsed)) existingQueue = parsed;
-        } catch {}
-      }
-      existingQueue.push({
-        ticket_number: fallbackTicketNo,
-        queuedAt: new Date().toISOString(),
-        crmStatus: crmRes.status || 0,
-        payload: ticketPayload
-      });
-      fs.mkdirSync(path.dirname(SUPPORT_DLQ_FILE), { recursive: true });
-      const tmpDlq = `${SUPPORT_DLQ_FILE}.tmp`;
-      fs.writeFileSync(tmpDlq, JSON.stringify(existingQueue, null, 2), 'utf8');
-      fs.renameSync(tmpDlq, SUPPORT_DLQ_FILE);
-      return sendJson(
-        res,
-        202,
-        {
-          ok: true,
-          queued: true,
-          ticket_number: fallbackTicketNo,
-          message: 'Support request queued for delivery.'
-        },
-        {},
-        req
-      );
-    } catch {
-      return sendJson(
-        res,
-        503,
-        {
-          ok: false,
-          error: 'support_unavailable',
-          message: 'Support ticketing is temporarily unavailable. Please try again shortly.'
-        },
-        {},
-        req
-      );
-    }
+    const ticketResult = await submitSupportTicket(ticketPayload);
+    return sendJson(res, ticketResult.status, ticketResult.body, {}, req);
   }
 
   function extractClientTelemetryMeta(req, props = {}, osFallback = '') {
