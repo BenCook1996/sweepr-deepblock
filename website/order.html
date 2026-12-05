@@ -318,7 +318,7 @@
     </div>
     <div class="max-w-4xl mx-auto text-center pt-5 pb-3">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold mb-2" data-ab-paywall-badge>
-        ✓ 5-Device Pro (£29.99/yr) or 4-App Complete Security Suite (£89.99/yr)
+        ✓ 5-Device Pro (£29.99/yr) or Complete Suite (£89.99/yr): DeepBlock Pro, Sweepr VPN, Sweepr Cleaner
       </div>
       <p id="bannerTitle" class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight" data-ab-paywall-headline>
         Get Complete Ad &amp; Pop-Up Protection for 2026
@@ -1139,15 +1139,11 @@
       const savingsNoteEl = document.getElementById('savingsSummaryNote');
       const suiteFmt = p?.suiteAnnualFormatted ?? '£89.99';
       const suiteMoEq = p?.suiteAnnualMonthlyEqFormatted ?? '£7.50';
-      const suiteAnchorFmt = p?.suiteStandaloneAnchorFormatted ?? '£164.97';
-      const suiteSavingsFmt =
-        p?.suiteSavingsFormatted ??
-        formatLocalAmount(Math.max(0, (p?.suiteStandaloneAnchorAmount ?? 16497) - (p?.suiteAnnualAmount ?? 8999)));
 
       if (p?.currencyCode && p.currencyCode !== 'GBP') {
         const abBadge = document.querySelector('[data-ab-paywall-badge]');
         if (abBadge && abBadge.textContent.includes('£')) {
-          abBadge.textContent = `✓ 5-Device Pro (${annualFmt}/yr) or 4-App Complete Security Suite (${suiteFmt}/yr)`;
+          abBadge.textContent = `✓ 5-Device Pro (${annualFmt}/yr) or Complete Suite (${suiteFmt}/yr): DeepBlock Pro, Sweepr VPN, Sweepr Cleaner`;
         }
         const abSub = document.querySelector('[data-ab-paywall-subheadline]');
         if (abSub && abSub.textContent.includes('£')) {
@@ -1156,15 +1152,12 @@
       }
 
       if (selectedPlan === 'suite_annual') {
-        document.getElementById('productTagContent').innerHTML = `${tagSvg}All-in-One Suite Bundle (Save 45% vs ${suiteAnchorFmt})`;
+        document.getElementById('productTagContent').innerHTML = `${tagSvg}Complete Suite: 3 apps on 5 devices`;
         document.getElementById('productPriceTop').textContent = suiteFmt;
-        document.getElementById('productPriceSub').textContent = `per year (${suiteMoEq}/mo for all 4 apps)`;
-        document.getElementById('summaryPlanTitle').textContent = 'Sweepr Complete Security Suite (Deepblock + VPN + Cleaner + RAM Tamer)';
+        document.getElementById('productPriceSub').textContent = `per year (${suiteMoEq}/mo for all 3 apps)`;
+        document.getElementById('summaryPlanTitle').textContent = 'Sweepr DeepBlock Complete Suite (DeepBlock Pro + Sweepr VPN + Sweepr Cleaner)';
         document.getElementById('summaryPlanPrice').textContent = `${suiteFmt}/year`;
-        document.getElementById('savingsSummaryLabel').textContent = 'Complete Suite Bundle Savings (Save 45%)';
-        document.getElementById('savingsSummaryAmount').textContent = `- ${suiteSavingsFmt}`;
-        if (savingsNoteEl) savingsNoteEl.textContent = `(Includes Deepblock Pro + Sweepr VPN + Sweepr Cleaner + RAM Tamer vs ${suiteAnchorFmt}/yr standalone)`;
-        document.getElementById('savingsSummaryRow').classList.remove('hidden');
+        document.getElementById('savingsSummaryRow').classList.add('hidden');
         document.getElementById('discountSummaryRow').classList.add('hidden');
         if (ramRow) ramRow.classList.add('hidden');
         setRenewalNote(totalFormatted, totalFormatted, 12, 'every year');

@@ -152,7 +152,7 @@
           window.__sweeprLiveProof = data;
           const tickers = document.querySelectorAll('[data-live-proof-ticker]');
           tickers.forEach((el) => {
-            el.textContent = `Verified Live: ${Number(data.verifiedBlockedDomainsCount || 10218).toLocaleString()}+ Ad & Tracker Rules • ${data.activeMv3StaticRules || 36019} C++ DNR Rules • Automated Cookie Auto-Reject`;
+            el.textContent = '36,019 blocking rules + 100 update rules · Cookie banners auto-rejected';
           });
         })
         .catch(() => {});
