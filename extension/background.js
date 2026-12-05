@@ -2204,7 +2204,9 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   const hostPermOk = await checkHostPermissionsAndProtection();
   if (details.reason === 'install') {
     if (chrome.tabs && typeof chrome.tabs.create === 'function') {
-      chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html'), active: false });
+      // CRM-welcome (TR-17): open onboarding in front on first install only. The trial already started above
+      // from the install itself; the welcome page never calls /api/trial/start.
+      chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html'), active: details.reason === 'install' });
     }
     chrome.alarms.create('activationRescueCheck', { delayInMinutes: 1440 });
   }

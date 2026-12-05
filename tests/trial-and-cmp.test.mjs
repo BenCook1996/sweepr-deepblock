@@ -409,7 +409,11 @@ function runUiHarness(fileRel, { dashboardState = {}, storageState = {}, nowMs =
     'welcomeTrialBannerTitle', 'welcomeTrialBannerDesc', 'welcomeBuyTitle',
     'welcomeBuyDesc', 'welcomeBuyCtaText', 'welcomeHostPermBanner',
     'welcomeGrantPermBtn', 'welcomeShortcutsFooter', 'welcomeChromeAutoBanner',
-    'welcomeChromeAutoBannerText', 'welcomeChromeAutoPortalLink', 'welcomeChromeAutoVerifyBtn'
+    'welcomeChromeAutoBannerText', 'welcomeChromeAutoPortalLink', 'welcomeChromeAutoVerifyBtn',
+    // P0-20 setup checklist IDs
+    'welcomeTabSetup', 'welcomePanelSetup', 'welcomeSetupCount', 'welcomeStepPin', 'welcomeStepPinStatus',
+    'welcomeStepPinManualBtn', 'welcomeStepAccess', 'welcomeStepAccessStatus', 'welcomeStepAccessBtn',
+    'welcomeStepSee', 'welcomeStepSeeStatus'
   ];
 
   const byId = new Map();
@@ -564,6 +568,18 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     }
 
     assert.equal(trialStartCalls, 1);
+    const welcomeTabs = online.tabsCreated.filter((t) => String(t.url || '').endsWith('/welcome.html'));
+    assert.equal(welcomeTabs.length, 1, 'install opens exactly one welcome tab');
+    assert.equal(welcomeTabs[0].active, true, 'welcome tab opens in the foreground on install (P0-20 / TR-17)');
+    for (const fn of online.listeners.onInstalled) {
+      await fn({ reason: 'update', previousVersion: '1.4.0' });
+    }
+    assert.equal(trialStartCalls, 1, 'update must not start another trial');
+    assert.equal(
+      online.tabsCreated.filter((t) => String(t.url || '').endsWith('/welcome.html')).length,
+      1,
+      'update must not open a second welcome tab'
+    );
     assert.equal(online.localStore.proActive, true);
     assert.equal(online.localStore.subscriptionStatus, 'trialing');
     assert.equal(online.localStore.plan, 'trial_7d');
@@ -849,13 +865,44 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
         licenseKey: 'SWEEPR-DB-7D01-AAAA-BBBB',
         subscriptionStatus: 'trialing',
         plan: 'trial_7d',
-        trialStartedAt: nowMs - 3 * DAY_MS,
+        trialStartedAt: expFuture - 7 * DAY_MS,
         trialExpiresAt: expFuture
       }
     });
-    assert.match(welActive.byId.get('welcomeStatusBadge').textContent, /7-Day Pro Trial/);
+    assert.match(
+      welActive.byId.get('welcomeStatusBadge').textContent,
+      /^Your 7-day trial is on\. Day 8: blocking pauses unless you subscribe\.$/
+    );
     assert.match(welActive.byId.get('welcomeTrialBannerTitle').textContent, /4 days, 5 hours remaining/);
     assert.equal(welActive.byId.get('welcomeKeyFeedback').textContent.includes('Paid Pro Subscription Verified'), false);
+    assert.equal(welActive.byId.get('welcomeTabSetup').classList.contains('active'), true, 'day 3 of trial defaults to Set up');
+    assert.equal(welActive.byId.get('welcomePanelBuy').classList.contains('hidden'), true);
+    assert.equal(
+      welActive.sentMessages.some((m) => /trial/i.test(String(m && m.type))),
+      false,
+      'welcome page sends no trial message'
+    );
+
+    // 4c2. Bonus-day trial (9 days): badge gives the real end date, never "Day 8"
+    const welBonus = runUiHarness('extension/welcome.js', {
+      nowMs,
+      storageState: {
+        proActive: true,
+        licenseKey: 'SWEEPR-DB-7D01-AAAA-BBBB',
+        subscriptionStatus: 'trialing',
+        plan: 'trial_7d',
+        bonusProDaysEarned: 2,
+        trialStartedAt: nowMs - 2 * DAY_MS,
+        trialExpiresAt: nowMs + 7 * DAY_MS
+      }
+    });
+    const bonusBadge = welBonus.byId.get('welcomeStatusBadge').textContent;
+    assert.match(
+      bonusBadge,
+      /^Your Pro trial is on\. Blocking pauses on \d{1,2} [A-Z][a-z]+ unless you subscribe\.$/
+    );
+    assert.equal(bonusBadge.includes('Day 8'), false, 'bonus-day trial badge must not say Day 8');
+    assert.equal(welBonus.byId.get('welcomeTabSetup').classList.contains('active'), true, 'bonus trial with 7 days left defaults to Set up');
 
     // 4d. Expired trial in welcome.js (must NOT prefill expired trial key)
     const welExpired = runUiHarness('extension/welcome.js', {
@@ -872,6 +919,32 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.match(welExpired.byId.get('welcomeStatusBadge').textContent, /Trial Expired/);
     assert.match(welExpired.byId.get('welcomeTrialBannerTitle').textContent, /Expired/);
     assert.equal(welExpired.byId.get('welcomeLicenseInput').value || '', '');
+
+    // 4e. Trial day 5 (last 3 days): Buy becomes the default tab
+    const welDay5 = runUiHarness('extension/welcome.js', {
+      nowMs,
+      storageState: {
+        proActive: true,
+        licenseKey: 'SWEEPR-DB-7D01-AAAA-BBBB',
+        subscriptionStatus: 'trialing',
+        plan: 'trial_7d',
+        trialStartedAt: nowMs - 4 * DAY_MS - 3600000,
+        trialExpiresAt: nowMs + 3 * DAY_MS - 3600000
+      }
+    });
+    assert.equal(welDay5.byId.get('welcomeTabBuy').classList.contains('active'), true, 'trial day 5 defaults to Get Pro');
+    assert.equal(welDay5.byId.get('welcomePanelSetup').classList.contains('hidden'), true);
+
+    // 4f. Expired trial defaults to Get Pro
+    assert.equal(welExpired.byId.get('welcomeTabBuy').classList.contains('active'), true, 'expired trial defaults to Get Pro');
+    assert.equal(welExpired.byId.get('welcomePanelSetup').classList.contains('hidden'), true);
+
+    // 4g. Source guards (TR-17, TR-161)
+    const welSrc = fs.readFileSync(path.join(ROOT, 'extension/welcome.js'), 'utf8');
+    assert.doesNotMatch(welSrc, /trial\/start/, 'welcome.js must never call /api/trial/start');
+    assert.match(welSrc, /'welcome_tab_choice'/);
+    const welHtml = fs.readFileSync(path.join(ROOT, 'extension/welcome.html'), 'utf8');
+    assert.match(welHtml, /href="https:\/\/sweeprdeepblock\.com\/welcome[?#"]/, 'extension welcome links to /welcome (TR-161)');
   });
 
   describe('5. Server /api/trial/start, 5-device cap, /api/license/verify expiry, and v1.4.1 default', () => {

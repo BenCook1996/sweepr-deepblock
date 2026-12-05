@@ -186,6 +186,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const pasteBtn = document.getElementById('welcomePasteBtn');
   const tabKeyBtn = document.getElementById('welcomeTabKey');
   const tabBuyBtn = document.getElementById('welcomeTabBuy');
+  const tabSetupBtn = document.getElementById('welcomeTabSetup');
+  const panelSetup = document.getElementById('welcomePanelSetup');
+  const setupCountEl = document.getElementById('welcomeSetupCount');
+  const stepPinEl = document.getElementById('welcomeStepPin');
+  const stepPinStatus = document.getElementById('welcomeStepPinStatus');
+  const stepPinManualBtn = document.getElementById('welcomeStepPinManualBtn');
+  const stepAccessEl = document.getElementById('welcomeStepAccess');
+  const stepAccessStatus = document.getElementById('welcomeStepAccessStatus');
+  const stepAccessBtn = document.getElementById('welcomeStepAccessBtn');
+  const stepSeeEl = document.getElementById('welcomeStepSee');
+  const stepSeeStatus = document.getElementById('welcomeStepSeeStatus');
+  const WELCOME_FLOW_VERSION = 'setup_first_v1'; // CRM-welcome / TR-17: splits pre/post welcome_tab_choice data
+  const WELCOME_DAY_MS = 24 * 60 * 60 * 1000;
+  let userPickedWelcomeTab = false;
+  let hostAccessGranted = true;
   const panelKey = document.getElementById('welcomePanelKey');
   const panelBuy = document.getElementById('welcomePanelBuy');
   const inlineTrialBtn = document.getElementById('welcomeInlineTrialBtn');
@@ -243,51 +258,226 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  if (typeof chrome !== 'undefined' && chrome.permissions && typeof chrome.permissions.contains === 'function' && welcomeHostPermBanner) {
+  function refreshHostPermBanner() {
+    if (!welcomeHostPermBanner) return;
+    const setupVisible = Boolean(panelSetup && !panelSetup.classList.contains('hidden'));
+    // The setup checklist already shows this step, so hide the duplicate banner while it is visible.
+    welcomeHostPermBanner.style.display = !hostAccessGranted && !setupVisible ? 'flex' : 'none';
+  }
+
+  function applyHostAccess(granted) {
+    hostAccessGranted = Boolean(granted);
+    refreshHostPermBanner();
+    setupState.access = hostAccessGranted;
+    renderSetupChecklist();
+  }
+
+  function readHostAccess() {
+    if (typeof chrome === 'undefined' || !chrome.permissions || typeof chrome.permissions.contains !== 'function') return;
     try {
-      chrome.permissions.contains({ origins: ['<all_urls>'] }, (granted) => {
-        welcomeHostPermBanner.style.display = granted ? 'none' : 'flex';
+      chrome.permissions.contains({ origins: ['<all_urls>'] }, (granted) => applyHostAccess(granted));
+    } catch (e) {}
+  }
+
+  function requestSiteAccess() {
+    if (typeof chrome === 'undefined' || !chrome.permissions || typeof chrome.permissions.request !== 'function') return;
+    try {
+      chrome.permissions.request({ origins: ['<all_urls>'] }, (granted) => {
+        applyHostAccess(granted);
+        if (hasChromeRuntime) {
+          try {
+            chrome.runtime.sendMessage({ type: 'CHECK_HOST_PERMISSIONS', granted: Boolean(granted) }, () => {});
+          } catch (e) {}
+        }
       });
     } catch (e) {}
   }
 
-  if (welcomeGrantPermBtn && typeof chrome !== 'undefined' && chrome.permissions && typeof chrome.permissions.request === 'function') {
-    welcomeGrantPermBtn.addEventListener('click', () => {
-      try {
-        chrome.permissions.request({ origins: ['<all_urls>'] }, (granted) => {
-          if (welcomeHostPermBanner) {
-            welcomeHostPermBanner.style.display = granted ? 'none' : 'flex';
-          }
-          if (hasChromeRuntime) {
-            try {
-              chrome.runtime.sendMessage({ type: 'CHECK_HOST_PERMISSIONS', granted: Boolean(granted) }, () => {});
-            } catch (e) {}
-          }
-        });
-      } catch (e) {}
-    });
+  if (welcomeGrantPermBtn) welcomeGrantPermBtn.addEventListener('click', requestSiteAccess);
+  if (stepAccessBtn) stepAccessBtn.addEventListener('click', requestSiteAccess);
+  try {
+    if (typeof chrome !== 'undefined' && chrome.permissions) {
+      if (chrome.permissions.onAdded && typeof chrome.permissions.onAdded.addListener === 'function') {
+        chrome.permissions.onAdded.addListener(readHostAccess);
+      }
+      if (chrome.permissions.onRemoved && typeof chrome.permissions.onRemoved.addListener === 'function') {
+        chrome.permissions.onRemoved.addListener(readHostAccess);
+      }
+    }
+  } catch (e) {}
+
+  // P0-20: setup checklist (pin, site access, first catch).
+  const setupState = { pinned: false, pinSupported: true, access: false, seen: false, caught: 0 };
+  const PIN_MANUAL_KEY = 'sweeprWelcomePinnedManual';
+
+  function setStep(el, statusEl, done, doneText) {
+    if (el) {
+      if (done) el.classList.add('done');
+      else el.classList.remove('done');
+      const tick = el.querySelector ? el.querySelector('.setup-tick') : null;
+      if (tick) tick.textContent = done ? '✓' : '';
+    }
+    if (statusEl) statusEl.textContent = done ? doneText : 'Not done yet';
   }
 
-  function setActiveWelcomeTab(tab, focusInput = false) {
-    if (!tabKeyBtn || !tabBuyBtn || !panelKey || !panelBuy) return;
-    if (tab === 'key') {
-      tabKeyBtn.classList.add('active');
-      tabBuyBtn.classList.remove('active');
-      panelKey.classList.remove('hidden');
-      panelBuy.classList.add('hidden');
-      if (focusInput && input) input.focus();
-    } else {
-      tabBuyBtn.classList.add('active');
-      tabKeyBtn.classList.remove('active');
-      panelBuy.classList.remove('hidden');
-      panelKey.classList.add('hidden');
+  function renderSetupChecklist() {
+    const showPin = !isTouchWelcome; // no toolbar pinning on Firefox for Android
+    if (stepPinEl) stepPinEl.style.display = showPin ? '' : 'none';
+    if (stepPinManualBtn) {
+      stepPinManualBtn.style.display = showPin && !setupState.pinSupported && !setupState.pinned ? '' : 'none';
+    }
+    setStep(stepPinEl, stepPinStatus, setupState.pinned, 'Done. The icon is on your toolbar.');
+    setStep(stepAccessEl, stepAccessStatus, setupState.access, 'Done. Site access is on.');
+    setStep(
+      stepSeeEl,
+      stepSeeStatus,
+      setupState.seen,
+      `Done. ${setupState.caught} ${setupState.caught === 1 ? 'ad or cookie banner' : 'ads and cookie banners'} caught so far.`
+    );
+    const steps = showPin ? [setupState.access, setupState.pinned, setupState.seen] : [setupState.access, setupState.seen];
+    const done = steps.filter(Boolean).length;
+    if (setupCountEl) {
+      setupCountEl.textContent = done === steps.length ? `All ${steps.length} done` : `${done} of ${steps.length} done`;
     }
   }
 
-  if (tabKeyBtn && tabBuyBtn && panelKey && panelBuy) {
-    tabKeyBtn.addEventListener('click', () => setActiveWelcomeTab('key', true));
-    tabBuyBtn.addEventListener('click', () => setActiveWelcomeTab('buy', false));
+  function readManualPin() {
+    try {
+      return typeof localStorage !== 'undefined' && localStorage.getItem(PIN_MANUAL_KEY) === '1';
+    } catch (e) {
+      return false;
+    }
   }
+
+  let pinPollTimer = null;
+  function checkPinned() {
+    const api =
+      typeof chrome !== 'undefined' && chrome.action && typeof chrome.action.getUserSettings === 'function'
+        ? chrome.action
+        : null;
+    if (!api) {
+      setupState.pinSupported = false;
+      setupState.pinned = readManualPin();
+      renderSetupChecklist();
+      return;
+    }
+    try {
+      const p = api.getUserSettings();
+      if (p && typeof p.then === 'function') {
+        p.then((s) => {
+          setupState.pinned = Boolean(s && s.isOnToolbar);
+          renderSetupChecklist();
+          if (setupState.pinned && pinPollTimer) {
+            clearInterval(pinPollTimer);
+            pinPollTimer = null;
+          }
+        }).catch(() => {
+          setupState.pinSupported = false;
+          setupState.pinned = readManualPin();
+          renderSetupChecklist();
+        });
+      }
+    } catch (e) {
+      setupState.pinSupported = false;
+      setupState.pinned = readManualPin();
+      renderSetupChecklist();
+    }
+  }
+
+  if (stepPinManualBtn) {
+    stepPinManualBtn.addEventListener('click', () => {
+      try {
+        if (typeof localStorage !== 'undefined') localStorage.setItem(PIN_MANUAL_KEY, '1');
+      } catch (e) {}
+      setupState.pinned = true;
+      renderSetupChecklist();
+    });
+  }
+
+  function applyStats(stats) {
+    const st = stats || {};
+    const caught = (Number(st.adsBlocked) || 0) + (Number(st.cookiePromptsDetected) || 0); // same sum as first_value_seen
+    setupState.caught = caught;
+    setupState.seen = caught >= 1;
+    renderSetupChecklist();
+  }
+
+  if (!isTouchWelcome) {
+    checkPinned();
+    try {
+      if (
+        typeof chrome !== 'undefined' &&
+        chrome.action &&
+        chrome.action.onUserSettingsChanged &&
+        typeof chrome.action.onUserSettingsChanged.addListener === 'function'
+      ) {
+        chrome.action.onUserSettingsChanged.addListener((s) => {
+          setupState.pinned = Boolean(s && s.isOnToolbar);
+          renderSetupChecklist();
+        });
+      } else if (typeof chrome !== 'undefined' && chrome.action && typeof chrome.action.getUserSettings === 'function') {
+        pinPollTimer = setInterval(checkPinned, 3000);
+      }
+    } catch (e) {}
+  }
+  readHostAccess();
+  renderSetupChecklist();
+
+  function setActiveWelcomeTab(tab, focusInput = false) {
+    const tabs = {
+      setup: [tabSetupBtn, panelSetup],
+      buy: [tabBuyBtn, panelBuy],
+      key: [tabKeyBtn, panelKey]
+    };
+    let target = tabs[tab] ? tab : 'setup';
+    if (!tabs[target][0] || !tabs[target][1]) target = 'buy';
+    for (const [name, pair] of Object.entries(tabs)) {
+      const [tabBtn, panel] = pair;
+      const isActive = name === target;
+      if (tabBtn) {
+        if (isActive) tabBtn.classList.add('active');
+        else tabBtn.classList.remove('active');
+        tabBtn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+      }
+      if (panel) {
+        if (isActive) panel.classList.remove('hidden');
+        else panel.classList.add('hidden');
+      }
+    }
+    if (target === 'key' && focusInput && input) input.focus();
+    refreshHostPermBanner();
+  }
+
+  // Default tab for the current state. Never overrides a tab the user picked.
+  function applyDefaultWelcomeTab(tab) {
+    if (userPickedWelcomeTab) return;
+    setActiveWelcomeTab(tab, false);
+  }
+
+  function sendWelcomeTabChoice(choice) {
+    if (!hasChromeRuntime) return;
+    try {
+      chrome.runtime.sendMessage(
+        {
+          type: 'SEND_TELEMETRY_EVENT',
+          eventName: 'welcome_tab_choice',
+          properties: { choice, welcome_flow: WELCOME_FLOW_VERSION },
+          onceKey: `telemetrySent_welcome_tab_choice_${choice}`
+        },
+        () => {}
+      );
+    } catch (e) {}
+  }
+
+  function onWelcomeTabClick(tab) {
+    userPickedWelcomeTab = true;
+    setActiveWelcomeTab(tab, tab === 'key');
+    sendWelcomeTabChoice(tab);
+  }
+
+  if (tabSetupBtn) tabSetupBtn.addEventListener('click', () => onWelcomeTabClick('setup'));
+  if (tabBuyBtn) tabBuyBtn.addEventListener('click', () => onWelcomeTabClick('buy'));
+  if (tabKeyBtn) tabKeyBtn.addEventListener('click', () => onWelcomeTabClick('key'));
 
   let dashboardState = {
     proActive: false,
@@ -374,9 +564,14 @@ document.addEventListener('DOMContentLoaded', () => {
     if (info.isActiveTrial && dashboardState.plan !== 'referral_trial_14d') {
       if (badge) {
         badge.className = 'badge';
-        badge.textContent = info.remainingText
-          ? `7-Day Pro Trial · ${info.remainingText}`
-          : '7-Day Pro Trial Active';
+        const startedMs = parseEpochMs(dashboardState.trialStartedAt);
+        const isStandard7d =
+          startedMs > 0 && info.expiresAtMs > 0 && info.expiresAtMs - startedMs <= 7 * WELCOME_DAY_MS + 60000;
+        badge.textContent = isStandard7d
+          ? 'Your 7-day trial is on. Day 8: blocking pauses unless you subscribe.'
+          : info.expiresAtMs > 0
+            ? `Your Pro trial is on. Blocking pauses on ${new Date(info.expiresAtMs).toLocaleDateString('en-GB', { day: 'numeric', month: 'long' })} unless you subscribe.`
+            : 'Your Pro trial is on. Blocking pauses when it ends unless you subscribe.';
       }
       if (welcomeTrialBanner && welcomeTrialBannerTitle && welcomeTrialBannerDesc) {
         welcomeTrialBanner.className = 'trial-banner';
@@ -398,7 +593,9 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       btn.textContent = 'Activate Paid License Key';
       btn.style.background = '';
-      setActiveWelcomeTab('buy', false);
+      const msLeft = info.expiresAtMs > 0 ? info.expiresAtMs - Date.now() : Infinity;
+      // Buy is the default only from trial day 5 (the last 3 days); before that, setup comes first.
+      applyDefaultWelcomeTab(msLeft <= 3 * WELCOME_DAY_MS ? 'buy' : 'setup');
       renderChromeAutoBanner(dashboardState.chromeAutoActivateResult, true);
       return;
     }
@@ -430,7 +627,7 @@ document.addEventListener('DOMContentLoaded', () => {
       if (dashboardState.draftLicenseKey && !input.value) {
         input.value = dashboardState.draftLicenseKey;
       }
-      setActiveWelcomeTab('buy', false);
+      applyDefaultWelcomeTab('buy');
       renderChromeAutoBanner(dashboardState.chromeAutoActivateResult, false);
       return;
     }
@@ -456,9 +653,9 @@ document.addEventListener('DOMContentLoaded', () => {
       if (!input.value) {
         input.value = dashboardState.licenseKey || dashboardState.draftLicenseKey;
       }
-      setActiveWelcomeTab('key', false);
+      applyDefaultWelcomeTab('key');
     } else {
-      setActiveWelcomeTab('buy', false);
+      applyDefaultWelcomeTab('setup');
     }
     renderChromeAutoBanner(dashboardState.chromeAutoActivateResult, false);
   }
@@ -565,10 +762,12 @@ document.addEventListener('DOMContentLoaded', () => {
     chrome.storage.local.get(WELCOME_STATE_KEYS, (stored) => {
       renderWelcomeState(stored || {});
     });
+    chrome.storage.local.get(['stats'], (s) => applyStats(s && s.stats));
 
     if (chrome.storage.onChanged) {
       chrome.storage.onChanged.addListener((changes, area) => {
         if (area !== 'local' || !changes) return;
+        if (changes.stats) applyStats(changes.stats.newValue);
         if (
           changes.proActive ||
           changes.subscriptionStatus ||
@@ -586,7 +785,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
   } else {
-    setActiveWelcomeTab('buy', false);
+    applyDefaultWelcomeTab('setup');
   }
 
   const welcomeTrialInterval = setInterval(() => {
@@ -595,7 +794,10 @@ document.addEventListener('DOMContentLoaded', () => {
       renderWelcomeState(dashboardState);
     }
   }, 60000);
-  const stopWelcomeInterval = () => clearInterval(welcomeTrialInterval);
+  const stopWelcomeInterval = () => {
+    clearInterval(welcomeTrialInterval);
+    if (pinPollTimer) clearInterval(pinPollTimer);
+  };
   window.addEventListener('pagehide', stopWelcomeInterval);
   window.addEventListener('unload', stopWelcomeInterval);
 
