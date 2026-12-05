@@ -613,23 +613,14 @@ document.addEventListener('DOMContentLoaded', () => {
         has_text_fragment: hasTextFragment
       });
 
-      // Stage-Gated First-Party Retargeting Audience Segmentation
+      // First-party page-group count for comparison pages (disclosed on /privacy, TR-73).
+      // No segment on /tools or /order (TR-89, TR-147, TR-152): begin_checkout without purchase is the abandon signal.
       const hasProKey = Boolean(localStorage.getItem('sweepr_license_key') || localStorage.getItem('deepblock_license_key'));
-      if (!hasProKey) {
-        let audienceSegment = '';
-        if (currentPath === '/tools/test-lab' || currentPath === '/test-lab' || currentPath.startsWith('/tools/')) {
-          audienceSegment = 'TestLab_Runners_NoPurchase';
-        } else if (currentPath === '/order' || currentPath === '/checkout') {
-          audienceSegment = 'Order_Page_Abandoners';
-        } else if (currentPath.startsWith('/vs/') || currentPath.startsWith('/campaigns/')) {
-          audienceSegment = 'Competitor_VS_Readers';
-        }
-        if (audienceSegment) {
-          window.sweeprTrackEvent('retargeting_audience_hit', {
-            audience_segment: audienceSegment,
-            page_path: currentPath
-          });
-        }
+      if (!hasProKey && (currentPath.startsWith('/vs/') || currentPath.startsWith('/campaigns/'))) {
+        window.sweeprTrackEvent('audience_segment_seen', {
+          audience_segment: 'Competitor_VS_Readers',
+          page_path: currentPath
+        });
       }
     }
 
