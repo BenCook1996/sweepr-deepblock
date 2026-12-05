@@ -4849,6 +4849,7 @@ function getCachedDynamicDelta() {
       return sendJson(res, 400, { error: 'invalid_email' });
     }
     const safeName = typeof body?.name === 'string' ? body.name.trim().slice(0, 120) : '';
+    const marketingOptIn = body.marketingOptIn === true;
     const localizedPricing = resolvePricingForRequest(req, parsedUrl, body || {});
     const acc = upsertLocalAccount({
       email,
@@ -4861,7 +4862,9 @@ function getCachedDynamicDelta() {
       email,
       name: safeName || undefined,
       country: localizedPricing.country,
-      source: 'order_page'
+      source: 'order_page',
+      purpose: 'checkout_reminder',
+      marketing_opt_in: marketingOptIn
     });
     return sendJson(res, 200, {
       ok: true,
@@ -4940,6 +4943,7 @@ function getCachedDynamicDelta() {
     const applyDiscount = Boolean(body.applyDiscount || body.discountApplied) && plan === 'monthly';
     const winbackTier = String(body.winbackTier || body.winback || '').trim().toLowerCase();
     const includeRamTamer = true;
+    const marketingOptIn = body.marketingOptIn === true;
 
     const localizedPricing = resolvePricingForRequest(req, parsedUrl, body);
     const existingAcc = accountsByEmail.get(email);
@@ -4967,6 +4971,8 @@ function getCachedDynamicDelta() {
       ramTamerAddon: true,
       status: 'pending'
     });
+    acc.marketing_opt_in = marketingOptIn;
+    if (marketingOptIn) acc.marketing_opt_in_at = new Date().toISOString();
     const rawCookieHeader = String(req.headers.cookie || '');
     const cookieRefMatch = rawCookieHeader.match(/(?:^|;\s*)sweepr_ref=([^;]+)/);
     let cookieRef = '';
@@ -4993,7 +4999,7 @@ function getCachedDynamicDelta() {
       category: 'funnel',
       account_id: acc.id,
       os: 'web',
-      properties: { plan, ramTamerAddon: includeRamTamer, paymentMethod, ...(refCode ? { ref: refCode } : {}) }
+      properties: { plan, ramTamerAddon: includeRamTamer, paymentMethod, marketing_opt_in: marketingOptIn, ...(refCode ? { ref: refCode } : {}) }
     });
 
     try {
@@ -5005,6 +5011,7 @@ function getCachedDynamicDelta() {
         plan,
         ram_tamer: includeRamTamer ? 'true' : 'false',
         addons: includeRamTamer ? 'ram_tamer' : '',
+        marketing_opt_in: marketingOptIn ? 'true' : 'false',
         ...(winbackTier ? { winback_tier: winbackTier } : {}),
         country: localizedPricing.country,
         ...(refCode ? { ref: refCode } : {})

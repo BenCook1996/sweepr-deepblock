@@ -571,6 +571,7 @@
                   <span>Pay</span>
                 </button>
               </div>
+              <p id="walletTermsNote" class="text-xs text-gray-600 text-center">If you pay with PayPal, Google Pay or Apple Pay, you agree to the terms at the bottom of this form.</p>
             </div>
           </div>
 
@@ -649,8 +650,9 @@
                 <label for="email" class="block text-xs font-bold text-gray-700">Email Address <span class="font-normal text-gray-400">(For instant license key)</span></label>
                 <span class="px-1.5 py-0.5 rounded bg-[#00D66F]/15 border border-[#00D66F]/40 text-emerald-900 text-[10px] font-extrabold">⚡ Stripe Link 1-Click</span>
               </div>
-              <input type="email" id="email" required placeholder="you@example.com" autocomplete="email" inputmode="email"
+              <input type="email" id="email" required placeholder="you@example.com" autocomplete="email" inputmode="email" aria-describedby="emailReminderNote"
                 class="w-full p-2.5 sm:p-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
+              <p id="emailReminderNote" class="mt-1 text-xs text-gray-600">I save this address to send you one reminder if you do not finish.</p>
             </div>
 
             
@@ -707,19 +709,16 @@
 
           
           <div class="space-y-2 text-xs text-gray-700 pt-1">
-            <label class="flex items-start gap-2.5 cursor-pointer select-none">
-              <input type="checkbox" id="termsConsent" required checked class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
-              <span id="termsConsentLabel" class="leading-snug">
-                I agree to pay £29.99 today which will auto renew at £29.99 annually unless I cancel before my next renewal. I can cancel anytime via my online portal. Prices may change with notice.
-              </span>
+            <label for="marketingOptIn" class="flex items-center gap-2.5 min-h-[44px] cursor-pointer select-none">
+              <input type="checkbox" id="marketingOptIn" name="marketingOptIn" class="w-5 h-5 shrink-0 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+              <span class="leading-snug">Email me tips and offers (optional)</span>
             </label>
 
-            <label class="flex items-start gap-2.5 cursor-pointer select-none">
-              <input type="checkbox" id="legalConsent" required checked class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
-              <span class="leading-snug">
-                I agree to the <a href="/terms" class="text-blue-600 underline font-medium">Terms of Service</a>, <a href="/privacy" class="text-blue-600 underline font-medium">Privacy Policy</a>, and <a href="/refund" class="text-blue-600 underline font-medium">Refund Policy</a>.
-              </span>
-            </label>
+            <p id="orderTermsNote" class="leading-snug">
+              By paying you agree to the <a href="/terms" class="text-blue-600 underline font-medium">Terms</a>, <a href="/privacy" class="text-blue-600 underline font-medium">Privacy Policy</a> and <a href="/refund" class="text-blue-600 underline font-medium">Refund Policy</a>.
+              <span id="renewalNote">You pay £29.99 today. Your plan renews at £29.99 each year until you cancel.</span>
+              Cancel in 1 click at <a href="/login" class="text-blue-600 underline font-medium">/login</a>.
+            </p>
           </div>
 
           
@@ -970,9 +969,7 @@
           email: document.getElementById('email')?.value || '',
           plan: selectedPlan,
           isDiscountApplied: Boolean(isDiscountApplied),
-          isRamTamerAdded: Boolean(isRamTamerAdded),
-          termsConsent: Boolean(document.getElementById('termsConsent')?.checked),
-          legalConsent: Boolean(document.getElementById('legalConsent')?.checked)
+          isRamTamerAdded: Boolean(isRamTamerAdded)
         };
 
         localStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(draftPayload));
@@ -1001,15 +998,6 @@
         setVal('billingPostcode', draft.billingPostcode);
         setVal('email', draft.email);
 
-        if (typeof draft.termsConsent === 'boolean') {
-          const termsEl = document.getElementById('termsConsent');
-          if (termsEl) termsEl.checked = draft.termsConsent;
-        }
-        if (typeof draft.legalConsent === 'boolean') {
-          const legalEl = document.getElementById('legalConsent');
-          if (legalEl) legalEl.checked = draft.legalConsent;
-        }
-
         const remainingSec = Math.max(1, Math.floor((ORDER_DRAFT_TTL_MS - (Date.now() - Number(draft.updatedAt))) / 1000));
         document.cookie = `sweepr_order_draft_active=1; path=/; max-age=${remainingSec}; SameSite=Lax`;
         return draft;
@@ -1030,13 +1018,6 @@
         if (!el) return;
         el.addEventListener('input', () => saveOrderDraft(false, true));
         el.addEventListener('change', () => saveOrderDraft(false, true));
-      });
-      ['termsConsent', 'legalConsent'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('change', () => {
-          if (orderDraftTouched) saveOrderDraft(true, false);
-        });
       });
     }
 
@@ -1081,6 +1062,29 @@
           }
         });
       } catch (err) {}
+    }
+
+    function addMonthsClamped(date, months) {
+      const d = new Date(date.getTime());
+      const day = d.getDate();
+      d.setDate(1);
+      d.setMonth(d.getMonth() + months);
+      const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      d.setDate(Math.min(day, lastDay));
+      return d;
+    }
+
+    function setRenewalNote(todayFmt, renewFmt, months, cadence) {
+      const el = document.getElementById('renewalNote');
+      if (!el) return;
+      let dateText = '';
+      try {
+        dateText = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+          .format(addMonthsClamped(new Date(), months));
+      } catch (e) {}
+      el.textContent = dateText
+        ? `You pay ${todayFmt} today. Your plan renews at ${renewFmt} on ${dateText}, then ${cadence}, until you cancel.`
+        : `You pay ${todayFmt} today. Your plan renews at ${renewFmt} ${cadence} until you cancel.`;
     }
 
     function updateOrderUI() {
@@ -1163,8 +1167,7 @@
         document.getElementById('savingsSummaryRow').classList.remove('hidden');
         document.getElementById('discountSummaryRow').classList.add('hidden');
         if (ramRow) ramRow.classList.add('hidden');
-        document.getElementById('termsConsentLabel').textContent =
-          `I agree to pay ${totalFormatted} today which will auto renew at ${totalFormatted} annually unless I cancel before my next renewal. I can cancel anytime in 1 click via my online Customer Portal.`;
+        setRenewalNote(totalFormatted, totalFormatted, 12, 'every year');
       } else if (selectedPlan === 'annual') {
         document.getElementById('productTagContent').innerHTML = `${tagSvg}Save 50% vs monthly billing`;
         document.getElementById('productPriceTop').textContent = annualFmt;
@@ -1176,8 +1179,7 @@
         if (savingsNoteEl) savingsNoteEl.textContent = `(Included in ${annualFmt}/yr rate vs 12 × ${monthlyFmt}/mo)`;
         document.getElementById('savingsSummaryRow').classList.remove('hidden');
         document.getElementById('discountSummaryRow').classList.add('hidden');
-        document.getElementById('termsConsentLabel').textContent =
-          `I agree to pay ${totalFormatted} today which will auto renew at ${totalFormatted} annually unless I cancel before my next renewal. I can cancel anytime in 1 click via my online Customer Portal.`;
+        setRenewalNote(totalFormatted, totalFormatted, 12, 'every year');
       } else if (selectedPlan === 'six_month') {
         document.getElementById('productTagContent').innerHTML = `${tagSvg}Save 33% vs monthly billing`;
         document.getElementById('productPriceTop').textContent = sixFmt;
@@ -1189,8 +1191,7 @@
         if (savingsNoteEl) savingsNoteEl.textContent = `(Included in ${sixFmt}/6mo rate vs 6 × ${monthlyFmt}/mo)`;
         document.getElementById('savingsSummaryRow').classList.remove('hidden');
         document.getElementById('discountSummaryRow').classList.add('hidden');
-        document.getElementById('termsConsentLabel').textContent =
-          `I agree to pay ${totalFormatted} today which will auto renew at ${totalFormatted} every 6 months unless I cancel before my next renewal. I can cancel anytime in 1 click via my online Customer Portal.`;
+        setRenewalNote(totalFormatted, totalFormatted, 6, 'every 6 months');
       } else {
         document.getElementById('savingsSummaryRow').classList.add('hidden');
         document.getElementById('summaryPlanTitle').textContent = 'SWEEPR Deepblock Pro (Monthly Plan)';
@@ -1200,15 +1201,13 @@
           document.getElementById('productPriceTop').textContent = introFmt;
           document.getElementById('productPriceSub').textContent = `1st month (renews ${monthlyFmt}/mo)`;
           document.getElementById('discountSummaryRow').classList.remove('hidden');
-          document.getElementById('termsConsentLabel').textContent =
-            `I agree to pay ${totalFormatted} today for my 1st month. My subscription will automatically renew at the standard price of ${monthlyFmt} monthly thereafter unless cancelled. I can cancel anytime in 1 click via my online Customer Portal.`;
+          setRenewalNote(totalFormatted, monthlyFmt, 1, 'every month');
         } else {
           document.getElementById('productTagContent').innerHTML = `${tagSvg}Flexible Monthly Billing`;
           document.getElementById('productPriceTop').textContent = monthlyFmt;
           document.getElementById('productPriceSub').textContent = 'per month';
           document.getElementById('discountSummaryRow').classList.add('hidden');
-          document.getElementById('termsConsentLabel').textContent =
-            `I agree to pay ${totalFormatted} today which will auto renew at ${totalFormatted} monthly unless I cancel before my next renewal. I can cancel anytime in 1 click via my online Customer Portal.`;
+          setRenewalNote(totalFormatted, monthlyFmt, 1, 'every month');
         }
       }
 
@@ -1681,11 +1680,6 @@
     }
 
     async function handleGooglePayClick(cardPaymentMethod) {
-      const termsConsent = document.getElementById('termsConsent');
-      const legalConsent = document.getElementById('legalConsent');
-      if (termsConsent) termsConsent.checked = true;
-      if (legalConsent) legalConsent.checked = true;
-
       if (paymentRequestInstance && canMakePaymentReady) {
         try {
           paymentRequestInstance.show();
@@ -1736,7 +1730,8 @@
             applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
             plan: selectedPlan,
             winbackTier: activeWinbackTier,
-            paymentMethod: 'google_pay'
+            paymentMethod: 'google_pay',
+            marketingOptIn: getMarketingOptIn()
           })
         });
         const data = await res.json();
@@ -1837,7 +1832,8 @@
                   applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
                   plan: selectedPlan,
                   winbackTier: activeWinbackTier,
-                  paymentMethod: 'wallet'
+                  paymentMethod: 'wallet',
+                  marketingOptIn: getMarketingOptIn()
                 })
               });
               const data = await res.json();
@@ -1980,11 +1976,6 @@
     }
 
     function triggerApplePay() {
-      const termsConsent = document.getElementById('termsConsent');
-      const legalConsent = document.getElementById('legalConsent');
-      if (termsConsent) termsConsent.checked = true;
-      if (legalConsent) legalConsent.checked = true;
-
       if (paymentRequestInstance && canMakePaymentReady) {
         try {
           paymentRequestInstance.show();
@@ -2010,25 +2001,16 @@
       errBox.classList.add('hidden');
       errBox.textContent = '';
 
-      const termsConsent = document.getElementById('termsConsent');
-      const legalConsent = document.getElementById('legalConsent');
       const emailInput = document.getElementById('email');
       const email = emailInput ? emailInput.value.trim() : '';
 
       if (method !== 'paypal' && method !== 'apple_pay') {
-        if (!termsConsent.checked || (legalConsent && !legalConsent.checked)) {
-          showError('Please agree to the subscription terms, Terms of Service, and Privacy Policy to proceed.');
-          return;
-        }
         if (!email || !email.includes('@')) {
           emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
           emailInput.focus();
           showError('Please enter your email address so I can send your Sweepr DeepBlock Pro license key.');
           return;
         }
-      } else {
-        if (termsConsent) termsConsent.checked = true;
-        if (legalConsent) legalConsent.checked = true;
       }
 
       const cardName = document.getElementById('cardName').value.trim();
@@ -2089,7 +2071,8 @@
               applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
               plan: selectedPlan,
               winbackTier: activeWinbackTier,
-              paymentMethod: 'card'
+              paymentMethod: 'card',
+              marketingOptIn: getMarketingOptIn()
             })
           });
 
@@ -2155,6 +2138,7 @@
             plan: selectedPlan,
             winbackTier: activeWinbackTier,
             paymentMethod: method,
+            marketingOptIn: getMarketingOptIn(),
             confirmOnServer: true
           })
         });
@@ -2238,6 +2222,10 @@
       }
     }
 
+    function getMarketingOptIn() {
+      return Boolean(document.getElementById('marketingOptIn')?.checked);
+    }
+
     // Capture lead in CRM as soon as visitor enters a valid email on the order page
     let lastCapturedLeadEmail = '';
     function captureOrderLead() {
@@ -2256,12 +2244,25 @@
           currency: String(checkoutConfig?.currencyCode || 'GBP').toUpperCase()
         });
       }
+      postLead(email, name);
+    }
+
+    function postLead(email, name) {
       fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, name })
+        body: JSON.stringify({ email, name, marketingOptIn: getMarketingOptIn() })
       }).catch(() => {});
     }
+
+    // Keep the CRM opt-in in step with the box (including when it is unticked).
+    // Does not re-fire add_payment_info, so the funnel step is not double counted.
+    document.getElementById('marketingOptIn')?.addEventListener('change', () => {
+      const email = (document.getElementById('email')?.value || '').trim().toLowerCase();
+      if (!lastCapturedLeadEmail || email !== lastCapturedLeadEmail) return;
+      const name = (document.getElementById('cardName')?.value || '').trim() || undefined;
+      postLead(email, name);
+    });
 
     const emailInputEl = document.getElementById('email');
     if (emailInputEl) {
