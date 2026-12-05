@@ -85,7 +85,7 @@ describe('Tier 3 — Cross-Feature Pairwise Combinations (T3-1 to T3-11)', { con
       { ua: HUMAN_USER_AGENTS.desktopFirefox, path: '/download?install=1', status: 302, loc: /addons\.mozilla\.org/i },
       { ua: HUMAN_USER_AGENTS.desktopEdge, path: '/download?install=1', status: 200, type: /^text\/html\b/i, pk: false },
       { ua: HUMAN_USER_AGENTS.androidChrome, path: '/download', status: 200, type: /^text\/html\b/i, pk: false },
-      { ua: HUMAN_USER_AGENTS.androidChrome, path: '/download?platform=android', status: 200, type: /vnd\.android\.package-archive/i, pk: true },
+      { ua: HUMAN_USER_AGENTS.androidChrome, path: '/download?platform=android', status: 200, type: /^text\/html\b/i, pk: false },
       { ua: HUMAN_USER_AGENTS.androidChrome, path: '/download?direct=1', status: 200, type: /vnd\.android\.package-archive/i, pk: true },
       { ua: HUMAN_USER_AGENTS.iosSafari, path: '/download?platform=ios', status: 200, type: /^text\/html\b/i, pk: false }
     ];

@@ -1,5 +1,10 @@
 // Navigation, First-Party GA4 Funnel Telemetry & OS/Browser Smart CTA Controller
 (function initSweeprAnalyticsAndDraftBanner() {
+  // GPC is honoured only when the server sets window.__sweeprHonorGpc (env HONOR_GPC=1, TR-26).
+  const sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+  function readSweeprConsent() {
+    try { return localStorage.getItem('sweepr_consent'); } catch (e) { return null; }
+  }
   function getClientId() {
     try {
       let cid = sessionStorage.getItem('sweepr_session_cid');
@@ -20,7 +25,7 @@
     if (!eventName) return;
     const safeParams = Object.assign({}, params || {});
     try {
-      if (typeof window.gtag === 'function') {
+      if (!sweeprGpc && typeof window.gtag === 'function') {
         window.gtag('event', eventName, safeParams);
       }
     } catch (e) {}
@@ -32,7 +37,9 @@
         path: window.location.pathname || '/',
         url: window.location.href,
         title: document.title || 'SWEEPR Deepblock',
-        referrer: document.referrer || ''
+        referrer: document.referrer || '',
+        consent: (!sweeprGpc && readSweeprConsent() === 'granted') ? 'granted' : 'denied',
+        gpc: sweeprGpc
       });
       if (navigator.sendBeacon) {
         const blob = new Blob([payload], { type: 'application/json' });
@@ -48,18 +55,28 @@
     } catch (e) {}
   };
 
-  // Ensure first-party GA4 collection works even in Brave, Thorium, Floorp, or strict tracker-blocking browsers
+  // GA4 goes through my own /metrics path so Google gets a shortened IP. No GA4 cookies until the visitor presses Yes; nothing loads under Global Privacy Control once HONOR_GPC is on (TR-100, TR-26).
   try {
     window.dataLayer = window.dataLayer || [];
     if (typeof window.gtag !== 'function') {
       window.gtag = function gtag() { window.dataLayer.push(arguments); };
+    }
+    if (!window.__sweeprGaInit) {
+      window.__sweeprGaInit = true;
+      window.gtag('consent', 'default', {
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        analytics_storage: (!sweeprGpc && readSweeprConsent() === 'granted') ? 'granted' : 'denied'
+      });
+      window.gtag('js', new Date());
     }
     window.gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     const hasFirstPartyTag = document.querySelector('script[src*="/metrics/js"]');
-    if (!hasFirstPartyTag && !window.__sweeprMetricsScheduled) {
+    if (!sweeprGpc && !hasFirstPartyTag && !window.__sweeprMetricsScheduled) {
       window.__sweeprMetricsScheduled = true;
       let loadedMetrics = false;
       const loadMetrics = () => {
@@ -162,8 +179,128 @@
         .catch(() => {});
     } catch (e) {}
   }
+
+  // Google Analytics choice bar (TR-100). Its own try/catch so it can never break the CTA code.
+  function clearGaCookies() {
+    try {
+      String(document.cookie || '').split(';').forEach((part) => {
+        const name = part.split('=')[0].trim();
+        if (name === '_ga' || name.indexOf('_ga_') === 0) {
+          const expired = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/';
+          document.cookie = expired;
+          document.cookie = expired + '; domain=.sweeprdeepblock.com';
+        }
+      });
+    } catch (e) {}
+  }
+  function updateGaConsent(value) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('consent', 'update', { analytics_storage: value });
+    } catch (e) {}
+  }
+  function initSweeprConsentBar(force) {
+    try {
+      if (!document.body || sweeprGpc) return;
+      if (force !== true) {
+        const stored = readSweeprConsent();
+        if (stored === 'granted' || stored === 'denied') return;
+      }
+      if (document.getElementById('sweeprConsentBar')) return;
+
+      const bar = document.createElement('div');
+      bar.id = 'sweeprConsentBar';
+      bar.setAttribute('role', 'region');
+      const consentCopy = {
+        en: { region: 'Google Analytics choice', ask: 'Can I count your visit with Google Analytics? ', how: 'How I use it', yes: 'Yes', no: 'No' },
+        de: { region: 'Auswahl zu Google Analytics', ask: 'Darf ich Ihren Besuch mit Google Analytics zählen? ', how: 'So nutze ich es (Englisch)', yes: 'Ja', no: 'Nein' },
+        fr: { region: 'Choix pour Google Analytics', ask: 'Puis-je compter votre visite avec Google Analytics ? ', how: 'Comment je l’utilise (en anglais)', yes: 'Oui', no: 'Non' },
+        es: { region: 'Elección sobre Google Analytics', ask: '¿Puedo contar tu visita con Google Analytics? ', how: 'Cómo lo uso (en inglés)', yes: 'Sí', no: 'No' }
+      };
+      let pageLang = 'en';
+      try { pageLang = String((document.documentElement && document.documentElement.lang) || 'en').slice(0, 2).toLowerCase(); } catch (e) {}
+      const copy = consentCopy[pageLang] || consentCopy.en;
+      bar.setAttribute('aria-label', copy.region);
+      bar.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:9000;background:#ffffff;border-top:1px solid #e5e7eb;box-shadow:0 -4px 16px rgba(0,0,0,0.08);padding:8px 16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 12px;box-sizing:border-box;max-width:100vw;font-size:16px;line-height:1.5;color:#111827';
+
+      const text = document.createElement('p');
+      text.style.cssText = 'margin:0';
+      text.appendChild(document.createTextNode(copy.ask));
+      const link = document.createElement('a');
+      link.href = '/privacy#site-analytics';
+      link.textContent = copy.how;
+      link.style.cssText = 'color:#047857;text-decoration:underline;display:inline-flex;align-items:center;min-height:48px';
+      text.appendChild(link);
+      bar.appendChild(text);
+
+      const buttons = document.createElement('div');
+      buttons.style.cssText = 'display:flex;gap:8px';
+      [[copy.yes, 'granted'], [copy.no, 'denied']].forEach(([label, value]) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = label;
+        btn.setAttribute('data-consent', value);
+        btn.style.cssText = 'min-height:48px;min-width:96px;padding:0 20px;border:2px solid #111827;border-radius:10px;background:#ffffff;color:#111827;font-weight:700;font-size:16px;cursor:pointer';
+        buttons.appendChild(btn);
+      });
+      bar.appendChild(buttons);
+      document.body.appendChild(bar);
+
+      const oldPadding = document.body.style.paddingBottom;
+      function findStickyCta() {
+        const cta = document.getElementById('mobileStickyDownloadBtn');
+        let el = cta ? cta.parentElement : null;
+        while (el && el !== document.body) {
+          if (window.getComputedStyle(el).position === 'fixed') return el;
+          el = el.parentElement;
+        }
+        return null;
+      }
+      function place() {
+        try {
+          const sticky = findStickyCta();
+          const h = sticky ? sticky.getBoundingClientRect().height : 0;
+          bar.style.bottom = (h > 0 ? Math.round(h) : 0) + 'px';
+          document.body.style.paddingBottom = Math.round(bar.getBoundingClientRect().height + (h > 0 ? h : 0)) + 'px';
+        } catch (e) {}
+      }
+      place();
+      window.addEventListener('resize', place, { passive: true });
+
+      function close() {
+        window.removeEventListener('resize', place);
+        if (bar.parentNode) bar.parentNode.removeChild(bar);
+        document.body.style.paddingBottom = oldPadding;
+      }
+      bar.addEventListener('click', (event) => {
+        const btn = event.target && event.target.closest ? event.target.closest('button[data-consent]') : null;
+        if (!btn) return;
+        const value = btn.getAttribute('data-consent') === 'granted' ? 'granted' : 'denied';
+        try { localStorage.setItem('sweepr_consent', value); } catch (e) {}
+        updateGaConsent(value);
+        if (value === 'denied') clearGaCookies();
+        close();
+      });
+    } catch (e) {}
+  }
+  try {
+    document.addEventListener('click', (event) => {
+      try {
+        const btn = event.target && event.target.closest ? event.target.closest('[data-sweepr-consent-reset]') : null;
+        if (!btn) return;
+        if (sweeprGpc) {
+          btn.textContent = 'Your browser sends Global Privacy Control, so Google Analytics is off.';
+          return;
+        }
+        try { localStorage.removeItem('sweepr_consent'); } catch (e) {}
+        updateGaConsent('denied');
+        clearGaCookies();
+        initSweeprConsentBar(true);
+      } catch (e) {}
+    });
+  } catch (e) {}
   window.addEventListener('DOMContentLoaded', initPaywallAbTest);
   window.addEventListener('DOMContentLoaded', initLiveProofTelemetry);
+  window.addEventListener('DOMContentLoaded', initSweeprConsentBar);
 })();
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -400,6 +537,15 @@ document.addEventListener('DOMContentLoaded', () => {
     const isMobile = !isBot && (isIos || isAndroid || /mobile|iemobile|opera mini/.test(ua));
     const isFirefox = !isBot && !isIos && /firefox\//.test(ua);
     const detectedPlatform = isBot ? 'bot' : isIos ? 'ios' : isAndroid ? 'android' : isFirefox ? 'firefox' : /edg\//.test(ua) ? 'edge' : /chrome\/|chromium\//.test(ua) ? 'chrome' : 'other';
+    const detectedOs = isBot ? 'bot' : isIos ? 'ios' : isAndroid ? 'android' : /windows/.test(ua) ? 'windows' : /cros/.test(ua) ? 'chromeos' : /macintosh|mac os x/.test(ua) ? 'mac' : /linux/.test(ua) ? 'linux' : 'other';
+    // src attribution (TR-150): the page's own ?src= first, then the clicked link's ?src= (desktop Chrome/Firefox
+    // /download?install=1 links 302 to the store, so the source-page click is the only event).
+    const cleanSrc = (v) => (/^[a-z0-9_-]{1,40}$/i.test(String(v || '')) ? String(v) : '');
+    const readInstallSrc = (href) => {
+      let fromHref = '';
+      try { fromHref = new URL(href, window.location.origin).searchParams.get('src') || ''; } catch (e) {}
+      return cleanSrc(new URLSearchParams(window.location.search || '').get('src')) || cleanSrc(fromHref) || '(none)';
+    };
 
     if (!isBot && isFirefox && currentPath !== '/download' && currentPath !== '/download.html') {
       const amoUrl = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
@@ -411,7 +557,12 @@ document.addEventListener('DOMContentLoaded', () => {
         osBtnLbl.textContent = 'Add to Firefox (7-Day Pro Trial)';
       }
     } else if (!isBot && isMobile) {
-      const targetHref = isIos ? '/download?platform=ios' : '/download?platform=android&direct=1';
+      // Android in Firefox goes straight to Mozilla Add-ons. Other Android browsers go to the
+      // download page (Firefox for Android steps), never to the .apk file.
+      const amoUrl = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
+      const onDownloadPage = currentPath === '/download' || currentPath === '/download.html';
+      // On /download itself the iPhone sticky bar scrolls to the copy-link card instead of reloading the page. Elsewhere keep /download?platform=ios (TR-80).
+      const targetHref = isIos ? (onDownloadPage ? '#install' : '/download?platform=ios') : isFirefox ? amoUrl : '/download?platform=android';
       document.querySelectorAll('a[href="/download?install=1"], a#downloadBtn, a#mobileStickyDownloadBtn').forEach((a) => {
         if (!a.getAttribute('download')) {
           a.setAttribute('href', targetHref);
@@ -419,7 +570,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = isIos ? 'Safari (iOS Status) & Downloads' : 'Install on Firefox for Android';
+        osBtnLbl.textContent = isIos ? 'iPhone: see install options' : isFirefox ? 'Add to Firefox (7-Day Pro Trial)' : 'Install on Firefox for Android';
       }
     } else if (!isBot && /chrome\/|chromium\//.test(ua) && !/edg\/|firefox\/|fxios\//.test(ua) && currentPath !== '/download' && currentPath !== '/download.html') {
       const cwsUrl = 'https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc';
@@ -485,23 +636,14 @@ document.addEventListener('DOMContentLoaded', () => {
         has_text_fragment: hasTextFragment
       });
 
-      // Stage-Gated First-Party Retargeting Audience Segmentation
+      // First-party page-group count for comparison pages (disclosed on /privacy, TR-73).
+      // No segment on /tools or /order (TR-89, TR-147, TR-152): begin_checkout without purchase is the abandon signal.
       const hasProKey = Boolean(localStorage.getItem('sweepr_license_key') || localStorage.getItem('deepblock_license_key'));
-      if (!hasProKey) {
-        let audienceSegment = '';
-        if (currentPath === '/tools/test-lab' || currentPath === '/test-lab' || currentPath.startsWith('/tools/')) {
-          audienceSegment = 'TestLab_Runners_NoPurchase';
-        } else if (currentPath === '/order' || currentPath === '/checkout') {
-          audienceSegment = 'Order_Page_Abandoners';
-        } else if (currentPath.startsWith('/vs/') || currentPath.startsWith('/campaigns/')) {
-          audienceSegment = 'Competitor_VS_Readers';
-        }
-        if (audienceSegment) {
-          window.sweeprTrackEvent('retargeting_audience_hit', {
-            audience_segment: audienceSegment,
-            page_path: currentPath
-          });
-        }
+      if (!hasProKey && (currentPath.startsWith('/vs/') || currentPath.startsWith('/campaigns/'))) {
+        window.sweeprTrackEvent('audience_segment_seen', {
+          audience_segment: 'Competitor_VS_Readers',
+          page_path: currentPath
+        });
       }
     }
 
@@ -512,20 +654,36 @@ document.addEventListener('DOMContentLoaded', () => {
       const href = String(link.getAttribute('href') || '');
       const id = String(link.id || '');
       const text = String(link.textContent || '').trim().slice(0, 60);
+      if (link.getAttribute('data-action') === 'copy-desktop-link') {
+        window.sweeprTrackEvent('cta_click', {
+          source_page: currentPath,
+          destination: 'copy_desktop_install_link',
+          cta_text: text
+        });
+        return;
+      }
 
-      if (
+      // Measurement change, 5 Dec 2026 (TR-12, TR-49, TR-150): this is the only extension_install_started event
+      // (one per click, none on page load); Edge and Opera store clicks now count as official_store; os and src added.
+      // Annotate GA4 and the CRM on ship day so the step-down/step-up is not read as a trend.
+      const isStore =
         href.includes('chromewebstore.google.com') ||
         href.includes('addons.mozilla.org') ||
+        href.includes('microsoftedge.microsoft.com') ||
+        href.includes('addons.opera.com');
+      if (
+        isStore ||
         href.startsWith('/download') ||
         id === 'downloadBtn' ||
         id === 'addToBrowserBtn'
       ) {
-        const isStore = href.includes('chromewebstore.google.com') || href.includes('addons.mozilla.org');
         window.sweeprTrackEvent('extension_install_started', {
           browser_detected: detectedPlatform,
+          os: detectedOs,
           install_method: isStore ? 'official_store' : 'direct_installer',
           source_page: currentPath,
-          cta_text: text
+          cta_text: text,
+          src: readInstallSrc(href)
         });
       } else if (href.startsWith('/order')) {
         window.sweeprTrackEvent('select_item', {

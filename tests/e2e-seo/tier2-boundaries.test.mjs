@@ -208,13 +208,20 @@ describe('Tier 2 Boundary & Corner-Case Suite (F1–F11)', { concurrency: 1 }, (
     assert.equal(isPkZipBuffer(res.bodyBuffer), false);
   });
 
-  it('F2.B3: ?install=1&platform=android precedence serves APK to human and HTML to bot', async () => {
+  it('F2.B3: ?install=1&platform=android serves HTML (download page) to humans and bots', async () => {
     const humanRes = await httpRequest(srv.baseUrl, '/download?install=1&platform=android', {
       headers: { 'User-Agent': HUMAN_USER_AGENTS.desktopChrome }
     });
     assert.equal(humanRes.status, 200);
-    assert.match(humanRes.contentType, /application\/vnd\.android\.package-archive/i);
-    assert.equal(isPkZipBuffer(humanRes.bodyBuffer), true);
+    assert.match(humanRes.contentType, /^text\/html\b/i);
+    assert.equal(isPkZipBuffer(humanRes.bodyBuffer), false);
+
+    const humanApkRes = await httpRequest(srv.baseUrl, '/download?install=1&platform=apk', {
+      headers: { 'User-Agent': HUMAN_USER_AGENTS.desktopChrome }
+    });
+    assert.equal(humanApkRes.status, 200);
+    assert.match(humanApkRes.contentType, /application\/vnd\.android\.package-archive/i);
+    assert.equal(isPkZipBuffer(humanApkRes.bodyBuffer), true);
 
     const botRes = await httpRequest(srv.baseUrl, '/download?install=1&platform=android', {
       headers: { 'User-Agent': BOT_USER_AGENTS.googlebotSmartphone }

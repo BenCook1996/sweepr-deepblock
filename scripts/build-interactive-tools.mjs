@@ -50,7 +50,7 @@ const TOOLS = [
     description: `Run client-side browser diagnostics: estimate Chromium tab RAM bloat, launch the Live Anti-Detection Test Lab, and verify v${VERSION} MV3 rules.`,
     h1: 'Free Browser Privacy, Adblock & RAM Diagnostic Tools',
     badge: `SWEEPR Interactive Diagnostics · v${VERSION} · 100% Client-Side`,
-    lead: 'Inspect your browser protection and memory footprint locally. All diagnostics run inside your browser with zero browsing history logged.',
+    lead: 'Test whether sites can detect your ad blocker, and estimate how much memory your tabs use. Both run in your browser. This site counts visits with Google Analytics (see the privacy policy).',
     appName: 'SWEEPR Privacy & RAM Diagnostic Suite',
     faqs: [
       {
@@ -63,7 +63,9 @@ const TOOLS = [
       },
       {
         q: 'Does running a diagnostic test log my IP address or browsing history?',
-        a: 'No. Our diagnostic checks run client-side in your browser DOM and never log browsing history or personal URLs.'
+        a: 'Not your browsing history. The checks run in your browser. My site does record that a test ran and your score, using Google Analytics sent through my own server. Google gets a shortened form of your IP address. A Test Lab run also makes a share code, tied to a random ID saved in your browser. If I switch on Microsoft Clarity, it records how you scroll and click on the page.',
+        // Trusted HTML for this answer only (keeps the privacy link on rebuild). Plain `a` is still used for any schema text.
+        aHtml: 'Not your browsing history. The checks run in your browser. My site does record that a test ran and your score, using Google Analytics sent through my own server. Google gets a shortened form of your IP address. A Test Lab run also makes a share code, tied to a random ID saved in your browser. If I switch on Microsoft Clarity, it records how you scroll and click on the page. See the <a href="/privacy#what-leaves-your-browser" class="text-emerald-700 underline font-semibold">privacy policy</a>.'
       }
     ],
     renderToolInteractive: () => `
@@ -176,7 +178,7 @@ const TOOLS = [
           <div class="space-y-1.5 max-w-xl">
             <div class="text-xs font-bold uppercase tracking-wider text-emerald-800">SWEEPR Deepblock Pro Annual (&pound;29.99/yr &middot; &pound;2.50/mo eq.)</div>
             <div class="text-base font-extrabold text-gray-900">Total Tab &amp; RAM Tamer Included FREE with Pro</div>
-            <p class="text-xs text-gray-700 leading-relaxed m-0">Start with a no-card 7-day full Pro trial, then keep automated tab hibernation, ${STATIC_RULES.toLocaleString('en-US')} static DNR rules, and ${PRODUCT_FACTS.cmpFrameworks}-CMP cookie rejection across ${PRODUCT_FACTS.devicesIncluded} devices. Covered by our <a href="/refund" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">14-day refund policy</a> &middot; <a href="/privacy" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">Privacy Policy</a> (zero browsing history logged). Also see the <a href="/pricing" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">Complete Security Suite</a>.</p>
+            <p class="text-xs text-gray-700 leading-relaxed m-0">Start with a no-card 7-day full Pro trial, then keep automated tab hibernation, ${STATIC_RULES.toLocaleString('en-US')} static DNR rules, and ${PRODUCT_FACTS.cmpFrameworks}-CMP cookie rejection across ${PRODUCT_FACTS.devicesIncluded} devices. Covered by our <a href="/refund" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">14-day refund policy</a> &middot; <a href="/privacy" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">Privacy Policy</a>. Also see the <a href="/pricing" class="underline text-emerald-700 hover:text-emerald-900 font-semibold">Complete Security Suite</a>.</p>
           </div>
           <a href="/order?plan=annual&amp;src=ram_calculator" rel="nofollow" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm no-underline shrink-0">Get Deepblock Pro (&pound;29.99/yr) &rarr;</a>
         </div>
@@ -553,7 +555,7 @@ for (const tool of TOOLS) {
         .map(
           (f) => `<div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-2">
         <h3 class="text-base font-bold text-gray-900">${escapeHtml(f.q)}</h3>
-        <p class="text-sm text-gray-600 leading-relaxed m-0">${escapeHtml(f.a)}</p>
+        <p class="text-sm text-gray-600 leading-relaxed m-0">${f.aHtml || escapeHtml(f.a)}</p>
       </div>`
         )
         .join('\n      ')}

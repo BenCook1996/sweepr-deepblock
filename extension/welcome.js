@@ -60,7 +60,7 @@ async function directVerifyAndPersistLicense(rawKey) {
             adBlocking: true,
             silentMode: true,
             autoRamTamer: true,
-            cloudTabSyncEnabled: true
+            cloudTabSyncEnabled: false
           };
           if (hasChromeStorage) {
             await chrome.storage.local.set({
@@ -112,7 +112,7 @@ async function directVerifyAndPersistLicense(rawKey) {
             adBlocking: true,
             silentMode: true,
             autoRamTamer: true,
-            cloudTabSyncEnabled: true
+            cloudTabSyncEnabled: false
           };
           const isTrialPlan = subStatus === 'trialing' || String(data.plan || '').toLowerCase() === 'trial_7d';
           const resolvedTrialExp = isTrialPlan ? Number(data.trialExpiresAt || 0) : 0;
@@ -628,7 +628,7 @@ document.addEventListener('DOMContentLoaded', () => {
         adBlocking: true,
         silentMode: true,
         autoRamTamer: true,
-        cloudTabSyncEnabled: true
+        cloudTabSyncEnabled: Boolean(dashboardState.settings && dashboardState.settings.cloudTabSyncEnabled)
       });
     } else {
       btn.textContent = 'Activate Pro Protection';

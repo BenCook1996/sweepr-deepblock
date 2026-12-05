@@ -990,7 +990,7 @@ async function startAutomatic7DayTrial(existingStore = {}) {
     trackerProtection: true,
     silentMode: true,
     autoRamTamer: tabsDiscardSupported,
-    cloudTabSyncEnabled: true
+    cloudTabSyncEnabled: false
   };
   const entitlements = buildFullProEntitlementsList();
 
@@ -1227,10 +1227,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
         adBlocking: true,
         silentMode: true,
         autoRamTamer: tabsDiscardSupported,
-        cloudTabSyncEnabled:
-          priorState && priorState.subscriptionStatus === 'trial_expired'
-            ? true
-            : Boolean(priorSettings.cloudTabSyncEnabled)
+        cloudTabSyncEnabled: Boolean(priorSettings.cloudTabSyncEnabled)
       };
 
   verifiedSession.proActive = true;

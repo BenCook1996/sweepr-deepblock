@@ -145,9 +145,16 @@ describe('Tier 1 — /download, Bot Guard & Core/EU Page Expansion (F1, F2, F6)'
   // F2: Explicit Binary Params, Store 302s, CSS & /download?install=1 Links (5 tests)
   // ==========================================================================
 
-  it('F2.1: GET /download?platform=android and ?platform=apk serve .apk binary for non-bot UAs', async () => {
+  it('F2.1: GET /download?platform=apk serves .apk for non-bot UAs; ?platform=android serves the download page', async () => {
+    const pageRes = await httpRequest(srv.baseUrl, '/download?platform=android', {
+      headers: { 'User-Agent': HUMAN_USER_AGENTS.androidChrome }
+    });
+    assert.equal(pageRes.status, 200, '/download?platform=android (androidChrome) status');
+    assert.match(pageRes.contentType, /^text\/html\b/i, '/download?platform=android must be the download page');
+    assert.equal(isPkZipBuffer(pageRes.bodyBuffer), false, '/download?platform=android must not return the .apk');
+
     for (const [query, uaName, ua] of [
-      ['/download?platform=android', 'androidChrome', HUMAN_USER_AGENTS.androidChrome],
+      ['/download?platform=apk', 'androidChrome', HUMAN_USER_AGENTS.androidChrome],
       ['/download?platform=apk', 'desktopChrome', HUMAN_USER_AGENTS.desktopChrome]
     ]) {
       const res = await httpRequest(srv.baseUrl, query, {

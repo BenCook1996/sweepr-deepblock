@@ -1085,7 +1085,7 @@ document.addEventListener('DOMContentLoaded', () => {
               adBlocking: true,
               silentMode: true,
               autoRamTamer: true,
-              cloudTabSyncEnabled: true
+              cloudTabSyncEnabled: Boolean(currentState && currentState.settings && currentState.settings.cloudTabSyncEnabled)
             };
             const isTrialPlan = subStatus === 'trialing' || String(data.plan || '').toLowerCase() === 'trial_7d';
             await chrome.storage.local.set({
@@ -1183,7 +1183,7 @@ document.addEventListener('DOMContentLoaded', () => {
               adBlocking: true,
               silentMode: true,
               autoRamTamer: true,
-              cloudTabSyncEnabled: true
+              cloudTabSyncEnabled: Boolean(currentState && currentState.settings && currentState.settings.cloudTabSyncEnabled)
             };
           licenseFeedbackEl.style.display = 'block';
           licenseFeedbackEl.style.color = '#10b981';
@@ -1364,7 +1364,7 @@ document.addEventListener('DOMContentLoaded', () => {
             adBlocking: true,
             silentMode: true,
             autoRamTamer: true,
-            cloudTabSyncEnabled: true
+            cloudTabSyncEnabled: Boolean(currentState && currentState.settings && currentState.settings.cloudTabSyncEnabled)
           };
           await chrome.storage.local.set({
             deviceId,

@@ -36,19 +36,41 @@
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/fr.png">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <style>
+    /* Translated nav labels are longer: full desktop nav from 1280px, menu button below that. */
+    @media (max-width: 1279.98px) {
+      #localeNavLinks, #localeNavCta { display: none !important; }
+      #mobileMenuBtn { display: inline-flex !important; }
+      #mobileNavDrawer:not(.hidden) { display: block !important; }
+    }
+    @media (max-width: 479.98px) {
+      #localeNavLogin { display: none !important; }
+    }
+    /* Translated sticky button labels are long: let them wrap on narrow phones so the brand and subtitle keep room. */
+    @media (max-width: 389.98px) {
+      #mobileStickyDownloadBtn { white-space: normal; height: auto !important; min-height: 44px; max-width: 55%; line-height: 1.2; text-align: center; padding-top: 6px; padding-bottom: 6px; }
+    }
+  </style>
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":"Sweepr DeepBlock Français : Bloqueur de Pub MV3 & Cookies Didomi","description":"Bloquez les pubs, traqueurs et refusez les bandeaux cookies Didomi et Quantcast conformément à la CNIL sans figer le défilement.","inLanguage":"fr-FR","url":"https://sweeprdeepblock.com/fr","datePublished":"2026-10-15","dateModified":"2026-11-23","publisher":{"@type":"Person","@id":"https://sweeprdeepblock.com/#person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"Sweepr DeepBlock","email":"support@sweeprdeepblock.com"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Accueil","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Français (FR) Hub","item":"https://sweeprdeepblock.com/fr"}]},{"@type":"SoftwareApplication","name":"Sweepr DeepBlock","softwareVersion":"1.4.1","applicationCategory":"SecurityApplication","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","url":"https://sweeprdeepblock.com/fr","downloadUrl":"https://sweeprdeepblock.com/download","offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"99.99","priceCurrency":"EUR","offerCount":"4","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/pricing"}}]}</script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -79,12 +101,12 @@
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
         <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
       </a>
-      <div class="hidden md:flex items-center gap-2">
-        <a href="/#features" class="btn btn-ghost text-sm">Features</a>
-        <a href="/pricing" class="btn btn-ghost text-sm">Pricing</a>
+      <div id="localeNavLinks" class="hidden md:flex items-center gap-2">
+        <a href="/#features" class="btn btn-ghost text-sm">Fonctionnalités</a>
+        <a href="/pricing" class="btn btn-ghost text-sm">Tarifs</a>
         <div class="relative inline-block text-left" id="navDropdownContainer">
           <button type="button" id="navDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1.5 cursor-pointer font-medium" aria-expanded="false" aria-haspopup="true">
-            <span>Compare &amp; Guides</span>
+            <span>Comparatifs et guides</span>
             <svg id="navDropdownChevron" class="w-3.5 h-3.5 text-gray-500 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
           </button>
           <div id="navDropdownMenu" class="hidden absolute left-0 md:left-1/2 md:-translate-x-1/2 mt-2 w-[340px] sm:w-[430px] bg-white/95 backdrop-blur-xl border border-gray-200/90 rounded-2xl shadow-2xl p-2.5 z-50 transition-all">
@@ -92,15 +114,15 @@
               <a href="/vs/total-adblock" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Sweepr DeepBlock vs Total Adblock</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Comparison</span></div>
-                  <p class="text-xs text-gray-500 leading-snug">See how Sweepr DeepBlock compares on YouTube ads, automatic cookie pop-up closing, URL tracker stripping, and honest pricing.</p>
+                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Sweepr DeepBlock face à Total Adblock</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Comparatif</span></div>
+                  <p class="text-xs text-gray-500 leading-snug">Comparez Sweepr DeepBlock sur les pubs YouTube, les bandeaux cookies, les liens pistés et les tarifs.</p>
                 </div>
               </a>
               <a href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Total Tab &amp; RAM Tamer</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Included in Pro</span></div>
-                  <p class="text-xs text-gray-500 leading-snug">Automatically hibernates inactive background tabs to reduce browser memory usage.</p>
+                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Total Tab &amp; RAM Tamer</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Inclus dans Pro</span></div>
+                  <p class="text-xs text-gray-500 leading-snug">Met en veille les onglets inutilisés depuis 10 minutes pour libérer de la mémoire.</p>
                 </div>
               </a>
             </div>
@@ -110,7 +132,7 @@
     </div>
     <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
       <div class="relative inline-block text-left" id="langDropdownContainer">
-        <button type="button" id="langDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1 sm:gap-1.5 !px-2 sm:!px-2.5 min-h-[48px] min-w-[48px] cursor-pointer font-medium text-gray-700 hover:text-emerald-600 transition-colors" aria-expanded="false" aria-label="Select Language">
+        <button type="button" id="langDropdownBtn" class="btn btn-ghost text-sm flex items-center gap-1 sm:gap-1.5 !px-2 sm:!px-2.5 min-h-[48px] min-w-[48px] cursor-pointer font-medium text-gray-700 hover:text-emerald-600 transition-colors" aria-expanded="false" aria-label="Choisir la langue">
           <span class="text-base" id="currentLangFlag">🇫🇷</span>
           <span class="text-xs font-bold tracking-wide" id="currentLangCode">FR</span>
           <svg id="langDropdownChevron" class="w-3 h-3 text-gray-400 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
@@ -124,12 +146,12 @@
           </div>
         </div>
       </div>
-      <a rel="nofollow" href="/login" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Login</a>
-      <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
-        <span>Add to Browser</span>
+      <a rel="nofollow" href="/login" id="localeNavLogin" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Connexion</a>
+      <a href="/download?install=1" id="localeNavCta" class="hidden md:inline-flex btn btn-go gap-2">
+        <span>Ajouter au navigateur</span>
         <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Ouvrir ou fermer le menu" aria-expanded="false">
         <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
@@ -137,13 +159,13 @@
   </nav>
   <div id="mobileNavDrawer" class="hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
     <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
-      <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
-      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Tarifs</span><span class="text-xs text-emerald-700">Environ 50 % d’économie</span></a>
+      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Télécharger l’extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Face à Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Test anti-pub</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Assistance</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Connexion</span><span class="text-xs text-gray-400">&rarr;</span></a>
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
@@ -156,25 +178,22 @@
       <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight">Bloquez les pubs et refusez les bandeaux cookies Didomi automatiquement</h1>
       <p class="text-gray-600 text-base sm:text-lg leading-relaxed max-w-3xl">Les éditeurs français s’appuient massivement sur les bandeaux Didomi et Quantcast ainsi que sur des enchères publicitaires multipartenaires. SWEEPR Deepblock v1.4.1 automatise le refus conforme à l’Article 82 de la CNIL, applique 36,019 règles statiques C++ et protège jusqu’à 5 appareils.</p>
       <div class="flex flex-wrap gap-3 pt-1">
-        <a href="/download?install=1" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm no-underline">Installer gratuitement &rarr;</a>
-        <a href="/order?plan=annual" rel="nofollow" class="btn px-5 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-sm no-underline">Débloquer Deepblock Pro (34,99 €/an)</a>
-        <a href="/order?plan=suite_annual" rel="nofollow" class="btn px-5 py-3 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-sm no-underline">Suite Complète (99,99 €/an) &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-3 rounded-xl bg-white hover:bg-gray-50 text-emerald-700 border border-gray-200 font-bold text-sm no-underline">Lancer le Test Lab →</a>
+        <a href="/download?install=1" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm no-underline">Essai gratuit de 7 jours &rarr;</a>
+        <a href="#tarifs" class="btn px-5 py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-900 font-bold text-sm no-underline">Voir les tarifs</a>
       </div>
     </header>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Conformité CNIL Article 82 &amp; Maîtrise de l’écosystème Didomi / Quantcast</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">v1.4.1 · 36,019 Static Rules</span>
       </div>
       <div class="space-y-5">
         <p class="text-sm sm:text-base text-gray-700 leading-relaxed m-0">Les recommandations de la <strong>CNIL (Article 82)</strong> exigent une option « Continuer sans accepter » équivalente à l’acceptation. Sans automatisation du refus réel, les scripts publicitaires continuent de charger et les fenêtres modales figent le défilement.</p>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="bg-slate-50 border border-slate-200 border-l-4 rounded-2xl p-5 space-y-2" style="border-left-color:#059669;">
             <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Filtrage C++ DNR</div>
-            <h3 class="text-base font-extrabold text-gray-900">36,019 règles statiques + 100 règles OTA instantanées</h3>
-            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed m-0">Deepblock v1.4.1 bloque 20 000 règles EasyList, 12 000 EasyPrivacy, 4 000 régionales DE/FR/ES, 18 règles anticryptominage et 1 règle de nettoyage supprimant 229 paramètres de pistage (<code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">fbclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">gclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">utm_*</code>) directement dans la couche réseau Manifest V3.</p>
+            <h3 class="text-base font-extrabold text-gray-900">36&#8239;019 règles statiques + 100 règles OTA instantanées</h3>
+            <p class="text-xs sm:text-sm text-gray-600 leading-relaxed m-0">Deepblock v1.4.1 bloque 20&#8239;000 règles EasyList, 12&#8239;000 EasyPrivacy, 4&#8239;000 régionales DE/FR/ES, 18 règles anticryptominage et 1 règle de nettoyage supprimant 229 paramètres de pistage (<code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">fbclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">gclid</code>, <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">utm_*</code>) directement dans la couche réseau Manifest V3.</p>
           </div>
           <div class="bg-slate-50 border border-slate-200 border-l-4 rounded-2xl p-5 space-y-2" style="border-left-color:#059669;">
             <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">Didomi &amp; Quantcast CNIL</div>
@@ -195,6 +214,14 @@
       </div>
     </section>
 
+    <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
+      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Limite : les murs « accepter ou payer »</h2>
+      <div>Les murs d’abonnement vérifiés côté serveur (« Pay or Consent ») ne peuvent pas être contournés par une extension locale. SWEEPR Deepblock automatise le bouton CNIL « Continuer sans accepter » sur les bannières Didomi, Quantcast et OneTrust tout en déverrouillant le défilement.</div>
+    </div>
+
+    <details class="bg-white border border-gray-200 rounded-2xl p-4 sm:p-6 shadow-sm">
+      <summary class="cursor-pointer select-none py-2 text-lg font-extrabold text-gray-900">Détails techniques</summary>
+      <div class="space-y-6 pt-4">
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Ingénierie Didomi (#didomi-host) &amp; Quantcast (.qc-cmp2-container)</h2>
@@ -202,14 +229,9 @@
       </div>
       <div class="space-y-3 text-sm text-gray-700 leading-relaxed">
       <p class="m-0">Lorsqu’un bandeau Didomi apparaît dans <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">#didomi-host</code> ou Quantcast dans <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">.qc-cmp2-container</code>, un simple masquage CSS laisse la classe <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">didomi-popup-open</code> et <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">overflow: hidden</code> actives. SWEEPR Deepblock v1.4.1 déclenche le refus non essentiel dans le DOM ou Shadow DOM et restaure <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">overflow: auto</code> immédiatement.</p>
-      <p class="m-0">Consultez également notre guide complet sur les bannières TCF v2.2 : <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="text-emerald-700 font-semibold underline">Auto-Reject Cookie Banners Guide</a>.</p>
+      <p class="m-0">Pour aller plus loin : <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="text-emerald-700 font-semibold underline">refuser automatiquement les cookies</a> (en anglais).</p>
     </div>
     </section>
-
-    <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
-      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Précision sur les murs stricts Pay-or-Consent (« Pur Abo »)</h2>
-      <div>Les murs d’abonnement vérifiés côté serveur (« Pay or Consent ») ne peuvent pas être contournés par une extension locale. SWEEPR Deepblock automatise le bouton CNIL « Continuer sans accepter » sur les bannières Didomi, Quantcast et OneTrust tout en déverrouillant le défilement.</div>
-    </div>
 
     <div class="space-y-3">
       <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Compatibilité Navigateurs &amp; Matrice d’Architecture (v1.4.1)</h2>
@@ -222,7 +244,7 @@
             <tr><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Navigateur / Plateforme</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Moteur Minimum</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Canal Officiel</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Capacités v1.4.1</th></tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Google Chrome &amp; Brave</td><td class="px-4 py-3.5 text-gray-700">Chromium 116+</td><td class="px-4 py-3.5 text-gray-700">Chrome Web Store</td><td class="px-4 py-3.5 text-gray-700">36,019 règles DNR C++ statiques (20,000 pub/traceur, 12,000 EasyPrivacy, 4,000 régionales DE/FR/ES, 18 mineurs, 1 nettoyage URL), 100 règles OTA, bouclier YouTube, refus CMP, RAM Tamer</td></tr>
+            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Google Chrome &amp; Brave</td><td class="px-4 py-3.5 text-gray-700">Chromium 116+</td><td class="px-4 py-3.5 text-gray-700">Chrome Web Store</td><td class="px-4 py-3.5 text-gray-700">36&#8239;019 règles DNR C++ statiques (20&#8239;000 pub/traceur, 12&#8239;000 EasyPrivacy, 4&#8239;000 régionales DE/FR/ES, 18 mineurs, 1 nettoyage URL), 100 règles OTA, bouclier YouTube, refus CMP, RAM Tamer</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Microsoft Edge</td><td class="px-4 py-3.5 text-gray-700">Edge 116+ (MV3)</td><td class="px-4 py-3.5 text-gray-700">Edge Add-ons</td><td class="px-4 py-3.5 text-gray-700">Parité MV3 complète, suppression de 229 paramètres URL, Element Zapper, synchro 5 appareils</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Mozilla Firefox (Bureau &amp; Android)</td><td class="px-4 py-3.5 text-gray-700">Gecko 128.0+</td><td class="px-4 py-3.5 text-gray-700">Mozilla Add-ons (AMO)</td><td class="px-4 py-3.5 text-gray-700">Extension XPI signée sur bureau &amp; Android ; bloque pubs vidéo, Didomi/Quantcast &amp; mineurs</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Opera Desktop</td><td class="px-4 py-3.5 text-gray-700">Chromium 116+</td><td class="px-4 py-3.5 text-gray-700">Opera Add-ons</td><td class="px-4 py-3.5 text-gray-700">Package MV3 natif zéro télémétrie, blocage cryptomineurs &amp; mise en veille à 10 min (chrome.tabs.discard)</td></tr>
@@ -231,9 +253,11 @@
       </div>
     </section>
     </div>
+      </div>
+    </details>
 
     
-    <section class="glass-card bg-white border border-emerald-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
+    <section id="tarifs" class="glass-card bg-white border border-emerald-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-5">
       <div class="space-y-2">
         <h2 class="text-2xl font-extrabold text-gray-900 tracking-tight">Tarifs EUR Transparents, 5 Appareils &amp; Garantie 14 Jours</h2>
         <p class="text-sm text-gray-600 leading-relaxed m-0">Chaque licence Pro protège jusqu’à 5 navigateurs simultanément (avec Total Tab &amp; RAM Tamer, nettoyeur de 229 paramètres URL et grâce hors-ligne de 7 jours), annulation en 1 clic et remboursement intégral sous 14 jours.</p>
@@ -242,32 +266,32 @@
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-4">
           <div class="space-y-1">
             <div class="text-xs font-bold text-emerald-700 uppercase">Offre Annuelle (-51% vs mensuel)</div>
-            <div class="text-xl font-extrabold text-gray-900 tabular-nums">34,99 €/an</div>
-            <div class="text-xs text-gray-600">2,92 €/mois éq. · Renouvellement fixe</div>
+            <div class="text-xl font-extrabold text-gray-900 tabular-nums">34,99&nbsp;€/an</div>
+            <div class="text-xs text-gray-600">2,92&nbsp;€/mois éq. · Renouvellement fixe</div>
           </div>
           <a href="/order?plan=annual" rel="nofollow" class="btn btn-go px-3 py-2.5 rounded-xl font-bold text-xs text-center no-underline justify-center">Choisir l’offre annuelle &rarr;</a>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-4">
           <div class="space-y-1">
             <div class="text-xs font-bold text-emerald-700 uppercase">Offre 6 Mois</div>
-            <div class="text-xl font-extrabold text-gray-900 tabular-nums">22,99 € / 6 mois</div>
-            <div class="text-xs text-gray-600">3,83 €/mois éq. · 5 appareils</div>
+            <div class="text-xl font-extrabold text-gray-900 tabular-nums">22,99&nbsp;€ / 6 mois</div>
+            <div class="text-xs text-gray-600">3,83&nbsp;€/mois éq. · 5 appareils</div>
           </div>
           <a href="/order?plan=six_month" rel="nofollow" class="btn btn-go px-3 py-2.5 rounded-xl font-bold text-xs text-center no-underline justify-center">Choisir 6 mois &rarr;</a>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-4">
           <div class="space-y-1">
-            <div class="text-xs font-bold text-emerald-700 uppercase">Offre Mensuelle (1,99 € 1er mois)</div>
-            <div class="text-xl font-extrabold text-gray-900 tabular-nums">1,99 € 1er mois</div>
-            <div class="text-xs text-gray-600">Puis 5,99 €/mois · Sans engagement</div>
+            <div class="text-xs font-bold text-emerald-700 uppercase">Offre Mensuelle (1,99&nbsp;€ 1er mois)</div>
+            <div class="text-xl font-extrabold text-gray-900 tabular-nums">1,99&nbsp;€ 1er mois</div>
+            <div class="text-xs text-gray-600">Puis 5,99&nbsp;€/mois · Sans engagement</div>
           </div>
           <a href="/order?plan=monthly" rel="nofollow" class="btn btn-go px-3 py-2.5 rounded-xl font-bold text-xs text-center no-underline justify-center">Choisir mensuel &rarr;</a>
         </div>
         <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 flex flex-col justify-between gap-4">
           <div class="space-y-1">
             <div class="text-xs font-bold text-emerald-700 uppercase">Suite Sécurité Complète (-45%)</div>
-            <div class="text-xl font-extrabold text-gray-900 tabular-nums">99,99 €/an</div>
-            <div class="text-xs text-gray-600">8,33 €/mois éq. (184,97 € séparément) · 5 appareils</div>
+            <div class="text-xl font-extrabold text-gray-900 tabular-nums">99,99&nbsp;€/an</div>
+            <div class="text-xs text-gray-600">8,33&nbsp;€/mois éq. (184,97&nbsp;€ séparément) · 5 appareils</div>
           </div>
           <a href="/order?plan=suite_annual" rel="nofollow" class="btn btn-go px-3 py-2.5 rounded-xl font-bold text-xs text-center no-underline justify-center">Choisir la Suite Complète &rarr;</a>
         </div>
@@ -284,7 +308,7 @@
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-2">
           <h3 class="text-base font-bold text-gray-900">SWEEPR Deepblock fonctionne-t-il avec Chrome Manifest V3 sur YouTube ?</h3>
-          <p class="text-sm text-gray-600 leading-relaxed m-0">Oui. Le moteur associe 36,019 règles C++ statiques à 100 règles dynamiques OTA et au nettoyage cosmétique du lecteur. Testez votre navigateur dans le <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Test Lab</a>.</p>
+          <p class="text-sm text-gray-600 leading-relaxed m-0">Oui. Le moteur associe 36&#8239;019 règles C++ statiques à 100 règles dynamiques OTA et au nettoyage cosmétique du lecteur. Testez votre navigateur dans le <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Test Lab</a>.</p>
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-2">
           <h3 class="text-base font-bold text-gray-900">Combien d’appareils couvre une licence Pro et fonctionne-t-elle sur Firefox Android ?</h3>
@@ -324,38 +348,38 @@
   <footer class="mt-auto pt-8 pb-24 md:pb-8 text-center text-gray-500 text-xs sm:text-sm border-t border-gray-200/70">
     <div class="max-w-5xl mx-auto px-4">
       <div class="mt-2 pt-2 text-xs text-gray-600 space-y-3">
-        <div class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">Popular Ad Blocker Guides &amp; Comparisons</div>
+        <div class="font-bold text-gray-800 uppercase tracking-wider text-[11px]">Guides et comparatifs</div>
         <div class="flex flex-wrap justify-center gap-x-5 gap-y-2">
-          <a href="/vs" class="hover:text-emerald-700">Comparisons</a>
-          <a href="/vs/total-adblock" class="hover:text-emerald-700">vs Total Adblock</a>
-          <a href="/vs/ublock-origin-lite" class="hover:text-emerald-700">vs uBlock Origin Lite</a>
-          <a href="/vs/adguard-extension" class="hover:text-emerald-700">vs AdGuard</a>
-          <a href="/vs/adblock-plus" class="hover:text-emerald-700">vs AdBlock Plus</a>
-          <a href="/setup/thorium-chromium-browser" class="hover:text-emerald-700">Thorium Adblock Setup</a>
-          <a href="/setup/google-chrome-manifest-v3" class="hover:text-emerald-700">Chrome MV3 Setup</a>
-          <a href="/setup/mozilla-firefox-desktop-android" class="hover:text-emerald-700">Firefox Setup</a>
-          <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
-          <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
-          <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
-          <a href="/tools/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
-          <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
-          <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>
-          <a href="/ai-info" class="hover:text-emerald-700">Product Facts &amp; AI Info</a>
-          <a href="/terms" class="hover:text-emerald-700">Terms of Service</a>
-          <a href="/refund" class="hover:text-emerald-700">Refund Policy</a>
-          <a href="/support" class="hover:text-emerald-700">Support</a>
+          <a href="/vs" class="hover:text-emerald-700">Comparatifs (en anglais)</a>
+          <a href="/vs/total-adblock" class="hover:text-emerald-700">Face à Total Adblock (en anglais)</a>
+          <a href="/vs/ublock-origin-lite" class="hover:text-emerald-700">Face à uBlock Origin Lite (en anglais)</a>
+          <a href="/vs/adguard-extension" class="hover:text-emerald-700">Face à AdGuard (en anglais)</a>
+          <a href="/vs/adblock-plus" class="hover:text-emerald-700">Face à AdBlock Plus (en anglais)</a>
+          <a href="/setup/thorium-chromium-browser" class="hover:text-emerald-700">Installer sur Thorium (en anglais)</a>
+          <a href="/setup/google-chrome-manifest-v3" class="hover:text-emerald-700">Installer sur Chrome (MV3) (en anglais)</a>
+          <a href="/setup/mozilla-firefox-desktop-android" class="hover:text-emerald-700">Installer sur Firefox (en anglais)</a>
+          <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Installer sur Brave (Mac) (en anglais)</a>
+          <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Bloquer les pubs YouTube (en anglais)</a>
+          <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Refuser les cookies automatiquement (en anglais)</a>
+          <a href="/tools/test-lab" class="hover:text-emerald-700">Test anti-pub (en anglais)</a>
+          <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">Calculateur de RAM (en anglais)</a>
+          <a href="/benchmarks" class="hover:text-emerald-700">Benchmarks MV3 (en anglais)</a>
+          <a href="/ai-info" class="hover:text-emerald-700">Faits et tarifs (en anglais)</a>
+          <a href="/terms" class="hover:text-emerald-700">Conditions d’utilisation (en anglais)</a>
+          <a href="/refund" class="hover:text-emerald-700">Remboursement (en anglais)</a>
+          <a href="/support" class="hover:text-emerald-700">Assistance (en anglais)</a>
         </div>
-        <p class="text-gray-500 pt-1">&copy; 2026 Benjamin Cook (trading as Sweepr DeepBlock). UK Sole Trader. Tous droits réservés.</p>
+        <p class="text-gray-500 pt-1">&copy; 2026 Benjamin Cook (sous le nom Sweepr DeepBlock), entrepreneur individuel au Royaume-Uni. Tous droits réservés.</p>
       </div>
     </div>
   </footer>
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
       <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
-      <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div class="text-xs font-semibold text-emerald-700 leading-tight">Satisfait ou remboursé 14 jours</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
-      <span>Install Now</span>
+      <span>Essayer 7 jours gratuits</span>
       <svg class="arrow-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
   </div>

@@ -33,7 +33,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Download","item":"https://sweeprdeepblock.com/download"}]},{"@type":"SoftwareApplication","name":"Sweepr DeepBlock Browser Extension","image":"https://sweeprdeepblock.com/store-assets/slide-1-hero-before-after.png","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","applicationCategory":"BrowserApplication","downloadUrl":"https://sweeprdeepblock.com/download","softwareVersion":"1.4.1","author":{"@type":"Person","name":"Benjamin Cook","alternateName":"Sweepr DeepBlock","email":"support@sweeprdeepblock.com","url":"https://sweeprdeepblock.com/"},"publisher":{"@type":"Person","name":"Benjamin Cook","alternateName":"Sweepr DeepBlock","email":"support@sweeprdeepblock.com","url":"https://sweeprdeepblock.com/"},"description":"Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.","offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"89.99","priceCurrency":"GBP","offerCount":"4","url":"https://sweeprdeepblock.com/pricing","validFrom":"2026-01-01","priceValidUntil":"2027-12-31","offers":[{"@type":"Offer","name":"Monthly Plan (1st Month Intro)","price":"1.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=monthly"},{"@type":"Offer","name":"6-Month Plan (Save 33%)","price":"19.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=six_month"},{"@type":"Offer","name":"Annual Plan (Save 50%)","price":"29.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=annual"},{"@type":"Offer","name":"Sweepr Complete Security Suite (Annual Bundle)","price":"89.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=suite_annual"}]}}]}</script>
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="speculationrules">
     {
@@ -54,13 +54,20 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -181,18 +188,19 @@
         <div class="text-xs font-semibold text-gray-500 mb-4">Last updated: 3 December 2026 &middot; <a href="#matrix" class="text-emerald-700 underline">Browser matrix</a> &middot; <a href="#faq" class="text-emerald-700 underline">Install FAQ</a></div>
 
         <div class="space-y-3">
-          <a id="addToBrowserBtn" href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" onclick="handleAutoBrowserInstall()" class="btn btn-go btn-big pulse-glow w-full justify-center py-3.5 font-extrabold text-sm sm:text-base gap-2">
+          <a id="addToBrowserBtn" href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" class="btn btn-go btn-big pulse-glow w-full justify-center py-3.5 font-extrabold text-sm sm:text-base gap-2">
             <span id="addToBrowserBtnLabel">Add to Chrome (Web Store)</span>
             <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
+          <p id="copyLinkStatus" class="hidden text-sm font-bold text-emerald-800" role="status" aria-live="polite"></p>
           <div class="flex flex-col items-center gap-2">
             <div id="detectedBrowserBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">
               <span id="detectedBrowserIcon" class="inline-flex items-center" aria-hidden="true"><svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg></span>
               <span id="detectedBrowserText">Official Chrome Web Store Extension</span>
             </div>
-            <div class="w-full rounded-xl border border-gray-200 bg-gray-50/70 p-3 text-left space-y-2">
-              <div class="text-xs font-bold text-gray-800">Direct installers for other browsers and systems:</div>
-              <div class="flex flex-wrap items-center gap-2">
+            <div class="w-full rounded-xl border border-gray-200 bg-gray-50/70 p-3 text-left">
+              <button type="button" id="otherInstallToggle" aria-expanded="true" aria-controls="otherInstallList" class="w-full text-left text-xs font-bold text-gray-800 cursor-pointer select-none min-h-[44px] py-2">Other ways to install (Windows, Mac, Firefox, Android, ZIP)</button>
+              <div id="otherInstallList" class="flex flex-wrap items-center gap-2 mt-2">
                 <a rel="nofollow" href="/download/SWEEPRDeepblockSetup.exe?v=1.4.1" download="SWEEPRDeepblockSetup.exe" class="inline-flex items-center min-h-[48px] px-3 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-800 hover:text-emerald-700 no-underline">Windows (.exe)</a>
                 <a rel="nofollow" href="/download/SWEEPR-Deepblock-Installer.command" download="SWEEPR-Deepblock-Installer.command" class="inline-flex items-center min-h-[48px] px-3 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-800 hover:text-emerald-700 no-underline">macOS (.command)</a>
                 <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener" class="inline-flex items-center min-h-[48px] px-3 rounded-lg bg-white border border-gray-200 text-xs font-semibold text-gray-800 hover:text-emerald-700 no-underline">Firefox (Desktop &amp; Android)</a>
@@ -205,7 +213,7 @@
 
         <div id="installStartedBanner" class="hidden mt-4 bg-emerald-50 border border-emerald-300 text-emerald-900 rounded-2xl p-4 text-left text-xs space-y-2 shadow-xs">
           <div class="flex items-center justify-between">
-            <span id="downloadBannerTitle" class="font-extrabold text-emerald-800 text-sm">✓ Installer Ready</span>
+            <span id="downloadBannerTitle" class="font-extrabold text-emerald-800 text-sm">Download started</span>
             <a rel="nofollow" id="downloadAgainLink" href="/download/SWEEPRDeepblockSetup.exe?v=1.4.1" download="SWEEPRDeepblockSetup.exe" class="underline font-bold text-emerald-700">Download again</a>
           </div>
           <p id="downloadBannerDesc" class="text-emerald-900/90 leading-relaxed">
@@ -288,7 +296,7 @@
                 <td class="p-4 font-bold text-gray-900">Opera Desktop</td>
                 <td class="p-4 text-gray-600 font-mono">Chromium 116+</td>
                 <td class="p-4"><a href="https://addons.opera.com/en/extensions/details/sweepr-deepblock/" target="_blank" rel="noopener" class="font-semibold text-emerald-700 hover:underline">Opera Add-ons &rarr;</a></td>
-                <td class="p-4 text-gray-600">Zero telemetry, 18 miner rules, 10-minute idle tab sleep</td>
+                <td class="p-4 text-gray-600">Same rules and features as Chrome.</td>
               </tr>
               <tr>
                 <td class="p-4 font-bold text-gray-900">Apple Safari (macOS &amp; iOS)</td>
@@ -343,13 +351,15 @@
       <div class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-3">
         <h2 class="text-xl font-extrabold text-gray-900">Minimal Permissions</h2>
         <p class="text-gray-600 leading-relaxed">
-          I ask only for the permissions needed to block ads and sleep idle tabs. I never log or sell your visited links.
+          Here is what each permission does. Questions about any of them? Email <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-700 underline font-semibold">support@sweeprdeepblock.com</a>.
         </p>
         <ul class="list-disc list-inside space-y-1.5 text-gray-700">
           <li><strong>Filter Rules &amp; Host Access</strong> let local rules clean sites you open.</li>
           <li><strong>Scripting &amp; Context Menus</strong> power the 1-click Element Zapper.</li>
           <li><strong>Tabs &amp; Alarms</strong> spot idle tabs for memory hibernation.</li>
           <li><strong>Storage</strong> saves your allowlist and Pro key on your own device.</li>
+          <li><strong>Identity</strong> lets the extension check, if you are signed into Chrome, whether your Google email already has a paid plan.</li>
+          <li><strong>Clipboard (optional)</strong> lets you paste a Pro key. It is only asked for when you paste.</li>
         </ul>
       </div>
     </section>
@@ -363,11 +373,11 @@
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 space-y-2">
           <h3 class="text-base font-bold text-gray-900">Why does the browser ask for site permissions?</h3>
-          <p class="text-gray-600 leading-relaxed">Every ad blocker needs site access so rules can strip ads and close cookie pop-ups on pages you load. Nothing leaves your browser.</p>
+          <p class="text-gray-600 leading-relaxed">Site access lets the rules remove ads and click cookie banners on pages you open. The extension also sends me a few status pings with a random install ID. It never sends the pages you visit.</p>
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 space-y-2">
           <h3 class="text-base font-bold text-gray-900">How do I use it on Android phones?</h3>
-          <p class="text-gray-600 leading-relaxed">Install Firefox for Android and add Sweepr DeepBlock from Mozilla Add-ons. You can also check my <a href="/setup/kiwi-browser-android" class="text-emerald-700 font-semibold underline">Android setup guide</a>.</p>
+          <p class="text-gray-600 leading-relaxed">Install Firefox for Android and add Sweepr DeepBlock from Mozilla Add-ons. You can also check my <a href="/setup/mozilla-firefox-desktop-android" class="text-emerald-700 font-semibold underline">Android setup guide</a>. Used Kiwi Browser before? Read my <a href="/setup/kiwi-browser-android" class="text-emerald-700 font-semibold underline">Kiwi move guide</a>.</p>
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 space-y-2">
           <h3 class="text-base font-bold text-gray-900">How do I test my protection after installing?</h3>
@@ -426,6 +436,9 @@
       safari: ''
     };
 
+    // iPhone visitors cannot install yet (Safari is in App Store review), so they copy or share this link to open on a computer (TR-80, TR-25: no email capture).
+    var DESKTOP_INSTALL_URL = 'https://sweeprdeepblock.com/download?install=1';
+
     var BROWSER_ICON_SVGS = {
       globe: '<svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>',
       mobile: '<svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>',
@@ -470,7 +483,7 @@
           os: 'ios',
           name: 'Apple Safari (iPhone & iPad iOS)',
           icon: BROWSER_ICON_SVGS.mobile,
-          downloadHref: '/pricing',
+          downloadHref: DESKTOP_INSTALL_URL,
           downloadName: '',
           extUrl: 'Native Safari Web Extension (App Store Submission in Progress)'
         };
@@ -586,6 +599,13 @@
         } else {
           btnEl.removeAttribute('download');
         }
+        if (info.os === 'ios') {
+          btnEl.setAttribute('data-action', 'copy-desktop-link');
+          btnEl.setAttribute('role', 'button');
+        } else {
+          btnEl.removeAttribute('data-action');
+          btnEl.removeAttribute('role');
+        }
       }
       if (againEl && info.downloadHref) {
         againEl.href = info.downloadHref;
@@ -609,12 +629,13 @@
       var btnLabelEl = document.getElementById('addToBrowserBtnLabel');
       var subtitleEl = document.getElementById('downloadSubtitle');
       if (info.os === 'ios') {
-        if (btnLabelEl) btnLabelEl.textContent = 'Safari Web Extension (iOS App Store Review)';
+        if (btnLabelEl) btnLabelEl.textContent = 'Copy desktop install link';
+        if (textEl) textEl.textContent = 'iPhone or iPad: install on your computer';
         if (subtitleEl) {
-          subtitleEl.innerHTML = 'Sweepr DeepBlock v1.4.1 includes a native Apple Safari Web Extension (App Store review in progress). Every install starts a 7-day free trial with no card needed.';
+          subtitleEl.textContent = 'Safari for iPhone: in App Store review. Sweepr DeepBlock runs in desktop Chrome, Edge, Brave, Opera and Firefox.';
         }
         if (step1El) {
-          step1El.innerHTML = '<strong>1. Native Safari Web Extension (v1.4.1)</strong> is in Apple App Store review. You can install on Chrome, Edge, Firefox, Brave, or Opera today.';
+          step1El.innerHTML = '<strong>1. Tap Copy desktop install link</strong> above, then open the link on your computer in Chrome, Edge, Brave, Opera or Firefox.';
         }
         if (step2El) {
           step2El.innerHTML = '<strong>2. 7-Day Free Pro Trial</strong> starts on install with no card required and syncs across 5 browsers.';
@@ -679,65 +700,86 @@
       }
     }
 
-    function handleAutoBrowserInstall() {
-      if (typeof window.sweeprTrackEvent === 'function') {
-        window.sweeprTrackEvent('extension_install_started', {
-          browser_detected: currentDetectedBrowser.id || 'unknown',
-          os: currentDetectedBrowser.os || 'unknown',
-          source_page: '/download'
-        });
-      }
+    // Shows the "what happens next" banner after a real click on #addToBrowserBtn (TR-13).
+    // No analytics here: nav.js sends the single install-started event for the same click (TR-12).
+    function showInstallStartedBanner() {
+      if (currentDetectedBrowser && currentDetectedBrowser.os === 'ios') return;
       var banner = document.getElementById('installStartedBanner');
       var titleEl = document.getElementById('downloadBannerTitle');
       var descEl = document.getElementById('downloadBannerDesc');
-      var isOfficialWebStore = Boolean(currentDetectedBrowser.downloadHref && /^https?:\/\/chromewebstore\.google\.com/i.test(currentDetectedBrowser.downloadHref));
-      var isOfficialEdgeStore = Boolean(currentDetectedBrowser.downloadHref && /^https?:\/\/microsoftedge\.microsoft\.com/i.test(currentDetectedBrowser.downloadHref));
-      var isOfficialOperaStore = Boolean(currentDetectedBrowser.downloadHref && /^https?:\/\/addons\.opera\.com/i.test(currentDetectedBrowser.downloadHref));
-      var isOfficialFirefoxStore = Boolean(currentDetectedBrowser.downloadHref && /^https?:\/\/addons\.mozilla\.org/i.test(currentDetectedBrowser.downloadHref));
+      var href = currentDetectedBrowser.downloadHref || '';
+      var store = /^https?:\/\/chromewebstore\.google\.com/i.test(href) ? ['Opening the Chrome Web Store...', 'Add to Chrome']
+        : /^https?:\/\/microsoftedge\.microsoft\.com/i.test(href) ? ['Opening Edge Add-ons...', 'Get']
+        : /^https?:\/\/addons\.opera\.com/i.test(href) ? ['Opening Opera Add-ons...', 'Add to Opera']
+        : /^https?:\/\/addons\.mozilla\.org/i.test(href) ? ['Opening Firefox Add-ons...', 'Add to Firefox']
+        : null;
       if (banner) banner.classList.remove('hidden');
-      if (isOfficialWebStore) {
-        if (titleEl) {
-          titleEl.textContent = '✓ Opening Official Chrome Web Store for ' + currentDetectedBrowser.name + '...';
-        }
-        if (descEl) {
-          descEl.innerHTML = 'Click <strong>Add to Chrome</strong> on the official Chrome Web Store page to install and activate SWEEPR Deepblock in 1 click.';
-        }
+      if (store) {
+        if (titleEl) titleEl.textContent = store[0];
+        if (descEl) descEl.innerHTML = 'On the store page, click <strong>' + store[1] + '</strong>, then pin the Sweepr DeepBlock shield.';
         return;
       }
-      if (isOfficialEdgeStore) {
-        if (titleEl) {
-          titleEl.textContent = '✓ Opening Official Microsoft Edge Add-ons Store...';
-        }
-        if (descEl) {
-          descEl.innerHTML = 'Click <strong>Get</strong> on the official Microsoft Edge Add-ons page to install and activate SWEEPR Deepblock in 1 click.';
-        }
-        return;
-      }
-      if (isOfficialOperaStore) {
-        if (titleEl) {
-          titleEl.textContent = '✓ Opening Official Opera Add-ons Store...';
-        }
-        if (descEl) {
-          descEl.innerHTML = 'Click <strong>Add to Opera</strong> on the official Opera Add-ons page to install and activate SWEEPR Deepblock in 1 click.';
-        }
-        return;
-      }
-      if (isOfficialFirefoxStore) {
-        if (titleEl) {
-          titleEl.textContent = '✓ Opening Official Firefox Add-ons Store...';
-        }
-        if (descEl) {
-          descEl.innerHTML = 'Click <strong>Add to Firefox</strong> on the official Mozilla Add-ons page to install and activate SWEEPR Deepblock in 1 click.';
-        }
-        return;
-      }
-      if (titleEl) {
-        titleEl.textContent = '✓ Starting 1-Click Setup for ' + currentDetectedBrowser.name + '...';
-      }
+      if (titleEl) titleEl.textContent = 'Download started';
       if (descEl && currentDetectedBrowser.downloadName) {
-        descEl.innerHTML = 'Open <strong>' + currentDetectedBrowser.downloadName + '</strong> in your browser downloads bar to install and activate SWEEPR Deepblock.';
+        descEl.innerHTML = 'Open <strong>' + currentDetectedBrowser.downloadName + '</strong> from your downloads to add Sweepr DeepBlock to your browser.';
       }
     }
+
+    function showCopyLinkStatus(message) {
+      var statusEl = document.getElementById('copyLinkStatus');
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.classList.remove('hidden');
+    }
+
+    function copyDesktopInstallLink(evt) {
+      if (evt && typeof evt.preventDefault === 'function') evt.preventDefault();
+      var manualMsg = 'Copy this link and open it on your computer: ' + DESKTOP_INSTALL_URL;
+      function viaClipboard() {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(DESKTOP_INSTALL_URL).then(function() {
+            showCopyLinkStatus('Link copied. Open it on your computer.');
+          }).catch(function() {
+            showCopyLinkStatus(manualMsg);
+          });
+        } else {
+          showCopyLinkStatus(manualMsg);
+        }
+      }
+      if (typeof navigator.share === 'function') {
+        navigator.share({ title: 'Install Sweepr DeepBlock on your computer', url: DESKTOP_INSTALL_URL }).then(function() {
+          showCopyLinkStatus('Link shared. Open it on your computer.');
+        }).catch(function(err) {
+          if (err && err.name === 'AbortError') return;
+          viaClipboard();
+        });
+        return;
+      }
+      viaClipboard();
+    }
+
+    // Other installers start folded so the main button stays the clear first choice. Without JS the list stays open.
+    (function() {
+      var toggle = document.getElementById('otherInstallToggle');
+      var list = document.getElementById('otherInstallList');
+      if (!toggle || !list) return;
+      list.classList.add('hidden');
+      toggle.setAttribute('aria-expanded', 'false');
+      toggle.addEventListener('click', function() {
+        var open = list.classList.toggle('hidden') === false;
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+    })();
+
+    (function() {
+      var copyBtn = document.getElementById('addToBrowserBtn');
+      if (copyBtn && typeof copyBtn.addEventListener === 'function') {
+        copyBtn.addEventListener('click', function(evt) {
+          if (currentDetectedBrowser && currentDetectedBrowser.os === 'ios') copyDesktopInstallLink(evt);
+          else showInstallStartedBanner();
+        });
+      }
+    })();
 
     (function() {
       var params = new URLSearchParams(window.location.search);
@@ -751,7 +793,7 @@
           os: 'ios',
           name: 'Apple Safari (iPhone & iPad iOS)',
           icon: BROWSER_ICON_SVGS.mobile,
-          downloadHref: '/pricing',
+          downloadHref: DESKTOP_INSTALL_URL,
           downloadName: '',
           extUrl: 'Native Safari Web Extension (App Store Submission in Progress)'
         };
@@ -784,8 +826,7 @@
       }
 
       if (params.get('install') === '1' || params.get('store') === 'chrome') {
-        // Highlight primary Web Store / installer button cleanly without auto-navigation hijack
-        handleAutoBrowserInstall();
+        // ?install=1 / store=chrome only focuses the button (TR-13). No banner and no event until a real click (TR-12).
         var ctaEl = document.getElementById('addToBrowserBtn');
         if (ctaEl && typeof ctaEl.focus === 'function') {
           try { ctaEl.focus({ preventScroll: true }); } catch (e) {}

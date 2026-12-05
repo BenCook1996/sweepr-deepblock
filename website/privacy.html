@@ -12,7 +12,7 @@
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <meta name="description" content="Sweepr DeepBlock Privacy Policy by Benjamin Cook: local ad blocking, zero browsing logs uploaded, and full GDPR, UK DPA 2018, and CCPA compliance.">
+  <meta name="description" content="What Sweepr DeepBlock and sweeprdeepblock.com collect, why, who gets it and how long I keep it. By Benjamin Cook, UK sole trader.">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
   <meta name="author" content="Benjamin Cook">
   <meta name="theme-color" content="#ffffff">
@@ -24,17 +24,17 @@
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://sweeprdeepblock.com/privacy">
   <meta property="og:title" content="Privacy Policy &amp; Data Protection | Sweepr DeepBlock">
-  <meta property="og:description" content="Local on-device ad blocking. Sweepr DeepBlock never uploads, reads, or sells your browsing history.">
+  <meta property="og:description" content="Filtering runs in your browser. Here is exactly what Sweepr DeepBlock and this website send, where it goes and how long it is kept.">
   <meta property="og:image" content="https://sweeprdeepblock.com/store-assets/slide-5-ram-tamer-privacy.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sweeprdeepblock.com/privacy">
   <meta name="twitter:title" content="Privacy Policy &amp; Data Protection | Sweepr DeepBlock">
-  <meta name="twitter:description" content="Local on-device ad blocking. Sweepr DeepBlock never uploads, reads, or sells your browsing history.">
+  <meta name="twitter:description" content="Filtering runs in your browser. Here is exactly what Sweepr DeepBlock and this website send, where it goes and how long it is kept.">
   <meta name="twitter:image" content="https://sweeprdeepblock.com/store-assets/slide-5-ram-tamer-privacy.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Privacy Policy","item":"https://sweeprdeepblock.com/privacy"}]},{"@type":"SoftwareApplication","@id":"https://sweeprdeepblock.com/#software","name":"Sweepr DeepBlock","softwareVersion":"1.4.1","url":"https://sweeprdeepblock.com/privacy","downloadUrl":"https://sweeprdeepblock.com/download","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","applicationCategory":"SecurityApplication","featureList":"36,019 static Manifest V3 declarativeNetRequest rules, GDPR cookie consent auto-rejection, URL tracking parameter stripping, Element Zapper, Anti-Adblock stealth, Total Tab & RAM Tamer","publisher":{"@type":"Person","name":"Benjamin Cook","alternateName":"Sweepr DeepBlock","email":"support@sweeprdeepblock.com","url":"https://sweeprdeepblock.com/"},"offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"89.99","priceCurrency":"GBP","offerCount":"4","url":"https://sweeprdeepblock.com/pricing","priceValidUntil":"2027-12-31","validFrom":"2026-01-01"}},{"@type":"WebPage","name":"Privacy Policy & Data Protection | Sweepr DeepBlock","url":"https://sweeprdeepblock.com/privacy","description":"Sweepr DeepBlock Privacy Policy by Benjamin Cook."}]}</script>
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261205">
-  <script src="/nav.js?v=20261122" defer></script>
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="speculationrules">
     {
@@ -55,13 +55,20 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -168,7 +175,6 @@
     </nav>
 
     <header class="text-center space-y-4">
-      <div class="badge px-3.5 py-1.5 text-xs font-bold mx-auto">GDPR, UK DPA 2018 &amp; CCPA Compliant</div>
       <h1 class="text-3xl md:text-5xl font-extrabold text-gray-900 tracking-tight">
         Privacy Policy &amp; <span style="color: var(--accent);">Data Protection</span>
       </h1>
@@ -178,36 +184,72 @@
     </header>
 
     <div class="glass-card bg-emerald-50/70 border border-emerald-200 rounded-2xl p-6 sm:p-8 shadow-sm space-y-2">
-      <h2 class="text-lg font-extrabold text-gray-900">100% Local On-Device Blocking Guarantee</h2>
+      <h2 class="text-lg font-extrabold text-gray-900">What stays in your browser</h2>
       <p class="text-gray-700 leading-relaxed">
-        I built Sweepr DeepBlock to block ads, close cookie pop-ups, and strip link tags inside your browser. The extension never uploads, reads, stores, or sells your web history, searches, forms, or passwords.
+        Blocking happens inside your browser. The extension never sends me the pages you visit, your searches, form text or passwords. Tab &amp; RAM Tamer keeps a list of the tabs it puts to sleep on your device. If Sync Saved Tab Sessions is on, your last 2 lists are also copied to your own browser sync account (see the table). The table below lists everything that does leave your browser.
       </p>
     </div>
 
+    <section id="what-leaves-your-browser" aria-labelledby="what-leaves-heading" class="glass-card bg-white border border-gray-200 rounded-2xl shadow-sm p-6 sm:p-8 space-y-4">
+      <h2 id="what-leaves-heading" class="text-xl font-extrabold text-gray-900">What leaves your browser</h2>
+      <p class="text-gray-700 leading-relaxed">This is every kind of data that Sweepr DeepBlock or this website sends out, and where it goes. One row (Microsoft Clarity) only applies while I have that tool switched on.</p>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse text-sm" style="min-width:40rem">
+          <thead>
+            <tr class="border-b border-gray-200 bg-gray-50">
+              <th scope="col" class="p-3 font-bold text-gray-900">What is sent</th>
+              <th scope="col" class="p-3 font-bold text-gray-900">When</th>
+              <th scope="col" class="p-3 font-bold text-gray-900">Where it goes</th>
+              <th scope="col" class="p-3 font-bold text-gray-900">How long it is kept</th>
+            </tr>
+          </thead>
+          <tbody class="text-gray-700">
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Site visits and clicks</strong> Pages you view, buttons you click and a shortened IP address. A Google Analytics cookie ID only if you press Yes on the analytics bar. Page addresses keep only the plan, ref, src, install and utm_ tags.</td><td class="p-3">Each time you use sweeprdeepblock.com. See Global Privacy Control in section 1.</td><td class="p-3">My server (/metrics), then Google Analytics 4. My server also keeps the event name and page, with no ID, in my customer records system.</td><td class="p-3">Event-level data: the period set in my Google Analytics account (2 or 14 months). I will put the exact period here. The copy in my customer records system: no time limit is set yet. Ask me and I will delete it.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>How you use a page (only if switched on)</strong> How you scroll, click and move around a page, recorded by Microsoft Clarity. Clarity may set its own cookies.</td><td class="p-3">On site pages, only while I have Microsoft Clarity switched on, and only after you press Yes on the analytics bar. Never on the order, checkout or login pages.</td><td class="p-3">Microsoft Clarity</td><td class="p-3">As long as Microsoft keeps Clarity data. I have not set a shorter limit.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Extension status pings</strong> The 6 pings listed in section 1A, with your install ID, browser, OS, language and a country guess.</td><td class="p-3">At install, after each update, on your first block, at block milestones, on onboarding choices and once a week</td><td class="p-3">My server, then my customer records system on Railway, with your IP address</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Trial and licence checks</strong> Your install ID, browser, OS and extension version. Your Pro key, if you have one.</td><td class="p-3">When the trial starts, then every 12 hours</td><td class="p-3">My licence server (on my own domain, or on Railway if that is down), then my customer records system on Railway, with your IP address</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Google account check</strong> A Google sign-in token, your install ID, OS and extension version. My licence server uses the token to see if your Google email has a paid plan.</td><td class="p-3">At install and when the browser starts, only if you are signed into Chrome and do not have Pro</td><td class="p-3">My licence server, then my customer records system on Railway, with your IP address</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Upgrade offer check</strong> Your install ID, so the popup shows the same offer each time.</td><td class="p-3">When you open the popup, at most every 6 hours</td><td class="p-3">My server</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Filter updates</strong> Only the extension version number.</td><td class="p-3">Every 12 hours</td><td class="p-3">My server</td><td class="p-3">Nothing about you is sent.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Saved tab lists (optional)</strong> Your last 2 saved tab lists, up to 15 tab titles and links each. Login codes are cut from the links first.</td><td class="p-3">Only while Sync Saved Tab Sessions is on in the popup. Version 1.4.1 turns this on during the trial and after you buy Pro. You can turn it off in the popup.</td><td class="p-3">Your own browser sync account (for example, your Google account in Chrome). Never to me.</td><td class="p-3">Until you turn the switch off, which removes them.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Pro key backup</strong> Your Pro key, plan and end date, so Pro follows you to your other devices.</td><td class="p-3">After you activate a paid key</td><td class="p-3">Your own browser sync account. Never to anyone else.</td><td class="p-3">Until the key is removed from the extension.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Purchases</strong> Your email, name, plan and billing details. I never see your card number.</td><td class="p-3">When you type your email on the order page (even if you do not finish), and when you buy</td><td class="p-3">Stripe or PayPal, and my customer records system</td><td class="p-3">Billing records: at least 5 years after the 31 January tax return deadline for that year, as HMRC requires.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Account sign-in</strong> Your email, so I can send you a login code.</td><td class="p-3">When you sign in at /login</td><td class="p-3">My server, then my customer records system on Railway</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Referral codes</strong> On the website: a random ID saved in your browser, and your Pro key if one is saved there. In the extension: your install ID, the code you enter and your Pro key, if any.</td><td class="p-3">After you finish a Test Lab run (to make your share code), and when you enter a friend's code in the extension</td><td class="p-3">My server. A Pro key may be checked with my customer records system.</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
+            <tr class="border-b border-gray-200" style="vertical-align:top"><td class="p-3"><strong>Support messages</strong> Your name, email and message.</td><td class="p-3">When you email me or use the support form</td><td class="p-3">My customer records system on Railway</td><td class="p-3">No time limit is set yet. Ask me and I will delete it.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="text-gray-700 leading-relaxed">Like any website, my hosts (Cloudflare and Railway) see your IP address when your browser or the extension contacts my server.</p>
+      <p class="text-gray-700 leading-relaxed"><strong>Stays on your device only:</strong> your allowlist, block counts, settings, and up to 5 saved tab lists (30 tab titles and links each) that Tab &amp; RAM Tamer makes when it sleeps tabs (the last 2 are also synced while sync is on, see above). Removing the extension deletes them.</p>
+    </section>
+
     <div class="glass-card bg-white border border-gray-200 rounded-2xl shadow-sm p-6 sm:p-10 space-y-8 text-gray-600 leading-relaxed">
       <section id="user-data-collection" class="space-y-3">
-        <h2 class="text-xl font-extrabold text-gray-900">1. Data I Collect (And What I Never Collect)</h2>
+        <h2 class="text-xl font-extrabold text-gray-900">1. What I collect</h2>
         <p>
-          Installing the free extension needs no account, email, or card. I collect minimal data on <code class="text-emerald-700 font-semibold">sweeprdeepblock.com</code> only when you buy Pro, sign in, or ask for help:
+          Installing the extension needs no account, email or card. Here is what I collect and why:
         </p>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Account &amp; Licensing (Pro Only):</strong> When you buy Pro or sign into <code class="text-emerald-700 font-semibold">/login</code>, I save your email and plan tier. I also keep login codes and a one-way device hash for your 5-device limit. Free installs never save your email or profile.</li>
+          <li><strong>Account &amp; Licensing (Pro Only):</strong> When you buy Pro or sign into <code class="text-emerald-700 font-semibold">/login</code>, I save your email and plan tier. I also keep login codes and a one-way device hash for your 5-device limit.</li>
           <li><strong>Billing &amp; Payments:</strong> Stripe and PayPal handle all card, Apple Pay, Google Pay, and PayPal orders. Both follow PCI-DSS Level 1 rules. I never see or store your card number or CVV.</li>
-          <li><strong>Cookieless Site Analytics:</strong> This site uses session-only IDs (<code class="font-mono text-xs">sessionStorage</code>) and zero ad cookies. It counts page visits and plan clicks.</li>
+          <li id="site-analytics"><strong>Site analytics (Google Analytics 4):</strong> I ask first. A bar at the bottom of the page asks if I can count your visit with Google Analytics. If you press Yes, Google Analytics sets first-party <code class="font-mono text-xs">_ga</code> cookies and I count your page visits and button clicks. If you press No, or have not chosen yet, no <code class="font-mono text-xs">_ga</code> cookie is set. Google then gets only visit pings with no cookie ID, which it uses to estimate totals. Either way, my server sends Google a shortened form of your IP address, so it can guess your country. The last part of the address is cut off first. Page addresses keep only the plan, ref, src, install and utm_ tags. Google does not get your name or email.
+            <br><button type="button" data-sweepr-consent-reset style="display:inline-flex;align-items:center;min-height:48px;margin-top:8px;padding:0 16px;border:2px solid #111827;border-radius:10px;background:#ffffff;color:#111827;font-weight:700;cursor:pointer">Change my choice</button></li>
+          <li id="global-privacy-control" data-gpc-copy="off"><strong>Global Privacy Control:</strong> Some browsers, such as Brave, send a Global Privacy Control signal. For now this site treats it like any other visit. I count how many requests carry the signal. I keep only the daily total, nothing about you. After 14 days of counts I plan to stop loading Google Analytics for browsers that send it, and I will update this page when I do.</li>
           <li><strong>Support Emails &amp; Tickets:</strong> When you write to support@sweeprdeepblock.com or send the support form, I read your name, email, and note. The form on this site sends your browser and version, your operating system, and whether a key is saved in this browser. The form in the extension sends your browser and version, your operating system, the extension version, your plan and trial end date, and whether site access is on. Both forms show this list before you send. These added details never include your licence key or the pages you visit. Only what you type in your message is sent with them. I use all of it only to help you.</li>
-          <li><strong>Zero Browsing Logs:</strong> The browser extension never sends visited links, page text, or searches to my servers.</li>
+          <li><strong>Your browsing:</strong> The extension never sends me the links you visit, page text or searches.</li>
         </ul>
 
         <div class="mt-4 p-4 rounded-xl bg-slate-50 border border-slate-200 text-gray-700 space-y-2">
-          <div class="font-extrabold text-gray-900">1A. Anonymous Extension Health Events (6 Events Only)</div>
-          <p>The extension sends 6 anonymous lifecycle pings to <code class="text-emerald-700 font-semibold">/api/telemetry</code> to verify install health. None contain URLs, hostnames, IPs, or personal IDs:</p>
+          <div class="font-extrabold text-gray-900">1A. Extension status pings (6 kinds)</div>
+          <p>The extension sends 6 kinds of status ping to <code class="text-emerald-700 font-semibold">/api/telemetry</code>. Each carries a random install ID that stays the same until you uninstall, plus your browser, OS, language and a country guess from your time zone. My server passes your IP address to my customer records system with each ping. No ping includes a page address or anything you typed.</p>
           <ul class="list-disc pl-5 space-y-1">
-            <li><code class="font-semibold text-gray-900">extension_installed</code>: sent once at install with browser family and version.</li>
+            <li><code class="font-semibold text-gray-900">extension_installed</code>: sent at install and after each update, with the version, whether it was a new install or an update, and whether site access was granted.</li>
             <li><code class="font-semibold text-gray-900">protection_active</code>: sent once when filter rules turn on.</li>
             <li><code class="font-semibold text-gray-900">first_value_seen</code>: sent once on the first blocked ad or test pass.</li>
             <li><code class="font-semibold text-gray-900">welcome_tab_choice</code>: sent when you pick an onboarding option locally.</li>
             <li><code class="font-semibold text-gray-900">milestone_reached</code>: sent when local block totals pass 100, 1,000, or 10,000 items.</li>
-            <li><code class="font-semibold text-gray-900">heartbeat</code>: weekly version check with zero user data.</li>
+            <li><code class="font-semibold text-gray-900">heartbeat</code>: sent once a week, with whether you are on Free or Pro and whether site access is granted.</li>
           </ul>
         </div>
       </section>
@@ -223,54 +265,70 @@
       </section>
 
       <section id="ai-disclosure" class="space-y-3">
-        <h2 class="text-xl font-extrabold text-gray-900">3. Automated Filter Builds &amp; Zero AI Training</h2>
+        <h2 class="text-xl font-extrabold text-gray-900">3. Filter builds and AI</h2>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
           <li><strong>Filter Pipeline:</strong> Automated checks test public ad scripts and cookie banners to build local rules.</li>
-          <li><strong>Support Tools:</strong> I may use helper tools internally to sort bug notes faster.</li>
-          <li><strong>Zero AI Training on User Data:</strong> I never send your web history, pages, or user details to outside AI tools. I never train AI on user data.</li>
+          <li><strong>Support:</strong> Support messages are stored in my customer records system, hosted on Railway. I answer every message myself.</li>
+          <li><strong>No AI training on your data:</strong> I never send your web history, pages, or user details to outside AI tools. I never train AI on user data.</li>
         </ul>
       </section>
 
       <section id="third-party-data-collectors" class="space-y-3">
-        <h2 class="text-xl font-extrabold text-gray-900">4. Service Providers &amp; Zero Advertising Pixels</h2>
-        <p>The browser extension runs zero third-party SDKs or trackers. This website works only with named infrastructure partners:</p>
+        <h2 class="text-xl font-extrabold text-gray-900">4. Who else handles your data</h2>
+        <p>The extension contains no third-party code or trackers. This website uses these companies:</p>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Google Analytics 4 (Measurement ID <code class="text-xs">G-01MNBQSL9K</code>):</strong> First-party transport counts page visits. It sets no cross-site ad cookies.</li>
-          <li><strong>Stripe, Inc. &amp; PayPal:</strong> Handle checkout payments, billing addresses, and fraud checks.</li>
-          <li><strong>Zero Third-Party Advertising Pixels:</strong> Sweepr DeepBlock runs zero Meta, Reddit, Microsoft UET, or third-party ad pixels. This applies to <code class="text-emerald-700 font-semibold">sweeprdeepblock.com</code> and the extension. First-party UX checks never share data with ad networks.</li>
+          <li><strong>Google Analytics 4 (Measurement ID <code class="text-xs">G-01MNBQSL9K</code>):</strong> Requests go to my own domain first (<code class="text-xs">/metrics</code>). My server cuts your IP address short and removes most link tags before passing them on to Google. Google Analytics cookies are set only after you press Yes (see section 1).</li>
+          <li><strong>Stripe, Inc. &amp; PayPal:</strong> Handle checkout payments, billing addresses and fraud checks. Stripe's payment form sets its own cookies on the order page to spot fraud.</li>
+          <li><strong>No advertising pixels:</strong> There are no Meta, Reddit, Microsoft UET or other ad pixels on <code class="text-emerald-700 font-semibold">sweeprdeepblock.com</code> or in the extension. On comparison pages I record which page group you viewed (no personal data) to measure interest. I do not tag visits to the order page or my free tools. This count goes with the rest of my site stats (see Site visits and clicks above).</li>
           <li><strong>Cloudflare &amp; Railway:</strong> Provide HTTPS encryption, CDN caching, and backend API hosting.</li>
-          <li><strong>Country.is &amp; GeoJS:</strong> Check country currency (GBP, USD, EUR) without saving IP logs.</li>
+          <li><strong>Microsoft Clarity (only while switched on):</strong> If I switch it on, Clarity records how you scroll, click and move around site pages, so I can see where pages confuse people. It only runs after you press Yes on the analytics bar, and never on the order, checkout or login pages.</li>
         </ul>
+        <p>Google, Microsoft, Stripe, PayPal, Cloudflare and Railway are US companies, so your data may be stored or handled in the US.</p>
         <p>I never sell, rent, or trade your personal data to brokers or marketers.</p>
       </section>
 
       <section id="extension-permissions" class="space-y-3">
         <h2 class="text-xl font-extrabold text-gray-900">5. Extension Permissions &amp; Chrome Web Store Limited Use</h2>
-        <p>Every permission in <code class="text-emerald-700 font-semibold">manifest.json</code> v1.4.1 powers one user feature:</p>
+        <p>Here is what each permission in <code class="text-emerald-700 font-semibold">manifest.json</code> v1.4.1 is for:</p>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong><code class="text-emerald-700 font-semibold">declarativeNetRequest</code>:</strong> Runs 36,019 static rules and 100 OTA rules locally without reading page text.</li>
-          <li><strong><code class="text-emerald-700 font-semibold">storage</code>:</strong> Saves your allowlist, local block count, and signed Pro token on your device.</li>
-          <li><strong><code class="text-emerald-700 font-semibold">identity</code> &amp; <code class="text-emerald-700 font-semibold">identity.email</code>:</strong> Unlocks paid Chrome customer keys automatically. Free users' emails are never saved.</li>
+          <li><strong><code class="text-emerald-700 font-semibold">declarativeNetRequest</code>:</strong> Runs the 36,019 built-in rules and up to 100 over-the-air (OTA) rule updates inside your browser. It does not read page text.</li>
+          <li><strong><code class="text-emerald-700 font-semibold">storage</code>:</strong> Saves your allowlist, block count, settings, saved tab lists and signed Pro token on your device.</li>
+          <li><strong><code class="text-emerald-700 font-semibold">identity</code> &amp; <code class="text-emerald-700 font-semibold">identity.email</code>:</strong> When you install, and each time the browser starts without Pro, the extension asks Chrome for a Google sign-in token. It sends the token and your install ID to my licence server, which checks whether your Google email has a paid plan. This only happens if you are signed into Chrome.</li>
           <li><strong><code class="text-emerald-700 font-semibold">tabs</code> &amp; <code class="text-emerald-700 font-semibold">alarms</code>:</strong> Powers 10-minute Tab RAM Tamer sleep and 12-hour filter updates.</li>
           <li><strong><code class="text-emerald-700 font-semibold">scripting</code> &amp; <code class="text-emerald-700 font-semibold">contextMenus</code>:</strong> Runs local cookie Reject All clicks and Element Zapper.</li>
-          <li><strong><code class="text-emerald-700 font-semibold">clipboardRead</code> (optional) &amp; <code class="text-emerald-700 font-semibold">host_permissions (&lt;all_urls&gt;)</code>:</strong> Lets you paste a key or block ads on sites locally without logging visited links.</li>
+          <li><strong><code class="text-emerald-700 font-semibold">clipboardRead</code> (optional) &amp; <code class="text-emerald-700 font-semibold">host_permissions (&lt;all_urls&gt;)</code>:</strong> Lets you paste a key (asked only when you paste), and lets the rules work on the sites you open. Neither sends the sites you visit to me.</li>
         </ul>
         <p><strong>Chrome Web Store Limited Use Disclosure:</strong> My use of Google API data follows the Chrome Web Store User Data Policy and Limited Use rules. I never sell extension data or use it for targeted ads or credit checks.</p>
       </section>
 
       <section id="data-retention" class="space-y-2">
-        <h2 class="text-xl font-extrabold text-gray-900">6. Data Security &amp; Retention</h2>
-        <p>All license API traffic uses TLS 1.3 encryption and Ed25519 signed keys. I keep billing records only while your plan stays active or as UK tax law requires.</p>
+        <h2 class="text-xl font-extrabold text-gray-900">6. How long I keep it</h2>
+        <p>I keep billing records for at least 5 years after the 31 January tax return deadline for that year, as HMRC requires. For the other items, the table above says how long they are kept. Licence keys are signed with Ed25519, a type of digital signature, so the extension can check they came from me.</p>
+      </section>
+
+      <section id="lawful-basis" class="space-y-3">
+        <h2 class="text-xl font-extrabold text-gray-900">7. Why I am allowed to use your data</h2>
+        <ul class="list-disc pl-6 space-y-2 text-gray-700">
+          <li><strong>To give you what you paid for (contract):</strong> your email, plan, Pro key, device limit, receipts and support replies.</li>
+          <li><strong>Because the law says so (legal obligation):</strong> billing records for HMRC.</li>
+          <li><strong>To keep the product working and fair (legitimate interests):</strong> extension status pings, trial and licence checks, the Google account check and stopping key sharing.</li>
+          <li><strong>To see which pages help people (your consent):</strong> Google Analytics cookies, and Microsoft Clarity while it is switched on, only after you press Yes on the analytics bar. You can change your mind at any time with the Change my choice button in section 1.</li>
+          <li><strong>To count visits without cookies (legitimate interests):</strong> the visit pings with no cookie ID that go to Google before you choose or after you press No, and the page and click counts my server keeps. You can object at any time by emailing me.</li>
+        </ul>
       </section>
 
       <section id="privacy-rights" class="space-y-3">
-        <h2 class="text-xl font-extrabold text-gray-900">7. Your Rights Under GDPR, UK DPA 2018 &amp; CCPA</h2>
+        <h2 class="text-xl font-extrabold text-gray-900">8. Your rights</h2>
         <ul class="list-disc pl-6 space-y-2 text-gray-700">
-          <li><strong>Access &amp; Export:</strong> Ask for a copy of any billing or portal record linked to your email.</li>
-          <li><strong>Fix or Delete:</strong> Ask me to erase your account record and device hashes anytime.</li>
-          <li><strong>No Data Sale:</strong> Benjamin Cook (trading as Sweepr DeepBlock) never sells personal data.</li>
+          <li><strong>See your data:</strong> Ask for a copy of what I hold about you.</li>
+          <li><strong>Fix or delete:</strong> Ask me to correct or erase your account record, device hashes and support messages.</li>
+          <li><strong>Object:</strong> Ask me to stop using your data for analytics or pings.</li>
+          <li><strong>Withdraw consent:</strong> Press Change my choice in section 1, then No. Your Google Analytics cookies are deleted straight away.</li>
+          <li><strong>No data sale:</strong> Benjamin Cook (trading as Sweepr DeepBlock) never sells personal data.</li>
         </ul>
         <p>To use any right, open the <a href="/support" class="text-emerald-700 underline font-semibold">Support page</a> or email <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-700 underline font-semibold">support@sweeprdeepblock.com</a>.</p>
+        <p><strong>Who is responsible:</strong> Benjamin Cook, UK sole trader, trading as Sweepr DeepBlock, is the data controller. Contact: <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-700 underline font-semibold">support@sweeprdeepblock.com</a>.</p>
+        <p>If you are unhappy with how I handle your data, you can complain to the Information Commissioner's Office (ICO) at <a href="https://ico.org.uk/make-a-complaint/" class="text-emerald-700 underline font-semibold" rel="noopener">ico.org.uk/make-a-complaint</a>.</p>
       </section>
     </div>
   </main>

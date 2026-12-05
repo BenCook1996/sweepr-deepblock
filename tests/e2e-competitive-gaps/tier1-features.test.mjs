@@ -381,7 +381,7 @@ describe('Tier 1 — F4: No-Card 7-Day Full Pro Trial Lifecycle & Expiry Gating'
       assert.equal(state.settings.cookieAutoClose, true);
       assert.equal(state.settings.trackerProtection, true);
       assert.equal(state.settings.autoRamTamer, true);
-      assert.equal(state.settings.cloudTabSyncEnabled, true);
+      assert.equal(state.settings.cloudTabSyncEnabled, false);
 
       const enabled = h.getEnabledRulesets();
       for (const id of expectedRulesetIds) {

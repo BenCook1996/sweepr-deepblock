@@ -31,19 +31,26 @@
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/tools.png">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Free Browser Privacy & RAM Tools","item":"https://sweeprdeepblock.com/tools"}]},{"@type":"SoftwareApplication","@id":"https://sweeprdeepblock.com/#software","name":"SWEEPR Deepblock","softwareVersion":"1.4.1","url":"https://sweeprdeepblock.com/tools","downloadUrl":"https://sweeprdeepblock.com/download","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","applicationCategory":"SecurityApplication","featureList":"36,019 static Manifest V3 declarativeNetRequest rules across 5 rulesets, GDPR cookie consent auto-rejection across 160 CMP frameworks, 229-parameter URL tracking stripping, Element Zapper, Anti-Adblock stealth, Total Tab & RAM Tamer, and no-card 7-day full Pro trial","author":{"@type":"Person","@id":"https://sweeprdeepblock.com/#person","name":"Benjamin Cook","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com","url":"https://sweeprdeepblock.com/"},"publisher":{"@type":"Person","@id":"https://sweeprdeepblock.com/#person","name":"Benjamin Cook","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com","url":"https://sweeprdeepblock.com/"},"offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"89.99","priceCurrency":"GBP","offerCount":"4","url":"https://sweeprdeepblock.com/pricing","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","offers":[{"@type":"Offer","name":"Monthly Plan (1st Month Intro)","price":"1.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=monthly"},{"@type":"Offer","name":"6-Month Plan","price":"19.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=six_month"},{"@type":"Offer","name":"Annual Pro Plan","price":"29.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=annual"},{"@type":"Offer","name":"Sweepr Complete Security Suite (Annual Bundle)","price":"89.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=suite_annual"}]}},{"@type":"WebApplication","name":"SWEEPR Privacy & RAM Diagnostic Suite","url":"https://sweeprdeepblock.com/tools","applicationCategory":"SecurityApplication","applicationSubCategory":"Browser Privacy Diagnostic","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","browserRequirements":"Requires JavaScript enabled in any modern desktop or mobile browser","softwareVersion":"1.4.1","isAccessibleForFree":true,"publisher":{"@type":"Person","@id":"https://sweeprdeepblock.com/#person","name":"Benjamin Cook","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com","url":"https://sweeprdeepblock.com/"},"description":"Run client-side browser diagnostics: estimate Chromium tab RAM bloat, launch the Live Anti-Detection Test Lab, and verify v1.4.1 MV3 rules.","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP","validFrom":"2026-01-01","priceValidUntil":"2027-12-31","availability":"https://schema.org/InStock","url":"https://sweeprdeepblock.com/tools"}}]}</script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -165,7 +172,7 @@
     <header class="space-y-3">
       <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">SWEEPR Interactive Diagnostics · v1.4.1 · 100% Client-Side</span>
       <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight">Free Browser Privacy, Adblock &amp; RAM Diagnostic Tools</h1>
-      <p class="text-gray-600 max-w-3xl text-base leading-relaxed">Inspect your browser protection and memory footprint locally. All diagnostics run inside your browser with zero browsing history logged.</p>
+      <p class="text-gray-600 max-w-3xl text-base leading-relaxed">Test whether sites can detect your ad blocker, and estimate how much memory your tabs use. Both run in your browser. This site counts visits with Google Analytics (see the privacy policy).</p>
     </header>
 
     
@@ -234,7 +241,7 @@
       </div>
       <div class="glass-card bg-white border border-gray-200 rounded-2xl p-5 shadow-sm space-y-2">
         <h3 class="text-base font-bold text-gray-900">Does running a diagnostic test log my IP address or browsing history?</h3>
-        <p class="text-sm text-gray-600 leading-relaxed m-0">No. Our diagnostic checks run client-side in your browser DOM and never log browsing history or personal URLs.</p>
+        <p class="text-sm text-gray-600 leading-relaxed m-0">Not your browsing history. The checks run in your browser. My site does record that a test ran and your score, using Google Analytics sent through my own server. Google gets a shortened form of your IP address. A Test Lab run also makes a share code, tied to a random ID saved in your browser. If I switch on Microsoft Clarity, it records how you scroll and click on the page. See the <a href="/privacy#what-leaves-your-browser" class="text-emerald-700 underline font-semibold">privacy policy</a>.</p>
       </div>
     </div>
   </section>

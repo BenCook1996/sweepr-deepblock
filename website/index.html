@@ -42,7 +42,7 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://sweeprdeepblock.com/#person","name":"Benjamin Cook","alternateName":"Sweepr DeepBlock","email":"support@sweeprdeepblock.com","url":"https://sweeprdeepblock.com/","image":{"@type":"ImageObject","url":"https://sweeprdeepblock.com/logo.svg"},"sameAs":["https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc","https://addons.mozilla.org/firefox/addon/sweepr-deepblock/","https://apps.microsoft.com/detail/9pkqkzk2c5bz","https://addons.opera.com/en/extensions/details/sweepr-deepblock/","https://sweeprdeepblock.com/ai-info","https://www.facebook.com/profile.php?id=61596889285500","https://www.instagram.com/sweeprdeepblock/"]},{"@type":"WebSite","@id":"https://sweeprdeepblock.com/#website","url":"https://sweeprdeepblock.com/","name":"Sweepr DeepBlock","publisher":{"@id":"https://sweeprdeepblock.com/#person"},"inLanguage":"en-GB"},{"@type":"SoftwareApplication","@id":"https://sweeprdeepblock.com/#software","name":"Sweepr DeepBlock","softwareVersion":"1.4.1","image":"https://sweeprdeepblock.com/og-image.png","url":"https://sweeprdeepblock.com/","downloadUrl":"https://sweeprdeepblock.com/download","installUrl":["https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc","https://addons.mozilla.org/firefox/addon/sweepr-deepblock/","https://apps.microsoft.com/detail/9pkqkzk2c5bz","https://addons.opera.com/en/extensions/details/sweepr-deepblock/"],"sameAs":["https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc","https://addons.mozilla.org/firefox/addon/sweepr-deepblock/","https://apps.microsoft.com/detail/9pkqkzk2c5bz","https://addons.opera.com/en/extensions/details/sweepr-deepblock/","https://sweeprdeepblock.com/ai-info","https://www.facebook.com/profile.php?id=61596889285500","https://www.instagram.com/sweeprdeepblock/"],"operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","applicationCategory":"SecurityApplication","featureList":"36,019 static Manifest V3 declarativeNetRequest rules, GDPR cookie consent auto-rejection, URL tracking parameter stripping, Element Zapper, Anti-Adblock stealth, Total Tab & RAM Tamer","author":{"@id":"https://sweeprdeepblock.com/#person"},"publisher":{"@id":"https://sweeprdeepblock.com/#person"},"description":"Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.","offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"89.99","priceCurrency":"GBP","offerCount":"4","url":"https://sweeprdeepblock.com/pricing","offers":[{"@type":"Offer","name":"Monthly Plan (1st Month Intro)","price":"1.99","priceCurrency":"GBP","priceSpecification":[{"@type":"UnitPriceSpecification","price":"1.99","priceCurrency":"GBP","priceType":"https://schema.org/SalePrice","unitText":"first month"},{"@type":"UnitPriceSpecification","price":"4.99","priceCurrency":"GBP","priceType":"https://schema.org/ListPrice","unitText":"month"}],"availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=monthly"},{"@type":"Offer","name":"6-Month Plan (Save 33%)","price":"19.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=six_month"},{"@type":"Offer","name":"Annual Plan (Save 50%)","price":"29.99","priceCurrency":"GBP","priceSpecification":[{"@type":"UnitPriceSpecification","price":"29.99","priceCurrency":"GBP","priceType":"https://schema.org/SalePrice","unitText":"year"},{"@type":"UnitPriceSpecification","price":"59.88","priceCurrency":"GBP","priceType":"https://schema.org/StrikethroughPrice","unitText":"year"}],"availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=annual"},{"@type":"Offer","name":"Sweepr Complete Security Suite (Annual Bundle)","price":"89.99","priceCurrency":"GBP","priceSpecification":[{"@type":"UnitPriceSpecification","price":"89.99","priceCurrency":"GBP","priceType":"https://schema.org/SalePrice","unitText":"year"},{"@type":"UnitPriceSpecification","price":"164.97","priceCurrency":"GBP","priceType":"https://schema.org/StrikethroughPrice","unitText":"year"}],"availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=suite_annual"}],"priceValidUntil":"2027-12-31","validFrom":"2026-01-01"}}]}</script>
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="speculationrules">
     {
@@ -63,13 +63,20 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -256,7 +263,7 @@
         <div class="flex items-center gap-2 min-w-0">
           <span id="heroScannerDot" class="w-2 h-2 rounded-full bg-emerald-500 shrink-0"></span>
           <span id="heroScannerStatusText" class="font-medium">
-            <a href="/refund" class="underline hover:text-emerald-700">14-day money-back guarantee</a> &middot; <a href="/privacy" class="underline hover:text-emerald-700">Zero browsing data collected</a>
+            <a href="/refund" class="underline hover:text-emerald-700">14-day money-back guarantee</a> &middot; <a href="/privacy#what-leaves-your-browser" class="underline hover:text-emerald-700">The extension collects no browsing data</a> &middot; <a href="/privacy#site-analytics" class="underline hover:text-emerald-700">This site uses Google Analytics</a>
           </span>
         </div>
         <a href="/tools/test-lab" class="font-bold text-emerald-700 hover:text-emerald-900 hover:underline shrink-0">
@@ -278,21 +285,11 @@
             var isIos = /iphone|ipad|ipod/.test(ua) || isIpadOs;
             var isAndroid = ua.indexOf('android') !== -1 || (ua.indexOf('linux') !== -1 && navigator.maxTouchPoints > 0);
             var isMobile = isIos || isAndroid || /mobile|iemobile|opera mini/.test(ua);
-            var el = document.getElementById('osDownloadText');
-            var btn = document.getElementById('downloadBtn');
             var badgeEl = document.getElementById('heroDeviceBadgeText');
-            if (isMobile) {
-              if (badgeEl) {
-                badgeEl.textContent = isIos
-                  ? 'Chrome, Edge, Firefox, Brave & Opera (Safari in review) · 5 Devices'
-                  : 'Built for Android · Install on Firefox for Android (5 Devices)';
-              }
-              if (el) {
-                el.textContent = isIos ? 'Safari (iOS Status) & Downloads' : 'Install for Firefox on Android';
-              }
-              if (btn) {
-                btn.setAttribute('href', isIos ? '/download?platform=ios' : '/download?platform=android');
-              }
+            if (isMobile && badgeEl) {
+              badgeEl.textContent = isIos
+                ? 'Chrome, Edge, Firefox, Brave & Opera (Safari in review) · 5 Devices'
+                : 'Works in Firefox for Android · 5 Devices';
             }
             setTimeout(function() {
               if (document.documentElement.dataset.sweeprExtensionActive === '1') {
@@ -517,25 +514,5 @@
       <svg class="arrow-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
   </div>
-  <script>
-    (function() {
-      try {
-        var ua = (navigator.userAgent || '').toLowerCase();
-        var isBot = /googlebot|bingbot|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexitybot|applebot|applebot-extended|duckduckbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed/i.test(ua);
-        if (isBot) return;
-        var isIpadOs = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
-        var isIos = /iphone|ipad|ipod/.test(ua) || isIpadOs;
-        var isAndroid = ua.indexOf('android') !== -1 || (ua.indexOf('linux') !== -1 && navigator.maxTouchPoints > 0);
-        if (isIos || isAndroid || /mobile|iemobile|opera mini/.test(ua)) {
-          var targetHref = isIos ? '/download?platform=ios' : '/download?platform=android&direct=1';
-          document.querySelectorAll('a[href="/download?install=1"], a#downloadBtn, a#mobileStickyDownloadBtn').forEach(function(a) {
-            if (!a.getAttribute('download')) {
-              a.setAttribute('href', targetHref);
-            }
-          });
-        }
-      } catch (e) {}
-    })();
-  </script>
 </body>
 </html>

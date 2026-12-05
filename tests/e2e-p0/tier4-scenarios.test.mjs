@@ -226,7 +226,7 @@ describe('Tier 4 — Real-World Chrome CDP & HTTP End-User Scenarios', () => {
     assert.equal(ffRes.status, 302);
     assert.match(ffRes.headers.get('location') || '', /addons\.mozilla\.org/i);
 
-    const androidRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=android`, {
+    const androidRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=apk`, {
       redirect: 'manual',
       headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Mobile Safari/537.36' }
     });
