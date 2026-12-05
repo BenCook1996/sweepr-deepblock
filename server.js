@@ -835,6 +835,14 @@ function markWebhookEventProcessed(eventId) {
 
 const MAX_DEVICES_PER_LICENSE = 5; // 1 primary device + 4 additional devices per paid subscription
 const MAX_REFERRAL_BONUS_DAYS = 180; // Cap referral bonus Pro days per code / license (6 x 30 days)
+// Test Lab blocking checks (P1-24): /tools/test-lab fetches these ad and tracker servers
+// (no-cors, no cookies) to see if the visitor's blocker stops them. Only that page allows them.
+const TEST_LAB_PROBE_ORIGINS = [
+  'https://pagead2.googlesyndication.com',
+  'https://securepubads.g.doubleclick.net',
+  'https://sb.scorecardresearch.com',
+  'https://static.hotjar.com'
+];
 const HIGH_ENTROPY_LICENSE_KEY_RE = /^SWEEPR-(?!TRIAL-)[A-Z0-9]{2,8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
 const REFERRALS_FILE = path.join(DATA_DIR, 'referrals.json');
 const TRIALS_FILE = path.join(DATA_DIR, 'trials.json');
@@ -2873,6 +2881,12 @@ function serveStaticOptimized(req, res, fullPath) {
         ? "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://pay.google.com https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.clarity.ms https://api.country.is https://get.geojs.io; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://pay.google.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
         : "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
     };
+    if (isHtml && !isSensitiveAuthOrCheckout && selfPath === '/tools/test-lab') {
+      headers['Content-Security-Policy'] = headers['Content-Security-Policy'].replace(
+        "connect-src 'self'",
+        `connect-src 'self' ${TEST_LAB_PROBE_ORIGINS.join(' ')}`
+      );
+    }
 
     if (isStaticAsset) {
       headers['Timing-Allow-Origin'] = '*';
@@ -3375,7 +3389,7 @@ const server = http.createServer(async (req, res) => {
     </div>
     <h1 class="text-2xl sm:text-3xl font-black">${passed} of 8 checks passed</h1>
     <p class="text-slate-300 text-sm leading-relaxed">
-      Shared result from the Sweepr DeepBlock adblock test. Its 8 checks cover ad-script detection, bait ad boxes and anti-adblock walls. Two of them need Sweepr DeepBlock installed.
+      Shared result from the Sweepr DeepBlock adblock test. Its 8 checks test if a blocker stops 4 ad and tracker servers, and if a page can tell it is on. None look for Sweepr DeepBlock itself.
     </p>
     <p class="text-slate-400 text-xs leading-relaxed">
       I do not store results, so this page shows what the link says. Run the test to see your own.
@@ -4530,7 +4544,7 @@ function getCachedDynamicDelta() {
   <rect x="44" y="44" width="1112" height="542" rx="28" fill="#0f172a" stroke="#10b981" stroke-width="2" stroke-opacity="0.45"/>
   <text x="88" y="115" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="2">SWEEPR DEEPBLOCK v${BUNDLED_MANIFEST_VERSION} • ADBLOCK TEST LAB</text>
   <text x="88" y="195" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="900">${hasResult ? `Adblock test: ${blocked} of 8 checks passed` : 'Free adblock test: 8 checks'}</text>
-  <text x="88" y="250" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">${hasResult ? `Test score ${score}/100. Checks 1 and 7 need Sweepr DeepBlock.` : 'Run it on your browser to see your result.'}</text>
+  <text x="88" y="250" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">${hasResult ? `Test score ${score}/100. 4 blocking and 4 stealth checks.` : 'Run it on your browser to see your result.'}</text>
   <g transform="translate(88, 305)">
     <rect width="310" height="140" rx="18" fill="#1e293b" stroke="#334155"/>
     <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">CHECKS PASSED</text>
