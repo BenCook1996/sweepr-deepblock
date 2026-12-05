@@ -2,7 +2,7 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="robots" content="noindex, nofollow">
@@ -325,31 +325,7 @@
   }
   .nav-tab.active { color: var(--accent-fg); background: var(--accent-soft); }
 </style>
-  
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
-    window.__sweeprGaInit = true;
-    (function(){
-      var ok = false;
-      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
-      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
-    })();
-    gtag('js', new Date());
-    gtag('config', 'G-01MNBQSL9K', {
-      transport_url: window.location.origin + '/metrics',
-      first_party_collection: true
-    });
-    if (!window.__sweeprGpc) {
-      (function(){
-        var s = document.createElement('script');
-        s.async = true;
-        s.src = '/metrics/js?id=G-01MNBQSL9K';
-        document.head.appendChild(s);
-      })();
-    }
-  </script>
+  <script src="/nav.js?v=20261205" defer></script>
   <meta property="og:image" content="https://sweeprdeepblock.com/og/ios-app.png">
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/ios-app.png">
 </head>
@@ -425,9 +401,9 @@
     <div class="card">
       <div style="font-size:17px;font-weight:900;margin-bottom:8px">Mobile &amp; Desktop Coverage</div>
       <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:700"><span>Firefox for Android (MV3 Add-on)</span><a href="https://addons.mozilla.org/en-US/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener" style="color:var(--accent-fg);text-decoration:none">Install ↗</a></div>
-      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:700"><span>Desktop Extension (Chrome / Edge / Firefox / Safari / Brave)</span><span style="color:var(--accent-fg)">Available Now</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:700"><span>Desktop: Chrome, Edge, Brave, Opera and Firefox</span><span style="color:var(--accent-fg)">Available now</span></div>
       <div style="display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--border);font-size:13.5px;font-weight:700"><span>SWEEPR DoH / Android VpnService</span><span style="color:var(--muted)">Planned</span></div>
-      <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:13.5px;font-weight:700"><span>Native iOS Safari Web Extension (v1.4.1)</span><span style="color:var(--accent-fg)">App Store Submission in Progress</span></div>
+      <div style="display:flex;justify-content:space-between;padding:12px 0;font-size:13.5px;font-weight:700"><span>Safari: waiting for App Store approval</span><span style="color:var(--muted)">In App Store review</span></div>
     </div>
 
     <details class="card" style="padding:14px 16px">
@@ -437,8 +413,8 @@
       </summary>
       <div style="margin-top:10px;font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:6px;line-height:1.45">
         <div>• <strong>Firefox for Android:</strong> Runs the full SWEEPR Deepblock extension natively on Android phones &amp; tablets (ads, cookie banners, URL trackers).</div>
-        <div>• <strong>Android Companion App:</strong> Checks your device's system Private DNS status and stores your 5-device license activation.</div>
-        <div>• <strong>iOS &amp; macOS Safari Web Extension (v1.4.1):</strong> Native Safari Web Extension shipped in v1.4.1 (App Store submission in progress), covered under your 5-device Pro license and no-card 7-day full Pro trial.</div>
+        <div>• <strong>Android companion app:</strong> Checks your phone's Private DNS setting. It does not block ads, does not activate Pro and does not use one of your 5 devices.</div>
+        <div>• <strong>Safari on Mac, iPhone and iPad:</strong> The Safari version is built and waiting for App Store approval. When it goes live, your Pro licence covers it as one of your 5 devices.</div>
       </div>
     </details>
 
@@ -469,6 +445,7 @@
     <div class="card">
       <div style="font-size:16px;font-weight:900">Activate Pro Device</div>
       <p style="font-size:12px;color:var(--muted);margin-top:4px;line-height:1.45">Sign in at <strong>sweeprdeepblock.com/login</strong> to scan your QR code or paste your <code>ptk_...</code> pairing code or license key below (up to 5 devices).</p>
+      <p style="font-size:12px;color:var(--muted);margin-top:6px;line-height:1.45">The Android companion app does not activate Pro and does not use one of your 5 devices. To use Pro on Android, activate it in the Sweepr DeepBlock add-on in Firefox for Android.</p>
       <input id="codeInput" class="input mono" placeholder="SWEEPR-DB-XXXX-XXXX-XXXX or ptk_..." autocomplete="off" />
       <input id="emailInput" class="input" type="email" placeholder="Account Email" autocomplete="email" />
       <button class="btn-primary" onclick="activateDeepblock()">Activate Pro on This Device</button>
@@ -560,12 +537,12 @@ function refreshMobileShieldStatus(openSettings) {
   const dnsText = document.getElementById('privateDnsStateText');
 
   if (isIOSDevice) {
-    if (orbLabel) orbLabel.textContent = 'SAFARI v1.4.1';
-    if (headline) headline.textContent = 'Native Safari Web Extension (v1.4.1)';
+    if (orbLabel) orbLabel.textContent = 'IN REVIEW';
+    if (headline) headline.textContent = 'Waiting for App Store approval';
     if (dnsText) dnsText.textContent = 'App Store Review';
     if (msg) {
       msg.style.color = 'var(--muted)';
-      msg.textContent = 'SWEEPR Deepblock v1.4.1 ships a native Safari Web Extension for macOS & iOS (App Store submission in progress), plus Chrome/Edge/Firefox on desktop and Firefox for Android.';
+      msg.textContent = 'Sweepr DeepBlock for iPhone and iPad is waiting for App Store approval. Today you can use it on a computer in Chrome, Edge, Brave, Opera or Firefox.';
     }
     return;
   }
@@ -650,7 +627,7 @@ async function activateDeepblock() {
     }
   } catch (e) {
     msg.style.color='#ef4444';
-    msg.textContent = 'Network error connecting to sweeprdeepblock.com.';
+    msg.textContent = 'Could not check your key. Try again.';
   }
 }
 
@@ -690,8 +667,15 @@ async function activateDeepblock() {
         }
       })
       .catch(() => {
-        if (!verifiedAt || (Date.now() - verifiedAt) < OFFLINE_GRACE_MS) {
+        if (verifiedAt && (Date.now() - verifiedAt) < OFFLINE_GRACE_MS) {
           document.getElementById('proBadge').textContent = 'PRO ACTIVE';
+        } else {
+          document.getElementById('proBadge').textContent = 'Not checked';
+          const actMsg = document.getElementById('actMsg');
+          if (actMsg) {
+            actMsg.style.color = '#b91c1c';
+            actMsg.textContent = 'Could not check your key. Try again.';
+          }
         }
       });
   }
