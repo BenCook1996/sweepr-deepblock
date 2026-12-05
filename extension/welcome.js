@@ -219,6 +219,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const welcomeChromeAutoBannerText = document.getElementById('welcomeChromeAutoBannerText');
   const welcomeChromeAutoPortalLink = document.getElementById('welcomeChromeAutoPortalLink');
   const welcomeChromeAutoVerifyBtn = document.getElementById('welcomeChromeAutoVerifyBtn');
+  const welcomeChromeAutoVerifyNote = document.getElementById('welcomeChromeAutoVerifyNote');
+  const welcomeTitleEl = document.getElementById('welcomeTitle');
+  const WELCOME_TITLE_DEFAULT = welcomeTitleEl ? welcomeTitleEl.textContent.trim() : '';
+  function setWelcomeTitle(text) {
+    if (welcomeTitleEl) welcomeTitleEl.textContent = text || WELCOME_TITLE_DEFAULT;
+  }
   const hasChromeIdentity =
     typeof chrome !== 'undefined' && chrome.identity && typeof chrome.identity.getAuthToken === 'function';
 
@@ -503,15 +509,15 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function formatRemainingVerbose(expMs) {
     const diff = Number(expMs) - Date.now();
-    if (!Number.isFinite(diff) || diff <= 0) return '0 hours remaining';
+    if (!Number.isFinite(diff) || diff <= 0) return '0 hours left';
     const totalHours = Math.floor(diff / 3600000);
     const days = Math.floor(totalHours / 24);
     const hours = totalHours % 24;
     if (days > 0) {
-      return `${days} day${days === 1 ? '' : 's'}, ${hours} hour${hours === 1 ? '' : 's'} remaining`;
+      return `${days} day${days === 1 ? '' : 's'} ${hours} hour${hours === 1 ? '' : 's'} left`;
     }
-    if (hours > 0) return `${hours} hour${hours === 1 ? '' : 's'} remaining`;
-    return 'Less than 1 hour remaining';
+    if (hours > 0) return `${hours} hour${hours === 1 ? '' : 's'} left`;
+    return 'Less than 1 hour left';
   }
 
   function deriveWelcomeTrialState(stored) {
@@ -556,6 +562,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (welcomeChromeAutoVerifyBtn) {
       welcomeChromeAutoVerifyBtn.style.display = 'none';
     }
+    if (welcomeChromeAutoVerifyNote) welcomeChromeAutoVerifyNote.style.display = 'none';
   }
 
   function renderWelcomeState(stored) {
@@ -577,10 +584,14 @@ document.addEventListener('DOMContentLoaded', () => {
         welcomeTrialBanner.className = 'trial-banner';
         welcomeTrialBanner.style.display = 'block';
         welcomeTrialBannerTitle.textContent = info.remainingText
-          ? `7-Day Full Pro Trial Active — ${info.remainingText}`
-          : '7-Day Full Pro Trial Active';
+          ? `Pro trial: ${info.remainingText}`
+          : 'Pro trial is on';
+        const tabSyncOn = Boolean(dashboardState.settings && dashboardState.settings.cloudTabSyncEnabled === true);
         welcomeTrialBannerDesc.textContent =
-          'No card required. YouTube Shield, 160+ CMP Cookie Auto-Reject + Scroll Unlock, OTA Delta, RAM Tamer, and 5-device sync are active now.';
+          'No card needed. Sweepr DeepBlock blocks YouTube ads, rejects cookie banners from 160 consent tools and puts idle tabs to sleep.' +
+          (tabSyncOn
+            ? ' It also saves your recent tabs to your browser sync. Turn that off in the popup under Sync Saved Tab Sessions.'
+            : '');
       }
       if (welcomeBuyTitle) welcomeBuyTitle.textContent = 'Upgrade to Full Pro Anytime';
       if (welcomeBuyDesc) {
@@ -595,12 +606,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.style.background = '';
       const msLeft = info.expiresAtMs > 0 ? info.expiresAtMs - Date.now() : Infinity;
       // Buy is the default only from trial day 5 (the last 3 days); before that, setup comes first.
+      setWelcomeTitle();
       applyDefaultWelcomeTab(msLeft <= 3 * WELCOME_DAY_MS ? 'buy' : 'setup');
       renderChromeAutoBanner(dashboardState.chromeAutoActivateResult, true);
       return;
     }
 
     if (info.isTrialExpired) {
+      setWelcomeTitle('Your trial has ended. Blocking is paused.');
       dashboardState.proActive = false;
       if (badge) {
         badge.className = 'badge expired';
@@ -633,6 +646,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (dashboardState.proActive && dashboardState.licenseKey) {
+      setWelcomeTitle();
       markProActivated(dashboardState.licenseKey, dashboardState.settings);
       renderChromeAutoBanner(dashboardState.chromeAutoActivateResult, true);
       return;
@@ -641,7 +655,8 @@ document.addEventListener('DOMContentLoaded', () => {
     if (welcomeTrialBanner) welcomeTrialBanner.style.display = 'none';
     if (badge) {
       badge.className = 'badge';
-      badge.textContent = 'Extension installed — activate Pro';
+      setWelcomeTitle('Sweepr DeepBlock is installed');
+      badge.textContent = 'Installed. Add your licence key to turn on Pro.';
     }
     if (welcomeBuyTitle) welcomeBuyTitle.textContent = 'Unlock SWEEPR Deepblock Pro';
     if (welcomeBuyDesc) {
@@ -679,7 +694,7 @@ document.addEventListener('DOMContentLoaded', () => {
       welcomeChromeAutoBanner.style.background = '#ecfdf5';
       welcomeChromeAutoBanner.style.borderColor = '#a7f3d0';
       welcomeChromeAutoBanner.style.color = '#065f46';
-      welcomeChromeAutoBannerText.textContent = `✓ Pro automatically verified${whoText}${slotsText}${expText}.`;
+      welcomeChromeAutoBannerText.textContent = `✓ Pro verified${whoText}${slotsText}${expText}.`;
       if (welcomeChromeAutoPortalLink) welcomeChromeAutoPortalLink.style.display = 'none';
       return;
     }
@@ -701,6 +716,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (welcomeChromeAutoVerifyBtn) {
     if (hasChromeIdentity) {
       welcomeChromeAutoVerifyBtn.style.display = 'flex';
+      if (welcomeChromeAutoVerifyNote) welcomeChromeAutoVerifyNote.style.display = 'block';
     }
     welcomeChromeAutoVerifyBtn.addEventListener('click', () => {
       if (!hasChromeRuntime || welcomeActivationInFlight) return;
@@ -715,7 +731,13 @@ document.addEventListener('DOMContentLoaded', () => {
         try {
           welcomeChromeAutoVerifyBtn.disabled = false;
           welcomeChromeAutoVerifyBtn.textContent = origText;
-          if (res && res.ok && res.valid) {
+          if (res && res.ok && res.valid && res.alreadyActive) {
+            // P1-37: nothing new was linked, so do not claim "Pro verified". Show the stored state as it is.
+            feedback.style.display = 'block';
+            feedback.style.color = '#059669';
+            feedback.textContent = 'Pro is already on in this browser.';
+            chrome.storage.local.get(WELCOME_STATE_KEYS, (s) => renderWelcomeState(s || {}));
+          } else if (res && res.ok && res.valid) {
             markProActivated(res.licenseKey, res.settings);
             renderChromeAutoBanner({
               status: 'activated',

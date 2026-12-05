@@ -1346,10 +1346,26 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
 
 let chromeAutoActivateInFlight = null;
 
-async function restoreLicenseFromChromeSync() {
+function isTrialOnlyEntitlement(state) {
+  if (!state) return false;
+  const plan = String(state.plan || '').toLowerCase();
+  const status = String(state.subscriptionStatus || '').toLowerCase();
+  return (
+    isLocalTrialKey(state.licenseKey) ||
+    plan === 'trial_7d' ||
+    plan === 'referral_trial_14d' ||
+    status === 'trialing'
+  );
+}
+
+async function restoreLicenseFromChromeSync(options = {}) {
+  const allowOverTrial = Boolean(options && options.allowOverTrial);
   try {
-    const localState = await chrome.storage.local.get(['proActive', 'licenseKey']);
-    if (localState && localState.proActive && localState.licenseKey) {
+    const localState = await chrome.storage.local.get(['proActive', 'licenseKey', 'plan', 'subscriptionStatus']);
+    if (
+      localState && localState.proActive && localState.licenseKey &&
+      !(allowOverTrial && isTrialOnlyEntitlement(localState))
+    ) {
       return { ok: true, valid: true, alreadyActive: true };
     }
     if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.sync) {
@@ -1360,8 +1376,20 @@ async function restoreLicenseFromChromeSync() {
     if (!backupKey || !isValidLicenseCredential(backupKey)) {
       return { ok: false, reason: 'no_sync_backup' };
     }
+    // On a button press during a trial, a backed-up trial key is not a paid plan to restore:
+    // fall through so the Google check can find the paid licence.
+    if (
+      allowOverTrial &&
+      (backupKey === String(localState?.licenseKey || '').trim() ||
+        isTrialOnlyEntitlement({ licenseKey: backupKey, plan: syncRes?.sweeprLicenseBackup?.plan }))
+    ) {
+      return { ok: false, reason: 'sync_backup_is_trial' };
+    }
     const verified = await verifyLicenseWithServer(backupKey);
     if (verified && verified.ok && verified.valid) {
+      if (allowOverTrial && isTrialOnlyEntitlement({ plan: verified.plan, subscriptionStatus: verified.status })) {
+        return { ok: false, reason: 'sync_backup_is_trial' };
+      }
       return { ...verified, restoredFromSync: true };
     }
     return { ok: false, reason: verified?.status || 'sync_backup_invalid' };
@@ -1431,12 +1459,18 @@ async function attemptChromeProfileAutoActivation(options = {}) {
   }
 
   const runAttempt = (async () => {
-    const localState = await chrome.storage.local.get(['proActive', 'licenseKey']);
-    if ((verifiedSession.proActive && verifiedSession.licenseKey) || (localState && localState.proActive && localState.licenseKey)) {
+    const localState = await chrome.storage.local.get(['proActive', 'licenseKey', 'plan', 'subscriptionStatus']);
+    // P1-37: a user on the install trial who presses the Google button may own a paid plan.
+    // Do not treat the trial as "already active" on a user click; go on and let a paid licence replace it.
+    const sessionOnTrial = isTrialOnlyEntitlement(verifiedSession);
+    const localOnTrial = isTrialOnlyEntitlement(localState);
+    const sessionActive = verifiedSession.proActive && verifiedSession.licenseKey && !(interactive && sessionOnTrial);
+    const localActive = localState && localState.proActive && localState.licenseKey && !(interactive && localOnTrial);
+    if (sessionActive || localActive) {
       return { ok: true, valid: true, alreadyActive: true };
     }
 
-    const syncRestored = await restoreLicenseFromChromeSync();
+    const syncRestored = await restoreLicenseFromChromeSync({ allowOverTrial: interactive });
     if (syncRestored && syncRestored.ok && syncRestored.valid) {
       return syncRestored;
     }
@@ -2190,7 +2224,9 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   await hydrateTabActivityMap();
   const authSession = await enforceStoredSubscriptionIntegrity();
   if (!authSession || !authSession.proActive) {
-    const autoRes = await attemptChromeProfileAutoActivation({ interactive: false });
+    // P1-37: no Google identity call at install. Only restore a paid key the user backed up to browser sync;
+    // the Google check runs only when the user presses "Find my paid plan with my Google email".
+    const autoRes = await restoreLicenseFromChromeSync();
     const latestOnInstall = await chrome.storage.local.get(['trialStartedAt', 'subscriptionStatus', 'proActive']);
     if (
       details &&
@@ -2252,7 +2288,8 @@ chrome.runtime.onStartup.addListener(async () => {
   await hydrateTabActivityMap();
   const authSession = await enforceStoredSubscriptionIntegrity();
   if (!authSession || !authSession.proActive) {
-    await attemptChromeProfileAutoActivation({ interactive: false });
+    // P1-37: no Google identity call at browser start; sync-backup restore only.
+    await restoreLicenseFromChromeSync();
   }
   const st = await chrome.storage.local.get(['settings']);
   await syncActionCountBadgeOption(st && st.settings);

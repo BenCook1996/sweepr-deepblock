@@ -52,7 +52,10 @@
       color: var(--text);
       background-color: var(--bg);
       overflow-x: hidden;
-      overflow-y: hidden;
+      /* P1-37: safety net. Chrome caps the popup at 600px. This value carries over to the popup window,
+         so it scrolls instead of cutting off the footer when several optional rows show at once. */
+      overflow-y: auto;
+      scrollbar-width: thin;
     }
 
     /* Compact Brand Strip */
@@ -85,7 +88,7 @@
       gap: 6px;
     }
     .status-pill {
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       padding: 3px 8px;
       border-radius: 999px;
@@ -169,7 +172,7 @@
       letter-spacing: -0.01em;
     }
     .site-status-sub {
-      font-size: 10.5px;
+      font-size: 12px;
       color: #059669;
       font-weight: 600;
       margin-top: 2px;
@@ -222,7 +225,7 @@
       background: #fffbeb;
       color: #b45309;
       border: 1px solid #fde68a;
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 800;
       padding: 5px 10px;
     }
@@ -245,7 +248,7 @@
       border: 1px solid var(--border-muted);
       border-radius: 12px;
       padding: 8px 10px;
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
       display: inline-flex;
@@ -279,7 +282,7 @@
       right: 0;
       background: #0f172a;
       color: #f8fafc;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       padding: 4px 8px;
       border-radius: 7px;
@@ -308,7 +311,7 @@
       background: rgba(255, 255, 255, 0.14);
       border: 1px solid rgba(255, 255, 255, 0.22);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 9px;
+      font-size: 12px;
       font-weight: 800;
       color: #a7f3d0;
       line-height: 1.2;
@@ -336,13 +339,13 @@
       border-left: none;
       border-right: none;
       border-radius: 0;
-      padding: 8px 4px;
+      padding: 6px 4px;
       margin-top: 8px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 6px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 600;
       color: var(--text-secondary);
       font-variant-numeric: tabular-nums;
@@ -375,7 +378,7 @@
       color: #cbd5e1;
     }
     .store-pill {
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       color: #047857;
       display: inline-flex;
@@ -457,6 +460,9 @@
     body.pro-mode .license-disclosure-wrap {
       display: none !important;
     }
+    body.pro-mode.trial-link-mode .license-disclosure-wrap {
+      display: block !important;
+    }
 
     /* Progressive Disclosure License Drawer (Concentric Radius: 14px = 8px inner + 6px pad) */
     .license-disclosure-wrap {
@@ -474,7 +480,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text-secondary);
       cursor: pointer;
@@ -505,7 +511,7 @@
     }
     .license-input-label {
       display: block;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       color: var(--text-secondary);
       margin-bottom: 0;
@@ -513,7 +519,7 @@
       letter-spacing: 0.01em;
     }
     .license-auto-hint {
-      font-size: 9.5px;
+      font-size: 12px;
       font-weight: 800;
       color: #047857;
     }
@@ -530,7 +536,7 @@
       background: #f8fafc;
       color: var(--text);
       border-radius: var(--radius-drawer-inner, 8px);
-      font-size: 11.5px;
+      font-size: 12px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-weight: 700;
       outline: none;
@@ -547,7 +553,7 @@
       border: none;
       border-radius: var(--radius-drawer-inner, 8px);
       padding: 7px 11px;
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 800;
       cursor: pointer;
       white-space: nowrap;
@@ -565,7 +571,7 @@
     .footer-links {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      margin-top: 10px;
+      margin-top: 6px;
       background: #ffffff;
       border: 1px solid var(--border-muted);
       border-radius: 12px;
@@ -577,7 +583,7 @@
       border: none;
       color: var(--text-secondary);
       font-weight: 700;
-      font-size: 11.5px;
+      font-size: 12px;
       cursor: pointer;
       display: flex;
       align-items: center;
@@ -613,7 +619,7 @@
       border: 1px solid var(--border-muted);
       background: #ffffff;
       color: var(--text-secondary);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -647,7 +653,7 @@
       border-radius: 7px;
       background: transparent;
       color: var(--muted);
-      font-size: 11px;
+      font-size: 12px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -690,12 +696,12 @@
       box-shadow: inset 0 0 0 2px var(--emerald-500);
     }
     .popup-engine-title {
-      font-size: 11.5px;
+      font-size: 12px;
       font-weight: 700;
       color: var(--text);
     }
     .popup-engine-sub {
-      font-size: 10px;
+      font-size: 12px;
       color: var(--muted);
       margin-top: 1px;
     }
@@ -713,7 +719,7 @@
       border-radius: 7px;
       background: transparent;
       color: var(--muted);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -735,7 +741,7 @@
       gap: 8px;
       padding: 6px 0;
       border-bottom: 1px solid var(--slate-100);
-      font-size: 11px;
+      font-size: 12px;
       color: var(--text-secondary);
       font-weight: 600;
     }
@@ -748,22 +754,17 @@
       border: 1px solid #a7f3d0;
       border-radius: 6px;
       padding: 4px 8px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
       flex-shrink: 0;
     }
     .popup-list-empty {
-      font-size: 11px;
+      font-size: 12px;
       color: var(--muted);
       padding: 10px 2px;
       text-align: center;
-    }
-
-    /* Hidden compatibility nodes so popup.js telemetry/hooks never fail */
-    .sr-compat {
-      display: none !important;
     }
 
     .host-perm-banner {
@@ -771,14 +772,15 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      margin-bottom: 8px;
-      padding: 8px 10px;
+      margin-bottom: 6px;
+      padding: 6px 10px;
       border-radius: 10px;
       background: #fffbeb;
       border: 1px solid #f59e0b;
       color: #92400e;
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
+      line-height: 1.3;
     }
     .host-perm-btn {
       background: #d97706;
@@ -786,7 +788,7 @@
       border: none;
       border-radius: 7px;
       padding: 6px 10px;
-      font-size: 10px;
+      font-size: 12px;
       font-weight: 800;
       font-family: inherit;
       cursor: pointer;
@@ -794,7 +796,7 @@
       flex-shrink: 0;
     }
     .upgrade-subtitle {
-      font-size: 10.5px;
+      font-size: 12px;
       color: var(--muted);
       text-align: center;
       font-weight: 600;
@@ -812,7 +814,7 @@
       border: 1px solid var(--border-muted);
       background: #f8fafc;
       color: var(--text-secondary);
-      font-size: 10.5px;
+      font-size: 12px;
       font-weight: 700;
       font-family: inherit;
       cursor: pointer;
@@ -880,8 +882,8 @@
   <!-- ROW 1: Zero-Travel Top-Right Anchor — Full-Row Clickable Master Site Shield Card (336x60px) -->
   <div id="popupMainView">
   <div id="hostPermBanner" class="host-perm-banner">
-    <span>Site access needed for page ad &amp; cookie blocking</span>
-    <button type="button" id="grantHostPermBtn" class="host-perm-btn" data-i18n="uiGrantPermissions">Grant Site Access</button>
+    <span>Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit.</span>
+    <button type="button" id="grantHostPermBtn" class="host-perm-btn" data-i18n="uiGrantPermissions">Allow on all sites</button>
   </div>
   <div id="siteBar" class="site-card">
     <div class="site-top-row has-kbd-tooltip" id="siteBarClickRow" role="switch" aria-checked="true" tabindex="0">
@@ -925,16 +927,6 @@
       <span class="telemetry-item" id="ramHeadlineMetric" style="color:#059669;font-weight:800;">0 tabs</span>
     </div>
     <span class="store-pill" id="storeSafetyPill">Shield Active</span>
-    <!-- Hidden compatibility nodes -->
-    <span id="storeSafetyTitle" class="sr-compat">Shield Status</span>
-    <span id="storeSafetySub" class="sr-compat">Silent protection active</span>
-    <span id="adsBlockedText" class="sr-compat">0</span>
-    <div id="ramBarFill" class="sr-compat"></div>
-    <div id="ramDescriptionText" class="sr-compat"></div>
-    <button type="button" id="autoRamToggleBtn" class="sr-compat"></button>
-    <button type="button" id="keepSiteAwakeBtn" class="sr-compat"></button>
-    <span id="savedTabsCount" class="sr-compat">0</span>
-    <div id="savedTabsList" class="sr-compat"></div>
   </div>
 
   <!-- ROW 4: State-Aware Primary Action + Progressive Disclosure License Drawer -->
@@ -959,14 +951,14 @@
         <div class="license-input-row">
           <input type="text" id="licenseKeyInput" class="license-input" placeholder="SWEEPR-DB-XXXX-XXXX-XXXX or ptk_..." autocomplete="off" spellcheck="false" />
           <button type="button" id="pasteKeyBtn" class="paste-unlock-btn">Paste &amp; Unlock</button>
-          <button type="button" id="activateKeyBtn" class="sr-compat">Unlock</button>
         </div>
-        <div id="licenseFeedback" style="font-size:10px;color:#059669;font-weight:700;margin-top:5px;display:none;"></div>
-        <button type="button" id="popupChromeAutoVerifyBtn" class="popup-qr-toggle-btn" style="display:none;color:#047857;">Verify with Chrome Google account</button>
+        <div id="licenseFeedback" style="font-size:12px;line-height:1.3;color:#059669;font-weight:700;margin-top:3px;display:none;"></div>
+        <button type="button" id="popupChromeAutoVerifyBtn" class="popup-qr-toggle-btn" style="display:none;color:#047857;">Find my paid plan with my Google email</button>
+        <div id="popupChromeAutoVerifyNote" style="display:none;margin-top:2px;font-size:12px;line-height:1.3;color:var(--muted);text-align:center;">Runs only when you press it. My licence server gets your Google email to look up your plan.</div>
         <button type="button" id="popupShowQrBtn" class="popup-qr-toggle-btn">Or scan QR code to pair another device</button>
         <div id="popupQrBox" class="popup-qr-box">
           <div id="popupQrSvg" class="popup-qr-svg"></div>
-          <div id="popupQrStatus" style="font-size:10px;color:var(--muted);font-weight:700;margin-bottom:6px;">Scan with another signed-in device</div>
+          <div id="popupQrStatus" style="font-size:12px;color:var(--muted);font-weight:700;margin-bottom:6px;">Scan with another signed-in device</div>
           <button type="button" id="popupRefreshQrBtn" class="popup-mini-btn">Refresh QR</button>
         </div>
       </div>
@@ -983,37 +975,37 @@
 
   <!-- Automation A3: Value Receipt & Milestone Upgrade Card -->
   <div id="milestoneActionCard" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#ecfdf5;border:1px solid #10b981;align-items:center;justify-content:space-between;gap:6px;">
-    <span id="milestoneActionText" style="font-size:10px;font-weight:700;color:#065f46;">Milestone reached — unlock full Pro protection</span>
+    <span id="milestoneActionText" style="font-size:12px;font-weight:700;color:#065f46;">Milestone reached — unlock full Pro protection</span>
     <div style="display:flex;gap:4px;flex-shrink:0;">
-      <button type="button" id="a3MilestoneUpgradeBtn" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;">Unlock Pro</button>
-      <button type="button" id="a3MilestoneDismissBtn" style="background:transparent;color:var(--muted);border:1px solid var(--border-muted);border-radius:6px;padding:4px 6px;font-size:10px;font-weight:700;cursor:pointer;">✕</button>
+      <button type="button" id="a3MilestoneUpgradeBtn" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;">Unlock Pro</button>
+      <button type="button" id="a3MilestoneDismissBtn" style="background:transparent;color:var(--muted);border:1px solid var(--border-muted);border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;cursor:pointer;">✕</button>
     </div>
   </div>
 
   <!-- Automation A4: Step-Up & Win-Back Banner -->
   <div id="stepUpAndWinbackBanner" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;align-items:center;justify-content:space-between;gap:6px;">
-    <span id="stepUpAndWinbackText" style="font-size:10px;font-weight:700;color:#92400e;">Upgrade to Annual Pro Protection</span>
+    <span id="stepUpAndWinbackText" style="font-size:12px;font-weight:700;color:#92400e;">Upgrade to Annual Pro Protection</span>
     <div style="display:flex;gap:4px;flex-shrink:0;">
-      <button type="button" id="a4SwitchPlanBtn" style="background:#d97706;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;">Switch Plan</button>
-      <button type="button" id="a4DismissBtn" style="background:transparent;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:4px 6px;font-size:10px;font-weight:700;cursor:pointer;">✕</button>
+      <button type="button" id="a4SwitchPlanBtn" style="background:#d97706;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;">Switch Plan</button>
+      <button type="button" id="a4DismissBtn" style="background:transparent;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;cursor:pointer;">✕</button>
     </div>
   </div>
 
   <!-- P1-2: last 24 hours of the trial -->
   <div id="trialEndingCard" role="status" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;align-items:center;justify-content:space-between;gap:6px;">
-    <span id="trialEndingText" style="font-size:10px;font-weight:700;color:#92400e;">Your free trial ends soon. After that, ads come back until you pick a plan.</span>
+    <span id="trialEndingText" style="font-size:12px;font-weight:700;color:#92400e;">Your free trial ends soon. After that, ads come back until you pick a plan.</span>
     <div style="display:flex;gap:4px;flex-shrink:0;">
-      <button type="button" id="trialEndingPlansBtn" style="background:#b45309;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;">See plans</button>
-      <button type="button" id="trialEndingDismissBtn" aria-label="Hide this notice" style="background:transparent;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:4px 6px;font-size:10px;font-weight:700;cursor:pointer;">✕</button>
+      <button type="button" id="trialEndingPlansBtn" style="background:#b45309;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;">See plans</button>
+      <button type="button" id="trialEndingDismissBtn" aria-label="Hide this notice" style="background:transparent;color:#92400e;border:1px solid #fcd34d;border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;cursor:pointer;">✕</button>
     </div>
   </div>
 
   <!-- Automation A5: Sweepr Ecosystem Cross-Sell Router -->
   <div id="ecosystemCrossSellCard" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#f0f9ff;border:1px solid #bae6fd;align-items:center;justify-content:space-between;gap:6px;">
-    <span id="ecosystemCrossSellText" style="font-size:10px;font-weight:700;color:#075985;">Unlock Complete Security Suite</span>
+    <span id="ecosystemCrossSellText" style="font-size:12px;font-weight:700;color:#075985;">Unlock Complete Security Suite</span>
     <div style="display:flex;gap:4px;flex-shrink:0;">
-      <button type="button" id="a5CrossSellCtaBtn" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;">Explore Suite ↗</button>
-      <button type="button" id="a5CrossSellDismissBtn" style="background:transparent;color:#0369a1;border:1px solid #7dd3fc;border-radius:6px;padding:4px 6px;font-size:10px;font-weight:700;cursor:pointer;">✕</button>
+      <button type="button" id="a5CrossSellCtaBtn" style="background:#0284c7;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;">Explore Suite ↗</button>
+      <button type="button" id="a5CrossSellDismissBtn" style="background:transparent;color:#0369a1;border:1px solid #7dd3fc;border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;cursor:pointer;">✕</button>
     </div>
   </div>
 
@@ -1027,23 +1019,21 @@
       <svg width="14" height="14" fill="none" stroke="#059669" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
       <span data-i18n="uiLiveTest">Live Shield Test</span>
     </button>
-    <button type="button" id="openDashboardBtn" class="sr-compat">Settings</button>
-    <button type="button" id="openFullSessionsBtn" class="sr-compat">Restore Tabs</button>
   </div>
 
   <!-- Milestone Review Prompt -->
   <div id="reviewMilestoneBanner" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;align-items:center;justify-content:space-between;gap:6px;">
-    <span id="reviewMilestoneText" style="font-size:10px;font-weight:700;color:var(--text);">Enjoying SWEEPR Deepblock?</span>
+    <span id="reviewMilestoneText" style="font-size:12px;font-weight:700;color:var(--text);">Enjoying SWEEPR Deepblock?</span>
     <div style="display:flex;gap:4px;flex-shrink:0;">
-      <button type="button" id="reviewRateBtn" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;">Leave Review</button>
-      <button type="button" id="reviewDismissBtn" style="background:transparent;color:var(--muted);border:1px solid var(--border-muted);border-radius:6px;padding:4px 6px;font-size:10px;font-weight:700;cursor:pointer;">✕</button>
+      <button type="button" id="reviewRateBtn" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;">Leave Review</button>
+      <button type="button" id="reviewDismissBtn" style="background:transparent;color:var(--muted);border:1px solid var(--border-muted);border-radius:6px;padding:4px 6px;font-size:12px;font-weight:700;cursor:pointer;">✕</button>
     </div>
   </div>
 
   <!-- Optional Update Banner -->
   <div id="extUpdateBanner" style="display:none;margin-top:8px;padding:8px 10px;border-radius:10px;background:#ecfdf5;border:1px solid #10b981;align-items:center;justify-content:space-between;gap:8px;">
-    <span id="extUpdateBannerText" style="font-size:10px;font-weight:800;color:#065f46;">New update available</span>
-    <button type="button" id="extUpdateBannerBtn" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:10px;font-weight:800;cursor:pointer;">Update Now</button>
+    <span id="extUpdateBannerText" style="font-size:12px;font-weight:800;color:#065f46;">New update available</span>
+    <button type="button" id="extUpdateBannerBtn" style="background:#059669;color:#fff;border:none;border-radius:6px;padding:5px 8px;font-size:12px;font-weight:800;cursor:pointer;">Update Now</button>
   </div>
   </div>
 
@@ -1122,7 +1112,7 @@
   <!-- Non-Dismissible Mandatory Update Overlay -->
   <div id="extForceUpdateOverlay" role="alertdialog" aria-modal="true" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(15,23,42,0.96);color:#f8fafc;padding:24px 18px;flex-direction:column;align-items:center;justify-content:center;text-align:center;">
     <div style="font-size:15px;font-weight:900;margin-bottom:6px;">Mandatory Update Required</div>
-    <div id="extForceUpdateDesc" style="font-size:11.5px;color:#cbd5e1;line-height:1.45;margin-bottom:16px;">
+    <div id="extForceUpdateDesc" style="font-size:12px;color:#cbd5e1;line-height:1.45;margin-bottom:16px;">
       A critical security and ad-blocking engine update is required to continue using SWEEPR Deepblock.
     </div>
     <button type="button" id="extForceUpdateBtn" style="width:100%;padding:11px 14px;border-radius:10px;border:none;background:#10b981;color:#052e16;font-size:12px;font-weight:900;cursor:pointer;">

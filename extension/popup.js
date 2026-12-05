@@ -3,17 +3,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const adsCountEl = document.getElementById('adsCount');
   const adsMetricLabelEl = document.getElementById('adsMetricLabel');
   const cookieCountEl = document.getElementById('cookieCount');
-  const adsBlockedTextEl = document.getElementById('adsBlockedText');
   const tierBadgeEl = document.getElementById('tierBadge');
   const hostPermBannerEl = document.getElementById('hostPermBanner');
   const grantHostPermBtn = document.getElementById('grantHostPermBtn');
   const ramHeadlineEl = document.getElementById('ramHeadlineMetric');
-  const ramDescEl = document.getElementById('ramDescriptionText');
-  const ramBarFillEl = document.getElementById('ramBarFill');
   const reclaimRamBtn = document.getElementById('reclaimRamBtn');
-  const keepSiteAwakeBtn = document.getElementById('keepSiteAwakeBtn');
-  const autoRamToggleBtn = document.getElementById('autoRamToggleBtn');
-  const savedTabsCountEl = document.getElementById('savedTabsCount');
   const upgradeCtaBtn = document.getElementById('upgradeCtaBtn');
   const siteBarEl = document.getElementById('siteBar');
   const currentSiteLabelEl = document.getElementById('currentSiteLabel');
@@ -21,20 +15,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const sitePauseBtn = document.getElementById('sitePauseBtn');
   const pause5MinBtn = document.getElementById('pause5MinBtn');
   const storeSafetyCard = document.getElementById('storeSafetyCard');
-  const storeSafetyTitle = document.getElementById('storeSafetyTitle');
-  const storeSafetySub = document.getElementById('storeSafetySub');
   const storeSafetyPill = document.getElementById('storeSafetyPill');
   const toggleLicenseDrawerBtn = document.getElementById('toggleLicenseDrawerBtn');
   const licenseDrawerEl = document.getElementById('licenseDrawer');
   const licenseKeyInput = document.getElementById('licenseKeyInput');
-  const activateKeyBtn = document.getElementById('activateKeyBtn');
   const licenseFeedbackEl = document.getElementById('licenseFeedback');
   const openTestLabBtn = document.getElementById('openTestLabBtn');
-  const openDashboardBtn = document.getElementById('openDashboardBtn');
-  const openFullSessionsBtn = document.getElementById('openFullSessionsBtn');
   const openCustomModulesBtn = document.getElementById('openCustomModulesBtn');
   const startZapperBtn = document.getElementById('startZapperBtn');
   const popupChromeAutoVerifyBtn = document.getElementById('popupChromeAutoVerifyBtn');
+  const popupChromeAutoVerifyNote = document.getElementById('popupChromeAutoVerifyNote');
   const popupMainView = document.getElementById('popupMainView');
   const popupMenuView = document.getElementById('popupMenuView');
   const popupMenuBackBtn = document.getElementById('popupMenuBackBtn');
@@ -374,36 +364,19 @@ document.addEventListener('DOMContentLoaded', () => {
         pause5MinBtn.appendChild(sp);
       }
     }
-
-    if (keepSiteAwakeBtn) {
-      const keptAwake =
-        currentHostname &&
-        Array.isArray(currentState.neverSnoozeSites) &&
-        currentState.neverSnoozeSites.includes(currentHostname);
-      keepSiteAwakeBtn.textContent = keptAwake ? '✓ Kept Awake' : 'Keep Site Awake';
-      keepSiteAwakeBtn.style.borderColor = keptAwake ? '#10b981' : '';
-      keepSiteAwakeBtn.style.color = keptAwake ? '#059669' : '';
-    }
   }
 
   function renderStoreSafety(state) {
-    if (!storeSafetyCard || !storeSafetyTitle || !storeSafetySub || !storeSafetyPill) return;
+    if (!storeSafetyCard || !storeSafetyPill) return;
     storeSafetyCard.classList.remove('scam-alert');
     const trialInfo = deriveTrialState(state);
     const isPro = trialInfo.isPro;
-    const hasBonus = Number(state && state.bonusProDaysEarned) > 0;
     if (isPro && state && state.plan === 'referral_trial_14d') {
-      storeSafetyTitle.textContent = 'MV3 Shield Active';
-      storeSafetySub.textContent = 'Ads, cookies, and URL trackers shielded';
       storeSafetyPill.textContent = '14d Trial';
       storeSafetyPill.className = 'store-pill';
       return;
     }
     if (trialInfo.isActiveTrial) {
-      storeSafetyTitle.textContent = '7-Day Pro Trial Active';
-      storeSafetySub.textContent = trialInfo.remainingShort
-        ? `Full Pro protection active · ${trialInfo.remainingShort}`
-        : 'Full Pro protection active';
       storeSafetyPill.textContent = trialInfo.remainingShort
         ? `Trial · ${trialInfo.remainingShort}`
         : '7-Day Pro Trial';
@@ -411,18 +384,10 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     if (trialInfo.isTrialExpired) {
-      storeSafetyTitle.textContent = 'Trial ended';
-      storeSafetySub.textContent = 'Blocking is paused. Pick a plan to turn it back on.';
       storeSafetyPill.textContent = 'Trial Expired';
       storeSafetyPill.className = 'store-pill expired';
       return;
     }
-    storeSafetyTitle.textContent = isPro ? 'MV3 Shield Active' : 'Free Preview Mode';
-    storeSafetySub.textContent = isPro
-      ? hasBonus
-        ? `Pro active · +${Number(state.bonusProDaysEarned)} bonus referral days`
-        : 'Ads, cookies, and URL trackers shielded'
-      : 'Activate Pro to unlock full MV3 protection';
     storeSafetyPill.textContent = isPro ? 'Shield Active' : 'Free Preview';
     storeSafetyPill.className = 'store-pill';
   }
@@ -447,16 +412,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (adsCountEl) adsCountEl.textContent = String(ads);
     if (adsMetricLabelEl) adsMetricLabelEl.textContent = isPro ? 'Ads' : 'Spotted';
     if (cookieCountEl) cookieCountEl.textContent = String(cookies);
-    if (adsBlockedTextEl) {
-      adsBlockedTextEl.textContent = isPro
-        ? `${ads + cookies} blocked ✓`
-        : trialInfo.isTrialExpired
-        ? `${ads + cookies} spotted · Trial Expired`
-        : `${ads + cookies} spotted · Free Preview`;
-    }
-
-    const sessions = Array.isArray(currentState.cloudTabSessions) ? currentState.cloudTabSessions : [];
-    if (savedTabsCountEl) savedTabsCountEl.textContent = String(sessions.length);
 
     const popupAutoRamRow = document.getElementById('popupAutoRamRow');
     if (currentState.ramMetrics) {
@@ -471,35 +426,6 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       ramHeadlineEl.textContent =
         discardSupported && discardedCount > 0 ? `${discardedCount} sleeping` : `${totalTabs} tabs`;
-      const scaleRatio = isPro && discardSupported ? Math.min(0.85, Math.max(0.18, (totalTabs * 4) / 100)) : 0;
-      ramBarFillEl.style.transform = `scaleX(${scaleRatio.toFixed(2)})`;
-      const autoOn = !currentState.settings || currentState.settings.autoRamTamer !== false;
-      if (autoRamToggleBtn) {
-        if (!isPro) {
-          autoRamToggleBtn.textContent = '🔒 Auto-Pilot';
-          autoRamToggleBtn.className = 'store-pill';
-        } else if (!discardSupported) {
-          autoRamToggleBtn.textContent = 'Tab Hibernation Unavailable';
-          autoRamToggleBtn.className = 'store-pill';
-        } else if (autoOn) {
-          autoRamToggleBtn.textContent = '● Auto-Pilot ON';
-          autoRamToggleBtn.className = 'store-pill';
-        } else {
-          autoRamToggleBtn.textContent = '○ Auto-Pilot Paused';
-          autoRamToggleBtn.className = 'store-pill risk';
-        }
-      }
-      ramDescEl.textContent = !discardSupported
-        ? `Tab hibernation is not supported in this browser · ${totalTabs} open tab${totalTabs === 1 ? '' : 's'}.`
-        : !isPro
-        ? trialInfo.isTrialExpired
-          ? 'Trial expired — upgrade to restore automatic tab hibernation.'
-          : 'Unlock Pro to automatically hibernate idle background tabs.'
-        : !autoOn
-        ? 'Auto-Pilot paused. Enable Auto-Hibernate or click Boost Browser Speed Now to snooze idle tabs.'
-        : discardedCount > 0
-        ? `Auto-Pilot active · ${discardedCount} background tab${discardedCount === 1 ? ' is' : 's are'} sleeping.`
-        : `Auto-Pilot active · ${totalTabs} open tabs monitored in background.`;
     }
 
     const upgradeCtaTextEl = document.getElementById('upgradeCtaText');
@@ -516,12 +442,17 @@ document.addEventListener('DOMContentLoaded', () => {
       }
       tierBadgeEl.className = 'status-pill pro';
       upgradeCtaBtn.style.display = 'none';
-      toggleLicenseDrawerBtn.style.display = 'none';
-      licenseDrawerEl.classList.remove('open');
-      if (popupChromeAutoVerifyBtn) popupChromeAutoVerifyBtn.style.display = 'none';
+      // P1-37: during the install trial a paid user may still need to link their plan,
+      // so keep the licence drawer and the Google button reachable until the trial is replaced.
+      const showTrialLink = Boolean(trialInfo.isActiveTrial && hasChromeIdentity);
+      document.body.classList.toggle('trial-link-mode', showTrialLink);
+      toggleLicenseDrawerBtn.style.display = showTrialLink ? 'flex' : 'none';
+      if (!showTrialLink) licenseDrawerEl.classList.remove('open');
+      if (popupChromeAutoVerifyBtn) popupChromeAutoVerifyBtn.style.display = showTrialLink ? 'block' : 'none';
+      if (popupChromeAutoVerifyNote) popupChromeAutoVerifyNote.style.display = showTrialLink ? 'block' : 'none';
     } else {
       document.body.classList.add('unactivated-mode');
-      document.body.classList.remove('pro-mode');
+      document.body.classList.remove('pro-mode', 'trial-link-mode');
       document.body.classList.toggle('trial-expired-mode', trialInfo.isTrialExpired);
       if (trialInfo.isTrialExpired) {
         tierBadgeEl.textContent = 'Trial Expired';
@@ -537,7 +468,12 @@ document.addEventListener('DOMContentLoaded', () => {
       if (popupChromeAutoVerifyBtn) {
         popupChromeAutoVerifyBtn.style.display = hasChromeIdentity ? 'block' : 'none';
       }
+      if (popupChromeAutoVerifyNote) {
+        popupChromeAutoVerifyNote.style.display = hasChromeIdentity ? 'block' : 'none';
+      }
       if (currentState.chromeAutoActivateResult && currentState.chromeAutoActivateResult.status === 'device_limit_reached') {
+        // The user already pressed the button to get here; hide the note so the message has room.
+        if (popupChromeAutoVerifyNote) popupChromeAutoVerifyNote.style.display = 'none';
         licenseDrawerEl.classList.add('open');
         licenseFeedbackEl.style.display = 'block';
         licenseFeedbackEl.style.color = '#d97706';
@@ -900,53 +836,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 1-Click "Keep Site Awake" Whitelist Toggle for Tab & RAM Tamer
-  if (keepSiteAwakeBtn) {
-    keepSiteAwakeBtn.addEventListener('click', () => {
-      if (!isUiProActive()) {
-        if (currentState.proActive) {
-          currentState.proActive = false;
-          renderState(currentState);
-        }
-        openProRequiredPrompt();
-        return;
-      }
-      if (!currentHostname) return;
-      chrome.runtime.sendMessage({ type: 'TOGGLE_NEVER_SNOOZE_SITE', hostname: currentHostname }, (res) => {
-        if (res && res.requiresPro) {
-          currentState.proActive = false;
-          renderState(currentState);
-          openProRequiredPrompt(res.error);
-          return;
-        }
-        if (res && res.ok) {
-          currentState.neverSnoozeSites = res.neverSnoozeSites;
-          updateSiteBarState();
-        }
-      });
-    });
-  }
-
-  // 1-Click Auto-Pilot Background RAM Tamer Toggle
-  if (autoRamToggleBtn) {
-    autoRamToggleBtn.addEventListener('click', () => {
-      if (!isUiProActive()) {
-        if (currentState.proActive) {
-          currentState.proActive = false;
-          renderState(currentState);
-        }
-        openProRequiredPrompt('🔒 Tab & RAM Tamer Auto-Pilot requires an active Pro subscription.');
-        return;
-      }
-      chrome.runtime.sendMessage({ type: 'TOGGLE_SETTING', settingKey: 'autoRamTamer' }, (res) => {
-        if (res && res.ok && res.settings) {
-          currentState.settings = res.settings;
-          renderState(currentState);
-        }
-      });
-    });
-  }
-
   if (upgradeCtaBtn) {
     upgradeCtaBtn.addEventListener('click', () => {
       chrome.tabs.create({ url: 'https://sweeprdeepblock.com/order?utm_source=extension&utm_medium=popup' });
@@ -984,7 +873,6 @@ document.addEventListener('DOMContentLoaded', () => {
         } else if (tabsTotal > 0) {
           ramHeadlineEl.textContent = `${tabsTotal} tabs`;
         }
-        ramBarFillEl.style.transform = 'scaleX(0.18)';
         if (ramHeadlineEl.animate) {
           ramHeadlineEl.animate(
             [
@@ -999,14 +887,7 @@ document.addEventListener('DOMContentLoaded', () => {
         } else {
           currentState.settings = { ...(currentState.settings || {}), autoRamTamer: true };
         }
-        if (autoRamToggleBtn) {
-          autoRamToggleBtn.textContent = '● Auto-Pilot ON';
-          autoRamToggleBtn.className = 'store-pill';
-        }
-        if (res.sessions && savedTabsCountEl) {
-          currentState.cloudTabSessions = res.sessions;
-          savedTabsCountEl.textContent = String(res.sessions.length);
-        }
+        if (res.sessions) currentState.cloudTabSessions = res.sessions;
       }
     });
   });
@@ -1168,8 +1049,6 @@ document.addEventListener('DOMContentLoaded', () => {
       return;
     }
     popupActivationInFlight = true;
-    activateKeyBtn.textContent = '...';
-    activateKeyBtn.disabled = true;
     licenseFeedbackEl.style.display = 'block';
     licenseFeedbackEl.style.color = '#9ca3af';
     licenseFeedbackEl.textContent = 'Verifying subscription...';
@@ -1178,8 +1057,6 @@ document.addEventListener('DOMContentLoaded', () => {
       try {
         const finalRes =
           res && typeof res === 'object' ? res : await directVerifyFromPopup(key);
-        activateKeyBtn.textContent = 'Unlock';
-        activateKeyBtn.disabled = false;
         if (finalRes && finalRes.ok && finalRes.valid) {
           await chrome.storage.local.set({ draftLicenseKey: '', licenseDrawerOpen: false });
           currentState.proActive = true;
@@ -1216,20 +1093,21 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  activateKeyBtn.addEventListener('click', handlePopupActivate);
   if (popupChromeAutoVerifyBtn && hasChromeIdentity) {
     popupChromeAutoVerifyBtn.addEventListener('click', () => {
       if (popupActivationInFlight) return;
       popupActivationInFlight = true;
       popupChromeAutoVerifyBtn.disabled = true;
       popupChromeAutoVerifyBtn.textContent = 'Checking Chrome account...';
+      // The note has done its job once the button is pressed; hide it so the feedback line has room.
+      if (popupChromeAutoVerifyNote) popupChromeAutoVerifyNote.style.display = 'none';
       licenseFeedbackEl.style.display = 'block';
       licenseFeedbackEl.style.color = '#9ca3af';
       licenseFeedbackEl.textContent = 'Verifying paid subscription via Google account...';
       chrome.runtime.sendMessage({ type: 'CHROME_GOOGLE_AUTO_ACTIVATE', interactive: true }, (res) => {
         popupActivationInFlight = false;
         popupChromeAutoVerifyBtn.disabled = false;
-        popupChromeAutoVerifyBtn.textContent = 'Verify with Chrome Google account';
+        popupChromeAutoVerifyBtn.textContent = 'Find my paid plan with my Google email';
         if (res && res.ok && res.valid) {
           licenseFeedbackEl.style.display = 'block';
           licenseFeedbackEl.style.color = '#10b981';
@@ -1277,7 +1155,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!popupQrSvg) return;
     popupQrSvg.textContent = '';
     const span = document.createElement('span');
-    span.style.fontSize = '10px';
+    span.style.fontSize = '12px';
     span.style.color = color;
     span.textContent = text;
     popupQrSvg.appendChild(span);
@@ -1695,14 +1573,6 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (openDashboardBtn) openDashboardBtn.addEventListener('click', () => setPopupMenuVisible(true));
-  if (openFullSessionsBtn) {
-    openFullSessionsBtn.addEventListener('click', () => {
-      setPopupMenuTab('lists');
-      setPopupListSubTab('sessions');
-      setPopupMenuVisible(true);
-    });
-  }
   if (openCustomModulesBtn) openCustomModulesBtn.addEventListener('click', () => setPopupMenuVisible(true));
 
   if (openTestLabBtn) {

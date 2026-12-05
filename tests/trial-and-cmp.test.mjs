@@ -626,6 +626,151 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.ok(offline.registeredScripts.has('deepstealth-main'));
   });
 
+  test('P1-37: install and browser start never call Google identity; the button does', async () => {
+    let trialStartCalls = 0;
+    const trialFetch = async (url, init, nowMs) => {
+      if (url.endsWith('/api/trial/start')) {
+        trialStartCalls += 1;
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            ok: true,
+            requiresCard: false,
+            trialKey: 'SWEEPR-DB-7D01-AAAA-BBBB',
+            status: 'trialing',
+            plan: 'trial_7d',
+            trialStartedAt: nowMs,
+            trialExpiresAt: nowMs + 7 * DAY_MS,
+            maxDevices: 5
+          })
+        };
+      }
+      if (url.includes('license-verify') || url.includes('verify-key')) {
+        // Model the real verify endpoint: the server trial key is valid and trialing.
+        const key = new URL(url).searchParams.get('key');
+        if (key === 'SWEEPR-DB-7D01-AAAA-BBBB') {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              valid: true,
+              status: 'trialing',
+              plan: 'trial_7d',
+              licenseKey: key,
+              expiresAt: new Date(nowMs + 7 * DAY_MS).toISOString(),
+              devices_used: 1,
+              devices_max: 5
+            })
+          };
+        }
+        if (key === 'SWEEPR-DB-PAID-CCCC-DDDD') {
+          return {
+            ok: true,
+            status: 200,
+            json: async () => ({
+              valid: true,
+              status: 'active',
+              plan: 'annual',
+              licenseKey: key,
+              expiresAt: '2027-12-01T00:00:00.000Z',
+              devices_used: 1,
+              devices_max: 5
+            })
+          };
+        }
+        return { ok: false, status: 404, json: async () => ({ valid: false }) };
+      }
+      if (url.includes('chrome-auto-activate')) {
+        return {
+          ok: true,
+          status: 200,
+          json: async () => ({
+            valid: true,
+            licenseKey: 'SWEEPR-DB-PAID-CCCC-DDDD',
+            status: 'active',
+            plan: 'annual',
+            expiresAt: '2027-12-01T00:00:00.000Z',
+            email_masked: 'p***@example.com',
+            devices_used: 1,
+            devices_max: 5
+          })
+        };
+      }
+      return { ok: false, status: 404, json: async () => ({ ok: false }) };
+    };
+    const countIdentity = (h, grantToken = '') => {
+      const counts = { profile: 0, token: 0 };
+      const identity = h.ctx.chrome.identity;
+      const origProfile = identity.getProfileUserInfo;
+      const origToken = identity.getAuthToken;
+      identity.getProfileUserInfo = (...args) => {
+        counts.profile += 1;
+        return origProfile(...args);
+      };
+      identity.getAuthToken = (...args) => {
+        counts.token += 1;
+        if (grantToken) return args[1](grantToken);
+        return origToken(...args);
+      };
+      return counts;
+    };
+
+    const h = createBackgroundHarness({ fetchHandler: trialFetch });
+    const counts = countIdentity(h, 'fake-google-token');
+    await h.ctx.enforceStoredSubscriptionIntegrity();
+    for (const fn of h.listeners.onInstalled) {
+      await fn({ reason: 'install' });
+    }
+    for (const fn of h.listeners.onStartup) {
+      await fn();
+    }
+    assert.equal(counts.profile, 0, 'install and startup must not read the Chrome profile email');
+    assert.equal(counts.token, 0, 'install and startup must not request a Google token');
+    assert.equal(
+      h.fetchCalls.filter((c) => c.url.includes('chrome-auto-activate')).length,
+      0,
+      'install and startup must not call the Google auto-activate endpoint'
+    );
+    assert.equal(trialStartCalls, 1, 'install still starts the 7-day trial');
+    assert.equal(h.localStore.subscriptionStatus, 'trialing');
+
+    // A paid user who reinstalled is now on the install trial. Pressing the button must still ask Google
+    // and let the paid licence replace the trial (no "alreadyActive" short-circuit for trial keys).
+    const trialKeyBefore = h.localStore.licenseKey;
+    assert.equal(trialKeyBefore, 'SWEEPR-DB-7D01-AAAA-BBBB', 'install stored the server trial key');
+    assert.equal(
+      h.syncStore.sweeprLicenseBackup && h.syncStore.sweeprLicenseBackup.licenseKey,
+      'SWEEPR-DB-7D01-AAAA-BBBB',
+      'trial-start sync backed up the server trial key (the realistic state before a press)'
+    );
+    const pressed = await h.sendPopupMessage({ type: 'CHROME_GOOGLE_AUTO_ACTIVATE', interactive: true });
+    assert.equal(counts.token, 1, 'pressing the button during the trial requests a Google token once');
+    assert.equal(
+      h.fetchCalls.filter((c) => c.url.includes('chrome-auto-activate')).length,
+      1,
+      'pressing the button during the trial calls the auto-activate endpoint once'
+    );
+    assert.ok(pressed && pressed.ok && pressed.valid, 'button press succeeds');
+    assert.notEqual(pressed.alreadyActive, true, 'trial must not be reported as already active');
+    assert.notEqual(h.localStore.licenseKey, trialKeyBefore);
+    assert.equal(h.localStore.licenseKey, 'SWEEPR-DB-PAID-CCCC-DDDD', 'paid licence replaces the trial key');
+    assert.equal(h.localStore.subscriptionStatus, 'active');
+    assert.equal(h.localStore.plan, 'annual');
+    assert.equal(h.localStore.proActive, true);
+
+    // Once on the paid plan, a second press is a no-op and does not ask Google again.
+    const again = await h.sendPopupMessage({ type: 'CHROME_GOOGLE_AUTO_ACTIVATE', interactive: true });
+    assert.equal(again && again.alreadyActive, true);
+    assert.equal(counts.token, 1, 'a paid user is not sent to Google again');
+
+    // The user-initiated button path still asks Chrome for a Google token (fresh, non-Pro install).
+    const h2 = createBackgroundHarness();
+    const counts2 = countIdentity(h2);
+    await h2.sendPopupMessage({ type: 'CHROME_GOOGLE_AUTO_ACTIVATE', interactive: true });
+    assert.equal(counts2.token, 1, 'pressing the button requests a Google token once');
+  });
+
   test('2. Active trial allows RAM Tamer, 5-device sync, OTA delta, and gates all 5 Pro features on simulated 7-day expiry (immediate, alarm, and cold restart)', async () => {
     const startMs = Date.UTC(2026, 10, 1, 12, 0, 0);
     const h = createBackgroundHarness({
@@ -879,7 +1024,7 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
       welActive.byId.get('welcomeStatusBadge').textContent,
       /^Your 7-day trial is on\. Day 8: blocking pauses unless you subscribe\.$/
     );
-    assert.match(welActive.byId.get('welcomeTrialBannerTitle').textContent, /4 days, 5 hours remaining/);
+    assert.match(welActive.byId.get('welcomeTrialBannerTitle').textContent, /^Pro trial: 4 days 5 hours left$/);
     assert.equal(welActive.byId.get('welcomeKeyFeedback').textContent.includes('Paid Pro Subscription Verified'), false);
     assert.equal(welActive.byId.get('welcomeTabSetup').classList.contains('active'), true, 'day 3 of trial defaults to Set up');
     assert.equal(welActive.byId.get('welcomePanelBuy').classList.contains('hidden'), true);
