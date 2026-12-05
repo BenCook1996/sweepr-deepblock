@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="128x128" href="/icon-128.png">
   <link rel="apple-touch-icon" href="/icon-128.png">
-  <meta name="description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
+  <meta name="description" content="Searching for how to block 1337x ads? Sweepr DeepBlock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
   <meta name="theme-color" content="#0F172A" />
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -19,11 +19,11 @@
   <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
 
   <meta property="og:type" content="article" />
-  <meta property="og:site_name" content="SWEEPR Deepblock" />
+  <meta property="og:site_name" content="Sweepr DeepBlock" />
   <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="https://sweeprdeepblock.com/solutions/1337x-torrent-indexer-block-video-ads" />
   <meta property="og:title" content="1337x Ads Blocker (2026): Stop 1337x Popunders &amp; Fake Downloads" />
-  <meta property="og:description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
+  <meta property="og:description" content="Searching for how to block 1337x ads? Sweepr DeepBlock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
   <meta property="og:image" content="https://sweeprdeepblock.com/og/solutions-1337x-torrent-indexer-block-video-ads.png" />
   <meta property="og:image:alt" content="1337x Ads Blocker (2026): Stop 1337x Popunders &amp; Fake Downloads" />
 
@@ -31,13 +31,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://sweeprdeepblock.com/solutions/1337x-torrent-indexer-block-video-ads" />
   <meta name="twitter:title" content="1337x Ads Blocker (2026): Stop 1337x Popunders &amp; Fake Downloads" />
-  <meta name="twitter:description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
+  <meta name="twitter:description" content="Searching for how to block 1337x ads? Sweepr DeepBlock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/solutions-1337x-torrent-indexer-block-video-ads.png" />
 
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://sweeprdeepblock.com/solutions"},{"@type":"ListItem","position":3,"name":"1337x Torrents: Block Video Ads (2026) | SWEEPR Deepblock","item":"https://sweeprdeepblock.com/solutions/1337x-torrent-indexer-block-video-ads"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Solutions","item":"https://sweeprdeepblock.com/solutions"},{"@type":"ListItem","position":3,"name":"1337x Torrents: Block Video Ads (2026) | Sweepr DeepBlock","item":"https://sweeprdeepblock.com/solutions/1337x-torrent-indexer-block-video-ads"}]}</script>
   
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SWEEPR Deepblock","operatingSystem":"Windows, macOS, iOS, Android, Chrome, Edge, Firefox, Safari, Brave, Opera","applicationCategory":"BrowserApplication","offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"1.99","highPrice":"89.99","offerCount":"4","validFrom":"2026-01-01","priceValidUntil":"2027-12-31","availability":"https://schema.org/InStock","url":"https://sweeprdeepblock.com/pricing"},"softwareVersion":"1.4.1"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sweepr DeepBlock","operatingSystem":"Windows, macOS, Android, Chrome, Edge, Firefox, Brave, Opera","applicationCategory":"BrowserApplication","offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"1.99","highPrice":"89.99","offerCount":"4","validFrom":"2026-01-01","priceValidUntil":"2027-12-31","availability":"https://schema.org/InStock","url":"https://sweeprdeepblock.com/pricing"},"softwareVersion":"1.4.1"}</script>
   <link rel="stylesheet" href="/style.css" />
   
   <script>
@@ -84,6 +84,10 @@
     /* P1-22 (TR-118): CSS-only link contrast fix on this dark page. Copy and markup unchanged. */
     main a:not([style]) { color: #34d399; }
     main footer > div:not([style]) { color: #94a3b8; }
+    /* D5 (P1-22 follow-up, owner-approved): body is a flex column in style.css, so the auto side margins
+       shrink the main element to its content (378px) on 320-360px screens. Fill the width minus the 48px side padding;
+       the inline max-width:960px still caps it on wider screens. */
+    main { width: calc(100% - 48px); }
   </style>
 </head>
 <body style="font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#f8fafc;margin:0;line-height:1.65;">
@@ -92,12 +96,11 @@
     <nav style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
       <a href="/tools/test-lab" style="color:#94a3b8;text-decoration:none;">Adblock Test</a>
       <a href="/pricing" style="color:#94a3b8;text-decoration:none;">Pricing</a>
-      <a href="/download" style="color:#cbd5e1;text-decoration:none;font-weight:600;">Free Extension</a>
+      <a href="/download" style="color:#cbd5e1;text-decoration:none;font-weight:600;">Download</a>
       <a data-cta-text="Get SWEEPR Deepblock Pro →" rel="nofollow" href="/order?plan=annual" style="background:#10b981;color:#042f2e;font-weight:700;padding:8px 16px;border-radius:8px;text-decoration:none;">Get Sweepr DeepBlock Pro &rarr;</a>
     </nav>
   </header>
   <main style="max-width:960px;margin:0 auto;padding:42px 24px;">
-    <span style="display:inline-block;background:rgba(16,185,129,0.15);color:#10b981;padding:4px 12px;border-radius:999px;font-size:0.8rem;font-weight:700;margin-bottom:12px;">Sweepr DeepBlock v1.4.1 • 2026 Verified Guide</span>
     <h1 style="font-size:2.1rem;line-height:1.22;margin:0 0 16px;">How to Block 1337x Ads, Pop-Under Redirects &amp; Fake Download Overlays (2026)</h1>
     <p style="font-size:1.1rem;color:#94a3b8;margin-bottom:28px;">Tired of invisible click-jacking overlays, new-tab pop-unders, and deceptive download buttons when browsing 1337x? Sweepr DeepBlock neutralizes 1337x ads at both the Manifest V3 network layer and the MAIN-world JavaScript layer.</p>
     <aside aria-label="Security Advisory Disclaimer" style="margin:18px 0;padding:14px 18px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);border-radius:10px;font-size:0.88rem;color:#fde68a;">
@@ -156,7 +159,7 @@
     <ol>
       <li><strong>Install the Extension:</strong> Add <a data-cta-text="SWEEPR Deepblock" href="/download">Sweepr DeepBlock</a> to Chrome, Firefox, Edge, Brave, Opera, Vivaldi, Arc or Orion. Safari is in App Store review.</li>
       <li><strong>Activate Pro Protection Modules:</strong> Enable Video &amp; Page Ad Blocking, Auto-Decline Cookie Pop-Ups, and Tracker-Free Links in the toolbar popup.</li>
-      <li><strong>Reload 1337x Torrents:</strong> Open 1337x Torrent & P2P Indexer or run the <a href="/tools/test-lab">8-check Test Lab</a> to confirm full DeepStealth protection.</li>
+      <li><strong>Reload 1337x Torrents:</strong> Open 1337x Torrent & P2P Indexer, or run the <a href="/tools/test-lab">8-check Test Lab</a> to test your ad blocker in this browser.</li>
     </ol>
     <h2 style="margin-top:36px;">Frequently Asked Questions</h2>
     <div style="background:#111827;border:1px solid #1e293b;border-radius:10px;padding:18px;margin:14px 0;"><h3 style="margin:0 0 8px;">How do I block 1337x ads and pop-under redirects on Chrome, Firefox, and Brave?</h3><p style="margin:0;color:#cbd5e1;">Install Sweepr DeepBlock to block 1337x ad-serving domains via declarativeNetRequest while neutralizing window.open click-jacking traps and fake download button overlays before they can trigger redirects.</p></div>
@@ -177,7 +180,6 @@
     
     <section style="margin-top:36px;padding-top:24px;border-top:1px solid #1e293b;">
       <h2 style="font-size:1.3rem;margin:0 0 8px;">Related Browser Setups, Platform Solutions &amp; Guides</h2>
-      <p style="color:#94a3b8;font-size:0.92rem;margin:0 0 16px;">Explore verified 2026 Sweepr DeepBlock configurations across popular platforms, browsers, and privacy benchmarks:</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
         <a href="/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock" style="display:block;background:#111827;border:1px solid #1e293b;border-radius:10px;padding:12px 14px;text-decoration:none;color:#f8fafc;">
           <div style="font-size:0.75rem;color:#10b981;font-weight:700;margin-bottom:4px;">Related Guide</div>
