@@ -3067,6 +3067,41 @@ function sendNotFoundPage(req, res) {
   return res.end(req?.method === 'HEAD' ? undefined : html);
 }
 
+// P1-30 / TR-137: 410 body only. Headers, status and the retired path list are unchanged.
+// Links allowed by TR-137: /, /download and /support only. No canonical, no JSON-LD, no index robots.
+const GONE_410_HTML = `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page removed | Sweepr DeepBlock</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
+  <link rel="stylesheet" href="/style.css?v=20261122">
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between" aria-label="Main">
+    <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
+      <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
+      <span class="font-extrabold text-sm sm:text-xl tracking-tight text-gray-900 truncate">Sweepr <span class="text-emerald-600">DeepBlock</span></span>
+    </a>
+  </nav>
+  <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-2xl mx-auto flex items-center justify-center">
+    <div class="glass-card bg-white border border-gray-200 rounded-2xl p-8 sm:p-10 text-center space-y-5 shadow-lg w-full">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">I removed this page</h1>
+      <p class="text-sm sm:text-base text-gray-600 leading-relaxed">It was cut while I cleaned up the site. What you wanted is probably here:</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="/" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Home</a>
+        <a href="/download" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 no-underline">Download</a>
+        <a href="/support" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 no-underline">Support</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>`;
+
 function sendGonePage(req, res) {
   res.writeHead(410, {
     'Content-Type': 'text/html; charset=utf-8',
@@ -3079,7 +3114,7 @@ function sendGonePage(req, res) {
   return res.end(
     req?.method === 'HEAD'
       ? undefined
-      : '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>410 Gone | Sweepr DeepBlock</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed. Visit <a href="/">Sweepr DeepBlock</a>.</p></body></html>'
+      : GONE_410_HTML
   );
 }
 
