@@ -31,6 +31,21 @@
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/setup-brave-browser-deepstealth.png">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
+  <style id="desktopOnlyStickyCss">
+    body:not(.desktop-only) .desktop-only-copy,
+    body:not(.desktop-only) .sticky-sub-desktop,
+    body:not(.desktop-only) .desktop-only-fallback { display: none; }
+    @media (max-width: 767.98px) {
+      body.desktop-only #mobileStickyDownloadBtn,
+      body.desktop-only .sticky-sub-default { display: none; }
+    }
+    .desktop-only-fallback { position: absolute; left: 0; right: 0; bottom: 100%; background: #fff; border-top: 1px solid #e5e7eb; padding: 10px 16px; box-shadow: 0 -8px 20px rgba(0,0,0,.08); }
+    .desktop-only-fallback[hidden] { display: none; }
+    .desktop-only-fallback-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .desktop-only-fallback label { font-size: 13px; font-weight: 600; color: #111827; }
+    .desktop-only-fallback-close { min-width: 44px; min-height: 44px; margin: -10px -12px -10px 0; background: none; border: 0; font-size: 13px; font-weight: 700; color: #047857; cursor: pointer; }
+    .desktop-only-fallback input { display: block; width: 100%; min-height: 44px; padding: 8px 10px; font-size: 16px; color: #111827; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; }
+  </style>
   <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Browser Setups","item":"https://sweeprdeepblock.com/setup"},{"@type":"ListItem","position":3,"name":"Brave Browser Setup","item":"https://sweeprdeepblock.com/setup/brave-browser-deepstealth"}]},{"@type":"SoftwareApplication","@id":"https://sweeprdeepblock.com/#software","name":"SWEEPR Deepblock","softwareVersion":"1.4.1","url":"https://sweeprdeepblock.com/setup/brave-browser-deepstealth","downloadUrl":"https://sweeprdeepblock.com/download","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","applicationCategory":"SecurityApplication","featureList":"36,019 static Manifest V3 declarativeNetRequest rules, GDPR cookie consent auto-rejection, URL tracking parameter stripping, Element Zapper, Anti-Adblock stealth, and Total Tab & RAM Tamer","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"},"publisher":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"},"offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"89.99","priceCurrency":"GBP","offerCount":"4","url":"https://sweeprdeepblock.com/pricing","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","offers":[{"@type":"Offer","name":"Monthly Plan (1st Month Intro)","price":"1.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=monthly"},{"@type":"Offer","name":"6-Month Plan","price":"19.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=six_month"},{"@type":"Offer","name":"Annual Pro Plan","price":"29.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=annual"},{"@type":"Offer","name":"Sweepr Complete Security Suite (Annual Bundle)","price":"89.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=suite_annual"}]}},{"@type":"TechArticle","headline":"Brave Browser Setup (2026): Non-Stacking Shields Guide, Cookie Auto-Reject & Tab Tamer","description":"Should you add an adblocker extension to Brave? Avoid stacking with Brave Aggressive Shields—use SWEEPR Deepblock v1.4.1 cleanly for CMP auto-reject & Tab RAM Tamer.","url":"https://sweeprdeepblock.com/setup/brave-browser-deepstealth","datePublished":"2026-11-22","dateModified":"2026-11-23","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"},"publisher":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"}}]}</script>
@@ -90,7 +105,7 @@
     }
   </script>
 </head>
-<body class="text-gray-800">
+<body class="text-gray-800 desktop-only">
     <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between">
     <div class="flex items-center gap-2 md:gap-8 min-w-0">
       <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
@@ -165,26 +180,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Brave Browser Setup</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Brave Shields • Anti-Stacking Advisory</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Brave Browser Setup (2026): Non-Stacking Shields Guide, Cookie Auto-Reject &amp; Tab Tamer</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Brave already includes a fast Rust-based ad blocker. Never stack Brave Aggressive Shields with another network blocker—here is when Brave Shields alone is enough and how to add SWEEPR Deepblock cleanly without breaking YouTube.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Chrome Web Store &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Brave Shields already blocks most ads and can hide cookie notices. If that is enough, you do not need me. Add Sweepr DeepBlock if you want Reject clicked for you on 160 cookie consent tools, and set Shields to Standard first.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Brave in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Set Shields to <strong>Standard</strong> in <code>brave://settings/shields</code>, not Aggressive. Then add Sweepr DeepBlock from the Chrome Web Store.<div class="mt-3"><a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Brave &rarr;</a></div></li>
+        <li>On youtube.com, click the Brave lion icon. If you want Sweepr DeepBlock to handle YouTube alone, turn Shields off for that site.</li>
+        <li>Your 7-day Pro trial starts on install, no card. Then open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a> with Shields on Standard to check only one blocker is running.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Brave may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. The Chrome Web Store version, my Windows installer and my ZIP download also ask to see your email address. <a href="/download#permissions" class="text-emerald-700 underline font-semibold">See every permission and why</a>, or <a href="/privacy" class="text-emerald-700 underline font-semibold">read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Set Shields to Standard first, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a> in Brave to see what Sweepr DeepBlock adds.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Should You Stack SWEEPR Deepblock on Top of Brave Shields?</h2>
@@ -193,8 +214,26 @@
 
     <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Candid Guidance: When Brave Shields Alone Is Enough</h2>
-      <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Built-in Rust Shields already cover basics:</strong> If you only need network ad/tracker blocking and do not want 5-device cross-browser sync (Chrome, Edge, Firefox, Opera), interactive Element Zapper, or <code>chrome.tabs.discard</code> tab hibernation, Brave Aggressive Shields + <code>EasyList Cookie</code> may be all you need—read our <a href="/vs/brave-shields" class="text-amber-900 underline font-semibold">SWEEPR vs Brave Shields comparison</a>.</li><li><strong>Focused v1.4.1 scope:</strong> SWEEPR Deepblock v1.4.1 does not bundle shopping-review scanners or search-rewrite clutter; its value on Brave is active CMP Reject-All automation, Element Zapper, URL param stripping, and unified Pro sync.</li></ul></div>
+      <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Built-in Rust Shields already cover basics:</strong> If you only need network ad/tracker blocking and do not want 5-device cross-browser sync (Chrome, Edge, Firefox, Opera), interactive Element Zapper, or <code>chrome.tabs.discard</code> tab hibernation, Brave Aggressive Shields + <code>EasyList Cookie</code> may be all you need—read our <a href="/vs/brave-shields" class="text-amber-900 underline font-semibold">SWEEPR vs Brave Shields comparison</a>.</li><li><strong>Focused v1.4.1 scope:</strong> On Brave, the part I built adds to Shields: it clicks Reject on 160 cookie consent tools, cuts 229 tracking tags from links, and lets you zap page elements you pick. There is no shopping-review scanner.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why should I avoid running SWEEPR Deepblock alongside Brave Aggressive Shields?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Dual scriptlet and cosmetic injection causes race conditions on video players and triggers YouTube anti-adblock walls.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">What does SWEEPR Deepblock add that Brave Shields does not do natively?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Programmatic Shadow-DOM Reject-All cookie clicking with scroll-unlock, an interactive Element Zapper, Alt+Shift+Z idle tab hibernation (chrome.tabs.discard), and a single 5-device Pro license shared with Chrome, Edge, Firefox, and Opera.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">What should I change if YouTube shows an adblock warning on Brave?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Click the Brave Lion icon on youtube.com to turn Shields OFF so only one blocker runs, clear youtube.com cookies, and reload.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -220,48 +259,6 @@
       </div>
     </section>
 
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Non-Stacking Setup on Brave</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">3 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open <code>brave://settings/shields</code> and set Trackers &amp; ads blocking to <strong>Standard</strong> (avoid Aggressive when running any blocker extension). On <code>youtube.com</code>, click the Brave Lion icon and toggle Shields <strong>OFF</strong> if letting SWEEPR handle YouTube stealth solo.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> (Chromium 116+).</li>
-        <li>Your no-card 7-day full Pro trial starts automatically on install (with automated cookie banner rejection, URL tracking parameter stripping, Element Zapper, and <code>Alt+Shift+Z</code> Tab &amp; RAM Tamer active; activate your Pro key before day 7 to keep Pro unlocked), then verify at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why should I avoid running SWEEPR Deepblock alongside Brave Aggressive Shields?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Dual scriptlet and cosmetic injection causes race conditions on video players and triggers YouTube anti-adblock walls.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">What does SWEEPR Deepblock add that Brave Shields does not do natively?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Programmatic Shadow-DOM Reject-All cookie clicking with scroll-unlock, an interactive Element Zapper, Alt+Shift+Z idle tab hibernation (chrome.tabs.discard), and a single 5-device Pro license shared with Chrome, Edge, Firefox, and Opera.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">What should I change if YouTube shows an adblock warning on Brave?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Click the Brave Lion icon on youtube.com to turn Shields OFF so only one blocker runs, clear youtube.com cookies, and reload.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-      <div class="space-y-2 max-w-2xl">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.1</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Block Ads, Cookie Banners &amp; Trackers Across 5 Devices</h2>
-        <p class="text-sm text-gray-600 leading-relaxed">36,019 static declarativeNetRequest rules (20,000 EasyList ads &amp; trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 queryTransform stripping 229 tracking parameters) plus 100 OTA delta rules and 10-minute background tab hibernation. Pro starts at £1.99 for month 1 (then £4.99/mo), £19.99/6mo, or £29.99/yr with 14-day refund protection.</p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
-        <a href="/download" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Download Extension</a>
-        <a href="/pricing" class="btn px-5 py-3 rounded-xl font-bold text-sm bg-gray-100 hover:bg-gray-200 text-gray-800 justify-center no-underline">Compare Pro Plans</a>
-      </div>
-    </section>
-
     <section data-sweepr-related="1" class="mt-10 pt-8 border-t border-slate-200 space-y-4">
       <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">Related Browser Setups &amp; Guides</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -283,24 +280,15 @@
       </a>
       </div>
     </section>
-      <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
-      <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a href="/tools/test-lab" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">1. Verify Now</div>
-          <div class="text-base font-bold text-gray-900">Run the 8-check Test Lab &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">4 blocking and 4 stealth checks. None look for Sweepr DeepBlock itself. For a second opinion, try d3ward toolz.</p>
-        </a>
-        <a href="/download" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">2. Try Free</div>
-          <div class="text-base font-bold text-gray-900">Start 7-Day Trial &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Install in 1 click with no credit card needed.</p>
-        </a>
-        <a href="/pricing" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Compare Plans</div>
-          <div class="text-base font-bold text-gray-900">See Flat Pricing &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Keep renewals flat with 1-click portal cancellation.</p>
-        </a>
+
+    <section aria-labelledby="nextStepHeading" class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div class="space-y-2 max-w-2xl">
+        <h2 id="nextStepHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Keep Shields on Standard and add the Reject clicks</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">Add it to Brave from the Chrome Web Store and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund. Cancel in 1 click from your account.</p>
+      </div>
+      <div class="flex flex-col gap-2 shrink-0 w-full md:w-auto">
+        <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Add to Brave &rarr;</a>
+        <a href="/pricing" class="inline-flex items-center justify-center min-h-[44px] text-sm font-semibold text-emerald-700 underline">See all plans and prices</a>
       </div>
     </section>
   </main>
@@ -335,12 +323,98 @@
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
       <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
-      <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div class="sticky-sub-default text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div id="copyInstallLinkHint" class="sticky-sub-desktop text-[11px] font-semibold text-emerald-700 truncate">Brave phone apps: no add-ons</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
       <span>Install Now</span>
       <svg class="arrow-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
+    <button type="button" id="copyInstallLinkBtn" class="desktop-only-copy btn btn-go !h-11 min-h-[44px] !px-2 !rounded-xl text-xs gap-1.5 shrink-0" data-install-path="/download?install=1" aria-describedby="copyInstallLinkHint" aria-controls="copyInstallLinkFallback"><span id="copyInstallLinkLabel">Copy install link</span></button>
+    <span id="copyInstallLinkStatus" class="sr-only" role="status" aria-live="polite"></span>
+    <div id="copyInstallLinkFallback" class="desktop-only-fallback" hidden>
+      <div class="desktop-only-fallback-head">
+        <label for="copyInstallLinkUrl">Copy this link and open it on your computer:</label>
+        <button type="button" id="copyInstallLinkClose" class="desktop-only-fallback-close">Close</button>
+      </div>
+      <input id="copyInstallLinkUrl" type="text" readonly value="/download?install=1">
+    </div>
   </div>
+  <script>
+  (function () {
+    var btn = document.getElementById('copyInstallLinkBtn');
+    if (!btn || !document.body.classList.contains('desktop-only')) return;
+    var label = document.getElementById('copyInstallLinkLabel');
+    var status = document.getElementById('copyInstallLinkStatus');
+    var panel = document.getElementById('copyInstallLinkFallback');
+    var field = document.getElementById('copyInstallLinkUrl');
+    var closeBtn = document.getElementById('copyInstallLinkClose');
+    var url = new URL(btn.getAttribute('data-install-path') || '/download?install=1', window.location.origin).href;
+    var timer = 0;
+    field.value = url;
+    function track(method) {
+      if (typeof window.sweeprTrackEvent === 'function') {
+        window.sweeprTrackEvent('install_link_copied', { copy_method: method, source_page: window.location.pathname || '/' });
+      }
+    }
+    function done(method, text, note) {
+      panel.hidden = true;
+      label.textContent = text;
+      status.textContent = note;
+      clearTimeout(timer);
+      timer = setTimeout(function () { label.textContent = 'Copy install link'; status.textContent = ''; }, 3000);
+      track(method);
+    }
+    function showFallback() {
+      clearTimeout(timer);
+      label.textContent = 'Copy install link';
+      panel.hidden = false;
+      status.textContent = 'Could not copy the link. It is shown above the button. Copy it and open it on your computer.';
+      try { field.focus({ preventScroll: true }); field.select(); } catch (e) {}
+    }
+    function legacyCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok === true;
+    }
+    closeBtn.addEventListener('click', function () { panel.hidden = true; status.textContent = ''; btn.focus(); });
+    btn.addEventListener('click', function () {
+      // Every API call below runs synchronously inside the tap, with no await first.
+      var p = null;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+        try { p = navigator.clipboard.writeText(url); } catch (e) { p = null; }
+      }
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          done('clipboard', 'Link copied', 'Install link copied. Paste it into a browser on your computer.');
+        }, showFallback);
+        return;
+      }
+      if (legacyCopy()) {
+        done('legacy', 'Link copied', 'Install link copied. Paste it into a browser on your computer.');
+        return;
+      }
+      var s = null;
+      if (typeof navigator.share === 'function') {
+        try { s = navigator.share({ title: 'Sweepr DeepBlock install link', url: url }); } catch (e) { s = null; }
+      }
+      if (s && typeof s.then === 'function') {
+        s.then(function () {
+          done('share', 'Link shared', 'Install link shared. Open it on your computer.');
+        }, showFallback);
+        return;
+      }
+      showFallback();
+    });
+  })();
+  </script>
 </body>
 </html>

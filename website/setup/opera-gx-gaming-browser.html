@@ -31,6 +31,21 @@
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/setup-opera-gx-gaming-browser.png">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
+  <style id="desktopOnlyStickyCss">
+    body:not(.desktop-only) .desktop-only-copy,
+    body:not(.desktop-only) .sticky-sub-desktop,
+    body:not(.desktop-only) .desktop-only-fallback { display: none; }
+    @media (max-width: 767.98px) {
+      body.desktop-only #mobileStickyDownloadBtn,
+      body.desktop-only .sticky-sub-default { display: none; }
+    }
+    .desktop-only-fallback { position: absolute; left: 0; right: 0; bottom: 100%; background: #fff; border-top: 1px solid #e5e7eb; padding: 10px 16px; box-shadow: 0 -8px 20px rgba(0,0,0,.08); }
+    .desktop-only-fallback[hidden] { display: none; }
+    .desktop-only-fallback-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .desktop-only-fallback label { font-size: 13px; font-weight: 600; color: #111827; }
+    .desktop-only-fallback-close { min-width: 44px; min-height: 44px; margin: -10px -12px -10px 0; background: none; border: 0; font-size: 13px; font-weight: 700; color: #047857; cursor: pointer; }
+    .desktop-only-fallback input { display: block; width: 100%; min-height: 44px; padding: 8px 10px; font-size: 16px; color: #111827; background: #f9fafb; border: 1px solid #d1d5db; border-radius: 8px; }
+  </style>
   <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Browser Setups","item":"https://sweeprdeepblock.com/setup"},{"@type":"ListItem","position":3,"name":"Opera & Opera GX","item":"https://sweeprdeepblock.com/setup/opera-gx-gaming-browser"}]},{"@type":"SoftwareApplication","@id":"https://sweeprdeepblock.com/#software","name":"SWEEPR Deepblock","softwareVersion":"1.4.1","url":"https://sweeprdeepblock.com/setup/opera-gx-gaming-browser","downloadUrl":"https://sweeprdeepblock.com/download","operatingSystem":"Chrome, Microsoft Edge, Firefox, Brave, Opera, Windows, macOS, Linux, Android (Firefox)","applicationCategory":"SecurityApplication","featureList":"36,019 static Manifest V3 declarativeNetRequest rules, GDPR cookie consent auto-rejection, URL tracking parameter stripping, Element Zapper, Anti-Adblock stealth, and Total Tab & RAM Tamer","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"},"publisher":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"},"offers":{"@type":"AggregateOffer","lowPrice":"1.99","highPrice":"89.99","priceCurrency":"GBP","offerCount":"4","url":"https://sweeprdeepblock.com/pricing","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","offers":[{"@type":"Offer","name":"Monthly Plan (1st Month Intro)","price":"1.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=monthly"},{"@type":"Offer","name":"6-Month Plan","price":"19.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=six_month"},{"@type":"Offer","name":"Annual Pro Plan","price":"29.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=annual"},{"@type":"Offer","name":"Sweepr Complete Security Suite (Annual Bundle)","price":"89.99","priceCurrency":"GBP","availability":"https://schema.org/InStock","priceValidUntil":"2027-12-31","validFrom":"2026-01-01","url":"https://sweeprdeepblock.com/order?plan=suite_annual"}]}},{"@type":"TechArticle","headline":"Opera & Opera GX Ad Blocker Setup (2026): Replace Native Shields & Tame Wiki RAM","description":"Opera GX’s built-in ad blocker triggers YouTube warnings. Disable native shields, clear cookies, install SWEEPR Deepblock from Opera Add-ons, and tame wiki RAM.","url":"https://sweeprdeepblock.com/setup/opera-gx-gaming-browser","datePublished":"2026-11-22","dateModified":"2026-11-23","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"},"publisher":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"}}]}</script>
@@ -90,7 +105,7 @@
     }
   </script>
 </head>
-<body class="text-gray-800">
+<body class="text-gray-800 desktop-only">
     <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between">
     <div class="flex items-center gap-2 md:gap-8 min-w-0">
       <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
@@ -165,26 +180,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Opera &amp; Opera GX</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Opera Add-ons • Gaming Wiki &amp; YouTube Guide</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Opera &amp; Opera GX Ad Blocker Setup (2026): Replace Native Shields &amp; Tame Wiki RAM</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Opera GX’s built-in ad blocker triggers YouTube adblock walls and misses multi-layer cookie pop-ups on gaming wikis. Turn off Opera’s native toggle, clear YouTube cookies, and install SWEEPR Deepblock from official Opera Add-ons.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://addons.opera.com/en/extensions/details/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Opera Add-ons &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">If YouTube shows 'Ad blockers are not allowed' in Opera GX, turn off Block ads in Settings (Alt+P) and run one blocker. Sweepr DeepBlock also clicks Reject on cookie pop-ups on game wikis.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Opera or Opera GX in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Add Sweepr DeepBlock from Opera Add-ons. It works in Opera and Opera GX.<div class="mt-3"><a href="https://addons.opera.com/en/extensions/details/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Opera &rarr;</a></div></li>
+        <li>Open Settings (<code>Alt+P</code> in both Opera and Opera GX), then <strong>Privacy protection</strong>. Turn off <em>Block ads</em> and <em>Block trackers</em>, so only one blocker runs.</li>
+        <li>If YouTube already showed a warning, clear cookies and site data for <code>youtube.com</code> and <code>google.com</code>, then restart Opera. Your 7-day Pro trial starts on install, no card. Then open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a>.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Opera may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. The Chrome Web Store version, my Windows installer and my ZIP download also ask to see your email address. <a href="/download#permissions" class="text-emerald-700 underline font-semibold">See every permission and why</a>, or <a href="/privacy" class="text-emerald-700 underline font-semibold">read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Turn off GX's own Block ads in Settings (Alt+P) first, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a>.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: How to Replace Opera GX’s Built-In Blocker Without YouTube Warnings</h2>
@@ -195,6 +216,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Caveats: Native Stacking, GX Control &amp; Twitch SSAI</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Never stack Opera&rsquo;s native blocker:</strong> Leaving Opera GX&rsquo;s built-in <em>Block ads</em> ON alongside SWEEPR causes duplicate YouTube scriptlet collisions.</li><li><strong>GX Control vs Tab Hibernation:</strong> GX Control caps total browser RAM externally, which can throttle active game-guide tabs. Total Tab &amp; RAM Tamer uses <code>chrome.tabs.discard</code> after 10 minutes idle (<code>Alt+Shift+Z</code>) so heavy Fandom/wiki tabs release memory cleanly while keeping pinned and audio tabs active.</li><li><strong>Twitch SSAI caveat:</strong> Server-stitched Twitch mid-roll video streams require dedicated player-proxy/scriptlet handling beyond standard MV3 DNR rules; see our <a href="/guides/how-to-block-twitch-midroll-commercials-without-black-screen" class="text-amber-900 underline font-semibold">Twitch Mid-Roll Guide</a> for honest trade-offs.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why does YouTube show &quot;Ad blockers are not allowed&quot; on Opera GX?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Opera&rsquo;s built-in ad blocker relies on delayed filter updates and causes scriptlet conflicts when stacked with extensions. Disabling Opera&rsquo;s native toggle, clearing youtube.com cookies, and running a single blocker resolves the stale detection flag.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Should I install SWEEPR from Opera Add-ons or the Chrome Web Store?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Use the official Opera Add-ons listing for direct native Opera updates without needing third-party store bridges.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock conflict with Opera GX Control RAM Limiter?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. GX Control enforces an external OS process ceiling, while SWEEPR&rsquo;s Tab &amp; RAM Tamer uses chrome.tabs.discard on individual dormant tabs after 10 minutes idle.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -220,48 +259,6 @@
       </div>
     </section>
 
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Setup on Opera &amp; Opera GX</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">3 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open Opera GX <strong>Settings (<code>Alt+P</code>) &rarr; Privacy protection</strong> and toggle <strong>OFF</strong> <em>Block ads</em> and <em>Block trackers</em>.</li>
-        <li>Clear cookies and site data for <code>youtube.com</code> and <code>google.com</code>, then restart Opera GX.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from <a href="https://addons.opera.com/en/extensions/details/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Opera Add-ons</a> (your no-card 7-day full Pro trial starts automatically on install; activate your Pro key before day 7), and verify at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why does YouTube show &quot;Ad blockers are not allowed&quot; on Opera GX?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Opera&rsquo;s built-in ad blocker relies on delayed filter updates and causes scriptlet conflicts when stacked with extensions. Disabling Opera&rsquo;s native toggle, clearing youtube.com cookies, and running a single blocker resolves the stale detection flag.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Should I install SWEEPR from Opera Add-ons or the Chrome Web Store?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Use the official Opera Add-ons listing for direct native Opera updates without needing third-party store bridges.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock conflict with Opera GX Control RAM Limiter?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. GX Control enforces an external OS process ceiling, while SWEEPR&rsquo;s Tab &amp; RAM Tamer uses chrome.tabs.discard on individual dormant tabs after 10 minutes idle.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-      <div class="space-y-2 max-w-2xl">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.1</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Block Ads, Cookie Banners &amp; Trackers Across 5 Devices</h2>
-        <p class="text-sm text-gray-600 leading-relaxed">36,019 static declarativeNetRequest rules (20,000 EasyList ads &amp; trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, 1 queryTransform stripping 229 tracking parameters) plus 100 OTA delta rules and 10-minute background tab hibernation. Pro starts at £1.99 for month 1 (then £4.99/mo), £19.99/6mo, or £29.99/yr with 14-day refund protection.</p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
-        <a href="/download" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Download Extension</a>
-        <a href="/pricing" class="btn px-5 py-3 rounded-xl font-bold text-sm bg-gray-100 hover:bg-gray-200 text-gray-800 justify-center no-underline">Compare Pro Plans</a>
-      </div>
-    </section>
-
     <section data-sweepr-related="1" class="mt-10 pt-8 border-t border-slate-200 space-y-4">
       <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">Related Browser Setups &amp; Guides</h2>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -283,24 +280,15 @@
       </a>
       </div>
     </section>
-      <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
-      <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a href="/tools/test-lab" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">1. Verify Now</div>
-          <div class="text-base font-bold text-gray-900">Run the 8-check Test Lab &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">4 blocking and 4 stealth checks. None look for Sweepr DeepBlock itself. For a second opinion, try d3ward toolz.</p>
-        </a>
-        <a href="/download" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">2. Try Free</div>
-          <div class="text-base font-bold text-gray-900">Start 7-Day Trial &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Install in 1 click with no credit card needed.</p>
-        </a>
-        <a href="/pricing" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Compare Plans</div>
-          <div class="text-base font-bold text-gray-900">See Flat Pricing &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Keep renewals flat with 1-click portal cancellation.</p>
-        </a>
+
+    <section aria-labelledby="nextStepHeading" class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div class="space-y-2 max-w-2xl">
+        <h2 id="nextStepHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">One licence: GX on your gaming PC and 4 more devices</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">Add it to Opera GX from Opera Add-ons and get 7 days of Pro, no card. Then £1.99 for the first month and £4.99 a month, or £29.99 a year, with a 14-day refund. Cancel in 1 click from your account.</p>
+      </div>
+      <div class="flex flex-col gap-2 shrink-0 w-full md:w-auto">
+        <a href="https://addons.opera.com/en/extensions/details/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Add to Opera &rarr;</a>
+        <a href="/pricing" class="inline-flex items-center justify-center min-h-[44px] text-sm font-semibold text-emerald-700 underline">See all plans and prices</a>
       </div>
     </section>
   </main>
@@ -335,12 +323,98 @@
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
       <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
-      <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div class="sticky-sub-default text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div id="copyInstallLinkHint" class="sticky-sub-desktop text-[11px] font-semibold text-emerald-700 truncate">GX Mobile: no add-ons</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
       <span>Install Now</span>
       <svg class="arrow-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
+    <button type="button" id="copyInstallLinkBtn" class="desktop-only-copy btn btn-go !h-11 min-h-[44px] !px-2 !rounded-xl text-xs gap-1.5 shrink-0" data-install-path="/download?install=1" aria-describedby="copyInstallLinkHint" aria-controls="copyInstallLinkFallback"><span id="copyInstallLinkLabel">Copy install link</span></button>
+    <span id="copyInstallLinkStatus" class="sr-only" role="status" aria-live="polite"></span>
+    <div id="copyInstallLinkFallback" class="desktop-only-fallback" hidden>
+      <div class="desktop-only-fallback-head">
+        <label for="copyInstallLinkUrl">Copy this link and open it on your computer:</label>
+        <button type="button" id="copyInstallLinkClose" class="desktop-only-fallback-close">Close</button>
+      </div>
+      <input id="copyInstallLinkUrl" type="text" readonly value="/download?install=1">
+    </div>
   </div>
+  <script>
+  (function () {
+    var btn = document.getElementById('copyInstallLinkBtn');
+    if (!btn || !document.body.classList.contains('desktop-only')) return;
+    var label = document.getElementById('copyInstallLinkLabel');
+    var status = document.getElementById('copyInstallLinkStatus');
+    var panel = document.getElementById('copyInstallLinkFallback');
+    var field = document.getElementById('copyInstallLinkUrl');
+    var closeBtn = document.getElementById('copyInstallLinkClose');
+    var url = new URL(btn.getAttribute('data-install-path') || '/download?install=1', window.location.origin).href;
+    var timer = 0;
+    field.value = url;
+    function track(method) {
+      if (typeof window.sweeprTrackEvent === 'function') {
+        window.sweeprTrackEvent('install_link_copied', { copy_method: method, source_page: window.location.pathname || '/' });
+      }
+    }
+    function done(method, text, note) {
+      panel.hidden = true;
+      label.textContent = text;
+      status.textContent = note;
+      clearTimeout(timer);
+      timer = setTimeout(function () { label.textContent = 'Copy install link'; status.textContent = ''; }, 3000);
+      track(method);
+    }
+    function showFallback() {
+      clearTimeout(timer);
+      label.textContent = 'Copy install link';
+      panel.hidden = false;
+      status.textContent = 'Could not copy the link. It is shown above the button. Copy it and open it on your computer.';
+      try { field.focus({ preventScroll: true }); field.select(); } catch (e) {}
+    }
+    function legacyCopy() {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = false;
+      try { ok = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      return ok === true;
+    }
+    closeBtn.addEventListener('click', function () { panel.hidden = true; status.textContent = ''; btn.focus(); });
+    btn.addEventListener('click', function () {
+      // Every API call below runs synchronously inside the tap, with no await first.
+      var p = null;
+      if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function' && window.isSecureContext) {
+        try { p = navigator.clipboard.writeText(url); } catch (e) { p = null; }
+      }
+      if (p && typeof p.then === 'function') {
+        p.then(function () {
+          done('clipboard', 'Link copied', 'Install link copied. Paste it into a browser on your computer.');
+        }, showFallback);
+        return;
+      }
+      if (legacyCopy()) {
+        done('legacy', 'Link copied', 'Install link copied. Paste it into a browser on your computer.');
+        return;
+      }
+      var s = null;
+      if (typeof navigator.share === 'function') {
+        try { s = navigator.share({ title: 'Sweepr DeepBlock install link', url: url }); } catch (e) { s = null; }
+      }
+      if (s && typeof s.then === 'function') {
+        s.then(function () {
+          done('share', 'Link shared', 'Install link shared. Open it on your computer.');
+        }, showFallback);
+        return;
+      }
+      showFallback();
+    });
+  })();
+  </script>
 </body>
 </html>

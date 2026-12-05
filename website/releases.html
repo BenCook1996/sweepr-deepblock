@@ -4,7 +4,7 @@
   <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]</title>
+  <title>Sweepr DeepBlock Changelog: v1.4.1 and Earlier</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="128x128" href="/icon-128.png">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
@@ -21,15 +21,15 @@
   <meta property="og:site_name" content="Sweepr DeepBlock">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://sweeprdeepblock.com/releases">
-  <meta property="og:title" content="Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]">
+  <meta property="og:title" content="Sweepr DeepBlock Changelog: v1.4.1 and Earlier">
   <meta property="og:description" content="Read version history and Manifest V3 updates for Sweepr DeepBlock v1.4.1 and earlier builds.">
   <meta property="og:image" content="https://sweeprdeepblock.com/og/releases.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sweeprdeepblock.com/releases">
-  <meta name="twitter:title" content="Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]">
+  <meta name="twitter:title" content="Sweepr DeepBlock Changelog: v1.4.1 and Earlier">
   <meta name="twitter:description" content="Read version history and Manifest V3 updates for Sweepr DeepBlock v1.4.1 and earlier builds.">
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/releases.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]","item":"https://sweeprdeepblock.com/releases"}]},{"@type":"WebPage","name":"Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]","url":"https://sweeprdeepblock.com/releases","description":"Read version history and Manifest V3 updates for Sweepr DeepBlock v1.4.1 and earlier builds.","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Sweepr DeepBlock Changelog: v1.4.1 and Earlier","item":"https://sweeprdeepblock.com/releases"}]},{"@type":"WebPage","name":"Sweepr DeepBlock Changelog: v1.4.1 and Earlier","url":"https://sweeprdeepblock.com/releases","description":"Read version history and Manifest V3 updates for Sweepr DeepBlock v1.4.1 and earlier builds.","dateModified":"2026-12-03","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/"}}]}</script>
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
   <script src="/nav.js?v=20261205" defer></script>
@@ -172,30 +172,34 @@
       <div class="badge px-3 py-1 text-xs font-bold">Release History &middot; Maintained by Benjamin Cook</div>
       <h1 class="text-3xl sm:text-5xl font-black text-gray-900">Sweepr DeepBlock Release Notes</h1>
       <p class="text-gray-700 leading-relaxed">Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.</p>
+      <p class="text-sm text-gray-600 leading-relaxed">I date each version by the day its Windows installer went out, from its winget listing. A browser store can take a few more days to approve the same version. Rule counts come from each version's store package.</p>
     </header>
     <div class="space-y-5">
       <section class="glass-card bg-white border border-emerald-200 rounded-2xl p-6 space-y-2">
-        <h2 class="text-xl font-extrabold text-gray-900">v1.4.1 (Latest Stable Release)</h2>
+        <h2 id="v1-4-1" class="text-xl font-extrabold text-gray-900">v1.4.1 (latest) <span class="text-base font-semibold text-gray-600">&middot; <time datetime="2026-12-03">3 Dec 2026</time></span></h2>
         <p class="text-gray-700 leading-relaxed">Built and maintained by Benjamin Cook. Works on Chrome, Edge, Firefox, Brave, Opera, Windows, and Android. Safari is in App Store review.</p>
         <ul class="list-disc pl-5 space-y-1 text-gray-700">
-          <li>Fixed Aylo and MGP stiefmutter video ads so streams play cleanly with no ad overlays.</li>
-          <li>Updated live OTA filter rules (delta v1.1.44640) plus 36,019 static MV3 rules and 160 cookie Reject All tools.</li>
+          <li>Fixed video ads on two adult video networks that got past the old rules.</li>
+          <li>Pushed over-the-air rule update v1.1.44640 (1.4.0 had v1.1.37622). Built-in rules unchanged at 36,019.</li>
           <li>Synced v1.4.1 across all browser store ZIPs, Windows setup EXE, and Android APK builds.</li>
         </ul>
       </section>
       <section class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-2">
-        <h2 class="text-xl font-extrabold text-gray-900">v1.4.0</h2>
+        <h2 id="v1-4-0" class="text-xl font-extrabold text-gray-900">v1.4.0 <span class="text-base font-semibold text-gray-600">&middot; <time datetime="2026-12-01">1 Dec 2026</time></span></h2>
         <p class="text-gray-700 leading-relaxed">Shipped across Chrome, Edge, Firefox, Brave, and Opera. Apple Safari build submitted for App Store review.</p>
         <ul class="list-disc pl-5 space-y-1 text-gray-700">
-          <li>Expanded to 36,019 static Manifest V3 rules and 100 live OTA rules.</li>
+          <li>Built-in rules went from 283 in 3 sets to 36,019 in 5 sets, plus up to 100 over-the-air rules.</li>
+          <li>New rule sets: EasyPrivacy trackers (12,000 rules) and EU regional filters (4,000). The ads and trackers set grew from 264 to 20,000 rules.</li>
           <li>Added 160 cookie banner Reject All handlers with automatic scroll unlock.</li>
           <li>Strips 229 tracking parameters from links before requests leave your browser.</li>
           <li>Included Total Tab &amp; RAM Tamer across 5 browser devices.</li>
         </ul>
       </section>
       <section class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-2">
-        <h2 class="text-xl font-extrabold text-gray-900">v1.3.0 &amp; Earlier</h2>
+        <h2 id="v1-3-1" class="text-xl font-extrabold text-gray-900">v1.3.1 and earlier</h2>
         <ul class="list-disc pl-5 space-y-1 text-gray-700">
+          <li>v1.3.1, <time datetime="2026-11-24">24 Nov 2026</time>: built-in rules went from 253 to 283. New sets: link tracker cleaning (1 rule) and cryptominers and heavy scripts (18 rules).</li>
+          <li>v1.3.0, <time datetime="2026-11-19">19 Nov 2026</time>: 253 built-in rules in 1 set.</li>
           <li>Launched free 7-day no-card Pro trial on fresh extension installs.</li>
           <li>Published live <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Adblock Test</a> and <a href="/benchmarks" class="text-emerald-700 underline font-semibold">Chrome Task Manager benchmarks</a>.</li>
         </ul>

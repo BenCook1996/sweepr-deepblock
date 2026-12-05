@@ -166,13 +166,6 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
 <header class="space-y-4">
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/guides" class="text-emerald-700 hover:underline font-medium">Guides</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Twitch Mid-Roll Ads</span>
@@ -187,6 +180,13 @@
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How do I block Twitch mid-roll ads without getting a black screen or purple error screen?</h2>
       <div><p class="leading-relaxed">Live Twitch pre-roll and mid-roll commercials are stitched server-side into the HLS stream via <code>usher.ttvnw.net</code>, not loaded from third-party ad networks like DoubleClick. SWEEPR Deepblock v1.4.1 ships <strong>zero</strong> Twitch HLS SSAI proxy rules; it blocks third-party display/VAST banners and popunders on embedded wikis, while live Twitch stream mid-rolls require community-maintained scriptlets like <strong>ryanbr/TwitchAdSolutions (VAFT)</strong> or a proxy like <strong>TTV LOL PRO</strong>.</p></div>
+    </div>
+
+<div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -223,7 +223,7 @@
 <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Never Stack Multiple Twitch Adblockers</h2>
       <div><div class="space-y-2">
-      <p>Running SWEEPR, uBlock Origin, TTV LOL PRO, and a standalone "Twitch Adblock" extension at the same time is the fastest way to cause player freezes, <strong>Error #2000</strong>, or infinite buffering. If you use VAFT or TTV LOL PRO for live Twitch streams, pause other blockers on <code>twitch.tv</code> (in SWEEPR press <code>Alt+Shift+S</code>) so only one HLS workaround manages the player.</p></div></div>
+      <p>Running SWEEPR, uBlock Origin, TTV LOL PRO, and a standalone "Twitch Adblock" extension at the same time is the fastest way to cause player freezes, <strong>Error #2000</strong>, or infinite buffering. If you use VAFT or TTV LOL PRO for live Twitch streams, pause other blockers on <code>twitch.tv</code> (in Sweepr DeepBlock press <code>Alt+Shift+S</code>, or <code>Control+Shift+S</code> on Mac) so only one HLS workaround manages the player.</p></div></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -232,7 +232,7 @@
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Chrome • Edge • Brave • Opera • Firefox</span>
       </div>
       <ol class="list-decimal pl-5 space-y-3 text-sm text-gray-700 leading-relaxed">
-    <li><strong class="text-gray-900">Avoid conflicting extensions on twitch.tv:</strong> If you rely on a dedicated Twitch scriptlet (VAFT via Violentmonkey/Firefox uBO) or TTV LOL PRO, pause SWEEPR on <code>twitch.tv</code> using <strong><code>Alt+Shift+S</code></strong> so two tools never fight over the stream manifest.</li>
+    <li><strong class="text-gray-900">Avoid conflicting extensions on twitch.tv:</strong> If you rely on a dedicated Twitch scriptlet (VAFT via Violentmonkey/Firefox uBO) or TTV LOL PRO, pause SWEEPR on <code>twitch.tv</code> using <strong><code>Alt+Shift+S</code></strong> (<code>Control+Shift+S</code> on Mac) so two tools never fight over the stream manifest.</li>
     <li><strong class="text-gray-900">Keep SWEEPR active on gaming wikis &amp; mod hubs:</strong> Leave SWEEPR Deepblock v1.4.1 enabled on Fextralife, Fandom, and esports portals so third-party video ad frames and popunders are blocked, and use <strong>Hide Element</strong> to zap embedded Twitch auto-play widgets on wikis.</li>
     <li><strong class="text-gray-900">Clear twitch.tv site data if Error 2000 persists:</strong> After removing conflicting Twitch adblock extensions, clear cookies/cache for <code>twitch.tv</code> and hard-refresh (<code>Ctrl+Shift+R</code>).</li>
   </ol>

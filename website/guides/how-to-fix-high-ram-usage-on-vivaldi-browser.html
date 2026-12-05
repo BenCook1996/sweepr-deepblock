@@ -166,13 +166,6 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
 <header class="space-y-4">
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/guides" class="text-emerald-700 hover:underline font-medium">Guides</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Vivaldi High RAM Fix</span>
@@ -186,7 +179,14 @@
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How do I fix high RAM usage in Vivaldi browser?</h2>
-      <div><p class="leading-relaxed">Start by pressing <strong><code>Shift + Esc</code></strong> in Vivaldi to identify whether a leaked web tab, Web Panel, or GPU Process is holding memory. Next, enable Vivaldi's built-in <strong>Memory Saver</strong> (<em>Settings &gt; Performance &gt; Memory Saver</em>) or background Tab Stack hibernation, and install SWEEPR Deepblock v1.4.1 (<code>36,019</code> static DNR rules + <code>Alt+Shift+Z</code> Tab Snooze) to stop ad-auction bloat inside active tabs.</p></div>
+      <div><p class="leading-relaxed">Start by pressing <strong><code>Shift + Esc</code></strong> in Vivaldi to identify whether a leaked web tab, Web Panel, or GPU Process is holding memory. Next, enable Vivaldi's built-in <strong>Memory Saver</strong> (<em>Settings &gt; Performance &gt; Memory Saver</em>) or background Tab Stack hibernation, and install SWEEPR Deepblock v1.4.1 (<code>36,019</code> static DNR rules + <code>Alt+Shift+Z</code> Tab Snooze, <code>Control+Shift+Z</code> on Mac) to stop ad-auction bloat inside active tabs.</p></div>
+    </div>
+
+<div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -199,7 +199,7 @@
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>Active Web Panels &amp; background tab stacks:</strong> Sidebar panels (Discord, WhatsApp, X, news sites) stay loaded even when collapsed. Right-clicking a Tab Stack and selecting <em>Hibernate Background Tabs</em> frees renderer heaps immediately.</li>
         <li><strong>Continuous OpenRTB ad refreshes in open tabs:</strong> News portals, wikis, and finance dashboards rotate ad slots every 30–60 seconds. SWEEPR's <code>20,000</code> ad/tracker rules + <code>18</code> cryptominer rules block those auction scripts at the network layer.</li>
-        <li><strong>Native Memory Saver vs SWEEPR <code>autoRamTamer</code>:</strong> Use <strong>either</strong> Vivaldi's native Memory Saver (<em>Settings &gt; Performance &gt; Memory Saver</em>) <strong>or</strong> SWEEPR's <em>Auto-Hibernate Idle Tabs</em> (10-minute idle threshold, <code>Alt+Shift+Z</code> instant snooze); you do not need two competing auto-sleepers running simultaneously.</li>
+        <li><strong>Native Memory Saver vs SWEEPR <code>autoRamTamer</code>:</strong> Use <strong>either</strong> Vivaldi's native Memory Saver (<em>Settings &gt; Performance &gt; Memory Saver</em>) <strong>or</strong> SWEEPR's <em>Auto-Hibernate Idle Tabs</em> (10-minute idle threshold, <code>Alt+Shift+Z</code> instant snooze, <code>Control+Shift+Z</code> on Mac); you do not need two competing auto-sleepers running simultaneously.</li>
       </ul></div>
     </section>
 
@@ -211,7 +211,7 @@
             <tr><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Vivaldi Layer</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">Built-in Vivaldi Control</th><th scope="col" class="px-4 py-3 text-xs font-bold uppercase tracking-wider text-gray-600">SWEEPR Deepblock v1.4.1 Role</th></tr>
           </thead>
           <tbody class="divide-y divide-gray-200">
-            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Tab Stacks &amp; Workspaces</td><td class="px-4 py-3.5 text-gray-700">Right-click stack -&gt; Hibernate Background Tabs</td><td class="px-4 py-3.5 text-gray-700">Alt+Shift+Z / autoRamTamer discards idle tabs (&gt;10 min)</td></tr>
+            <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Tab Stacks &amp; Workspaces</td><td class="px-4 py-3.5 text-gray-700">Right-click stack -&gt; Hibernate Background Tabs</td><td class="px-4 py-3.5 text-gray-700">Alt+Shift+Z (Control+Shift+Z on Mac) / autoRamTamer discards idle tabs (&gt;10 min)</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Ad &amp; Video Auction Scripts</td><td class="px-4 py-3.5 text-gray-700">Vivaldi built-in Tracker &amp; Ad Blocker</td><td class="px-4 py-3.5 text-gray-700">36,019 static DNR rules + DeepStealth anti-adblock cloaking</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">GPU / Hardware Acceleration</td><td class="px-4 py-3.5 text-gray-700">vivaldi://settings/webpages/ (Hardware Acceleration)</td><td class="px-4 py-3.5 text-gray-700">Prevents heavy video/ad frames from allocating GPU textures</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Process Diagnostics</td><td class="px-4 py-3.5 text-gray-700">Shift + Esc Task Manager + vivaldi://discards</td><td class="px-4 py-3.5 text-gray-700">Verifies discarded state and zero-bloat background tabs</td></tr>
@@ -234,7 +234,7 @@
       <ol class="list-decimal pl-5 space-y-3 text-sm text-gray-700 leading-relaxed">
     <li><strong class="text-gray-900">Diagnose with Shift + Esc:</strong> Press <strong><code>Shift + Esc</code></strong> in Vivaldi and sort by <em>Memory footprint</em> to catch runaway Web Panels, extensions, or GPU leaks.</li>
     <li><strong class="text-gray-900">Choose one blocker &amp; configure Memory Saver:</strong> Install SWEEPR Deepblock v1.4.1 from <a href="/download" class="text-emerald-700 font-semibold hover:underline">/download</a>, disable duplicate built-in ad blocking in Vivaldi settings, and turn on either Vivaldi <em>Settings &gt; Performance &gt; Memory Saver</em> or SWEEPR <em>Auto-Hibernate Idle Tabs</em>.</li>
-    <li><strong class="text-gray-900">Use Alt+Shift+Z between Workspaces:</strong> Press <strong><code>Alt+Shift+Z</code></strong> before switching Workspaces to discard idle non-pinned, non-audible tabs via <code>chrome.tabs.discard()</code>.</li>
+    <li><strong class="text-gray-900">Use Alt+Shift+Z between Workspaces:</strong> Press <strong><code>Alt+Shift+Z</code></strong> (<code>Control+Shift+Z</code> on Mac) before switching Workspaces to discard idle non-pinned, non-audible tabs via <code>chrome.tabs.discard()</code>.</li>
   </ol>
     </section>
 
@@ -246,7 +246,7 @@
       <div class="space-y-4">
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">How does Vivaldi&#39;s built-in Tab Hibernation / Memory Saver compare to SWEEPR&#39;s Tab &amp; RAM Tamer?</h3>
-      <p class="text-sm text-gray-700 leading-relaxed">Vivaldi lets you manually right-click a Tab Stack to hibernate background tabs and offers Chromium's <em>Settings &gt; Performance &gt; Memory Saver</em>. SWEEPR adds pre-load ad/tracker blocking (preventing active tabs from bloating in the first place), a keyboard shortcut (<code>Alt+Shift+Z</code>), and a <code>neverSnoozeSites</code> allowlist.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Vivaldi lets you manually right-click a Tab Stack to hibernate background tabs and offers Chromium's <em>Settings &gt; Performance &gt; Memory Saver</em>. SWEEPR adds pre-load ad/tracker blocking (preventing active tabs from bloating in the first place), a keyboard shortcut (<code>Alt+Shift+Z</code>, or <code>Control+Shift+Z</code> on Mac), and a <code>neverSnoozeSites</code> allowlist.</p>
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Can I check which Vivaldi tabs are actually discarded?</h3>

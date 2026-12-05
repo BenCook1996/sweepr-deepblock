@@ -168,7 +168,7 @@
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
     <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
       <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests, not run on crunchyroll.com)</span>
         <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
       </div>
       <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
@@ -199,7 +199,6 @@
       <p>Since Funimation merged into Crunchyroll, free ad-supported tiers on <code>crunchyroll.com</code> rely on Google IMA / VMAP ad-break calls and end-slate promos:</p>
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>Active MV3 DNR + IMA Surrogate:</strong> Static DNR rules <code>#40</code> (<code>||imasdk.googleapis.com^</code>) and <code>#1</code> (<code>||doubleclick.net^</code>) block third-party video ad tags, while <code>deepstealth-main.js</code> emulates <code>window.google.ima.AdEvent.Type.CONTENT_RESUME_REQUESTED</code> and <code>ALL_ADS_COMPLETED</code> so the HTML5 video player does not freeze on a black screen.</li>
-        <li><strong>Crunchyroll ABP Filter Definitions:</strong> Our maintained <code>extension/rules/abp_filter_list.txt</code> defines Crunchyroll-specific rules (<code>||crunchyroll.com/*/ad_breaks$xmlhttprequest</code> and <code>crunchyroll.com##.erc-ad-banner</code>). Note that <code>extension/manifest.json</code> runs the 36,019 static DNR rules + 100 OTA dynamic rules + DeepStealth/content scripts natively in MV3, whereas <code>abp_filter_list.txt</code> tracks domain filter definitions.</li>
         <li><strong>Never stack extensions on Crunchyroll:</strong> Running two adblockers or a standalone Crunchyroll script causes player hangs because one extension breaks the other's IMA surrogate callback.</li>
       </ul></div>
     </section>

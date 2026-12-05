@@ -2591,6 +2591,7 @@ const CLEAN_ROUTES = {
   '/guides': path.join('guides', 'index.html'),
   '/vs/total-adblock': path.join('vs', 'total-adblock.html')
 };
+let zipSha256Cache = null; // P1-33: { key: 'size:mtimeMs', hex }
 
 const EXPLICIT_CONSOLIDATION_REDIRECTS = new Map([
   ['/test-lab', '/tools/test-lab'],
@@ -9603,6 +9604,39 @@ function getCachedDynamicDelta() {
       }
     }).catch(() => {});
   };
+
+  // P1-33: live SHA-256 of the offline ZIP, hashed from the file actually served (it is rebuilt by
+  // build-store-packages and the OTA git-deployer, so a hash typed into HTML would go stale).
+  // Sits before the download telemetry block so a checksum fetch is never counted as a download.
+  // Only ever hashes this one fixed path: no part of the request picks the file.
+  if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/download/sweepr-deepblock-extension.zip.sha256') {
+    const zipPath = path.join(WEBSITE_DIR, 'sweepr-deepblock-extension.zip');
+    return fs.stat(zipPath, (statErr, st) => {
+      if (statErr || !st.isFile()) return sendNotFoundPage(req, res);
+      const sendSha = (hex) => {
+        const body = `${hex}  sweepr-deepblock-extension.zip\n`;
+        res.writeHead(200, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-cache',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'X-Content-Type-Options': 'nosniff',
+          'Content-Length': String(Buffer.byteLength(body, 'utf8'))
+        });
+        return res.end(req.method === 'HEAD' ? undefined : body);
+      };
+      const key = `${st.size}:${st.mtimeMs}`;
+      if (zipSha256Cache && zipSha256Cache.key === key) return sendSha(zipSha256Cache.hex);
+      const hash = crypto.createHash('sha256');
+      fs.createReadStream(zipPath)
+        .on('error', () => { if (!res.headersSent) sendNotFoundPage(req, res); })
+        .on('data', (chunk) => hash.update(chunk))
+        .on('end', () => {
+          const hex = hash.digest('hex');
+          zipSha256Cache = { key, hex };
+          sendSha(hex);
+        });
+    });
+  }
 
   // Resolve target file for static assets and programmatic SEO landing pages
   if (req.method === 'GET' && pathname.startsWith('/download/') && !BOT_UA_RE.test(String(req.headers['user-agent'] || ''))) {

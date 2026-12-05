@@ -166,13 +166,6 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
 <header class="space-y-4">
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/guides" class="text-emerald-700 hover:underline font-medium">Guides</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">YouTube Ads Chrome MV3</span>
@@ -187,6 +180,13 @@
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How can I block YouTube ads in Chrome under Manifest V3 without detection in 2026?</h2>
       <div><p class="leading-relaxed">Run <strong>one</strong> dedicated Manifest V3 blocker rather than stacking multiple extensions. SWEEPR Deepblock v1.4.1 combines static DNR rules targeting YouTube ad endpoints (<code>||youtube.com/api/stats/ads</code>, <code>||youtube.com/pagead/</code>, <code>||youtube.com/get_midroll_</code>, and <code>||imasdk.googleapis.com^</code>) with MAIN-world <code>/youtubei/v1/player</code> payload sanitization and enforcement-modal cleanup in <code>deepstealth-main.js</code>.</p></div>
+    </div>
+
+<div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -232,6 +232,7 @@
         <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Chrome • Edge • Brave • Opera • Firefox</span>
       </div>
       <ol class="list-decimal pl-5 space-y-3 text-sm text-gray-700 leading-relaxed">
+    <li><strong class="text-gray-900">Add Sweepr DeepBlock to Chrome:</strong> Install it first. It is free for 7 days, with no card.<div class="mt-2"><a href="/download?install=1" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Add Sweepr DeepBlock to Chrome</a></div></li>
     <li><strong class="text-gray-900">Remove or disable competing adblockers:</strong> Open <code>chrome://extensions</code> and disable other adblockers, "Acceptable Ads" extensions, or YouTube speed-up scripts so only SWEEPR Deepblock is active.</li>
     <li><strong class="text-gray-900">Confirm Video &amp; Page Ad Blocking is on:</strong> In SWEEPR Deepblock &gt; <strong>Settings &amp; Tabs &gt; Engines</strong>, verify <strong>Video &amp; Page Ad Blocking</strong> is enabled, then follow <a href="/setup/google-chrome-manifest-v3" class="text-emerald-700 font-semibold hover:underline">Google Chrome MV3 Setup</a> (or <a href="/setup/chromium-linux-ubuntu" class="text-emerald-700 font-semibold hover:underline">Chromium on Linux &amp; Ubuntu</a> for Snap and Flatpak builds).</li>
     <li><strong class="text-gray-900">Clear YouTube site storage if an old warning persists:</strong> If YouTube already flagged your session cookie from an older extension, click the padlock/tune icon in Chrome's address bar, clear cookies/site data for <code>youtube.com</code>, and reload.</li>

@@ -192,7 +192,7 @@
       <p>Fextralife pages run both standard ad-exchange scripts and a first-party sidebar/corner Twitch embed:</p>
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>Gaming SSP &amp; video ad DNR rules:</strong> Static rules block <code>doubleclick.net</code> (<code>#1</code>), <code>pub.network</code> (<code>#168</code>), <code>imasdk.googleapis.com</code> (<code>#40</code>), and header-bidding exchanges (<code>#13–#31</code>) before they load.</li>
-        <li><strong>Element Zapper for the embedded Twitch box:</strong> Because the Twitch player widget is embedded via first-party iframe markup on Fextralife, right-click the player container and choose <strong>Hide distracting element on this page</strong> to save a domain-wide selector on <code>fextralife.com</code>.</li>
+        <li><strong>Element Zapper for the embedded Twitch box (a Pro feature):</strong> Right-click the edge of the Twitch box, choose <strong>Hide distracting element on this page</strong>, then click the edge again. A click on the video itself hides the wrong thing. Zaps apply to the wiki you zapped on, so repeat this on each game&rsquo;s wiki.</li>
         <li><strong>Multi-tab RPG guide RAM control:</strong> Press <strong><code>Alt+Shift+Z</code></strong> (or enable <em>Auto-Hibernate Idle Tabs</em>) to discard idle build/weapon tabs via <code>chrome.tabs.discard()</code>.</li>
       </ul></div>
     </section>
@@ -217,7 +217,7 @@
 <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Limitation: First-Party Twitch Embeds Need Element Zapper</h2>
       <div><div class="space-y-2">
-      <p>Network DNR rules block third-party ad exchanges automatically, whereas Fextralife's embedded Twitch stream frame loads as a widget inside the page, use <strong>Hide Element</strong> once on <code>fextralife.com</code> to remove that container permanently, and consider <em>Indie Wiki Buddy</em> where independent RPG wikis exist.</p></div></div>
+      <p>Sweepr DeepBlock blocks Google&rsquo;s and pub.network&rsquo;s ad servers before they load. Fextralife embeds the Twitch box itself, so you hide it once on each game&rsquo;s wiki. <em>Indie Wiki Buddy</em> can send you to independent wikis where they exist.</p></div></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -239,8 +239,8 @@
       </div>
       <div class="space-y-4">
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
-      <h3 class="text-base font-bold text-gray-900">How do MV3 cosmetic rules and Tab RAM Tamer tame Fandom/mod-hub tabs, and when should users also pair Indie Wiki Buddy?</h3>
-      <p class="text-sm text-gray-700 leading-relaxed">DNR blocking stops heavy RTB ad scripts, Element Zapper hides the embedded video container, and <code>chrome.tabs.discard()</code> suspends idle tabs. Pair <em>Indie Wiki Buddy</em> if you prefer automatic redirects to independent community wikis.</p>
+      <h3 class="text-base font-bold text-gray-900">Do I need to hide the stream on every Fextralife wiki?</h3>
+      <p class="text-sm text-gray-700 leading-relaxed">Yes, once per wiki. Each game has its own address, such as <code>eldenring.wiki.fextralife.com</code>, and hidden items are saved per address.</p>
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Will hiding the stream box break interactive Elden Ring / BG3 map embeds?</h3>

@@ -45,8 +45,8 @@ const GLOSSARY_TERMS = [
     category: 'Browser Architecture',
     ctaHref: '/benchmarks',
     ctaLabel: `Explore v${VERSION} MV3 Benchmarks`,
-    definition: 'Manifest V3 declarativeNetRequest (DNR) is the modern Chromium extension network-filtering API where extensions register declarative JSON rule tables evaluated natively by the browser C++ network stack rather than intercepting every URL inside a JavaScript background page.',
-    mechanism: `Instead of reading every URL you visit in JavaScript (the legacy Manifest V2 webRequestBlocking model), DNR compiles static and dynamic rulesets directly into the browser engine. SWEEPR Deepblock v${VERSION} combines ${STATIC_RULES} static DNR rules with 100 dynamic OTA rules and a document_start content script to filter ads and handle anti-adblock walls locally.`
+    definition: "declarativeNetRequest is the Chrome API that lets an extension hand the browser a list of block rules. The browser applies them itself, so the extension does not have to check each request.",
+    mechanism: "Sweepr DeepBlock ships 36,019 of these rules in 5 rulesets, plus 100 rules I can update between releases. A script on each page handles what rules can't reach, like anti-adblock walls."
   },
   {
     slug: 'cname-cloaking-trackers',
@@ -56,9 +56,9 @@ const GLOSSARY_TERMS = [
     description: 'Understand how CNAME cloaking disguises third-party tracking servers as first-party subdomains via DNS records, and how MV3 DNR filter lists address known endpoints.',
     category: 'Network Tracking',
     ctaHref: '/tools/test-lab',
-    ctaLabel: 'Run Browser Test Lab',
-    definition: 'CNAME cloaking is an evasion technique where a website points a first-party subdomain (such as metrics.publisher.com) to a third-party tracking vendor using a DNS CNAME record so browsers treat third-party tracking cookies as first-party.',
-    mechanism: `Because Chromium MV3 extensions cannot perform synchronous DNS lookups during request evaluation, SWEEPR Deepblock v${VERSION} compiles known CNAME-cloaked tracker host patterns directly into its ${STATIC_RULES} static rules and 100 OTA filter delta rules.`
+    ctaLabel: 'Run the Adblock Test',
+    definition: "CNAME cloaking is when a site gives a tracker a web address on its own domain, like metrics.example.com. Your browser then treats the tracker as part of the site.",
+    mechanism: "Chrome extensions can't look up where a web address really points. So Sweepr DeepBlock only blocks disguised trackers already listed in its rules. Firefox extensions can do this lookup; Sweepr DeepBlock does not."
   },
   {
     slug: 'canvas-fingerprinting',
@@ -68,9 +68,9 @@ const GLOSSARY_TERMS = [
     description: 'Discover how invisible HTML5 canvas scripts identify GPU and font rasterization characteristics without cookies, and how blocking third-party tracker scripts limits exposure.',
     category: 'Browser Fingerprinting',
     ctaHref: '/tools/test-lab',
-    ctaLabel: 'Run Browser Test Lab',
-    definition: 'HTML5 Canvas Fingerprinting is a stateless tracking technique that instructs your browser to draw hidden 2D text and shapes on a canvas element and hashes the resulting pixel array via toDataURL() to generate a hardware-correlated identifier.',
-    mechanism: `Your graphics card draws text a little differently from other machines, so the result can follow you, even in Incognito. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party tracking scripts, including some that run this check. It does not change what your canvas returns, so a site's own script can still read it.`
+    ctaLabel: 'Run the Adblock Test',
+    definition: "Canvas fingerprinting makes your browser draw hidden text and shapes, then turns the picture into a code. That code can help a site recognise your device.",
+    mechanism: "Your graphics card draws text a little differently from other machines, so the result can follow you, even in Incognito. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party tracking scripts, including some that run this check. It does not change what your canvas returns, so a site's own script can still read it."
   },
   {
     slug: 'dns-over-https-doh',
@@ -93,8 +93,8 @@ const GLOSSARY_TERMS = [
     category: 'Cookie Privacy',
     ctaHref: '/guides/how-to-automatically-reject-cookie-banners-uk',
     ctaLabel: 'Cookie Auto-Reject Guide',
-    definition: 'A Consent Management Platform (CMP) implementing the IAB Transparency and Consent Framework (TCF v2.2) is the dialog used by publishers to request GDPR or UK-GDPR permission to share browsing signals with programmatic ad vendors.',
-    mechanism: `Instead of merely hiding the modal with CSS (which leaves scroll-locks intact or defaults to legitimate-interest tracking), SWEEPR Deepblock v${VERSION} detects OneTrust, Sourcepoint, Quantcast, TrustArc, Usercentrics, and Didomi dialogs, triggers non-essential rejection, and restores page scrolling.`
+    definition: "A CMP is the cookie pop-up a site uses to ask if it may share your data with ad firms. TCF v2.2 is the ad industry's rulebook that many of these pop-ups follow.",
+    mechanism: "Sweepr DeepBlock clicks the real Reject button on 160 named cookie pop-up tools, such as OneTrust, Quantcast and Didomi. Then it turns page scrolling back on. Just hiding the pop-up can leave the page stuck or the tracking on."
   },
   {
     slug: 'webrtc-ip-leak',
@@ -104,7 +104,7 @@ const GLOSSARY_TERMS = [
     description: 'Understand how WebRTC RTCPeerConnection ICE candidate discovery works in browsers and how blocking third-party tracker scripts reduces unwanted enumeration.',
     category: 'Network Privacy',
     ctaHref: '/tools/test-lab',
-    ctaLabel: 'Run Browser Test Lab',
+    ctaLabel: 'Run the Adblock Test',
     definition: 'WebRTC IP exposure occurs when a webpage invokes the browser RTCPeerConnection API to query STUN/TURN servers and discover local or public network candidates outside standard HTTP request paths.',
     mechanism: `Ad-tech and behavioral scripts sometimes probe WebRTC APIs to correlate devices across sessions. SWEEPR Deepblock v${VERSION} blocks known third-party tracking scripts at the declarativeNetRequest boundary before they load.`
   },
@@ -117,8 +117,8 @@ const GLOSSARY_TERMS = [
     category: 'Threat Protection',
     ctaHref: '/guides/how-to-stop-malvertising-popunders-and-redirects',
     ctaLabel: 'Stop Malvertising & Popunders',
-    definition: 'Malvertising is the injection of deceptive JavaScript, forced redirects, or background popunder windows through programmatic real-time bidding (RTB) ad exchanges.',
-    mechanism: `SWEEPR Deepblock v${VERSION} blocks known popunder and malvertising domains at the MV3 declarativeNetRequest network layer and monitors unauthorized popunder tab creation to keep browsing sessions clean.`
+    definition: "Malvertising is harmful code sent through normal ad networks. It can open hidden pop-under windows or send you to another site without asking.",
+    mechanism: "Sweepr DeepBlock blocks known pop-under and bad-ad domains. It also closes new tabs that open to known ad addresses behind your back."
   },
   {
     slug: 'youtube-server-side-ad-injection',
@@ -129,8 +129,8 @@ const GLOSSARY_TERMS = [
     category: 'Video Ad Blocking',
     ctaHref: '/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026',
     ctaLabel: 'YouTube MV3 Ad-Block Guide',
-    definition: 'Server-Side Ad Injection (SSAI) stitches video advertisements directly into the primary media stream or player state object so simple domain blocking alone cannot separate the ad from the video.',
-    mechanism: `When YouTube sends its ads as a separate list, Sweepr DeepBlock deletes that list before the player starts. When ads are stitched into the video itself, as on Twitch, it can't. The Twitch guide lists what works there.`
+    definition: "Server-side ad injection stitches the ad into the video stream itself. So blocking the ad server's address can't remove it.",
+    mechanism: "When YouTube sends its ads as a separate list, Sweepr DeepBlock deletes that list before the player starts. When ads are stitched into the video itself, as on Twitch, it can't. The Twitch guide lists what works there."
   },
   {
     slug: 'acceptable-ads-program',
@@ -140,9 +140,9 @@ const GLOSSARY_TERMS = [
     description: 'Why do some adblockers still show sponsored banners and search ads? Learn how the Acceptable Ads program works and why SWEEPR Deepblock refuses paid whitelists.',
     category: 'Industry Ethics',
     ctaHref: '/vs/adblock-plus',
-    ctaLabel: 'SWEEPR Deepblock vs AdBlock Plus',
-    definition: 'The Acceptable Ads program is a commercial licensing arrangement where large ad networks and tech companies pay fees to participating ad-blocking vendors to have their ads whitelisted by default.',
-    mechanism: `Extensions participating in Acceptable Ads enable paid exception lists out of the box. SWEEPR Deepblock accepts zero Acceptable Ads payments—every ad network is filtered strictly on technical criteria.`
+    ctaLabel: 'Sweepr DeepBlock vs AdBlock Plus',
+    definition: "Acceptable Ads is a scheme where big ad firms pay some ad blockers to let their ads through by default.",
+    mechanism: "I take no money from ad networks. You pay for Sweepr DeepBlock, so no ad gets through because someone paid."
   },
   {
     slug: 'audio-context-fingerprinting',
@@ -153,8 +153,8 @@ const GLOSSARY_TERMS = [
     category: 'Browser Fingerprinting',
     ctaHref: '/vs/ublock-origin-lite',
     ctaLabel: 'Compare MV3 Content Blockers',
-    definition: 'AudioContext fingerprinting uses the browser OfflineAudioContext API to generate a silent mathematical oscillator signal and pass it through a DynamicsCompressorNode, hashing the floating-point output.',
-    mechanism: `Your device does the maths a little differently from other devices, so the result can help identify you. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party scripts that do this. It does not disguise the result.`
+    definition: "AudioContext fingerprinting makes your browser process a silent sound, then turns the result into a code. Small maths differences mean the code can help tell your device apart.",
+    mechanism: "Your device does the maths a little differently from other devices, so the result can help identify you. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party scripts that do this. It does not disguise the result."
   },
   {
     slug: 'webgl-hardware-fingerprinting',
@@ -165,8 +165,8 @@ const GLOSSARY_TERMS = [
     category: 'Browser Fingerprinting',
     ctaHref: '/benchmarks',
     ctaLabel: `Review v${VERSION} Benchmarks`,
-    definition: 'WebGL hardware fingerprinting queries the browser WebGLRenderingContext and the WEBGL_debug_renderer_info extension to extract unmasked GPU vendor strings, graphics card models, and shader precision.',
-    mechanism: `Your graphics card reports its name, and with your screen size that can help pick out your browser. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party scripts that collect this. It does not hide what your graphics card reports.`
+    definition: "WebGL fingerprinting asks your browser for the make and model of your graphics card. Sites can use that to help tell your device apart.",
+    mechanism: "Your graphics card reports its name, and with your screen size that can help pick out your browser. Sweepr DeepBlock's 12,000 EasyPrivacy rules block known third-party scripts that collect this. It does not hide what your graphics card reports."
   },
   {
     slug: 'url-tracking-parameters-utm-fbclid-gclid',
@@ -177,8 +177,8 @@ const GLOSSARY_TERMS = [
     category: 'Network Tracking',
     ctaHref: '/guides/strip-utm-fbclid-gclid-tracking-links',
     ctaLabel: 'Strip URL Tracking Links Guide',
-    definition: 'URL tracking parameters such as fbclid (Meta), gclid (Google), msclkid (Microsoft), ttclid (TikTok), and utm_* tags are click identifiers appended to outbound links to tie browsing sessions back to ad profiles.',
-    mechanism: `SWEEPR Deepblock v${VERSION} uses a native Manifest V3 declarativeNetRequest redirect rule (tracker_params.json) with queryTransform.removeParams to strip ${PRODUCT_FACTS.trackerParamsStripped} cross-site tracking parameters before the HTTP request leaves your browser.`
+    definition: "Tracking parameters are tags added to the end of a link, like fbclid, gclid or utm_source. They tell ad firms which ad or post you clicked.",
+    mechanism: "Sweepr DeepBlock removes 229 of these tags from web addresses before the request leaves your browser. The page still loads as normal."
   },
   {
     slug: 'browser-tab-discarding-hibernation',
@@ -189,8 +189,8 @@ const GLOSSARY_TERMS = [
     category: 'Browser Performance',
     ctaHref: '/tools/browser-ram-calculator',
     ctaLabel: 'Open Browser RAM Calculator',
-    definition: 'Browser tab discarding (hibernation) is the process of unloading inactive background renderer processes from system RAM via the native chrome.tabs.discard API while keeping the tab visible on the tab strip.',
-    mechanism: `Open publisher tabs run background Prebid.js auctions and polling timers. SWEEPR Deepblock v${VERSION} blocks ad timers at the network layer, and Total Tab & RAM Tamer discards tabs idle for 10 minutes (skipping active, pinned, audible, and allowlisted sites; manual shortcut Alt+Shift+Z).`
+    definition: "Tab discarding unloads a tab you are not using to free up memory. The tab stays in your tab bar and reloads when you click it.",
+    mechanism: "Total Tab & RAM Tamer puts a tab to sleep after 10 idle minutes. It skips the tab you are on, pinned tabs, tabs playing sound and sites you tell it to leave awake. Press Alt+Shift+Z (Control+Shift+Z on a Mac) to sleep idle tabs now."
   },
   {
     slug: 'first-party-tracker-proxies',
@@ -201,8 +201,8 @@ const GLOSSARY_TERMS = [
     category: 'Network Tracking',
     ctaHref: '/guides/how-to-stop-facebook-meta-pixel-tracking',
     ctaLabel: 'Block Meta Pixel & Trackers',
-    definition: 'A first-party tracker proxy routes third-party analytics or ad-pixel payloads through a path on the publisher’s own root domain so naive domain-only blocklists fail to catch the beacon.',
-    mechanism: `SWEEPR Deepblock v${VERSION} pairs domain-level DNR rules with path-pattern matching, query parameter stripping, and OTA delta rules to neutralize known tracking endpoints.`
+    definition: "A first-party tracker proxy sends tracking data through an address on the site's own domain. Blockers that only check the domain name then miss it.",
+    mechanism: "Sweepr DeepBlock blocks known tracking paths on a site's own domain, as well as known tracker domains. It can only catch paths already listed in its rules."
   },
   {
     slug: 'shadow-dom-ad-injection',
@@ -213,8 +213,8 @@ const GLOSSARY_TERMS = [
     category: 'Browser Architecture',
     ctaHref: '/guides/how-to-automatically-reject-cookie-banners-uk',
     ctaLabel: 'Shadow-DOM CMP Rejection Guide',
-    definition: 'Shadow DOM injection places promotional widgets or consent overlays inside encapsulated Web Component shadow roots so global document stylesheets cannot style or hide inner elements.',
-    mechanism: `SWEEPR Deepblock v${VERSION} blocks widget loader scripts at the MV3 DNR network layer before custom elements mount, and uses deep shadow-root traversal to handle Usercentrics and Didomi consent overlays cleanly.`
+    definition: "Shadow DOM lets a page put an ad or cookie pop-up inside a sealed box. Normal page styles can't reach inside to hide it.",
+    mechanism: "Sweepr DeepBlock blocks the scripts that load many of these widgets before they appear. For Usercentrics and Didomi cookie pop-ups, it looks inside the sealed box to find the Reject button."
   },
   {
     slug: 'anti-adblock-bait-detection',
@@ -224,9 +224,9 @@ const GLOSSARY_TERMS = [
     description: 'Learn how Admiral, BlockAdBlock, and Funding Choices use invisible .adsbox bait elements and dummy script fetches to detect adblockers—and how surrogate shims help.',
     category: 'Anti-Adblock Stealth',
     ctaHref: '/tools/test-lab',
-    ctaLabel: 'Run Anti-Detection Test Lab',
-    definition: 'Anti-adblock bait detection scripts create decoy DOM elements (such as <div class="adsbox">) or request dummy ad scripts (pagead2.googlesyndication.com) and check whether offsetHeight === 0 or the network request failed.',
-    mechanism: `SWEEPR Deepblock v${VERSION} redirects selected ad-script bait fetches to local 200 OK neutered shims (rules/surrogates/ad_status.js, rules/surrogates/adsbygoogle.js, rules/surrogates/gpt.js, rules/surrogates/show_ads.js) while neutralizing Admiral and Funding Choices overlays.`
+    ctaLabel: 'Run the Adblock Test',
+    definition: "Bait scripts check whether you use an ad blocker. They add a fake ad or load a fake ad script, then check if it was hidden or blocked.",
+    mechanism: "Sweepr DeepBlock swaps 4 common ad scripts for harmless stand-ins stored in the extension, so the page thinks its ads loaded. It also clears Admiral and Google Funding Choices walls."
   },
   {
     slug: 'ai-slop-search-spam',
@@ -261,8 +261,8 @@ const GLOSSARY_TERMS = [
     category: 'Browser Performance',
     ctaHref: '/guides/how-to-reduce-browser-ram-speed-up-slow-tabs',
     ctaLabel: 'Reduce Browser RAM & Tab Lag',
-    definition: 'Header bidding (typically powered by Prebid.js and OpenRTB endpoints) is a programmatic auction where a webpage simultaneously queries 15 to 40 Supply-Side Platforms (PubMatic, Rubicon, Criteo, AppNexus, Index Exchange) before rendering page content.',
-    mechanism: `Each auction round consumes main-thread CPU and network sockets. Blocking OpenRTB auction endpoints in the MV3 declarativeNetRequest layer prevents those requests from firing.`
+    definition: "Header bidding is an ad auction that runs while a page loads. The page asks many ad firms at once to bid for your visit.",
+    mechanism: "Each auction uses your processor and network while it runs. Sweepr DeepBlock blocks known auction servers, so those requests never start."
   },
   {
     slug: 'cryptojacking-webassembly-miners',
@@ -273,8 +273,8 @@ const GLOSSARY_TERMS = [
     category: 'Threat Protection',
     ctaHref: '/guides/how-to-block-tab-freeze-crypto-miner-scripts',
     ctaLabel: 'Block Crypto Miner Scripts Guide',
-    definition: 'Browser cryptojacking is the unauthorized use of a visitor’s CPU via WebAssembly (Wasm) and WebWorkers to mine cryptocurrency while a browser tab remains open.',
-    mechanism: `SWEEPR Deepblock v${VERSION} ships 18 dedicated static cryptominer blocking rules (cryptominers.json) at the network layer and pairs them with 10-minute idle tab discarding in Total Tab & RAM Tamer.`
+    definition: "Cryptojacking is when a web page uses your processor to mine cryptocurrency without asking. It keeps going for as long as the tab stays open.",
+    mechanism: "Sweepr DeepBlock has 18 rules that block known mining scripts. Total Tab & RAM Tamer also puts idle tabs to sleep after 10 minutes, which stops any script running in them."
   }
 ];
 
@@ -396,12 +396,9 @@ const hubJsonLd = buildJsonLd({
 const hubContent = `
   ${renderBreadcrumbs(hubBreadcrumbs)}
   <header class="space-y-4">
-    <span class="inline-flex items-center px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold">
-      ${hubTerms.length} Core Privacy &amp; Manifest V3 Concepts · v${escapeHtml(VERSION)}
-    </span>
     <h1 class="text-3xl sm:text-5xl font-extrabold text-gray-900 tracking-tight">Browser Privacy, Manifest V3 &amp; Ad-Tech Glossary</h1>
     <p class="text-gray-600 max-w-3xl text-base leading-relaxed">
-      Plain-English and engineering-grade explanations of how Manifest V3 <code class="px-1.5 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">declarativeNetRequest</code> filtering, TCF v2.2 cookie consent CMPs, CNAME cloaking, URL click-ID stripping, and tab hibernation operate inside modern Chromium and Firefox browsers.
+      16 terms from my guides, in plain English. Each one ends with what Sweepr DeepBlock v${escapeHtml(VERSION)} does about it, including where it falls short.
     </p>
   </header>
 
@@ -426,7 +423,7 @@ const hubContent = `
         </div>
         <h2 class="text-xl font-extrabold text-gray-900 tracking-tight">${escapeHtml(g.term)}</h2>
         <p class="text-sm text-gray-700 leading-relaxed"><strong class="text-gray-900">Definition:</strong> ${escapeHtml(g.definition)}</p>
-        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">How SWEEPR Deepblock v${escapeHtml(VERSION)} Handles It:</strong> ${escapeHtml(g.mechanism)}</p>
+        <p class="text-sm text-gray-600 leading-relaxed"><strong class="text-gray-900">What Sweepr DeepBlock does (and doesn't):</strong> ${escapeHtml(g.mechanism)}</p>
       </div>
       <div class="pt-3 border-t border-gray-200">
         <a href="${escapeHtml(g.ctaHref)}" class="text-xs font-bold text-emerald-700 hover:underline no-underline">${escapeHtml(g.ctaLabel)} &rarr;</a>
@@ -437,10 +434,10 @@ const hubContent = `
   </div>
 
   ${renderCtaBanner({
-    badge: `${PRODUCT_FACTS.name} v${VERSION} · ${STATIC_RULES} Static Rules`,
-    heading: 'Put Manifest V3 Privacy Architecture to the Test',
-    subtext: `Run live network and cosmetic probes in the Browser Test Lab, calculate background tab RAM overhead, or install ${PRODUCT_FACTS.name} across ${PRODUCT_FACTS.devicesIncluded} devices.`,
-    primaryLabel: 'Open Browser Test Lab',
+    badge: `Sweepr DeepBlock v${VERSION} · ${STATIC_RULES} rules`,
+    heading: 'See what gets through your browser now',
+    subtext: 'The Adblock Test checks your browser in a few seconds. If ads or trackers get through, try Sweepr DeepBlock free for 7 days, no card.',
+    primaryLabel: 'Run the Adblock Test',
     primaryHref: '/tools/test-lab',
     secondaryLabel: 'Start 7-Day Free Trial',
     secondaryHref: '/download?install=1'
@@ -449,7 +446,7 @@ const hubContent = `
   ${renderRelatedGrid({
     heading: 'Next Steps & Diagnostics',
     items: [
-      { href: '/tools/test-lab', badge: 'Live Diagnostic', label: 'Browser Anti-Detection Test Lab' },
+      { href: '/tools/test-lab', badge: 'Live Diagnostic', label: 'Adblock Test' },
       { href: '/tools/browser-ram-calculator', badge: 'Calculator', label: 'Browser RAM & Tab Bloat Calculator' },
       { href: '/guides/strip-utm-fbclid-gclid-tracking-links', badge: 'Guide', label: 'Strip UTM, fbclid & gclid Trackers' },
       { href: '/guides/how-to-automatically-reject-cookie-banners-uk', badge: 'Guide', label: 'Auto-Reject Cookie Banners (UK & EU)' }

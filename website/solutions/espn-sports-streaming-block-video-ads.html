@@ -193,7 +193,7 @@
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>Pre-roll &amp; SSP DNR blocking:</strong> Static DNR rules block <code>imasdk.googleapis.com</code> (<code>#40</code>), <code>doubleclick.net</code> (<code>#1</code>), Outbrain (<code>#5</code>), Taboola (<code>#4</code>), and major RTB exchanges (<code>#16–#31</code>), backed by surrogate redirects <code>#9–#12</code>.</li>
         <li><strong>IMA SDK stub prevents blank loops:</strong> <code>deepstealth-main.js</code> emulates Google IMA completion callbacks so highlight clips do not freeze on a spinning wheel when ad calls are dropped.</li>
-        <li><strong>ABP filter definitions vs MV3 rulesets:</strong> <code>extension/rules/abp_filter_list.txt</code> defines <code>espn.com##.OutbrainWrapper</code> and <code>espn.com##.ad-slot</code>, complementing <code>UNIVERSAL_AD_COSMETIC_CSS</code> (<code>.OUTBRAIN</code>, <code>.ad-slot</code>, <code>[id^="div-gpt-ad"]</code>) active in <code>deepblock-content.js</code>.</li>
+        <li><strong>Empty boxes:</strong> Sweepr DeepBlock hides the blank Outbrain and banner boxes, so the article closes up.</li>
       </ul></div>
     </section>
 

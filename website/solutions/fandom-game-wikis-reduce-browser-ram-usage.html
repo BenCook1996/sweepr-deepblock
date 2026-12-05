@@ -191,7 +191,7 @@
       <p>Instead of inventing synthetic RAM percentages, look at what actually runs inside a Fandom tab, and what v1.4.1 stops:</p>
       <ul class="list-disc pl-5 space-y-1.5">
         <li><strong>Continuous Header-Bidding &amp; Amazon TAM Auctions:</strong> Static DNR rules <code>#1</code> (DoubleClick), <code>#11</code> (GPT surrogate), <code>#13</code> (<code>amazon-adsystem.com</code>), <code>#16–#18</code> (Rubicon/PubMatic/OpenX), and <code>#5</code> (Outbrain) stop bidder iframes and ad refresh timers before they allocate memory.</li>
-        <li><strong>Sticky Video Player &amp; IMA Ads:</strong> Rule <code>#40</code> (<code>imasdk.googleapis.com</code>) plus <code>deepstealth-main.js</code> IMA stubs block third-party video ad calls, while our maintained <code>extension/rules/abp_filter_list.txt</code> defines Fandom rules (<code>||services.fandom.com/icbm/api/*</code>, <code>||vid.fandom.com^</code>, <code>fandom.com###featured-video-player</code>, <code>.top-ads-container</code>, <code>.bottom-ads-container</code>, <code>.rail-module.ad-slot</code>). Use <strong>Hide Element</strong> (Element Zapper) on <code>fandom.com</code> if a sticky video box still appears under MV3 static rules.</li>
+        <li><strong>Sticky Video Player &amp; IMA Ads:</strong> Rule <code>#40</code> (<code>imasdk.googleapis.com</code>) plus <code>deepstealth-main.js</code> IMA stubs block third-party video ad calls. Use <strong>Hide Element</strong> (Element Zapper) on <code>fandom.com</code> if a sticky video box still appears under MV3 static rules.</li>
         <li><strong>Idle Wiki Tab Hibernation:</strong> Gaming sessions leave 15+ item/quest tabs open in the background. <strong>Auto-Hibernate Idle Tabs</strong> (<code>autoRamTamer</code>) calls <code>chrome.tabs.discard()</code> after 10 minutes idle, or press <strong><code>Alt+Shift+Z</code></strong> anytime to free background renderer memory immediately.</li>
       </ul></div>
     </section>
@@ -205,7 +205,7 @@
           </thead>
           <tbody class="divide-y divide-gray-200">
             <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">GPT / Amazon TAM / Prebid / Outbrain</td><td class="px-4 py-3.5 text-gray-700">Static DNR (#1, #5, #11, #13, #16-#18)</td><td class="px-4 py-3.5 text-gray-700">Blocks external ad auctions pre-load</td></tr>
-          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Featured sticky video box</td><td class="px-4 py-3.5 text-gray-700">DNR #40 + Element Zapper (and ABP definitions)</td><td class="px-4 py-3.5 text-gray-700">Right-click -&gt; Hide distracting element</td></tr>
+          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Featured sticky video box</td><td class="px-4 py-3.5 text-gray-700">DNR #40 + Element Zapper</td><td class="px-4 py-3.5 text-gray-700">Right-click -&gt; Hide distracting element</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">15+ background quest/item tabs</td><td class="px-4 py-3.5 text-gray-700">autoRamTamer / Alt+Shift+Z (chrome.tabs.discard)</td><td class="px-4 py-3.5 text-gray-700">Frees renderer memory while keeping tab strip</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Independent wiki alternatives</td><td class="px-4 py-3.5 text-gray-700">Not built into adblocker</td><td class="px-4 py-3.5 text-gray-700">Pair Indie Wiki Buddy / BreezeWiki on desktop</td></tr>
           </tbody>
@@ -216,7 +216,7 @@
 <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Community Consensus: Pair Indie Wiki Buddy or BreezeWiki Where Available</h2>
       <div><div class="space-y-2">
-      <p>Across <code>r/gaming</code> and <code>r/uBlockOrigin</code>, players consistently recommend pairing a lightweight MV3 blocker with <strong>Indie Wiki Buddy</strong> (which automatically redirects Fandom search results to community-run independent wikis like wiki.gg, Weird Gloop, or UESP, or opens BreezeWiki mirrors). Note also that <code>abp_filter_list.txt</code> rules are maintained filter definitions, whereas MV3 runtime execution relies on our <code>36,019</code> static DNR rules, OTA dynamic rules, Element Zapper, and <code>chrome.tabs.discard()</code>.</p></div></div>
+      <p>Across <code>r/gaming</code> and <code>r/uBlockOrigin</code>, players consistently recommend pairing a lightweight MV3 blocker with <strong>Indie Wiki Buddy</strong> (which automatically redirects Fandom search results to community-run independent wikis like wiki.gg, Weird Gloop, or UESP, or opens BreezeWiki mirrors).</p></div></div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
@@ -226,7 +226,7 @@
       </div>
       <ol class="list-decimal pl-5 space-y-3 text-sm text-gray-700 leading-relaxed">
     <li><strong class="text-gray-900">Install SWEEPR Deepblock v1.4.1:</strong> Add v1.4.1 from <a href="/download" class="text-emerald-700 font-semibold hover:underline">/download</a> with <strong>Video &amp; Page Ad Blocking</strong> and <strong>Auto-Hibernate Idle Tabs</strong> enabled.</li>
-    <li><strong class="text-gray-900">Zap any sticky Fandom featured video frame once:</strong> If a first-party Fandom featured video container appears above an article, right-click it and choose <strong>Hide distracting element on this page</strong> to hide it across all Fandom wikis.</li>
+    <li><strong class="text-gray-900">Zap any sticky Fandom featured video frame once per wiki:</strong> If a first-party Fandom featured video container appears above an article, right-click it and choose <strong>Hide distracting element on this page</strong> to hide it. Zaps apply to the wiki you zapped on, so repeat this on each Fandom wiki you use.</li>
     <li><strong class="text-gray-900">Use Alt+Shift+Z while alt-tabbed in-game:</strong> Press <strong><code>Alt+Shift+Z</code></strong> before launching your game so open wiki tabs stay in your tab bar without holding active renderer RAM.</li>
   </ol>
     </section>
