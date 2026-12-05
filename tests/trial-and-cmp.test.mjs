@@ -576,7 +576,7 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.equal(online.localStore.settings.trackerProtection, true);
     assert.equal(online.localStore.settings.silentMode, true);
     assert.equal(online.localStore.settings.autoRamTamer, true);
-    assert.equal(online.localStore.settings.cloudTabSyncEnabled, true);
+    assert.equal(online.localStore.settings.cloudTabSyncEnabled, false);
     for (const id of ALL_5_RULESETS) {
       assert.ok(online.enabledRulesets.has(id), `Expected ruleset ${id} enabled on trial install`);
     }
@@ -606,8 +606,13 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
 
   test('2. Active trial allows RAM Tamer, 5-device sync, OTA delta, and gates all 5 Pro features on simulated 7-day expiry (immediate, alarm, and cold restart)', async () => {
     const startMs = Date.UTC(2026, 10, 1, 12, 0, 0);
+    const trialTabs = [
+      { id: 1, active: true, pinned: false, audible: false, discarded: false, url: 'https://example.com/' },
+      { id: 2, active: false, pinned: false, audible: false, discarded: false, url: 'https://news.example.org/article?token=secret123' }
+    ];
     const h = createBackgroundHarness({
       initialNowMs: startMs,
+      tabs: trialTabs,
       fetchHandler: async (url, _init, nowMs) => {
         if (url.endsWith('/api/trial/start')) {
           return {
@@ -658,6 +663,21 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.equal(dashDay3.proActive, true);
     assert.equal(dashDay3.subscriptionStatus, 'trialing');
     assert.equal(dashDay3.trialDaysRemaining, 4);
+
+    // Tab-session sync is opt-in: off by default, so hibernating writes nothing to browser sync
+    assert.equal(h.localStore.settings.cloudTabSyncEnabled, false);
+    assert.equal(h.syncStore.cloudTabSessions, undefined, 'No tab sessions in sync after install');
+    const hibSyncOff = await h.sendPopupMessage({ type: 'HIBERNATE_TABS_NOW' });
+    assert.equal(hibSyncOff.ok, true);
+    assert.equal(hibSyncOff.newlyDiscarded, 1);
+    assert.ok(Array.isArray(h.localStore.cloudTabSessions) && h.localStore.cloudTabSessions.length === 1, 'Session saved locally');
+    assert.equal(h.syncStore.cloudTabSessions, undefined, 'Hibernating with sync off must not write to chrome.storage.sync');
+    trialTabs[1].discarded = false; // wake the tab so the next hibernate has work to do
+
+    // User turns sync on in the popup
+    const syncToggle = await h.sendPopupMessage({ type: 'TOGGLE_SETTING', settingKey: 'cloudTabSyncEnabled' });
+    assert.equal(syncToggle.ok, true);
+    assert.equal(syncToggle.settings.cloudTabSyncEnabled, true);
 
     // RAM Tamer & 5-device sync active on Day 3
     const hibDay3 = await h.sendPopupMessage({ type: 'HIBERNATE_TABS_NOW' });
@@ -790,7 +810,7 @@ describe('Milestone M2 — No-Card 7-Day Pro Trial, Pro Gating & 160-CMP Registr
     assert.equal(h.localStore.plan, 'annual');
     assert.equal(h.localStore.trialExpiresAt, 0);
     assert.equal(h.localStore.licenseKey, paidKey);
-    assert.equal(h.localStore.settings.cloudTabSyncEnabled, true);
+    assert.equal(h.localStore.settings.cloudTabSyncEnabled, false);
     for (const id of ALL_5_RULESETS) {
       assert.ok(h.enabledRulesets.has(id), `Paid upgrade must re-enable ${id}`);
     }
