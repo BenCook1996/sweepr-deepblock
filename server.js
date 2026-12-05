@@ -6848,24 +6848,49 @@ function getCachedDynamicDelta() {
       return sendJson(res, 401, { ok: false, error: 'invalid_credentials' });
     }
 
+    // Only report a cancel as done once Stripe (or the CRM) confirms it. A swallowed
+    // Stripe error used to return ok:true while the card kept renewing (audit P0-3).
+    const cancelFailedMessage =
+      'Cancel did not go through. Email support@sweeprdeepblock.com and I will cancel it for you by hand.';
+    let stripeConfirmed = false;
+    let currentPeriodEnd = null;
     if (record && record.stripe_subscription_id && STRIPE_SECRET_KEY) {
+      let updatedSub = null;
       try {
-        await stripeRequest('POST', `subscriptions/${encodeURIComponent(record.stripe_subscription_id)}`, {
+        updatedSub = await stripeRequest('POST', `subscriptions/${encodeURIComponent(record.stripe_subscription_id)}`, {
           cancel_at_period_end: 'true'
         });
-      } catch {}
-    }
-    if (record) {
+      } catch (err) {
+        console.error('[portal/cancel] Stripe cancel failed:', err?.status || '', err?.code || err?.message || 'unknown');
+      }
+      if (!updatedSub || updatedSub.cancel_at_period_end !== true) {
+        return sendJson(res, 502, { ok: false, error: 'stripe_cancel_failed', message: cancelFailedMessage });
+      }
+      stripeConfirmed = true;
       record.cancelAtPeriodEnd = true;
+      const periodEndSec = Number(updatedSub.current_period_end || updatedSub.items?.data?.[0]?.current_period_end || 0);
+      if (Number.isFinite(periodEndSec) && periodEndSec > 0) currentPeriodEnd = periodEndSec;
     }
 
     const cancelReason = typeof body?.reason === 'string' ? body.reason.trim().slice(0, 500) : '';
     const crmCancel = await crm.portalCancel(effectiveLookup, false, lookupKey, getClientIp(req), cancelReason);
     if (crmCancel.ok && crmCancel.data && crmCancel.data.ok) {
+      if (record) record.cancelAtPeriodEnd = true;
       return sendJson(res, 200, {
         ok: true,
         cancelAtPeriodEnd: true,
-        status: crmCancel.data.status || record?.status || 'active'
+        status: crmCancel.data.status || record?.status || 'active',
+        ...(currentPeriodEnd ? { currentPeriodEnd } : {})
+      });
+    }
+
+    if (stripeConfirmed) {
+      // Stripe is the billing source of truth; the subscription.updated webhook syncs the CRM.
+      return sendJson(res, 200, {
+        ok: true,
+        cancelAtPeriodEnd: true,
+        status: record.status,
+        ...(currentPeriodEnd ? { currentPeriodEnd } : {})
       });
     }
 
@@ -6873,7 +6898,14 @@ function getCachedDynamicDelta() {
       return sendJson(res, 404, { ok: false, error: 'subscription_not_found' });
     }
 
-    return sendJson(res, 200, { ok: true, cancelAtPeriodEnd: true, status: record.status });
+    if (record.status === 'trialing') {
+      // No-card trial with no Stripe subscription: nothing is billed, so nothing can renew.
+      record.cancelAtPeriodEnd = true;
+      return sendJson(res, 200, { ok: true, cancelAtPeriodEnd: true, status: record.status });
+    }
+
+    // An active paid record with no Stripe subscription, and the CRM did not confirm: nothing was cancelled.
+    return sendJson(res, 502, { ok: false, error: 'cancel_not_confirmed', message: cancelFailedMessage });
   }
 
   // Automation A4 + Phase 3 Step 3.3: In-Portal & In-Extension 1-Click Plan Switch & Escalating D30/D60/D90 Win-Back (Zero Emails)
