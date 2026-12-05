@@ -288,14 +288,14 @@
       <div id="interactiveDemo" class="glass-card rounded-3xl p-4 sm:p-6 bg-white border border-gray-200 shadow-sm text-gray-900">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
         <h2 class="text-lg font-extrabold text-gray-900">See Sweepr DeepBlock in 5 Steps</h2>
-        <span class="text-xs font-semibold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full" id="demoStepCounter">Step 1 of 5</span>
+        <span class="text-xs font-semibold text-emerald-800 bg-emerald-100 px-3 py-1 rounded-full" id="demoStepCounter" aria-live="polite">Step 1 of 5</span>
       </div>
       <div class="grid grid-cols-3 sm:grid-cols-5 gap-1.5 mb-3">
-        <button type="button" data-step="0" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-emerald-700 bg-emerald-700 text-white text-xs font-bold cursor-pointer">1. Install</button>
-        <button type="button" data-step="1" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">2. YouTube</button>
-        <button type="button" data-step="2" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">3. Cookies</button>
-        <button type="button" data-step="3" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">4. RAM</button>
-        <button type="button" data-step="4" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">5. Links</button>
+        <button type="button" data-step="0" aria-pressed="true" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-emerald-700 bg-emerald-700 text-white text-xs font-bold cursor-pointer">1. Install</button>
+        <button type="button" data-step="1" aria-pressed="false" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">2. YouTube</button>
+        <button type="button" data-step="2" aria-pressed="false" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">3. Cookies</button>
+        <button type="button" data-step="3" aria-pressed="false" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">4. RAM</button>
+        <button type="button" data-step="4" aria-pressed="false" class="demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer">5. Links</button>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
         <div class="md:col-span-7 rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
@@ -303,18 +303,19 @@
         </div>
         <div class="md:col-span-5 space-y-3">
           <h3 id="demoStepTitle" class="text-base font-extrabold text-gray-900">1. Pin &amp; Start Your 7-Day Trial</h3>
-          <p id="demoStepDesc" class="text-gray-700 leading-relaxed">Install in Chrome or Edge with no credit card needed.</p>
+          <p id="demoStepDesc" class="text-gray-700 leading-relaxed">Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.</p>
         </div>
       </div>
     </div>
     <script>
       (function(){
+        // 2026-12-05 (P1-32): step_name strings and step images changed; step_index (1,2,3,5,6) and demo_version unchanged (TR-72/TR-78). Annotate dashboards on ship day.
         var steps = [
-          { stepIndex: 1, img: '/screenshots/deepblock-popup-real.png', title: '1. Pin & Start Your 7-Day Trial', desc: 'Install in Chrome or Edge with no credit card needed.' },
-          { stepIndex: 2, img: '/store-assets/slide-1-hero-before-after.png', title: '2. YouTube Ads Blocked Native', desc: 'Pre-roll video ads are blocked before playback starts.' },
-          { stepIndex: 3, img: '/screenshots/devtools-network-blocked-real.png', title: '3. Cookie Banners Auto-Rejected', desc: 'The extension rejects tracking cookies across 160 frameworks.' },
-          { stepIndex: 5, img: '/screenshots/chrome-task-manager-ram-real.png', title: '4. Tab & RAM Tamer Saves Memory', desc: 'Idle background tabs sleep after 10 minutes.' },
-          { stepIndex: 6, img: '/screenshots/devtools-network-blocked-real.png', title: '5. Trackers Stripped From Links', desc: 'Over 229 UTM and fbclid tags are removed automatically.' }
+          { stepIndex: 1, img: '/screenshots/deepblock-popup-real.png', alt: 'Sweepr DeepBlock popup running in Chrome', title: '1. Pin & Start Your 7-Day Trial', desc: 'Add it to Chrome, Edge, Brave, Opera or Firefox. Your 7-day Pro trial starts with no card.' },
+          { stepIndex: 2, img: '/store-assets/slide-1-hero-before-after.png', alt: 'Store graphic: a YouTube video page without and with Sweepr DeepBlock', title: '2. YouTube video ads muted and skipped', desc: 'When a YouTube ad starts, Sweepr DeepBlock mutes it and jumps to the end.' },
+          { stepIndex: 3, img: '/store-assets/slide-3-cookie-autoreject.png', alt: 'Store graphic: Sweepr DeepBlock clicking Reject All on a cookie banner, next to the extension popup', title: '3. Cookie Banners Auto-Rejected', desc: 'Sweepr DeepBlock clicks Reject All for you on 160 named cookie pop-up systems. 5 generic checks catch others it does not know by name.' },
+          { stepIndex: 5, img: '/store-assets/slide-5-ram-tamer-privacy.png', alt: 'Store graphic: Tab and RAM Tamer putting tabs idle for 10 minutes to sleep, next to the extension popup', title: '4. Tab & RAM Tamer Saves Memory', desc: 'Idle background tabs sleep after 10 minutes.' },
+          { stepIndex: 6, img: '/screenshots/devtools-network-blocked-real.png', alt: 'Chrome DevTools Network panel showing ad and tracker scripts blocked on a test page', title: '5. Trackers Stripped From Links', desc: 'Sweepr DeepBlock strips 229 tracking tags, such as utm_source and fbclid, from links before the page loads.' }
         ];
         var btns = document.querySelectorAll('#interactiveDemo .demo-step-btn');
         btns.forEach(function(b, idx){
@@ -326,11 +327,12 @@
             var desc = document.getElementById('demoStepDesc');
             var counter = document.getElementById('demoStepCounter');
             if (webpSrc) webpSrc.srcset = s.img.replace(/\.png$/i, '.webp');
-            if (img) img.src = s.img;
+            if (img) { img.src = s.img; img.alt = s.alt; }
             if (title) title.textContent = s.title;
             if (desc) desc.textContent = s.desc;
             if (counter) counter.textContent = 'Step ' + (idx + 1) + ' of ' + steps.length;
             btns.forEach(function(other, j){
+              other.setAttribute('aria-pressed', j === idx ? 'true' : 'false');
               other.className = j === idx
                 ? 'demo-step-btn min-h-[48px] px-2 rounded-xl border border-emerald-700 bg-emerald-700 text-white text-xs font-bold cursor-pointer'
                 : 'demo-step-btn min-h-[48px] px-2 rounded-xl border border-gray-200 bg-gray-50 text-gray-800 text-xs font-bold cursor-pointer';
