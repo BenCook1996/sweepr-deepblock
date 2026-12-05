@@ -245,7 +245,7 @@
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Will Auto-Hibernate Idle Tabs close my pinned tabs, YouTube Music, or unsaved forms?</h3>
-      <p class="text-sm text-gray-700 leading-relaxed">No. <code>background.js</code> explicitly skips the active tab, pinned tabs, any tab currently playing audio (<code>audible</code>), and domains on your <code>neverSnoozeSites</code> list. Discarded tabs remain visible in your tab strip and reload cleanly when clicked.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Pinned tabs stay open, and so does YouTube Music while it plays. Unsaved forms are not protected. <code>background.js</code> skips the active tab, pinned tabs, any tab playing audio (<code>audible</code>) and sites you set to Keep Site Awake. It does not check forms, so save any open form before you leave a tab idle for 10 minutes. Sleeping tabs stay in your tab strip and reload when you click them.</p>
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Does hibernating tabs help battery life and fan noise on MacBooks, Edge Windows 11, or Snapdragon laptops?</h3>
