@@ -3711,14 +3711,41 @@ function minorToMajorAmount(minor, currency) {
   return cfg && cfg.zeroDecimal ? Math.round(minor) : Number((minor / 100).toFixed(2));
 }
 
-// P1-5: Suite app links on the success page. Links show only when the owner sets a real https URL in env;
-// with no env value the link is left out (never a guessed URL).
+// P1-5 / D3 (owner decision 7): Suite app download links on the success page. The hub pages are the
+// default and the no-JS fallback; SUITE_VPN_DOWNLOAD_URL / SUITE_CLEANER_DOWNLOAD_URL optionally override
+// the hub (https on sweeprvpn.com / sweeprcleaner.com only). Per-OS targets were checked on the live hubs on 5 Dec 2026. An OS with no entry
+// (VPN on Linux, ChromeOS, unknown) keeps the hub link.
 function httpsUrlOrNull(value) {
   const v = String(value || '').trim();
   return /^https:\/\/[a-z0-9.-]+(\/[^\s"'<>]*)?$/i.test(v) ? v : null;
 }
-const SUITE_VPN_URL = httpsUrlOrNull(process.env.SUITE_VPN_DOWNLOAD_URL);
-const SUITE_CLEANER_URL = httpsUrlOrNull(process.env.SUITE_CLEANER_DOWNLOAD_URL);
+function suiteHubOverride(value, host) {
+  const v = httpsUrlOrNull(value);
+  if (!v) return null;
+  try {
+    const h = new URL(v).hostname.toLowerCase();
+    return h === host || h.endsWith('.' + host) ? v : null;
+  } catch (_) {
+    return null;
+  }
+}
+const SUITE_VPN_URL = suiteHubOverride(process.env.SUITE_VPN_DOWNLOAD_URL, 'sweeprvpn.com') || 'https://sweeprvpn.com/download';
+const SUITE_CLEANER_URL = suiteHubOverride(process.env.SUITE_CLEANER_DOWNLOAD_URL, 'sweeprcleaner.com') || 'https://sweeprcleaner.com/download';
+const SUITE_APP_OS_DOWNLOADS = {
+  vpn: {
+    windows: 'https://sweeprvpn.com/download/SWEEPRVPN.exe',
+    mac: 'https://sweeprvpn.com/download/SWEEPRVPN.dmg',
+    android: 'https://play.google.com/store/apps/details?id=com.sweepr.vpn',
+    ios: 'https://sweeprvpn.com/download/SWEEPRVPN.mobileconfig'
+  },
+  cleaner: {
+    windows: 'https://sweeprcleaner.com/download?platform=windows',
+    mac: 'https://sweeprcleaner.com/download?platform=mac',
+    linux: 'https://sweeprcleaner.com/download?platform=linux',
+    android: 'https://play.google.com/store/apps/details?id=com.sweepr.app',
+    ios: 'https://sweeprcleaner.com/download?platform=ios'
+  }
+};
 const PLACEHOLDER_ACCOUNT_EMAIL = 'customer@sweeprdeepblock.com';
 
 // P1-5: receipt facts for the success page, read from the verified Stripe subscription (never invented).
@@ -3826,20 +3853,43 @@ function renderCheckoutSuccessPage(acc, paidInvoice = null, billing = null) {
         <h2 class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Your receipt</h2>
         ${receiptLines.map((line) => `<p class="text-sm text-gray-700">${line}</p>`).join('\n        ')}
       </div>`;
-  // P1-5: Suite fulfilment. App links appear only when SUITE_VPN_DOWNLOAD_URL / SUITE_CLEANER_DOWNLOAD_URL are set.
-  const suiteLinks = [
-    SUITE_VPN_URL ? `<a href="${escapeHtml(SUITE_VPN_URL)}" target="_blank" rel="noopener" class="btn no-underline">Get Sweepr VPN</a>` : '',
-    SUITE_CLEANER_URL ? `<a href="${escapeHtml(SUITE_CLEANER_URL)}" target="_blank" rel="noopener" class="btn no-underline">Get Sweepr Cleaner</a>` : ''
-  ].filter(Boolean);
+  // P1-5 / D3: Suite fulfilment. Buttons point at the hub (no-JS fallback); the inline script below swaps in
+  // the file or store page for the visitor's OS (same detection order as website/nav.js detectedOs).
+  const suiteVpnHub = escapeHtml(SUITE_VPN_URL);
+  const suiteCleanerHub = escapeHtml(SUITE_CLEANER_URL);
+  const suiteOsMapJson = JSON.stringify(SUITE_APP_OS_DOWNLOADS).replace(/</g, '\\u003c');
   const suiteEmailText = realEmail ? ` (${realEmail})` : ' you used here';
   const suiteHtml = acc?.plan === 'suite_annual'
     ? `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-left space-y-2">
       <h2 class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Your other 2 Suite apps</h2>
-      <p class="text-sm text-gray-700">Your Suite includes Sweepr VPN and Sweepr Cleaner. Sign in to each app with the same email${suiteEmailText}.</p>${suiteLinks.length ? `
+      <p class="text-sm text-gray-700">Your Suite includes Sweepr VPN and Sweepr Cleaner. Sign in to each app with the same email${suiteEmailText}.</p>
       <div class="flex flex-wrap gap-2 pt-1">
-        ${suiteLinks.join('\n        ')}
-      </div>` : ''}
-    </div>`
+        <a href="${suiteVpnHub}" data-suite-app="vpn" target="_blank" rel="noopener" class="btn no-underline">Download Sweepr VPN</a>
+        <a href="${suiteCleanerHub}" data-suite-app="cleaner" target="_blank" rel="noopener" class="btn no-underline">Download Sweepr Cleaner</a>
+      </div>
+      <p class="text-sm text-gray-600">Setting up another device? See every download for <a href="${suiteVpnHub}" target="_blank" rel="noopener" class="text-emerald-700 underline">Sweepr VPN</a> and <a href="${suiteCleanerHub}" target="_blank" rel="noopener" class="text-emerald-700 underline">Sweepr Cleaner</a>.</p>
+    </div>
+    <script id="suiteDownloadPicker">
+      (function () {
+        try {
+          var links = ${suiteOsMapJson};
+          var ua = (navigator.userAgent || '').toLowerCase();
+          var isIpadOs = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+          var os = (/iphone|ipad|ipod/.test(ua) || isIpadOs) ? 'ios'
+            : (ua.indexOf('android') !== -1 || (ua.indexOf('linux') !== -1 && navigator.maxTouchPoints > 0)) ? 'android'
+            : /windows/.test(ua) ? 'windows'
+            : /cros/.test(ua) ? 'chromeos'
+            : /macintosh|mac os x/.test(ua) ? 'mac'
+            : /linux/.test(ua) ? 'linux'
+            : 'other';
+          var anchors = document.querySelectorAll('a[data-suite-app]');
+          for (var i = 0; i < anchors.length; i++) {
+            var app = links[anchors[i].getAttribute('data-suite-app')];
+            if (app && Object.prototype.hasOwnProperty.call(app, os)) anchors[i].setAttribute('href', app[os]);
+          }
+        } catch (e) {}
+      })();
+    </script>`
     : '';
 
   return `<!DOCTYPE html>
@@ -10179,3 +10229,6 @@ if (require.main === module) {
 }
 
 module.exports = server;
+
+// Test hook (D3): lets tests render the success page without a Stripe session. Not used at runtime.
+module.exports.renderCheckoutSuccessPage = renderCheckoutSuccessPage;
