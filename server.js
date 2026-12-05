@@ -1935,11 +1935,12 @@ initDeepblockBlockedSitesRegistry();
 
 const revokedSessionJtis = new Map();
 
-function signSessionCookie(accountId, email) {
+function signSessionCookie(accountId, email, extra = {}) {
   const nowSec = Math.floor(Date.now() / 1000);
   const exp = nowSec + 86400 * 30;
   const jti = crypto.randomBytes(8).toString('hex');
-  const payload = Buffer.from(JSON.stringify({ sub: accountId, email, iat: nowSec, exp, jti })).toString('base64url');
+  const extraClaims = extra && typeof extra === 'object' && !Array.isArray(extra) ? extra : {};
+  const payload = Buffer.from(JSON.stringify({ ...extraClaims, sub: accountId, email, iat: nowSec, exp, jti })).toString('base64url');
   const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
   return `${payload}.${sig}`;
 }
@@ -6631,7 +6632,13 @@ function getCachedDynamicDelta() {
       });
     }
 
-    const sessionToken = signSessionCookie(verifiedData.account_id, email);
+    // Audit P0-23: mark sessions proven by the 6-digit emailed code (amr: 'otp'). Sessions from a
+    // licence key (here or on other routes) carry no amr and cannot open the billing portal.
+    const sessionToken = signSessionCookie(
+      verifiedData.account_id,
+      email,
+      /^\d{6}$/.test(code) ? { amr: 'otp' } : {}
+    );
     const isHttps = PUBLIC_URL.startsWith('https://') || req.headers['x-forwarded-proto'] === 'https';
     return sendJson(
       res,
@@ -6906,6 +6913,119 @@ function getCachedDynamicDelta() {
 
     // An active paid record with no Stripe subscription, and the CRM did not confirm: nothing was cancelled.
     return sendJson(res, 502, { ok: false, error: 'cancel_not_confirmed', message: cancelFailedMessage });
+  }
+
+  // Audit P0-23: open a Stripe Billing Portal session so a verified customer can update their card.
+  // Needs a saved Customer Portal configuration in the Stripe Dashboard; any Stripe error fails safe
+  // with a support message instead of a broken link.
+  if (req.method === 'POST' && pathname === '/api/portal/billing-session') {
+    if (!isSameOriginWriteRequest(req)) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'portal_billing_session', 10, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
+    const billingFailedMessage =
+      'I could not open the card page. Email support@sweeprdeepblock.com and I will help you change your card.';
+    const noCardMessage =
+      'I could not find a card on this plan. If you pay for Sweepr DeepBlock, email support@sweeprdeepblock.com and I will help.';
+    const emailCodeMessage = 'To change your card, sign in with the code I email you.';
+    // Only a session proven by the emailed 6-digit code may open the card page. A licence key alone
+    // (shared across devices and family) is never enough, so body lookup/key fields are ignored here,
+    // and the shared resolver used by other routes is deliberately not used.
+    const sess = verifySessionCookie(req);
+    if (!sess || sess.amr !== 'otp' || !sess.sub) {
+      return sendJson(res, 401, { ok: false, error: 'email_code_required', message: emailCodeMessage }, {}, req);
+    }
+    const sessEmail = String(sess.email || '').trim().toLowerCase();
+    let acc = accountsById.get(sess.sub) || (sessEmail ? accountsByEmail.get(sessEmail) : null) || null;
+    if (acc && sessEmail && String(acc.email || '').trim().toLowerCase() !== sessEmail) acc = null;
+    if (!acc && isValidEmail(sessEmail) && !String(sess.sub).startsWith('trial_')) {
+      try {
+        const crmLookup = await crm.portalLookup(sessEmail, '', getClientIp(req));
+        if (crmLookup && crmLookup.ok && crmLookup.data?.ok) {
+          const d = crmLookup.data;
+          acc = upsertLocalAccount({
+            email: sessEmail,
+            plan: d.plan || 'annual',
+            ramTamerAddon: true,
+            status: d.status || 'active',
+            ...(d.licenseKey || d.license_key ? { licenseKey: String(d.licenseKey || d.license_key) } : {})
+          });
+        }
+      } catch {}
+    }
+    if (acc && evictExpiredTrialAccountIfNeeded(acc)) acc = null;
+    if (!acc) {
+      return sendJson(res, 401, { ok: false, error: 'email_code_required', message: emailCodeMessage }, {}, req);
+    }
+    // past_due and unpaid are the customers whose renewal already failed: they need this most.
+    const BILLABLE_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid']);
+    if (!BILLABLE_STATUSES.has(String(acc.status || ''))) {
+      return sendJson(res, 404, { ok: false, error: 'no_billing_account', message: noCardMessage }, {}, req);
+    }
+    if (!STRIPE_SECRET_KEY) {
+      return sendJson(res, 503, { ok: false, error: 'billing_unavailable', message: billingFailedMessage }, {}, req);
+    }
+    const CUSTOMER_ID_RE = /^cus_[A-Za-z0-9]+$/;
+    const customerOf = (obj) => {
+      const id = typeof obj?.customer === 'string' ? obj.customer : String(obj?.customer?.id || '');
+      return CUSTOMER_ID_RE.test(id) ? id : '';
+    };
+    let customerId = CUSTOMER_ID_RE.test(String(acc.stripe_customer_id || '')) ? String(acc.stripe_customer_id) : '';
+    try {
+      if (!customerId && acc.stripe_subscription_id) {
+        const sub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(acc.stripe_subscription_id)}`);
+        customerId = customerOf(sub);
+      }
+      // No stored ids (for example an account rebuilt from the CRM): anchor on the licence this
+      // account owns, never on a bare email search (one email can map to several Stripe customers).
+      const accKey = String(acc.licenseKey || '').trim().toUpperCase();
+      if (!customerId && HIGH_ENTROPY_LICENSE_KEY_RE.test(accKey)) {
+        const accEmail = String(acc.email || '').trim().toLowerCase();
+        const found = await stripeRequest('GET', 'subscriptions/search', {
+          query: `metadata['license_key']:'${accKey}'`,
+          limit: 20
+        });
+        const subs = Array.isArray(found?.data) ? found.data : [];
+        const match = subs.find((s) => {
+          if (String(s?.metadata?.license_key || '').trim().toUpperCase() !== accKey) return false;
+          if (!BILLABLE_STATUSES.has(String(s?.status || ''))) return false;
+          const metaEmail = String(s?.metadata?.email || '').trim().toLowerCase();
+          if (metaEmail && metaEmail !== accEmail) return false;
+          return Boolean(customerOf(s));
+        });
+        if (match) customerId = customerOf(match);
+      }
+    } catch (err) {
+      console.error('[portal/billing-session] Stripe customer lookup failed:', err?.status || '', err?.code || err?.message || 'unknown');
+    }
+    if (!customerId) {
+      return sendJson(res, 404, { ok: false, error: 'no_billing_account', message: noCardMessage }, {}, req);
+    }
+    let portalSession = null;
+    try {
+      portalSession = await stripeRequest('POST', 'billing_portal/sessions', {
+        customer: customerId,
+        return_url: `${resolveTrustedOrigin(req)}/login`,
+        flow_data: {
+          type: 'payment_method_update',
+          after_completion: { type: 'redirect', redirect: { return_url: `${resolveTrustedOrigin(req)}/login` } }
+        }
+      });
+    } catch (err) {
+      console.error('[portal/billing-session] Stripe portal session failed:', err?.status || '', err?.code || err?.message || 'unknown');
+    }
+    const portalUrl = String(portalSession?.url || '');
+    if (!/^https:\/\/[^\s]+$/.test(portalUrl)) {
+      return sendJson(res, 502, { ok: false, error: 'billing_session_failed', message: billingFailedMessage }, {}, req);
+    }
+    return sendJson(res, 200, { ok: true, url: portalUrl }, {}, req);
   }
 
   // Automation A4 + Phase 3 Step 3.3: In-Portal & In-Extension 1-Click Plan Switch & Escalating D30/D60/D90 Win-Back (Zero Emails)
