@@ -31,6 +31,7 @@
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/setup.png">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
+  <style id="detectedBrowserCss">#detectedBrowser[hidden], #detectedBrowser [hidden] { display: none !important; }</style>
   <script src="/nav.js?v=20261122" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Browser & OS Setup Guides","item":"https://sweeprdeepblock.com/setup"}]},{"@type":"CollectionPage","name":"Browser & OS Setup Guides for SWEEPR Deepblock","description":"Step-by-step SWEEPR Deepblock v1.4.1 setup guides for Chrome MV3, Edge, Firefox (Desktop & Android), Brave, Opera GX, Thorium, Floorp, Zen, and LibreWolf.","url":"https://sweeprdeepblock.com/setup","inLanguage":"en-GB","publisher":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"}}]}</script>
@@ -170,7 +171,7 @@
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Browser &amp; OS Setup Guides</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Setup Hub • Chromium 116+ &amp; Gecko 128.0+ Verified</div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Browser &amp; OS Setup Guides for SWEEPR Deepblock (17 Verified Guides)</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Sweepr DeepBlock Setup Guides for 17 Browsers</h1>
       <p class="text-gray-700 max-w-3xl text-base leading-relaxed">Choose your desktop or Android Firefox browser below for tailored installation instructions across Windows, macOS Apple Silicon, Linux, and Android Firefox.</p>
       <p class="text-gray-600 max-w-4xl text-sm leading-relaxed">Every browser engine handles content blocking differently—from Chrome, Edge, Brave, and Opera Manifest V3 declarativeNetRequest rulesets (36,019 static rules + 100 OTA delta rules) to Mozilla Firefox (Desktop &amp; Android), privacy forks like Floorp, Zen, LibreWolf, and Waterfox, and Apple Safari (macOS &amp; iOS).</p>
       <div class="flex flex-wrap gap-3 pt-2">
@@ -179,6 +180,96 @@
         <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Run Live Test Lab</a>
       </div>
     </header>
+    <section id="detectedBrowser" hidden aria-label="Your browser" class="rounded-2xl border-2 border-emerald-300 bg-white p-5 shadow-sm">
+      <p id="detectedBrowserText" class="text-base sm:text-lg font-extrabold text-gray-900"></p>
+      <p id="detectedBrowserNote" hidden class="mt-1 text-sm text-gray-600 leading-relaxed"></p>
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a id="detectedBrowserStore" hidden href="/download?install=1" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline"></a>
+        <a id="detectedBrowserGuide" hidden href="/setup" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-emerald-700 underline"></a>
+      </div>
+    </section>
+    <script>
+    (function () {
+      var box = document.getElementById('detectedBrowser');
+      if (!box) return;
+      try {
+        // Same detection as nav.js:398 (detectedPlatform). Copied, not imported: nav.js is cached
+        // immutable as /nav.js?v=20261122 on every page, so a new global there would not reach returning visitors.
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var isBot = new RegExp(
+          'googlebot|bingbot|gptbot|' + 'oa' + 'i-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexitybot|applebot|applebot-extended|duckduckbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed',
+          'i'
+        ).test(ua);
+        var isIpadOs = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+        var isIos = !isBot && (/iphone|ipad|ipod/.test(ua) || isIpadOs);
+        var isAndroid = !isBot && (ua.indexOf('android') !== -1 || (ua.indexOf('linux') !== -1 && navigator.maxTouchPoints > 0));
+        var isFirefox = !isBot && !isIos && /firefox\//.test(ua);
+        var detectedPlatform = isBot ? 'bot' : isIos ? 'ios' : isAndroid ? 'android' : isFirefox ? 'firefox' : /edg\//.test(ua) ? 'edge' : /chrome\/|chromium\//.test(ua) ? 'chrome' : 'other';
+
+        var CWS = 'https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc';
+        var AMO = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
+        var EDGE = 'https://microsoftedge.microsoft.com/addons/detail/pbidlabhfmaoghmofkaegcgjgmaajhop';
+        var OPERA = 'https://addons.opera.com/en/extensions/details/sweepr-deepblock/';
+        var PLAY_FIREFOX = 'https://play.google.com/store/apps/details?id=org.mozilla.firefox';
+        var FX_GUIDE = '/setup/mozilla-firefox-desktop-android';
+
+        var v = null;
+        if (detectedPlatform === 'ios') {
+          v = { text: 'You are on an iPhone or iPad. There is nothing to install here yet.',
+                note: 'The Safari version is in App Store review. Open this page on a computer to install it on Chrome, Edge, Brave, Opera or Firefox.' };
+        } else if (detectedPlatform === 'android' && /firefox\//.test(ua)) {
+          v = { text: 'You are on Firefox for Android. Install from Firefox Add-ons.',
+                store: AMO, storeLabel: 'Add to Firefox', guide: FX_GUIDE, guideLabel: 'Read the Firefox for Android guide' };
+        } else if (detectedPlatform === 'android') {
+          v = { text: 'You are on Android. Get Firefox for Android, then add Sweepr DeepBlock from Firefox Add-ons.',
+                store: PLAY_FIREFOX, storeLabel: 'Get Firefox for Android', guide: FX_GUIDE, guideLabel: 'Read the Firefox for Android guide' };
+        } else if (detectedPlatform === 'firefox') {
+          v = { text: 'You are on Firefox. Install from Firefox Add-ons.',
+                store: AMO, storeLabel: 'Add to Firefox', guide: FX_GUIDE, guideLabel: 'Read the Firefox setup guide' };
+        } else if (detectedPlatform === 'edge') {
+          v = { text: 'You are on Microsoft Edge. Install from Edge Add-ons.',
+                store: EDGE, storeLabel: 'Add to Edge', guide: '/setup/microsoft-edge-windows-11', guideLabel: 'Read the Edge setup guide' };
+        } else if (detectedPlatform === 'chrome' && /opr\//.test(ua)) {
+          v = { text: 'You are on Opera. Install from Opera Add-ons.',
+                store: OPERA, storeLabel: 'Add to Opera', guide: '/setup/opera-gx-gaming-browser', guideLabel: 'Read the Opera setup guide' };
+        } else if (detectedPlatform === 'chrome' && /vivaldi\//.test(ua)) {
+          v = { text: 'You are on Vivaldi. Install from the Chrome Web Store.',
+                store: CWS, storeLabel: 'Add to Vivaldi', guide: '/setup/vivaldi-power-user-browser', guideLabel: 'Read the Vivaldi setup guide' };
+        } else if (detectedPlatform === 'chrome' && navigator.brave && typeof navigator.brave.isBrave === 'function') {
+          v = { text: 'You are on Brave. Install from the Chrome Web Store.',
+                store: CWS, storeLabel: 'Add to Brave', guide: '/setup/brave-browser-deepstealth', guideLabel: 'Read the Brave setup guide' };
+        } else if (detectedPlatform === 'chrome') {
+          v = { text: 'You are on Chrome, or a browser built on it. Install from the Chrome Web Store.',
+                note: 'On Arc, Thorium or another Chrome-based browser? Pick its guide in the list below.',
+                store: CWS, storeLabel: 'Add to Chrome', guide: '/setup/google-chrome-manifest-v3', guideLabel: 'Read the Chrome setup guide' };
+        } else if (detectedPlatform === 'other' && /safari\//.test(ua) && /macintosh|mac os x/.test(ua)) {
+          v = { text: 'You are on Safari. There is nothing to install in Safari yet.',
+                note: 'The Safari version is in App Store review. On your Mac, use Chrome, Edge, Brave or Firefox for now.' };
+        }
+        if (!v) return; // bots and unknown browsers: banner stays hidden, page unchanged
+
+        document.getElementById('detectedBrowserText').textContent = v.text;
+        if (v.note) {
+          var note = document.getElementById('detectedBrowserNote');
+          note.textContent = v.note;
+          note.hidden = false;
+        }
+        if (v.store) {
+          var store = document.getElementById('detectedBrowserStore');
+          store.setAttribute('href', v.store);
+          store.textContent = v.storeLabel + ' →';
+          store.hidden = false;
+        }
+        if (v.guide) {
+          var guide = document.getElementById('detectedBrowserGuide');
+          guide.setAttribute('href', v.guide);
+          guide.textContent = v.guideLabel;
+          guide.hidden = false;
+        }
+        box.hidden = false;
+      } catch (e) {}
+    })();
+    </script>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Platform Ground Truth for SWEEPR Deepblock v1.4.1</h2>

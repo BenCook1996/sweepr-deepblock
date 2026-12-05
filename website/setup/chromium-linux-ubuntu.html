@@ -186,7 +186,7 @@
       <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Linux Chromium in 3 steps</h2>
       <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
         <li>Add Sweepr DeepBlock from the Chrome Web Store. You need Chromium 116 or newer (see <code>chrome://version</code>).<div class="mt-3"><a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Chromium &rarr;</a></div></li>
-        <li>No store in your build? Use the offline ZIP from the <a href="/download" class="text-emerald-700 underline font-semibold">download page</a>. Unzip it, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. A ZIP install does not update itself, so get the new ZIP when a new version comes out.</li>
+        <li>No store in your build? Download the offline ZIP. Unzip it, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>.<div class="mt-3"><a href="/download/sweepr-deepblock-extension.zip" rel="nofollow" download="sweepr-deepblock-extension.zip" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-sm border border-gray-200 no-underline">Download the ZIP &rarr;</a></div><p class="mt-2 text-xs text-gray-600 leading-relaxed" data-zip-sha256 hidden>SHA-256: <code class="break-all"></code></p><p class="mt-1 text-xs text-gray-600 leading-relaxed">This copy does not auto-update. Check <a href="/releases" class="text-emerald-700 underline font-semibold">/releases</a> monthly.</p></li>
         <li>Your 7-day Pro trial starts on install, no card. Open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a> to check it is working, and the <a href="/tools/browser-ram-calculator" class="text-emerald-700 underline font-semibold">Browser RAM Calculator</a> to see what tab sleep saves.</li>
       </ol>
       <p class="mt-4 text-sm text-gray-600 leading-relaxed">Chromium may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. The Chrome Web Store version, my Windows installer and my ZIP download also ask to see your email address. <a href="/download#permissions" class="text-emerald-700 underline font-semibold">See every permission and why</a>, or <a href="/privacy" class="text-emerald-700 underline font-semibold">read my privacy policy</a>.</p>
@@ -207,7 +207,7 @@
 
     <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Distro Store Access &amp; Low-RAM Raspberry Pi Tips</h2>
-      <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Distros without Web Store access:</strong> If your hardened Linux Chromium package disables Chrome Web Store endpoints, download our offline archive from <a href="/download" class="text-emerald-700 underline font-semibold">/download</a> and load it via <code>chrome://extensions</code> Developer Mode.</li><li><strong>Raspberry Pi &amp; low-RAM laptops:</strong> On 2 GB–4 GB ARM64 boards (Raspberry Pi 4/5) or lightweight CachyOS/Arch Wayland setups, enable Total Tab &amp; RAM Tamer (10-minute idle <code>chrome.tabs.discard</code>) to keep open tabs from triggering OOM freezes.</li></ul></div>
+      <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Distros without Web Store access:</strong> If your hardened Linux Chromium package disables Chrome Web Store endpoints, download <a href="/download/sweepr-deepblock-extension.zip" rel="nofollow" download="sweepr-deepblock-extension.zip" class="text-emerald-700 underline font-semibold">the offline ZIP</a> and load it via <code>chrome://extensions</code> Developer Mode.</li><li><strong>Raspberry Pi &amp; low-RAM laptops:</strong> On 2 GB–4 GB ARM64 boards (Raspberry Pi 4/5) or lightweight CachyOS/Arch Wayland setups, enable Total Tab &amp; RAM Tamer (10-minute idle <code>chrome.tabs.discard</code>) to keep open tabs from triggering OOM freezes.</li></ul></div>
     </div>
 
     <section class="space-y-3">
@@ -407,6 +407,24 @@
       }
       showFallback();
     });
+  })();
+  </script>
+  <script>
+  (function () {
+    var rows = document.querySelectorAll('[data-zip-sha256]');
+    if (!rows.length || !window.fetch) return;
+    fetch('/download/sweepr-deepblock-extension.zip.sha256', { cache: 'no-cache' })
+      .then(function (r) { return r.ok ? r.text() : ''; })
+      .then(function (t) {
+        var m = /^[a-f0-9]{64}\b/.exec(String(t || ''));
+        if (!m) return;
+        Array.prototype.forEach.call(rows, function (row) {
+          var code = row.querySelector('code');
+          if (code) code.textContent = m[0];
+          row.hidden = false;
+        });
+      })
+      .catch(function () {});
   })();
   </script>
 </body>
