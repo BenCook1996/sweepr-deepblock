@@ -314,7 +314,9 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     const navJs = readRepoText('website/nav.js');
     assert.doesNotMatch(navJs, /data-ab-paywall-subheadline/, 'nav.js must not overwrite order.html GBP subheadline');
     assert.doesNotMatch(navJs, /—\s*Free|Add to Firefox \(Free\)/i, 'nav.js CTAs must use 7-Day trial wording');
-    assert.match(navJs, /7-Day/i);
+    // P1-9 (CX10): install CTAs share one detected label; the 7-day trial line sits in the sub-label, not the button.
+    assert.match(navJs, /'Add to ' \+ ctaBrowserName/);
+    assert.match(readRepoText('website/index.html'), /Free 7-day trial, no card/, 'Sticky sub-label must keep the 7-day trial wording');
 
     const orderHtml = readRepoText('website/order.html');
     assert.match(orderHtml, /<html[^>]*\blang=["']en-GB["']/i);

@@ -381,7 +381,7 @@ document.addEventListener('DOMContentLoaded', () => {
         </div>
         <a rel="nofollow" href="/login" class="${isLogin ? 'btn text-xs sm:text-sm font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]' : 'btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]'}">Login</a>
         <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
-          <span>Add to Browser</span>
+          <span data-cta-browser-label>Add to your browser</span>
           <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
         </a>
       </div>
@@ -428,7 +428,7 @@ document.addEventListener('DOMContentLoaded', () => {
       drawer.innerHTML = `
         <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
           <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
-          <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+          <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span data-cta-browser-label>Add to your browser</span><span class="text-xs text-gray-400">&rarr;</span></a>
           <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
           <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Adblock Test</span><span class="text-xs text-gray-400">&rarr;</span></a>
           <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
@@ -547,9 +547,12 @@ document.addEventListener('DOMContentLoaded', () => {
       return cleanSrc(new URLSearchParams(window.location.search || '').get('src')) || cleanSrc(fromHref) || '(none)';
     };
     const ctaBrowserName = (isBot || isIos) ? '' : isAndroid ? (/firefox\//.test(ua) ? 'Firefox' : '') : isFirefox ? 'Firefox' : /edg\//.test(ua) ? 'Edge' : /opr\//.test(ua) ? 'Opera' : (navigator.brave ? 'Brave' : (/chrome\/|chromium\//.test(ua) ? 'Chrome' : ''));
-    if (ctaBrowserName) {
+    // One install CTA label site-wide (P1-9, CX10): "Add to <browser>" when detected; phones and browsers we
+    // cannot add to (e.g. desktop Safari) get "See install options". Bots keep the static "Add to your browser".
+    const ctaLabel = ctaBrowserName ? 'Add to ' + ctaBrowserName : !isBot ? 'See install options' : '';
+    if (ctaLabel) {
       document.querySelectorAll('[data-cta-browser-label]').forEach((el) => {
-        el.textContent = 'Add to ' + ctaBrowserName;
+        el.textContent = ctaLabel;
       });
     }
 
@@ -560,7 +563,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = 'Add to Firefox (7-Day Pro Trial)';
+        osBtnLbl.textContent = 'Add to Firefox';
       }
     } else if (!isBot && isMobile) {
       // Android in Firefox goes straight to Mozilla Add-ons. Other Android browsers go to the
@@ -576,7 +579,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = isIos ? 'iPhone: see install options' : isFirefox ? 'Add to Firefox (7-Day Pro Trial)' : 'Install on Firefox for Android';
+        osBtnLbl.textContent = isIos ? 'iPhone: see install options' : isFirefox ? 'Add to Firefox' : 'Install on Firefox for Android';
       }
     } else if (!isBot && /chrome\/|chromium\//.test(ua) && !/edg\/|firefox\/|fxios\//.test(ua) && currentPath !== '/download' && currentPath !== '/download.html') {
       const cwsUrl = 'https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc';
@@ -585,7 +588,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = 'Start 7-Day Chrome Trial';
+        osBtnLbl.textContent = 'Add to ' + (ctaBrowserName || 'Chrome');
       }
     }
 

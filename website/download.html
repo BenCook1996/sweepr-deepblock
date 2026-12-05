@@ -145,7 +145,7 @@
       </div>
       <a rel="nofollow" href="/login" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Login</a>
       <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
-        <span>Add to Browser</span>
+        <span data-cta-browser-label>Add to your browser</span>
         <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
       <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
@@ -157,7 +157,7 @@
   <div id="mobileNavDrawer" class="hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
     <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
       <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
-      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span data-cta-browser-label>Add to your browser</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Adblock Test</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
@@ -183,13 +183,13 @@
           Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.
         </p>
         <p id="downloadSubtitle" class="text-gray-600 mb-4 leading-relaxed">
-          Click <strong>Add to Browser</strong> below to start your free 7-day Pro trial with no credit card required. You get 36,019 rules, YouTube shielding, cookie auto-reject, and Tab RAM Tamer on 5 devices.
+          Install from your browser's store and every Pro tool works for 7 days, no card. On day 8 blocking pauses until you add a key. One key covers 5 devices.
         </p>
         <div class="text-xs font-semibold text-gray-500 mb-4">Last updated: 3 December 2026 &middot; <a href="#matrix" class="text-emerald-700 underline">Browser matrix</a> &middot; <a href="#faq" class="text-emerald-700 underline">Install FAQ</a></div>
 
         <div class="space-y-3">
           <a id="addToBrowserBtn" href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" class="btn btn-go btn-big pulse-glow w-full justify-center py-3.5 font-extrabold text-sm sm:text-base gap-2">
-            <span id="addToBrowserBtnLabel">Add to Chrome (Web Store)</span>
+            <span id="addToBrowserBtnLabel">Add to Chrome</span>
             <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
           <p id="copyLinkStatus" class="hidden text-sm font-bold text-emerald-800" role="status" aria-live="polite"></p>
@@ -228,7 +228,7 @@
 
         <div class="mt-6 pt-5 border-t border-gray-200 text-left space-y-2.5 text-gray-700 leading-relaxed">
           <div class="font-bold text-gray-900 text-center mb-2">How 1-Click Setup Works:</div>
-          <p id="step1Text"><strong>1. Click Add to Browser</strong> to install Sweepr DeepBlock from Chrome, Edge, or Firefox store.</p>
+          <p id="step1Text"><strong>1. Click the Add button above</strong> to install Sweepr DeepBlock from your browser's store.</p>
           <p id="step2Text"><strong>2. Pin the shield icon</strong> in your top-right toolbar so quick controls stay one click away.</p>
           <p id="step3Text"><strong>3. Browse ad-free for 7 days with no card</strong>. After 7 days, enter a key across up to 5 devices.</p>
         </div>
@@ -449,10 +449,10 @@
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
       <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
-      <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div class="text-[11px] font-semibold text-emerald-700 leading-tight">Free 7-day trial, no card</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
-      <span>Install Now</span>
+      <span data-cta-browser-label>Add to your browser</span>
       <svg class="arrow-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
   </div>
@@ -658,6 +658,7 @@
       }
 
       var btnLabelEl = document.getElementById('addToBrowserBtnLabel');
+      var ctaName = ({ chrome: 'Chrome', brave: 'Brave', edge: 'Edge', opera: 'Opera', firefox: 'Firefox' })[info.id] || info.name;
       var subtitleEl = document.getElementById('downloadSubtitle');
       if (info.os === 'ios') {
         if (btnLabelEl) btnLabelEl.textContent = 'Copy desktop install link';
@@ -683,23 +684,23 @@
           step2El.innerHTML = '<strong>2. 7-Day Free Pro Trial</strong> starts on install with no credit card needed.';
         }
       } else if (isOfficialEdgeStore) {
-        if (btnLabelEl) btnLabelEl.textContent = 'Add to Microsoft Edge (Official Store)';
+        if (btnLabelEl) btnLabelEl.textContent = 'Add to Edge';
         if (step1El) {
-          step1El.innerHTML = '<strong>1. Click Add to Microsoft Edge</strong> above and click Get on Microsoft Edge Add-ons.';
+          step1El.innerHTML = '<strong>1. Click Add to Edge</strong> above, then click Get on Microsoft Edge Add-ons.';
         }
       } else if (isOfficialOperaStore) {
-        if (btnLabelEl) btnLabelEl.textContent = 'Add to Opera (Official Store)';
+        if (btnLabelEl) btnLabelEl.textContent = 'Add to Opera';
         if (step1El) {
           step1El.innerHTML = '<strong>1. Click Add to Opera</strong> above and click Add to Opera on Opera Add-ons.';
         }
       } else if (isOfficialFirefoxStore) {
-        if (btnLabelEl) btnLabelEl.textContent = info.os === 'android' ? 'Add to Firefox for Android (Mozilla)' : 'Add to Firefox (Official Store)';
+        if (btnLabelEl) btnLabelEl.textContent = 'Add to Firefox';
         if (info.os === 'android' && subtitleEl) {
           subtitleEl.innerHTML = 'Install Sweepr DeepBlock on Firefox for Android from Mozilla Add-ons, or get the <a rel="nofollow" href="/download/SWEEPRDeepblock.apk" class="underline font-semibold">Android app (.apk)</a>.';
         }
         if (step1El) {
           step1El.innerHTML = info.os === 'android'
-            ? '<strong>1. Tap Add to Firefox for Android</strong> above and tap Add to Firefox on Mozilla Add-ons.'
+            ? '<strong>1. Tap Add to Firefox</strong> above, then tap Add to Firefox on Mozilla Add-ons.'
             : '<strong>1. Click Add to Firefox</strong> above and click Add to Firefox on Mozilla Add-ons.';
         }
       } else if (info.os === 'android') {
@@ -714,19 +715,20 @@
           step2El.innerHTML = '<strong>2. 7-Day Free Pro Trial</strong> starts on install with no card needed.';
         }
       } else if (info.id === 'firefox') {
+        if (btnLabelEl) btnLabelEl.textContent = 'Add to Firefox';
         if (step1El) {
-          step1El.innerHTML = '<strong>1. Click Add to Browser</strong> above to install the Firefox add-on.';
+          step1El.innerHTML = '<strong>1. Click Add to Firefox</strong> above to install the Firefox add-on.';
         }
       } else if (isOfficialWebStore) {
-        if (btnLabelEl) btnLabelEl.textContent = 'Add to ' + info.name + ' (Web Store)';
+        if (btnLabelEl) btnLabelEl.textContent = 'Add to ' + ctaName;
         if (step1El) {
-          step1El.innerHTML = '<strong>1. Click Add to ' + info.name + '</strong> above and click Add to Chrome on the Web Store.';
+          step1El.innerHTML = '<strong>1. Click Add to ' + ctaName + '</strong> above, then click Add to Chrome on the Web Store.';
         }
       } else {
-        if (btnLabelEl) btnLabelEl.textContent = 'Add to ' + info.name;
+        if (btnLabelEl) btnLabelEl.textContent = 'Add to ' + ctaName;
         var fileLabel = info.downloadName || 'SWEEPRDeepblockSetup.exe';
         if (step1El) {
-          step1El.innerHTML = '<strong>1. Click Add to ' + info.name + '</strong> above and open <code>' + fileLabel + '</code> to finish setup.';
+          step1El.innerHTML = '<strong>1. Click Add to ' + ctaName + '</strong> above and open <code>' + fileLabel + '</code> to finish setup.';
         }
       }
     }

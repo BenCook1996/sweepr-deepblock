@@ -3156,7 +3156,7 @@ function sendNotFoundPage(req, res) {
     </div>
     <div class="flex gap-1.5 sm:gap-2 items-center shrink-0">
       <a href="/pricing" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 !h-9 sm:!h-11">Pricing</a>
-      <a href="/download?install=1" class="hidden md:inline-flex btn btn-go text-xs sm:text-sm">Add to Browser</a>
+      <a href="/download?install=1" class="hidden md:inline-flex btn btn-go text-xs sm:text-sm">Add to your browser</a>
     </div>
   </nav>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-2xl mx-auto flex items-center justify-center">

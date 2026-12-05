@@ -721,7 +721,7 @@ function buildCustomSetupBody(slugKey, profile, h1Text, badgeText, leadText) {
       subtext: '£1.99 1st month intro (then £4.99/mo), £19.99/6mo, or £29.99/yr Pro (£2.50/mo eq.). Backed by 1-click portal cancellation & 14-day refund guarantee.',
       primaryLabel: 'Unlock Pro (£2.50/mo Annual)',
       primaryHref: '/order?plan=annual',
-      secondaryLabel: 'Download Extension',
+      secondaryLabel: 'Add to your browser',
       secondaryHref: '/download'
     })}
 
