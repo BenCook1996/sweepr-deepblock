@@ -47,7 +47,7 @@ const TOOLS = [
     slug: 'index',
     canonicalPath: '/tools',
     title: 'Free Privacy & Adblock Tools | Sweepr DeepBlock',
-    description: `Run client-side browser diagnostics: estimate Chromium tab RAM bloat, launch the Live Anti-Detection Test Lab, and verify v${VERSION} MV3 rules.`,
+    description: `Run client-side browser diagnostics: estimate Chromium tab RAM bloat, launch the Adblock Test, and verify v${VERSION} MV3 rules.`,
     h1: 'Free Browser Privacy, Adblock & RAM Diagnostic Tools',
     badge: `SWEEPR Interactive Diagnostics · v${VERSION} · 100% Client-Side`,
     lead: 'Inspect your browser protection and memory footprint locally. All diagnostics run inside your browser with zero browsing history logged.',
@@ -55,10 +55,10 @@ const TOOLS = [
     faqs: [
       {
         q: 'Are these browser privacy and RAM diagnostic tools free to use?',
-        a: 'Yes. Both the Browser RAM & Tab Bloat Calculator and the Live Anti-Detection Test Lab are free and execute locally inside your browser without requiring an account.'
+        a: 'Yes. Both the Browser RAM & Tab Bloat Calculator and the Adblock Test are free and execute locally inside your browser without requiring an account.'
       },
       {
-        q: 'How can I fix failed checks in the Live Anti-Detection Test Lab?',
+        q: 'How can I fix failed checks in the Adblock Test?',
         a: `Installing the SWEEPR Deepblock browser extension (v${VERSION}) enables ${STATIC_RULES} static Manifest V3 declarativeNetRequest rulesets for ads, trackers, cryptominers, and ${PRODUCT_FACTS.trackerParamsStripped} URL tracking parameters alongside automatic GDPR cookie banner rejection.`
       },
       {

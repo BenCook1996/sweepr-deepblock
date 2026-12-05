@@ -3212,7 +3212,7 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
       <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Verify Your Protection</div>
       <p class="text-xs text-slate-300">Pin the Sweepr DeepBlock shield in your toolbar and run the 8-check live benchmark in your browser.</p>
       <div class="flex flex-wrap gap-2 pt-1">
-        <a href="/tools/test-lab" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Run 8/8 Test Lab &rarr;</a>
+        <a href="/tools/test-lab" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Run the 8-check Test Lab &rarr;</a>
       </div>
     </div>
   </div>
@@ -8475,7 +8475,7 @@ function getCachedDynamicDelta() {
             `- **Trial & Pricing:** 7-day no-card full Pro trial; ${formatGbp(GBP_PLAN_PRICES.introMonthly)} first month then ${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, ${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat, or ${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr Complete Suite across ${MAX_DEVICES_PER_LICENSE} devices`,
             '- **Refunds & Cancellation:** 14-day full refund handled in 1 business day; 1-click cancel in /login',
             '- **Supported Browsers:** Live on Chrome, Microsoft Edge, Brave, Opera, and Firefox (Desktop & Android). Apple Safari is in App Store review.',
-            '- **Verification Links:** [8/8 Test Lab](https://sweeprdeepblock.com/tools/test-lab) | [Benchmarks](https://sweeprdeepblock.com/benchmarks)',
+            '- **Verification Links:** [Adblock Test](https://sweeprdeepblock.com/tools/test-lab) | [Benchmarks](https://sweeprdeepblock.com/benchmarks)',
             ''
           ].join('\n')
         : [
@@ -8490,7 +8490,6 @@ function getCachedDynamicDelta() {
             '| Live OTA Rules | 100 | Synced via /api/filters/delta |',
             '| Cookie Auto-Reject | 160 CMP frameworks | Automated Reject All + scroll restoration |',
             '| URL Tracker Stripping | 229 parameters | utm_*, fbclid, gclid, msclkid, ttclid |',
-            '| Anti-Detection Test Lab | 8/8 checks passed | https://sweeprdeepblock.com/tools/test-lab |',
             `| Pricing & Devices | ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat (${MAX_DEVICES_PER_LICENSE} devices) | 7-day no-card Pro trial, 14-day refund |`,
             '',
             '## Machine-Readable Exports',
