@@ -192,6 +192,7 @@
             <span id="addToBrowserBtnLabel">Add to Chrome (Web Store)</span>
             <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
           </a>
+          <p id="copyLinkStatus" class="hidden text-sm font-bold text-emerald-800" role="status" aria-live="polite"></p>
           <div class="flex flex-col items-center gap-2">
             <div id="detectedBrowserBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-[11px] font-bold text-emerald-800">
               <span id="detectedBrowserIcon" class="inline-flex items-center" aria-hidden="true"><svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg></span>
@@ -435,6 +436,9 @@
       safari: ''
     };
 
+    // iPhone visitors cannot install yet (Safari is in App Store review), so they copy or share this link to open on a computer (TR-80, TR-25: no email capture).
+    var DESKTOP_INSTALL_URL = 'https://sweeprdeepblock.com/download?install=1';
+
     var BROWSER_ICON_SVGS = {
       globe: '<svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>',
       mobile: '<svg class="w-3.5 h-3.5 text-emerald-700 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>',
@@ -479,7 +483,7 @@
           os: 'ios',
           name: 'Apple Safari (iPhone & iPad iOS)',
           icon: BROWSER_ICON_SVGS.mobile,
-          downloadHref: '/pricing',
+          downloadHref: DESKTOP_INSTALL_URL,
           downloadName: '',
           extUrl: 'Native Safari Web Extension (App Store Submission in Progress)'
         };
@@ -595,6 +599,13 @@
         } else {
           btnEl.removeAttribute('download');
         }
+        if (info.os === 'ios') {
+          btnEl.setAttribute('data-action', 'copy-desktop-link');
+          btnEl.setAttribute('role', 'button');
+        } else {
+          btnEl.removeAttribute('data-action');
+          btnEl.removeAttribute('role');
+        }
       }
       if (againEl && info.downloadHref) {
         againEl.href = info.downloadHref;
@@ -618,12 +629,13 @@
       var btnLabelEl = document.getElementById('addToBrowserBtnLabel');
       var subtitleEl = document.getElementById('downloadSubtitle');
       if (info.os === 'ios') {
-        if (btnLabelEl) btnLabelEl.textContent = 'Safari Web Extension (iOS App Store Review)';
+        if (btnLabelEl) btnLabelEl.textContent = 'Copy desktop install link';
+        if (textEl) textEl.textContent = 'iPhone or iPad: install on your computer';
         if (subtitleEl) {
-          subtitleEl.innerHTML = 'Sweepr DeepBlock v1.4.1 includes a native Apple Safari Web Extension (App Store review in progress). Every install starts a 7-day free trial with no card needed.';
+          subtitleEl.textContent = 'Safari for iPhone: in App Store review. Sweepr DeepBlock runs in desktop Chrome, Edge, Brave, Opera and Firefox.';
         }
         if (step1El) {
-          step1El.innerHTML = '<strong>1. Native Safari Web Extension (v1.4.1)</strong> is in Apple App Store review. You can install on Chrome, Edge, Firefox, Brave, or Opera today.';
+          step1El.innerHTML = '<strong>1. Tap Copy desktop install link</strong> above, then open the link on your computer in Chrome, Edge, Brave, Opera or Firefox.';
         }
         if (step2El) {
           step2El.innerHTML = '<strong>2. 7-Day Free Pro Trial</strong> starts on install with no card required and syncs across 5 browsers.';
@@ -689,6 +701,7 @@
     }
 
     function handleAutoBrowserInstall() {
+      if (currentDetectedBrowser && currentDetectedBrowser.os === 'ios') return;
       if (typeof window.sweeprTrackEvent === 'function') {
         window.sweeprTrackEvent('extension_install_started', {
           browser_detected: currentDetectedBrowser.id || 'unknown',
@@ -748,6 +761,48 @@
       }
     }
 
+    function showCopyLinkStatus(message) {
+      var statusEl = document.getElementById('copyLinkStatus');
+      if (!statusEl) return;
+      statusEl.textContent = message;
+      statusEl.classList.remove('hidden');
+    }
+
+    function copyDesktopInstallLink(evt) {
+      if (evt && typeof evt.preventDefault === 'function') evt.preventDefault();
+      var manualMsg = 'Copy this link and open it on your computer: ' + DESKTOP_INSTALL_URL;
+      function viaClipboard() {
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(DESKTOP_INSTALL_URL).then(function() {
+            showCopyLinkStatus('Link copied. Open it on your computer.');
+          }).catch(function() {
+            showCopyLinkStatus(manualMsg);
+          });
+        } else {
+          showCopyLinkStatus(manualMsg);
+        }
+      }
+      if (typeof navigator.share === 'function') {
+        navigator.share({ title: 'Install Sweepr DeepBlock on your computer', url: DESKTOP_INSTALL_URL }).then(function() {
+          showCopyLinkStatus('Link shared. Open it on your computer.');
+        }).catch(function(err) {
+          if (err && err.name === 'AbortError') return;
+          viaClipboard();
+        });
+        return;
+      }
+      viaClipboard();
+    }
+
+    (function() {
+      var copyBtn = document.getElementById('addToBrowserBtn');
+      if (copyBtn && typeof copyBtn.addEventListener === 'function') {
+        copyBtn.addEventListener('click', function(evt) {
+          if (currentDetectedBrowser && currentDetectedBrowser.os === 'ios') copyDesktopInstallLink(evt);
+        });
+      }
+    })();
+
     (function() {
       var params = new URLSearchParams(window.location.search);
       var reqPlat = (params.get('platform') || '').toLowerCase();
@@ -760,7 +815,7 @@
           os: 'ios',
           name: 'Apple Safari (iPhone & iPad iOS)',
           icon: BROWSER_ICON_SVGS.mobile,
-          downloadHref: '/pricing',
+          downloadHref: DESKTOP_INSTALL_URL,
           downloadName: '',
           extUrl: 'Native Safari Web Extension (App Store Submission in Progress)'
         };

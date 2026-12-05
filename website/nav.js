@@ -537,7 +537,9 @@ document.addEventListener('DOMContentLoaded', () => {
       // Android in Firefox goes straight to Mozilla Add-ons. Other Android browsers go to the
       // download page (Firefox for Android steps), never to the .apk file.
       const amoUrl = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
-      const targetHref = isIos ? '/download?platform=ios' : isFirefox ? amoUrl : '/download?platform=android';
+      const onDownloadPage = currentPath === '/download' || currentPath === '/download.html';
+      // On /download itself the iPhone sticky bar scrolls to the copy-link card instead of reloading the page. Elsewhere keep /download?platform=ios (TR-80).
+      const targetHref = isIos ? (onDownloadPage ? '#install' : '/download?platform=ios') : isFirefox ? amoUrl : '/download?platform=android';
       document.querySelectorAll('a[href="/download?install=1"], a#downloadBtn, a#mobileStickyDownloadBtn').forEach((a) => {
         if (!a.getAttribute('download')) {
           a.setAttribute('href', targetHref);
@@ -545,7 +547,7 @@ document.addEventListener('DOMContentLoaded', () => {
       });
       const osBtnLbl = document.getElementById('osDownloadText') || document.getElementById('downloadBtnLabel');
       if (osBtnLbl) {
-        osBtnLbl.textContent = isIos ? 'Safari (iOS Status) & Downloads' : isFirefox ? 'Add to Firefox (7-Day Pro Trial)' : 'Install on Firefox for Android';
+        osBtnLbl.textContent = isIos ? 'iPhone: see install options' : isFirefox ? 'Add to Firefox (7-Day Pro Trial)' : 'Install on Firefox for Android';
       }
     } else if (!isBot && /chrome\/|chromium\//.test(ua) && !/edg\/|firefox\/|fxios\//.test(ua) && currentPath !== '/download' && currentPath !== '/download.html') {
       const cwsUrl = 'https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc';
@@ -638,6 +640,14 @@ document.addEventListener('DOMContentLoaded', () => {
       const href = String(link.getAttribute('href') || '');
       const id = String(link.id || '');
       const text = String(link.textContent || '').trim().slice(0, 60);
+      if (link.getAttribute('data-action') === 'copy-desktop-link') {
+        window.sweeprTrackEvent('cta_click', {
+          source_page: currentPath,
+          destination: 'copy_desktop_install_link',
+          cta_text: text
+        });
+        return;
+      }
 
       if (
         href.includes('chromewebstore.google.com') ||

@@ -1022,7 +1022,21 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
     assert.ok(!botDl.byId.get('downloadSubtitle').innerHTML.includes('.apk'), 'Bot /download must not render Android .apk copy');
 
     const botIosDl = runPageScripts(downloadHtml, { userAgent: SMARTPHONE_GOOGLEBOT, pathname: '/download', search: '?platform=ios' });
-    assert.equal(botIosDl.byId.get('addToBrowserBtn').getAttribute('href'), '/pricing');
+    assert.equal(botIosDl.byId.get('addToBrowserBtn').getAttribute('href'), 'https://sweeprdeepblock.com/download?install=1', 'iOS /download button must carry the desktop install link, never /pricing');
+    assert.equal(botIosDl.byId.get('addToBrowserBtn').getAttribute('data-action'), 'copy-desktop-link');
+    assert.equal(botIosDl.byId.get('addToBrowserBtnLabel').textContent, 'Copy desktop install link');
+    assert.ok(!downloadHtml.includes("downloadHref: '/pricing'"), 'download.html must not send iPhone visitors to /pricing');
+    assert.ok(!/<input[^>]+type=["']email["']/i.test(downloadHtml), 'TR-25/TR-80: no email capture on /download');
+
+    const IOS_SAFARI_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+    const iosDl = runPageScripts(downloadHtml, { userAgent: IOS_SAFARI_UA, pathname: '/download' });
+    assert.equal(iosDl.byId.get('addToBrowserBtnLabel').textContent, 'Copy desktop install link');
+    assert.equal(iosDl.byId.get('downloadSubtitle').textContent, 'Safari for iPhone: in App Store review. Sweepr DeepBlock runs in desktop Chrome, Edge, Brave, Opera and Firefox.');
+    const iosSticky = runPageScripts('<a href="/download?install=1" id="mobileStickyDownloadBtn"><span>Install Now</span></a>', { userAgent: IOS_SAFARI_UA, pathname: '/download', extraScripts: [navJs] });
+    assert.equal(iosSticky.byId.get('mobileStickyDownloadBtn').getAttribute('href'), '#install', 'iPhone sticky on /download must not reload the same page');
+    const iosHome = runPageScripts(indexHtml, { userAgent: IOS_SAFARI_UA, extraScripts: [navJs] });
+    assert.equal(iosHome.byId.get('downloadBtn').getAttribute('href'), '/download?platform=ios', 'TR-80: home iPhone hero keeps /download?platform=ios');
+    assert.equal(iosHome.byId.get('osDownloadText').textContent, 'iPhone: see install options');
 
     const androidDl = runPageScripts(downloadHtml, { userAgent: ANDROID_CHROME, pathname: '/download' });
     assert.equal(androidDl.byId.get('addToBrowserBtn').getAttribute('href'), 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/');
