@@ -112,9 +112,9 @@ const TOOLS = [
     canonicalPath: '/tools/browser-ram-calculator',
     title: 'Browser RAM & Tab Bloat Calculator (2026) | SWEEPR Deepblock',
     description: `Estimate Chrome, Edge, or Brave tab RAM usage on ad auctions and background scripts, and see how SWEEPR Deepblock v${VERSION} Tab & RAM Tamer helps.`,
-    h1: 'Live Browser RAM & Tab Bloat Calculator',
+    h1: 'Browser RAM & Tab Bloat Calculator',
     badge: `Interactive Tool · Chromium Memory & Tab Tamer v${VERSION}`,
-    lead: 'Adjust your open tab count and typical browsing mix below to estimate system RAM consumed by Chromium per-site renderer processes, Prebid/OpenRTB ad iframes, and idle background tabs.',
+    lead: 'Set your tab count and the kind of sites you keep open to get a rough memory estimate. The saving shown is a fixed guess until I publish measured test runs.',
     appName: 'SWEEPR Browser RAM & Tab Bloat Calculator',
     faqs: [
       {
@@ -151,25 +151,22 @@ const TOOLS = [
           </div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4" aria-live="polite">
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <div class="text-xs font-semibold text-gray-600">Estimated Unshielded RAM</div>
+            <div class="text-xs font-semibold text-gray-600">Memory your tabs use now (estimate)</div>
             <div id="ramUnprotectedVal" class="text-2xl font-extrabold text-amber-700 mt-1 tabular-nums">4.03 GB</div>
           </div>
           <div class="bg-emerald-50 border border-emerald-300 rounded-xl p-4">
-            <div class="text-xs font-semibold text-emerald-900">Estimated RAM Reclaimed (v${escapeHtml(VERSION)})</div>
-            <div id="ramSavedVal" class="text-2xl font-extrabold text-emerald-700 mt-1 tabular-nums">2.22 GB Reclaimed</div>
-          </div>
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
-            <div class="text-xs font-semibold text-gray-600">Estimated Background Ad Calls / Hr</div>
-            <div id="ramAuctionsVal" class="text-2xl font-extrabold text-sky-700 mt-1 tabular-nums">~3,500 RTB Calls</div>
+            <div class="text-xs font-semibold text-emerald-900">Memory Sweepr DeepBlock could free (estimate)</div>
+            <div id="ramSavedVal" class="text-2xl font-extrabold text-emerald-700 mt-1 tabular-nums">2.22 GB</div>
           </div>
         </div>
+        <p class="text-sm text-gray-700 leading-relaxed m-0">Estimate based on fixed guesses, not on your browser: 125, 165 or 210 MB a tab by site type, and 55% of that freed. I have not measured these yet. <a href="/benchmarks#measured-results" class="underline text-emerald-700 font-semibold">See how I will test it</a>.</p>
 
         ${renderCallout({
           tone: 'slate',
-          title: `Estimation Methodology & v${VERSION} Tab Tamer Mechanics`,
-          bodyHtml: `Estimates model Chromium’s multi-process per-site-instance memory overhead (baseline 125–210 MB per active tab depending on Prebid/OpenRTB iframe density). Actual savings vary by OS, active web apps, and media playback. In <strong>SWEEPR Deepblock v${escapeHtml(VERSION)}</strong>, ${STATIC_RULES} static DNR rules prevent ad-auction iframes from spawning, while <code>autoRamTamer</code> calls native <code>chrome.tabs.discard</code> after <strong>10 minutes</strong> of inactivity—automatically protecting active, pinned, audible, and <code>neverSnoozeSites</code> tabs (manual trigger: <code>Alt+Shift+Z</code>).`
+          title: 'How this estimate works',
+          bodyHtml: `The first number is your tab count times a fixed MB figure for the site type you pick. The second is a fixed 55% of it. Real use depends on your computer, the sites and any video playing. Tab &amp; RAM Tamer uses Chrome's own tab discard to sleep a tab after 10 minutes unused. It skips the tab you are on, pinned tabs, tabs playing sound and sites you mark Keep Site Awake. Press Alt+Shift+Z to sleep tabs now. Desktop only.`
         })}
 
         <div class="bg-emerald-50/70 border border-emerald-200 text-gray-900 rounded-2xl p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
@@ -188,10 +185,8 @@ const TOOLS = [
           document.getElementById('ramTabCountVal').textContent = tabs + ' Tabs';
           var totalMb = tabs * perTabMb;
           var savedMb = Math.round(totalMb * 0.55);
-          var auctions = tabs * 140;
           document.getElementById('ramUnprotectedVal').textContent = (totalMb / 1024).toFixed(2) + ' GB';
-          document.getElementById('ramSavedVal').textContent = (savedMb / 1024).toFixed(2) + ' GB Reclaimed';
-          document.getElementById('ramAuctionsVal').textContent = '~' + auctions.toLocaleString() + ' RTB Calls';
+          document.getElementById('ramSavedVal').textContent = (savedMb / 1024).toFixed(2) + ' GB';
         }
         window.addEventListener('DOMContentLoaded', recalcBrowserRam);
       </script>

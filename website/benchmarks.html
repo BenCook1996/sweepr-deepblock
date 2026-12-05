@@ -182,26 +182,27 @@
         SWEEPR Deepblock v1.4.1 Benchmarks &amp; Manifest V3 Architecture
       </h1>
       <p class="text-base sm:text-lg text-gray-700 leading-relaxed max-w-3xl">
-        Objective, verifiable metrics for <strong>SWEEPR Deepblock v1.4.1</strong> across Chromium Manifest V3 (Chrome, Edge, Brave, Opera) and Gecko 128.0+ (Firefox desktop and Android), backed by a no-card 7-day full Pro trial on install. Safari is in App Store review. Every figure below maps directly to bundled extension rulesets and repeatable checks on the public <a href="/tools/test-lab" class="text-emerald-700 font-semibold underline">Free Adblock Test Lab</a>.
+        What is inside Sweepr DeepBlock v1.4.1, and how you can check it yourself. It runs on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Safari is in App Store review.
       </p>
     </header>
 
     <section aria-labelledby="engine-telemetry" class="glass-card bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
-      <h2 id="engine-telemetry" class="text-xl font-extrabold text-gray-900">1. Manifest V3 Filter Engine &amp; Rule Inventory (v1.4.1)</h2>
-      <p class="text-sm text-gray-600">Rule counts verified directly from the v1.4.1 extension rules directory across 5 enabled DNR rulesets (<code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">static_ads_and_trackers.json</code>, <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">easyprivacy_trackers.json</code>, <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">regional_eu_filters.json</code>, <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">cryptominers.json</code>, <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">tracker_params.json</code>, plus <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">dynamic_delta.json</code> and <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">abp_filter_list.txt</code>).</p>
+      <h2 id="engine-telemetry" class="text-xl font-extrabold text-gray-900">1. Rule inventory (v1.4.1)</h2>
+      <p class="text-sm text-gray-600">Counted from the rules folder of the v1.4.1 extension: 5 enabled rulesets (<code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">static_ads_and_trackers.json</code>, <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">easyprivacy_trackers.json</code>, <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">regional_eu_filters.json</code>, <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">cryptominers.json</code>, <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">tracker_params.json</code>, plus <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">dynamic_delta.json</code> and <code class="font-mono text-xs bg-gray-100 px-1.5 py-0.5 rounded">abp_filter_list.txt</code>).</p>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm">
+          <caption class="sr-only">What is inside Sweepr DeepBlock v1.4.1</caption>
           <thead>
             <tr class="border-b border-gray-200 bg-slate-50 text-gray-900">
-              <th class="py-3 px-4 font-bold">Component / Metric</th>
-              <th class="py-3 px-4 font-bold">Verified Value (v1.4.1)</th>
-              <th class="py-3 px-4 font-bold">Verification Scope</th>
+              <th scope="col" class="py-3 px-4 font-bold">What</th>
+              <th scope="col" class="py-3 px-4 font-bold">Count (v1.4.1)</th>
+              <th scope="col" class="py-3 px-4 font-bold">What it covers</th>
             </tr>
           </thead>
           <tbody class="divide-y divide-gray-200 text-gray-700">
             <tr>
-              <td class="py-3 px-4 font-semibold text-gray-900">Bundled C++ Static DNR Rules</td>
-              <td class="py-3 px-4 font-bold text-emerald-700">36,019 native rules (5 rulesets)</td>
+              <td class="py-3 px-4 font-semibold text-gray-900">Built-in blocking rules</td>
+              <td class="py-3 px-4 font-bold text-emerald-700">36,019 rules (5 rulesets)</td>
               <td class="py-3 px-4">20,000 EasyList ads/trackers (+ 50 anti-breakage allow rules) + 12,000 EasyPrivacy + 4,000 Regional DE/FR/ES + 18 cryptominers + 1 URL query-parameter rule (229 tracking parameters)</td>
             </tr>
             <tr>
@@ -215,27 +216,29 @@
               <td class="py-3 px-4">Video player ad-insertion neutralization + sticky banner cleanup</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 font-semibold text-gray-900">Native DNR Evaluation Stage</td>
-              <td class="py-3 px-4 font-bold text-emerald-700">Native C++ Stack (Pre-DOM)</td>
-              <td class="py-3 px-4">Evaluated in Chromium/Gecko/WebKit network stack prior to DOM parsing or socket open</td>
-            </tr>
-            <tr>
               <td class="py-3 px-4 font-semibold text-gray-900">GDPR/CCPA Cookie Auto-Reject Coverage</td>
               <td class="py-3 px-4 font-bold text-emerald-700">Automated (160 CMP frameworks)</td>
               <td class="py-3 px-4">Triggers genuine "Reject All / Necessary Only" API paths across 160 verified CMPs (9 locales) &amp; unlocks page scroll</td>
             </tr>
             <tr>
-              <td class="py-3 px-4 font-semibold text-gray-900">Privacy &amp; Telemetry Pledge</td>
-              <td class="py-3 px-4 font-bold text-emerald-700">Zero Browsing History Collected</td>
-              <td class="py-3 px-4">All filtering, cookie rejection &amp; tab hibernation run 100% locally in-browser</td>
+              <td class="py-3 px-4 font-semibold text-gray-900">What leaves your device</td>
+              <td class="py-3 px-4 font-bold text-emerald-700">No browsing history</td>
+              <td class="py-3 px-4">Filtering runs in your browser. The extension sends a random install ID, a few feature events with no URLs, and a Google sign-in check when it restores your licence. Full list in the <a href="/privacy" class="text-emerald-700 font-semibold underline">privacy policy</a>.</td>
             </tr>
           </tbody>
         </table>
       </div>
     </section>
 
+    <section aria-labelledby="measured-results" class="glass-card bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
+      <h2 id="measured-results" class="text-xl font-extrabold text-gray-900">2. Measured results: not published yet</h2>
+      <p class="text-sm text-gray-700 leading-relaxed">The table above counts what is inside the extension. It does not measure speed or memory. I have not yet published measured memory use, blocked requests or page load times.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Here is the test I will run. I open the same 50 news and video tabs in Chrome twice on the same day: once without Sweepr DeepBlock and once with it. For each site I record memory in MB, requests blocked and page load time in milliseconds. I will post the results here with the date, the Chrome version and the raw files.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Until then, the figures in the <a href="/tools/browser-ram-calculator" class="text-emerald-700 font-semibold underline">RAM calculator</a> are estimates, not measurements.</p>
+    </section>
+
     <section aria-labelledby="competitor-matrix" class="glass-card bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
-      <h2 id="competitor-matrix" class="text-xl font-extrabold text-gray-900">2. Side-by-Side Architecture &amp; Pricing Matrix (2026)</h2>
+      <h2 id="competitor-matrix" class="text-xl font-extrabold text-gray-900">3. Side-by-Side Architecture &amp; Pricing Matrix (2026)</h2>
       <p class="text-sm text-gray-600">How Sweepr DeepBlock v1.4.1 compares with 4 other blockers on features and price.</p>
       <div class="overflow-x-auto">
         <table class="w-full text-left border-collapse text-sm">
@@ -304,9 +307,9 @@
     </section>
 
     <section aria-labelledby="reproducible-methodology" class="glass-card bg-white rounded-2xl border border-gray-200 shadow-sm p-6 space-y-4">
-      <h2 id="reproducible-methodology" class="text-xl font-extrabold text-gray-900">3. Reproducible Test Methodology &amp; Real-World Scope</h2>
+      <h2 id="reproducible-methodology" class="text-xl font-extrabold text-gray-900">4. How to check these numbers yourself</h2>
       <p class="text-sm text-gray-600 leading-relaxed">
-        We publish exact instructions so any developer or reviewer can verify our counts and runtime behavior in a clean browser profile without trusting marketing claims:
+        Check my numbers yourself in a clean browser profile. The tab-sleep check takes at least 10 minutes.
       </p>
       <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-gray-700">
         <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
@@ -330,8 +333,8 @@
 
     <section aria-labelledby="benchmark-screenshots" class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-4 shadow-sm">
       <div>
-        <h2 id="benchmark-screenshots" class="text-xl font-extrabold text-gray-900">Verified Browser Captures (v1.4.1)</h2>
-        <p class="text-sm text-gray-600 mt-1">Unaltered local captures from Chrome DevTools Network, Chrome Task Manager (Shift+Esc), and the live extension popup.</p>
+        <h2 id="benchmark-screenshots" class="text-xl font-extrabold text-gray-900">Browser captures (v1.4.1)</h2>
+        <p class="text-sm text-gray-600 mt-1">Captures from Chrome DevTools Network, Chrome Task Manager (Shift+Esc) and the extension popup.</p>
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5">
@@ -342,7 +345,7 @@
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5">
           <picture><source srcset="/screenshots/chrome-task-manager-ram-real.webp" type="image/webp"><img src="/screenshots/chrome-task-manager-ram-real.png" alt="Chrome Shift+Esc Task Manager showing SWEEPR Deepblock extension process memory at 41,924K" width="1120" height="640" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
           <div class="text-xs font-bold text-gray-900">Chrome Task Manager: 41,924K Footprint</div>
-          <p class="text-xs text-gray-600 m-0">Lightweight extension process memory measured in Chrome <code class="font-mono bg-gray-100 px-1 rounded">Shift+Esc</code> Task Manager.</p>
+          <p class="text-xs text-gray-600 m-0">The extension's own process in Chrome Task Manager (Shift+Esc).</p>
         </div>
         <div class="glass-card bg-white border border-gray-200 rounded-2xl p-4 space-y-2.5">
           <picture><source srcset="/screenshots/deepblock-popup-real.webp" type="image/webp"><img src="/screenshots/deepblock-popup-real.png" alt="SWEEPR Deepblock v1.4.1 live extension popup showing Auto-Pilot ON and 7-day Pro trial status" width="840" height="642" loading="lazy" decoding="async" class="w-full h-auto rounded-xl border border-gray-200" /></picture>
@@ -353,18 +356,18 @@
     </section>
 
     <section aria-labelledby="machine-feeds" class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-4 shadow-sm">
-      <h2 id="machine-feeds" class="text-xl font-extrabold text-gray-900">4. Machine-Readable Audit Feeds, Dataset Exports &amp; Video Walkthrough</h2>
+      <h2 id="machine-feeds" class="text-xl font-extrabold text-gray-900">5. Download the data</h2>
       <p class="text-sm text-gray-600 leading-relaxed">
-        Independent researchers, security auditors, and AI answer engines can verify SWEEPR Deepblock capabilities against our public client-side test suite, downloadable CSV/JSON benchmark exports, and walkthrough page:
+        Download the data:
       </p>
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
         <a href="/api/benchmarks.csv" download="sweepr-deepblock-benchmarks.csv" class="block bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-3.5 text-gray-900 no-underline transition-colors">
           <div class="font-bold text-emerald-700">Download Benchmarks CSV (/api/benchmarks.csv)</div>
-          <div class="text-gray-600 mt-1">Raw spreadsheet export with 36,019 rules, 160 CMPs, and 229 stripped parameters.</div>
+          <div class="text-gray-600 mt-1">Rule counts, cookie-system count and prices, as a CSV file.</div>
         </a>
         <a href="/api/benchmarks.json" class="block bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-3.5 text-gray-900 no-underline transition-colors">
           <div class="font-bold text-emerald-700">Inspect Benchmarks JSON (/api/benchmarks.json)</div>
-          <div class="text-gray-600 mt-1">Structured v1.4.1 engineering benchmark dataset for scripts and citations.</div>
+          <div class="text-gray-600 mt-1">The same counts as JSON, for scripts.</div>
         </a>
         <a href="/videos/tab-ram-tamer-demo" class="block bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-300 rounded-xl p-3.5 text-gray-900 no-underline transition-colors">
           <div class="font-bold text-emerald-700">Watch Tab &amp; RAM Tamer Demo &rarr;</div>
