@@ -1,0 +1,23 @@
+{
+ "id": "P2-11",
+ "status": "done",
+ "completedAt": "2026-12-05 07:15 UTC",
+ "statusNote": "/uninstall now opens with 'Sweepr DeepBlock is removed', a plain intro and 9 reasons including 'Too many prompts' and 'Something else'; the 4 old reason values are kept and new ones roll up to the old buckets via a reason_bucket param (TR-157), and Reinstall is now an outline button. /welcome's survey now says 'Your answer goes to my Google Analytics' (true, not 'anonymous' or 'straight to me'), with a new ack, and its CTA row no longer overflows at 390px.",
+ "ownerStep": "Optional, not blocking: in GA4 Admin register reason_bucket as an event-scoped custom dimension and point the uninstall churn report at it.",
+ "review": "1 round; critic verified the 4 old reason values, the unchanged P0-24 billing warning and /api/support ticket flow, that the Google Analytics claim matches nav.js and server.js, and no overflow at 390/360/320px; approved with no changes.",
+ "commits": ["d5432de"],
+ "regrades": [
+  {
+   "slug": "uninstall",
+   "to": "C",
+   "why": "Reason list and stock exit h1 fixed, but duplicate portal/support links, header CTA choice overload, the SEO footer at the end, 13px radios and 90ch line length remain.",
+   "resolved": ["Hick's Law", "Keep Voice Consistent, Adapt Tone to Context"]
+  },
+  {
+   "slug": "welcome",
+   "to": "D",
+   "why": "Survey copy now true and the 390px overflow is gone, but the page is still orphaned (Flow Fail), with day-0 See Pricing, no step completion state, the trial badge contrast and the footer ending.",
+   "resolved": ["Write Conversationally", "Horizontal overflow of 20px; CTA row and 'Preferred Source' button clipped off both edges"]
+  }
+ ]
+}

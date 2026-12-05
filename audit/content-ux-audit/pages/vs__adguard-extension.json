@@ -2,7 +2,7 @@
  "slug": "vs__adguard-extension",
  "url": "/vs/adguard-extension",
  "file": "website/vs/adguard-extension.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Fair separation of AdGuard's free MV3 extension from its paid desktop app and an honest 'both stay in the sandbox' line, but the page drifts into an off-topic Avast section, uses unsourced rival claims and never shows either product running. [Verifier: lowered from C because demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D]",
  "pillarGrades": {
   "A": "C",
@@ -598,5 +598,31 @@
    "impact": "High",
    "fix": "1) Delete website/vs/adguard-extension.html:301 and the steps[3] entry at website/vs/adguard-extension.html:321; renumber to 5 steps. 2) At website/vs/adguard-extension.html:356 apply aiTells final vs__adguard-extension-AT14 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:02 UTC",
+   "actionId": "P0-7",
+   "from": "D",
+   "to": "C",
+   "why": "Verifier lowered C to D only for demo step 4, now deleted; off-topic Avast section and unsourced claims remain."
+  }
+ ],
+ "resolved": [
+  "AI Search Slop Cleansed demo step",
+  "vs__adguard-extension-AT14: 'Run 8/8 Adblock Test Lab' Next Steps card",
+  "Page claims or implies no browsing data leaves the browser, but the site tags every /vs/ reader into a retargeting audience",
+  "Registry conflict CRM-event-retargeting_audience_hit (TR-73)",
+  "Visibility of System Status (alt, aria-live, aria-pressed)",
+  "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+  "vs__adguard-extension-AT8",
+  "vs__adguard-extension-AT9",
+  "vs__adguard-extension-AT10",
+  "vs__adguard-extension-AT12",
+  "og:image from hashed generic pool",
+  "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")",
+  "Lead paragraph and explainer text run past 90 characters per line",
+  "Small text: badges and card labels at 11px"
  ]
 }

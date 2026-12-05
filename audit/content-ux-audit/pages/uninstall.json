@@ -2,7 +2,7 @@
  "slug": "uninstall",
  "url": "/uninstall",
  "file": "website/uninstall.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "The tone is human and the quick fixes are useful, but the free-text 'site URL or note' field is sent to Google Analytics as an event parameter (uninstall.html:184-186 to nav.js sweeprTrackEvent to server.js /api/analytics/event ep.site), the page never warns that removing the extension does not stop a subscription, and the reason list misses price, privacy and 'switched to another blocker'.",
  "pillarGrades": {
   "A": "C",
@@ -336,5 +336,25 @@
    "impact": "Low",
    "fix": "Swap btn-go to outline style; Privacy/Terms/Support footer."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 04:15 UTC",
+   "actionId": "P0-24",
+   "from": "D",
+   "to": "C",
+   "why": "Two of the three defects the D rationale names (free text sent to GA4, no billing warning) are fixed; the narrow reason list, stock h1, Peak-End footer, header CTA, duplicate Quick Fixes link and missing footer Privacy link remain."
+  }
+ ],
+ "resolved": [
+  "Provide Helpful Microcopy at Friction Points",
+  "Error Prevention",
+  "User-typed text goes to Google Analytics as event parameter 'site'",
+  "Uninstall does not cancel billing and the page does not say so, which invites chargebacks",
+  "Hick's Law",
+  "Keep Voice Consistent, Adapt Tone to Context",
+  "Radio inputs 13x13px; inline 'Support page' link 105x20",
+  "Line length reaches 90ch"
  ]
 }

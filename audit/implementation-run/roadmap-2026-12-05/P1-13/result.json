@@ -1,0 +1,142 @@
+{
+ "id": "P1-13",
+ "status": "done",
+ "completedAt": "2026-12-05 05:07 UTC",
+ "statusNote": "/download now has a full permission table (permission, why, what it never does) with per-store notes checked against the build scripts, and a note above the add button. All 15 setup pages and the home CTA warn about the site-data prompt, say the Chrome Web Store version, Windows installer and ZIP also ask for your email, and link to /download#permissions. A parity test keeps the table in line with the manifest.",
+ "ownerStep": "Confirm GOOGLE_CHROME_EXT_CLIENT_ID is set for the Chrome Web Store release build; if not, the Google check never completes while identity.email is still requested.",
+ "review": "3 rounds; critic caught missing per-store differences, a vague email sentence, incomplete storage/identity/alarms rows, a wrong owner note, and that the Windows installer also ships the Chrome build; all fixed.",
+ "commits": [
+  "07466ea"
+ ],
+ "regrades": [
+  {
+   "slug": "download",
+   "to": "D",
+   "why": "Full permission table now lists every manifest permission with per-store notes, but Quick Links overload, the install banner, the '[Just Updated]' title and the iPhone button issues remain.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "identity.email permission (reads the signed-in browser account email) is not disclosed"
+   ]
+  },
+  {
+   "slug": "setup__arc-browser-windows-mac",
+   "to": "D",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__brave-browser-deepstealth",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__chromium-linux-ubuntu",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__floorp-browser-firefox-fork",
+   "to": "D",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__google-chrome-manifest-v3",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__kiwi-browser-android",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__librewolf-hardened-firefox",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__microsoft-edge-windows-11",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__mozilla-firefox-desktop-android",
+   "to": "D",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__opera-gx-gaming-browser",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__orion-browser-macos-ios",
+   "to": "D",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__ungoogled-chromium-mv3",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__vivaldi-power-user-browser",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__waterfox-privacy-browser",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  },
+  {
+   "slug": "setup__zen-browser-privacy-tabs",
+   "to": "C",
+   "why": "Permission note now names which builds ask for email and links to the full table; copy, brand-case, tap-target and link issues remain.",
+   "resolved": [
+    "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable."
+   ]
+  }
+ ]
+}

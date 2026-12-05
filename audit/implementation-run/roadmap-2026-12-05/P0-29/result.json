@@ -1,0 +1,29 @@
+{
+ "id": "P0-29",
+ "status": "done",
+ "completedAt": "2026-12-05 03:19 UTC",
+ "statusNote": "The UTM guide, the 229-tracker FAQ (page and FAQPage schema) and /privacy now say that links to sweeprdeepblock.com, sweeprcleaner.com and sweeprvpn.com keep their tags while every other site gets the 229 tags stripped. The guide answer box uses the critic-approved utm-AT2 copy and its test step warns readers not to test on the maker's own sites. The exemption itself is unchanged, per TR-34.",
+ "ownerStep": null,
+ "review": "1 round; critic approved with no blocking issues and flagged an out-of-scope second own-site exemption (GA/GTM blocking rules 43/44) for the owner.",
+ "commits": ["4587c99"],
+ "regrades": [
+  {
+   "slug": "faq__how-229-url-tracker-stripping-works",
+   "to": "C",
+   "why": "The verifier lowered this page from C to D only for the undisclosed own-site exemption, which is now disclosed on the page and in its schema; the unexplained cart/login claim and unpublished list keep it at C.",
+   "resolved": ["Undisclosed exemption: tags are not stripped on the maker's own domains", "Disclose or drop the own-domain exemption"]
+  },
+  {
+   "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+   "to": "D",
+   "why": "Exemption now disclosed in the answer box, body and test step, but three em-dashes, jargon-heavy body copy and other AI tells remain.",
+   "resolved": ["utm-AT2", "Provide Helpful Microcopy at Friction Points", "Cognitive Bias", "Own-domain exemption from tracking-parameter stripping is not disclosed", "Disclose the own-domain exemption"]
+  },
+  {
+   "slug": "privacy",
+   "to": "D",
+   "why": "Own-site link-tag exemption now listed under Data I Collect; GA4 before consent and other remaining issues keep it at D.",
+   "resolved": ["Own-domain exemption from tracking-parameter stripping is not disclosed"]
+  }
+ ]
+}

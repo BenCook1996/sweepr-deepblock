@@ -1,0 +1,12 @@
+{
+ "id": "P0-30",
+ "status": "done",
+ "completedAt": "2026-12-05 04:31 UTC",
+ "statusNote": "The cancel FAQ now gives the real /login steps (checkout email plus the 6-digit code, then 1-Click Cancel Auto-Renewal), what happens after, and the 3 cancel traps: trial users have nothing to cancel, removing the extension does not stop billing, and the £1.99 month renews at £4.99 unless cancelled before day 30. The meta description, JSON-LD answer, date pill (UK order) and the /faq hub cancel card were updated to match; title, h1 and noindex are unchanged.",
+ "ownerStep": null,
+ "review": "1 round; the critic checked the steps against the L2 portal after P0-3 and P0-23 (code login, button label, success badge, key passed automatically) and found no blocking issues.",
+ "commits": ["e313875"],
+ "regrades": [
+  {"slug": "faq__how-to-cancel-sweepr-deepblock", "to": "C", "why": "Steps and cancel traps are now right, but the sales ending (Peak-End Rule and voice Fails), the 7-button grid, the sticky Install bar, the FAQPage node and the thin page remain.", "resolved": ["Provide Helpful Microcopy at Friction Points", "Front-Load Information", "Eliminate Redundancy", "Information Scent", "Error Prevention", "Intro-month renewal not explained where people go to cancel", "Meta description uses odd claims ('no quizzes') and raw path '(/login)'"]}
+ ]
+}

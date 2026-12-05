@@ -1,0 +1,17 @@
+{
+ "id": "P1-20",
+ "status": "done",
+ "completedAt": "2026-12-05 06:22 UTC",
+ "statusNote": "The cancel and refund FAQs now end on a support block (Customer Portal and Email me) and hide the sticky Install bar through a support-intent body class, which is also on support, refund, privacy and terms. The other 11 FAQ pages get one primary and one secondary next step from a per-page config script, the support page has a task-led h1 and hero, and the refund page lost its repeated card trio and got the approved copy fixes.",
+ "ownerStep": "Optional, not blocking: check 30 days of Stripe refund records to confirm the existing refund.html line 'I process approved refunds within 1 working day' is met; if not, change or remove it (TR-104).",
+ "review": "2 rounds; critic caught the how-many-devices next step saying '5 browsers' when the licence is 5 browser or device slots; fixed.",
+ "commits": ["af43a3a"],
+ "regrades": [
+  {"slug": "refund", "to": "C", "why": "Sticky bar, card trio and cooling-off promise are fixed, but renewal reminders, line length, tap targets and several Needs Work items remain.", "resolved": ["Sales sticky bar ('Install Now') on a refund page", "The page promises 'statutory UK and EU cooling-off rights stay intact', but checkout has no digital-content consent step, so the legal position is unclear"]},
+  {"slug": "faq__how-to-cancel-sweepr-deepblock", "to": "C", "why": "The ending and sticky bar are fixed, but Error Prevention and microcopy Fails, the breadcrumb tap target and the intro-month renewal gap remain.", "resolved": ["Cancel answer ends in upsell and install prompts instead of confirming the user is safe", "Fixed 'Install Now' bar covers the bottom of a support page and pushes a sales message at a cancelling customer"]},
+  {"slug": "support", "to": "C", "why": "The sticky bar and question-style h1 are fixed, but the form error codes, missing device fields and consent issues remain.", "resolved": ["A sales bar ('14-Day Money-Back Guarantee / Install Now') is fixed to the bottom of a support page and covers the form submit area while scrolling"]},
+  {"slug": "privacy", "to": "D", "why": "Only the sticky bar changed; the copy problems remain.", "resolved": ["Sales sticky bar on the privacy page"]},
+  {"slug": "terms", "to": "D", "why": "Only the sticky bar changed; the copy problems remain.", "resolved": ["Sales sticky bar on terms page"]},
+  {"slug": "faq", "to": "D", "why": "The hub ending is now a support block and cancel/refund answers hide the sticky bar, but the flat grid and misleading cards remain.", "resolved": ["Sticky 'Install Now' bar shows to customers who came to cancel or ask for a refund"]}
+ ]
+}

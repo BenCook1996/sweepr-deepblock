@@ -2,7 +2,7 @@
  "slug": "ssr__test-lab-results",
  "url": "/test-lab/results/:slug",
  "file": "server.js",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "The 'verified' scorecard is built entirely from the URL: any slug without 'grade-x' or 'score-n' renders 'Grade A, 100/100', and ?ads=&dns=&fp= set the bars (server.js:3313-3321). It states 'This browser was audited against ... GDPR cookie consent locks, and URL tracker beacons', tests the Test Lab never runs. Nothing in the site links here (the Test Lab shares /test-lab?ref=).",
  "pillarGrades": {
   "A": "F",
@@ -277,5 +277,22 @@
    "impact": "Med",
    "fix": "Persist run on Share; render per-check list with date; site shell."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 04:32 UTC",
+   "actionId": "P0-25",
+   "from": "F",
+   "to": "D",
+   "why": "Fabricated A/100 default, URL-set bars, 'verified/audited' copy and claims about tests the lab never runs are gone; the dark off-brand layout, missing site shell, unverifiable URL score and orphan route remain."
+  }
+ ],
+ "resolved": [
+  "Cognitive Bias: grade defaults to A and score to 100 when the slug has no grade/score",
+  "Information Scent: bars named for checks the Test Lab never runs",
+  "\"Verified\" and \"audited\" language on a page any visitor can mint with any score",
+  "Front-Load Information: lead with 'N of 8 checks passed', not a letter grade",
+  "Claims about tests the Test Lab never runs (the 'Two of them need Sweepr DeepBlock installed' line)"
  ]
 }

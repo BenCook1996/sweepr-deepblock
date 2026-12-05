@@ -1,0 +1,22 @@
+{
+ "id": "P1-2",
+ "status": "partial",
+ "completedAt": "2026-12-05 04:15 UTC",
+ "statusNote": "Trial and activation settings now default to silentMode:false in background.js, popup.js and welcome.js, so the toolbar badge shows the block count during the trial. A new trialEndingSoon alarm shows a 'D1' badge and a popup card in the last 24 hours (live hours left, link to /pricing, no price since the intro varies by currency), and the day-8 popup copy now says blocking is paused.",
+ "ownerStep": "Load the unpacked extension and check the trial states in a browser (block count visible during trial, D1 badge and card in the final 24 hours, day-8 'Blocking is paused' copy), then ship it in the next store upload of the extension.",
+ "review": "2 rounds; critic caught welcome.js still writing silentMode:true in 3 activation paths (trial activation from the welcome page would hide the count); fixed.",
+ "commits": [
+  "f3070b6"
+ ],
+ "regrades": [
+  {
+   "slug": "ext__popup",
+   "to": "D",
+   "why": "Day-8 expired copy rewritten and trial status now visible, but small text, dismiss targets, 'threats spotted' wording, tenure gating and other em-dash expired strings remain.",
+   "resolved": [
+    "ext__popup-AT3",
+    "ext__popup-AT4"
+   ]
+  }
+ ]
+}

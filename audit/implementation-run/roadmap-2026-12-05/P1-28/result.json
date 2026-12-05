@@ -1,0 +1,17 @@
+{
+ "id": "P1-28",
+ "status": "done",
+ "completedAt": "2026-12-05 06:00 UTC",
+ "statusNote": "/releases drops '[Just Updated]' from its title, names no adult networks, and dates v1.4.1, v1.4.0, v1.3.1 and v1.3.0 with <time> tags from the winget release records, plus schema dateModified 2026-12-03. Each version now states its rule-count change (283 -> 36,019 in 1.4.0, OTA v1.1.37622 -> v1.1.44640 in 1.4.1), checked against the dist/ store packages.",
+ "ownerStep": "Confirm the four dates against the Chrome Web Store, AMO and GitHub release pages (v1.4.1 browser uploads are still a Gate 0 task) and update <time>, the source note and dateModified if they differ; say whether v1.3.2 shipped; decide whether changelog pages may name v1.2.x (if yes, relax F5.B5/stale_v12 for /releases and add the v1.2.9 line: 15 Nov 2026, 245 -> 253).",
+ "review": "1 round; critic re-checked every date against the winget manifests and every rule count and OTA version against the chrome/firefox/opera zips (all match) and agreed with dropping the v1.2.9 line because F5.B5 and stale_v12 forbid v1.2.x on indexable pages.",
+ "commits": ["93b2dcf"],
+ "regrades": [
+  {
+   "slug": "releases",
+   "to": "D",
+   "why": "Dates, adult-network names and repeated 1.4.0/1.4.1 counts are fixed, but the swappable lede, website launches listed as releases, duplicate byline, card layout, small tap targets and missing store links remain.",
+   "resolved": ["releases-AT1", "releases-AT3", "releases-AT5", "releases-AT6", "Visibility of System Status", "Front-Load Information", "Keep Voice Consistent, Adapt Tone to Context", "No dates in the HTML or schema", "Clickbait title on a page that has no dates at all"]
+  }
+ ]
+}

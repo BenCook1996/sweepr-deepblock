@@ -1,0 +1,18 @@
+{
+ "id": "P1-22",
+ "status": "done",
+ "completedAt": "2026-12-05 10:17 UTC",
+ "statusNote": "The desktop nav now switches to the hamburger menu below 1024px on all 130 nav pages, nav.js and the page shell, so the 768px logo and language-switcher collisions are gone. The order page h1 is visible, contrast fails on order, 1337x (CSS only) and welcome are fixed, and sideways overflow on benchmarks, investing-tradingview, refund, the MV3 YouTube guide and the RAM calculator is gone. Rendered failures dropped from 93 to 5 (all intentional test-lab ad bait) plus the 1337x item below.",
+ "ownerStep": "Follow-up under TR-118: solutions/1337x-torrent-indexer-block-video-ads has <main> 18px wider than a 360px screen. It is a protected winner where only the CSS contrast fix was allowed before the ~24 Dec Prune-Before-Launch Gate; fix it in the post-gate template port (or get a tribunal ruling first).",
+ "review": "2 rounds; critic caught long refund links overflowing at 320-360px and a nowrap CTA on the MV3 YouTube guide pushing 38px past a 320px screen; both fixed and re-measured clean at 320/360/390.",
+ "commits": ["c84534e"],
+ "followUps": [{"ref": "TR-118", "slug": "solutions__1337x-torrent-indexer-block-video-ads", "issue": "<main> overflows by 18px at 360px", "owner": "owner/tribunal, after the ~24 Dec gate (template port)"}],
+ "regrades": [
+  {"slug": "order", "to": "F", "why": "h1 now visible and contrast fixed, but pre-ticked consent, pre-purchase CRM capture and price-promise issues remain.", "resolved": ["Visible headline is a <p> (323); h1 is sr-only (336)", "5 contrast fails at 11-12px (e.g. '1-CLICK EXPRESS CHECKOUT 2.54:1')"]},
+  {"slug": "solutions__1337x-torrent-indexer-block-video-ads", "to": "F", "why": "Link contrast fixed CSS-only per TR-118; unsourced numbers, legacy template and the 360px overflow remain.", "resolved": ["Three link elements fail contrast at 2.07:1 (default link blue on #090d16)", "Fix link contrast (2.07:1)"]},
+  {"slug": "welcome", "to": "D", "why": "Badge contrast fixed; orphaned page and static trial claim remain.", "resolved": ["Trial badge contrast 3.77:1 at 12px"]},
+  {"slug": "benchmarks", "to": "D", "why": "Table no longer scrolls the page; no runtime measurements yet (P1-23 blocked).", "resolved": ["Page scrolls sideways by 20px: the 6-column competitor table is wider than the 390px viewport", "Fix 390px overflow"]},
+  {"slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams", "to": "F", "why": "Tablet overflow fixed; other content issues remain.", "resolved": ["83px horizontal overflow at 768px: the 3-button CTA row sits beside the copy because the section switches to row at md", "Fix the 83px tablet overflow"]},
+  {"slug": "pricing", "to": "D", "why": "Tablet nav collision fixed; disclosure and unbacked claims remain.", "resolved": ["Desktop nav links collide with the logo and language switcher at 768px ('Pricing' pill over logo, 'Compare & Guides' over EN)", "Fix tablet nav collision"]}
+ ]
+}

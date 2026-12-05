@@ -1,0 +1,33 @@
+{
+ "id": "P1-24",
+ "status": "blocked",
+ "completedAt": "2026-12-05 06:06 UTC",
+ "statusNote": "The Test Lab now scores 4 blocking checks and 4 stealth checks. Check 6 is a built-in function integrity check, so 8/8 can be reached. No check reads a Sweepr DeepBlock flag. Timeouts are 3 s, the referral card has 2 actions and discloses the 14-day trial and 180-day cap, and the probe CSP is scoped to /tools/test-lab. The 44 Next Steps cards, the shared result page, benchmarks and the Dailymotion page now describe the checks correctly. Product note: Sweepr DeepBlock itself currently scores 'Detected' on check 6 (free and Pro), because DeepStealth's getComputedStyle, getBoundingClientRect and offset* wrappers are not masked with markNative. Fixing that needs a separate extension action. The '8-check Test Lab to confirm full DeepStealth protection' wording at 1337x:141 needs a tribunal decision (TR-120/TR-122).",
+ "ownerStep": "After deploy, purge the Cloudflare cache for /tools/test-lab. Then, on one machine on the same day and Chrome version, run the test in fresh default profiles for uBlock Origin Lite, AdGuard, AdBlock Plus, Sweepr DeepBlock (Pro trial) and no blocker, and screenshot the score card and all 8 cards. Check that network-only blockers show check 6 'Not detected'; if every profile shows 'Detected', the live gtag.js or a Cloudflare-injected script is changing a built-in. Then publish the dated table in 'How other blockers score' and update testLabScore in /api/benchmarks.json, /benchmarks.csv and geo-benchmark-feed.json. Also add the GA4 ship-day annotation and ask the tribunal to rule on 1337x:141.",
+ "review": "3 rounds. Round 1 caught that check 6 rewarded DeepStealth's detectable stand-in, plus stale 'needs Sweepr DeepBlock' copy on 3 pages. Round 2 caught that check 6 mirrored check 1, so 8/8 could not be reached. Round 3 confirmed 8/8 in headless Chrome, with check 6 independent of check 1 and no third-party script.",
+ "commits": ["43da02d"],
+ "regrades": [
+  {
+   "slug": "tools__test-lab",
+   "to": "D",
+   "why": "The test no longer certifies itself: no scored check needs Sweepr DeepBlock, a network blocker can score 8/8, timeouts are fair and the referral terms are disclosed. Still open: no published multi-blocker results, the score shown in several boxes, a weak low-score CTA, the og:image, and mobile tap and font sizes.",
+   "resolved": [
+    "Cognitive Bias: pass requires my extension's DOM flag",
+    "Error Prevention: 300ms IMA and 40ms GPT timeouts",
+    "Choice Overload: referral block has 6 buttons/links",
+    "Focus on User Outcomes, Not Features: check names promise outcomes the code does not test",
+    "Provide Helpful Microcopy at Friction Points: vague failure details",
+    "Referral: friend gets a 14-day trial while every other page says 7 days (now disclosed with the 180-day cap)",
+    "Share card advertises a score the test rigged"
+   ]
+  },
+  {
+   "slug": "ssr__test-lab-results",
+   "to": "D",
+   "why": "The shared result page no longer says 2 checks need Sweepr DeepBlock. Its other issues are unchanged.",
+   "resolved": [
+    "Claims about tests the Test Lab never runs (the 'Two of them need Sweepr DeepBlock installed' line)"
+   ]
+  }
+ ]
+}

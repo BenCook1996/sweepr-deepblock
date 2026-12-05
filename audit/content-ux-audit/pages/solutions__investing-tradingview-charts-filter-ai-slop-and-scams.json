@@ -903,5 +903,17 @@
    "impact": "Low",
    "fix": "Delete the eyebrow and section pills; change remaining text-[11px] to text-xs; add max-w-[68ch] to prose."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [],
+ "resolved": [
+  "Visibility of System Status (date-faking script)",
+  "Fabricated verification date",
+  "v1.4.0 vs 1.4.1 version mismatch",
+  "AI-slop filtering claimed on market pages without shipped code",
+  "83px horizontal overflow at 768px: the 3-button CTA row sits beside the copy because the section switches to row at md",
+  "Fix the 83px tablet overflow",
+  "Body lines up to 91ch (13 lines over 90ch) in the answer box and section prose",
+  "5 text elements under 12px (11px pills/eyebrows)"
  ]
 }

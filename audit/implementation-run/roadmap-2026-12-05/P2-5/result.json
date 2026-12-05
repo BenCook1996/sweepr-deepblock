@@ -1,0 +1,20 @@
+{
+ "id": "P2-5",
+ "status": "partial",
+ "completedAt": "2026-12-05 06:54 UTC",
+ "statusNote": "' [Just Updated]' is gone from the title, og:title and twitter:title on /download and /pricing, with the kept keywords, h1s, slugs and canonicals unchanged. All 9 /vs pages now use their own versioned 1200x630 og:image (/og/vs*.v1.png) built from the page's own comparison table by scripts/build-vs-og-images.mjs, and the /vs head meta no longer mentions RAM or uses em-dashes.",
+ "ownerStep": "1) Check GSC for /download impressions: if any, hold the title change until a 14-day CTR baseline is recorded (by ~18 Dec), then ship; ship before the ~24 Dec gate either way. Record /pricing CTR for 14 days after deploy. 2) TR-76: ship the h1 changes on /vs/total-adblock and /vs/ublock-origin-lite, wait 7+ days, then remove ' [Just Updated]' from their titles (and 'Honest MV3 Test' to 'Honest MV3 Comparison' on uBOL) in a separate commit and flip the tier1 assert. 3) After deploy, check each /vs URL in a social card validator. 4) When a table row shown on a card changes, rerun `node scripts/build-vs-og-images.mjs --version v2` and update the og/twitter image URLs.",
+ "review": "2 rounds; critic caught a card footer that promised 'sources' 7 of 9 pages do not have, and the hub card colouring rivals' prices in the Sweepr brand colour; both fixed.",
+ "commits": ["36f2b61"],
+ "regrades": [
+  {"slug": "download", "to": "D", "why": "Title bait removed, but the page's larger issues remain.", "resolved": ["'[Just Updated]' in title and og:title"]},
+  {"slug": "pricing", "to": "D", "why": "Title bait removed, but the page's larger issues remain.", "resolved": ["Title carries '[Just Updated]' bait"]},
+  {"slug": "vs__adblock-plus", "to": "C", "why": "Real comparison og:image and RAM-free meta, but content and UX issues remain.", "resolved": ["og:image from hashed generic pool", "RAM claim in head meta without harness data (TR-75)"]},
+  {"slug": "vs__windscribe-robert-adblock", "to": "C", "why": "Real og:image and clean meta, but other issues remain.", "resolved": ["og:image from hashed generic pool", "Em-dash in meta and JSON-LD description"]},
+  {"slug": "vs__adguard-extension", "to": "C", "why": "og:image fixed only.", "resolved": ["og:image from hashed generic pool"]},
+  {"slug": "vs__brave-shields", "to": "C", "why": "og:image fixed only.", "resolved": ["og:image from hashed generic pool"]},
+  {"slug": "vs__ghostery-privacy-ad-blocker", "to": "C", "why": "og:image fixed only.", "resolved": ["og:image from hashed generic pool"]},
+  {"slug": "vs__pie-adblock", "to": "D", "why": "og:image fixed only.", "resolved": ["og:image from hashed generic pool"]},
+  {"slug": "vs__total-adblock", "to": "D", "why": "og:image now shows the comparison; title bait stays under the TR-76 hold.", "resolved": ["og:image is a generic marquee promo, not the comparison"]}
+ ]
+}

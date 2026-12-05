@@ -2,7 +2,7 @@
  "slug": "solutions__dex-token-screeners-block-video-ads",
  "url": "/solutions/dex-token-screeners-block-video-ads",
  "file": "website/solutions/dex-token-screeners-block-video-ads.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "The 'do not zap Boosted rows' warning (:204, :213, :224) is specific and protective, but the answer box and first FAQ are near-copies of the CoinMarketCap page and the chart FAQ makes an absolute 'never blocked' promise. [Verifier: lowered from C because its slide-4 figure (website/solutions/dex-token-screeners-block-video-ads.html:256) claims AI-slop filtering that v1.4.1 does not ship; the six B6/B7 pages with the identical figure (curseforge, fextralife, mangadex, nexus-mods, quora, threads) are D, so a C here was inconsistent]",
  "pillarGrades": {
   "A": "C",
@@ -662,5 +662,32 @@
    "impact": "High",
    "fix": "Remove lines 251-257 (<figure> with slide-4-scam-shop-search.png and its \"AI slop\" caption)."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:02 UTC",
+   "actionId": "P0-7",
+   "from": "D",
+   "to": "C",
+   "why": "Verifier lowered C to D only for the slide-4 figure, now deleted; near-duplicate copy and 'never blocked' promise remain."
+  }
+ ],
+ "resolved": [
+  "False feature claim: the slide-4 figure says the product filters AI slop",
+  "Cognitive Bias: 'Verified' h2 over store mock-ups",
+  "Swap Test fail: screenshot section h2",
+  "Swap Test fail: answer box paragraph",
+  "Feature-not-outcome: closing CTA paragraph",
+  "Signup/Checkout: closing CTA does not say what happens on day 8",
+  "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+  "aiTells: closing CTA \"36,019 static rules spec dump\"",
+  "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\"",
+  "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+  "5 text elements under 12px (11px pills/eyebrows)",
+  "eyebrow pill",
+  "'v1.4.x Architecture' pill",
+  "'Verified Research' pill",
+  "Remove decorative pills and lift 11px text"
  ]
 }

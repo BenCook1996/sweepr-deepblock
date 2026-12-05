@@ -2,7 +2,7 @@
  "slug": "ssr__checkout-success",
  "url": "/checkout/success",
  "file": "server.js",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Server-verified success page with key and copy button, but the key slot can show a sentence that the Copy button then copies (server.js:3090, 3190), there is no amount charged, renewal date, receipt or refund line, it says 'Up to 5 Devices — Desktop or Mobile' while iOS is not live, it switches to a dark theme unlike the rest of the site, and GA4 purchase value for monthly is always the intro price (3111). No screenshot or render data exists because the route requires a verified Stripe session.",
  "pillarGrades": {
   "A": "C",
@@ -357,5 +357,32 @@
    "impact": "Low",
    "fix": "Light theme, /style.css, 'Sweepr DeepBlock'."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 07:00 UTC",
+   "actionId": "P2-9",
+   "from": "D",
+   "to": "C",
+   "why": "Every D-level item in the rationale (key-slot copy bug, no receipt or renewal facts, 'Desktop or Mobile', dark off-brand theme, emoji title) is now fixed; Front-Load Information, no activation acknowledgement, no 'another browser' onboarding line and the invented fallback account email remain."
+  }
+ ],
+ "resolved": [
+  "Visibility of System Status",
+  "AT4 key fallback",
+  "GA4 purchase value for monthly is always introMonthlyAmount even when £4.99 was charged",
+  "Provide Helpful Microcopy at Friction Points",
+  "Peak-End Rule",
+  "Mental Model",
+  "Retention/Renewal: No renewal date or cancel link at purchase time",
+  "ssr__checkout-success-AT1",
+  "ssr__checkout-success-AT6",
+  "ssr__checkout-success-AT7",
+  "Keep Voice Consistent, Adapt Tone to Context",
+  "lang='en' and no shared stylesheet/nav",
+  "License key in text-xl mono may overflow 390px for long keys",
+  "deleteList: emoji tile and emoji in <title>",
+  "deleteList: 'Total Tab & RAM Tamer Included' highlighted line"
  ]
 }

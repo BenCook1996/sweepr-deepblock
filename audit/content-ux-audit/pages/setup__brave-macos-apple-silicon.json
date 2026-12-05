@@ -731,5 +731,14 @@
    "impact": "High",
    "fix": "At < 768px show: \"Brave on Mac add-ons install on a computer. Copy this page link and open it there.\" with a navigator.share/clipboard button; hide the store button."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [],
+ "resolved": [
+  "Cognitive Bias (date-forging script)",
+  "v1.4.0 vs 1.4.1 version mismatch",
+  "Claims tabs with unsaved forms are protected from sleep; the code skips only active, pinned and audible tabs",
+  "Body lines run past 90 characters (9 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+  "2 inline links under 24px tall, below WCAG 2.2 target size."
  ]
 }

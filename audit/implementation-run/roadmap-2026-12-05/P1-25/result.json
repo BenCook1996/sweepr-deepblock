@@ -1,0 +1,14 @@
+{
+ "id": "P1-25",
+ "status": "partial",
+ "completedAt": "2026-12-05 05:28 UTC",
+ "statusNote": "extension_install_started now fires once per real click, from nav.js only. download.html no longer fires it on load or from the button onclick, and ?install=1 only focuses the button, with the banner (AT12/AT13 copy) after a click. Edge and Opera store clicks now count as official_store, the payload carries os and src (the RAM calculator trial link sends src=ram_calculator), the direct installers are folded behind an accessible toggle, and the Android FAQ link points to the Firefox guide.",
+ "ownerStep": "On the deploy date, add a GA4 annotation and CRM note that extension_install_started was redefined (one per click, Edge/Opera counted as official_store, os and src added). Register os and src as event-scoped custom dimensions in GA4, check DebugView after deploy (1 event per click, 0 on /download?install=1 load), and ship before ~24 Dec.",
+ "review": "1 review round, approved. The critic accepted 4 executor deviations (a JS disclosure in place of <details> because of the T1-12/T3-08 no-<details> guard, the Kiwi inlink kept for the inlink minimum, the E16 marker and a comment rewording) and verified exactly 1 event per click live on Edge, Chrome, Opera and the calculator.",
+ "commits": ["555442478eab2194e21dcfff16ca10e1ddec400b"],
+ "regrades": [
+  {"slug": "download", "to": "D", "why": "Measurement, banner and choice fixes land, but many other issues remain (FKGL, permissions, matrix jargon, pillar grades).", "resolved": ["Visibility of System Status", "Choice Overload", "Information Scent", "extension_install_started fires twice per click and once on load", "download-AT12", "download-AT13"]},
+  {"slug": "setup__microsoft-edge-windows-11", "to": "C", "why": "Edge Add-ons clicks are now counted. The other issues remain.", "resolved": ["Edge Add-ons clicks fire no extension_install_started event"]},
+  {"slug": "setup__opera-gx-gaming-browser", "to": "C", "why": "Opera Add-ons clicks are now counted. The other issues remain.", "resolved": ["Opera Add-ons clicks fire no extension_install_started event"]}
+ ]
+}

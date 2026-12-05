@@ -1,0 +1,27 @@
+{
+ "id": "P1-30",
+ "status": "done",
+ "completedAt": "2026-12-05 07:07 UTC",
+ "statusNote": "The 410 page for retired URLs now has a mobile viewport, the site stylesheets and nav, the h1 'I removed this page' and three exits: Home, Download and Support. Status 410, X-Robots-Tag, Cache-Control and the retired path list are unchanged (TR-137).",
+ "ownerStep": "After deploy, run curl -I on 3 retired paths (e.g. /site/forbes-com, /glossary/acceptable-ads-program, /Sweepr-Vpn-Concepts) to confirm 410 and X-Robots-Tag: noindex, nofollow (TR-137), and view one on a phone.",
+ "review": "1 round; critic approved after re-checking headers on 3 retired paths locally, the link set, the GSC guard and e2e tiers 1-2 (only unrelated :4173 dashboard tests failed).",
+ "commits": [
+  "85857f7"
+ ],
+ "regrades": [
+  {
+   "slug": "ssr__410",
+   "to": "C",
+   "why": "Viewport, site look, nav, plain copy and three exits fixed; prefix-aware links are not allowed by TR-137, so Flow, Helpful Microcopy and Discovery are only partly met.",
+   "resolved": [
+    "No viewport meta, so phones render a 980px-wide page with tiny text",
+    "Jakob's Law",
+    "Aesthetic-Usability Effect",
+    "Use Plain, Everyday Language",
+    "ssr__410-AT1",
+    "ssr__410-AT2",
+    "ssr__410-AT3"
+   ]
+  }
+ ]
+}

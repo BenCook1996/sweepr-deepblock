@@ -1,0 +1,13 @@
+{
+  "id": "P0-22",
+  "status": "partial",
+  "completedAt": "2026-12-05 05:00 UTC",
+  "statusNote": "The checkout success page no longer puts the fallback sentence in the key slot: with no key it shows the approved email/support line and no Copy button, and Copy now says 'Copied' only after the clipboard write succeeds. GA4 purchase value and the CRM amount on /checkout/success and the /order confirm step now use Stripe latest_invoice.amount_paid (TR-139), so both purchase events report the charged amount.",
+  "ownerStep": "In Stripe test mode, buy Monthly with a new email (£1.99) and with an email that used the intro (£4.99), plus one Annual; confirm in GA4 DebugView that both purchase events report the charged value and the CRM amount matches the invoice. On deploy day add a GA4 annotation and CRM note: 'Purchase value now = Stripe latest_invoice.amount_paid'.",
+  "review": "1 review round, approved; critic verified both Stripe fetches expand latest_invoice, confirmed the extension null-checks #licenseKeyText and that the T2-20 e2e failure is pre-existing on baseline.",
+  "commits": ["199369f"],
+  "regrades": [
+    {"slug": "ssr__checkout-success", "to": "D", "why": "Copy-state, key-fallback and purchase-value issues fixed, but the emoji title, 'You're Activated!' h1, missing receipt/renewal facts, 'Desktop or Mobile' claim and dark off-brand theme remain.", "resolved": ["Visibility of System Status", "AT4 key fallback", "GA4 purchase value for monthly is always introMonthlyAmount even when £4.99 was charged"]},
+    {"slug": "order", "to": "F", "why": "Purchase value now matches the charged amount, but the page's larger checkout issues remain.", "resolved": ["Purchase value for monthly is reported as intro price even when £4.99 was charged"]}
+  ]
+}

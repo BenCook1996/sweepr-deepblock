@@ -2,7 +2,7 @@
  "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
  "url": "/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders",
  "file": "website/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Rules #214 coinzilla and #223 a-ads exist and the wallet-safety notice (:211-213) is a real point of view, but the answer and FAQ are near-copies of the DEX Screener page and there is no evidence CoinMarketCap runs Coinzilla or A-Ads at all. [Verifier: lowered from C because its slide-4 figure (website/solutions/coinmarketcap-crypto-prices-stop-malvertising-popunders.html:256) claims AI-slop filtering that v1.4.1 does not ship; the six B6/B7 pages with the identical figure (curseforge, fextralife, mangadex, nexus-mods, quora, threads) are D, so a C here was inconsistent]",
  "pillarGrades": {
   "A": "C",
@@ -721,5 +721,34 @@
    "impact": "High",
    "fix": "Remove lines 251-257 (<figure> with slide-4-scam-shop-search.png and its \"AI slop\" caption)."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:02 UTC",
+   "actionId": "P0-7",
+   "from": "D",
+   "to": "C",
+   "why": "Verifier lowered C to D only for the slide-4 figure, now deleted; near-duplicate copy remains."
+  }
+ ],
+ "resolved": [
+  "False feature claim: the slide-4 figure says the product filters AI slop",
+  "Cognitive Bias: 'Verified' h2 over store mock-ups",
+  "Swap Test fail: screenshot section h2",
+  "Swap Test fail: hero intro",
+  "Hype adjective: answer box h2",
+  "Swap Test fail: answer box paragraph",
+  "Feature-not-outcome: closing CTA paragraph",
+  "Signup/Checkout: closing CTA does not say what happens on day 8",
+  "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+  "aiTells: closing CTA \"36,019 static rules spec dump\"",
+  "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\"",
+  "Body lines up to 91ch (11 lines over 90ch) in the answer box and section prose",
+  "5 text elements under 12px (11px pills/eyebrows)",
+  "eyebrow pill",
+  "'v1.4.x Architecture' pill",
+  "'Verified Research' pill",
+  "Remove decorative pills and lift 11px text"
  ]
 }

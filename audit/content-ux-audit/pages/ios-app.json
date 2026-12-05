@@ -2,7 +2,7 @@
  "slug": "ios-app",
  "url": "/ios-app",
  "file": "website/ios-app.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "The only page on the site that loads googletagmanager.com directly (ios-app.html:329-335; render-digest third-party hosts), which breaks the privacy policy's first-party claim. It has 0 h1, blocks pinch-zoom (user-scalable=no), lists Safari as 'Available Now' on desktop and says the Safari extension 'shipped', and shows non-iOS visitors 'Use Firefox for Android' on a page titled iOS.",
  "pillarGrades": {
   "A": "D",
@@ -356,5 +356,41 @@
    "impact": "Med",
    "fix": "ios-app.html:659 and :676-679."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 06:42 UTC",
+   "actionId": "P1-29",
+   "from": "F",
+   "to": "D",
+   "why": "The h1, app-shell mental model, missing site header/footer, jargon, GET licence-key leak and .zip-on-phone issues behind the F are fixed; it stays D, not C, because there is no proof of work (real Firefox for Android capture), iPhone visitors still have no install path, and the header/footer are hand-built rather than the site template."
+  }
+ ],
+ "resolved": [
+  "Fix Safari status copy",
+  "Privacy and pricing: direct googletagmanager tag",
+  "Responsive mobile: pinch-zoom disabled",
+  "ios-app-AT1",
+  "ios-app-AT2",
+  "ios-app-AT3",
+  "Visibility of System Status: false PRO ACTIVE on network error (partial: 'Ready' badge remains)",
+  "Front-Load Information: no h1",
+  "Mental Model: wrong device content",
+  "Jakob's Law: app-shell chrome, no site header/footer",
+  "Occam's Razor: drawer, theme toggle, orb",
+  "Focus on User Outcomes: orb only re-runs status",
+  "Use Plain, Everyday Language: Private DNS/DoH/VpnService/MV3/ptk_",
+  "Visibility of System Status: 'Ready' badge",
+  "Privacy: licence key in GET query",
+  "Responsive: brand contrast and text under 12px",
+  "Responsive desktop: phone layout stretched",
+  "Lifecycle Discovery: .zip on phone, no copy-link",
+  "Technical SEO: no h1, lang en, no canonical",
+  "ios-app-AT4",
+  "ios-app-AT5",
+  "ios-app-AT6",
+  "ios-app-AT7",
+  "ios-app-AT8"
  ]
 }

@@ -1,0 +1,122 @@
+{
+ "id": "P1-34",
+ "status": "done",
+ "completedAt": "2026-12-05 06:37 UTC",
+ "statusNote": "22 shortcut mentions in 8 guide files now give the Mac key (Control+Shift+Z/S, per manifest MacCtrl). The YouTube MV3 guide gains step 1 'Add Sweepr DeepBlock to Chrome' (/download?install=1); the CAPTCHA hero leads with the ClickFix warning; the Meta Pixel guide loses all em-dashes and now states the correct 229-parameter count; the Twitch CTA is tailored (AT4/AT6).",
+ "ownerStep": "Ship with or after P1-25 (TR-12, commit 5554424 on lane L3) per TR-35. Follow-up: head descriptions on the tab-freeze and reduce-RAM guides and benchmarks/support/terms/uninstall/setup/brave-browser-deepstealth still lack the Mac key.",
+ "review": "1 round; critic verified shortcuts against manifest.json, the 229 count against tracker_params.json and the ClickFix copy, and approved with 2 nits (reduce-RAM FAQ h3 lacks Mac key though its answer has it; 'Run' could say 'the Windows Run box').",
+ "commits": [
+  "384b0e2"
+ ],
+ "regrades": [
+  {
+   "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "to": "D",
+   "why": "Mac users now get Control+Shift+Z/S; other open issues keep the grade.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Fix the Mac shortcut"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+   "to": "C",
+   "why": "Mac users now get Control+Shift+Z/S; other open issues keep the grade.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Fix the Mac shortcut"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+   "to": "C",
+   "why": "Mac key added and CTA tailored to what DeepBlock does around Twitch; other open issues keep the grade.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Fix the Mac shortcut",
+    "Tailor the Twitch CTA",
+    "Fogg Behavior Model",
+    "twitch-AT4",
+    "twitch-AT6"
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "to": "C",
+   "why": "Mac users now get Control+Shift+Z/S; other open issues keep the grade.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Fix the Mac shortcut"
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "to": "C",
+   "why": "Mac users now get Control+Shift+Z/S; other open issues keep the grade.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Fix the Mac shortcut"
+   ]
+  },
+  {
+   "slug": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "to": "C",
+   "why": "Mac users now get Control+Shift+Z/S; other open issues keep the grade.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Fix the Mac shortcut"
+   ]
+  },
+  {
+   "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+   "to": "D",
+   "why": "Mac users now get Control+Shift+Z/S; other open issues keep the grade.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Fix the Mac shortcut"
+   ]
+  },
+  {
+   "slug": "guides",
+   "to": "C",
+   "why": "Hub cards now give the Mac key; other open issues keep the grade.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Fix the Mac shortcut"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "to": "D",
+   "why": "Install step added, but day-8 microcopy, Hick's Law and jargon issues remain.",
+   "resolved": [
+    "Add an install step",
+    "Prioritize Action-Oriented Labels"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+   "to": "C",
+   "why": "ClickFix warning now leads the page; other open issues keep the grade.",
+   "resolved": [
+    "Front-load the ClickFix warning",
+    "Front-Load Information",
+    "captcha-AT1"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-facebook-meta-pixel-tracking",
+   "to": "C",
+   "why": "Em-dashes removed and parameter count corrected; other open issues (e.g. CTA h2 meta-AT8) keep the grade.",
+   "resolved": [
+    "meta-AT1",
+    "meta-AT2",
+    "meta-AT3",
+    "meta-AT4",
+    "meta-AT5",
+    "meta-AT6",
+    "meta-AT7"
+   ]
+  }
+ ]
+}

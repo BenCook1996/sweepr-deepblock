@@ -1,0 +1,53 @@
+{
+ "id": "P1-9",
+ "status": "partial",
+ "completedAt": "2026-12-05 08:53 UTC",
+ "statusNote": "Install CTAs across 128 pages (nav, drawer, mobile sticky bar, home hero, 13 /vs buttons, login, setup hub, /download) now use one label filled by nav.js detection: 'Add to Chrome/Edge/Firefox/Brave/Opera', 'See install options' on iPhone, Android non-Firefox and desktop Safari, and a static 'Add to your browser' for bots and no-JS. 'Install Now', 'Download Extension' and 'Add to Browser' are gone from the shared template, the sticky sub-label reads 'Free 7-day trial, no card', and every href, id, event name and URL param is unchanged.",
+ "ownerStep": "On deploy day, replace PENDING with the live date in the notes.md P1-9 row and add a GA4 annotation that cta_text values changed site-wide (TR-45).",
+ "review": "2 rounds; critic caught desktop Safari being told 'Add to your browser', a duplicated ctaName line in download.html and a T1-06 test that no longer guarded 7-day trial wording; all fixed.",
+ "commits": [
+  "4dab985"
+ ],
+ "regrades": [
+  {
+   "slug": "home",
+   "to": "C",
+   "why": "Phone sticky bar no longer promises an install, but other open issues (fake offer banner, generic feature copy, demo mismatch) keep it at C.",
+   "resolved": [
+    "Sticky 'Install Now' bar on a phone promises an install that cannot happen on iOS"
+   ]
+  },
+  {
+   "slug": "setup",
+   "to": "D",
+   "why": "Sticky subline final applied; the hub's false device answer and other issues remain.",
+   "resolved": [
+    "setup-AT12"
+   ]
+  },
+  {
+   "slug": "setup__mozilla-firefox-desktop-android",
+   "to": "D",
+   "why": "Sticky subline and button label fixed; iOS advice issues remain.",
+   "resolved": [
+    "setup__mozilla-firefox-desktop-android-AT12"
+   ]
+  },
+  {
+   "slug": "guides",
+   "to": "C",
+   "why": "Sticky bar now matches the hero trial wording; router and other issues remain.",
+   "resolved": [
+    "Mobile sticky bar: \"14-Day Money-Back Guarantee\" + \"Install Now\" vs hero \"Start 7-Day Free Trial\"."
+   ]
+  },
+  {
+   "slug": "download",
+   "to": "D",
+   "why": "Subtitle final applied; mobile, Safari and permission story issues remain.",
+   "resolved": [
+    "download-AT1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# P0-15 review 1
+
+Verdict: APPROVED
+
+## Checked
+- Finding fixed on every target. Android Chrome: home hero and sticky now go to `/download?platform=android`, and the server now returns the download page (HTML) for that URL, not the APK. Firefox on Android: home hero and sticky go to addons.mozilla.org (first nav.js branch, now that the bottom inline script no longer rewrites the sticky first); sticky on /download goes to AMO (mobile branch). Checked with curl against a local server: `?platform=android` and `?install=1&platform=android` give 200 text/html; `?platform=apk`, `?direct=1` and `?platform=android&direct=1` on Android still give the APK.
+- Leftovers: no `direct=1` in website/*.js or index.html; no "Install for Firefox on Android" anywhere in website/; no other site links to `/download?platform=android` that expected a binary. download.html already treats `?platform=android` as Firefox for Android steps, so server and page now agree.
+- Guardrails: iOS href `/download?platform=ios`, iOS label and iOS badge string unchanged (TR-80). The `?platform=android` param is kept. No sitemap, IndexNow, noindex, title, h1 or JSON-LD changes. Analytics events and funnel params unchanged. nav.js version not bumped (Cloudflare purge is an owner step).
+- Copy: "Works in Firefox for Android · 5 Devices" is plain, true per BRIEF (Firefox desktop + Android live), with no em-dash and no hype. "Add to Firefox (7-Day Pro Trial)" reuses the existing nav.js label.
+- Test edits (8 files): none just delete coverage. Each bare `?platform=android` APK assertion either moved to `?platform=apk` (APK coverage kept) or was replaced with a positive "200 text/html, not PK" assertion. E17's removed row is covered by the new E16 HTML row, with a PK check. F2.B3 adds a human `?install=1&platform=apk` APK check. extension-fixes adds Firefox Android DOM tests (home hero, home sticky, /download sticky) and static guards against `direct=1` and the old label. F2.2 (`platform=android&direct=1`) left alone, which is correct.
+- Tests run myself: `node --check` on nav.js, server.js and all 8 test files: OK. Home inline scripts parse (4). extension-fixes + security-20 + trial-and-cmp: 45/46 (E20, Windows-only). Targeted edited tests: F2.1, F2.B3, T2-P0-7.5, p0 Scenario 3 APK and T1-P0-7.5 pass. T3-2, 5C.1, seo Scenario 3, F1.1 and T1-P0-7.4 fail, and they fail the same way on a clean `git stash` baseline (Vary: User-Agent expectation, /support word count, download copy regex). technical-seo-audit: PASS. Master run-all tier 1-4: only the 4 known :4173 dashboard failures.
+
+## Notes (non-blocking)
+1. In T3-2 and 5C.1 the edited Android rows sit after an assertion that already fails before this change (`/download Vary`), so CI does not reach them. I checked the same behaviour by hand with curl (above). Whoever fixes the Vary expectation should confirm those rows then pass.
+2. The seo tier4 Scenario 3 `androidPage` check asserts text/html but not "not PK". This is minor, as content-type is enough to tell the HTML page from the APK.
+3. The iOS hero href now depends only on nav.js (the hero inline fallback is gone). The action wants this ("nav.js owns all CTA rewriting"), and the markup default `/download?install=1` is still a safe fallback.

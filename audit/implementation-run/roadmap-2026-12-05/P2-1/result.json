@@ -1,0 +1,1105 @@
+{
+ "id": "P2-1",
+ "status": "done",
+ "completedAt": "2026-12-05 10:52 UTC",
+ "statusNote": "style.css now caps main prose at 68ch, raises all 9-11px badge and label text to 12px, gives inline links in main about 26px tap height without moving text, makes breadcrumb links at least 24px wide and radios 20px. The style.css ?v= was bumped to 20261205 on 120 pages, 3 server.js SSR templates and the holographic shell so returning visitors get it.",
+ "ownerStep": null,
+ "review": "Approved in round 1: independent 225-case probe (45 pages x 320/360/390/768/1440) found 0 overflow, 0 new clipping, and 9 P1-14 subline cut-offs removed; full-site re-measure 0 text <12px, 0 prose >90ch in main, only 20x20 inputs <24px; all tests pass bar known env failures.",
+ "commits": [
+  "a001ebb"
+ ],
+ "regrades": [
+  {
+   "slug": "ai-info",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "The body link '/login' is a 44x20 tap target"
+   ]
+  },
+  {
+   "slug": "benchmarks",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "5 lines over 90ch",
+    "Link row tap targets 20px tall"
+   ]
+  },
+  {
+   "slug": "de",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lines over 90 characters in the cards",
+    "Text under 12px (badges and sticky bar subtitle)"
+   ]
+  },
+  {
+   "slug": "en-au",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "3 lines over 90ch"
+   ]
+  },
+  {
+   "slug": "en-ca",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "3 lines over 90ch"
+   ]
+  },
+  {
+   "slug": "en-ie",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "3 lines over 90ch"
+   ]
+  },
+  {
+   "slug": "en-nz",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "3 lines over 90ch"
+   ]
+  },
+  {
+   "slug": "es",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lines over 90 characters in the cards",
+    "Text under 12px (badges and sticky bar subtitle)"
+   ]
+  },
+  {
+   "slug": "faq__14-day-refund-policy",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-work-on-youtube",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__how-229-url-tracker-stripping-works",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__how-auto-reject-cookie-popups-works",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__how-many-devices-one-license",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__how-to-cancel-sweepr-deepblock",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__is-safari-supported-yet",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__is-sweepr-deepblock-free",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "faq__what-is-total-tab-and-ram-tamer",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "One paragraph line exceeds 90 characters despite max-w-prose",
+    "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum"
+   ]
+  },
+  {
+   "slug": "fr",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lines over 90 characters in the cards",
+    "Text under 12px (badges and sticky bar subtitle)"
+   ]
+  },
+  {
+   "slug": "glossary",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "17 elements under 12px (11px category pills on every entry, 11px sticky sub-line).",
+    "1 line over 90ch (max 91ch)."
+   ]
+  },
+  {
+   "slug": "guides",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "3 lines over 90ch (max 91ch) in category descriptions (max-w-6xl container)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "15 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "13 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "10 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "13 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "11 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "14 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-facebook-meta-pixel-tracking",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "11 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-malvertising-popunders-and-redirects",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "9 prose lines exceed 90 characters (max 91ch).",
+    "5 text elements under 12px (11px pills such as the \"v1.4.1 Architecture\" badge and 10px nav labels)."
+   ]
+  },
+  {
+   "slug": "home",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "4 small text links under 24px tall"
+   ]
+  },
+  {
+   "slug": "privacy",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "14 lines exceed 90 characters (max 91ch)"
+   ]
+  },
+  {
+   "slug": "reddit",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "5 lines over 90 characters"
+   ]
+  },
+  {
+   "slug": "refund",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "5 lines exceed 90 characters (max 91ch) in the policy body"
+   ]
+  },
+  {
+   "slug": "releases",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "A line over 90 characters, and links 20px tall"
+   ]
+  },
+  {
+   "slug": "setup",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "6 lines over 90ch (max 91).",
+    "9 links under 24px tall in the directories block."
+   ]
+  },
+  {
+   "slug": "setup__arc-browser-windows-mac",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "3 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__brave-browser-deepstealth",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (9 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "3 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__brave-macos-apple-silicon",
+   "to": "F",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (9 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "2 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__chromium-linux-ubuntu",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "5 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__floorp-browser-firefox-fork",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (7 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "2 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__google-chrome-manifest-v3",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "5 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__kiwi-browser-android",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (8 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "2 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__librewolf-hardened-firefox",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (9 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "1 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__microsoft-edge-windows-11",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (11 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "1 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__mozilla-firefox-desktop-android",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (11 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "3 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__opera-gx-gaming-browser",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (9 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "3 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__orion-browser-macos-ios",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "2 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__thorium-chromium-browser",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "7 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__ungoogled-chromium-mv3",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (12 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "1 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__vivaldi-power-user-browser",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "2 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__waterfox-privacy-browser",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (8 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "1 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "setup__zen-browser-privacy-tabs",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+    "0 inline links under 24px tall, below WCAG 2.2 target size."
+   ]
+  },
+  {
+   "slug": "solutions",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "6 text elements under 12px"
+   ]
+  },
+  {
+   "slug": "solutions__1337x-torrent-indexer-block-video-ads",
+   "to": "F",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "11 lines over 90ch"
+   ]
+  },
+  {
+   "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (11 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (12 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__automotive-car-classifieds-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (13 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__bilibili-anime-video-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (11 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (12 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (11 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__crunchyroll-anime-streams-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__dailymotion-vimeo-embeds-block-video-ads",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (11 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__dex-token-screeners-block-video-ads",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__espn-sports-streaming-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__f1-motorsport-news-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (9 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (9 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__github-copilot-dev-portals-block-video-ads",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (9 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__imdb-movie-database-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (9 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (13 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__linkedin-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines up to 91ch (10 lines over 90ch) in the answer box and section prose",
+    "5 text elements under 12px (11px pills/eyebrows)"
+   ]
+  },
+  {
+   "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (11 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__manga-comic-readers-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (11 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__mangadex-web-reader-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (11 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (10 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__online-chess-gaming-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (10 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels).",
+    "Extra in-copy link under 24px tall: Fextralife Wikis Shield 171x20."
+   ]
+  },
+  {
+   "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (9 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (11 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__rumble-video-streams-block-video-ads",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (9 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (12 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__soundcloud-audio-player-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (8 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__student-study-hubs-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (11 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (11 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (10 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__threads-web-feed-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (10 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (10 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels).",
+    "Extra in-copy link under 24px tall: X/Twitter Feed Ad Blocker 201x20."
+   ]
+  },
+  {
+   "slug": "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (11 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__tumblr-blog-feeds-block-video-ads",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (8 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__uk-news-websites-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (10 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels).",
+    "Extra in-copy link under 24px tall: Complete Cookie Auto-Reject Guide 279x20."
+   ]
+  },
+  {
+   "slug": "solutions__webtoon-manhwa-readers-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (12 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels)."
+   ]
+  },
+  {
+   "slug": "solutions__x-twitter-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Body lines run to 91 characters (10 lines over 90ch).",
+    "Two text links are under 24px tall.",
+    "5 text elements under 12px (pill badges text-[11px], related-card labels).",
+    "Extra in-copy link under 24px tall: X / Twitter Guide 129x20, URL Parameter Stripping Guide 239x20.",
+    "Extra in-copy link under 24px tall: X / Twitter Guide 129x20."
+   ]
+  },
+  {
+   "slug": "terms",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "12 lines over 90 characters"
+   ]
+  },
+  {
+   "slug": "tools",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "5 text nodes under 12px (badges)",
+    "Lede/FAQ lines over 90ch"
+   ]
+  },
+  {
+   "slug": "tools__test-lab",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "8 text nodes under 12px (10px status pills)"
+   ]
+  },
+  {
+   "slug": "uninstall",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Radio inputs 13x13px; inline 'Support page' link 105x20",
+    "Line length reaches 90ch"
+   ]
+  },
+  {
+   "slug": "videos__auto-reject-cookie-banners",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
+   ]
+  },
+  {
+   "slug": "videos__block-youtube-ads-chrome-mv3",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
+   ]
+  },
+  {
+   "slug": "videos__tab-ram-tamer-demo",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
+   ]
+  },
+  {
+   "slug": "videos__test-lab-8-of-8-walkthrough",
+   "to": "F",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
+   ]
+  },
+  {
+   "slug": "videos__total-adblock-cancel-comparison",
+   "to": "F",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
+   ]
+  },
+  {
+   "slug": "vs",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Spec paragraph exceeds 90ch"
+   ]
+  },
+  {
+   "slug": "vs__adblock-plus",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lead paragraph and explainer text run past 90 characters per line",
+    "Small text: badges and card labels at 11px"
+   ]
+  },
+  {
+   "slug": "vs__adguard-extension",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lead paragraph and explainer text run past 90 characters per line",
+    "Small text: badges and card labels at 11px"
+   ]
+  },
+  {
+   "slug": "vs__brave-shields",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lead paragraph and explainer text run past 90 characters per line",
+    "Small text: badges and card labels at 11px"
+   ]
+  },
+  {
+   "slug": "vs__ghostery-privacy-ad-blocker",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lead paragraph and explainer text run past 90 characters per line",
+    "Small text: badges and card labels at 11px"
+   ]
+  },
+  {
+   "slug": "vs__pie-adblock",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lead paragraph and explainer text run past 90 characters per line",
+    "Small text: badges and card labels at 11px"
+   ]
+  },
+  {
+   "slug": "vs__total-adblock",
+   "to": "D",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Jump links are 16px tall tap targets"
+   ]
+  },
+  {
+   "slug": "vs__windscribe-robert-adblock",
+   "to": "C",
+   "why": "Responsive fixes only (68ch prose cap, 12px minimum text, about 26px inline link targets, 24px-wide breadcrumb links, 20px radios); other open issues keep the grade.",
+   "resolved": [
+    "Lead paragraph and explainer text run past 90 characters per line",
+    "Small text: badges and card labels at 11px"
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "slug": "setup__thorium-chromium-browser",
  "url": "/setup/thorium-chromium-browser",
  "file": "website/setup/thorium-chromium-browser.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "Protected ranking winner, audited in full. Same date-forging status script as the Brave Mac page (lines 168-181), v1.4.0 eleven times against canonical v1.4.1, a false \"form-dirty\" tab claim, and an overclaim that Firefox offers \"guaranteed long-term MV2/WebRequest support\". FKGL 12.96, the worst of the batch bar Firefox. The security-lag stance is a real opinion but it is unsourced. [Verifier: lowered from D because same date-forging script (lines 168-181) as the investing-tradingview winner (F), v1.4.0 x11 against v1.4.1 on the same page, and a false \"form-dirty\" claim; contradictory facts plus fabricated freshness meet the F definition]",
  "pillarGrades": {
   "A": "D",
@@ -726,5 +726,23 @@
    "impact": "High",
    "fix": "At < 768px show: \"Thorium add-ons install on a computer. Copy this page link and open it there.\" with a navigator.share/clipboard button; hide the store button."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 04:14 UTC",
+   "actionId": "P0-26",
+   "from": "F",
+   "to": "D",
+   "why": "All four verifier F drivers (date script, v1.4.0, 'guaranteed' MV2, form-dirty) are now resolved; FKGL 12.96 and the unsourced security-lag stance remain, which fit D."
+  }
+ ],
+ "resolved": [
+  "Cognitive Bias (date-forging script)",
+  "v1.4.0 vs 1.4.1 version mismatch",
+  "guaranteed long-term MV2 claim",
+  "False \"form-dirty\" sleep exemption: users could lose unsaved form input.",
+  "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+  "7 inline links under 24px tall, below WCAG 2.2 target size."
  ]
 }

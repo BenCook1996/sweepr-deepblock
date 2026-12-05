@@ -1,0 +1,61 @@
+{
+ "id": "P2-10",
+ "status": "done",
+ "completedAt": "2026-12-05 06:56 UTC",
+ "statusNote": "The glossary now has 16 plain-English definitions (reading grade 17.0 to 6.5) with matching DefinedTerm descriptions, and each entry ends with an honest 'What Sweepr DeepBlock does (and doesn't)' line checked against the v1.4.1 code. The /faq hub is retitled and grouped into Price and billing, Privacy, Browsers and Features. /tools is split into Tools and Articles, without the RAM-card highlight. /guides is grouped by symptom (Ads, Pop-ups, Tracking, Speed) under the TR-37 h1.",
+ "ownerStep": null,
+ "review": "1 round; critic verified every glossary claim against the extension code, 16/16 DefinedTerm description parity with names/urls unchanged, no lost internal links, and TR-21/30/37/65 compliance; only non-blocking nits (generator badge number format, FAQPage devices wording on the held hub).",
+ "commits": [
+  "732e447"
+ ],
+ "regrades": [
+  {
+   "slug": "glossary",
+   "to": "D",
+   "why": "Plain language, outcome framing, voice and schema parity fixed, but no progressive disclosure on a very long mobile page, small entry links (Fitts's Law Fail), 11px pills and off-topic entry links remain.",
+   "resolved": [
+    "Use Plain, Everyday Language",
+    "Focus on User Outcomes, Not Features",
+    "Keep Voice Consistent",
+    "DefinedTerm descriptions should match the rewritten visible definitions"
+   ]
+  },
+  {
+   "slug": "faq",
+   "to": "D",
+   "why": "Grouping, order and scent fixed, but the closing block and the misleading cards are owned by other lanes.",
+   "resolved": [
+    "Write for Scannability",
+    "Hick's Law",
+    "Serial Position Effect",
+    "Information Scent",
+    "Jakob's Law",
+    "Front-Load Information",
+    "Title is redundant",
+    "Date pill in US order"
+   ]
+  },
+  {
+   "slug": "tools",
+   "to": "D",
+   "why": "Similarity, Von Restorff and naming fixed; the privacy-claim Cognitive Bias Fail and FAQ copy are owned elsewhere. One '36019' remains in the tools FAQ answer (owned by P0-5/P0-8).",
+   "resolved": [
+    "Law of Similarity",
+    "Von Restorff Effect",
+    "Use Plain, Everyday Language",
+    "Keep Voice Consistent"
+   ]
+  },
+  {
+   "slug": "guides",
+   "to": "C",
+   "why": "Symptom grouping, h1, intro and em-dash fixed; hero choice overload (P2-12) and CTA items in other lanes remain.",
+   "resolved": [
+    "Focus on User Outcomes, Not Features",
+    "Chunking",
+    "Use Plain, Everyday Language",
+    "Keep Voice Consistent"
+   ]
+  }
+ ]
+}

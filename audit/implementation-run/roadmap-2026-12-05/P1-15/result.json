@@ -1,0 +1,234 @@
+{
+ "id": "P1-15",
+ "status": "done",
+ "completedAt": "2026-12-05 05:50 UTC",
+ "statusNote": "On 15 /setup guides and the hub, the template CTA card and the 3-card Next Steps grid are merged into one closing block with the approved aiTells h2 and paragraph, one install button (same href as install step 1) and one text link to /pricing. The hub Complete Suite button moved byte-identical below the browser list (TR-48). Protected winners and all JSON-LD untouched.",
+ "ownerStep": "After deploy, compare GA4 select_item with source_page=/setup and destination=/order?plan=suite_annual for the 14 days before and after (TR-48 monitoring).",
+ "review": "1 round; critic verified the 481 removed lines were only the old CTA/Next Steps blocks and the moved Suite button, JSON-LD, FAQs and P1-12/13/14 markup and scripts unchanged; no issues raised.",
+ "commits": [
+  "20f61c7"
+ ],
+ "regrades": [
+  {
+   "slug": "setup__arc-browser-windows-mac",
+   "to": "D",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__brave-browser-deepstealth",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__chromium-linux-ubuntu",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__floorp-browser-firefox-fork",
+   "to": "D",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__google-chrome-manifest-v3",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__kiwi-browser-android",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__librewolf-hardened-firefox",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__microsoft-edge-windows-11",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__mozilla-firefox-desktop-android",
+   "to": "D",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__opera-gx-gaming-browser",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__orion-browser-macos-ios",
+   "to": "D",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__ungoogled-chromium-mv3",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__vivaldi-power-user-browser",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__waterfox-privacy-browser",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup__zen-browser-privacy-tabs",
+   "to": "C",
+   "why": "Closing block now uses the approved finals with one install button and one pricing link, but FKGL, 'SWEEPR Deepblock' casing in FAQs/schema and the schema items for P2-4 remain.",
+   "resolved": [
+    "aiTells: closing CTA block h2",
+    "aiTells: closing CTA block paragraph",
+    "aiTells: Next Steps card 2 body",
+    "aiTells: Next Steps card 3 body",
+    "Eliminate Redundancy: two closing CTA zones",
+    "Serial Position Effect: Next Steps puts the test lab before install",
+    "deleteList: Closing CTA block section"
+   ]
+  },
+  {
+   "slug": "setup",
+   "to": "D",
+   "why": "Closing block merged and Suite button moved below the browser list, but hub hero choice count, regrouping and other copy issues remain.",
+   "resolved": [
+    "setup-AT7 closing CTA h2",
+    "setup-AT9 / setup-AT10 closing copy",
+    "deleteList: Closing CTA section",
+    "Choice Overload (part): Suite button moved out of hero per TR-48"
+   ]
+  }
+ ]
+}

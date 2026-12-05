@@ -1,0 +1,14 @@
+{
+ "id": "P2-3",
+ "status": "done",
+ "completedAt": "2026-12-05 11:51 UTC",
+ "statusNote": "The '185 PNG' count was a crawler artefact (lazy images read before loading); every raster image already loaded WebP. The real defect was size: each WebP source had one full-size candidate and no sizes, giving 535 image-viewport cases over 2.5x. 23 smaller WebP variants plus 2 icon WebPs were added and all 196 sources now carry srcset+sizes (including the five /videos/* posters); measured browser picks are now 1.0-1.86x the slot at 360-1440px and DPR 1-3, with 0 PNG loaded.",
+ "ownerStep": null,
+ "review": "1 round; critic checked every new WebP against its PNG master (downscale only), real Chrome picks at 8 viewports incl. 390 DPR2 and 1440, that the T3-09 regex is a strict superset, and that protected winners only changed <source> lines; no issues.",
+ "commits": ["19698a6"],
+ "regrades": [
+  {"slug": "vs__total-adblock", "to": "D", "why": "Images now sized to their slot, but the page's other open issues keep the grade.", "resolved": ["Screenshot images served larger than displayed"]},
+  {"slug": "vs__ublock-origin-lite", "to": "C", "why": "Images now sized to their slot, but the page's other open issues keep the grade.", "resolved": ["Images oversized for slot"]},
+  {"slug": "videos", "to": "D", "why": "Cards now get 320-480w WebP instead of 1280w, but the page's other open issues keep the grade.", "resolved": ["5 images oversized: 1280x800 WebP sent to cards about 340px wide (imgBytes 387,556 at tablet and mobile)."]}
+ ]
+}

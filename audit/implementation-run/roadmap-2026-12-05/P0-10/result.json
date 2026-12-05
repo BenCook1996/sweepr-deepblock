@@ -1,0 +1,326 @@
+{
+ "id": "P0-10",
+ "status": "partial",
+ "completedAt": "2026-12-05 03:04 UTC",
+ "statusNote": "On 37 /solutions pages the 'Verified ... Captures' h2 now reads 'Mock-ups and captures (none taken on <site>)' (geeksforgeeks h2 only, per TR-128); 60 store-slide figcaptions start 'Store mock-up: ' and 5 undated capture captions no longer say 'verifying'. Fandom and investing-tradingview are unchanged pending a tribunal ruling.",
+ "ownerStep": "Tribunal/owner: rule on the CL-notes-winners conflict in impl/P0-10/conflict-CL-notes-winners.md (same h2/caption change on protected fandom and investing-tradingview pages), then apply it there.",
+ "review": "1 round; critic approved, re-verified every gallery figure and corrected a stale line reference in the conflict note.",
+ "commits": [
+  "61eb937"
+ ],
+ "regrades": [
+  {
+   "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__automotive-car-classifieds-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__bilibili-anime-video-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__crunchyroll-anime-streams-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__dailymotion-vimeo-embeds-block-video-ads",
+   "to": "C",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__dex-token-screeners-block-video-ads",
+   "to": "C",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__espn-sports-streaming-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__f1-motorsport-news-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__github-copilot-dev-portals-block-video-ads",
+   "to": "C",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__imdb-movie-database-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__linkedin-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__geeksforgeeks-dev-portals-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 no longer claims 'Verified'; other open issues keep the grade.",
+   "resolved": [
+    "Cognitive Bias: 'Verified' h2 over store mock-ups",
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__manga-comic-readers-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__mangadex-web-reader-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__online-chess-gaming-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__rumble-video-streams-block-video-ads",
+   "to": "C",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__soundcloud-audio-player-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__student-study-hubs-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+   "to": "C",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__threads-web-feed-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__tumblr-blog-feeds-block-video-ads",
+   "to": "C",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__uk-news-websites-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__webtoon-manhwa-readers-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  },
+  {
+   "slug": "solutions__x-twitter-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Captures h2 renamed and slides labelled as mock-ups; 'Verified Research' badge, 'Related Verified Guides' h2 and missing real captures keep the grade.",
+   "resolved": [
+    "Swap Test fail: screenshot section h2"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+# P0-28 review 1
+
+Verdict: CHANGES NEEDED (2 issues). The rest of the diff is sound and can stay as it is.
+
+## Checked and passing
+- 13 target files changed, 41+/42-. No other files changed. No data/ or extension/_metadata side effects.
+- No unverified URLs or dates added. The set of URLs on added lines is the same as on removed lines (only existing JSON-LD and meta lines were rewritten). The Arc page has no x.com or techcrunch link. "December 15" and "server authentication" are gone. "December 22, 2026" was already on the page (pill, h1, intro); the only date changes are 15 to 22 in step :225 and the FAQ :238 sentence ending at the existing date. No new em-dashes.
+- Arc: the executor left out the source link because the X post ID was never fetched. That is correct under rule 1. It means TR-53's "source the dates or remove them" is only partly met: the 22 Dec date stays unsourced in the body, because the pill and h1 cannot change before the gate. Record this as an owner step, not a review issue.
+- Leftover greps on the 13 targets: ABP/abp_filter, Playwire, "December 15", "server authentication", "across all Fandom", "domain-wide", "live 0 to 100", "leftover tracking", "unified Pro sync", "reddit.com##", VAFT: all 0, except issue 1 below.
+- Test Lab video lines :160-161 match the code in website/tools/test-lab.html: check 1 script onload plus canaries, check 2 GPT slotRenderEnded 300 wide, check 3 fuckAdBlock not detected, check 4 bait box 300x250 visible, check 5 fetch/XHR "deepstealth ok", check 6 IMA ALL_ADS_COMPLETED, check 7 extension flag plus IMA stand-in, check 8 wall hidden. The deviation from the AT7/AT8 finals is justified.
+- Brave AT5, Fextralife AT3-AT6, ESPN AT2, cookie video AT9 and X AT2 match the critic-approved finals in pages/*.json. They are adapted only for house style (brand name, entities).
+- Crunchyroll card (TR-54): wording fixed, the id, date and position are kept. CurseForge (TR-58): Playwire removed from the meta, og, twitter and JSON-LD descriptions and the body.
+- Fandom (protected winner): only lines 187, 201, 212 and 222 changed. Title, h1, canonical, intro and answer are unchanged. The table cell :201 "(and ABP definitions)" falls under the same ABP-protection clause that TR-127 approves removing. I accept it.
+- Markup: no unclosed or stray tags on any of the 13 files. The Crunchyroll `<li>` deletion leaves the list balanced.
+- Tests: technical-seo-audit PASS. gsc-consolidation-redirect-guard --check --strict Healthy: true, 0 broken. node --test: 45/46 pass, and the 1 fail is E20, which is Windows-only and ignored. JSON-LD parses on CurseForge (1/1) and the Test Lab video (1/1). No JS changed, so node --check does not apply.
+
+## Issues
+1. Missed ABP leftover on a target page. `website/guides/how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter.html:193` still says "Static rule `<code>#47</code>` (and `<code>abp_filter_list.txt</code>`) blocks ...". The ABP file is never loaded (plan Goal), so this is the same false mechanism claim the action removes elsewhere. The plan's leftover grep did not cover this file. Fix: delete ` (and <code>abp_filter_list.txt</code>)` and leave the rest of the bullet as it is. Line :194 belongs to P0-27 (L5), so do not touch it.
+2. Brave :189 makes a new false competitor claim. The new text says the part "Shields does not do" is "click Reject on 160 cookie consent tools, cut 229 tracking tags from links, and zap page elements you pick". Brave does strip known tracking query parameters (query-string stripping, "Copy clean link"). Brave also has a Content Filter / element blocker for hiding page elements. Only the Reject-clicking is a real difference: Brave hides cookie notices but does not click Reject. Rule 1 comes before "prefer finals", which is the same reasoning the plan used for the Test Lab lines. Suggested fix, which keeps the no-scanner limit and the first-person voice: "On Brave, the part I built adds to Shields: it clicks Reject on 160 cookie consent tools, cuts 229 tracking tags from links, and lets you zap page elements you pick. There is no shopping-review scanner." This does not claim that Shields lacks any of these features.
+
+## Notes (no action needed this round)
+- Element Zapper is labelled "(a Pro feature)" on Fextralife, which matches the AT3 final, but not on the Reddit, X or Temu pages, which now point readers to it. Leave this for a later consistency pass. It does not block this action.
+- result.json should be status "partial", with an Arc owner step: confirm a source for the 22 Dec 2026 shutdown date (for example The Browser Company's own post) and add the link beside the first body date.

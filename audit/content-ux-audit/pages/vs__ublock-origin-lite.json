@@ -2,7 +2,7 @@
  "slug": "vs__ublock-origin-lite",
  "url": "/vs/ublock-origin-lite",
  "file": "website/vs/ublock-origin-lite.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Short, honest and in my own voice ('works well if you only want basic rules'); the clearest copy in the batch. But the title sells an 'Honest MV3 Test' and there is no test on the page, 'Daily OTA rule updates' is asserted without a changelog, and the screenshots are generic. [Verifier: lowered from C because demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D]",
  "pillarGrades": {
   "A": "C",
@@ -516,5 +516,27 @@
    "impact": "High",
    "fix": "1) Delete website/vs/ublock-origin-lite.html:249 and the steps[3] entry at website/vs/ublock-origin-lite.html:269; renumber to 5 steps. 2) At website/vs/ublock-origin-lite.html:310 apply aiTells final vs__ublock-origin-lite-AT12 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:02 UTC",
+   "actionId": "P0-7",
+   "from": "D",
+   "to": "C",
+   "why": "Verifier lowered C to D only for demo step 4, now deleted; missing test and unproven OTA claim remain."
+  }
+ ],
+ "resolved": [
+  "AI Search Slop Cleansed demo step",
+  "vs__ublock-origin-lite-AT12: 'Run 8/8 Adblock Test Lab' Next Steps card",
+  "Retargeting segment fires on this page",
+  "Visibility of System Status (alt, aria-live, aria-pressed)",
+  "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+  "vs__ublock-origin-lite-AT6",
+  "vs__ublock-origin-lite-AT7",
+  "vs__ublock-origin-lite-AT8",
+  "vs__ublock-origin-lite-AT10",
+  "Images oversized for slot"
  ]
 }

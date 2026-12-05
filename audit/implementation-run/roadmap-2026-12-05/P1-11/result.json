@@ -1,0 +1,607 @@
+{
+ "id": "P1-11",
+ "status": "done",
+ "completedAt": "2026-12-05 06:05 UTC",
+ "statusNote": "The closing CTA on 17 guides, 36 solutions pages and both hubs now says what happens on day 8 ('On day 8 the Pro features, blocking included, stop unless you pick a plan: £1.99 for the first month, then £4.99 a month, or £29.99 a year.'), uses a page-specific h2 and two buttons ('Add to <browser>', 'See plans'), and absorbs the old Next Steps grid as a text line with no internal links lost. The mobile sticky line now reads 'Free for 7 days. 14-day refund on paid plans.'; the 4 protected solutions winners are untouched.",
+ "ownerStep": null,
+ "review": "1 round; critic verified edits confined to the CTA/Next Steps/sticky regions on all 55 pages, linkdiff 0 decreases, protected winners untouched and the day-8 claim against background.js; approved with non-blocking notes (Opera CTA still links to the Chrome Web Store, generator scripts keep old labels, protected winners keep old CTA until the ~24 Dec gate).",
+ "commits": [
+  "33241b2"
+ ],
+ "regrades": [
+  {
+   "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-facebook-meta-pixel-tracking",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-malvertising-popunders-and-redirects",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Hick's Law",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\""
+   ]
+  },
+  {
+   "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__automotive-car-classifieds-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__bilibili-anime-video-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__crunchyroll-anime-streams-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__dailymotion-vimeo-embeds-block-video-ads",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__dex-token-screeners-block-video-ads",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__espn-sports-streaming-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__f1-motorsport-news-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__github-copilot-dev-portals-block-video-ads",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__imdb-movie-database-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__linkedin-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__manga-comic-readers-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__mangadex-web-reader-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__online-chess-gaming-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__rumble-video-streams-block-video-ads",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__soundcloud-audio-player-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__student-study-hubs-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__threads-web-feed-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__tumblr-blog-feeds-block-video-ads",
+   "to": "C",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__uk-news-websites-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__webtoon-manhwa-readers-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  },
+  {
+   "slug": "solutions__x-twitter-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Grade unchanged: closing CTA now states the day-8 outcome and sticky line names the trial, but the page's other open issues still hold the grade.",
+   "resolved": [
+    "Signup/Checkout: closing CTA does not say what happens on day 8",
+    "Provide Helpful Microcopy at Friction Points",
+    "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+    "aiTells: closing CTA \"36,019 static rules spec dump\"",
+    "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\""
+   ]
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "id": "P0-26",
+ "status": "done",
+ "completedAt": "2026-12-05 04:14 UTC",
+ "statusNote": "No page now says the Tab & RAM Tamer protects tabs with unsaved form input. The RAM Tamer FAQ, Arc setup page and RAM guide FAQ state the real skip list (tab you are on, pinned, playing sound, Keep Site Awake) and tell you to save forms; the protected Thorium and Brave macOS pages only lost the word 'form-dirty'.",
+ "ownerStep": null,
+ "review": "1 round; critic verified the skip list against background.js and the Mac shortcut against manifest.json, found no leftovers repo-wide, and approved with two minor copy notes; expect a line-189 merge conflict with lane L6 on the Arc page.",
+ "commits": ["2b05393"],
+ "regrades": [
+  {"slug": "setup__thorium-chromium-browser", "to": "D", "why": "All four verifier F drivers (date script, v1.4.0, 'guaranteed' MV2, form-dirty) are now resolved; FKGL 12.96 and the unsourced security-lag stance remain, which fit D.", "resolved": ["False \"form-dirty\" sleep exemption: users could lose unsaved form input."]},
+  {"slug": "setup__brave-macos-apple-silicon", "to": "F", "why": "Form-dirty claim removed, but the page still gives two different Shields settings, a contradictory fact under the strict rubric, so it stays F.", "resolved": ["Claims tabs with unsaved forms are protected from sleep; the code skips only active, pinned and audible tabs"]},
+  {"slug": "faq__what-is-total-tab-and-ram-tamer", "to": "D", "why": "The F driver (false form-safety promise) is gone and the Mac shortcut is added; the unbacked 'cool and fast' line, FAQPage schema and generic next step remain, which fit D.", "resolved": ["Provide Helpful Microcopy at Friction Points", "Drop 'without losing form text' (TR-21)"]},
+  {"slug": "setup__arc-browser-windows-mac", "to": "D", "why": "Unsourced Arc shutdown dates and 'seamlessly' remain.", "resolved": ["False \"form-dirty\" tab protection claim."]}
+ ]
+}

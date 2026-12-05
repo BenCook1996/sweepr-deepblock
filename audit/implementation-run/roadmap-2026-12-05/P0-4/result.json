@@ -1,0 +1,20 @@
+{
+ "id": "P0-4",
+ "status": "partial",
+ "completedAt": "2026-12-05 02:48 UTC",
+ "statusNote": "server.js now sends Google only a /24 (IPv4) or /48 (IPv6) IP prefix in _uip and X-Forwarded-For, drops client-sent _uip, and strips page and referrer URLs to the plan, ref, src, install and utm_* params on /metrics/g/collect and /api/analytics/event. /ios-app now loads gtag through the first-party /metrics proxy like every other page. privacy.html now discloses the GA4 forwarding with the shortened IP, the persistent extension install ID, and that the IP is passed to the CRM.",
+ "ownerStep": "Update the Chrome Web Store, Edge Add-ons and Firefox AMO privacy-practices fields to declare the persistent install ID and IP passed to the CRM in the same release; next release replace x-sweepr-forwarded-ip on /api/telemetry with a server-derived country code (TR-99); after deploy confirm GA4 realtime still shows country and plan/ref/src attribution.",
+ "review": "2 rounds; critic caught /ios-app loading gtag directly from Google (bypassing the IP truncation), fixed by switching it to the /metrics first-party snippet.",
+ "commits": ["98fb157"],
+ "regrades": [
+  {
+   "slug": "privacy",
+   "to": "F",
+   "why": "IP forwarding and telemetry disclosure fixed, but the compliance badge, '100% Guarantee', meta, missing lawful basis/ICO/transfers/retention and GA4-before-consent remain.",
+   "resolved": [
+    "Visitor IP is forwarded to Google Analytics as _uip and X-Forwarded-For, undisclosed",
+    "Extension telemetry claims 'no IPs or personal IDs' but sends a persistent device_id, locale and country_hint, and the server forwards the IP to the CRM"
+   ]
+  }
+ ]
+}

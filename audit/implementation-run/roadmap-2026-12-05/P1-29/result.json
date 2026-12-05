@@ -1,0 +1,37 @@
+{
+ "id": "P1-29",
+ "status": "done",
+ "completedAt": "2026-12-05 06:42 UTC",
+ "statusNote": "Rebuilt /ios-app as a plain site page with one h1 ('Sweepr DeepBlock on iPhone and Android') and three device sections chosen by detection: iPhone (Safari in App Store review + Copy desktop link), Android (Firefox add-on steps + companion-app facts) and computer (4 store buttons). Removed the drawer, orb, theme toggle, DNS/DoH jargon, desktop .zip links and the licence/pairing form that sent the key in a GET query; nav.js, consent bar, noindex and analytics events are kept.",
+ "ownerStep": null,
+ "review": "1 review round; approved first time. Critic checked nav.js/consent, noindex, Safari copy, P0-19/P1-36 Android facts, simulated device detection on 6 UAs, and confirmed no inbound deep links or QR pairing depended on the removed form.",
+ "commits": [
+  "a61e7c8cc72873f0034ea6d6d56f24309995c20c"
+ ],
+ "regrades": [
+  {
+   "slug": "ios-app",
+   "to": "D",
+   "why": "The h1, app-shell mental model, missing site header/footer, jargon, GET licence-key leak and .zip-on-phone issues behind the F are fixed; it stays D, not C, because there is no proof of work (real Firefox for Android capture), iPhone visitors still have no install path, and the header/footer are hand-built rather than the site template.",
+   "resolved": [
+    "Front-Load Information: no h1",
+    "Mental Model: wrong device content",
+    "Jakob's Law: app-shell chrome, no site header/footer",
+    "Occam's Razor: drawer, theme toggle, orb",
+    "Focus on User Outcomes: orb only re-runs status",
+    "Use Plain, Everyday Language: Private DNS/DoH/VpnService/MV3/ptk_",
+    "Visibility of System Status: 'Ready' badge",
+    "Privacy: licence key in GET query",
+    "Responsive: brand contrast and text under 12px",
+    "Responsive desktop: phone layout stretched",
+    "Lifecycle Discovery: .zip on phone, no copy-link",
+    "Technical SEO: no h1, lang en, no canonical",
+    "ios-app-AT4",
+    "ios-app-AT5",
+    "ios-app-AT6",
+    "ios-app-AT7",
+    "ios-app-AT8"
+   ]
+  }
+ ]
+}

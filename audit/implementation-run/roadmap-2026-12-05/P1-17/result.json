@@ -1,0 +1,12 @@
+{
+ "id": "P1-17",
+ "status": "blocked",
+ "completedAt": "2026-12-05 05:12 UTC",
+ "statusNote": "Added a 57-page capture manifest (scripts/proof-captures.json, every record empty) and scripts/insert-proof-captures.mjs, which adds a dated off/on figure with the caption 'Captured <date>, Chrome <version>, Sweepr DeepBlock v1.4.1' only when real WebP captures and a complete record exist. No page HTML changed and no screenshots were made up; the 4 protected winners are skipped.",
+ "ownerStep": "For each of the 53 unprotected pages in scripts/proof-captures.json: pick the site/URL where empty (18 siteLabels, 34 captureUrls; decide or drop the crypto-miner and fake-captcha guides), capture the URL in Chrome with Sweepr DeepBlock v1.4.1 off then on (same URL, same day, personal data blurred), save as website/img/proof/<slug>-off.webp and -on.webp, fill that page's captured record (date, browser, browserVersion, url, width, height), then run node scripts/insert-proof-captures.mjs --check and node scripts/insert-proof-captures.mjs and commit. The 4 protected pages (1337x, fandom, geeksforgeeks, investing) need a new tribunal ruling after the ~24 Dec Prune-Before-Launch Gate before setting protected to false.",
+ "review": "1 review round, approved; reviewer ran a full 53-page /tmp fixture (escaping, markup balance, idempotence, protected pages untouched) on top of the executor's tests, no issues raised.",
+ "commits": [
+  "ea3d2db"
+ ],
+ "regrades": []
+}

@@ -1,0 +1,133 @@
+{
+ "id": "P1-14",
+ "status": "done",
+ "completedAt": "2026-12-05 05:41 UTC",
+ "statusNote": "On 12 desktop-only /setup pages, phones now see a 'Copy install link' button (clipboard, then share, with a visible link fallback) and a critic-approved subline; desktop and the 6 excluded pages are unchanged. Reviewed in 2 rounds (360px subline truncation fixed).",
+ "ownerStep": null,
+ "review": "Approved in round 2: 24/24 measurements at 360/390px, no truncation, bar hidden at 768/1440, script identical on all 12 pages.",
+ "commits": [
+  "2564c35"
+ ],
+ "regrades": [
+  {
+   "slug": "setup__arc-browser-windows-mac",
+   "to": "D",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Arc extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__arc-browser-windows-mac-AT13"
+   ]
+  },
+  {
+   "slug": "setup__brave-browser-deepstealth",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Brave extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__brave-browser-deepstealth-AT14"
+   ]
+  },
+  {
+   "slug": "setup__chromium-linux-ubuntu",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Linux Chromium extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__chromium-linux-ubuntu-AT11"
+   ]
+  },
+  {
+   "slug": "setup__floorp-browser-firefox-fork",
+   "to": "D",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Floorp extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__floorp-browser-firefox-fork-AT14"
+   ]
+  },
+  {
+   "slug": "setup__google-chrome-manifest-v3",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Chrome extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__google-chrome-manifest-v3-AT16"
+   ]
+  },
+  {
+   "slug": "setup__librewolf-hardened-firefox",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "LibreWolf extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__librewolf-hardened-firefox-AT11"
+   ]
+  },
+  {
+   "slug": "setup__opera-gx-gaming-browser",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Opera GX extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__opera-gx-gaming-browser-AT11"
+   ]
+  },
+  {
+   "slug": "setup__orion-browser-macos-ios",
+   "to": "D",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Orion for Mac extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__orion-browser-macos-ios-AT13"
+   ]
+  },
+  {
+   "slug": "setup__ungoogled-chromium-mv3",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Ungoogled Chromium extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__ungoogled-chromium-mv3-AT11"
+   ]
+  },
+  {
+   "slug": "setup__vivaldi-power-user-browser",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Vivaldi extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__vivaldi-power-user-browser-AT11"
+   ]
+  },
+  {
+   "slug": "setup__waterfox-privacy-browser",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Waterfox extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__waterfox-privacy-browser-AT10"
+   ]
+  },
+  {
+   "slug": "setup__zen-browser-privacy-tabs",
+   "to": "C",
+   "why": "Phone visitors now get a 'Copy install link' button with a browser-specific subline instead of an Install Now link they cannot use; other open issues keep the grade.",
+   "resolved": [
+    "Zen extensions cannot be installed from a phone, yet the hero button and the sticky",
+    "Mobile fallback for a desktop-only browser",
+    "setup__zen-browser-privacy-tabs-AT12"
+   ]
+  }
+ ]
+}

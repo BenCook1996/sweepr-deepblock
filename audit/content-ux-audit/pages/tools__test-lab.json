@@ -2,7 +2,7 @@
  "slug": "tools__test-lab",
  "url": "/tools/test-lab",
  "file": "website/tools/test-lab.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "The 'adblock test' cannot be passed by a real ad blocker. Checks 1, 4, 5 pass only when DeepStealth spoofs the probe (script/fetch must succeed with 'deepstealth ok', bait box must stay 300x250 visible), and checks 1 and 7 require document.documentElement.dataset.sweeprExtensionActive === '1'. So check 5 'Hidden Website Tracker Blocker' passes when the tracker request is NOT blocked, and uBlock Origin Lite would score near 0/8. Every /vs page cites this '8/8' as proof, and the meta promises a cookie-banner check that does not exist.",
  "pillarGrades": {
   "A": "F",
@@ -585,5 +585,31 @@
    "impact": "Med",
    "fix": "As in uxLawIssues/privacyPricing."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 06:06 UTC",
+   "actionId": "P1-24",
+   "from": "F",
+   "to": "D",
+   "why": "The test no longer certifies itself: no scored check needs Sweepr DeepBlock, a network blocker can score 8/8, timeouts are fair and the referral terms are disclosed. Still open: no published multi-blocker results, the score shown in several boxes, a weak low-score CTA, the og:image, and mobile tap and font sizes."
+  }
+ ],
+ "resolved": [
+  "Meta description promises cookie-banner checks; none exist",
+  "Cognitive Bias: hero, pass headline and fail subtext presented 8/8 as protection without disclosing checks 1 and 7",
+  "Visibility of System Status: '0 / 100' green boxes and score=100 share badge before any check runs",
+  "Device ID stored in localStorage and POSTed to /api/referral/create on every test run, before the user chooses to share",
+  "Visitors tagged TestLab_Runners_NoPurchase for retargeting",
+  "Registry conflict CRM-event-retargeting_audience_hit (TR-152)",
+  "Cognitive Bias: pass requires my extension's DOM flag",
+  "Error Prevention: 300ms IMA and 40ms GPT timeouts",
+  "Choice Overload: referral block has 6 buttons/links",
+  "Focus on User Outcomes, Not Features: check names promise outcomes the code does not test",
+  "Provide Helpful Microcopy at Friction Points: vague failure details",
+  "Referral: friend gets a 14-day trial while every other page says 7 days (now disclosed with the 180-day cap)",
+  "Share card advertises a score the test rigged",
+  "8 text nodes under 12px (10px status pills)"
  ]
 }

@@ -647,5 +647,32 @@
    "impact": "High",
    "fix": "At < 768px show: \"Orion for Mac add-ons install on a computer. Copy this page link and open it there.\" with a navigator.share/clipboard button; hide the store button."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [],
+ "resolved": [
+  "Remove false Safari availability",
+  "Paradox of the Active User",
+  "Front-Load Information",
+  "Choice Overload",
+  "Provide Helpful Microcopy at Friction Points",
+  "Page is 6868px tall on a 844px screen and the install steps sit at y=3262px.",
+  "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/orion-browser-macos-ios.html",
+  "setup__orion-browser-macos-ios-AT8",
+  "The identity.email permission is never explained. A privacy-minded visitor will see the browser profile email being readable.",
+  "Orion for Mac extensions cannot be installed from a phone, yet the hero button and the sticky",
+  "Mobile fallback for a desktop-only browser",
+  "setup__orion-browser-macos-ios-AT13",
+  "aiTells: closing CTA block h2",
+  "aiTells: closing CTA block paragraph",
+  "aiTells: Next Steps card 2 body",
+  "aiTells: Next Steps card 3 body",
+  "Eliminate Redundancy: two closing CTA zones",
+  "Serial Position Effect: Next Steps puts the test lab before install",
+  "deleteList: Closing CTA block section",
+  "Body lines run past 90 characters (10 lines, max 91ch); changelog CL-P1-2 set <=72ch.",
+  "2 inline links under 24px tall, below WCAG 2.2 target size.",
+  "TechArticle dateModified disagrees with the visible verified date",
+  "Setup AggregateOffer duplicates /pricing"
  ]
 }

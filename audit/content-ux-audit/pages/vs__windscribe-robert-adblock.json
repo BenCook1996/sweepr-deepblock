@@ -2,7 +2,7 @@
  "slug": "vs__windscribe-robert-adblock",
  "url": "/vs/windscribe-robert-adblock",
  "file": "website/vs/windscribe-robert-adblock.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Clear, correct DNS-vs-browser mechanism and a sensible 'use both' stance. But it contradicts itself (R.O.B.E.R.T. is 'server-side' in the table yet 'drops domains before packets leave your machine' in the body), overclaims that Sweepr DeepBlock 'blocks' SSAI YouTube ads, lists Safari as live and carries 9 em-dashes. [Verifier: lowered from C because demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D]",
  "pillarGrades": {
   "A": "C",
@@ -624,5 +624,33 @@
    "impact": "High",
    "fix": "1) Delete website/vs/windscribe-robert-adblock.html:289 and the steps[3] entry at website/vs/windscribe-robert-adblock.html:309; renumber to 5 steps. 2) At website/vs/windscribe-robert-adblock.html:344 apply aiTells final vs__windscribe-robert-adblock-AT14 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:02 UTC",
+   "actionId": "P0-7",
+   "from": "D",
+   "to": "C",
+   "why": "Verifier lowered C to D only for demo step 4, now deleted; self-contradiction, SSAI overclaim and Safari-live error remain."
+  }
+ ],
+ "resolved": [
+  "AI Search Slop Cleansed demo step",
+  "vs__windscribe-robert-adblock-AT14: 'Run 8/8 Adblock Test Lab' Next Steps card",
+  "Safari listed as live",
+  "Page claims or implies no browsing data leaves the browser, but the site tags every /vs/ reader into a retargeting audience",
+  "Registry conflict CRM-event-retargeting_audience_hit (TR-73)",
+  "Visibility of System Status (alt, aria-live, aria-pressed)",
+  "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+  "vs__windscribe-robert-adblock-AT8",
+  "vs__windscribe-robert-adblock-AT9",
+  "vs__windscribe-robert-adblock-AT10",
+  "vs__windscribe-robert-adblock-AT12",
+  "og:image from hashed generic pool",
+  "Em-dash in meta and JSON-LD description",
+  "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")",
+  "Lead paragraph and explainer text run past 90 characters per line",
+  "Small text: badges and card labels at 11px"
  ]
 }

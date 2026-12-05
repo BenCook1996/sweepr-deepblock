@@ -1,0 +1,24 @@
+{
+ "id": "P0-28",
+ "status": "partial",
+ "completedAt": "2026-12-05 03:03 UTC",
+ "statusNote": "Unbacked mechanism and scope claims are removed on 13 guides, solutions, setup and video pages. These were the unloaded abp_filter_list.txt mechanism, Playwire on CurseForge, automatic Reddit promoted-post hiding, site-wide Zapper scope on Fandom and Fextralife, the unsourced Arc 15 December cut-off and server-auth claim, and Test Lab video lines that did not match the checks. The honest limits now sit in the X and Temu answer boxes. The Crunchyroll card says the release tests were not run on crunchyroll.com, and the Brave and cookie video copy now uses the critic finals.",
+ "ownerStep": "Confirm a source for the Arc 22 Dec 2026 shutdown date (for example The Browser Company's own post) and add the link beside the first body date on /setup/arc-browser-windows-mac.",
+ "review": "2 rounds. The critic caught a missed abp_filter_list.txt clause on the X/Twitter guide, and a Brave line that falsely said Shields cannot strip tracking tags or hide elements. Both are fixed.",
+ "commits": ["8988446"],
+ "regrades": [
+  {"slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed", "to": "D", "why": "Automatic-hiding claim removed; other issues remain.", "resolved": ["Claims Sweepr DeepBlock hides Reddit promoted posts automatically"]},
+  {"slug": "guides", "to": "C", "why": "Twitch card fixed; other hub issues remain.", "resolved": ["Twitch card promise does not match the guide"]},
+  {"slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter", "to": "C", "why": "Honest limit moved into the answer box and ABP clause removed; other issues remain.", "resolved": ["Honest limit buried below the fold", "abp_filter_list.txt mechanism claim"]},
+  {"slug": "guides__how-to-stop-temu-shein-scam-popups-and-tracking", "to": "C", "why": "'Does not judge whether a shop is a scam' now in the answer box; other issues remain.", "resolved": ["No scam-store detector limit buried"]},
+  {"slug": "solutions__crunchyroll-anime-streams-block-video-ads", "to": "D", "why": "ABP clauses removed and status card corrected; other issues remain.", "resolved": ["abp_filter_list.txt mechanism claim", "Status card implies release tests ran on crunchyroll.com"]},
+  {"slug": "solutions__curseforge-gaming-mods-stop-malvertising-popunders", "to": "D", "why": "Playwire removed from meta and body; other issues remain.", "resolved": ["Playwire claimed but no rule exists"]},
+  {"slug": "solutions__espn-sports-streaming-block-video-ads", "to": "D", "why": "ABP sentence and bullet removed; other issues remain.", "resolved": ["abp_filter_list.txt mechanism claim"]},
+  {"slug": "solutions__fandom-game-wikis-reduce-browser-ram-usage", "to": "D", "why": "Zap scope corrected and ABP clauses removed; intro rewrites wait for the gate.", "resolved": ["Zaps claimed to apply across all Fandom wikis", "abp_filter_list.txt mechanism claim"]},
+  {"slug": "solutions__fextralife-game-wikis-stop-malvertising-popunders", "to": "D", "why": "Domain-wide zap claims corrected; other issues remain.", "resolved": ["Domain-wide selector on fextralife.com claim"]},
+  {"slug": "setup__arc-browser-windows-mac", "to": "D", "why": "Unsourced 15 Dec cut-off and server-auth claim removed; 22 Dec date still unsourced.", "resolved": ["Unsourced 15 December export cut-off"]},
+  {"slug": "setup__brave-browser-deepstealth", "to": "C", "why": "Feature line rewritten without false Shields claims; other issues remain.", "resolved": ["'Unified Pro sync' and overstated feature list"]},
+  {"slug": "videos__auto-reject-cookie-banners", "to": "F", "why": "Script line fixed; page still held and other issues remain.", "resolved": ["'No leftover tracking cookies' claim"]},
+  {"slug": "videos__test-lab-8-of-8-walkthrough", "to": "F", "why": "Script and meta now match what the checks test; other issues remain.", "resolved": ["Video lines claim checks prove tracker blocking"]}
+ ]
+}

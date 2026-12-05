@@ -2,7 +2,7 @@
  "slug": "home",
  "url": "/",
  "file": "website/index.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Real proof exists (Chrome Task Manager 41,924K capture, DevTools blocked-request capture, named sole trader), but the hero, features band and suite card fail the Competitor Swap Test, the 6-step demo pairs captions with the wrong screenshots, the trial copy hides that blocking stops on day 8, and iPhone visitors are routed into a loop that ends on /pricing. Templated 3-card icon grid and an obsidian gradient upsell card keep it at C. [Verifier: lowered from C because the homepage demo (index.html:340, :403) sells AI-slop search filtering that v1.4.1 does not have; a false feature claim on the highest-traffic page is trust-eroding (D), consistent with the /vs pages carrying the same step]",
  "pillarGrades": {
   "A": "C",
@@ -796,5 +796,46 @@
    "impact": "High",
    "fix": "Remove website/index.html:340 and the steps[3] object at website/index.html:403; renumber steps 5-6 to 4-5. demo_step_completed step indexes shift: tribunal CL-P1-3 and CRM-event-demo_step_completed."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:02 UTC",
+   "actionId": "P0-7",
+   "from": "D",
+   "to": "C",
+   "why": "The verifier lowered home from C to D only for the AI-slop demo step, which is now deleted; the other issues it graded at C remain."
+  }
+ ],
+ "resolved": [
+  "False feature claim on the homepage: demo step 4 'AI Search Slop Cleansed'",
+  "Delete the AI-slop demo step",
+  "'Zero browsing data collected' sits next to a GA4 tag proxied through /metrics so it works even in Brave and strict blockers",
+  "Provide Helpful Microcopy at Friction Points",
+  "Day-8 gate not disclosed before install",
+  "Hero does not say what happens on day 8, so the first gate surprises users",
+  "Two near-identical inline UA/mobile scripts plus nav.js do the same CTA rewrite three times, with conflicting labels ('Install for Firefox on Android' vs 'Install on Firefox for Android')",
+  "Suite card says 'All 4 apps' but the canonical suite is 3 products (Pro + VPN + Cleaner)",
+  "Strikethrough '£164.97/yr standalone' has no breakdown of VPN and Cleaner prices",
+  "Correct suite app count",
+  "Flow (iPhone hero loop)",
+  "Prioritize Action-Oriented Labels (iPhone half, home-AT17)",
+  "Remove fake 'offer reserved' banner",
+  "Mental Model (demo step 3 showed DevTools image; partly, step 6 pending capture)",
+  "Per-card 'Included in Pro' badges",
+  "Keep Voice Consistent (features band)",
+  "home-AT1",
+  "home-AT2",
+  "home-AT3",
+  "home-AT4",
+  "home-AT10",
+  "home-AT11",
+  "home-AT13",
+  "home-AT14",
+  "Front-Load Information",
+  "Hero CTA is below the fold; first screen is the glue card, badge, h1 and bullets",
+  "Get the CTA above the mobile fold",
+  "Sticky 'Install Now' bar on a phone promises an install that cannot happen on iOS",
+  "4 small text links under 24px tall"
  ]
 }

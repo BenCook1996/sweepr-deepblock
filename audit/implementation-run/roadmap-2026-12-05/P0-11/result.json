@@ -1,0 +1,18 @@
+{
+ "id": "P0-11",
+ "status": "done",
+ "completedAt": "2026-12-05 03:19 UTC",
+ "statusNote": "Removed the fake VideoObject from all 6 /videos pages and replaced the contradictory 'recorded' transcript notes and 'pending human upload' boxes with one line: 'This demo is not recorded yet. Here is the script I will film.' The hub intro and policy copy now say no videos are up yet, and the YouTube MV3 guide no longer links to the unrecorded walkthrough.",
+ "ownerStep": null,
+ "review": "1 review round, approved first time; critic re-ran grep, JSON-LD and tier 1-4 tests (only the unrelated :4173 dashboard tests fail) and noted a weak /script/i test assertion as non-blocking.",
+ "commits": ["516ee59"],
+ "regrades": [
+  {"slug": "videos__block-youtube-ads-chrome-mv3", "to": "D", "why": "The F came from the recorded/not-recorded contradiction and the fake VideoObject (with its 72s duration); both are gone. The title/meta still promise a video (held by TR-64) and a still image stands in for the player, so D.", "resolved": ["VideoObject JSON-LD describes a video that does not exist", "Front-Load Information", "Mental Model (h2 half)"]},
+  {"slug": "videos__auto-reject-cookie-banners", "to": "D", "why": "Core contradiction and fake schema removed; the unbacked 'no leftover tracking cookies' claim and video-promising title/meta remain, which is trust-eroding rather than false, so D.", "resolved": ["VideoObject JSON-LD describes a video that does not exist", "Mental Model (h2 half)"]},
+  {"slug": "videos__tab-ram-tamer-demo", "to": "D", "why": "Fake schema and 'recorded' transcript removed; the unbacked 'eat gigabytes' line and held title/meta remain, so D.", "resolved": ["VideoObject JSON-LD describes a video that does not exist", "Mental Model (h2 half)"]},
+  {"slug": "videos__test-lab-8-of-8-walkthrough", "to": "F", "why": "Transcript still names checks the Test Lab does not run, so it stays F.", "resolved": ["VideoObject JSON-LD describes a video that does not exist", "Mental Model (h2 half)"]},
+  {"slug": "videos__total-adblock-cancel-comparison", "to": "F", "why": "Unsourced competitor price ('near £99') remains, so it stays F.", "resolved": ["VideoObject JSON-LD describes a video that does not exist", "Front-Load Information", "Mental Model (h2 half)"]},
+  {"slug": "videos", "to": "D", "why": "Hub VideoObject and third-person policy line fixed, but the meta still promises 'Watch 5 real-browser walkthroughs' (held by TR-64) and play-button thumbnails remain, so it stays D.", "resolved": ["Hub VideoObject is wrong in type and content", "Front-Load Information", "Keep Voice Consistent, Adapt Tone to Context"]},
+  {"slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026", "to": "D", "why": "Fake walkthrough link removed, but FKGL 12.61 and the unsourced 330,000 cap and Reddit claims remain, so it stays D.", "resolved": ["Information Scent", "Guide links a noindex, prune-gated /videos page as if it were a video"]}
+ ]
+}

@@ -1,0 +1,31 @@
+{
+ "id": "P0-25",
+ "status": "done",
+ "completedAt": "2026-12-05 04:32 UTC",
+ "statusNote": "/test-lab/results/<slug> now returns a noindex 404 'This result link is incomplete' unless the slug carries a real grade and score, shows 'N of 8 checks passed', and no longer takes bars from the URL or says 'verified' or 'audited'. The share card has no default 100/100, 8 blocked or ref=verified. The Test Lab shows neutral '-' boxes before a run, and makes the referral code only on Copy, with 'Copied' shown only when the clipboard write succeeds.",
+ "ownerStep": null,
+ "review": "2 rounds; critic accepted the getDeviceSeed() fix for a ReferenceError in the claim flow and caught 'Copied' showing on failed copies (Safari/iOS gesture loss after an awaited fetch); fixed with a synchronous ClipboardItem write and a manual-copy fallback.",
+ "commits": ["a4a7403"],
+ "regrades": [
+  {
+   "slug": "ssr__test-lab-results",
+   "to": "D",
+   "why": "Fabricated A/100 default, URL-set bars, 'verified/audited' copy and claims about tests the lab never runs are gone; the dark off-brand layout, missing site shell, unverifiable URL score and orphan route remain.",
+   "resolved": [
+    "Cognitive Bias: grade defaults to A and score to 100 when the slug has no grade/score",
+    "Information Scent: bars named for checks the Test Lab never runs",
+    "\"Verified\" and \"audited\" language on a page any visitor can mint with any score",
+    "Front-Load Information: lead with 'N of 8 checks passed', not a letter grade"
+   ]
+  },
+  {
+   "slug": "tools__test-lab",
+   "to": "F",
+   "why": "Pre-run boxes and share card no longer show a score, and the referral code is made on click, but the rigged checks 1 and 7, timing-based fails and choice overload remain.",
+   "resolved": [
+    "Visibility of System Status: '0 / 100' green boxes and score=100 share badge before any check runs",
+    "Device ID stored in localStorage and POSTed to /api/referral/create on every test run, before the user chooses to share"
+   ]
+  }
+ ]
+}

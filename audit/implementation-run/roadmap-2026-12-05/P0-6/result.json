@@ -1,0 +1,13 @@
+{
+ "id": "P0-6",
+ "status": "partial",
+ "completedAt": "2026-12-05 04:20 UTC",
+ "statusNote": "Every page (133 HTML, nav.js and the SSR checkout-success page) now sets Google Consent Mode to denied for ads and analytics before any GA4 command; analytics turns on only after the visitor presses Yes on a new equal-weight Yes/No bar, with a Change my choice button on /privacy. The server forwards Measurement Protocol events and loads Clarity only with consent, and /privacy explains it. The Sec-GPC daily counter ships live; the GPC opt-out is built but held behind env HONOR_GPC (default off) as TR-26 requires.",
+ "ownerStep": "Before deploy add a dated GA4 annotation and export 14 days of sessions; deploy with HONOR_GPC unset and purge the Cloudflare HTML cache; read the [gpc-count] lines in Railway logs daily for 14 days, then set HONOR_GPC=1 in Railway, purge the HTML cache again and check in Brave or Firefox with GPC on that there are zero /metrics requests and no bar; check in a fresh private window that no _ga cookie is set before Yes; then remove the counter code and its privacy sentence.",
+ "review": "1 round; critic re-ran all tests and a headless-Chrome check of all 133 pages plus the SSR success template (consent default denied first everywhere, no grants, identical Yes/No styles, GPC ignored with flag off and fully honoured with flag on); no blocking issues.",
+ "commits": ["e2c0079"],
+ "regrades": [
+  {"slug": "privacy", "to": "D", "why": "GA4 no longer sets cookies before consent and the page now offers a withdraw control; the install-time Google check and some jargon remain, so the grade holds.", "resolved": ["GA4 loads before any consent on every page, which UK PECR requires for analytics cookies, on a site that sells cookie-banner rejection"]},
+  {"slug": "faq__does-sweepr-deepblock-track-browsing-history", "to": "D", "why": "The GPC opt-out is built but stays off until the owner sets HONOR_GPC after 14 days of counts, and the retargeting event rename is a separate action, so nothing on this page is fully resolved yet.", "resolved": []}
+ ]
+}

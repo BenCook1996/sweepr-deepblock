@@ -2,7 +2,7 @@
  "slug": "videos__block-youtube-ads-chrome-mv3",
  "url": "/videos/block-youtube-ads-chrome-mv3",
  "file": "website/videos/block-youtube-ads-chrome-mv3.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "The page states a transcript was 'recorded' (line 157) while the box above says nothing is uploaded (line 146), and its VideoObject (line 52) gives a fake upload date, a 72-second duration and a contentUrl that is the page itself. The 81-word 'verbatim' transcript would take about 32 seconds to say, not 72. That is contradictory, credibility-harming content.",
  "pillarGrades": {
   "A": "F",
@@ -495,5 +495,22 @@
    "impact": "Low",
    "fix": "nav[aria-label=Breadcrumb] a{display:inline-flex;min-height:44px;align-items:center}"
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:19 UTC",
+   "actionId": "P0-11",
+   "from": "F",
+   "to": "D",
+   "why": "The F came from the recorded/not-recorded contradiction and the fake VideoObject (with its 72s duration); both are gone. The title/meta still promise a video (held by TR-64) and a still image stands in for the player, so D."
+  }
+ ],
+ "resolved": [
+  "VideoObject JSON-LD describes a video that does not exist",
+  "Front-Load Information",
+  "Mental Model (h2 half)",
+  "Page is noindex and held from the sitemap, which is correct for now. Do not lift the gate for /videos/* on ~24 Dec unless every VideoObject points at a real file.",
+  "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
  ]
 }

@@ -1,0 +1,22 @@
+{
+ "id": "P0-24",
+ "status": "done",
+ "completedAt": "2026-12-05 04:15 UTC",
+ "statusNote": "/uninstall now shows 'Removing the extension does not cancel a paid plan. To stop renewal, cancel in the Customer Portal.' above the buttons ('Send reason' / 'Cancel my renewal'), and the thank-you note gives the 14-day refund route in a live region. The GA4 event sends only the reason; the site field is cut to a bare domain and sent to /api/support as an 'uninstall' ticket only when the visitor adds an email.",
+ "ownerStep": null,
+ "review": "2 rounds; critic caught a third redundant Customer Portal link in the new warning and status messages that screen readers might not announce because they started hidden; both fixed.",
+ "commits": ["af86660"],
+ "regrades": [
+  {
+   "slug": "uninstall",
+   "to": "C",
+   "why": "Two of the three defects the D rationale names (free text sent to GA4, no billing warning) are fixed; the narrow reason list, stock h1, Peak-End footer, header CTA, duplicate Quick Fixes link and missing footer Privacy link remain.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Error Prevention",
+    "User-typed text goes to Google Analytics as event parameter 'site'",
+    "Uninstall does not cancel billing and the page does not say so, which invites chargebacks"
+   ]
+  }
+ ]
+}

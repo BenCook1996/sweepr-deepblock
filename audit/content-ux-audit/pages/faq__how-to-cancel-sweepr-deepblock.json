@@ -448,5 +448,23 @@
    "impact": "Low",
    "fix": "style.css: main p.max-w-prose { max-width: 34rem; }. Pill at website/faq/how-to-cancel-sweepr-deepblock.html:134: 'Last checked 3 Dec 2026 by Benjamin Cook'."
   }
+ ],
+ "baselineGrade": "C",
+ "gradeHistory": [],
+ "resolved": [
+  "Visibility of System Status",
+  "Possible silent cancel failure (Stripe error swallowed)",
+  "Provide Helpful Microcopy at Friction Points",
+  "Front-Load Information",
+  "Eliminate Redundancy",
+  "Information Scent",
+  "Error Prevention",
+  "Intro-month renewal not explained where people go to cancel",
+  "Meta description uses odd claims ('no quizzes') and raw path '(/login)'",
+  "Cancel answer ends in upsell and install prompts instead of confirming the user is safe",
+  "Fixed 'Install Now' bar covers the bottom of a support page and pushes a sales message at a cancelling customer",
+  "One paragraph line exceeds 90 characters despite max-w-prose",
+  "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+  "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
  ]
 }

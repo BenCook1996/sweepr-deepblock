@@ -1,0 +1,576 @@
+{
+ "id": "P2-4",
+ "status": "done",
+ "completedAt": "2026-12-05 12:04 UTC",
+ "statusNote": "FAQPage JSON-LD is gone from the 13 held FAQ pages; BreadcrumbList and the visible answers are unchanged. The 20 TR-59 /solutions pages now point SoftwareApplication.url at the homepage and say the £1.99 Offer is the first month before £4.99. The 32 guide and setup pages now have a dateModified and a visible 'Last updated' card that match each page's last content commit (28 at 5 Dec, 4 at 26 Nov). Setup pages carry one £1.99 Offer, and /pricing now has the monthly £4.99 ListPrice. Glossary DefinedTerms were already in sync from P2-10.",
+ "ownerStep": "After deploy, paste /faq/14-day-refund-policy, /solutions/lyrics-and-chords-tabs-block-video-ads, /setup/google-chrome-manifest-v3, /guides/how-to-block-youtube-ads-chrome-manifest-v3-2026, /guides/how-to-block-sponsored-ads-on-google-search-2026 and /pricing into Google's Rich Results Test and confirm there are no errors. Then record /pricing GSC impressions and CTR for 14 days from the deploy date (TR-96).",
+ "review": "1 round, approved. The critic re-checked all 133 JSON-LD blocks, deep-diffed each file against HEAD, matched every GBP price to PRICING_BY_CURRENCY and checked card dates against dateModified on 32 pages. Its own word-diffs on 11 pages confirmed the dates; it raised only non-blocking notes (sitemap lastmod, hub cards, CTA rule on the 4 pages dated 26 Nov).",
+ "commits": [
+  "94b25a4"
+ ],
+ "regrades": [
+  {
+   "slug": "faq__14-day-refund-policy",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-track-browsing-history",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-work-on-firefox",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__does-sweepr-deepblock-work-on-youtube",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__how-229-url-tracker-stripping-works",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__how-auto-reject-cookie-popups-works",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__how-many-devices-one-license",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__how-to-cancel-sweepr-deepblock",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__is-safari-supported-yet",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__is-sweepr-deepblock-free",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__sweepr-deepblock-vs-ublock-origin-lite",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "faq__what-is-total-tab-and-ram-tamer",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
+   ]
+  },
+  {
+   "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-facebook-meta-pixel-tracking",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-malvertising-popunders-and-redirects",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date"
+   ]
+  },
+  {
+   "slug": "pricing",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "Monthly Offer has no £4.99 ListPrice in JSON-LD"
+   ]
+  },
+  {
+   "slug": "setup__arc-browser-windows-mac",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__brave-browser-deepstealth",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__chromium-linux-ubuntu",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__floorp-browser-firefox-fork",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__google-chrome-manifest-v3",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__kiwi-browser-android",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__librewolf-hardened-firefox",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__microsoft-edge-windows-11",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__mozilla-firefox-desktop-android",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__opera-gx-gaming-browser",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__orion-browser-macos-ios",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__ungoogled-chromium-mv3",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__vivaldi-power-user-browser",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__waterfox-privacy-browser",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "setup__zen-browser-privacy-tabs",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "TechArticle dateModified disagrees with the visible verified date",
+    "Setup AggregateOffer duplicates /pricing"
+   ]
+  },
+  {
+   "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__manga-comic-readers-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__mangadex-web-reader-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__online-chess-gaming-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__rumble-video-streams-block-video-ads",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__soundcloud-audio-player-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__student-study-hubs-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__threads-web-feed-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__tumblr-blog-feeds-block-video-ads",
+   "to": "C",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__uk-news-websites-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__webtoon-manhwa-readers-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  },
+  {
+   "slug": "solutions__x-twitter-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Structured-data fix only; the page keeps its other open copy, UX and proof issues, so the grade holds.",
+   "resolved": [
+    "SoftwareApplication url points at the solution page, not the site-wide #software entity",
+    "£1.99 intro Offer gives no sign of the £4.99 that follows"
+   ]
+  }
+ ]
+}

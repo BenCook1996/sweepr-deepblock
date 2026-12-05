@@ -2,7 +2,7 @@
  "slug": "videos__auto-reject-cookie-banners",
  "url": "/videos/auto-reject-cookie-banners",
  "file": "website/videos/auto-reject-cookie-banners.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "Same core defect as every watch page: a 'verbatim transcript... recorded by Benjamin Cook' (line 157) for a clip the page itself says is not uploaded (line 146), plus a VideoObject with a fake upload date and a self-referencing contentUrl (line 52). The 'no leftover tracking cookies' claim (line 162) has no evidence anywhere on the page.",
  "pillarGrades": {
   "A": "F",
@@ -475,5 +475,23 @@
    "impact": "Med",
    "fix": "Under line 152 add the trial/Pro line once the entitlement map is confirmed."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:19 UTC",
+   "actionId": "P0-11",
+   "from": "F",
+   "to": "D",
+   "why": "Core contradiction and fake schema removed; the unbacked 'no leftover tracking cookies' claim and video-promising title/meta remain, which is trust-eroding rather than false, so D."
+  }
+ ],
+ "resolved": [
+  "'No leftover tracking cookies' claim",
+  "VideoObject JSON-LD describes a video that does not exist",
+  "Mental Model (h2 half)",
+  "Scroll unlock is gated on entitlement (unlockScrollIfFrozenByModal(isEntitled) returns early when isEntitled === false). The page never says which part of this demo still works after the trial ends on day 8.",
+  "Page is noindex and held from the sitemap, which is correct for now. Do not lift the gate for /videos/* on ~24 Dec unless every VideoObject points at a real file.",
+  "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
  ]
 }
