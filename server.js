@@ -3089,7 +3089,60 @@ function minorToMajorAmount(minor, currency) {
   return cfg && cfg.zeroDecimal ? Math.round(minor) : Number((minor / 100).toFixed(2));
 }
 
-function renderCheckoutSuccessPage(acc, isCancelled = false, paidInvoice = null) {
+// P1-5: Suite app links on the success page. Links show only when the owner sets a real https URL in env;
+// with no env value the link is left out (never a guessed URL).
+function httpsUrlOrNull(value) {
+  const v = String(value || '').trim();
+  return /^https:\/\/[a-z0-9.-]+(\/[^\s"'<>]*)?$/i.test(v) ? v : null;
+}
+const SUITE_VPN_URL = httpsUrlOrNull(process.env.SUITE_VPN_DOWNLOAD_URL);
+const SUITE_CLEANER_URL = httpsUrlOrNull(process.env.SUITE_CLEANER_DOWNLOAD_URL);
+const PLACEHOLDER_ACCOUNT_EMAIL = 'customer@sweeprdeepblock.com';
+
+// P1-5: receipt facts for the success page, read from the verified Stripe subscription (never invented).
+function buildSuccessBillingFacts(sub) {
+  if (!sub || typeof sub !== 'object') return null;
+  const items = Array.isArray(sub.items && sub.items.data) ? sub.items.data : [];
+  let renewalMinor = items.length ? 0 : null;
+  for (const it of items) {
+    const unit = Number(it && it.price && it.price.unit_amount);
+    const qty = Number.isFinite(Number(it && it.quantity)) && Number(it.quantity) > 0 ? Number(it.quantity) : 1;
+    if (!Number.isFinite(unit) || unit < 0) { renewalMinor = null; break; }
+    renewalMinor += unit * qty;
+  }
+  const recurring = (items[0] && items[0].price && items[0].price.recurring) || {};
+  const periodEnd = Number(sub.current_period_end);
+  return {
+    renewalMinor,
+    currency: String((items[0] && items[0].price && items[0].price.currency) || sub.currency || '').toUpperCase(),
+    interval: String(recurring.interval || ''),
+    intervalCount: Number(recurring.interval_count) > 0 ? Number(recurring.interval_count) : 1,
+    renewsAtSec: Number.isFinite(periodEnd) && periodEnd > 0 ? periodEnd : null,
+    cancelAtPeriodEnd: sub.cancel_at_period_end === true
+  };
+}
+
+function formatReceiptAmount(minor, currency) {
+  const cfg = ownProp(PRICING_BY_CURRENCY, String(currency || '').toLowerCase());
+  if (cfg) return formatAmount(minor, cfg);
+  return `${(Number(minor) / 100).toFixed(2)} ${String(currency || '').toUpperCase()}`.trim();
+}
+
+function formatReceiptDate(sec) {
+  try {
+    return new Date(sec * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
+  } catch {
+    return '';
+  }
+}
+
+function describeRenewalInterval(interval, count) {
+  if (interval === 'year') return count > 1 ? `every ${count} years` : 'a year';
+  if (interval === 'month') return count > 1 ? `every ${count} months` : 'a month';
+  return '';
+}
+
+function renderCheckoutSuccessPage(acc, isCancelled = false, paidInvoice = null, billing = null) {
   if (isCancelled) {
     return `<!DOCTYPE html>
 <html lang="en">
@@ -3140,6 +3193,53 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, paidInvoice = null)
     (purchaseMinorAmount / localizedPurchasePricing.divisor).toFixed(localizedPurchasePricing.zeroDecimal ? 0 : 2)
   );
   const txId = escapeHtml(acc?.stripe_subscription_id || acc?.id || `ord_${Date.now()}`);
+  // P1-5: receipt facts (Peak-End Rule). Only facts Stripe returned; per-plan fallback otherwise.
+  const realEmail = acc?.email && String(acc.email).toLowerCase() !== PLACEHOLDER_ACCOUNT_EMAIL ? email : '';
+  const receiptLines = [];
+  if (paidInvoice && Number.isFinite(paidInvoice.amountPaidMinor) && paidInvoice.amountPaidMinor > 0) {
+    receiptLines.push(`You paid ${escapeHtml(formatReceiptAmount(paidInvoice.amountPaidMinor, paidInvoice.currency || purchaseCurrency))} today for the ${planLabel}.`);
+  }
+  const renewDate = billing && billing.renewsAtSec ? formatReceiptDate(billing.renewsAtSec) : '';
+  const renewEvery = billing ? describeRenewalInterval(billing.interval, billing.intervalCount) : '';
+  if (billing && billing.cancelAtPeriodEnd && renewDate) {
+    receiptLines.push(`Auto-renew is off. Your plan ends on ${escapeHtml(renewDate)}.`);
+  } else if (billing && renewDate && renewEvery && Number.isFinite(billing.renewalMinor)) {
+    receiptLines.push(`Your plan renews on ${escapeHtml(renewDate)} at ${escapeHtml(formatReceiptAmount(billing.renewalMinor, billing.currency || purchaseCurrency))} ${renewEvery}.`);
+  } else {
+    const p = localizedPurchasePricing;
+    receiptLines.push(escapeHtml(
+      acc?.plan === 'suite_annual'
+        ? `Renews at ${p.suiteAnnualFormatted} a year.`
+        : acc?.plan === 'annual'
+        ? `Renews at ${p.annualFormatted} a year.`
+        : acc?.plan === 'six_month'
+        ? `Renews at ${p.sixMonthFormatted} every 6 months.`
+        : `Renews at ${p.monthlyFormatted} a month from month 2.`
+    ));
+  }
+  if (!(billing && billing.cancelAtPeriodEnd)) {
+    receiptLines.push('Turn off auto-renew any time at <a href="/login" class="text-emerald-300 underline">your account page</a>.');
+  }
+  receiptLines.push('Changed your mind? Email <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-300 underline">support@sweeprdeepblock.com</a> within 14 days for a full refund.');
+  const receiptHtml = `<div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 space-y-3 text-left">
+      <h2 class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your receipt</h2>
+      ${receiptLines.map((line) => `<p class="text-sm text-slate-300">${line}</p>`).join('\n      ')}
+    </div>`;
+  // P1-5: Suite fulfilment. App links appear only when SUITE_VPN_DOWNLOAD_URL / SUITE_CLEANER_DOWNLOAD_URL are set.
+  const suiteLinks = [
+    SUITE_VPN_URL ? `<a href="${escapeHtml(SUITE_VPN_URL)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Get Sweepr VPN</a>` : '',
+    SUITE_CLEANER_URL ? `<a href="${escapeHtml(SUITE_CLEANER_URL)}" target="_blank" rel="noopener" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Get Sweepr Cleaner</a>` : ''
+  ].filter(Boolean);
+  const suiteEmailText = realEmail ? ` (${realEmail})` : ' you used here';
+  const suiteHtml = acc?.plan === 'suite_annual'
+    ? `<div class="bg-slate-900/80 border border-sky-500/30 rounded-2xl p-4 text-left space-y-2">
+      <h2 class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Your other 2 Suite apps</h2>
+      <p class="text-xs text-slate-300">Your Suite includes Sweepr VPN and Sweepr Cleaner. Sign in to each app with the same email${suiteEmailText}.</p>${suiteLinks.length ? `
+      <div class="flex flex-wrap gap-2 pt-1">
+        ${suiteLinks.join('\n        ')}
+      </div>` : ''}
+    </div>`
+    : '';
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -3202,9 +3302,9 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, paidInvoice = null)
       <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
         Pro License Active • ${planLabel}
       </span>
-      <h1 class="text-3xl sm:text-4xl font-black tracking-tight">You're Activated!</h1>
+      <h1 class="text-3xl sm:text-4xl font-black tracking-tight">${rawKey ? 'Payment received. Here is your key.' : 'Payment received.'}</h1>
       <p class="text-sm text-slate-300 mt-2">
-        Thank you for purchasing <strong>SWEEPR Deepblock Pro</strong>${email ? ` (${email})` : ''}. Your instant activation key is ready below.
+        ${rawKey ? `Your key is below.${realEmail ? ` I have also sent it to ${realEmail}.` : ''}` : 'Thank you for your order.'}
       </p>
     </div>
 
@@ -3219,12 +3319,15 @@ function renderCheckoutSuccessPage(acc, isCancelled = false, paidInvoice = null)
         </button>
       </div>` : `<p class="text-sm text-slate-300 border-b border-slate-800 pb-3">Your key is on its way to your email. If it is not there in a few minutes, email <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-300 underline">support@sweeprdeepblock.com</a>.</p>`}
       <div class="text-xs text-slate-400 space-y-1 pt-2 border-t border-slate-800/80">
-        <div class="font-bold text-slate-200 mb-1">Unlocked on your account (Up to 5 Devices — Desktop or Mobile):</div>
+        <div class="font-bold text-slate-200 mb-1">Your plan covers 5 devices and includes:</div>
         <div>✓ YouTube &amp; Banner Ad Blocker + Element Zapper</div>
         <div>✓ Auto Cookie Pop-Up Closer &amp; URL Tracker Stripper</div>
         ${hasRamTamer ? '<div class="text-emerald-400 font-semibold">✓ Total Tab &amp; RAM Tamer Included</div>' : ''}
       </div>
     </div>
+
+    ${receiptHtml}
+    ${suiteHtml}
 
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
       <a href="/download?install=1" class="py-3.5 px-5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm shadow-lg no-underline">
@@ -5739,6 +5842,7 @@ function getCachedDynamicDelta() {
 
     let acc = (accountId ? accountsById.get(accountId) : null) || null;
     let paidInvoice = null;
+    let billing = null;
     if (subscriptionId && STRIPE_SECRET_KEY) {
       try {
         const sub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(subscriptionId)}`, {
@@ -5760,6 +5864,7 @@ function getCachedDynamicDelta() {
             currency: String(sub.latest_invoice.currency || sub.currency || '').toUpperCase()
           };
         }
+        billing = buildSuccessBillingFacts(sub);
         acc = upsertLocalAccount({
           email: acc?.email || sub.metadata?.email || 'customer@sweeprdeepblock.com',
           country: sub.metadata?.country || acc?.country || 'GB',
@@ -5789,7 +5894,7 @@ function getCachedDynamicDelta() {
       return res.end();
     }
 
-    return sendHtml(res, 200, renderCheckoutSuccessPage(acc, false, paidInvoice));
+    return sendHtml(res, 200, renderCheckoutSuccessPage(acc, false, paidInvoice, billing));
   }
 
   if (req.method === 'GET' && pathname === '/checkout/cancel') {
