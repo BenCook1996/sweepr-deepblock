@@ -171,7 +171,7 @@
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Chrome 116+ &amp; ChromeOS • Manifest V3 Native</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Google Chrome Manifest V3 Ad Blocker Setup (Chrome &amp; ChromeOS)</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Chrome retired Manifest V2 extensions including classic uBlock Origin. Configure SWEEPR Deepblock v1.4.1 on Chrome 116+ and Chromebooks with 36,019 static C++ DNR rules, cookie banner rejection, and tab hibernation.</p>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Chrome retired Manifest V2 extensions including classic uBlock Origin. Configure SWEEPR Deepblock v1.4.1 on Chrome 116+ and Chromebooks with 36,019 blocking rules that Chrome runs itself, cookie banner rejection, and tab hibernation.</p>
       <div class="flex flex-wrap gap-3 pt-2">
         <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Chrome Web Store &rarr;</a>
         <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
@@ -181,7 +181,7 @@
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: What Works on Chrome After Manifest V2 Was Retired?</h2>
-      <div><p>With Manifest V2 disabled in Chrome, blockers must run on Chrome&rsquo;s <code>declarativeNetRequest</code> (MV3) API. <strong>SWEEPR Deepblock v1.4.1</strong> compiles <strong>36,019 static C++ DNR rules</strong> (20,000 ads &amp; trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, and 1 <code>queryTransform</code> rule stripping 229 tracking parameters) plus <strong>100 OTA delta rules</strong>, automatic Shadow-DOM GDPR cookie banner rejection, interactive Element Zapper, and 10-minute background tab hibernation across Windows, macOS, Linux, and ChromeOS Chromebooks.</p></div>
+      <div><p>With Manifest V2 disabled in Chrome, blockers must run on Chrome&rsquo;s <code>declarativeNetRequest</code> (MV3) API. <strong>SWEEPR Deepblock v1.4.1</strong> ships <strong>36,019 blocking rules that Chrome runs itself</strong> (20,000 ads &amp; trackers, 12,000 EasyPrivacy, 4,000 Regional DE/FR/ES, 18 cryptominers, and 1 <code>queryTransform</code> rule stripping 229 tracking parameters) plus <strong>100 OTA delta rules</strong>, automatic Shadow-DOM GDPR cookie banner rejection, interactive Element Zapper, and 10-minute background tab hibernation across Windows, macOS, Linux, and ChromeOS Chromebooks.</p></div>
     </div>
 
     <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
@@ -192,7 +192,7 @@
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
         <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Inside Chrome’s 36,019 Static + 100 OTA DNR Architecture</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">C++ Network Layer</span>
+        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Runs inside Chrome</span>
       </div>
       <p class="text-sm sm:text-base text-gray-700 leading-relaxed">In Chrome 116+ and ChromeOS, static <code>declarativeNetRequest</code> rules execute directly in Chromium&rsquo;s C++ network stack without spinning up a persistent background V8 page. That means minimal idle overhead on Chromebooks and laptops, paired with throttled <code>MutationObserver</code> content scripts for YouTube DOM cleanup and GDPR banner rejection. Review measured architecture details on <a href="/benchmarks" class="text-emerald-700 underline font-semibold">/benchmarks</a>.</p>
     </section>

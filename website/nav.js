@@ -100,6 +100,10 @@
       if (draft && draft.hasDetails && draft.updatedAt && (Date.now() - Number(draft.updatedAt) <= ttlMs)) {
         const banner = document.getElementById('resumeOrderBanner');
         if (banner) {
+          const resumeLink = banner.querySelector('a[href^="/order"]');
+          if (resumeLink && ['monthly', 'six_month', 'annual', 'suite_annual'].indexOf(draft.plan) !== -1) {
+            resumeLink.setAttribute('href', '/order?plan=' + draft.plan);
+          }
           banner.classList.remove('hidden');
         }
       } else {
@@ -152,7 +156,7 @@
           window.__sweeprLiveProof = data;
           const tickers = document.querySelectorAll('[data-live-proof-ticker]');
           tickers.forEach((el) => {
-            el.textContent = `Verified Live: ${Number(data.verifiedBlockedDomainsCount || 10218).toLocaleString()}+ Ad & Tracker Rules • ${data.activeMv3StaticRules || 36019} C++ DNR Rules • Automated Cookie Auto-Reject`;
+            el.textContent = '36,019 blocking rules + 100 update rules · Cookie banners auto-rejected';
           });
         })
         .catch(() => {});

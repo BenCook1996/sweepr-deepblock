@@ -37,33 +37,10 @@
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
   <link rel="stylesheet" href="/style.css?v=20261122">
   <style>
-    #googlePayButtonContainer > div,
-    #googlePayButtonContainer button,
-    #googlePayButtonContainer .gpay-card-info-container-fill,
-    #googlePayButtonContainer .gpay-card-info-container {
-      width: 100% !important;
-      min-width: 0 !important;
-      height: 44px !important;
-      min-height: 44px !important;
-      border-radius: 0.75rem !important;
-      background-color: #000 !important;
-      position: relative !important;
-      overflow: hidden !important;
-      display: block !important;
-    }
-    #googlePayButtonContainer .gpay-card-info-iframe,
-    #googlePayButtonContainer .gpay-card-info-animation-container {
-      width: 240px !important;
-      min-width: 240px !important;
-      max-width: none !important;
-      height: 44px !important;
-      position: absolute !important;
-      top: 0 !important;
-      left: 50% !important;
-      margin: 0 !important;
-      transform: translateX(-81px) !important;
-      clip-path: inset(0px 112px 0px 33px) !important;
-    }
+    #moreWaysToPay > summary { list-style: none; }
+    #moreWaysToPay > summary::-webkit-details-marker { display: none; }
+    #moreWaysToPay > summary::after { content: '+'; margin-left: 0.5rem; font-weight: 700; }
+    #moreWaysToPay[open] > summary::after { content: '\2212'; }
     /* 3D Box Mockup (SweeprCleaner Style) */
     .software-box {
       width: 76px;
@@ -318,7 +295,7 @@
     </div>
     <div class="max-w-4xl mx-auto text-center pt-5 pb-3">
       <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold mb-2" data-ab-paywall-badge>
-        ✓ 5-Device Pro (£29.99/yr) or 4-App Complete Security Suite (£89.99/yr)
+        ✓ 5-Device Pro (£29.99/yr) or Complete Suite (£89.99/yr): DeepBlock Pro, Sweepr VPN, Sweepr Cleaner
       </div>
       <p id="bannerTitle" class="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight" data-ab-paywall-headline>
         Get Complete Ad &amp; Pop-Up Protection for 2026
@@ -334,29 +311,29 @@
 
   <main class="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-8 w-full flex-1">
     <h1 class="sr-only">Complete Your Sweepr DeepBlock Order</h1>
-    <div class="bg-white rounded-2xl p-1.5 border border-gray-200/90 shadow-xs mb-5 grid grid-cols-1 sm:grid-cols-4 gap-1.5">
-      <button type="button" id="planTabAnnual" onclick="selectCheckoutPlan('annual')" class="min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-xs cursor-pointer transition-all">
-        ★ Annual Plan
+    <div class="bg-white rounded-2xl p-1.5 border border-gray-200/90 shadow-xs mb-5 grid grid-cols-2 sm:grid-cols-4 gap-1.5" role="group" aria-label="Choose a plan">
+      <button type="button" id="planTabAnnual" onclick="selectCheckoutPlan('annual')" class="min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-emerald-700 text-white font-extrabold text-xs sm:text-sm shadow-xs cursor-pointer transition-all" aria-pressed="true">
+        <span class="block">Annual</span><span class="block text-[11px] font-medium tabular-nums">£29.99/year</span>
       </button>
-      <button type="button" id="planTabSixMonth" onclick="selectCheckoutPlan('six_month')" class="min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-        Semi-Annual Plan
+      <button type="button" id="planTabSixMonth" onclick="selectCheckoutPlan('six_month')" class="min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer transition-all" aria-pressed="false">
+        <span class="block">6 months</span><span class="block text-[11px] font-medium tabular-nums">£19.99/6 months</span>
       </button>
-      <button type="button" id="planTabMonthly" onclick="selectCheckoutPlan('monthly')" class="min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-        Monthly Plan
+      <button type="button" id="planTabMonthly" onclick="selectCheckoutPlan('monthly')" class="min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer transition-all" aria-pressed="false">
+        <span class="block">Monthly</span><span class="block text-[11px] font-medium tabular-nums">£1.99, then £4.99/mo</span>
       </button>
-      <button type="button" id="planTabSuite" onclick="selectCheckoutPlan('suite_annual')" class="min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer transition-all">
-        Complete Suite Bundle
+      <button type="button" id="planTabSuite" onclick="selectCheckoutPlan('suite_annual')" class="min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer transition-all" aria-pressed="false">
+        <span class="block">Complete Suite</span><span class="block text-[11px] font-medium tabular-nums">£89.99/year</span>
       </button>
     </div>
 
     
     <div class="lg:hidden mb-4">
-      <button type="button" id="mobileSummaryToggleBtn" onclick="toggleMobileOrderSummary()" aria-expanded="false" class="w-full bg-white rounded-xl p-3.5 border border-emerald-200 shadow-xs flex items-center justify-between gap-3 cursor-pointer text-left">
+      <button type="button" id="mobileSummaryToggleBtn" onclick="toggleMobileOrderSummary()" aria-expanded="true" aria-controls="orderSummaryColumn" class="w-full bg-white rounded-xl p-3.5 border border-emerald-200 shadow-xs flex items-center justify-between gap-3 cursor-pointer text-left">
         <div>
           <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700 flex items-center gap-1.5">
-            <span>🛒 Order Summary (SWEEPR Deepblock Pro)</span>
+            <span>Order summary</span>
           </div>
-          <div id="mobileAccordionHint" class="text-[11px] text-gray-500 mt-0.5">Tap to expand itemized summary &amp; plan breakdown &darr;</div>
+          <div id="mobileAccordionHint" class="text-[11px] text-gray-500 mt-0.5">Hide the summary &uarr;</div>
         </div>
         <div class="text-right shrink-0">
           <div id="mobileAccordionTotal" class="font-black text-base text-gray-900 tabular-nums">£29.99</div>
@@ -368,7 +345,7 @@
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
 
       
-      <div id="orderSummaryColumn" class="hidden lg:block lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/90 shadow-md space-y-4">
+      <div id="orderSummaryColumn" class="lg:block lg:col-span-6 bg-white rounded-2xl p-5 sm:p-6 border border-gray-200/90 shadow-md space-y-4">
 
         
         <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3.5 border-b border-gray-100 pb-4">
@@ -537,41 +514,23 @@
 
           
           <div class="space-y-1.5">
-            <div class="flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-gray-400">
-              <span>⚡ 1-Click Express Checkout</span>
-              <span class="text-emerald-600 font-semibold normal-case tracking-normal">Instant Activation</span>
-            </div>
-            <div id="expressPaymentRow" class="grid grid-cols-2 gap-2 sm:gap-2.5">
-              
+            <div class="text-xs font-bold text-gray-600">Pay with a wallet</div>
+            <div id="expressPaymentRow" class="grid grid-cols-1 gap-2 sm:gap-2.5">
               <div id="expressSlot_paypal" class="min-w-0">
-                <button type="button" id="paypalBtn" onclick="triggerCheckout('paypal')" class="w-full h-11 bg-[#ffc439] hover:bg-[#f4bb33] text-[#003087] font-bold rounded-xl flex items-center justify-center transition-all shadow-xs cursor-pointer px-2" aria-label="PayPal">
-                  <span class="italic font-black text-base sm:text-lg tracking-tighter text-[#003087]">Pay<span class="text-[#0079c1]">Pal</span></span>
+                <button type="button" id="paypalBtn" onclick="triggerCheckout('paypal')" class="w-full h-11 bg-[#ffc439] hover:bg-[#f4bb33] text-[#003087] font-bold rounded-xl flex items-center justify-center transition-all shadow-xs cursor-pointer px-2" aria-label="Pay with PayPal">
+                  <span class="text-sm sm:text-base font-bold">PayPal</span>
                 </button>
               </div>
-
-              
-              <div id="expressSlot_google_pay" class="min-w-0">
-                <div id="googlePayButtonContainer" class="hidden w-full h-11 overflow-hidden rounded-xl"></div>
-                <button type="button" id="expressGPayBtn" onclick="triggerExpressWallet()" class="w-full h-11 bg-[#202124] hover:bg-black text-white font-medium rounded-xl flex items-center justify-center gap-1 transition-all shadow-xs cursor-pointer text-xs sm:text-sm px-2" aria-label="Google Pay">
-                  <span class="font-semibold text-sm sm:text-base inline-flex items-center tracking-tight whitespace-nowrap">
-                    <span class="text-[#4285F4] font-bold">G</span><span class="text-[#EA4335] font-bold">o</span><span class="text-[#FBBC05] font-bold">o</span><span class="text-[#4285F4] font-bold">g</span><span class="text-[#34A853] font-bold">l</span><span class="text-[#EA4335] font-bold">e</span>&nbsp;<span class="text-white font-semibold">Pay</span>
-                  </span>
-                </button>
+              <div id="expressSlot_google_pay" class="hidden min-w-0">
+                <div id="googlePayButtonContainer" class="w-full h-11 overflow-hidden rounded-xl"></div>
               </div>
-
-              
               <div id="expressSlot_apple_pay" class="hidden min-w-0">
-                <div id="stripePaymentRequestContainer" class="hidden w-full h-11 overflow-hidden rounded-xl">
+                <div id="stripePaymentRequestContainer" class="w-full h-11 overflow-hidden rounded-xl">
                   <div id="paymentRequestBtn"></div>
                 </div>
-                <button type="button" id="expressApplePayBtn" onclick="triggerApplePay()" class="w-full h-11 bg-black hover:bg-neutral-900 text-white font-semibold rounded-xl flex items-center justify-center gap-1 transition-all shadow-xs cursor-pointer text-sm sm:text-base tracking-tight px-2 whitespace-nowrap" aria-label="Apple Pay">
-                  <svg class="w-4 h-4 fill-current -mt-0.5 shrink-0" viewBox="0 0 170 170" aria-hidden="true">
-                    <path d="M150.37 130.25c-2.45 5.66-5.35 10.87-8.71 15.66-4.58 6.53-8.33 11.05-11.22 13.56-4.48 4.12-9.28 6.23-14.42 6.35-3.69 0-8.14-1.05-13.32-3.18-5.19-2.12-9.97-3.17-14.34-3.17-4.58 0-9.49 1.05-14.75 3.17-5.26 2.13-9.5 3.24-12.74 3.35-4.35.13-9.13-1.9-14.34-6.08-3.69-3.03-7.61-7.82-11.77-14.37-5.81-9.17-10.62-19.74-14.42-31.71-3.8-11.97-5.7-23.09-5.7-33.37 0-12.75 3.18-23.22 9.55-31.42 6.37-8.2 14.48-12.43 24.32-12.69 4.92 0 10.45 1.38 16.6 4.15 6.15 2.77 10.12 4.21 11.91 4.32 1.45 0 5.87-1.64 13.25-4.91 7.38-3.27 13.7-4.69 18.95-4.26 14.09 1.13 24.65 6.7 31.69 16.71-12.52 7.6-18.67 18.23-18.45 31.88.22 10.62 4.19 19.45 11.91 26.5 3.58 3.35 7.83 5.92 12.75 7.71-1.02 3.01-2.19 5.94-3.51 8.78zM119.22 31.08c0 8.33-3.04 16.11-9.12 23.34-7.33 8.58-16.21 13.53-25.84 12.75-.19-.99-.29-2.04-.29-3.15 0-8.01 3.35-16.59 9.33-23.56 2.98-3.46 6.76-6.34 11.34-8.64 4.58-2.29 8.92-3.56 13.02-3.81.2 1.05.3 2.07.3 3.07z"/>
-                  </svg>
-                  <span>Pay</span>
-                </button>
               </div>
             </div>
+            <p id="walletTermsNote" class="text-xs text-gray-600 text-center">If you pay with PayPal, Google Pay or Apple Pay, you agree to the terms at the bottom of this form.</p>
           </div>
 
           
@@ -582,10 +541,9 @@
           </div>
 
           
-          <div id="paymentLogoStripBar" class="grid grid-cols-3 gap-1.5 bg-gray-100/90 p-1.5 rounded-xl border border-gray-200" role="tablist" aria-label="Select payment method">
-            
-            <button type="button" data-logo-method="card" onclick="selectPaymentLogoMethod('card')" class="h-12 px-1.5 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white text-gray-900 shadow-xs border-2 border-emerald-500" aria-label="Pay by Card (Visa, Mastercard, Amex, Stripe)">
-              <div class="flex items-center justify-center gap-1 flex-wrap">
+          <div id="paymentLogoStripBar" class="space-y-2">
+            <button type="button" data-logo-method="card" aria-pressed="true" onclick="selectPaymentLogoMethod('card')" class="h-12 px-1.5 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white text-gray-900 shadow-xs border-2 border-emerald-500 w-full" aria-label="Pay by card (Visa, Mastercard, Amex)">
+              <span class="flex items-center justify-center gap-1.5">
                 <svg class="h-5 w-[30px] shrink-0 rounded border border-gray-200 bg-white" viewBox="0 0 48 32" fill="none" aria-hidden="true">
                   <rect width="48" height="32" rx="4" fill="#FFFFFF"/>
                   <path d="M19.95 21.2H17.1L18.88 10.8H21.73L19.95 21.2ZM14.68 10.8L11.96 17.95L11.64 16.41L10.68 11.75C10.52 11.08 10.04 10.8 9.38 10.8H4.85L4.78 11.12C5.72 11.35 6.79 11.75 7.45 12.14L9.82 21.2H12.79L17.65 10.8H14.68ZM36.68 21.2H39.29L37.01 10.8H34.61C33.96 10.8 33.48 11.16 33.24 11.73L29.02 21.2H31.98L32.57 19.58H36.19L36.68 21.2ZM33.41 17.34L34.9 13.3L35.75 17.34H33.41ZM29.43 13.32L29.84 11.03C29.04 10.74 28.01 10.55 26.94 10.55C24.16 10.55 22.18 11.96 22.16 13.99C22.14 15.5 23.58 16.34 24.67 16.85C25.78 17.37 26.15 17.71 26.15 18.18C26.14 18.9 25.25 19.22 24.42 19.22C23.16 19.22 22.42 18.89 21.58 18.51L21.15 20.88C22.02 21.26 23.29 21.52 24.6 21.54C27.56 21.54 29.49 20.15 29.51 18C29.52 15.27 25.54 15.09 25.57 13.86C25.58 13.48 25.96 13.08 26.8 12.97C27.22 12.92 28.37 12.88 29.43 13.32Z" fill="#1434CB"/>
@@ -601,33 +559,16 @@
                   <rect width="48" height="32" rx="4" fill="#016FD0"/>
                   <path d="M8.6 12.2L5.2 19.8H7.3L8 18.1H11.3L12 19.8H14.2L10.8 12.2H8.6ZM8.7 16.5L9.65 14.1L10.6 16.5H8.7ZM14.8 12.2V19.8H16.7V14.9L18.9 19.8H20.4L22.6 14.9V19.8H24.5V12.2H21.7L19.65 16.9L17.6 12.2H14.8ZM25.8 12.2V19.8H32.2V18.1H27.7V16.8H32.1V15.1H27.7V13.9H32.2V12.2H25.8ZM32.8 12.2L35.9 16L32.7 19.8H35.1L37.1 17.3L39.1 19.8H41.5L38.3 16L41.4 12.2H39L37.1 14.6L35.2 12.2H32.8Z" fill="#FFFFFF"/>
                 </svg>
-                <svg class="h-5 w-[34px] shrink-0 rounded bg-[#635BFF]" viewBox="0 0 54 32" fill="none" aria-hidden="true">
-                  <rect width="54" height="32" rx="4" fill="#635BFF"/>
-                  <text x="27" y="20" text-anchor="middle" fill="#FFFFFF" font-family="system-ui, -apple-system, sans-serif" font-weight="900" font-size="12.5" letter-spacing="-0.4">stripe</text>
-                </svg>
-              </div>
-            </button>
-            
-            <button type="button" data-logo-method="revolut_pay" onclick="selectPaymentLogoMethod('revolut_pay')" class="h-12 px-2 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white/60 hover:bg-white text-gray-800 border border-transparent" aria-label="Revolut Pay">
-              <span class="inline-flex items-center gap-1.5">
-                <span class="w-5 h-5 rounded-md bg-[#0666eb] text-white inline-flex items-center justify-center shrink-0 shadow-2xs">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                    <path d="M5.5 4.5h8c3 0 5 1.8 5 4.5 0 2-1.1 3.6-3 4.2l3.5 6.3h-3.8l-3.1-5.7H9v5.7H5.5V4.5zm3.5 3v3.4h4.1c1.2 0 2-.7 2-1.7S14.3 7.5 13.1 7.5H9z" fill="#FFFFFF"/>
-                  </svg>
-                </span>
-                <span class="font-black text-xs sm:text-sm tracking-tight text-gray-900">Revolut</span>
-                <span class="bg-[#0666eb] text-white px-1.5 py-0.5 rounded text-[10px] font-extrabold leading-none">Pay</span>
+                <span class="text-sm font-bold">Card</span>
               </span>
             </button>
-            
-            <button type="button" data-logo-method="amazon_pay" onclick="selectPaymentLogoMethod('amazon_pay')" class="h-12 px-2 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white/60 hover:bg-white text-gray-800 border border-transparent" aria-label="Amazon Pay">
-              <svg class="h-7 w-auto max-w-full" viewBox="0 0 132 34" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <text x="5" y="19" fill="#333E48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="800" font-size="18.5" letter-spacing="-0.6">amazon</text>
-                <text x="79" y="19" fill="#333E48" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-weight="400" font-size="18.5" letter-spacing="-0.3">pay</text>
-                <path d="M13.5 23.8C25.2 29.8 43.8 30.1 56.4 24.1" stroke="#FF9900" stroke-width="2.6" stroke-linecap="round"/>
-                <path d="M51.8 22.1C54.6 21.8 57.6 22.4 58.3 23.4C59.0 24.4 57.7 27.2 55.8 29.1" stroke="#FF9900" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </button>
+            <details id="moreWaysToPay" class="rounded-lg border border-gray-200 bg-white">
+              <summary class="flex items-center justify-between min-h-[44px] px-3 text-sm font-bold text-gray-700 cursor-pointer select-none">More ways to pay</summary>
+              <div class="grid grid-cols-2 gap-1.5 px-1.5 pb-2">
+                <button type="button" data-logo-method="revolut_pay" aria-pressed="false" onclick="selectPaymentLogoMethod('revolut_pay')" class="h-12 px-1.5 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white/60 hover:bg-white text-gray-700 border border-transparent opacity-80 w-full"><span class="text-sm font-bold">Revolut Pay</span></button>
+                <button type="button" data-logo-method="amazon_pay" aria-pressed="false" onclick="selectPaymentLogoMethod('amazon_pay')" class="h-12 px-1.5 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white/60 hover:bg-white text-gray-700 border border-transparent opacity-80 w-full"><span class="text-sm font-bold">Amazon Pay</span></button>
+              </div>
+            </details>
           </div>
 
           
@@ -649,8 +590,9 @@
                 <label for="email" class="block text-xs font-bold text-gray-700">Email Address <span class="font-normal text-gray-400">(For instant license key)</span></label>
                 <span class="px-1.5 py-0.5 rounded bg-[#00D66F]/15 border border-[#00D66F]/40 text-emerald-900 text-[10px] font-extrabold">⚡ Stripe Link 1-Click</span>
               </div>
-              <input type="email" id="email" required placeholder="you@example.com" autocomplete="email" inputmode="email"
+              <input type="email" id="email" required placeholder="you@example.com" autocomplete="email" inputmode="email" aria-describedby="emailReminderNote"
                 class="w-full p-2.5 sm:p-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
+              <p id="emailReminderNote" class="mt-1 text-xs text-gray-600">I save this address to send you one reminder if you do not finish.</p>
             </div>
 
             
@@ -688,12 +630,7 @@
 
             
             <div class="grid grid-cols-12 gap-3">
-              <div id="cardNameCol" class="col-span-7">
-                <label for="cardName" id="cardNameLabel" class="block text-xs font-bold text-gray-700 mb-1">Name On Card</label>
-                <input type="text" id="cardName" required placeholder="John Doe" autocomplete="cc-name"
-                  class="w-full p-2.5 sm:p-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all">
-              </div>
-              <div id="postcodeCol" class="col-span-5">
+              <div id="postcodeCol" class="col-span-12 sm:col-span-6">
                 <label for="billingPostcode" class="block text-xs font-bold text-gray-700 mb-1">Post Code / ZIP</label>
                 <input type="text" id="billingPostcode" required placeholder="Postcode / ZIP" autocomplete="postal-code"
                   class="w-full p-2.5 sm:p-3 rounded-lg border border-gray-300 text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all uppercase">
@@ -707,29 +644,28 @@
 
           
           <div class="space-y-2 text-xs text-gray-700 pt-1">
-            <label class="flex items-start gap-2.5 cursor-pointer select-none">
-              <input type="checkbox" id="termsConsent" required checked class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
-              <span id="termsConsentLabel" class="leading-snug">
-                I agree to pay £29.99 today which will auto renew at £29.99 annually unless I cancel before my next renewal. I can cancel anytime via my online portal. Prices may change with notice.
-              </span>
+            <label for="marketingOptIn" class="flex items-center gap-2.5 min-h-[44px] cursor-pointer select-none">
+              <input type="checkbox" id="marketingOptIn" name="marketingOptIn" class="w-5 h-5 shrink-0 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
+              <span class="leading-snug">Email me tips and offers (optional)</span>
             </label>
 
-            <label class="flex items-start gap-2.5 cursor-pointer select-none">
-              <input type="checkbox" id="legalConsent" required checked class="mt-0.5 w-4 h-4 rounded text-emerald-600 focus:ring-emerald-500 cursor-pointer">
-              <span class="leading-snug">
-                I agree to the <a href="/terms" class="text-blue-600 underline font-medium">Terms of Service</a>, <a href="/privacy" class="text-blue-600 underline font-medium">Privacy Policy</a>, and <a href="/refund" class="text-blue-600 underline font-medium">Refund Policy</a>.
-              </span>
-            </label>
+            <p id="orderTermsNote" class="leading-snug">
+              By paying you agree to the <a href="/terms" class="text-blue-600 underline font-medium">Terms</a>, <a href="/privacy" class="text-blue-600 underline font-medium">Privacy Policy</a> and <a href="/refund" class="text-blue-600 underline font-medium">Refund Policy</a>.
+              <span id="renewalNote">You pay £29.99 today. Your plan renews at £29.99 each year until you cancel.</span>
+              Cancel in 1 click at <a href="/login" class="text-blue-600 underline font-medium">/login</a>.
+            </p>
           </div>
 
           
+          <p id="introPriceNote" class="hidden bg-amber-50 border border-amber-200 text-amber-900 text-sm p-3 rounded-lg" role="status" aria-live="polite"></p>
           <div class="pt-3">
-            <button type="submit" id="submitBtn" class="btn-purchase w-full h-13 py-3.5 px-6 rounded-full text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer shadow-lg">
+            <button type="submit" id="submitBtn" aria-describedby="submitBtnSubline" class="btn-purchase w-full h-13 py-3.5 px-6 rounded-full text-white font-black text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer shadow-lg">
               <svg class="w-5 h-5 text-white fill-current shrink-0" viewBox="0 0 20 20">
                 <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd"/>
               </svg>
-              <span id="submitBtnText">Complete Secure Order</span>
+              <span id="submitBtnText">Pay £29.99 today</span>
             </button>
+            <p id="submitBtnSubline" class="mt-2 text-center text-sm text-gray-700">Then £29.99/year. Cancel any time.</p>
           </div>
 
           <div class="bg-[#f0fdf4] border border-[#bbf7d0] rounded-xl px-3.5 py-2.5 text-center space-y-1">
@@ -898,6 +834,7 @@
   <script>
     let selectedPlan = 'annual'; // 'annual' | 'six_month' | 'monthly'
     let isDiscountApplied = false;
+    let introUsedBefore = false;
     let isRamTamerAdded = true;
     let activeWinbackTier = '';
     let isD60FreeRamTamer = false;
@@ -910,6 +847,11 @@
       amountTodayPence: 2999,
       amountRegularPence: 2999
     };
+    // P0-18 (TR-86/TR-88): the exit-intent and 90 s inactivity intro modal is switched off.
+    // The £1.99 first month is applied on the Monthly tab and ?plan=monthly, so nothing depends on it.
+    // Kept dark for one billing cycle after deploy, then delete #discountModal (markup + CSS),
+    // the timer/exit-intent functions below and this flag.
+    const ENABLE_INTRO_MODAL = false;
     let discountModalShown = false;
     let inactivityTimer = null;
     let paymentRequestInstance = null;
@@ -932,7 +874,6 @@
 
     function saveOrderDraft(forceHasDetails = false, refreshTimestamp = true) {
       try {
-        const cardName = (document.getElementById('cardName')?.value || '').trim();
         const billingAddress = (document.getElementById('billingAddress')?.value || '').trim();
         const billingPostcode = (document.getElementById('billingPostcode')?.value || '').trim();
         const email = (document.getElementById('email')?.value || '').trim();
@@ -941,7 +882,6 @@
           forceHasDetails ||
           orderDraftTouched ||
           stripeFieldTouched ||
-          cardName ||
           billingAddress ||
           billingPostcode ||
           email
@@ -962,15 +902,12 @@
         const draftPayload = {
           updatedAt,
           hasDetails: true,
-          cardName: document.getElementById('cardName')?.value || '',
           billingAddress: document.getElementById('billingAddress')?.value || '',
           billingPostcode: document.getElementById('billingPostcode')?.value || '',
           email: document.getElementById('email')?.value || '',
           plan: selectedPlan,
           isDiscountApplied: Boolean(isDiscountApplied),
-          isRamTamerAdded: Boolean(isRamTamerAdded),
-          termsConsent: Boolean(document.getElementById('termsConsent')?.checked),
-          legalConsent: Boolean(document.getElementById('legalConsent')?.checked)
+          isRamTamerAdded: Boolean(isRamTamerAdded)
         };
 
         localStorage.setItem(ORDER_DRAFT_KEY, JSON.stringify(draftPayload));
@@ -994,19 +931,9 @@
             el.value = val;
           }
         };
-        setVal('cardName', draft.cardName);
         setVal('billingAddress', draft.billingAddress);
         setVal('billingPostcode', draft.billingPostcode);
         setVal('email', draft.email);
-
-        if (typeof draft.termsConsent === 'boolean') {
-          const termsEl = document.getElementById('termsConsent');
-          if (termsEl) termsEl.checked = draft.termsConsent;
-        }
-        if (typeof draft.legalConsent === 'boolean') {
-          const legalEl = document.getElementById('legalConsent');
-          if (legalEl) legalEl.checked = draft.legalConsent;
-        }
 
         const remainingSec = Math.max(1, Math.floor((ORDER_DRAFT_TTL_MS - (Date.now() - Number(draft.updatedAt))) / 1000));
         document.cookie = `sweepr_order_draft_active=1; path=/; max-age=${remainingSec}; SameSite=Lax`;
@@ -1018,7 +945,6 @@
 
     function bindOrderDraftListeners() {
       const textIds = [
-        'cardName',
         'billingAddress',
         'billingPostcode',
         'email'
@@ -1028,13 +954,6 @@
         if (!el) return;
         el.addEventListener('input', () => saveOrderDraft(false, true));
         el.addEventListener('change', () => saveOrderDraft(false, true));
-      });
-      ['termsConsent', 'legalConsent'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.addEventListener('change', () => {
-          if (orderDraftTouched) saveOrderDraft(true, false);
-        });
       });
     }
 
@@ -1079,6 +998,48 @@
           }
         });
       } catch (err) {}
+    }
+
+    function addMonthsClamped(date, months) {
+      const d = new Date(date.getTime());
+      const day = d.getDate();
+      d.setDate(1);
+      d.setMonth(d.getMonth() + months);
+      const lastDay = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate();
+      d.setDate(Math.min(day, lastDay));
+      return d;
+    }
+
+    // Label for the card Pay button, kept in step with the plan and price.
+    let payButtonLabel = 'Pay £29.99 today';
+    const RENEW_SUFFIX = { 1: '/month', 6: ' every 6 months', 12: '/year' };
+
+    function applyPayButtonLabel() {
+      const t = document.getElementById('submitBtnText');
+      if (t && (selectedLogoMethod || 'card') === 'card') t.textContent = payButtonLabel;
+    }
+
+    function setRenewalNote(todayFmt, renewFmt, months, cadence) {
+      let dateText = '';
+      try {
+        dateText = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })
+          .format(addMonthsClamped(new Date(), months));
+      } catch (e) {}
+      const el = document.getElementById('renewalNote');
+      if (el) {
+        el.textContent = dateText
+          ? `You pay ${todayFmt} today. Your plan renews at ${renewFmt} on ${dateText}, then ${cadence}, until you cancel.`
+          : `You pay ${todayFmt} today. Your plan renews at ${renewFmt} ${cadence} until you cancel.`;
+      }
+      payButtonLabel = `Pay ${todayFmt} today`;
+      applyPayButtonLabel();
+      const sub = document.getElementById('submitBtnSubline');
+      if (sub) {
+        const suffix = RENEW_SUFFIX[months] || ` ${cadence}`;
+        sub.textContent = dateText
+          ? `Then ${renewFmt}${suffix} from ${dateText}. Cancel any time.`
+          : `Then ${renewFmt}${suffix}. Cancel any time.`;
+      }
     }
 
     function updateOrderUI() {
@@ -1133,15 +1094,11 @@
       const savingsNoteEl = document.getElementById('savingsSummaryNote');
       const suiteFmt = p?.suiteAnnualFormatted ?? '£89.99';
       const suiteMoEq = p?.suiteAnnualMonthlyEqFormatted ?? '£7.50';
-      const suiteAnchorFmt = p?.suiteStandaloneAnchorFormatted ?? '£164.97';
-      const suiteSavingsFmt =
-        p?.suiteSavingsFormatted ??
-        formatLocalAmount(Math.max(0, (p?.suiteStandaloneAnchorAmount ?? 16497) - (p?.suiteAnnualAmount ?? 8999)));
 
       if (p?.currencyCode && p.currencyCode !== 'GBP') {
         const abBadge = document.querySelector('[data-ab-paywall-badge]');
         if (abBadge && abBadge.textContent.includes('£')) {
-          abBadge.textContent = `✓ 5-Device Pro (${annualFmt}/yr) or 4-App Complete Security Suite (${suiteFmt}/yr)`;
+          abBadge.textContent = `✓ 5-Device Pro (${annualFmt}/yr) or Complete Suite (${suiteFmt}/yr): DeepBlock Pro, Sweepr VPN, Sweepr Cleaner`;
         }
         const abSub = document.querySelector('[data-ab-paywall-subheadline]');
         if (abSub && abSub.textContent.includes('£')) {
@@ -1150,19 +1107,15 @@
       }
 
       if (selectedPlan === 'suite_annual') {
-        document.getElementById('productTagContent').innerHTML = `${tagSvg}All-in-One Suite Bundle (Save 45% vs ${suiteAnchorFmt})`;
+        document.getElementById('productTagContent').innerHTML = `${tagSvg}Complete Suite: 3 apps on 5 devices`;
         document.getElementById('productPriceTop').textContent = suiteFmt;
-        document.getElementById('productPriceSub').textContent = `per year (${suiteMoEq}/mo for all 4 apps)`;
-        document.getElementById('summaryPlanTitle').textContent = 'Sweepr Complete Security Suite (Deepblock + VPN + Cleaner + RAM Tamer)';
+        document.getElementById('productPriceSub').textContent = `per year (${suiteMoEq}/mo for all 3 apps)`;
+        document.getElementById('summaryPlanTitle').textContent = 'Sweepr DeepBlock Complete Suite (DeepBlock Pro + Sweepr VPN + Sweepr Cleaner)';
         document.getElementById('summaryPlanPrice').textContent = `${suiteFmt}/year`;
-        document.getElementById('savingsSummaryLabel').textContent = 'Complete Suite Bundle Savings (Save 45%)';
-        document.getElementById('savingsSummaryAmount').textContent = `- ${suiteSavingsFmt}`;
-        if (savingsNoteEl) savingsNoteEl.textContent = `(Includes Deepblock Pro + Sweepr VPN + Sweepr Cleaner + RAM Tamer vs ${suiteAnchorFmt}/yr standalone)`;
-        document.getElementById('savingsSummaryRow').classList.remove('hidden');
+        document.getElementById('savingsSummaryRow').classList.add('hidden');
         document.getElementById('discountSummaryRow').classList.add('hidden');
         if (ramRow) ramRow.classList.add('hidden');
-        document.getElementById('termsConsentLabel').textContent =
-          `I agree to pay ${totalFormatted} today which will auto renew at ${totalFormatted} annually unless I cancel before my next renewal. I can cancel anytime in 1 click via my online Customer Portal.`;
+        setRenewalNote(totalFormatted, totalFormatted, 12, 'every year');
       } else if (selectedPlan === 'annual') {
         document.getElementById('productTagContent').innerHTML = `${tagSvg}Save 50% vs monthly billing`;
         document.getElementById('productPriceTop').textContent = annualFmt;
@@ -1174,8 +1127,7 @@
         if (savingsNoteEl) savingsNoteEl.textContent = `(Included in ${annualFmt}/yr rate vs 12 × ${monthlyFmt}/mo)`;
         document.getElementById('savingsSummaryRow').classList.remove('hidden');
         document.getElementById('discountSummaryRow').classList.add('hidden');
-        document.getElementById('termsConsentLabel').textContent =
-          `I agree to pay ${totalFormatted} today which will auto renew at ${totalFormatted} annually unless I cancel before my next renewal. I can cancel anytime in 1 click via my online Customer Portal.`;
+        setRenewalNote(totalFormatted, totalFormatted, 12, 'every year');
       } else if (selectedPlan === 'six_month') {
         document.getElementById('productTagContent').innerHTML = `${tagSvg}Save 33% vs monthly billing`;
         document.getElementById('productPriceTop').textContent = sixFmt;
@@ -1187,8 +1139,7 @@
         if (savingsNoteEl) savingsNoteEl.textContent = `(Included in ${sixFmt}/6mo rate vs 6 × ${monthlyFmt}/mo)`;
         document.getElementById('savingsSummaryRow').classList.remove('hidden');
         document.getElementById('discountSummaryRow').classList.add('hidden');
-        document.getElementById('termsConsentLabel').textContent =
-          `I agree to pay ${totalFormatted} today which will auto renew at ${totalFormatted} every 6 months unless I cancel before my next renewal. I can cancel anytime in 1 click via my online Customer Portal.`;
+        setRenewalNote(totalFormatted, totalFormatted, 6, 'every 6 months');
       } else {
         document.getElementById('savingsSummaryRow').classList.add('hidden');
         document.getElementById('summaryPlanTitle').textContent = 'SWEEPR Deepblock Pro (Monthly Plan)';
@@ -1198,18 +1149,19 @@
           document.getElementById('productPriceTop').textContent = introFmt;
           document.getElementById('productPriceSub').textContent = `1st month (renews ${monthlyFmt}/mo)`;
           document.getElementById('discountSummaryRow').classList.remove('hidden');
-          document.getElementById('termsConsentLabel').textContent =
-            `I agree to pay ${totalFormatted} today for my 1st month. My subscription will automatically renew at the standard price of ${monthlyFmt} monthly thereafter unless cancelled. I can cancel anytime in 1 click via my online Customer Portal.`;
+          setRenewalNote(totalFormatted, monthlyFmt, 1, 'every month');
         } else {
           document.getElementById('productTagContent').innerHTML = `${tagSvg}Flexible Monthly Billing`;
           document.getElementById('productPriceTop').textContent = monthlyFmt;
           document.getElementById('productPriceSub').textContent = 'per month';
           document.getElementById('discountSummaryRow').classList.add('hidden');
-          document.getElementById('termsConsentLabel').textContent =
-            `I agree to pay ${totalFormatted} today which will auto renew at ${totalFormatted} monthly unless I cancel before my next renewal. I can cancel anytime in 1 click via my online Customer Portal.`;
+          setRenewalNote(totalFormatted, monthlyFmt, 1, 'every month');
         }
       }
 
+      const tabLabel = (name, price) =>
+        `<span class="block">${name}</span><span class="block text-[11px] font-medium tabular-nums">${price}</span>`;
+      const monthlyTabPrice = introUsedBefore ? `${monthlyFmt}/mo` : `${introFmt}, then ${monthlyFmt}/mo`;
       const tabAnnual = document.getElementById('planTabAnnual');
       const tabSix = document.getElementById('planTabSixMonth');
       const tabMonthly = document.getElementById('planTabMonthly');
@@ -1217,20 +1169,24 @@
       const inactiveTabCls = 'min-h-[48px] py-2 sm:py-2.5 px-3 rounded-[10px] bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold text-xs sm:text-sm cursor-pointer transition-all';
       if (tabAnnual) {
         tabAnnual.className = selectedPlan === 'annual' ? activeTabCls : inactiveTabCls;
-        tabAnnual.textContent = '★ Annual Plan';
+        tabAnnual.innerHTML = tabLabel('Annual', `${annualFmt}/year`);
+        tabAnnual.setAttribute('aria-pressed', String(selectedPlan === 'annual'));
       }
       if (tabSix) {
         tabSix.className = selectedPlan === 'six_month' ? activeTabCls : inactiveTabCls;
-        tabSix.textContent = 'Semi-Annual Plan';
+        tabSix.innerHTML = tabLabel('6 months', `${sixFmt}/6 months`);
+        tabSix.setAttribute('aria-pressed', String(selectedPlan === 'six_month'));
       }
       if (tabMonthly) {
         tabMonthly.className = selectedPlan === 'monthly' ? activeTabCls : inactiveTabCls;
-        tabMonthly.textContent = 'Monthly Plan';
+        tabMonthly.innerHTML = tabLabel('Monthly', monthlyTabPrice);
+        tabMonthly.setAttribute('aria-pressed', String(selectedPlan === 'monthly'));
       }
       const tabSuite = document.getElementById('planTabSuite');
       if (tabSuite) {
         tabSuite.className = selectedPlan === 'suite_annual' ? activeTabCls : inactiveTabCls;
-        tabSuite.textContent = 'Complete Suite Bundle';
+        tabSuite.innerHTML = tabLabel('Complete Suite', `${suiteFmt}/year`);
+        tabSuite.setAttribute('aria-pressed', String(selectedPlan === 'suite_annual'));
       }
 
       updatePaymentRequestTotal();
@@ -1239,11 +1195,14 @@
     function selectCheckoutPlan(plan) {
       if (plan === 'suite_annual' || plan === 'six_month' || plan === 'monthly' || plan === 'annual') {
         selectedPlan = plan;
+        if (plan === 'monthly' && !introUsedBefore) isDiscountApplied = true;
+        if (plan !== 'monthly') hideIntroPriceNote();
         try { sessionStorage.setItem('deepblock_selected_plan', plan); } catch (e) {}
         updateOrderUI();
         if (orderDraftTouched) saveOrderDraft(true, false);
         if (typeof window.sweeprTrackEvent === 'function') {
           window.sweeprTrackEvent('order_plan_switched', {
+            source: 'tab',
             plan: selectedPlan,
             value: Number((calculateTotalPence() / 100).toFixed(2)),
             currency: String(checkoutConfig?.currencyCode || 'GBP').toUpperCase()
@@ -1281,26 +1240,34 @@
       return /Macintosh|Mac OS X|iPhone|iPad|iPod/i.test(ua) || /Mac|iPhone|iPad|iPod/i.test(platform) || Boolean(window.ApplePaySession);
     }
 
-    function applyGeoPaymentLayout() {
+    // P2-7: only show a wallet once its official button has rendered (no hand-drawn fallbacks).
+    const walletReady = { paypal: true, google_pay: false, apple_pay: false };
+
+    function refreshExpressRow() {
       const expressRow = document.getElementById('expressPaymentRow');
-      if (expressRow) {
-        const appleOS = isAppleDevice();
-        const visibleExpress = appleOS ? ['apple_pay', 'paypal', 'google_pay'] : ['paypal', 'google_pay'];
-        const allSlots = expressRow.querySelectorAll('[id^="expressSlot_"]');
-        allSlots.forEach((slot) => slot.classList.add('hidden'));
-        let shownCount = 0;
-        visibleExpress.forEach((methodId) => {
-          const slot = document.getElementById(`expressSlot_${methodId}`);
-          if (slot) {
-            slot.classList.remove('hidden');
-            expressRow.appendChild(slot);
-            shownCount += 1;
-          }
-        });
-        expressRow.className = shownCount === 3
-          ? 'grid grid-cols-3 gap-2 sm:gap-2.5'
-          : 'grid grid-cols-2 gap-2 sm:gap-2.5';
-      }
+      if (!expressRow) return;
+      const order = isAppleDevice() ? ['apple_pay', 'paypal', 'google_pay'] : ['paypal', 'google_pay', 'apple_pay'];
+      expressRow.querySelectorAll('[id^="expressSlot_"]').forEach((slot) => slot.classList.add('hidden'));
+      let shownCount = 0;
+      order.forEach((methodId) => {
+        if (!walletReady[methodId]) return;
+        const slot = document.getElementById(`expressSlot_${methodId}`);
+        if (!slot) return;
+        slot.classList.remove('hidden');
+        expressRow.appendChild(slot);
+        shownCount += 1;
+      });
+      const cols = shownCount >= 3 ? 'grid-cols-3' : shownCount === 2 ? 'grid-cols-2' : 'grid-cols-1';
+      expressRow.className = `grid ${cols} gap-2 sm:gap-2.5`;
+    }
+
+    function markWalletReady(methodId, ready = true) {
+      walletReady[methodId] = ready;
+      refreshExpressRow();
+    }
+
+    function applyGeoPaymentLayout() {
+      refreshExpressRow();
       selectPaymentLogoMethod(selectedLogoMethod || 'card', false);
     }
 
@@ -1312,16 +1279,16 @@
           const id = btn.getAttribute('data-logo-method');
           const isActive = id === selectedLogoMethod;
           btn.className = isActive
-            ? 'h-12 px-1.5 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white text-gray-900 shadow-xs border-2 border-emerald-500'
-            : 'h-12 px-1.5 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white/60 hover:bg-white text-gray-700 border border-transparent opacity-80 hover:opacity-100';
+            ? 'h-12 px-1.5 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white text-gray-900 shadow-xs border-2 border-emerald-500 w-full'
+            : 'h-12 px-1.5 rounded-lg flex items-center justify-center transition-all cursor-pointer bg-white/60 hover:bg-white text-gray-700 border border-transparent opacity-80 hover:opacity-100 w-full';
+          btn.setAttribute('aria-pressed', String(isActive));
         });
       }
+      const moreWays = document.getElementById('moreWaysToPay');
+      if (moreWays && selectedLogoMethod !== 'card') moreWays.open = true;
 
       const cardOnlyFields = document.getElementById('cardOnlyFields');
       const localCallout = document.getElementById('localMethodCallout');
-      const cardNameLabel = document.getElementById('cardNameLabel');
-      const cardNameInput = document.getElementById('cardName');
-      const cardNameCol = document.getElementById('cardNameCol');
       const postcodeCol = document.getElementById('postcodeCol');
       const postcodeInput = document.getElementById('billingPostcode');
       const submitBtnText = document.getElementById('submitBtnText');
@@ -1329,12 +1296,9 @@
       if (selectedLogoMethod === 'card') {
         if (cardOnlyFields) cardOnlyFields.classList.remove('hidden');
         if (localCallout) localCallout.classList.add('hidden');
-        if (cardNameLabel) cardNameLabel.textContent = 'Name On Card';
-        if (cardNameInput) cardNameInput.placeholder = 'John Doe';
-        if (cardNameCol) cardNameCol.className = 'col-span-7';
         if (postcodeCol) postcodeCol.classList.remove('hidden');
         if (postcodeInput) postcodeInput.required = true;
-        if (submitBtnText) submitBtnText.textContent = 'Complete Secure Order';
+        if (submitBtnText) submitBtnText.textContent = payButtonLabel;
       } else {
         const meta = PAYMENT_METHOD_META[selectedLogoMethod] || PAYMENT_METHOD_META.revolut_pay;
         if (cardOnlyFields) cardOnlyFields.classList.add('hidden');
@@ -1347,9 +1311,6 @@
           if (badgeEl) badgeEl.textContent = meta.badge;
           if (descEl) descEl.textContent = meta.desc;
         }
-        if (cardNameLabel) cardNameLabel.textContent = 'Account Holder Name';
-        if (cardNameInput) cardNameInput.placeholder = 'Full Name';
-        if (cardNameCol) cardNameCol.className = 'col-span-12';
         if (postcodeCol) postcodeCol.classList.add('hidden');
         if (postcodeInput) postcodeInput.required = false;
         if (submitBtnText) submitBtnText.textContent = `CONTINUE WITH ${meta.shortUpper}`;
@@ -1369,11 +1330,11 @@
       if (isHidden) {
         col.classList.remove('hidden');
         if (btn) btn.setAttribute('aria-expanded', 'true');
-        if (hint) hint.innerHTML = 'Tap to collapse summary &uarr;';
+        if (hint) hint.innerHTML = 'Hide the summary &uarr;';
       } else {
         col.classList.add('hidden');
         if (btn) btn.setAttribute('aria-expanded', 'false');
-        if (hint) hint.innerHTML = 'Tap to expand itemized summary &amp; 1-click add-on &darr;';
+        if (hint) hint.innerHTML = 'Show what is included &darr;';
       }
     }
 
@@ -1483,8 +1444,10 @@
 
       applyGeoPaymentLayout();
       setupFallbackInputMasks();
-      startInactivityTimer();
-      setupExitIntent();
+      if (ENABLE_INTRO_MODAL) {
+        startInactivityTimer();
+        setupExitIntent();
+      }
 
       const params = new URLSearchParams(window.location.search);
       const savedPlan = sessionStorage.getItem('deepblock_selected_plan');
@@ -1511,14 +1474,17 @@
         showError('Your payment was cancelled or not completed. No charge was made. Please try again below.');
       }
 
-      if (
+      const introLink =
         offerParam === 'intro' ||
         discountParam === '1' ||
         params.get('intro') === '1' ||
-        p === 'intro' ||
-        (restoredDraft && restoredDraft.isDiscountApplied && (!params.get('plan') || p === 'monthly'))
-      ) {
-        activateDiscountOffer();
+        p === 'intro';
+
+      if (introLink) {
+        // Intro links are a direct Monthly selection with the £1.99 first month (P0-18).
+        selectedPlan = 'monthly';
+        isDiscountApplied = true;
+        updateOrderUI();
       } else if (p === 'suite_annual' || p === 'suite' || p === 'bundle') {
         selectedPlan = 'suite_annual';
         updateOrderUI();
@@ -1527,6 +1493,7 @@
         updateOrderUI();
       } else if (p === 'monthly') {
         selectedPlan = 'monthly';
+        isDiscountApplied = true;
         updateOrderUI();
       } else {
         selectedPlan = 'annual';
@@ -1605,7 +1572,7 @@
       }
     }
 
-    // 3a. Official Google Pay Dynamic Button (Renders user's saved card icon + last 4 digits)
+    // 3a. Google's official Google Pay button (shown only when the browser can pay)
     function setupGooglePayButton(publishableKey, attempt = 0) {
       if (!window.google || !window.google.payments || !window.google.payments.api) {
         if (attempt < 25) {
@@ -1661,10 +1628,7 @@
               });
 
               container.appendChild(gpayButton);
-              container.classList.remove('hidden');
-
-              const fallbackBtn = document.getElementById('expressGPayBtn');
-              if (fallbackBtn) fallbackBtn.classList.add('hidden');
+              markWalletReady('google_pay');
             }
           })
           .catch((err) => {
@@ -1676,11 +1640,6 @@
     }
 
     async function handleGooglePayClick(cardPaymentMethod) {
-      const termsConsent = document.getElementById('termsConsent');
-      const legalConsent = document.getElementById('legalConsent');
-      if (termsConsent) termsConsent.checked = true;
-      if (legalConsent) legalConsent.checked = true;
-
       if (paymentRequestInstance && canMakePaymentReady) {
         try {
           paymentRequestInstance.show();
@@ -1720,7 +1679,7 @@
         }
 
         const payerEmail = paymentData.email || document.getElementById('email')?.value?.trim() || undefined;
-        const payerName = paymentData?.paymentMethodData?.info?.billingAddress?.name || document.getElementById('cardName')?.value?.trim() || undefined;
+        const payerName = paymentData?.paymentMethodData?.info?.billingAddress?.name || undefined;
 
         const res = await fetch('/api/create-subscription', {
           method: 'POST',
@@ -1731,10 +1690,15 @@
             applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
             plan: selectedPlan,
             winbackTier: activeWinbackTier,
-            paymentMethod: 'google_pay'
+            paymentMethod: 'google_pay',
+            marketingOptIn: getMarketingOptIn()
           })
         });
         const data = await res.json();
+        if (isIntroFallback(data)) {
+          applyIntroFallback(data);
+          return;
+        }
         if (!res.ok || !data.clientSecret) {
           throw new Error(data.error || 'Unable to start Google Pay subscription.');
         }
@@ -1795,30 +1759,24 @@
           canMakePaymentReady = true;
 
           if (canMakePaymentResult.applePay) {
-            const prContainer = document.getElementById('stripePaymentRequestContainer');
             const prBtnMount = document.getElementById('paymentRequestBtn');
-            const prButton = elements.create('paymentRequestButton', {
-              paymentRequest: paymentRequestInstance,
-              style: {
-                paymentRequestButton: {
-                  theme: 'dark',
-                  height: '44px',
-                  type: 'default'
-                }
-              }
-            });
-            prButton.mount(prBtnMount);
-            prButton.on('ready', () => {
-              if (prContainer) prContainer.classList.remove('hidden');
-              const fallbackAppleBtn = document.getElementById('expressApplePayBtn');
-              if (fallbackAppleBtn) fallbackAppleBtn.classList.add('hidden');
-            });
+            try {
+              const prButton = elements.create('paymentRequestButton', {
+                paymentRequest: paymentRequestInstance,
+                style: { paymentRequestButton: { theme: 'dark', height: '44px', type: 'default' } }
+              });
+              markWalletReady('apple_pay');
+              prButton.mount(prBtnMount);
+            } catch (mountErr) {
+              markWalletReady('apple_pay', false);
+              console.warn('Apple Pay button mount error:', mountErr);
+            }
           }
 
           paymentRequestInstance.on('paymentmethod', async (ev) => {
             try {
               const payerEmail = ev.payerEmail || document.getElementById('email')?.value?.trim() || undefined;
-              const payerName = ev.payerName || document.getElementById('cardName')?.value?.trim() || undefined;
+              const payerName = ev.payerName || undefined;
               const res = await fetch('/api/create-subscription', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -1828,13 +1786,19 @@
                   applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
                   plan: selectedPlan,
                   winbackTier: activeWinbackTier,
-                  paymentMethod: 'wallet'
+                  paymentMethod: 'wallet',
+                  marketingOptIn: getMarketingOptIn()
                 })
               });
               const data = await res.json();
+              if (isIntroFallback(data)) {
+                ev.complete('fail');
+                applyIntroFallback(data);
+                return;
+              }
               if (!res.ok || !data.clientSecret) {
                 ev.complete('success');
-                showError(data.error || 'Payment failed.');
+                showError(data.error || GENERIC_PAYMENT_ERROR);
                 return;
               }
 
@@ -1846,7 +1810,7 @@
 
               if (confirmError) {
                 ev.complete('fail');
-                showError(confirmError.message || 'Payment confirmation failed.');
+                showError(friendlyPaymentError(confirmError), paymentErrorCode(confirmError));
                 return;
               }
 
@@ -1855,7 +1819,7 @@
               if (confirmedPi && confirmedPi.status === 'requires_action') {
                 const { error: actionError } = await stripe.confirmCardPayment(data.clientSecret);
                 if (actionError) {
-                  showError(actionError.message || '3D Secure authentication failed.');
+                  showError(friendlyPaymentError(actionError), paymentErrorCode(actionError));
                   return;
                 }
               }
@@ -1906,22 +1870,24 @@
     // 4. Legacy Fallback Input Masks removed. Stripe Elements enforces PCI iframe isolation.
     function setupFallbackInputMasks() {}
 
-    // 5. Inactivity Timer (90 Seconds) & Exit Intent Popup
+    // 5. Inactivity timer (90 s) and exit-intent popup: disabled by ENABLE_INTRO_MODAL (P0-18)
     function startInactivityTimer() {
       clearTimeout(inactivityTimer);
       inactivityTimer = setTimeout(() => showDiscountModal(), 90000);
     }
 
     function resetInactivityTimer() {
-      if (!discountModalShown && !isDiscountApplied) {
+      if (ENABLE_INTRO_MODAL && !discountModalShown && !isDiscountApplied) {
         clearTimeout(inactivityTimer);
         inactivityTimer = setTimeout(() => showDiscountModal(), 90000);
       }
     }
 
-    ['mousemove', 'keydown', 'scroll', 'touchstart'].forEach((event) => {
-      window.addEventListener(event, resetInactivityTimer, { passive: true });
-    });
+    if (ENABLE_INTRO_MODAL) {
+      ['mousemove', 'keydown', 'scroll', 'touchstart'].forEach((event) => {
+        window.addEventListener(event, resetInactivityTimer, { passive: true });
+      });
+    }
 
     function setupExitIntent() {
       document.addEventListener('mouseleave', (e) => {
@@ -1932,6 +1898,8 @@
     }
 
     function showDiscountModal(force = false) {
+      if (!ENABLE_INTRO_MODAL) return;
+      if (introUsedBefore) return;
       if (!force && (discountModalShown || isDiscountApplied)) return;
       discountModalShown = true;
       clearTimeout(inactivityTimer);
@@ -1946,30 +1914,16 @@
       modal.classList.add('hidden-modal');
     }
 
+    // Applies the intro price only when the buyer is already on Monthly. It never changes the plan (P0-18).
     function activateDiscountOffer() {
       closeDiscountModal();
-      selectedPlan = 'monthly';
+      if (selectedPlan !== 'monthly' || introUsedBefore) return;
       isDiscountApplied = true;
-
-      const p = checkoutConfig && checkoutConfig.pricing;
-      const introFmt = p?.introMonthlyFormatted ?? '£1.99';
-      const monthlyFmt = p?.monthlyFormatted ?? '£4.99';
-      const bannerTitle = document.getElementById('bannerTitle');
-      const bannerSubtitle = document.getElementById('bannerSubtitle');
-      if (bannerTitle) bannerTitle.innerHTML = `Special Introductory Offer - <span class="text-emerald-400 font-black">1st Month for ${introFmt}</span>`;
-      if (bannerSubtitle) bannerSubtitle.innerHTML = `⚡ Full Pro Protection across up to 5 Devices. Renews at standard ${monthlyFmt}/mo; cancel anytime in 1 click.`;
-
       updateOrderUI();
       if (orderDraftTouched) saveOrderDraft(true, false);
-      document.getElementById('checkoutBox')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     function triggerApplePay() {
-      const termsConsent = document.getElementById('termsConsent');
-      const legalConsent = document.getElementById('legalConsent');
-      if (termsConsent) termsConsent.checked = true;
-      if (legalConsent) legalConsent.checked = true;
-
       if (paymentRequestInstance && canMakePaymentReady) {
         try {
           paymentRequestInstance.show();
@@ -1995,37 +1949,25 @@
       errBox.classList.add('hidden');
       errBox.textContent = '';
 
-      const termsConsent = document.getElementById('termsConsent');
-      const legalConsent = document.getElementById('legalConsent');
       const emailInput = document.getElementById('email');
       const email = emailInput ? emailInput.value.trim() : '';
 
       if (method !== 'paypal' && method !== 'apple_pay') {
-        if (!termsConsent.checked || (legalConsent && !legalConsent.checked)) {
-          showError('Please agree to the subscription terms, Terms of Service, and Privacy Policy to proceed.');
-          return;
-        }
         if (!email || !email.includes('@')) {
           emailInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
           emailInput.focus();
           showError('Please enter your email address so I can send your Sweepr DeepBlock Pro license key.');
           return;
         }
-      } else {
-        if (termsConsent) termsConsent.checked = true;
-        if (legalConsent) legalConsent.checked = true;
       }
 
-      const cardName = document.getElementById('cardName').value.trim();
       const billingAddress = document.getElementById('billingAddress')?.value?.trim() || '';
       const billingPostcode = document.getElementById('billingPostcode')?.value?.trim() || '';
 
       const btn = document.getElementById('submitBtn');
       const paypalBtn = document.getElementById('paypalBtn');
-      const expressGPayBtn = document.getElementById('expressGPayBtn');
       const originalBtnHTML = btn.innerHTML;
       const originalPaypalHTML = paypalBtn ? paypalBtn.innerHTML : '';
-      const originalGPayHTML = expressGPayBtn ? expressGPayBtn.innerHTML : '';
 
       const restoreButtons = () => {
         btn.disabled = false;
@@ -2035,52 +1977,47 @@
           paypalBtn.disabled = false;
           paypalBtn.innerHTML = originalPaypalHTML;
         }
-        if (expressGPayBtn) {
-          expressGPayBtn.disabled = false;
-          expressGPayBtn.innerHTML = originalGPayHTML;
-        }
       };
 
       btn.disabled = true;
       btn.classList.add('opacity-80', 'cursor-not-allowed');
       if (paypalBtn) paypalBtn.disabled = true;
-      if (expressGPayBtn) expressGPayBtn.disabled = true;
 
       btn.innerHTML = `
         <svg class="animate-spin h-5 w-5 text-white" fill="none" viewBox="0 0 24 24">
           <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
           <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
         </svg>
-        <span class="uppercase tracking-wide font-black">Processing Secure Payment...</span>
+        <span class="font-black">Taking payment. Do not close this tab.</span>
       `;
 
       try {
         // Case A: Live Stripe Elements on-page card confirmation
         if (stripe && cardElements && method === 'card') {
-          if (!cardName) {
-            document.getElementById('cardName').focus();
-            throw new Error('Please enter the name on your card.');
-          }
-
           // Step 1: Create incomplete subscription on server
           const subRes = await fetch('/api/create-subscription', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               email,
-              name: cardName,
               address: billingAddress,
               postcode: billingPostcode,
               applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
               plan: selectedPlan,
               winbackTier: activeWinbackTier,
-              paymentMethod: 'card'
+              paymentMethod: 'card',
+              marketingOptIn: getMarketingOptIn()
             })
           });
 
           const subData = await subRes.json();
+          if (isIntroFallback(subData)) {
+            restoreButtons();
+            applyIntroFallback(subData);
+            return;
+          }
           if (!subRes.ok || !subData.clientSecret) {
-            throw new Error(subData.error || 'Unable to initiate card payment.');
+            throw new Error(subData.error || GENERIC_PAYMENT_ERROR);
           }
 
           // Step 2: Confirm card payment directly on the page with Stripe
@@ -2088,7 +2025,6 @@
             payment_method: {
               card: cardElements.cardNumberEl,
               billing_details: {
-                name: cardName,
                 email: email,
                 address: {
                   line1: billingAddress || undefined,
@@ -2099,7 +2035,9 @@
           });
 
           if (stripeErr) {
-            throw new Error(stripeErr.message || 'Payment was declined by your card issuer.');
+            const payErr = new Error(friendlyPaymentError(stripeErr));
+            payErr.paymentCode = paymentErrorCode(stripeErr);
+            throw payErr;
           }
 
           // Step 3: Confirm subscription on server & set session cookie
@@ -2120,7 +2058,7 @@
 
         // Case B: Non-card wallet redirect checkout (PayPal / Express). Card payments require live Stripe Elements.
         if (method === 'card') {
-          throw new Error('Secure card payment form is still loading. Please wait a moment or refresh the page.');
+          throw new Error('The card form is still loading. Wait a few seconds, then try again.');
         }
 
         const subRes = await fetch('/api/create-subscription', {
@@ -2128,22 +2066,27 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
             email,
-            name: cardName || undefined,
             address: billingAddress || undefined,
             postcode: billingPostcode || undefined,
             applyDiscount: isDiscountApplied && selectedPlan === 'monthly',
             plan: selectedPlan,
             winbackTier: activeWinbackTier,
             paymentMethod: method,
+            marketingOptIn: getMarketingOptIn(),
             confirmOnServer: true
           })
         });
 
         const subData = await subRes.json();
+        if (isIntroFallback(subData)) {
+          restoreButtons();
+          applyIntroFallback(subData);
+          return;
+        }
         if (subRes.ok && subData.redirectUrl) {
           const nextUrl = safeRedirectUrl(subData.redirectUrl, '');
           if (!nextUrl) {
-            throw new Error('Blocked unsafe checkout redirect URL.');
+            throw new Error('Something went wrong on my side. Please do not pay again. Email support@sweeprdeepblock.com and I will check your order.');
           }
           if (subData.licenseKey || nextUrl.includes('/checkout/success')) {
             await firePurchaseConversions(subData, subData.subscriptionId);
@@ -2152,15 +2095,78 @@
           window.location.href = nextUrl;
           return;
         } else {
-          throw new Error(subData.error || 'Unable to process payment. Please verify your payment details.');
+          throw new Error(subData.error || GENERIC_PAYMENT_ERROR);
         }
       } catch (err) {
-        showError(err.message || 'An unexpected error occurred. Please verify your details.');
+        showError(err.message || 'An unexpected error occurred. Please verify your details.', err && err.paymentCode);
         restoreButtons();
       }
     }
 
-    function showError(msg) {
+    function isIntroFallback(data) {
+      return Boolean(data && (data.introNotEligible || data.introUnavailable));
+    }
+
+    function applyIntroFallback(data) {
+      if (data.introNotEligible) introUsedBefore = true;
+      isDiscountApplied = false;
+      updateOrderUI();
+      const note = document.getElementById('introPriceNote');
+      if (note) {
+        const msg = data.error || '';
+        // Render the live region first, then set its text, so screen readers announce it.
+        note.textContent = '';
+        note.classList.remove('hidden');
+        setTimeout(() => {
+          note.textContent = msg;
+          note.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 50);
+      }
+    }
+
+    function hideIntroPriceNote() {
+      const note = document.getElementById('introPriceNote');
+      if (note) {
+        note.classList.add('hidden');
+        note.textContent = '';
+      }
+    }
+
+    function resetIntroAfterEmailEdit() {
+      if (!introUsedBefore) return;
+      introUsedBefore = false;
+      hideIntroPriceNote();
+      if (selectedPlan === 'monthly') {
+        isDiscountApplied = true;
+        updateOrderUI();
+      }
+    }
+
+    // Plain-English messages for common card errors. Each one is shown before any money is taken.
+    const FRIENDLY_PAYMENT_ERRORS = {
+      insufficient_funds: 'Your bank says there is not enough money on this card. Try another card or another way to pay. You have not been charged.',
+      expired_card: 'This card has expired. Check the expiry date or use another card. You have not been charged.',
+      incorrect_cvc: 'The security code does not match. Check the 3 digits on the back of your card (4 on the front for Amex). You have not been charged.',
+      card_declined: 'Your bank declined this card. Try another card, or call your bank and try again. You have not been charged.'
+    };
+    const GENERIC_PAYMENT_ERROR = 'That payment did not go through and you have not been charged. Try again or pick another way to pay. Still stuck? Email support@sweeprdeepblock.com.';
+
+    function friendlyPaymentError(stripeErr) {
+      if (!stripeErr) return GENERIC_PAYMENT_ERROR;
+      const keys = [stripeErr.decline_code, stripeErr.code];
+      for (const k of keys) {
+        if (k && FRIENDLY_PAYMENT_ERRORS[k]) return FRIENDLY_PAYMENT_ERRORS[k];
+      }
+      // Field checks ("Your card number is incomplete.") happen before any charge and are already clear.
+      if (stripeErr.type === 'validation_error' && stripeErr.message) return stripeErr.message;
+      return GENERIC_PAYMENT_ERROR;
+    }
+
+    function paymentErrorCode(stripeErr) {
+      return String((stripeErr && (stripeErr.decline_code || stripeErr.code)) || '').slice(0, 40);
+    }
+
+    function showError(msg, code) {
       const errBox = document.getElementById('checkoutError');
       errBox.textContent = msg;
       errBox.classList.remove('hidden');
@@ -2169,20 +2175,23 @@
         window.sweeprTrackEvent('order_payment_error', {
           error_message: String(msg || '').slice(0, 100),
           plan: selectedPlan,
-          payment_method: selectedLogoMethod || 'card'
+          payment_method: selectedLogoMethod || 'card',
+          error_code: String(code || '')
         });
       }
+    }
+
+    function getMarketingOptIn() {
+      return Boolean(document.getElementById('marketingOptIn')?.checked);
     }
 
     // Capture lead in CRM as soon as visitor enters a valid email on the order page
     let lastCapturedLeadEmail = '';
     function captureOrderLead() {
       const emailEl = document.getElementById('email');
-      const nameEl = document.getElementById('cardName');
       const email = (emailEl?.value || '').trim().toLowerCase();
       if (!email || email === lastCapturedLeadEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return;
       lastCapturedLeadEmail = email;
-      const name = (nameEl?.value || '').trim() || undefined;
       if (typeof window.sweeprTrackEvent === 'function') {
         window.sweeprTrackEvent('add_payment_info', {
           step: 'email_entered',
@@ -2192,17 +2201,31 @@
           currency: String(checkoutConfig?.currencyCode || 'GBP').toUpperCase()
         });
       }
+      postLead(email);
+    }
+
+    function postLead(email, name) {
       fetch('/api/lead', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, name })
+        body: JSON.stringify({ email, name, marketingOptIn: getMarketingOptIn() })
       }).catch(() => {});
     }
+
+    // Keep the CRM opt-in in step with the box (including when it is unticked).
+    // Does not re-fire add_payment_info, so the funnel step is not double counted.
+    document.getElementById('marketingOptIn')?.addEventListener('change', () => {
+      const email = (document.getElementById('email')?.value || '').trim().toLowerCase();
+      if (!lastCapturedLeadEmail || email !== lastCapturedLeadEmail) return;
+      postLead(email);
+    });
 
     const emailInputEl = document.getElementById('email');
     if (emailInputEl) {
       emailInputEl.addEventListener('blur', captureOrderLead);
       emailInputEl.addEventListener('change', captureOrderLead);
+      emailInputEl.addEventListener('input', resetIntroAfterEmailEdit);
+      emailInputEl.addEventListener('change', resetIntroAfterEmailEdit);
     }
 
     document.getElementById('orderForm').addEventListener('submit', (e) => {
