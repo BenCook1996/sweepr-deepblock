@@ -158,26 +158,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Kiwi Browser Android (EOL)</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Security Warning • Discontinued Jan 2025</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Kiwi Browser Android Ad Blocker: Jan 2025 Discontinuation Warning &amp; Safe Migration</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Kiwi Browser was officially discontinued and archived in January 2025. Do not sideload legacy unpatched APKs—migrate safely to Firefox for Android where SWEEPR Deepblock v1.4.1 ships natively.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install for Firefox Android (AMO) &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Kiwi Browser stopped getting updates in January 2025. Do not install old Kiwi APKs. Move to Firefox for Android, where Sweepr DeepBlock v1.4.1 installs from Firefox Add-ons.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Move from Kiwi to Firefox for Android in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Install Firefox from <a href="https://play.google.com/store/apps/details?id=org.mozilla.firefox" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Google Play</a>. Then open this page in Firefox and add Sweepr DeepBlock.<div class="mt-3"><a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Firefox for Android &rarr;</a></div></li>
+        <li>Your 7-day Pro trial starts on install, no card. Open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a> to check it is working.</li>
+        <li>Back in Kiwi, export your bookmarks (<strong>Settings, Bookmarks, Export</strong>) and save your passwords. Then uninstall Kiwi.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Firefox may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Kiwi has had no fixes since January 2025. Open this page in Firefox for Android to install, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a>.</p>
+    </div>
 
     <div class="bg-amber-50 border border-amber-200 border-l-4 rounded-2xl p-5 text-sm text-amber-900 leading-relaxed" style="border-left-color:#f59e0b;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Kiwi Browser Is Discontinued — What Should Android Users Use Instead?</h2>
@@ -188,6 +194,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Why You Must Migrate Away from Archived Kiwi APKs</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Zero security patches:</strong> Never use archived Kiwi APKs for banking, shopping, or logged-in Google/YouTube sessions.</li><li><strong>Three verified 2026 Android paths:</strong> (1) <a href="/setup/mozilla-firefox-desktop-android" class="text-slate-900 underline font-semibold">Mozilla Firefox for Android</a> (Google Play updates + official AMO <code>.xpi</code> extensions including SWEEPR Deepblock v1.4.1); (2) <strong>Edge Canary for Android</strong> (enable Developer Options in About Edge to install extensions by ID); (3) <strong>Cromite</strong> (hardened Chromium fork with built-in adblock).</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Is Kiwi Browser still safe to sideload or use in 2026?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Kiwi Browser was archived in January 2025 and receives no Chromium security fixes. Sideloading old APKs leaves known browser exploits unpatched.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Which Android browser supports adblock extensions like Kiwi did?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Mozilla Firefox for Android officially supports signed extensions via Mozilla Add-ons (including SWEEPR Deepblock v1.4.1). Edge Canary also offers an extension-by-ID developer bridge derived from Kiwi code.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Can I reuse my desktop SWEEPR Deepblock Pro key on Android?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. One Pro subscription covers up to 5 browsers/devices, including Firefox for Android.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,36 +234,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Microsoft Edge Canary / Cromite</td><td class="px-4 py-3.5 text-gray-700">Actively maintained Chromium builds</td><td class="px-4 py-3.5 text-gray-700">Edge Canary Developer Options bridge; Cromite has built-in static rules</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">3-Step Migration from Kiwi Browser to Firefox for Android</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Safe Migration</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open Kiwi Browser &rarr; <strong>Settings &rarr; Bookmarks &rarr; Export</strong> (and verify passwords are backed up), then uninstall the archived Kiwi app.</li>
-        <li>Install <strong>Mozilla Firefox</strong> from the Google Play Store (Gecko 128.0+ supported).</li>
-        <li>In Firefox Android, open <strong>Menu &rarr; Extensions</strong>, install <strong>SWEEPR Deepblock</strong> from <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Mozilla Add-ons (AMO)</a> (your no-card 7-day full Pro trial starts automatically on install; paste your Pro license key before day 7 to keep Pro unlocked), and verify at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Is Kiwi Browser still safe to sideload or use in 2026?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Kiwi Browser was archived in January 2025 and receives no Chromium security fixes. Sideloading old APKs leaves known browser exploits unpatched.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Which Android browser supports adblock extensions like Kiwi did?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Mozilla Firefox for Android officially supports signed extensions via Mozilla Add-ons (including SWEEPR Deepblock v1.4.1). Edge Canary also offers an extension-by-ID developer bridge derived from Kiwi code.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Can I reuse my desktop SWEEPR Deepblock Pro key on Android?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. One Pro subscription covers up to 5 browsers/devices, including Firefox for Android.</p>
-        </div>
       </div>
     </section>
 
@@ -276,6 +270,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

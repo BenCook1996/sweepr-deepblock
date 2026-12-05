@@ -158,26 +158,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Vivaldi Browser</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Power-User Chromium • Fix Partner Ads &amp; YouTube</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Vivaldi Browser Ad Blocker Setup (2026): Disable Partner Ads &amp; Fix YouTube Detection</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Vivaldi’s native blocker allows partner ads out of the box and frequently triggers YouTube’s adblock wall. Fix playback by setting native shields to No Blocking, clearing cached YouTube cookies, and running SWEEPR Deepblock solo.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Chrome Web Store &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">If YouTube blocks playback in Vivaldi, turn off Vivaldi's own blocker in Settings > Privacy and Security > Tracker and Ad Blocking, and run one blocker.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Vivaldi in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Add Sweepr DeepBlock from the Chrome Web Store. Vivaldi runs Chrome add-ons.<div class="mt-3"><a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Vivaldi &rarr;</a></div></li>
+        <li>Open <code>vivaldi://settings/privacy</code> and set <strong>Tracker and Ad Blocking</strong> to <strong>No Blocking</strong>, so only one blocker runs. You can also do this per site with the shield in the address bar.</li>
+        <li>If YouTube already showed a warning, close YouTube tabs, clear site data for <code>youtube.com</code> and <code>google.com</code>, and restart Vivaldi. Your 7-day Pro trial starts on install, no card. Then open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a>. For memory tips, see the <a href="/guides/how-to-fix-high-ram-usage-on-vivaldi-browser" class="text-emerald-700 underline font-semibold">Vivaldi RAM guide</a>.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Vivaldi may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Set Vivaldi's own blocker to No Blocking on youtube.com, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a>.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Why Does YouTube Flag Vivaldi, and Should You Stack Extensions?</h2>
@@ -188,6 +194,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Two Hidden Vivaldi Gotchas (Partner Ads &amp; Cached YouTube Tokens)</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Partner-ads exception:</strong> Even if you stay on Vivaldi&rsquo;s built-in blocker on some sites, open <em>Settings &rarr; Privacy and Security &rarr; Tracker and Ad Blocking &rarr; Manage Sources</em> and uncheck <em>&ldquo;Allow ads from our partners (support Vivaldi)&rdquo;</em>.</li><li><strong>Stale YouTube detection cookies:</strong> Toggling shields off after seeing YouTube&rsquo;s &ldquo;Ad blockers are not allowed&rdquo; wall won&rsquo;t clear the block until you delete <code>youtube.com</code> and <code>google.com</code> site cookies and restart Vivaldi.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why does Vivaldi let some search and partner ads through by default?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Vivaldi enables &ldquo;Allow ads from our partners (support Vivaldi)&rdquo; inside Tracker and Ad Blocking &rarr; Manage Sources out of the box.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why did YouTube still block playback after I switched to SWEEPR Deepblock?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">YouTube caches detection flags in browser cookies and site storage, and stacked native Vivaldi shields also cause scriptlet conflicts. Set Vivaldi shields to No Blocking, clear youtube.com cookies, and restart.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock work inside Vivaldi Tab Stacks and Web Panels?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. Manifest V3 DNR rules and content scripts run across standard tabs, Tab Stacks, and embedded Web Panels.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,36 +234,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Vivaldi (No Blocking) + SWEEPR v1.4.1</td><td class="px-4 py-3.5 text-gray-700">Single-engine 36,019 static + 100 OTA rules; clean YouTube</td><td class="px-4 py-3.5 text-gray-700">Shadow-DOM Reject-All + 229-parameter URL stripping + Alt+Shift+Z Tab Tamer</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Vivaldi Setup &amp; YouTube Reset</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">3 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open <code>vivaldi://settings/privacy</code> &rarr; <strong>Tracker and Ad Blocking</strong> and select <strong>No Blocking</strong> (or disable per-site via the address-bar shield icon and uncheck <em>Allow ads from our partners</em> under Manage Sources).</li>
-        <li>If YouTube already displayed an adblock warning, close YouTube tabs, clear site data/cookies for <code>youtube.com</code> and <code>google.com</code>, and restart Vivaldi.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> (your no-card 7-day full Pro trial starts automatically on install; activate your Pro key before day 7), verify at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>, and see <a href="/guides/how-to-fix-high-ram-usage-on-vivaldi-browser" class="text-emerald-700 underline font-semibold">Vivaldi RAM tuning</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why does Vivaldi let some search and partner ads through by default?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Vivaldi enables &ldquo;Allow ads from our partners (support Vivaldi)&rdquo; inside Tracker and Ad Blocking &rarr; Manage Sources out of the box.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why did YouTube still block playback after I switched to SWEEPR Deepblock?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">YouTube caches detection flags in browser cookies and site storage, and stacked native Vivaldi shields also cause scriptlet conflicts. Set Vivaldi shields to No Blocking, clear youtube.com cookies, and restart.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock work inside Vivaldi Tab Stacks and Web Panels?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. Manifest V3 DNR rules and content scripts run across standard tabs, Tab Stacks, and embedded Web Panels.</p>
-        </div>
       </div>
     </section>
 
@@ -276,6 +270,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

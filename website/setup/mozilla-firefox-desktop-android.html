@@ -158,26 +158,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Mozilla Firefox</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Gecko 128.0+ • Desktop &amp; Android AMO</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Mozilla Firefox Ad Blocker Setup (Desktop &amp; Android GeckoView)</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Firefox stays independent of Chrome’s Manifest V3 limits on desktop and—following Kiwi Browser’s Jan 2025 archival—Firefox for Android is the premier mobile browser with official signed .xpi extension support.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Mozilla AMO &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Sweepr DeepBlock installs from Firefox Add-ons on Windows, Mac, Linux and Android. On Android, Firefox is the one major browser with an add-on store.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Firefox in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>On Windows, Mac or Linux, add Sweepr DeepBlock from Firefox Add-ons. You need Firefox 128 or newer.<div class="mt-3"><a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Firefox &rarr;</a></div></li>
+        <li>On Android, open this page in Firefox and tap the button in step 1. Or tap <strong>Menu</strong>, then <strong>Extensions</strong>, and search for Sweepr DeepBlock.</li>
+        <li>Leave Enhanced Tracking Protection on <strong>Standard</strong>. Your 7-day Pro trial starts on install, no card. Then open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a>.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Firefox may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Firefox 128 or newer, desktop or Android: run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a> after you install.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Does SWEEPR Deepblock Work on Firefox Desktop and Firefox for Android?</h2>
@@ -188,6 +194,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Enhanced Tracking Protection &amp; Mobile OS Reality</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Keep ETP on Standard:</strong> Leave Firefox Enhanced Tracking Protection on <em>Standard</em> and avoid stacking extra adblockers on YouTube so filter layers do not collide.</li><li><strong>Firefox on iOS vs Android:</strong> On Android, Firefox uses Mozilla&rsquo;s GeckoView engine with full AMO extension support. On iOS/iPadOS, Apple forces third-party browsers onto WebKit (<code>WKWebView</code>), so Firefox iOS cannot load desktop <code>.xpi</code> extensions (on iPhone &amp; iPad, use SWEEPR Deepblock v1.4.1&rsquo;s native Apple Safari Web Extension instead).</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock work on Firefox for Android?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. Firefox for Android officially supports signed Mozilla Add-ons (.xpi) extensions on GeckoView 128.0+, making it the safest mobile migration target after Kiwi Browser&rsquo;s archival.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why does Firefox stay unaffected by Chrome Manifest V3 shutdowns?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Mozilla Firefox runs its own Gecko engine and continues supporting WebExtensions APIs independently of Google Chrome&rsquo;s MV2 deprecation schedule.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Should I set Firefox Enhanced Tracking Protection to Strict alongside an extension?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Standard is usually better when running a dedicated ad blocker—Strict mode can break embedded logins or comments while adding overlapping rules.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,36 +234,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Firefox for iOS / iPadOS</td><td class="px-4 py-3.5 text-gray-700">Apple WKWebView (No .xpi API)</td><td class="px-4 py-3.5 text-gray-700">Firefox iOS cannot load <code>.xpi</code> add-ons (Apple restricts third-party iOS browsers to WKWebView); use SWEEPR Deepblock v1.4.1&rsquo;s native Safari Web Extension on iOS instead</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Setup on Desktop &amp; Firefox for Android</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Desktop &amp; Mobile</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li><strong>Desktop (Windows, macOS, Linux):</strong> Confirm Firefox is on version <strong>128.0+</strong>, install from <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Mozilla Add-ons (AMO)</a>, and grant host permissions.</li>
-        <li><strong>Firefox for Android:</strong> Open Firefox Android &rarr; <strong>Menu &rarr; Extensions &rarr; Extensions Manager</strong> (or visit the <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">AMO listing</a> directly in Firefox Android) and tap <strong>Add to Firefox</strong>.</li>
-        <li>Leave Enhanced Tracking Protection on <strong>Standard</strong> (your no-card 7-day full Pro trial starts automatically upon install; activate your 5-device Pro key before day 7 to keep Pro unlocked), and verify blocking at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a> (see also <a href="/benchmarks" class="text-emerald-700 underline font-semibold">/benchmarks</a>).</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock work on Firefox for Android?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. Firefox for Android officially supports signed Mozilla Add-ons (.xpi) extensions on GeckoView 128.0+, making it the safest mobile migration target after Kiwi Browser&rsquo;s archival.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why does Firefox stay unaffected by Chrome Manifest V3 shutdowns?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Mozilla Firefox runs its own Gecko engine and continues supporting WebExtensions APIs independently of Google Chrome&rsquo;s MV2 deprecation schedule.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Should I set Firefox Enhanced Tracking Protection to Strict alongside an extension?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Standard is usually better when running a dedicated ad blocker—Strict mode can break embedded logins or comments while adding overlapping rules.</p>
-        </div>
       </div>
     </section>
 
@@ -276,6 +270,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

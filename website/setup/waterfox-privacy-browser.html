@@ -158,26 +158,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Waterfox Browser</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Gecko 128.0+ • Private Tabs Cookie Shield</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Waterfox Browser Ad Blocker Setup: Gecko 128.0+ &amp; Private Tab Guide</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Waterfox strips Mozilla telemetry and adds Oblivious DNS, but does not block video ads or auto-reject cookie walls. Add SWEEPR Deepblock v1.4.1 via Mozilla Add-ons on Waterfox 6.6+ (Gecko 128.0+).</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install via Mozilla AMO &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Waterfox removes Mozilla telemetry, but it does not block video ads or click Reject on cookie banners. Add Sweepr DeepBlock v1.4.1 from Firefox Add-ons on any Waterfox built on Firefox 128 or newer.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Waterfox in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Add Sweepr DeepBlock from Firefox Add-ons. You need a Waterfox built on Firefox 128 or newer (see <code>about:support</code>).<div class="mt-3"><a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Waterfox &rarr;</a></div></li>
+        <li>Open <code>about:addons</code>, pick Sweepr DeepBlock and set <strong>Run in Private Windows</strong> to <strong>Allow</strong>.</li>
+        <li>Keep Tracking Protection on Standard and run no other ad blocker. Your 7-day Pro trial starts on install, no card. Then open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a>.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Waterfox may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Waterfox needs Firefox 128 or newer underneath. Check about:support, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a>.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Does Waterfox Have a Built-In Ad Blocker?</h2>
@@ -188,6 +194,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Version Check &amp; Private Window Permission</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Gecko 128.0+ required:</strong> Check <code>about:support</code> to ensure you run a Waterfox 6.6+ / ESR 128+ release matching <code>strict_min_version: "128.0"</code>.</li><li><strong>Enable in Private Windows:</strong> Waterfox&rsquo;s isolated Private Tabs discard cookies each time. In <code>about:addons</code>, toggle <strong>Run in Private Windows &rarr; Allow</strong> for SWEEPR Deepblock so cookie walls auto-reject cleanly inside Private Tabs.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does Waterfox include a built-in ad blocker?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Waterfox includes Enhanced Tracking Protection and telemetry removal, but requires an add-on from AMO for full video ad blocking and cookie banner rejection.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why do cookie pop-ups keep returning in Waterfox Private Tabs?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Private Tabs discard consent cookies when closed, forcing websites to re-prompt every session. Enabling SWEEPR Deepblock in Private Windows auto-clicks Reject All automatically.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Which Waterfox version supports SWEEPR Deepblock v1.4.1?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Waterfox builds based on Gecko 128.0 or newer (Waterfox 6.6+ / ESR 128).</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -209,36 +233,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Waterfox + SWEEPR v1.4.1 (AMO)</td><td class="px-4 py-3.5 text-gray-700">36,019 static + 100 OTA rules + 229-parameter URL stripping</td><td class="px-4 py-3.5 text-gray-700">Auto-clicks Reject All in Private Tabs when Run in Private Windows is enabled</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Setup on Waterfox</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">3 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Check <code>about:support</code> in Waterfox to confirm a <strong>Gecko 128.0+</strong> engine base (Waterfox 6.6+ / ESR 128).</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Mozilla Add-ons (AMO)</a>, open <code>about:addons</code>, and set <strong>Run in Private Windows</strong> to <strong>Allow</strong>.</li>
-        <li>Keep Waterfox Tracking Protection on Standard (avoid stacking extra adblockers) and test at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does Waterfox include a built-in ad blocker?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Waterfox includes Enhanced Tracking Protection and telemetry removal, but requires an add-on from AMO for full video ad blocking and cookie banner rejection.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why do cookie pop-ups keep returning in Waterfox Private Tabs?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Private Tabs discard consent cookies when closed, forcing websites to re-prompt every session. Enabling SWEEPR Deepblock in Private Windows auto-clicks Reject All automatically.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Which Waterfox version supports SWEEPR Deepblock v1.4.1?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Waterfox builds based on Gecko 128.0 or newer (Waterfox 6.6+ / ESR 128).</p>
-        </div>
       </div>
     </section>
 
@@ -275,6 +269,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

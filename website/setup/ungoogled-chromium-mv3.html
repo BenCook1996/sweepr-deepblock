@@ -158,26 +158,33 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Ungoogled Chromium MV3</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Zero Google Services • Unpacked .ZIP or Store Bridge</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Ungoogled Chromium MV3 Setup (2026): Install Extensions Without Google Web Store</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Ungoogled Chromium removes Google Web Store integration and auto-updaters by design. Install SWEEPR Deepblock v1.4.1 using either our auditable offline .zip or the community NeverDecaf chromium-web-store bridge.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="/download" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Download Offline Extension (.zip) &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Ungoogled Chromium has no Chrome Web Store built in. Install Sweepr DeepBlock v1.4.1 from the offline ZIP, or through chromium-web-store, an add-on that lets Ungoogled Chromium use the Chrome Web Store.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Ungoogled Chromium</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li><strong>Option A:</strong> get the offline ZIP and unzip it to a folder you will keep.<div class="mt-3"><a href="/download" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Get the offline ZIP &rarr;</a></div></li>
+        <li>Open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. A ZIP install does not update itself, so get the new ZIP when a new version comes out.</li>
+        <li><strong>Option B</strong>, instead of steps 1 and 2: open <code>chrome://flags/#extension-mime-request-handling</code>, set it to <strong>Always prompt for install</strong> and relaunch. Install <code>NeverDecaf/chromium-web-store</code> from its GitHub releases, then add Sweepr DeepBlock from the Chrome Web Store.</li>
+        <li>Your 7-day Pro trial starts on install, no card. Open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a> to check it is working.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Ungoogled Chromium may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">No built-in Chrome Web Store: load the ZIP, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a>.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: How Do You Install &amp; Update Extensions on Ungoogled Chromium?</h2>
@@ -188,6 +195,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Trade-Offs: CRX Proof Errors, Updates &amp; Pro Key Activation</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Fixing <code>CRX_REQUIRED_PROOF_MISSING</code>:</strong> Modern Ungoogled Chromium rejects direct <code>.crx</code> drops unless <code>#extension-mime-request-handling</code> is set to <em>Always prompt for install</em> (or you extract and load the unpacked folder via Developer Mode).</li><li><strong>Update maintenance:</strong> Unpacked <code>.zip</code> installs never contact Google servers, so you update the extension manually when new <code>v1.4.x</code> builds ship.</li><li><strong>No-card 7-day trial &amp; Pro key activation:</strong> All 36,019 static DNR rules execute 100% locally on-device. Every fresh install starts a no-card 7-day full Pro trial; after day 7, activating a Pro key performs a license verification check with a 7-day offline grace window.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why is the &quot;Add to Chrome&quot; button missing on Ungoogled Chromium?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Ungoogled Chromium intentionally strips Google Web Store binary hooks. You must either load extensions unpacked via Developer Mode or enable #extension-mime-request-handling with the NeverDecaf chromium-web-store bridge.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">How do I fix CRX_REQUIRED_PROOF_MISSING when installing .crx files?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Set chrome://flags/#extension-mime-request-handling to Always prompt for install and relaunch, or unzip the package from /download and use Load unpacked in Developer Mode.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">How do extension updates work on Ungoogled Chromium?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">With NeverDecaf/chromium-web-store, you receive update notifications and can re-install updated .crx packages cleanly. With an unpacked .zip, replace the local folder when a new version is published.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -209,36 +234,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Method B: #extension-mime-request-handling + NeverDecaf</td><td class="px-4 py-3.5 text-gray-700">Downloads signed .crx from CWS via bridge</td><td class="px-4 py-3.5 text-gray-700">Semi-automatic update badge &amp; 1-click .crx checks inside chrome://extensions</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Two Clean Ways to Install on Ungoogled Chromium</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">Choose Method A or B</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li><strong>Method A (Offline Unpacked ZIP):</strong> Download the extension archive from <a href="/download" class="text-emerald-700 underline font-semibold">/download</a>, unzip it to a permanent directory, open <code>chrome://extensions</code>, enable <strong>Developer mode</strong>, and click <strong>Load unpacked</strong>.</li>
-        <li><strong>Method B (Web Store Bridge):</strong> Open <code>chrome://flags/#extension-mime-request-handling</code>, set it to <strong>Always prompt for install</strong>, relaunch, install <code>NeverDecaf/chromium-web-store</code> from GitHub Releases, then install SWEEPR Deepblock from the Chrome Web Store.</li>
-        <li>Your no-card 7-day full Pro trial starts automatically on install (activate a Pro license key inside the popup before day 7 to keep Pro unlocked) and test network + cookie blocking at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why is the &quot;Add to Chrome&quot; button missing on Ungoogled Chromium?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Ungoogled Chromium intentionally strips Google Web Store binary hooks. You must either load extensions unpacked via Developer Mode or enable #extension-mime-request-handling with the NeverDecaf chromium-web-store bridge.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">How do I fix CRX_REQUIRED_PROOF_MISSING when installing .crx files?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Set chrome://flags/#extension-mime-request-handling to Always prompt for install and relaunch, or unzip the package from /download and use Load unpacked in Developer Mode.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">How do extension updates work on Ungoogled Chromium?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">With NeverDecaf/chromium-web-store, you receive update notifications and can re-install updated .crx packages cleanly. With an unpacked .zip, replace the local folder when a new version is published.</p>
-        </div>
       </div>
     </section>
 
@@ -275,6 +270,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

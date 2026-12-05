@@ -158,26 +158,33 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Google Chrome MV3</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Chrome 116+ &amp; ChromeOS • Manifest V3 Native</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Google Chrome Manifest V3 Ad Blocker Setup (Chrome &amp; ChromeOS)</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Chrome retired Manifest V2 extensions including classic uBlock Origin. Configure SWEEPR Deepblock v1.4.1 on Chrome 116+ and Chromebooks with 36,019 static C++ DNR rules, cookie banner rejection, and tab hibernation.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Chrome Web Store &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Chrome has switched off the old uBlock Origin. Sweepr DeepBlock was built for the new rules: 36,019 of them stop ads before they load. It also clicks Reject on cookie banners and sleeps tabs after 10 idle minutes, on Chrome 116+ and Chromebooks.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Chrome in 4 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Add Sweepr DeepBlock from the Chrome Web Store. It needs Chrome 116 or newer, on a PC, Mac or Chromebook.<div class="mt-3"><a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Chrome &rarr;</a></div></li>
+        <li>Click the puzzle icon and pin Sweepr DeepBlock. Your 7-day Pro trial has already started. No card needed.</li>
+        <li>Run one blocker only. Turn off any other ad blocker in <code>chrome://extensions</code>, or YouTube can show its warning.</li>
+        <li>Open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a> to check it is working.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Chrome may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Check <code>chrome://extensions</code> shows one ad blocker switched on, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a>.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: What Works on Chrome After Manifest V2 Was Retired?</h2>
@@ -188,6 +195,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Comparison vs Free uBlock Origin Lite &amp; Non-Stacking Rule</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>SWEEPR vs uBlock Origin Lite (uBOL):</strong> uBOL is an excellent free open-source static MV3 filter—see our honest <a href="/vs/ublock-origin-lite" class="text-amber-900 underline font-semibold">uBOL comparison</a>. SWEEPR Deepblock adds programmatic Shadow-DOM cookie &ldquo;Reject All&rdquo; clicking with scroll-unlock, interactive Element Zapper, OTA delta rule updates, and 10-minute <code>chrome.tabs.discard</code> tab hibernation under a 5-device Pro license (£1.99 1st mo intro / £29.99 yr).</li><li><strong>Never stack MV3 blockers:</strong> Do not run uBOL, ABP, or AdGuard alongside SWEEPR in Chrome—stacking causes YouTube anti-adblock warnings.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why did Google Chrome disable classic uBlock Origin (Manifest V2)?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Google deprecated the MV2 webRequestBlocking API in favor of Manifest V3 declarativeNetRequest, requiring extensions to migrate to declarative rulesets.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">How does SWEEPR Deepblock differ from uBlock Origin Lite on Chrome MV3?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">uBlock Origin Lite is a free open-source static filter. SWEEPR Deepblock adds programmatic Shadow-DOM cookie banner Reject-All clicking with scroll-unlock, an interactive Element Zapper, 100 OTA delta rules, and 10-minute Total Tab &amp; RAM Tamer hibernation across 5 devices.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does this Chrome setup work identically on ChromeOS Chromebooks?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. Chromebooks running ChromeOS 116+ use the exact same Chrome Web Store MV3 runtime and benefit immediately from 10-minute idle tab discarding on 4 GB / 8 GB devices.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,37 +235,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">SWEEPR Deepblock v1.4.1 (CWS)</td><td class="px-4 py-3.5 text-gray-700">36,019 static + 100 OTA rules, CMP Reject-All, Zapper, Alt+Shift+Z</td><td class="px-4 py-3.5 text-gray-700">Pro license (£1.99 intro / £4.99 mo / £29.99 yr) across 5 devices</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Chrome &amp; ChromeOS MV3 Setup</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">4 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open <code>chrome://extensions</code> and disable or remove legacy MV2 blockers or other MV3 extensions so only one ad blocker runs.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> (works on Windows, macOS, Linux, and ChromeOS Chromebooks running Chrome 116+).</li>
-        <li>Click the puzzle icon, pin SWEEPR Deepblock to the toolbar—your no-card 7-day full Pro trial starts automatically on install (activate your Pro key before day 7, or click <strong>Details &rarr; Allow in Incognito</strong> if desired).</li>
-        <li>Verify network, cookie, and tracker rules at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a> and inspect <a href="/benchmarks" class="text-emerald-700 underline font-semibold">v1.4.1 Benchmarks</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why did Google Chrome disable classic uBlock Origin (Manifest V2)?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Google deprecated the MV2 webRequestBlocking API in favor of Manifest V3 declarativeNetRequest, requiring extensions to migrate to declarative rulesets.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">How does SWEEPR Deepblock differ from uBlock Origin Lite on Chrome MV3?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">uBlock Origin Lite is a free open-source static filter. SWEEPR Deepblock adds programmatic Shadow-DOM cookie banner Reject-All clicking with scroll-unlock, an interactive Element Zapper, 100 OTA delta rules, and 10-minute Total Tab &amp; RAM Tamer hibernation across 5 devices.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does this Chrome setup work identically on ChromeOS Chromebooks?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. Chromebooks running ChromeOS 116+ use the exact same Chrome Web Store MV3 runtime and benefit immediately from 10-minute idle tab discarding on 4 GB / 8 GB devices.</p>
-        </div>
       </div>
     </section>
 
@@ -277,6 +271,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

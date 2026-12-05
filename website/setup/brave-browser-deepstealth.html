@@ -158,26 +158,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Brave Browser Setup</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Brave Shields • Anti-Stacking Advisory</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Brave Browser Setup (2026): Non-Stacking Shields Guide, Cookie Auto-Reject &amp; Tab Tamer</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Brave already includes a fast Rust-based ad blocker. Never stack Brave Aggressive Shields with another network blocker—here is when Brave Shields alone is enough and how to add SWEEPR Deepblock cleanly without breaking YouTube.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Chrome Web Store &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Brave Shields already blocks most ads and can hide cookie notices. If that is enough, you do not need me. Add Sweepr DeepBlock if you want Reject clicked for you on 160 cookie consent tools, and set Shields to Standard first.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Brave in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Set Shields to <strong>Standard</strong> in <code>brave://settings/shields</code>, not Aggressive. Then add Sweepr DeepBlock from the Chrome Web Store.<div class="mt-3"><a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Brave &rarr;</a></div></li>
+        <li>On youtube.com, click the Brave lion icon. If you want Sweepr DeepBlock to handle YouTube alone, turn Shields off for that site.</li>
+        <li>Your 7-day Pro trial starts on install, no card. Then open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a> with Shields on Standard to check only one blocker is running.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Brave may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Set Shields to Standard first, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a> in Brave to see what Sweepr DeepBlock adds.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Should You Stack SWEEPR Deepblock on Top of Brave Shields?</h2>
@@ -188,6 +194,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Candid Guidance: When Brave Shields Alone Is Enough</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Built-in Rust Shields already cover basics:</strong> If you only need network ad/tracker blocking and do not want 5-device cross-browser sync (Chrome, Edge, Firefox, Opera), interactive Element Zapper, or <code>chrome.tabs.discard</code> tab hibernation, Brave Aggressive Shields + <code>EasyList Cookie</code> may be all you need—read our <a href="/vs/brave-shields" class="text-amber-900 underline font-semibold">SWEEPR vs Brave Shields comparison</a>.</li><li><strong>Focused v1.4.1 scope:</strong> On Brave, the part I built adds to Shields: it clicks Reject on 160 cookie consent tools, cuts 229 tracking tags from links, and lets you zap page elements you pick. There is no shopping-review scanner.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why should I avoid running SWEEPR Deepblock alongside Brave Aggressive Shields?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Dual scriptlet and cosmetic injection causes race conditions on video players and triggers YouTube anti-adblock walls.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">What does SWEEPR Deepblock add that Brave Shields does not do natively?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Programmatic Shadow-DOM Reject-All cookie clicking with scroll-unlock, an interactive Element Zapper, Alt+Shift+Z idle tab hibernation (chrome.tabs.discard), and a single 5-device Pro license shared with Chrome, Edge, Firefox, and Opera.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">What should I change if YouTube shows an adblock warning on Brave?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Click the Brave Lion icon on youtube.com to turn Shields OFF so only one blocker runs, clear youtube.com cookies, and reload.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,36 +234,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Brave Standard / YouTube Shields OFF + SWEEPR</td><td class="px-4 py-3.5 text-gray-700">Single active blocker; zero scriptlet race</td><td class="px-4 py-3.5 text-gray-700">Shadow-DOM Reject-All + Element Zapper + Alt+Shift+Z Tab Tamer (5 devices)</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Non-Stacking Setup on Brave</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">3 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open <code>brave://settings/shields</code> and set Trackers &amp; ads blocking to <strong>Standard</strong> (avoid Aggressive when running any blocker extension). On <code>youtube.com</code>, click the Brave Lion icon and toggle Shields <strong>OFF</strong> if letting SWEEPR handle YouTube stealth solo.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> (Chromium 116+).</li>
-        <li>Your no-card 7-day full Pro trial starts automatically on install (with automated cookie banner rejection, URL tracking parameter stripping, Element Zapper, and <code>Alt+Shift+Z</code> Tab &amp; RAM Tamer active; activate your Pro key before day 7 to keep Pro unlocked), then verify at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why should I avoid running SWEEPR Deepblock alongside Brave Aggressive Shields?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Dual scriptlet and cosmetic injection causes race conditions on video players and triggers YouTube anti-adblock walls.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">What does SWEEPR Deepblock add that Brave Shields does not do natively?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Programmatic Shadow-DOM Reject-All cookie clicking with scroll-unlock, an interactive Element Zapper, Alt+Shift+Z idle tab hibernation (chrome.tabs.discard), and a single 5-device Pro license shared with Chrome, Edge, Firefox, and Opera.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">What should I change if YouTube shows an adblock warning on Brave?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Click the Brave Lion icon on youtube.com to turn Shields OFF so only one blocker runs, clear youtube.com cookies, and reload.</p>
-        </div>
       </div>
     </section>
 
@@ -276,6 +270,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

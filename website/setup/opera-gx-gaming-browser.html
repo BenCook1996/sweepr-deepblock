@@ -158,26 +158,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Opera &amp; Opera GX</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Opera Add-ons • Gaming Wiki &amp; YouTube Guide</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Opera &amp; Opera GX Ad Blocker Setup (2026): Replace Native Shields &amp; Tame Wiki RAM</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Opera GX’s built-in ad blocker triggers YouTube adblock walls and misses multi-layer cookie pop-ups on gaming wikis. Turn off Opera’s native toggle, clear YouTube cookies, and install SWEEPR Deepblock from official Opera Add-ons.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://addons.opera.com/en/extensions/details/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Opera Add-ons &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">If YouTube shows 'Ad blockers are not allowed' in Opera GX, turn off Block ads in Settings (Alt+P) and run one blocker. Sweepr DeepBlock also clicks Reject on cookie pop-ups on game wikis.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Opera or Opera GX in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Add Sweepr DeepBlock from Opera Add-ons. It works in Opera and Opera GX.<div class="mt-3"><a href="https://addons.opera.com/en/extensions/details/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Opera &rarr;</a></div></li>
+        <li>Open Settings (<code>Alt+P</code> in both Opera and Opera GX), then <strong>Privacy protection</strong>. Turn off <em>Block ads</em> and <em>Block trackers</em>, so only one blocker runs.</li>
+        <li>If YouTube already showed a warning, clear cookies and site data for <code>youtube.com</code> and <code>google.com</code>, then restart Opera. Your 7-day Pro trial starts on install, no card. Then open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a>.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Opera may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Turn off GX's own Block ads in Settings (Alt+P) first, then run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a>.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: How to Replace Opera GX’s Built-In Blocker Without YouTube Warnings</h2>
@@ -188,6 +194,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Caveats: Native Stacking, GX Control &amp; Twitch SSAI</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Never stack Opera&rsquo;s native blocker:</strong> Leaving Opera GX&rsquo;s built-in <em>Block ads</em> ON alongside SWEEPR causes duplicate YouTube scriptlet collisions.</li><li><strong>GX Control vs Tab Hibernation:</strong> GX Control caps total browser RAM externally, which can throttle active game-guide tabs. Total Tab &amp; RAM Tamer uses <code>chrome.tabs.discard</code> after 10 minutes idle (<code>Alt+Shift+Z</code>) so heavy Fandom/wiki tabs release memory cleanly while keeping pinned and audio tabs active.</li><li><strong>Twitch SSAI caveat:</strong> Server-stitched Twitch mid-roll video streams require dedicated player-proxy/scriptlet handling beyond standard MV3 DNR rules; see our <a href="/guides/how-to-block-twitch-midroll-commercials-without-black-screen" class="text-amber-900 underline font-semibold">Twitch Mid-Roll Guide</a> for honest trade-offs.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why does YouTube show &quot;Ad blockers are not allowed&quot; on Opera GX?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Opera&rsquo;s built-in ad blocker relies on delayed filter updates and causes scriptlet conflicts when stacked with extensions. Disabling Opera&rsquo;s native toggle, clearing youtube.com cookies, and running a single blocker resolves the stale detection flag.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Should I install SWEEPR from Opera Add-ons or the Chrome Web Store?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Use the official Opera Add-ons listing for direct native Opera updates without needing third-party store bridges.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock conflict with Opera GX Control RAM Limiter?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. GX Control enforces an external OS process ceiling, while SWEEPR&rsquo;s Tab &amp; RAM Tamer uses chrome.tabs.discard on individual dormant tabs after 10 minutes idle.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,36 +234,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Opera (Native OFF) + SWEEPR v1.4.1</td><td class="px-4 py-3.5 text-gray-700">36,019 static + 100 OTA rules + CMP auto-reject via Opera Add-ons</td><td class="px-4 py-3.5 text-gray-700">Alt+Shift+Z discards idle wiki tabs cleanly alongside GX Control</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Setup on Opera &amp; Opera GX</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">3 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open Opera GX <strong>Settings (<code>Alt+P</code>) &rarr; Privacy protection</strong> and toggle <strong>OFF</strong> <em>Block ads</em> and <em>Block trackers</em>.</li>
-        <li>Clear cookies and site data for <code>youtube.com</code> and <code>google.com</code>, then restart Opera GX.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from <a href="https://addons.opera.com/en/extensions/details/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Opera Add-ons</a> (your no-card 7-day full Pro trial starts automatically on install; activate your Pro key before day 7), and verify at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why does YouTube show &quot;Ad blockers are not allowed&quot; on Opera GX?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Opera&rsquo;s built-in ad blocker relies on delayed filter updates and causes scriptlet conflicts when stacked with extensions. Disabling Opera&rsquo;s native toggle, clearing youtube.com cookies, and running a single blocker resolves the stale detection flag.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Should I install SWEEPR from Opera Add-ons or the Chrome Web Store?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Use the official Opera Add-ons listing for direct native Opera updates without needing third-party store bridges.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock conflict with Opera GX Control RAM Limiter?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. GX Control enforces an external OS process ceiling, while SWEEPR&rsquo;s Tab &amp; RAM Tamer uses chrome.tabs.discard on individual dormant tabs after 10 minutes idle.</p>
-        </div>
       </div>
     </section>
 
@@ -276,6 +270,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

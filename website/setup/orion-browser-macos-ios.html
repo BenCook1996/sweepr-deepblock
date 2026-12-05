@@ -158,26 +158,33 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Orion Browser (macOS)</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">macOS WebKit Bridge • iOS WKWebView Reality Check</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Orion Browser Ad Blocker (macOS &amp; iOS): WebKit Extension Reality &amp; Setup Guide</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Kagi Orion runs Chrome and Firefox extensions on macOS via a custom WebKit compatibility layer—but Apple forces Orion iOS into a WKWebView sandbox that breaks desktop MV3/WebRequest extensions.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install via Mozilla AMO (macOS) &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">On a Mac, Orion can install Firefox and Chrome add-ons. Its support is still marked experimental, so run the 8-point test lab after you install.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Orion for Mac in 4 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>In Orion, open <strong>Settings, Advanced</strong> and turn on <strong>Firefox Extensions</strong>. Then add Sweepr DeepBlock from Firefox Add-ons.<div class="mt-3"><a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Orion &rarr;</a></div></li>
+        <li>Prefer Chrome add-ons? Turn on <strong>Chrome Extensions</strong> in the same menu and add it from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> instead.</li>
+        <li>Turn off Orion&rsquo;s own Content Blocker, for all sites or per site, so two blockers do not clash on YouTube.</li>
+        <li>Your 7-day Pro trial starts on install, no card. Then open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a>.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Orion may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Orion's add-on support is marked experimental. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a> on your Mac after you install.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Why Extensions Work on Orion macOS While Orion iOS Breaks Them</h2>
@@ -188,6 +195,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Honest Caveats: Orion iOS WKWebView &amp; Built-In Blocker Conflicts</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Orion iOS limitation:</strong> As confirmed across <code>r/OrionBrowser</code>, desktop adblockers synced or installed on Orion iOS cannot reliably execute background filter updates inside <code>WKWebView</code>. On iPhone and iPad, rely on Orion&rsquo;s native Content Blocker instead.</li><li><strong>macOS WebKit API differences:</strong> Because Orion uses WebKit rather than Chromium Blink or Mozilla Gecko, some Chromium-specific tab discard behaviors differ from Chrome/Firefox. Always disable Orion&rsquo;s built-in Content Blocker on sites where SWEEPR Deepblock is active to prevent double-blocking conflicts.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Why do macOS Orion extensions fail or behave differently on Orion iOS?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Apple requires all third-party iOS browsers to use WKWebView, which does not expose the full desktop WebExtension background/declarativeNetRequest runtime used by Chrome and Firefox add-ons.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Should I run Orion built-in Content Blocker alongside SWEEPR Deepblock on macOS?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Running two active blockers simultaneously can trigger anti-adblock checks on streaming sites. Choose either Orion&rsquo;s built-in blocker or SWEEPR Deepblock.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Is SWEEPR Deepblock available on iOS or as an Apple DNS profile?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">SWEEPR Deepblock v1.4.1 ships a native Apple Safari Web Extension for macOS &amp; iOS (alongside Chromium 116+ desktop and Gecko 128.0+ desktop/Android browsers), while Orion browser itself is unsupported on iOS WKWebView and SWEEPR Deepblock does not ship an encrypted DNS proxy.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,36 +235,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Orion macOS + SWEEPR Deepblock v1.4.1</td><td class="px-4 py-3.5 text-gray-700">WebKit Chrome/Firefox bridge (36,019 static rules + CMP reject)</td><td class="px-4 py-3.5 text-gray-700">Install from AMO or CWS on macOS; disable Orion built-in blocker to avoid stacking</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Setup on Orion for macOS</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">macOS Only</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open <strong>Orion &rarr; Settings &rarr; Advanced</strong> on macOS and toggle on <strong>Firefox Extensions</strong> (and/or Chrome Extensions).</li>
-        <li>Disable Orion&rsquo;s built-in Content Blocker globally or per-site before testing an extension so two blockers do not race on YouTube.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from <a href="https://addons.mozilla.org/firefox/addon/sweepr-deepblock/" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Mozilla Add-ons (AMO)</a> or the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> (your no-card 7-day full Pro trial starts automatically on install; activate your Pro key before day 7), and test at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Why do macOS Orion extensions fail or behave differently on Orion iOS?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Apple requires all third-party iOS browsers to use WKWebView, which does not expose the full desktop WebExtension background/declarativeNetRequest runtime used by Chrome and Firefox add-ons.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Should I run Orion built-in Content Blocker alongside SWEEPR Deepblock on macOS?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Running two active blockers simultaneously can trigger anti-adblock checks on streaming sites. Choose either Orion&rsquo;s built-in blocker or SWEEPR Deepblock.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Is SWEEPR Deepblock available on iOS or as an Apple DNS profile?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">SWEEPR Deepblock v1.4.1 ships a native Apple Safari Web Extension for macOS &amp; iOS (alongside Chromium 116+ desktop and Gecko 128.0+ desktop/Android browsers), while Orion browser itself is unsupported on iOS WKWebView and SWEEPR Deepblock does not ship an encrypted DNS proxy.</p>
-        </div>
       </div>
     </section>
 
@@ -276,6 +271,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

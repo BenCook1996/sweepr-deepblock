@@ -158,26 +158,33 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Arc Browser (Win &amp; Mac)</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Windows &amp; macOS • Dec 22, 2026 Sunset Advisory</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Arc Browser Ad Blocker (Win &amp; Mac) + Dec 2026 Sunset &amp; Zen Migration Guide</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Arc does not ship a built-in ad blocker, and The Browser Company has scheduled Arc’s permanent shutdown for December 22, 2026. Here is how to block ads and tame Space RAM today—and transfer your license seamlessly.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Chrome Web Store &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Arc has no ad blocker of its own, and it stops working on 22 December 2026. Here is how to block ads in it until then, and move the same licence to Zen after.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Arc in 4 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Add Sweepr DeepBlock from the Chrome Web Store. Arc uses Chrome add-ons on Windows and Mac.<div class="mt-3"><a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Arc &rarr;</a></div></li>
+        <li>Open <code>arc://extensions</code> and turn off any other ad blocker. Then click <strong>Details</strong>, then <strong>Allow in Incognito</strong>, so private windows are covered too.</li>
+        <li>Press <code>Alt+Shift+Z</code> (Control+Shift+Z on a Mac) to sleep background tabs now, or let them sleep after 10 idle minutes. Your pinned tabs stay in the sidebar.</li>
+        <li>Export your Arc data before 15 December 2026. Then follow the <a href="/setup/zen-browser-privacy-tabs" class="text-emerald-700 underline font-semibold">Zen setup guide</a> and use the same licence there.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Arc may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Arc stops working on 22 December 2026. Until then, run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a> in Arc to check what gets through.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Does Arc Have a Built-In Blocker, and What Happens on Dec 22, 2026?</h2>
@@ -188,6 +195,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Critical Migration &amp; Memory Caveats for Arc Users</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>December 22, 2026 kill-switch:</strong> The Browser Company has scheduled Arc to shut down on December 22, 2026. Export pinned tabs and Spaces before then. Users on <code>r/ArcBrowser</code> largely favor <a href="/setup/zen-browser-privacy-tabs" class="text-emerald-700 underline font-semibold">Zen Browser</a> for vertical tabs and Workspaces without AI-first bloat.</li><li><strong>Space RAM growth:</strong> Open Spaces keep Chromium tabs alive in memory. SWEEPR&rsquo;s Total Tab &amp; RAM Tamer (<code>Alt+Shift+Z</code>) calls <code>chrome.tabs.discard</code> on tabs idle for 10+ minutes while protecting pinned, active, audio, and form-dirty tabs.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does Arc Browser come with a built-in ad blocker?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Unlike Brave or Vivaldi, Arc has no native ad-blocking engine and requires an extension from the Chrome Web Store.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">What happens to Arc Browser on December 22, 2026?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">The Browser Company has scheduled Arc to shut down on December 22, 2026. Existing Chromium extensions can be moved to Dia, Chrome, or replaced via Mozilla AMO on Zen Browser.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does my SWEEPR Deepblock Pro key transfer from Arc to Zen Browser?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. One Pro license activates up to 5 browsers across Chrome Web Store, Edge Add-ons, Opera Add-ons, and Mozilla Add-ons.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,37 +235,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Post-Sunset: Zen Browser</td><td class="px-4 py-3.5 text-gray-700">Mozilla Add-ons (.xpi, Gecko 128.0+)</td><td class="px-4 py-3.5 text-gray-700">Same 5-device Pro license transfers directly to Zen vertical tabs &amp; Split View</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">How to Configure Arc Now &amp; Prepare Your Migration</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">4 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open <code>arc://extensions</code> on Windows 11 or macOS and remove any conflicting or stale ad blockers.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a>, then click <strong>Details &rarr; Allow in Incognito</strong> so Little Arc and Private Spaces stay filtered.</li>
-        <li>Press <code>Alt+Shift+Z</code> (or let the 10-minute auto-snooze run) to discard dormant background tabs without losing your pinned sidebar tabs.</li>
-        <li>Before December 22, 2026, export your Arc bookmarks/Spaces and follow our <a href="/setup/zen-browser-privacy-tabs" class="text-emerald-700 underline font-semibold">Zen Browser Setup Guide</a> to migrate your 5-device license.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does Arc Browser come with a built-in ad blocker?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Unlike Brave or Vivaldi, Arc has no native ad-blocking engine and requires an extension from the Chrome Web Store.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">What happens to Arc Browser on December 22, 2026?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">The Browser Company has scheduled Arc to shut down on December 22, 2026. Existing Chromium extensions can be moved to Dia, Chrome, or replaced via Mozilla AMO on Zen Browser.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does my SWEEPR Deepblock Pro key transfer from Arc to Zen Browser?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. One Pro license activates up to 5 browsers across Chrome Web Store, Edge Add-ons, Opera Add-ons, and Mozilla Add-ons.</p>
-        </div>
       </div>
     </section>
 
@@ -287,6 +281,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">

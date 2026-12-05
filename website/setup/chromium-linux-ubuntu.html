@@ -158,26 +158,32 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
-<header class="space-y-4">
+    <header class="space-y-4">
       <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/setup" class="text-emerald-700 hover:underline font-medium">Browser Setups</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Chromium Linux</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Ubuntu Snap • Flatpak • Arch/CachyOS • Raspberry Pi</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Chromium on Linux Setup: Ubuntu Snap, Flatpak, Arch &amp; Raspberry Pi</h1>
-      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Ubuntu Snap, Flatpak, Fedora RPM, Arch/CachyOS, and Raspberry Pi OS Chromium builds all run standard Manifest V3 extensions inside Chromium’s sandbox—requiring zero root permissions or native messaging hosts.</p>
-      <div class="flex flex-wrap gap-3 pt-2">
-        <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Install from Chrome Web Store &rarr;</a>
-        <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Verify in Live Test Lab</a>
-        <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">Pro Plans (£1.99 Intro)</a>
-      </div>
+      <p class="text-base sm:text-lg text-gray-600 leading-relaxed max-w-3xl">Sweepr DeepBlock is a standard Manifest V3 extension, so Snap, Flatpak, Fedora, Arch and Raspberry Pi OS Chromium can all install it. It needs no root and no helper app.</p>
     </header>
+
+    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight mb-4">Install on Linux Chromium in 3 steps</h2>
+      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
+        <li>Add Sweepr DeepBlock from the Chrome Web Store. You need Chromium 116 or newer (see <code>chrome://version</code>).<div class="mt-3"><a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Add to Chromium &rarr;</a></div></li>
+        <li>No store in your build? Use the offline ZIP from the <a href="/download" class="text-emerald-700 underline font-semibold">download page</a>. Unzip it, open <code>chrome://extensions</code>, turn on <strong>Developer mode</strong> and click <strong>Load unpacked</strong>. A ZIP install does not update itself, so get the new ZIP when a new version comes out.</li>
+        <li>Your 7-day Pro trial starts on install, no card. Open the <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8-point test lab</a> to check it is working, and the <a href="/tools/browser-ram-calculator" class="text-emerald-700 underline font-semibold">Browser RAM Calculator</a> to see what tab sleep saves.</li>
+      </ol>
+      <p class="mt-4 text-sm text-gray-600 leading-relaxed">Chromium may warn you that Sweepr DeepBlock can read and change data on all sites. That is how it blocks ads and clicks Reject on cookie banners. Filtering runs on your device, and I do not see the pages you visit. <a href="/privacy" class="text-emerald-700 underline font-semibold">Read my privacy policy</a>.</p>
+    </section>
+
+    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
+      <p class="mt-1 text-gray-700 leading-relaxed">Snap and Flatpak Chromium run it with no root. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point test lab</a> to check your build.</p>
+    </div>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Direct Answer: Does SWEEPR Deepblock Work Inside Ubuntu Snap &amp; Flatpak Chromium?</h2>
@@ -188,6 +194,24 @@
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Distro Store Access &amp; Low-RAM Raspberry Pi Tips</h2>
       <div><ul class="list-disc list-inside space-y-1.5"><li><strong>Distros without Web Store access:</strong> If your hardened Linux Chromium package disables Chrome Web Store endpoints, download our offline archive from <a href="/download" class="text-emerald-700 underline font-semibold">/download</a> and load it via <code>chrome://extensions</code> Developer Mode.</li><li><strong>Raspberry Pi &amp; low-RAM laptops:</strong> On 2 GB–4 GB ARM64 boards (Raspberry Pi 4/5) or lightweight CachyOS/Arch Wayland setups, enable Total Tab &amp; RAM Tamer (10-minute idle <code>chrome.tabs.discard</code>) to keep open tabs from triggering OOM freezes.</li></ul></div>
     </div>
+
+    <section class="space-y-3">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
+      <div class="space-y-3">
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Does Ubuntu Snap or Flatpak AppArmor block SWEEPR Deepblock?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. SWEEPR Deepblock requires zero native messaging host binaries and runs completely inside Chromium&rsquo;s standard MV3 extension sandbox.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">Can I use this on Arch, CachyOS, or Raspberry Pi OS Chromium?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. Any Chromium 116+ build on x86_64 or ARM64 runs the exact same CWS package or unpacked archive.</p>
+        </div>
+      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
+          <h3 class="text-base font-bold text-gray-900">What if my Linux Chromium build disables Chrome Web Store access?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Download the offline extension .zip from /download, extract it locally, turn on Developer mode in chrome://extensions, and choose Load unpacked.</p>
+        </div>
+      </div>
+    </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
@@ -210,36 +234,6 @@
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Raspberry Pi OS Chromium (ARM64)</td><td class="px-4 py-3.5 text-gray-700">ARM64 Debian package</td><td class="px-4 py-3.5 text-gray-700">Chrome Web Store or unpacked .zip; pair with Alt+Shift+Z tab sleep</td></tr>
           </tbody>
         </table>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Step-by-Step Setup on Linux Chromium</h2>
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800 shrink-0">3 Steps</span>
-      </div>
-      <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-gray-700 leading-relaxed">
-        <li>Open <code>chrome://version</code> and confirm Chromium <strong>116 or newer</strong> on Ubuntu Snap, Flatpak, Debian, Fedora, Arch/CachyOS, or Raspberry Pi OS.</li>
-        <li>Install SWEEPR Deepblock v1.4.1 from the <a href="https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc" target="_blank" rel="noopener noreferrer" class="text-emerald-700 underline font-semibold">Chrome Web Store</a> (or extract the offline <code>.zip</code> from <a href="/download" class="text-emerald-700 underline font-semibold">/download</a> and click <strong>Load unpacked</strong> in <code>chrome://extensions</code> Developer Mode if store access is stripped).</li>
-        <li>Your no-card 7-day full Pro trial starts automatically on install (activate your Pro key before day 7 to keep Pro unlocked), test tab memory impact with our <a href="/tools/browser-ram-calculator" class="text-emerald-700 underline font-semibold">Browser RAM Calculator</a>, and verify rules at <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Live Anti-Detection Test Lab</a>.</li>
-      </ol>
-    </section>
-
-    <section class="space-y-3">
-      <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
-      <div class="space-y-3">
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does Ubuntu Snap or Flatpak AppArmor block SWEEPR Deepblock?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. SWEEPR Deepblock requires zero native messaging host binaries and runs completely inside Chromium&rsquo;s standard MV3 extension sandbox.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Can I use this on Arch, CachyOS, or Raspberry Pi OS Chromium?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. Any Chromium 116+ build on x86_64 or ARM64 runs the exact same CWS package or unpacked archive.</p>
-        </div>
-      <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">What if my Linux Chromium build disables Chrome Web Store access?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Download the offline extension .zip from /download, extract it locally, turn on Developer mode in chrome://extensions, and choose Load unpacked.</p>
-        </div>
       </div>
     </section>
 
@@ -276,6 +270,7 @@
       </a>
       </div>
     </section>
+
       <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
       <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
