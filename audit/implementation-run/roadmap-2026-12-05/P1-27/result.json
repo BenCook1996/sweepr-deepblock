@@ -1,0 +1,97 @@
+{
+ "id": "P1-27",
+ "status": "done",
+ "completedAt": "2026-12-05 06:25 UTC",
+ "statusNote": "/de, /fr and /es now have translated nav, dropdown, drawer, footer, sticky bar and consent bar, locale number and EUR price formats from PRICING_BY_CURRENCY, a 2-CTA hero and technical sections in <details>, with head, hreflang, canonicals and noindex unchanged. en-au/ca/ie/nz lost the 'Staged Geo Guide' label, the broken h2 and the unproven paragraph, and stay noindex.",
+ "ownerStep": "On deploy day set the PENDING notes.md P1-27 row date and add the GA4 annotation (TR-45); get a signed native-speaker review of /de /fr /es before lifting noindex; stage title/h1 changes per TR-43; decide en-* rewrite vs merge at Gate 3; do not run seo:build-eu until the stale generator is updated.",
+ "review": "2 rounds; critic caught the translated sticky bar breaking at 320-360px (clipped subtitle, truncated brand, 117px bar), fixed with a narrow-screen CSS rule and re-measured passing at 320/360/390 on de/fr/es.",
+ "commits": [
+  "5852ef6"
+ ],
+ "regrades": [
+  {
+   "slug": "de",
+   "to": "D",
+   "why": "Chrome translated and formats fixed; jargon-heavy body copy, mixed brand spellings, misleading region badges and English-only checkout keep the grade.",
+   "resolved": [
+    "Keep Voice Consistent, Adapt Tone to Context (nav, drawer, footer, sticky bar)",
+    "Jakob's Law (number and EUR price format)",
+    "Choice Overload (4 hero CTAs)",
+    "Text under 12px (badge and sticky subtitle)",
+    "deleteList: '36,019 Static Rules' English badge",
+    "deleteList: suite and Test Lab hero buttons",
+    "de-AT9 price label"
+   ]
+  },
+  {
+   "slug": "fr",
+   "to": "D",
+   "why": "Chrome translated and formats fixed; jargon-heavy body copy, mixed brand spellings, misleading region badges and English-only checkout keep the grade.",
+   "resolved": [
+    "Keep Voice Consistent, Adapt Tone to Context (nav, drawer, footer, sticky bar)",
+    "Jakob's Law (number and EUR price format)",
+    "Choice Overload (4 hero CTAs)",
+    "Text under 12px (badge and sticky subtitle)",
+    "deleteList: '36,019 Static Rules' English badge",
+    "deleteList: suite and Test Lab hero buttons",
+    "fr-AT8 'Pur Abo' heading",
+    "fr-AT9 English guide link label"
+   ]
+  },
+  {
+   "slug": "es",
+   "to": "D",
+   "why": "Chrome translated and formats fixed; jargon-heavy body copy, mixed brand spellings, misleading region badges and English-only checkout keep the grade.",
+   "resolved": [
+    "Keep Voice Consistent, Adapt Tone to Context (nav, drawer, footer, sticky bar)",
+    "Jakob's Law (number and EUR price format)",
+    "Choice Overload (4 hero CTAs)",
+    "Text under 12px (badge and sticky subtitle)",
+    "deleteList: '36,019 Static Rules' English badge",
+    "deleteList: suite and Test Lab hero buttons",
+    "es-AT7 price microcopy",
+    "es-AT8 English Test Lab button"
+   ]
+  },
+  {
+   "slug": "en-au",
+   "to": "D",
+   "why": "Planning label, h2 grammar and unproven paragraph fixed; near-duplicate drafts and other open issues keep the grade (held for Gate 3).",
+   "resolved": [
+    "deleteList: 'Staged Geo Guide' internal label",
+    "AT4 h2 grammar",
+    "AT5 unproven local-sites paragraph"
+   ]
+  },
+  {
+   "slug": "en-ca",
+   "to": "D",
+   "why": "Planning label, h2 grammar and unproven paragraph fixed; near-duplicate drafts and other open issues keep the grade (held for Gate 3).",
+   "resolved": [
+    "deleteList: 'Staged Geo Guide' internal label",
+    "AT4 h2 grammar",
+    "AT5 unproven local-sites paragraph"
+   ]
+  },
+  {
+   "slug": "en-ie",
+   "to": "D",
+   "why": "Planning label, h2 grammar and unproven paragraph fixed; near-duplicate drafts and other open issues keep the grade (held for Gate 3).",
+   "resolved": [
+    "deleteList: 'Staged Geo Guide' internal label",
+    "AT4 h2 grammar",
+    "AT5 unproven local-sites paragraph"
+   ]
+  },
+  {
+   "slug": "en-nz",
+   "to": "D",
+   "why": "Planning label, h2 grammar and unproven paragraph fixed; near-duplicate drafts and other open issues keep the grade (held for Gate 3).",
+   "resolved": [
+    "deleteList: 'Staged Geo Guide' internal label",
+    "AT4 h2 grammar",
+    "AT5 unproven local-sites paragraph"
+   ]
+  }
+ ]
+}

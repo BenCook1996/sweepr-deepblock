@@ -1,0 +1,240 @@
+{
+ "id": "P1-12",
+ "status": "done",
+ "completedAt": "2026-12-05 04:27 UTC",
+ "statusNote": "On 15 /setup pages the first screen is now the h1, a plain one-line answer and numbered install steps. Step 1 holds an 'Add to <browser>' store button, and a permission note sits under the steps. The Last verified card (ids and 'v1.4.1 release tests' kept) moves below the steps, the hero button row and 'Pro Plans (£1.99 Intro)' are removed, and architecture, table and FAQ follow. The architecture notes stay unfolded, not in <details>, because owner change P2-5 and 4 e2e tests require it. Thorium and brave-macos are outside this action's targets (TR-109/TR-114).",
+ "ownerStep": null,
+ "review": "2 rounds; the critic caught the missing Mac shortcut (Control+Shift+Z, per manifest MacCtrl) on the Arc and Zen steps, which is now fixed.",
+ "commits": [
+  "f5db1ca"
+ ],
+ "regrades": [
+  {
+   "slug": "setup__arc-browser-windows-mac",
+   "to": "D",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6912px tall on a 844px screen and the install steps sit at y=3210px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/arc-browser-windows-mac.html",
+    "setup__arc-browser-windows-mac-AT1",
+    "setup__arc-browser-windows-mac-AT8"
+   ]
+  },
+  {
+   "slug": "setup__brave-browser-deepstealth",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6809px tall on a 844px screen and the install steps sit at y=3254px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/brave-browser-deepstealth.html",
+    "setup__brave-browser-deepstealth-AT1",
+    "setup__brave-browser-deepstealth-AT9"
+   ]
+  },
+  {
+   "slug": "setup__chromium-linux-ubuntu",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6372px tall on a 844px screen and the install steps sit at y=2969px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/chromium-linux-ubuntu.html",
+    "setup__chromium-linux-ubuntu-AT1",
+    "setup__chromium-linux-ubuntu-AT6"
+   ]
+  },
+  {
+   "slug": "setup__floorp-browser-firefox-fork",
+   "to": "D",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6252px tall on a 844px screen and the install steps sit at y=2942px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/floorp-browser-firefox-fork.html",
+    "setup__floorp-browser-firefox-fork-AT3",
+    "setup__floorp-browser-firefox-fork-AT9"
+   ]
+  },
+  {
+   "slug": "setup__google-chrome-manifest-v3",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Write for Scannability",
+    "Page is 6744px tall on a 844px screen and the install steps sit at y=3103px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/google-chrome-manifest-v3.html",
+    "setup__google-chrome-manifest-v3-AT1",
+    "setup__google-chrome-manifest-v3-AT11"
+   ]
+  },
+  {
+   "slug": "setup__kiwi-browser-android",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6465px tall on a 844px screen and the install steps sit at y=3011px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/kiwi-browser-android.html",
+    "setup__kiwi-browser-android-AT1",
+    "setup__kiwi-browser-android-AT7"
+   ]
+  },
+  {
+   "slug": "setup__librewolf-hardened-firefox",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6537px tall on a 844px screen and the install steps sit at y=3084px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/librewolf-hardened-firefox.html",
+    "setup__librewolf-hardened-firefox-AT1",
+    "setup__librewolf-hardened-firefox-AT6"
+   ]
+  },
+  {
+   "slug": "setup__microsoft-edge-windows-11",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Write for Scannability",
+    "Page is 6435px tall on a 844px screen and the install steps sit at y=2896px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/microsoft-edge-windows-11.html",
+    "setup__microsoft-edge-windows-11-AT1",
+    "setup__microsoft-edge-windows-11-AT7"
+   ]
+  },
+  {
+   "slug": "setup__mozilla-firefox-desktop-android",
+   "to": "D",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6556px tall on a 844px screen and the install steps sit at y=3078px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/mozilla-firefox-desktop-android.html",
+    "setup__mozilla-firefox-desktop-android-AT1",
+    "setup__mozilla-firefox-desktop-android-AT7"
+   ]
+  },
+  {
+   "slug": "setup__opera-gx-gaming-browser",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Write for Scannability",
+    "Page is 6617px tall on a 844px screen and the install steps sit at y=3240px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/opera-gx-gaming-browser.html",
+    "setup__opera-gx-gaming-browser-AT1",
+    "setup__opera-gx-gaming-browser-AT6"
+   ]
+  },
+  {
+   "slug": "setup__orion-browser-macos-ios",
+   "to": "D",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6868px tall on a 844px screen and the install steps sit at y=3262px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/orion-browser-macos-ios.html",
+    "setup__orion-browser-macos-ios-AT8"
+   ]
+  },
+  {
+   "slug": "setup__ungoogled-chromium-mv3",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6802px tall on a 844px screen and the install steps sit at y=3145px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/ungoogled-chromium-mv3.html",
+    "setup__ungoogled-chromium-mv3-AT1",
+    "setup__ungoogled-chromium-mv3-AT6"
+   ]
+  },
+  {
+   "slug": "setup__vivaldi-power-user-browser",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6545px tall on a 844px screen and the install steps sit at y=3065px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/vivaldi-power-user-browser.html",
+    "setup__vivaldi-power-user-browser-AT1",
+    "setup__vivaldi-power-user-browser-AT6"
+   ]
+  },
+  {
+   "slug": "setup__waterfox-privacy-browser",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 5956px tall on a 844px screen and the install steps sit at y=2656px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/waterfox-privacy-browser.html",
+    "setup__waterfox-privacy-browser-AT1",
+    "setup__waterfox-privacy-browser-AT5"
+   ]
+  },
+  {
+   "slug": "setup__zen-browser-privacy-tabs",
+   "to": "C",
+   "why": "Install steps, store button and permission note now open the page; remaining copy, brand-case, tap-target, line-length and link-farm issues keep the grade.",
+   "resolved": [
+    "Paradox of the Active User",
+    "Front-Load Information",
+    "Choice Overload",
+    "Provide Helpful Microcopy at Friction Points",
+    "Page is 6211px tall on a 844px screen and the install steps sit at y=2721px.",
+    "Hero button \"Pro Plans (£1.99 Intro)\" (website/setup/zen-browser-privacy-tabs.html",
+    "setup__zen-browser-privacy-tabs-AT1",
+    "setup__zen-browser-privacy-tabs-AT7"
+   ]
+  }
+ ]
+}

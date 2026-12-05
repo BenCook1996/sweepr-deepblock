@@ -1,0 +1,191 @@
+{
+ "id": "P1-10",
+ "status": "done",
+ "completedAt": "2026-12-05 03:56 UTC",
+ "statusNote": "On all 18 /guides pages the 'Last verified' status card moved from above the breadcrumb and h1 to directly after the answer box (hub: after the header), and its generic 'Tested against live ad scripts...' sentence was cut. At 390px the h1 now starts at 197px and every answer box starts inside the first screen.",
+ "ownerStep": null,
+ "review": "1 round; critic approved with no issues after re-running the fold check, SEO audit and e2e tiers 1-4 (only the environment-only :4173 dashboard tests failed).",
+ "commits": [
+  "fde24a9"
+ ],
+ "regrades": [
+  {
+   "slug": "guides",
+   "to": "C",
+   "why": "Status card now sits after the header instead of above the h1; the intro length and CTA-row issues keep the grade.",
+   "resolved": [
+    "Front-Load Information (status card part)"
+   ]
+  },
+  {
+   "slug": "guides__how-to-automatically-reject-cookie-banners-uk",
+   "to": "D",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-reddit-sponsored-promoted-posts-in-feed",
+   "to": "D",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-google-search-2026",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-ads-on-yahoo-finance",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-tab-freeze-crypto-miner-scripts",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-twitch-midroll-commercials-without-black-screen",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-block-youtube-ads-chrome-manifest-v3-2026",
+   "to": "D",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-bypass-anti-adblock-inspect-element-blockers",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-cpu-usage-from-youtube-anti-adblock",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-fix-high-ram-usage-on-vivaldi-browser",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-reduce-browser-ram-speed-up-slow-tabs",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-facebook-meta-pixel-tracking",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-fake-robot-captcha-verification-popups",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-malvertising-popunders-and-redirects",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__how-to-stop-temu-shein-scam-popups-and-tracking",
+   "to": "C",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  },
+  {
+   "slug": "guides__strip-utm-fbclid-gclid-tracking-links",
+   "to": "D",
+   "why": "h1 and answer box now in the first mobile screen; the answer-box-below-intro order, dateModified mismatch, jargon and other open issues keep the grade.",
+   "resolved": [
+    "Front-Load Information",
+    "mobile: answer box below first screen",
+    "deleteList: status card sentence"
+   ]
+  }
+ ]
+}

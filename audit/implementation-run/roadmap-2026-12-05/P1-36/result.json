@@ -1,0 +1,38 @@
+{
+ "id": "P1-36",
+ "status": "partial",
+ "completedAt": "2026-12-05 04:33 UTC",
+ "statusNote": "The Android companion home now says 'This app does not block ads.' with a Firefox add-on button; licence activation, the device id and all licence calls are removed, so the app no longer uses one of your 5 Pro devices, and zoom plus privacy and terms links are added. The Safari container now explains the all-websites permission ('the pages you visit are not sent to me'), adds a 'What next' line and legal links that open in the default browser.",
+ "ownerStep": "On the Windows build machine bump android:versionCode 27 to 28 (keep versionName 1.4.1), run node scripts/build-android-apk.mjs and replace website/SWEEPRDeepblock.apk (until then the served APK still spends a seat); remove old 'Mobile Phone' android seats at /login; build the Safari app in Xcode for iOS and macOS, tap Privacy policy and Terms on both, and include it in the App Store submission.",
+ "review": "1 round; critic approved after checking the Swift delegate by eye and confirming no server path depends on the companion activating; 2 nits noted (old device id key not cleared, mixed SWEEPR casing left for P2).",
+ "commits": [
+  "1487eba"
+ ],
+ "regrades": [
+  {
+   "slug": "app__android-companion",
+   "to": "C",
+   "why": "Fixed in source, but 'Private DNS' is still unexplained jargon, the drawer still duplicates the bottom nav, and the shipped APK is unchanged until the owner rebuilds it.",
+   "resolved": [
+    "Mental Model",
+    "Front-Load Information",
+    "Activating Pro spends a licence seat on an app with no Pro feature",
+    "No privacy policy link in the app",
+    "Pinch-zoom disabled",
+    "10px uppercase labels",
+    "Visibility of System Status",
+    "Multi-device setup: the app does not move the user to the place where blocking happens (Firefox add-on)"
+   ]
+  },
+  {
+   "slug": "app__safari-container",
+   "to": "C",
+   "why": "Spec-list subtitle, Preferences/Settings mismatch, v1.4.1 badge and the status text that can hang remain; app build not yet verified in Xcode.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Zeigarnik Effect",
+    "No link to the privacy policy or terms from the app"
+   ]
+  }
+ ]
+}

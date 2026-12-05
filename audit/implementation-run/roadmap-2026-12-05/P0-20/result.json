@@ -1,0 +1,33 @@
+{
+ "id": "P0-20",
+ "status": "partial",
+ "completedAt": "2026-12-05 03:10 UTC",
+ "statusNote": "On install the extension welcome tab now opens in the foreground. It defaults to a Set up checklist (Allow site access, Pin the icon, Open YouTube to see it work) with a live 'N of 3 done' counter and 'Not done yet' states. Buy is the default only with 3 days or less left or after the trial ends, the license key sits under 'Already paid?', and the tab links to sweeprdeepblock.com/welcome.",
+ "ownerStep": "Load the unpacked extension in a fresh Chrome and Firefox profile and confirm that the tab opens in front, that exactly one /api/trial/start POST fires at install and none on tab or step clicks, and that the /welcome link works. Then rebuild with scripts/build-store-packages.mjs, upload to the stores, and replace PENDING in notes.md with the ship date and annotate GA4/CRM for welcome_tab_choice and welcome_friction_survey.",
+ "review": "2 rounds; critic caught the setup step order not matching the approved AT5 final and missing test coverage for the bonus-day fallback trial badge; both fixed.",
+ "commits": [
+  "4833287"
+ ],
+ "regrades": [
+  {
+   "slug": "ext__welcome",
+   "to": "D",
+   "why": "Foreground open, setup-first default, checklist and first-value step land, but the h1 Swap Test fail, 'Auto'/'MV3' tiles, em-dash trial copy, the context-free support payload and the 11.5px labels remain.",
+   "resolved": [
+    "Welcome tab opens in the background, so many users never see onboarding",
+    "No first-value moment before the upsell",
+    "Fogg Behavior Model",
+    "Goal-Gradient Effect",
+    "Zeigarnik Effect"
+   ]
+  },
+  {
+   "slug": "welcome",
+   "to": "D",
+   "why": "Now linked from the extension welcome (TR-161, noindex kept), but the 390px overflow, the badge contrast, GA4 without consent, the day-0 pricing button and the survey copy remain.",
+   "resolved": [
+    "Flow"
+   ]
+  }
+ ]
+}

@@ -9,7 +9,7 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="128x128" href="/icon-128.png">
   <link rel="apple-touch-icon" href="/icon-128.png">
-  <meta name="description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners in native C++ DNR." />
+  <meta name="description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
   <meta name="theme-color" content="#0F172A" />
   <link rel="icon" type="image/svg+xml" href="/logo.svg" />
   <link rel="manifest" href="/site.webmanifest" />
@@ -23,7 +23,7 @@
   <meta property="og:locale" content="en_GB" />
   <meta property="og:url" content="https://sweeprdeepblock.com/solutions/1337x-torrent-indexer-block-video-ads" />
   <meta property="og:title" content="1337x Ads Blocker (2026): Stop 1337x Popunders &amp; Fake Downloads" />
-  <meta property="og:description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners in native C++ DNR." />
+  <meta property="og:description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
   <meta property="og:image" content="https://sweeprdeepblock.com/og/solutions-1337x-torrent-indexer-block-video-ads.png" />
   <meta property="og:image:alt" content="1337x Ads Blocker (2026): Stop 1337x Popunders &amp; Fake Downloads" />
 
@@ -31,7 +31,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://sweeprdeepblock.com/solutions/1337x-torrent-indexer-block-video-ads" />
   <meta name="twitter:title" content="1337x Ads Blocker (2026): Stop 1337x Popunders &amp; Fake Downloads" />
-  <meta name="twitter:description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners in native C++ DNR." />
+  <meta name="twitter:description" content="Searching for how to block 1337x ads? SWEEPR Deepblock stops 1337x pop-under redirects, fake download buttons, and VPN overlay banners with the browser's built-in blocking rules." />
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/solutions-1337x-torrent-indexer-block-video-ads.png" />
 
   
@@ -40,15 +40,29 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"SWEEPR Deepblock","operatingSystem":"Windows, macOS, iOS, Android, Chrome, Edge, Firefox, Safari, Brave, Opera","applicationCategory":"BrowserApplication","offers":{"@type":"AggregateOffer","priceCurrency":"GBP","lowPrice":"1.99","highPrice":"89.99","offerCount":"4","validFrom":"2026-01-01","priceValidUntil":"2027-12-31","availability":"https://schema.org/InStock","url":"https://sweeprdeepblock.com/pricing"},"softwareVersion":"1.4.1"}</script>
   <link rel="stylesheet" href="/style.css" />
   
-  <script async src="/metrics/js?id=G-01MNBQSL9K"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
+    if (!window.__sweeprGpc) {
+      (function(){
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = '/metrics/js?id=G-01MNBQSL9K';
+        document.head.appendChild(s);
+      })();
+    }
   </script>
   <script type="speculationrules">
     {
@@ -66,64 +80,68 @@
       }]
     }
   </script>
+  <style>
+    /* P1-22 (TR-118): CSS-only link contrast fix on this dark page. Copy and markup unchanged. */
+    main a:not([style]) { color: #34d399; }
+    main footer > div:not([style]) { color: #94a3b8; }
+  </style>
 </head>
 <body style="font-family:system-ui,-apple-system,sans-serif;background:#090d16;color:#f8fafc;margin:0;line-height:1.65;">
   <header style="border-bottom:1px solid #1e293b;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;max-width:1080px;margin:0 auto;">
-    <a href="/" style="color:#f8fafc;font-weight:800;font-size:1.15rem;text-decoration:none;">SWEEPR <span style="color:#10b981;">DeepBlock</span></a>
+    <a href="/" style="color:#f8fafc;font-weight:800;font-size:1.15rem;text-decoration:none;">Sweepr <span style="color:#10b981;">DeepBlock</span></a>
     <nav style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;">
-      <a href="/tools/test-lab" style="color:#94a3b8;text-decoration:none;">8/8 Test Lab</a>
+      <a href="/tools/test-lab" style="color:#94a3b8;text-decoration:none;">Adblock Test</a>
       <a href="/pricing" style="color:#94a3b8;text-decoration:none;">Pricing</a>
       <a href="/download" style="color:#cbd5e1;text-decoration:none;font-weight:600;">Free Extension</a>
-      <a rel="nofollow" href="/order?plan=annual" style="background:#10b981;color:#042f2e;font-weight:700;padding:8px 16px;border-radius:8px;text-decoration:none;">Get SWEEPR Deepblock Pro &rarr;</a>
+      <a data-cta-text="Get SWEEPR Deepblock Pro →" rel="nofollow" href="/order?plan=annual" style="background:#10b981;color:#042f2e;font-weight:700;padding:8px 16px;border-radius:8px;text-decoration:none;">Get Sweepr DeepBlock Pro &rarr;</a>
     </nav>
   </header>
   <main style="max-width:960px;margin:0 auto;padding:42px 24px;">
-    <span style="display:inline-block;background:rgba(16,185,129,0.15);color:#10b981;padding:4px 12px;border-radius:999px;font-size:0.8rem;font-weight:700;margin-bottom:12px;">SWEEPR Deepblock v1.4.0 • 2026 Verified Guide</span>
+    <span style="display:inline-block;background:rgba(16,185,129,0.15);color:#10b981;padding:4px 12px;border-radius:999px;font-size:0.8rem;font-weight:700;margin-bottom:12px;">Sweepr DeepBlock v1.4.1 • 2026 Verified Guide</span>
     <h1 style="font-size:2.1rem;line-height:1.22;margin:0 0 16px;">How to Block 1337x Ads, Pop-Under Redirects &amp; Fake Download Overlays (2026)</h1>
-    <p style="font-size:1.1rem;color:#94a3b8;margin-bottom:28px;">Tired of invisible click-jacking overlays, new-tab pop-unders, and deceptive download buttons when browsing 1337x? SWEEPR Deepblock neutralizes 1337x ads at both the Manifest V3 network layer and the MAIN-world JavaScript layer in native C++ DNR.</p>
+    <p style="font-size:1.1rem;color:#94a3b8;margin-bottom:28px;">Tired of invisible click-jacking overlays, new-tab pop-unders, and deceptive download buttons when browsing 1337x? Sweepr DeepBlock neutralizes 1337x ads at both the Manifest V3 network layer and the MAIN-world JavaScript layer.</p>
     <aside aria-label="Security Advisory Disclaimer" style="margin:18px 0;padding:14px 18px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.35);border-radius:10px;font-size:0.88rem;color:#fde68a;">
-      <strong>Educational Cybersecurity Notice:</strong> Benjamin Cook (trading as SWEEPR Deepblock) does not host, index, endorse, or facilitate copyright infringement or third-party file distribution. This security advisory documents how to mitigate malvertising pop-unders, fake executable download buttons, and phishing redirects when inspecting high-risk web domains.
+      <strong>Educational Cybersecurity Notice:</strong> Benjamin Cook (trading as Sweepr DeepBlock) does not host, index, endorse, or facilitate copyright infringement or third-party file distribution. This security advisory documents how to mitigate malvertising pop-unders, fake executable download buttons, and phishing redirects when inspecting high-risk web domains.
     </aside>
     
     
     <h2>Why Legacy Ad Blockers Fail on 1337x Torrent & P2P Indexer in 2026</h2>
     <p>Across <strong>1337x Torrent & P2P Indexer</strong> (P2P Indexing), visitors encounter deceptive fake download buttons, intrusive pop-unders, and crypto scam banners. Standard Manifest V2 or static filter lists are frequently detected by client-side anti-adblock scripts, resulting in playback interruptions, broken page scrollbars, or persistent cookie walls.</p>
-    <p><strong>SWEEPR Deepblock v1.4.0</strong> combines high-speed <code>declarativeNetRequest</code> network rules with local-first, no-browsing-history DeepStealth cosmetic scriptlets so pages load cleanly without triggering anti-adblock warnings.</p>
+    <p><strong>Sweepr DeepBlock v1.4.1</strong> combines high-speed <code>declarativeNetRequest</code> network rules with local-first, no-browsing-history DeepStealth cosmetic scriptlets so pages load cleanly without triggering anti-adblock warnings.</p>
 
-    <h2>How SWEEPR Deepblock Optimizes 1337x Torrent & P2P Indexer</h2>
+    <h2>How Sweepr DeepBlock Optimizes 1337x Torrent & P2P Indexer</h2>
     <ul>
-      <li><strong>Before SWEEPR Deepblock:</strong> 4–8 Video Ads / Hour (Deceptive fake download buttons, intrusive pop-unders, and crypto scam banners).</li>
-      <li><strong>With SWEEPR Deepblock v1.4.0:</strong> 0 Video Ads (8/8 Anti-Detection) — verified at <strong>native C++ DNR Rule Match</strong>.</li>
-      <li><strong>Automatic Cookie Pop-Up Rejector (native C++ DNR):</strong> Automatically selects "Reject All" on OneTrust, Quantcast, Didomi, TrustArc, and 160 CMP overlays while keeping page scroll unlocked.</li>
-      <li><strong>Total Tab &amp; RAM Tamer:</strong> Halts background real-time bidding (RTB) ad auction loops and hibernates idle tabs to cut browser memory usage by up to 62%.</li>
-      <li><strong>Live 8/8 Anti-Detection Verification:</strong> Audit your browser setup anytime in our <a href="/tools/test-lab">8-Point Adblock &amp; Anti-Detection Test Lab</a>.</li>
+      <li><strong>Before Sweepr DeepBlock:</strong> 4–8 Video Ads / Hour (Deceptive fake download buttons, intrusive pop-unders, and crypto scam banners).</li>
+      <li><strong>Automatic Cookie Pop-Up Rejector:</strong> Automatically selects "Reject All" on OneTrust, Quantcast, Didomi, TrustArc, and 160 CMP overlays while keeping page scroll unlocked.</li>
+      <li><strong>Tab &amp; RAM Tamer:</strong> Halts background real-time bidding (RTB) ad auction loops and hibernates idle tabs to cut browser memory usage by up to 62%.</li>
+      <li><strong>Anti-Detection Check:</strong> Audit your browser setup anytime in our <a href="/tools/test-lab">8-Point Adblock &amp; Anti-Detection Test Lab</a>.</li>
     </ul>
 
-    <h2>2026 Benchmark: Standard Browser vs. SWEEPR Deepblock on 1337x Torrents</h2>
+    <h2>2026 Benchmark: Standard Browser vs. Sweepr DeepBlock on 1337x Torrents</h2>
     <div style="overflow-x:auto;margin:18px 0;">
       <table style="width:100%;border-collapse:collapse;background:#111827;border:1px solid #1e293b;border-radius:10px;overflow:hidden;font-size:0.93rem;">
         <thead>
           <tr style="background:#1e293b;color:#f8fafc;text-align:left;">
             <th style="padding:12px 14px;">Protection Metric</th>
             <th style="padding:12px 14px;">Unprotected / Basic Blocker</th>
-            <th style="padding:12px 14px;color:#10b981;">SWEEPR Deepblock v1.4.0</th>
+            <th style="padding:12px 14px;color:#10b981;">Sweepr DeepBlock v1.4.1</th>
           </tr>
         </thead>
         <tbody>
           <tr style="border-top:1px solid #1e293b;">
             <td style="padding:10px 14px;"><strong>Block Video Ads</strong></td>
             <td style="padding:10px 14px;color:#94a3b8;">4–8 Video Ads / Hour</td>
-            <td style="padding:10px 14px;color:#10b981;font-weight:700;">0 Video Ads (8/8 Anti-Detection)</td>
+            <td style="padding:10px 14px;color:#10b981;font-weight:700;">0 Video Ads</td>
           </tr>
           <tr style="border-top:1px solid #1e293b;">
             <td style="padding:10px 14px;"><strong>Rule Match &amp; Scriptlet Speed</strong></td>
             <td style="padding:10px 14px;color:#94a3b8;">250ms–800ms DOM delay</td>
-            <td style="padding:10px 14px;color:#10b981;font-weight:700;">native C++ DNR Rule Match (Zero Layout Shift)</td>
+            <td style="padding:10px 14px;color:#10b981;font-weight:700;">Ad requests blocked before they load</td>
           </tr>
           <tr style="border-top:1px solid #1e293b;">
             <td style="padding:10px 14px;"><strong>Cookie Consent Pop-Ups</strong></td>
             <td style="padding:10px 14px;color:#94a3b8;">Manual clicks on every visit</td>
-            <td style="padding:10px 14px;color:#10b981;font-weight:700;">100% Auto-Rejected in native C++ DNR</td>
+            <td style="padding:10px 14px;color:#10b981;font-weight:700;">Reject All clicked on 160 named cookie banner types</td>
           </tr>
           <tr style="border-top:1px solid #1e293b;">
             <td style="padding:10px 14px;"><strong>Multi-Tab Memory Footprint</strong></td>
@@ -136,18 +154,18 @@
 
     <h2>3-Step Setup for 1337x Torrent & P2P Indexer</h2>
     <ol>
-      <li><strong>Install the Extension:</strong> Add <a href="/download">SWEEPR Deepblock</a> to Chrome, Firefox, Edge, Brave, Opera, Vivaldi, Arc, Orion, or Safari.</li>
+      <li><strong>Install the Extension:</strong> Add <a data-cta-text="SWEEPR Deepblock" href="/download">Sweepr DeepBlock</a> to Chrome, Firefox, Edge, Brave, Opera, Vivaldi, Arc or Orion. Safari is in App Store review.</li>
       <li><strong>Activate Pro Protection Modules:</strong> Enable Video &amp; Page Ad Blocking, Auto-Decline Cookie Pop-Ups, and Tracker-Free Links in the toolbar popup.</li>
-      <li><strong>Reload 1337x Torrents:</strong> Open 1337x Torrent & P2P Indexer or run the <a href="/tools/test-lab">8/8 Live Test Lab</a> to confirm full DeepStealth protection.</li>
+      <li><strong>Reload 1337x Torrents:</strong> Open 1337x Torrent & P2P Indexer or run the <a href="/tools/test-lab">8-check Test Lab</a> to confirm full DeepStealth protection.</li>
     </ol>
     <h2 style="margin-top:36px;">Frequently Asked Questions</h2>
-    <div style="background:#111827;border:1px solid #1e293b;border-radius:10px;padding:18px;margin:14px 0;"><h3 style="margin:0 0 8px;">How do I block 1337x ads and pop-under redirects on Chrome, Firefox, and Brave?</h3><p style="margin:0;color:#cbd5e1;">Install SWEEPR Deepblock to block 1337x ad-serving domains via declarativeNetRequest while neutralizing window.open click-jacking traps and fake download button overlays before they can trigger redirects.</p></div>
-<div style="background:#111827;border:1px solid #1e293b;border-radius:10px;padding:18px;margin:14px 0;"><h3 style="margin:0 0 8px;">Will SWEEPR Deepblock automatically reject cookie consent pop-ups on 1337x Torrent & P2P Indexer?</h3><p style="margin:0;color:#cbd5e1;">Yes. SWEEPR Deepblock automatically clicks "No / Reject All" on 150+ GDPR and CCPA cookie consent frameworks in under native C++ DNR while preserving smooth page scrolling.</p></div>
-<div style="background:#111827;border:1px solid #1e293b;border-radius:10px;padding:18px;margin:14px 0;"><h3 style="margin:0 0 8px;">How much browser RAM does SWEEPR Deepblock save when browsing 1337x Torrent & P2P Indexer?</h3><p style="margin:0;color:#cbd5e1;">By terminating background ad auction scripts before they execute and hibernating inactive tabs, SWEEPR Deepblock reduces browser RAM consumption by up to 62%.</p></div>
+    <div style="background:#111827;border:1px solid #1e293b;border-radius:10px;padding:18px;margin:14px 0;"><h3 style="margin:0 0 8px;">How do I block 1337x ads and pop-under redirects on Chrome, Firefox, and Brave?</h3><p style="margin:0;color:#cbd5e1;">Install Sweepr DeepBlock to block 1337x ad-serving domains via declarativeNetRequest while neutralizing window.open click-jacking traps and fake download button overlays before they can trigger redirects.</p></div>
+<div style="background:#111827;border:1px solid #1e293b;border-radius:10px;padding:18px;margin:14px 0;"><h3 style="margin:0 0 8px;">Will Sweepr DeepBlock automatically reject cookie consent pop-ups on 1337x Torrent & P2P Indexer?</h3><p style="margin:0;color:#cbd5e1;">Yes. Sweepr DeepBlock automatically clicks "No / Reject All" on 160 GDPR and CCPA cookie consent frameworks while preserving smooth page scrolling.</p></div>
+<div style="background:#111827;border:1px solid #1e293b;border-radius:10px;padding:18px;margin:14px 0;"><h3 style="margin:0 0 8px;">How much browser RAM does Sweepr DeepBlock save when browsing 1337x Torrent & P2P Indexer?</h3><p style="margin:0;color:#cbd5e1;">By terminating background ad auction scripts before they execute and hibernating inactive tabs, Sweepr DeepBlock reduces browser RAM consumption by up to 62%.</p></div>
     <div style="margin-top:36px;padding:24px;background:#111827;border:1px solid #10b981;border-radius:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;">
       <div style="max-width:540px;">
         <strong style="font-size:1.1rem;">Zero Ads. Zero Cookie Pop-Ups. Cut Browser RAM by 62%.</strong>
-        <div style="color:#94a3b8;font-size:0.92rem;margin-top:4px;">Unlock all 6 Pro protection modules across 5 devices with <strong>SWEEPR Deepblock Pro</strong> (£1.99 1st mo or save 50% on the <strong>£29.99/yr Annual Plan — £2.50/mo</strong>, or bundle all 4 apps in the <strong>£89.99/yr Complete Security Suite</strong>). Backed by our money-back guarantee.</div>
+        <div style="color:#94a3b8;font-size:0.92rem;margin-top:4px;">Unlock all 6 Pro protection modules across 5 devices with <strong>Sweepr DeepBlock Pro</strong> (£1.99 1st mo or save 50% on the <strong>£29.99/yr Annual Plan — £2.50/mo</strong>, or get the <strong>£89.99/yr Complete Suite</strong> with Sweepr DeepBlock Pro, Sweepr VPN and Sweepr Cleaner). Backed by our money-back guarantee.</div>
       </div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
         <a rel="nofollow" href="/order?plan=annual" style="background:#10b981;color:#042f2e;font-weight:800;padding:11px 20px;border-radius:8px;text-decoration:none;">Unlock Pro (£2.50/mo Annual) &rarr;</a>
@@ -159,7 +177,7 @@
     
     <section style="margin-top:36px;padding-top:24px;border-top:1px solid #1e293b;">
       <h2 style="font-size:1.3rem;margin:0 0 8px;">Related Browser Setups, Platform Solutions &amp; Guides</h2>
-      <p style="color:#94a3b8;font-size:0.92rem;margin:0 0 16px;">Explore verified 2026 SWEEPR Deepblock configurations across popular platforms, browsers, and privacy benchmarks:</p>
+      <p style="color:#94a3b8;font-size:0.92rem;margin:0 0 16px;">Explore verified 2026 Sweepr DeepBlock configurations across popular platforms, browsers, and privacy benchmarks:</p>
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;">
         <a href="/guides/how-to-fix-high-cpu-usage-from-youtube-anti-adblock" style="display:block;background:#111827;border:1px solid #1e293b;border-radius:10px;padding:12px 14px;text-decoration:none;color:#f8fafc;">
           <div style="font-size:0.75rem;color:#10b981;font-weight:700;margin-bottom:4px;">Related Guide</div>
@@ -304,7 +322,7 @@
         <a href="/setup/brave-macos-apple-silicon" style="color:#94a3b8;text-decoration:none;">Brave Mac Setup</a>
         <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" style="color:#94a3b8;text-decoration:none;">Block YouTube Ads</a>
         <a href="/guides/how-to-automatically-reject-cookie-banners-uk" style="color:#94a3b8;text-decoration:none;">Auto-Reject Cookie Pop-Ups</a>
-        <a href="/tools/test-lab" style="color:#94a3b8;text-decoration:none;">8/8 Adblock Test Lab</a>
+        <a href="/tools/test-lab" style="color:#94a3b8;text-decoration:none;">Adblock Test</a>
         <a href="/tools/browser-ram-calculator" style="color:#94a3b8;text-decoration:none;">RAM Calculator</a>
         <a href="/benchmarks" style="color:#94a3b8;text-decoration:none;">MV3 Benchmarks</a>
         <a href="/terms" style="color:#94a3b8;text-decoration:none;">Terms of Service</a>

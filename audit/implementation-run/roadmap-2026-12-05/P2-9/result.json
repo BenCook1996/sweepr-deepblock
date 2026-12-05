@@ -1,0 +1,41 @@
+{
+ "id": "P2-9",
+ "status": "done",
+ "completedAt": "2026-12-05 07:00 UTC",
+ "statusNote": "The checkout success page now loads /style.css with the light site theme, a nav with the logo, lang en-GB, 'Sweepr DeepBlock' spelling and no emoji or em-dashes; title is 'Payment received | Sweepr DeepBlock Pro', CTA 'Install the extension', and the licence key wraps on phones. The unreached /checkout/cancel route and its isCancelled branch were deleted per TR-138 (both Stripe cancel_url values already go to /order), so it now returns 404. GA4 purchase script, key/Copy behaviour and P1-5 receipt/Suite copy are unchanged.",
+ "ownerStep": null,
+ "review": "1 round, approved: critic confirmed no Stripe cancel_url/return_url or link ever pointed at /checkout/cancel (including git history), the GA4 purchase block is byte-identical, all 95 classes exist in the compiled CSS and the inline style passes CSP; noted US 'License' spelling and the extension pill colours as follow-ups.",
+ "commits": ["61fa887"],
+ "regrades": [
+  {
+   "slug": "ssr__checkout-success",
+   "to": "C",
+   "why": "Every D-level item in the rationale (key-slot copy bug, no receipt or renewal facts, 'Desktop or Mobile', dark off-brand theme, emoji title) is now fixed; Front-Load Information, no activation acknowledgement, no 'another browser' onboarding line and the invented fallback account email remain.",
+   "resolved": [
+    "ssr__checkout-success-AT1",
+    "ssr__checkout-success-AT6",
+    "ssr__checkout-success-AT7",
+    "Keep Voice Consistent, Adapt Tone to Context",
+    "lang='en' and no shared stylesheet/nav",
+    "License key in text-xl mono may overflow 390px for long keys",
+    "deleteList: emoji tile and emoji in <title>",
+    "deleteList: 'Total Tab & RAM Tamer Included' highlighted line"
+   ]
+  },
+  {
+   "slug": "ssr__checkout-cancel",
+   "to": "C",
+   "why": "Route deleted per TR-138; /checkout/cancel now returns 404, so the page no longer exists.",
+   "resolved": [
+    "Occam's Razor",
+    "Flow",
+    "Jakob's Law",
+    "Keep Voice Consistent, Adapt Tone to Context",
+    "Provide Helpful Microcopy at Friction Points",
+    "lang='en'; no /style.css",
+    "Dead end with one action and no alternative (trial, support)",
+    "deleteList: whole /checkout/cancel route and isCancelled branch"
+   ]
+  }
+ ]
+}

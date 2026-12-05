@@ -367,5 +367,13 @@
    "impact": "Low",
    "fix": "srcset 640w/1280w, sizes, alt=\"\" on card images."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [],
+ "resolved": [
+  "Hub VideoObject is wrong in type and content",
+  "Front-Load Information",
+  "Keep Voice Consistent, Adapt Tone to Context",
+  "5 images oversized: 1280x800 WebP sent to cards about 340px wide (imgBytes 387,556 at tablet and mobile)."
  ]
 }

@@ -2,7 +2,7 @@
  "slug": "vs__ghostery-privacy-ad-blocker",
  "url": "/vs/ghostery-privacy-ad-blocker",
  "file": "website/vs/ghostery-privacy-ad-blocker.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Admirably fair to Ghostery (calls it credible and safe), and the scroll-lock repair angle is a real differentiator. But Safari is listed as live, the 'zero browsing history logged' row sits on a page that tags readers for retargeting, and the scroll-repair claim is never shown. [Verifier: lowered from C because demo step 4 sells AI-slop search filtering that v1.4.1 does not ship (trust-eroding false feature claim on a comparison page), the same defect that holds /vs, /vs/pie-adblock and /vs/total-adblock at D]",
  "pillarGrades": {
   "A": "C",
@@ -590,5 +590,32 @@
    "impact": "High",
    "fix": "1) Delete website/vs/ghostery-privacy-ad-blocker.html:296 and the steps[3] entry at website/vs/ghostery-privacy-ad-blocker.html:316; renumber to 5 steps. 2) At website/vs/ghostery-privacy-ad-blocker.html:351 apply aiTells final vs__ghostery-privacy-ad-blocker-AT13 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:02 UTC",
+   "actionId": "P0-7",
+   "from": "D",
+   "to": "C",
+   "why": "Verifier lowered C to D only for demo step 4, now deleted; Safari-live and unproven scroll-repair claims remain."
+  }
+ ],
+ "resolved": [
+  "AI Search Slop Cleansed demo step",
+  "vs__ghostery-privacy-ad-blocker-AT13: 'Run 8/8 Adblock Test Lab' Next Steps card",
+  "Safari listed as live in my column",
+  "Page claims or implies no browsing data leaves the browser, but the site tags every /vs/ reader into a retargeting audience",
+  "Registry conflict CRM-event-retargeting_audience_hit (TR-73)",
+  "Visibility of System Status (alt, aria-live, aria-pressed)",
+  "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+  "vs__ghostery-privacy-ad-blocker-AT7",
+  "vs__ghostery-privacy-ad-blocker-AT8",
+  "vs__ghostery-privacy-ad-blocker-AT9",
+  "vs__ghostery-privacy-ad-blocker-AT11",
+  "og:image from hashed generic pool",
+  "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")",
+  "Lead paragraph and explainer text run past 90 characters per line",
+  "Small text: badges and card labels at 11px"
  ]
 }

@@ -2,7 +2,7 @@
  "slug": "setup",
  "url": "/setup",
  "file": "website/setup/index.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "The hub is where people check \"does it work on my browser\", and it answers \"Yes\" for iOS and Safari four times (lines 175, 186, 229, 233) while the canonical fact is that Safari is still in App Store review. Line 233 contradicts itself in one sentence (\"Yes ... ships ... (App Store submission in progress)\"). It also lists Arc, Thorium, Vivaldi and Ungoogled Chromium as officially supported, beyond the five live stores. 17 plain text links with no browser detection or logos.",
  "pillarGrades": {
   "A": "F",
@@ -560,5 +560,29 @@
    "impact": "Low",
    "fix": "Inline SVG logos 24px on each card; main p { max-width:72ch }."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 04:00 UTC",
+   "actionId": "P0-12",
+   "from": "F",
+   "to": "D",
+   "why": "The F came from the hub saying 'Yes' to Safari/iOS four times and naming forks as officially supported. Both are fixed. The 'Keep renewals flat' pricing contradiction, the Suite checkout and 17 flat links remain, so D (the same level as the Firefox guide, which has the same pricing issue)."
+  }
+ ],
+ "resolved": [
+  "Safari/iOS presented as available on a page users rely on for compatibility.",
+  "Mobile Visitor to Desktop Install journey: an iPhone visitor is told Safari \"ships\", taps \"Install Now\" and lands on /download?ios=coming-soon.",
+  "setup-AT7 closing CTA h2",
+  "setup-AT9 / setup-AT10 closing copy",
+  "deleteList: Closing CTA section",
+  "Choice Overload (part): Suite button moved out of hero per TR-48",
+  "Mental Model",
+  "Front-Load Information",
+  "Detected-browser banner with the right store button",
+  "setup-AT12",
+  "6 lines over 90ch (max 91).",
+  "9 links under 24px tall in the directories block."
  ]
 }

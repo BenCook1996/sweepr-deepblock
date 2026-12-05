@@ -2,7 +2,7 @@
  "slug": "ai-info",
  "url": "/ai-info",
  "file": "website/ai-info.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "As the brand fact sheet meant to feed LLM answers, it gets canonical facts wrong or leaves them out: the £4.99/mo renewal is missing (ai-info.html:176), 160 CMP frameworks are called 'rules' (174) and Firefox Android is dropped (173). Its privacy row (177) says nothing about the GA4 tag that this same page loads through /metrics (53-84). The Accept: text/markdown version (server.js:8460-8478) is a second hand-written copy that already differs from the HTML in H1, renewal price, browser list, feature name and refund promise.",
  "pillarGrades": {
   "A": "D",
@@ -560,5 +560,34 @@
    "impact": "Low",
    "fix": "Edit lines 7, 24, 29, 32, 165 and 169, and delete 53-84."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 05:48 UTC",
+   "actionId": "P1-26",
+   "from": "D",
+   "to": "C",
+   "why": "Every fact named in the grade rationale is now right and HTML and markdown share one source; held-page footer links, no Product schema, the no-store markdown and small tap targets remain, so it stops at C."
+  }
+ ],
+ "resolved": [
+  "Not in v1.4.1 fact added",
+  "The privacy row leaves out the analytics this page itself runs",
+  "'Zero browsing logs uploaded' is true, but the extension does send funnel telemetry",
+  "Two hand-maintained copies of the fact sheet have already drifted apart",
+  "GA4 is configured twice",
+  "The renewal price is missing from the HTML but present in the markdown",
+  "LLM answers built from this page will quote £1.99 with no renewal price. This sets up 'surprise £4.99' complaints",
+  "Front-Load Information",
+  "Write for Scannability",
+  "Provide Helpful Microcopy at Friction Points",
+  "Use Plain, Everyday Language",
+  "Keep Voice Consistent, Adapt Tone to Context",
+  "Cognitive Bias",
+  "Mental Model",
+  "Fogg Behavior Model",
+  "The body link '/login' is a 44x20 tap target",
+  "Glass card and blurred nav on a plain data page"
  ]
 }

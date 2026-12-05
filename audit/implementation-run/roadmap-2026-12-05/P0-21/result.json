@@ -1,0 +1,12 @@
+{
+  "id": "P0-21",
+  "status": "done",
+  "completedAt": "2026-12-05 03:27 UTC",
+  "statusNote": "The extension popup now shows at most one promo banner, in the order expired trial > step-up/win-back > milestone > review ask > Suite cross-sell. The wrong or unbacked 'Save 25%', 'Save 45%', '50% Savings' and 'Bundle & Save' copy is replaced with the critic-approved currency-neutral finals, with every order link unchanged.",
+  "ownerStep": "Rebuild store packages (node scripts/build-store-packages.mjs) and submit the extension update to the stores.",
+  "review": "1 round; critic approved first time after checking href parity (13 identical), copy vs AT6-AT8 finals, and a throwaway harness confirming exactly one banner per state.",
+  "commits": ["b193791"],
+  "regrades": [
+    {"slug": "ext__popup", "to": "D", "why": "Savings and banner-stacking issues fixed, but small text, dismiss targets, A3 'threats spotted' wording, tenure gating and paywall subtitle remain open.", "resolved": ["Choice Overload", "Savings figures are wrong or unbacked in paid prompts", "ext__popup-AT6", "ext__popup-AT7", "ext__popup-AT8"]}
+  ]
+}

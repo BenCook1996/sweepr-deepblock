@@ -1,6 +1,6 @@
 # SWEEPR Deepblock — Store & Marketing Creatives Library (v1.4.0)
 
-All 35 high-resolution creatives across the **5 Website-Inspired Creative Directions** are saved in this folder as strict **24-bit RGB PNGs (`colorType=2`, no alpha transparency)** reflecting shipped **`v1.4.0`** (`36,019` static + `100` OTA DNR rules across `5` MV3 rulesets, `160` CMP frameworks + generic matchers, `229` stripped URL tracker parameters, `18` cryptominer domain blocks, `7-day no-card Pro trial`, YouTube Ad Shield, Element Zapper, and Total Tab & RAM Tamer).
+All 35 high-resolution creatives across the **5 Website-Inspired Creative Directions** are saved in this folder as strict **24-bit RGB PNGs (`colorType=2`, no alpha transparency)** reflecting shipped **`v1.4.0`** (`36,019` static + `100` OTA DNR rules across `5` MV3 rulesets, `160` CMP frameworks + generic matchers, `229` stripped URL tracker parameters, `18` cryptominer domain blocks, `7-day no-card Pro trial`, YouTube Ad Shield, Element Zapper, and Tab & RAM Tamer).
 
 ## Folder Structure
 
@@ -19,7 +19,7 @@ All 35 high-resolution creatives across the **5 Website-Inspired Creative Direct
 | `slide-2-video-streaming.png` | `1280 × 800` | 24-bit RGB PNG | Store Slide #2 (Live Extension Popup UI & 36,019 + 100 Rules Stream Shield), Product Hunt Gallery |
 | `slide-3-cookie-autoreject.png` | `1280 × 800` | 24-bit RGB PNG | Store Slide #3 (160 CMP Frameworks + Generic Cookie Auto-Rejector across 9 Locales), Blog/Comparison Visuals |
 | `slide-4-scam-shop-search.png` | `1280 × 800` | 24-bit RGB PNG | Store Slide #4 (`v1.4.0` MV3 Engine: 229-Param URL Tracker Stripper, 18 Cryptominer Rules & Element Zapper — filename kept for store asset compatibility), Product Feature Cards |
-| `slide-5-ram-tamer-privacy.png` | `1280 × 800` | 24-bit RGB PNG | Store Slide #5 (Total Tab & RAM Tamer + Zero Telemetry), Performance Benchmarks |
+| `slide-5-ram-tamer-privacy.png` | `1280 × 800` | 24-bit RGB PNG | Store Slide #5 (Tab & RAM Tamer + Zero Telemetry), Performance Benchmarks |
 | `small-promo-440x280.png` | `440 × 280` | 24-bit RGB PNG | Chrome Web Store Small Promo Tile, Display Ad Sidebar Card |
 | `marquee-promo-1400x560.png` | `1400 × 560` | 24-bit RGB PNG | Chrome Web Store Marquee Tile, OpenGraph / X Summary Large Image / Blog Banner |
 

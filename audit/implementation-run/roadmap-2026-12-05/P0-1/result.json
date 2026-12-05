@@ -1,0 +1,29 @@
+{
+ "id": "P0-1",
+ "status": "partial",
+ "completedAt": "2026-12-05 02:57 UTC",
+ "statusNote": "/order?plan=monthly and the Monthly tab now charge the £1.99 intro by default; the server keeps its one-intro-per-email check and returning customers see 'You have used the £1.99 intro month before, so today is £4.99.' above Pay. A failed coupon creation can no longer attach the GBP coupon to a non-GBP subscription. The pricing card now says '£1.99 first month for new customers, then £4.99/month'.",
+ "ownerStep": "Before deploy, run Stripe test mode with a new email (expect £1.99), an email in usedIntroDiscountEmails (expect £4.99 and the note), and a forced coupon failure in USD/EUR (expect the introUnavailable message, no GBP coupon); on deploy day annotate GA4/CRM for begin_checkout monthly value moving from 4.99 to 1.99.",
+ "review": "2 rounds; critic caught a stale '£4.99 today' note after switching plans, the returning-customer flag sticking after an email edit, and a live region that might not be announced; all fixed.",
+ "commits": [
+  "22a3b94"
+ ],
+ "regrades": [
+  {
+   "slug": "order",
+   "to": "F",
+   "why": "Default £1.99 intro now honoured, but pre-ticked consent boxes, the silent plan-switching modal, 'Prices may change' vs 'Locked-In' and pre-purchase CRM email capture remain.",
+   "resolved": [
+    "Monthly plan charges £4.99 on first payment by default although every page promises £1.99"
+   ]
+  },
+  {
+   "slug": "pricing",
+   "to": "D",
+   "why": "Monthly promise now matches checkout, but day-8 ad-block pause disclosure, unnamed competitor anchor, unbacked 'Most Popular' and the '100 live daily updates' claim remain.",
+   "resolved": [
+    "Monthly card promises '£1.99 first month' but /order?plan=monthly charges £4.99 unless the exit-intent modal fires"
+   ]
+  }
+ ]
+}

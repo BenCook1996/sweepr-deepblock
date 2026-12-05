@@ -2,7 +2,7 @@
  "slug": "ssr__410",
  "url": "(retired URLs, 1,645)",
  "file": "server.js",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "A bare unstyled HTML string with no viewport meta, no site header and one link home (server.js:2685). It is served for every retired /guides, /solutions, /setup, /vs and /glossary URL (isGone410Route, server.js:2439-2452), so visitors from old search results or Reddit links hit a dead end that looks broken on phones. No render data; audited from source.",
  "pillarGrades": {
   "A": "C",
@@ -185,5 +185,24 @@
    "impact": "Med",
    "fix": "One-line fix at server.js:2685."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 07:07 UTC",
+   "actionId": "P1-30",
+   "from": "D",
+   "to": "C",
+   "why": "Viewport, site look, nav, plain copy and three exits fixed; prefix-aware links are not allowed by TR-137, so Flow, Helpful Microcopy and Discovery are only partly met."
+  }
+ ],
+ "resolved": [
+  "No viewport meta, so phones render a 980px-wide page with tiny text",
+  "Jakob's Law",
+  "Aesthetic-Usability Effect",
+  "Use Plain, Everyday Language",
+  "ssr__410-AT1",
+  "ssr__410-AT2",
+  "ssr__410-AT3"
  ]
 }

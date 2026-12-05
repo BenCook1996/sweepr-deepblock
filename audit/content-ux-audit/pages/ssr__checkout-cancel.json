@@ -174,5 +174,17 @@
    "impact": "Low",
    "fix": "Remove route, or set cancel_url to /checkout/cancel?plan=<plan> and add trial/support links."
   }
+ ],
+ "baselineGrade": "C",
+ "gradeHistory": [],
+ "resolved": [
+  "Occam's Razor",
+  "Flow",
+  "Jakob's Law",
+  "Keep Voice Consistent, Adapt Tone to Context",
+  "Provide Helpful Microcopy at Friction Points",
+  "lang='en'; no /style.css",
+  "Dead end with one action and no alternative (trial, support)",
+  "deleteList: whole /checkout/cancel route and isCancelled branch"
  ]
 }

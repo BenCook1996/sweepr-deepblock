@@ -1,0 +1,31 @@
+# P1-18 review 1
+
+Verdict: CHANGES REQUESTED (2 issues, both small, both TR-65 "one sweep" gaps). Everything else checked out.
+
+Reviewed: `git -C /home/claude/wt/FINAL diff` (145 files, +1181/-1079), plan.md, exec.md. All test runs were done in a throwaway worktree (`/tmp/rv118wt`, HEAD + lane patch, since removed) so the lane got no data/ side effects. No git stash used.
+
+## What I verified (independently, with my own scripts)
+
+1. GA4 cta_text (data-cta-text deviation). I parsed HEAD and the new version of all 110 changed website HTML files and paired every `<a>`/`<button>` in order (element counts equal on every file). For all 1,387 elements that nav.js tracks (store hosts, /download, /order, /pricing, /test-lab, /tools/test-lab, #downloadBtn, #addToBrowserBtn, copy-desktop-link), the new effective cta_text (data-cta-text if set, else JS-style trim + 60 UTF-16 units of textContent) equals the HEAD value: 0 differences. 99 attributes, all on tracked links, none on untracked ones. The nav.js template and scripts/lib/holographic-shell.mjs renderNav() attribute values also equal their HEAD textContent values (rendered/parsed from both versions). nav.js:665 falls back to the old rule when the attribute is absent. Accessibility: a `data-*` attribute does not enter the accessible name or the visible text, so no a11y effect. Pass.
+2. Protected winners. title, meta description, og/twitter tags, canonical and h1 are byte-identical on all 6. The `<head>` is not byte-identical on 5 of them: the only change is `Total Tab & RAM Tamer` -> `Tab & RAM Tamer` inside the JSON-LD featureList (brave-macos, thorium, fandom, geeksforgeeks, investing-tradingview; 1337x head unchanged). This is what TR-65 orders ("rename ... in one sweep: site copy, JSON-LD featureList ..."), and it is not a slug/title/h1/primary keyword (ROLES rule 2). Accepted; brand casing in the brave-macos meta is untouched (TR-112). Body brand recasing on the winners is plan R2.
+3. Heads across all changed pages: every head/h1/JSON-LD change is the feature token (or its joiner), except the approved terms og:site_name and the noindex login head. No brand recasing leaked into registry heads.
+4. No URL/id/event/storage key changed: on all 145 files the ordered list of href/src/id/class/name/for/action/data-* (excluding data-cta-text)/value/type/role/aria-controls values is identical to HEAD, and so are localStorage/sessionStorage/chrome.storage keys, sweeprTrackEvent names, gtag calls and every http(s) URL. Licence formats, installer/apk names, merchantName, item_name, Stripe names/ids unchanged. Stripe RAM Tamer fallback name still matches the `/ram.*tamer|tab.*tamer/i` lookup.
+5. Broken text: grep of all added lines for `Tamer and Save`, `&amp;amp;`, doubled brand/feature, `& Tab & RAM`, `Tamer & X`, brand glued to `/ . _ -`: 0 hits. Word-diff of every bare SWEEPR / Deepblock / Auto-Hibernate / Tab Tamer / RAM Tamer / joiner replacement read by eye: all read correctly (possessives keep their apostrophe entity, the `with` titles read well, `TradingView Web RAM guide` is sensible). No `<code>` content or URL was recased. No body leftovers of the old brand spellings outside wordmarks and data-cta-text.
+6. FAQ schema: no FAQPage question that matched visible text at HEAD stops matching now. All JSON-LD blocks parse.
+7. Tests (throwaway worktree): node --check on every changed .js/.mjs: pass. Seeding kit JSON parses. technical-seo-audit PASS 100%. gsc guard --check --strict Healthy (0 broken/loops). schema parity 0 errors, 1 known £89.97 warning. node --test extension-fixes, security-20-pentest, trial-and-cmp, fact-sheet, download-permissions-table, p1-4, p1-21: 83/84, only E20 (Windows) fails. e2e tiers 1-4: only the 4 known :4173 dashboard failures (T1-28, T2-32, T3-18, T4-09).
+8. Extension build: `node scripts/build-store-packages.mjs --skip-website-sync --out-dir=/tmp/...` stages the extension fine (staged background.js/popup.js/welcome.js pass node --check, manifest parses, new strings present) and then stops at the ZIP step because it shells out to PowerShell, which this Linux box lacks (same environmental limit as E20; not caused by this change).
+
+## Issues
+
+1. Publicly served generated files still say "Total Tab & RAM Tamer". The generator `scripts/sync-geo-and-llms.mjs` was updated, but its checked-in outputs were not (generators are not to be run), so the live site keeps the old name in:
+   - `website/pad.xml:42` (`Element Zapper, Total Tab &amp; RAM Tamer, and transparent ...`) -> `Element Zapper, Tab &amp; RAM Tamer, and transparent ...`
+   - `website/pad.xml:68` (`5. Element Zapper &amp; Total Tab &amp; RAM Tamer: Removes ...`) -> `5. Element Zapper and Tab &amp; RAM Tamer: Removes ...` (matches generator line ~253)
+   - `website/geo-benchmark-feed.json:5` (`..., Total Tab & RAM Tamer capabilities, ...`) -> `..., Tab & RAM Tamer capabilities, ...`
+   - `website/geo-benchmark-feed.json:66` (`"Total Tab & RAM Tamer Pro",`) -> `"Tab & RAM Tamer Pro",` (matches generator line ~342)
+   Hand-edit only these tokens (do not run the generator, do not recase the brand). Keep pad.xml well-formed (`&amp;`) and the JSON valid (`node -e "JSON.parse(...)"`). TR-65 asks for one sweep so the name stops forking; PAD files are pulled by download directories.
+2. `chocolatey/sweepr-deepblock.nuspec:26` package description (public Chocolatey listing, a store listing under TR-65) still reads `Element Zapper, and Total Tab &amp; RAM Tamer)`. Change to `Element Zapper, and Tab &amp; RAM Tamer)`; feature token only, leave the brand casing on that line (store/registry text, owner step 4). Confirm the nuspec still parses as XML (`python3 -c "import xml.dom.minidom,sys;xml.dom.minidom.parse('chocolatey/sweepr-deepblock.nuspec')"`).
+
+## Notes (no action needed)
+- README.md:35 still says "Total Tab & RAM Tamer"; it is a repo doc, not user-facing. Optional.
+- The slide-5 store graphic alts now say "Tab & RAM Tamer" while the baked-in image text still says "Total Tab & RAM Tamer" until the owner re-renders it (owner step 2). The alt still describes the image's purpose correctly.
+- Leftover old feature names elsewhere are data/ audit files, dist ad CSVs (out of scope), comments and the data-cta-text values, as intended.

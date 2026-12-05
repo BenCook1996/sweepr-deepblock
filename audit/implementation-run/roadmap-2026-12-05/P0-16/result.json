@@ -1,0 +1,13 @@
+{
+  "id": "P0-16",
+  "status": "done",
+  "completedAt": "2026-12-05 04:27 UTC",
+  "statusNote": "On iPhone, /download now shows 'Safari for iPhone: in App Store review...' and a 'Copy desktop install link' button (share sheet, then clipboard, then visible URL) for https://sweeprdeepblock.com/download?install=1, replacing the /pricing dead end. The /download iPhone sticky scrolls to #install and the nav.js iPhone label is now 'iPhone: see install options'; copy taps log cta_click, not extension_install_started.",
+  "ownerStep": null,
+  "review": "1 round; critic verified Safari user-gesture rules (share/clipboard called synchronously in the click handler, all failure paths end with a visible URL) and TR-80/TR-25, no changes needed.",
+  "commits": ["d82d150"],
+  "regrades": [
+    {"slug": "download", "to": "D", "why": "iPhone flow fixed, but Mac Safari .command, incomplete permissions list, Opera telemetry note and the ?install=1 banner remain.", "resolved": ["Flow (iOS /pricing dead end)", "Prioritize Action-Oriented Labels (iOS label)", "Mobile sticky same-page loop on iOS"]},
+    {"slug": "home", "to": "C", "why": "iPhone loop now ends in a working action, but swap-test failures and other issues hold the grade.", "resolved": ["Flow (iPhone hero loop)", "Prioritize Action-Oriented Labels (iPhone half, home-AT17)"]}
+  ]
+}

@@ -30,8 +30,8 @@
   <meta name="twitter:description" content="Watch how Sweepr DeepBlock v1.4.1 blocks YouTube pre-roll and mid-roll ads in Chrome Manifest V3 without stacking extensions.">
   <meta name="twitter:image" content="https://sweeprdeepblock.com/store-assets/slide-2-video-streaming.png">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261205">
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="speculationrules">
     {
@@ -49,7 +49,7 @@
       }]
     }
   </script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Videos","item":"https://sweeprdeepblock.com/videos"},{"@type":"ListItem","position":3,"name":"Block YouTube Ads in Chrome Manifest V3","item":"https://sweeprdeepblock.com/videos/block-youtube-ads-chrome-mv3"}]},{"@type":"VideoObject","name":"Block YouTube Ads in Chrome Manifest V3","description":"Watch how Sweepr DeepBlock v1.4.1 blocks YouTube pre-roll and mid-roll ads in Chrome Manifest V3 without stacking extensions.","thumbnailUrl":["https://sweeprdeepblock.com/store-assets/slide-2-video-streaming.png"],"uploadDate":"2026-12-03T09:00:00Z","duration":"PT1M12S","contentUrl":"https://sweeprdeepblock.com/videos/block-youtube-ads-chrome-mv3","embedUrl":"https://sweeprdeepblock.com/videos/block-youtube-ads-chrome-mv3","publisher":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Videos","item":"https://sweeprdeepblock.com/videos"},{"@type":"ListItem","position":3,"name":"Block YouTube Ads in Chrome Manifest V3","item":"https://sweeprdeepblock.com/videos/block-youtube-ads-chrome-mv3"}]}]}</script>
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col">
   <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between">
@@ -58,7 +58,7 @@
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
         <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
       </a>
-      <div class="hidden md:flex items-center gap-2">
+      <div class="hidden lg:block"><div class="flex items-center gap-2">
         <a href="/#features" class="btn btn-ghost text-sm">Features</a>
         <a href="/pricing" class="btn btn-ghost text-sm">Pricing</a>
         <div class="relative inline-block text-left" id="navDropdownContainer">
@@ -78,14 +78,14 @@
               <a href="/tools/test-lab" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">8/8 Live Adblock Test Lab</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Free Tool</span></div>
+                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Adblock Test</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Free Tool</span></div>
                   <p class="text-xs text-gray-500 leading-snug">Test your active blocker live against real scripts in 30 seconds.</p>
                 </div>
               </a>
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
     </div>
     <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
       <div class="relative inline-block text-left" id="langDropdownContainer">
@@ -105,21 +105,21 @@
       </div>
       <a rel="nofollow" href="/login" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Login</a>
       <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
-        <span>Add to Browser</span>
+        <span data-cta-browser-label>Add to your browser</span>
         <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
         <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
   </nav>
-  <div id="mobileNavDrawer" class="hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
+  <div id="mobileNavDrawer" class="hidden lg:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
     <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
       <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
-      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span data-cta-browser-label>Add to your browser</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Adblock Test</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
@@ -137,14 +137,18 @@
       <p class="text-base text-gray-700 leading-relaxed max-w-prose">This walkthrough shows how I block YouTube pre-roll and mid-roll ads in Chrome v144 using one Manifest V3 extension.</p>
     </header>
 
+    <span hidden data-demo-marker="status-start"></span>
+    <p class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-950 m-0 max-w-prose"><strong>This demo is not recorded yet.</strong> Here is the script I will film.</p>
+    <span hidden data-demo-marker="status-end"></span>
+    <p class="rounded-xl bg-gray-50 border border-gray-200 p-4 text-sm text-gray-800 m-0 max-w-prose"><strong>Trial and Pro:</strong> YouTube ad blocking is part of Pro. You get it free for the 7-day trial, with no card. From day 8 it stops unless you buy a plan (from £1.99 for the first month).</p>
+
     <section class="glass-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 space-y-4 shadow-sm">
-      <h2 class="text-xl font-extrabold text-gray-900">Video Walkthrough Preview</h2>
+      <span hidden data-demo-marker="player-start"></span>
+      <h2 class="text-xl font-extrabold text-gray-900">What the video will show</h2>
       <div class="rounded-2xl overflow-hidden border border-gray-200 bg-gray-50">
-        <picture><source srcset="/store-assets/slide-2-video-streaming.webp" type="image/webp"><img src="/store-assets/slide-2-video-streaming.png" alt="Block YouTube Ads in Chrome Manifest V3 preview capture" width="1280" height="800" loading="eager" class="w-full h-auto block" /></picture>
+        <picture><source srcset="/store-assets/slide-2-video-streaming-320.webp 320w, /store-assets/slide-2-video-streaming-480.webp 480w, /store-assets/slide-2-video-streaming-960.webp 960w, /store-assets/slide-2-video-streaming.webp 1280w" sizes="(min-width: 1024px) 800px, (min-width: 768px) 87vw, calc(100vw - 76px)" type="image/webp"><img src="/store-assets/slide-2-video-streaming.png" alt="Block YouTube Ads in Chrome Manifest V3 preview capture" width="1280" height="800" loading="eager" class="w-full h-auto block" /></picture>
       </div>
-      <div class="rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-950">
-        <p class="m-0 max-w-prose"><strong>Recording status:</strong> Benjamin Cook's real screen capture and voice recording for the <em>Sweepr DeepBlock Reviews</em> YouTube playlist is pending human upload. I never publish AI-generated avatars or synthetic voiceovers.</p>
-      </div>
+      <span hidden data-demo-marker="player-end"></span>
       <div class="flex flex-wrap gap-3 pt-1">
         <a href="/download?install=1" class="btn btn-go min-h-[48px] px-5 text-sm font-bold no-underline">Start 7-Day Free Trial</a>
         <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="btn min-h-[48px] px-5 text-sm font-semibold bg-gray-100 text-gray-900 no-underline">Read Chrome YouTube MV3 Guide &rarr;</a>
@@ -153,14 +157,16 @@
     </section>
 
     <section aria-labelledby="transcriptHeading" class="glass-card bg-white border border-gray-200 rounded-2xl p-5 sm:p-6 space-y-3 shadow-sm">
-      <h2 id="transcriptHeading" class="text-xl font-extrabold text-gray-900">Verbatim Transcript</h2>
-      <p class="text-sm text-gray-600 max-w-prose">Full word-for-word spoken script recorded by Benjamin Cook for this walkthrough.</p>
+      <span hidden data-demo-marker="transcript-start"></span>
+      <h2 id="transcriptHeading" class="text-xl font-extrabold text-gray-900">Script</h2>
+      <p class="text-sm text-gray-600 max-w-prose">This is what I'll say on camera. I'll swap in the real transcript after I record.</p>
       <div class="space-y-2.5 text-base text-gray-800 leading-relaxed">
         <p class="m-0 max-w-prose">00:00: Hi, I am Benjamin Cook, the UK developer behind Sweepr DeepBlock. In this quick clip, I open Chrome with only Sweepr DeepBlock v1.4.1 enabled.</p>
         <p class="m-0 max-w-prose">00:12: Running two blockers at once triggers YouTube warning pop-ups and uses up Chrome rule slots. Keep only one blocker active.</p>
         <p class="m-0 max-w-prose">00:25: Sweepr DeepBlock loads 36,019 static rules plus 100 live rules to block ad scripts before the video player starts.</p>
         <p class="m-0 max-w-prose">00:45: When I open a fresh video, playback begins right away with zero pre-roll ads and clean sidebar space.</p>
       </div>
+      <span hidden data-demo-marker="transcript-end"></span>
     </section>
   </main>
   <footer class="mt-auto pt-8 pb-24 md:pb-8 text-center text-gray-500 text-xs sm:text-sm border-t border-gray-200/70">
@@ -178,7 +184,7 @@
           <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
           <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
           <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
-          <a href="/tools/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
+          <a href="/tools/test-lab" class="hover:text-emerald-700">Adblock Test</a>
           <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
           <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>
           <a href="/ai-info" class="hover:text-emerald-700">Product Facts &amp; AI Info</a>
@@ -194,10 +200,10 @@
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
       <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
-      <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div class="text-[11px] font-semibold text-emerald-700 leading-tight">Free 7-day trial, no card</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
-      <span>Install Now</span>
+      <span data-cta-browser-label>Add to your browser</span>
       <svg class="arrow-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
   </div>

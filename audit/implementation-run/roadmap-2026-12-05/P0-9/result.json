@@ -1,0 +1,42 @@
+{
+ "id": "P0-9",
+ "status": "done",
+ "completedAt": "2026-12-05 02:44 UTC",
+ "statusNote": "Deleted the inline script that stamped the visitor's date and browser on the 'Verified Working' card on brave-macos, thorium and investing-tradingview, and switched all three to the static 'Last verified 4 Dec 2026 (v1.4.1 release tests)' card used on the other 39 pages. Every v1.4.0 is now v1.4.1 (version dropped from investing image text), and the unbackable 'guaranteed long-term MV2' claim on thorium is gone.",
+ "ownerStep": null,
+ "review": "1 round; critic approved with no blocking issues (verified card parity with the 39 pages, no remaining clock/UA scripts, protected title/h1/canonical untouched, all tests pass bar Windows-only E20).",
+ "commits": [
+  "0a7b6ba"
+ ],
+ "regrades": [
+  {
+   "slug": "setup__brave-macos-apple-silicon",
+   "to": "F",
+   "why": "Forged date and version mismatch fixed, but FKGL, jargon, form-dirty and Shields contradictions remain.",
+   "resolved": [
+    "Cognitive Bias (date-forging script)",
+    "v1.4.0 vs 1.4.1 version mismatch"
+   ]
+  },
+  {
+   "slug": "setup__thorium-chromium-browser",
+   "to": "F",
+   "why": "Forged date, version mismatch and 'guaranteed MV2' claim fixed; FKGL, jargon and form-dirty claim remain.",
+   "resolved": [
+    "Cognitive Bias (date-forging script)",
+    "v1.4.0 vs 1.4.1 version mismatch",
+    "guaranteed long-term MV2 claim"
+   ]
+  },
+  {
+   "slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "Forged date fixed, but false AI-slop claims and 'Verified' marketing images remain.",
+   "resolved": [
+    "Visibility of System Status (date-faking script)",
+    "Fabricated verification date",
+    "v1.4.0 vs 1.4.1 version mismatch"
+   ]
+  }
+ ]
+}

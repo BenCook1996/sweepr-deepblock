@@ -30,20 +30,28 @@
   <meta name="twitter:description" content="Step-by-step SWEEPR Deepblock v1.4.1 setup guides for Chrome MV3, Edge, Firefox (Desktop &amp; Android), Brave, Opera GX, Thorium, Floorp, Zen, and LibreWolf.">
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/setup.png">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261205">
+  <style id="detectedBrowserCss">#detectedBrowser[hidden], #detectedBrowser [hidden] { display: none !important; }</style>
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Browser & OS Setup Guides","item":"https://sweeprdeepblock.com/setup"}]},{"@type":"CollectionPage","name":"Browser & OS Setup Guides for SWEEPR Deepblock","description":"Step-by-step SWEEPR Deepblock v1.4.1 setup guides for Chrome MV3, Edge, Firefox (Desktop & Android), Brave, Opera GX, Thorium, Floorp, Zen, and LibreWolf.","url":"https://sweeprdeepblock.com/setup","inLanguage":"en-GB","publisher":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/","alternateName":"SWEEPR Deepblock","email":"support@sweeprdeepblock.com"}}]}</script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -90,7 +98,7 @@
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
         <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
       </a>
-      <div class="hidden md:flex items-center gap-2">
+      <div class="hidden lg:block"><div class="flex items-center gap-2">
         <a href="/#features" class="btn btn-ghost text-sm">Features</a>
         <a href="/pricing" class="btn btn-ghost text-sm">Pricing</a>
         <div class="relative inline-block text-left" id="navDropdownContainer">
@@ -107,17 +115,18 @@
                   <p class="text-xs text-gray-500 leading-snug">See how Sweepr DeepBlock compares on YouTube ads, automatic cookie pop-up closing, URL tracker stripping, and honest pricing.</p>
                 </div>
               </a>
-              <a href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
+              <a data-cta-text="Total Tab &amp; RAM TamerIncluded in Pro
+                  Autom" href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Total Tab &amp; RAM Tamer</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Included in Pro</span></div>
+                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Tab &amp; RAM Tamer</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Included in Pro</span></div>
                   <p class="text-xs text-gray-500 leading-snug">Automatically hibernates inactive background tabs to reduce browser memory usage.</p>
                 </div>
               </a>
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
     </div>
     <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
       <div class="relative inline-block text-left" id="langDropdownContainer">
@@ -137,21 +146,21 @@
       </div>
       <a rel="nofollow" href="/login" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Login</a>
       <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
-        <span>Add to Browser</span>
+        <span data-cta-browser-label>Add to your browser</span>
         <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
         <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
   </nav>
-  <div id="mobileNavDrawer" class="hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
+  <div id="mobileNavDrawer" class="hidden lg:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
     <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
       <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
-      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span data-cta-browser-label>Add to your browser</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Adblock Test</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
@@ -170,20 +179,109 @@
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Browser &amp; OS Setup Guides</span>
     </nav>
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">Setup Hub • Chromium 116+ &amp; Gecko 128.0+ Verified</div>
-      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Browser &amp; OS Setup Guides for SWEEPR Deepblock (17 Verified Guides)</h1>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight leading-tight">Sweepr DeepBlock Setup Guides for 17 Browsers</h1>
       <p class="text-gray-700 max-w-3xl text-base leading-relaxed">Choose your desktop or Android Firefox browser below for tailored installation instructions across Windows, macOS Apple Silicon, Linux, and Android Firefox.</p>
-      <p class="text-gray-600 max-w-4xl text-sm leading-relaxed">Every browser engine handles content blocking differently—from Chrome, Edge, Brave, and Opera Manifest V3 declarativeNetRequest rulesets (36,019 static rules + 100 OTA delta rules) to Mozilla Firefox (Desktop &amp; Android), privacy forks like Floorp, Zen, LibreWolf, and Waterfox, and Apple Safari (macOS &amp; iOS).</p>
+      <p class="text-gray-600 max-w-4xl text-sm leading-relaxed">It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Forks of those use the same stores. Safari is in App Store review.</p>
       <div class="flex flex-wrap gap-3 pt-2">
-        <a href="/download" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline">Download Extension &rarr;</a>
+        <a href="/download" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-xs sm:text-sm no-underline" data-cta-browser-label>Add to your browser</a>
         <a href="/pricing" class="btn px-4 py-2.5 rounded-xl bg-white hover:bg-gray-100 text-gray-800 font-bold text-xs sm:text-sm border border-gray-200 no-underline">View Pro &amp; Suite Pricing</a>
         <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-xs sm:text-sm border border-emerald-200 no-underline">Run Live Test Lab</a>
-        <a href="/order?plan=suite_annual" rel="nofollow" class="btn px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm border border-amber-200 no-underline">Complete Suite (£89.99/yr)</a>
       </div>
     </header>
+    <section id="detectedBrowser" hidden aria-label="Your browser" class="rounded-2xl border-2 border-emerald-300 bg-white p-5 shadow-sm">
+      <p id="detectedBrowserText" class="text-base sm:text-lg font-extrabold text-gray-900"></p>
+      <p id="detectedBrowserNote" hidden class="mt-1 text-sm text-gray-600 leading-relaxed"></p>
+      <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2">
+        <a id="detectedBrowserStore" hidden href="/download?install=1" target="_blank" rel="noopener noreferrer" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline"></a>
+        <a id="detectedBrowserGuide" hidden href="/setup" class="inline-flex items-center min-h-[44px] text-sm font-semibold text-emerald-700 underline"></a>
+      </div>
+    </section>
+    <script>
+    (function () {
+      var box = document.getElementById('detectedBrowser');
+      if (!box) return;
+      try {
+        // Same detection as nav.js:398 (detectedPlatform). Copied, not imported: nav.js is cached
+        // immutable as /nav.js?v=20261122 on every page, so a new global there would not reach returning visitors.
+        var ua = (navigator.userAgent || '').toLowerCase();
+        var isBot = new RegExp(
+          'googlebot|bingbot|gptbot|' + 'oa' + 'i-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexitybot|applebot|applebot-extended|duckduckbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed',
+          'i'
+        ).test(ua);
+        var isIpadOs = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+        var isIos = !isBot && (/iphone|ipad|ipod/.test(ua) || isIpadOs);
+        var isAndroid = !isBot && (ua.indexOf('android') !== -1 || (ua.indexOf('linux') !== -1 && navigator.maxTouchPoints > 0));
+        var isFirefox = !isBot && !isIos && /firefox\//.test(ua);
+        var detectedPlatform = isBot ? 'bot' : isIos ? 'ios' : isAndroid ? 'android' : isFirefox ? 'firefox' : /edg\//.test(ua) ? 'edge' : /chrome\/|chromium\//.test(ua) ? 'chrome' : 'other';
+
+        var CWS = 'https://chromewebstore.google.com/detail/sweepr-deepblock-ad-cooki/bkdfhdgmglfancgpkcbdceinfdlccmpc';
+        var AMO = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
+        var EDGE = 'https://microsoftedge.microsoft.com/addons/detail/pbidlabhfmaoghmofkaegcgjgmaajhop';
+        var OPERA = 'https://addons.opera.com/en/extensions/details/sweepr-deepblock/';
+        var PLAY_FIREFOX = 'https://play.google.com/store/apps/details?id=org.mozilla.firefox';
+        var FX_GUIDE = '/setup/mozilla-firefox-desktop-android';
+
+        var v = null;
+        if (detectedPlatform === 'ios') {
+          v = { text: 'You are on an iPhone or iPad. There is nothing to install here yet.',
+                note: 'The Safari version is in App Store review. Open this page on a computer to install it on Chrome, Edge, Brave, Opera or Firefox.' };
+        } else if (detectedPlatform === 'android' && /firefox\//.test(ua)) {
+          v = { text: 'You are on Firefox for Android. Install from Firefox Add-ons.',
+                store: AMO, storeLabel: 'Add to Firefox', guide: FX_GUIDE, guideLabel: 'Read the Firefox for Android guide' };
+        } else if (detectedPlatform === 'android') {
+          v = { text: 'You are on Android. Get Firefox for Android, then add Sweepr DeepBlock from Firefox Add-ons.',
+                store: PLAY_FIREFOX, storeLabel: 'Get Firefox for Android', guide: FX_GUIDE, guideLabel: 'Read the Firefox for Android guide' };
+        } else if (detectedPlatform === 'firefox') {
+          v = { text: 'You are on Firefox. Install from Firefox Add-ons.',
+                store: AMO, storeLabel: 'Add to Firefox', guide: FX_GUIDE, guideLabel: 'Read the Firefox setup guide' };
+        } else if (detectedPlatform === 'edge') {
+          v = { text: 'You are on Microsoft Edge. Install from Edge Add-ons.',
+                store: EDGE, storeLabel: 'Add to Edge', guide: '/setup/microsoft-edge-windows-11', guideLabel: 'Read the Edge setup guide' };
+        } else if (detectedPlatform === 'chrome' && /opr\//.test(ua)) {
+          v = { text: 'You are on Opera. Install from Opera Add-ons.',
+                store: OPERA, storeLabel: 'Add to Opera', guide: '/setup/opera-gx-gaming-browser', guideLabel: 'Read the Opera setup guide' };
+        } else if (detectedPlatform === 'chrome' && /vivaldi\//.test(ua)) {
+          v = { text: 'You are on Vivaldi. Install from the Chrome Web Store.',
+                store: CWS, storeLabel: 'Add to Vivaldi', guide: '/setup/vivaldi-power-user-browser', guideLabel: 'Read the Vivaldi setup guide' };
+        } else if (detectedPlatform === 'chrome' && navigator.brave && typeof navigator.brave.isBrave === 'function') {
+          v = { text: 'You are on Brave. Install from the Chrome Web Store.',
+                store: CWS, storeLabel: 'Add to Brave', guide: '/setup/brave-browser-deepstealth', guideLabel: 'Read the Brave setup guide' };
+        } else if (detectedPlatform === 'chrome') {
+          v = { text: 'You are on Chrome, or a browser built on it. Install from the Chrome Web Store.',
+                note: 'On Arc, Thorium or another Chrome-based browser? Pick its guide in the list below.',
+                store: CWS, storeLabel: 'Add to Chrome', guide: '/setup/google-chrome-manifest-v3', guideLabel: 'Read the Chrome setup guide' };
+        } else if (detectedPlatform === 'other' && /safari\//.test(ua) && /macintosh|mac os x/.test(ua)) {
+          v = { text: 'You are on Safari. There is nothing to install in Safari yet.',
+                note: 'The Safari version is in App Store review. On your Mac, use Chrome, Edge, Brave or Firefox for now.' };
+        }
+        if (!v) return; // bots and unknown browsers: banner stays hidden, page unchanged
+
+        document.getElementById('detectedBrowserText').textContent = v.text;
+        if (v.note) {
+          var note = document.getElementById('detectedBrowserNote');
+          note.textContent = v.note;
+          note.hidden = false;
+        }
+        if (v.store) {
+          var store = document.getElementById('detectedBrowserStore');
+          store.setAttribute('href', v.store);
+          store.textContent = v.storeLabel + ' →';
+          store.hidden = false;
+        }
+        if (v.guide) {
+          var guide = document.getElementById('detectedBrowserGuide');
+          guide.setAttribute('href', v.guide);
+          guide.textContent = v.guideLabel;
+          guide.hidden = false;
+        }
+        box.hidden = false;
+      } catch (e) {}
+    })();
+    </script>
 
     <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
-      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Platform Ground Truth for SWEEPR Deepblock v1.4.1</h2>
-      <div><p>Verified distribution channels: <strong>Chrome Web Store</strong> (Chromium 116+), <strong>Microsoft Edge Add-ons</strong> (Edge 116+), <strong>Opera Add-ons</strong>, <strong>Mozilla Add-ons</strong> (Gecko 128.0+ Desktop &amp; Android), <strong>Apple Safari Web Extension</strong> (macOS &amp; iOS), and offline <code>.zip</code> at <a href="/download" class="text-emerald-700 underline font-semibold">/download</a>.</p></div>
+      <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Platform Ground Truth for Sweepr DeepBlock v1.4.1</h2>
+      <div><p>Where to get it: Chrome Web Store, Edge Add-ons, Opera Add-ons, Firefox Add-ons (desktop and Android) or the offline ZIP at <a href="/download" class="text-emerald-700 underline font-semibold">/download</a>. Safari: in App Store review, not live yet.</p></div>
     </div>
 
     <section class="space-y-3">
@@ -221,39 +319,32 @@
       </div>
     </section>
 
+    <div class="flex flex-wrap items-center gap-3 text-sm text-gray-700">
+      <span>Want Sweepr VPN and Sweepr Cleaner as well?</span>
+      <a href="/order?plan=suite_annual" rel="nofollow" class="btn px-4 py-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 font-bold text-xs sm:text-sm border border-amber-200 no-underline">Complete Suite (£89.99/yr)</a>
+    </div>
+
     <section class="space-y-3">
       <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Frequently Asked Questions</h2>
       <div class="space-y-3">
       <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Which browsers officially support SWEEPR Deepblock v1.4.1?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">SWEEPR Deepblock v1.4.1 ships for Chromium 116+ browsers (Chrome, Microsoft Edge, Brave, Opera, Opera GX, Vivaldi, Arc, Thorium, Ungoogled Chromium, Linux Chromium), Gecko 128.0+ browsers via Mozilla Add-ons (Firefox Desktop &amp; Android, Floorp, Zen Browser, Waterfox, LibreWolf), and native Apple Safari (macOS &amp; iOS).</p>
+          <h3 class="text-base font-bold text-gray-900">Which browsers officially support Sweepr DeepBlock v1.4.1?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">It is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android). Chromium browsers such as Vivaldi install from the Chrome Web Store; Firefox forks such as Zen use Firefox Add-ons. Safari is in App Store review.</p>
         </div>
       <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Does SWEEPR Deepblock work on iOS or Apple browsers today?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Yes. SWEEPR Deepblock v1.4.1 ships a native Apple Safari Web Extension for macOS and iOS (App Store submission in progress), covered under your no-card 7-day full Pro trial and 5-device license. On Android mobile, install Firefox for Android and add SWEEPR Deepblock from Mozilla Add-ons.</p>
+          <h3 class="text-base font-bold text-gray-900">Does Sweepr DeepBlock work on iOS or Apple browsers today?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">Not yet. The Safari version is in App Store review, so there is nothing to install on iPhone or iPad today. On a Mac, use Chrome, Edge, Brave or Firefox.</p>
         </div>
       <div class="glass-card p-5 bg-white border border-gray-200 rounded-2xl space-y-2">
-          <h3 class="text-base font-bold text-gray-900">Should I stack SWEEPR Deepblock with Brave Shields or LibreWolf’s uBlock Origin?</h3>
-          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Running two active network/YouTube ad blockers simultaneously triggers anti-adblock warnings and wastes CPU. Each browser guide above explains when to use a browser’s built-in blocker solo or disable overlapping shields before running SWEEPR.</p>
+          <h3 class="text-base font-bold text-gray-900">Should I stack Sweepr DeepBlock with Brave Shields or LibreWolf’s uBlock Origin?</h3>
+          <p class="mt-2 text-sm text-gray-700 leading-relaxed">No. Running two active network/YouTube ad blockers simultaneously triggers anti-adblock warnings and wastes CPU. Each browser guide above explains when to use a browser’s built-in blocker solo or disable overlapping shields before running Sweepr DeepBlock.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
-      <div class="space-y-2 max-w-2xl">
-        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 text-emerald-800">SWEEPR Deepblock v1.4.1</span>
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Zero Ads. Automated Cookie Auto-Reject. 36,019 Static MV3 Rules.</h2>
-        <p class="text-sm text-gray-600 leading-relaxed">Protect up to 5 browsers/devices with SWEEPR Deepblock Pro (£1.99 1st mo intro then £4.99/mo, £19.99/6mo, or £29.99/yr) backed by a 14-day refund guarantee and 1-click portal cancellation.</p>
-      </div>
-      <div class="flex flex-col sm:flex-row gap-3 shrink-0 w-full md:w-auto">
-        <a href="/download" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline">Download Extension</a>
-        <a href="/pricing" class="btn px-5 py-3 rounded-xl font-bold text-sm bg-gray-100 hover:bg-gray-200 text-gray-800 justify-center no-underline">Compare Plans</a>
       </div>
     </section>
 
     <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Explore SWEEPR Deepblock Directories &amp; Tools</h2>
+        <h2 class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">Explore Sweepr DeepBlock Directories &amp; Tools</h2>
         
       </div>
       <div class="flex flex-wrap gap-3 text-sm font-semibold">
@@ -267,24 +358,14 @@
         <a href="/tools/test-lab" class="text-emerald-700 hover:underline">Live Anti-Detection Test Lab</a>
       </div>
     </section>
-      <section aria-labelledby="nextStepHeading" class="mt-10 pt-8 border-t border-gray-200 space-y-4">
-      <h2 id="nextStepHeading" class="text-xl font-extrabold text-gray-900 tracking-tight">Next Steps</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-        <a href="/tools/test-lab" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">1. Verify Now</div>
-          <div class="text-base font-bold text-gray-900">Run 8/8 Adblock Test Lab &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Test if ads and trackers leak in your browser right now.</p>
-        </a>
-        <a href="/download" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">2. Try Free</div>
-          <div class="text-base font-bold text-gray-900">Start 7-Day Trial &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Install in 1 click with no credit card needed.</p>
-        </a>
-        <a href="/pricing" class="glass-card p-5 bg-white border border-gray-200 hover:border-emerald-400 rounded-2xl no-underline block space-y-1.5">
-          <div class="text-xs font-bold uppercase tracking-wider text-emerald-700">3. Compare Plans</div>
-          <div class="text-base font-bold text-gray-900">See Flat Pricing &rarr;</div>
-          <p class="text-gray-600 m-0 leading-relaxed">Keep renewals flat with 1-click portal cancellation.</p>
-        </a>
+    <section aria-labelledby="nextStepHeading" class="glass-card p-6 sm:p-8 bg-white border border-emerald-200 rounded-2xl shadow-sm flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+      <div class="space-y-2 max-w-2xl">
+        <h2 id="nextStepHeading" class="text-xl sm:text-2xl font-extrabold text-gray-900 tracking-tight">One licence covers 5 devices on Chrome, Edge, Brave, Opera and Firefox</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">Get it from the Chrome Web Store, Edge Add-ons, Opera Add-ons or Firefox Add-ons. No card needed. £1.99 for month one, then £4.99 a month or £29.99 a year. Cancel in 1 click from your account.</p>
+      </div>
+      <div class="flex flex-col gap-2 shrink-0 w-full md:w-auto">
+        <a href="/download" class="btn btn-go px-5 py-3 rounded-xl font-bold text-sm justify-center no-underline" data-cta-browser-label>Add to your browser</a>
+        <a href="/pricing" class="inline-flex items-center justify-center min-h-[44px] text-sm font-semibold text-emerald-700 underline">See all plans and prices</a>
       </div>
     </section>
   </main>
@@ -304,7 +385,7 @@
           <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
           <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
           <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
-          <a href="/tools/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
+          <a href="/tools/test-lab" class="hover:text-emerald-700">Adblock Test</a>
           <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
           <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>
           <a href="/ai-info" class="hover:text-emerald-700">Product Facts &amp; AI Info</a>
@@ -319,10 +400,10 @@
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
       <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
-      <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div class="text-[11px] font-semibold text-emerald-700 leading-tight">Free 7-day trial, no card</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
-      <span>Install Now</span>
+      <span data-cta-browser-label>Add to your browser</span>
       <svg class="arrow-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
   </div>

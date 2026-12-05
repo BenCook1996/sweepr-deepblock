@@ -31,19 +31,26 @@
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/uninstall.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Before You Go | Sweepr DeepBlock Feedback","item":"https://sweeprdeepblock.com/uninstall"}]},{"@type":"WebPage","name":"Before You Go | Sweepr DeepBlock Feedback","url":"https://sweeprdeepblock.com/uninstall","description":"Tell Benjamin Cook why you removed Sweepr DeepBlock or get quick help fixing a broken site.","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/"}}]}</script>
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261205">
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -74,7 +81,7 @@
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
         <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
       </a>
-      <div class="hidden md:flex items-center gap-2">
+      <div class="hidden lg:block"><div class="flex items-center gap-2">
         <a href="/#features" class="btn btn-ghost text-sm">Features</a>
         <a href="/pricing" class="btn btn-ghost text-sm">Pricing</a>
         <div class="relative inline-block text-left" id="navDropdownContainer">
@@ -94,14 +101,14 @@
               <a href="/tools/test-lab" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">8/8 Live Adblock Test Lab</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Free Tool</span></div>
+                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Adblock Test</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Free Tool</span></div>
                   <p class="text-xs text-gray-500 leading-snug">Test your active blocker in 30 seconds.</p>
                 </div>
               </a>
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
     </div>
     <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
       <div class="relative inline-block text-left" id="langDropdownContainer">
@@ -121,21 +128,21 @@
       </div>
       <a rel="nofollow" href="/login" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Login</a>
       <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
-        <span>Add to Browser</span>
+        <span data-cta-browser-label>Add to your browser</span>
         <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
         <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
   </nav>
-  <div id="mobileNavDrawer" class="hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
+  <div id="mobileNavDrawer" class="hidden lg:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
     <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
       <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
-      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span data-cta-browser-label>Add to your browser</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Adblock Test</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
@@ -143,25 +150,39 @@
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-3xl mx-auto space-y-8">
     <header class="text-center space-y-3">
-      <h1 class="text-3xl sm:text-4xl font-black text-gray-900">Sorry to See You Go</h1>
-      <p class="text-gray-600 leading-relaxed">I am Benjamin Cook, the sole developer of Sweepr DeepBlock. If something broke or looked wrong, tell me below so I can fix it.</p>
+      <h1 class="text-3xl sm:text-4xl font-black text-gray-900">Sweepr DeepBlock is removed</h1>
+      <p class="text-gray-600 leading-relaxed">I'm Benjamin Cook, and I build Sweepr DeepBlock on my own. Pick the reason you removed it. I use the totals to decide what to fix first.</p>
     </header>
     <form id="uninstallForm" class="glass-card p-6 bg-white border border-gray-200 rounded-2xl space-y-4">
       <div class="space-y-2 text-base">
-        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="ads_missed"><span>Ads still showed on YouTube or another site</span></label>
-        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="site_broken"><span>A website layout or login broke</span></label>
-        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="trial_ended"><span>7-day Pro trial ended</span></label>
-        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="tabs_slept"><span>Background tabs slept too soon</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="ads_missed"><span>Ads still showed</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="site_broken"><span>A site broke</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="trial_ended"><span>My trial ended</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="too_expensive"><span>Too expensive</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="too_many_prompts"><span>Too many prompts</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="privacy_concern"><span>Worried about permissions or privacy</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="switched_blocker"><span>Switched to another blocker</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="tabs_slept"><span>Tabs slept too soon</span></label>
+        <label class="flex items-center gap-2.5 p-3 rounded-xl border border-gray-200 cursor-pointer min-h-[48px]"><input type="radio" name="reason" value="other"><span>Something else</span></label>
       </div>
       <div>
-        <label for="brokenSiteUrl" class="block text-sm font-bold text-gray-800 mb-1">Optional site URL or note</label>
-        <input id="brokenSiteUrl" type="text" placeholder="example.com" class="w-full p-3 rounded-xl border border-gray-300 text-base min-h-[48px]">
+        <label for="brokenSiteUrl" class="block text-sm font-bold text-gray-800 mb-1">Which site broke? (optional, site name only, for example bbc.co.uk)</label>
+        <input id="brokenSiteUrl" type="text" inputmode="url" autocomplete="off" maxlength="200" placeholder="bbc.co.uk" class="w-full p-3 rounded-xl border border-gray-300 text-base min-h-[48px]">
       </div>
+      <div>
+        <label for="uninstallEmail" class="block text-sm font-bold text-gray-800 mb-1">Your email (optional, only if you want a reply)</label>
+        <input id="uninstallEmail" type="email" autocomplete="email" maxlength="200" aria-describedby="uninstallEmailHelp" class="w-full p-3 rounded-xl border border-gray-300 text-base min-h-[48px]">
+        <p id="uninstallEmailHelp" class="text-sm text-gray-600 mt-1 mb-0 max-w-prose">If you add your email, I get your reason and the site name as a support ticket and I reply to you. If you leave it blank, I only count the reason.</p>
+      </div>
+      <p id="billingWarning" class="p-3 rounded-xl border border-amber-300 bg-amber-50 text-base text-gray-900 m-0 max-w-prose"><strong>Removing the extension does not cancel a paid plan.</strong> To stop renewal, cancel in the <strong>Customer Portal</strong>.</p>
       <div class="flex flex-wrap gap-3">
-        <button type="submit" class="btn btn-go min-h-[48px] px-5 text-base font-bold">Send Feedback</button>
-        <a rel="nofollow" href="/login" class="btn min-h-[48px] px-5 text-base font-bold bg-gray-100 text-gray-900 no-underline">Cancel Subscription</a>
+        <button type="submit" class="btn btn-go min-h-[48px] px-5 text-base font-bold">Send reason</button>
+        <a rel="nofollow" href="/login" aria-describedby="billingWarning" class="btn min-h-[48px] px-5 text-base font-bold bg-gray-100 text-gray-900 no-underline">Cancel my renewal</a>
       </div>
-      <p id="uninstallAck" class="hidden text-base font-bold text-emerald-800 m-0 max-w-prose">Saved. For a quick 14-day refund or fix, email support@sweeprdeepblock.com.</p>
+      <div role="status" aria-live="polite" style="margin-top:0">
+        <p id="uninstallAck" class="hidden text-base font-bold text-emerald-800 m-0 mt-4 max-w-prose">Thanks. If you paid in the last 14 days, email support@sweeprdeepblock.com with your checkout email for a full refund.</p>
+        <p id="uninstallTicketMsg" class="hidden text-base text-gray-800 m-0 mt-4 max-w-prose"></p>
+      </div>
     </form>
     <div class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-4">
       <h2 class="text-xl font-extrabold text-gray-900">Common Quick Fixes</h2>
@@ -171,21 +192,76 @@
         <li><strong>Direct help:</strong> Message me anytime on the <a href="/support" class="text-emerald-700 underline font-semibold">Support page</a>.</li>
       </ul>
       <div class="flex flex-wrap gap-3 pt-2">
-        <a href="/download" class="btn btn-go text-sm font-bold px-5">Reinstall Sweepr DeepBlock</a>
+        <a href="/download" class="btn min-h-[48px] bg-white border border-emerald-300 text-emerald-900 text-sm font-bold px-5 no-underline">Reinstall Sweepr DeepBlock</a>
         <a href="/support" class="btn bg-white border border-gray-300 text-gray-800 text-sm font-bold px-5">Contact Support</a>
       </div>
     </div>
   </main>
   <script>
-    document.getElementById('uninstallForm').addEventListener('submit', function (e) {
-      e.preventDefault();
-      var r = document.querySelector('input[name="reason"]:checked');
-      var site = (document.getElementById('brokenSiteUrl').value || '').slice(0, 120);
-      if (typeof window.sweeprTrackEvent === 'function') {
-        window.sweeprTrackEvent('extension_uninstalled_feedback', { reason: r ? r.value : 'unspecified', site: site });
+    (function () {
+      var form = document.getElementById('uninstallForm');
+      var sent = false;
+      function toDomain(value) {
+        var v = String(value || '').trim().toLowerCase();
+        if (!v || v.indexOf('@') !== -1) return '';
+        try {
+          var host = new URL(/^[a-z][a-z0-9+.-]*:\/\//.test(v) ? v : 'https://' + v).hostname;
+          host = host.replace(/^www\./, '');
+          return /^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(host) ? host.slice(0, 120) : '';
+        } catch (err) {
+          return '';
+        }
       }
-      document.getElementById('uninstallAck').classList.remove('hidden');
-    });
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var r = document.querySelector('input[name="reason"]:checked');
+        var reason = r ? r.value : 'unspecified';
+        // TR-157: new reasons roll up to the original churn buckets so reports stay comparable.
+        var REASON_BUCKET = {
+          ads_missed: 'ads_missed',
+          site_broken: 'site_broken',
+          trial_ended: 'trial_ended',
+          tabs_slept: 'tabs_slept',
+          too_expensive: 'trial_ended',
+          too_many_prompts: 'unspecified',
+          privacy_concern: 'unspecified',
+          switched_blocker: 'unspecified',
+          other: 'unspecified'
+        };
+        var reasonBucket = REASON_BUCKET[reason] || 'unspecified';
+        if (typeof window.sweeprTrackEvent === 'function') {
+          window.sweeprTrackEvent('extension_uninstalled_feedback', { reason: reason, reason_bucket: reasonBucket });
+        }
+        document.getElementById('uninstallAck').classList.remove('hidden');
+        var emailEl = document.getElementById('uninstallEmail');
+        var email = (emailEl && emailEl.value || '').trim();
+        if (!email || sent) return;
+        if (emailEl.checkValidity && !emailEl.checkValidity()) return;
+        sent = true;
+        var domain = toDomain(document.getElementById('brokenSiteUrl').value);
+        var msgEl = document.getElementById('uninstallTicketMsg');
+        fetch('/api/support', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            email: email,
+            category: 'uninstall',
+            subject: 'Uninstall feedback: ' + reason,
+            message: 'Reason: ' + reason + '\nSite: ' + (domain || 'not given')
+          })
+        }).then(function (res) {
+          return res.json().then(function (data) { return res.ok && data && data.ok; });
+        }).then(function (ok) {
+          if (!ok) throw new Error('not_ok');
+          msgEl.textContent = 'I have your note and will reply to ' + email + '.';
+          msgEl.classList.remove('hidden');
+        }).catch(function () {
+          sent = false;
+          msgEl.textContent = 'Your note did not send. Please email support@sweeprdeepblock.com.';
+          msgEl.classList.remove('hidden');
+        });
+      });
+    })();
   </script>
   <footer class="mt-auto pt-8 pb-24 md:pb-8 text-center text-gray-500 text-xs sm:text-sm border-t border-gray-200/70">
     <div class="max-w-5xl mx-auto px-4">
@@ -203,7 +279,7 @@
           <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
           <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
           <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
-          <a href="/tools/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
+          <a href="/tools/test-lab" class="hover:text-emerald-700">Adblock Test</a>
           <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
           <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>
           <a href="/ai-info" class="hover:text-emerald-700">Product Facts &amp; AI Info</a>

@@ -2,7 +2,7 @@
  "slug": "privacy",
  "url": "/privacy",
  "file": "website/privacy.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "The policy makes specific claims that the code contradicts: 'Cookieless Site Analytics' while gtag.js is served through /metrics/js and the server reads the _ga cookie; 'None contain URLs, hostnames, IPs, or personal IDs' while every extension ping carries a persistent ext_db_ device ID and the server forwards the IP to the CRM; no mention that the visitor IP is passed to Google as _uip. A 'GDPR, UK DPA 2018 & CCPA Compliant' badge tops a page that has no lawful basis, no ICO complaint right and no international transfer section. For a privacy product this harms credibility.",
  "pillarGrades": {
   "A": "D",
@@ -582,5 +582,28 @@
    "impact": "Med",
    "fix": "Generate from ALLOWED_TELEMETRY_EVENTS; add example payload."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:15 UTC",
+   "actionId": "P0-5",
+   "from": "F",
+   "to": "D",
+   "why": "All causes of the F (false cookieless/no-ID claims, compliance badge, no lawful basis/ICO/transfers/retention) are fixed; GA4 before consent, the install-time Google check and some jargon remain."
+  }
+ ],
+ "resolved": [
+  "Visitor IP is forwarded to Google Analytics as _uip and X-Forwarded-For, undisclosed",
+  "Extension telemetry claims 'no IPs or personal IDs' but sends a persistent device_id, locale and country_hint, and the server forwards the IP to the CRM",
+  "'Cookieless' claim is false: gtag.js is proxied from googletagmanager.com and sets _ga cookies; the server reads them",
+  "Country.is and GeoJS are listed but no code calls them",
+  "Meta description claims 'zero browsing logs uploaded, and full GDPR, UK DPA 2018, and CCPA compliance'",
+  "Own-domain exemption from tracking-parameter stripping is not disclosed",
+  "'Installing the free extension' wording at :191",
+  "GA4 loads before any consent on every page, which UK PECR requires for analytics cookies, on a site that sells cookie-banner rejection",
+  "Event named retargeting_audience_hit with segments like 'Order_Page_Abandoners' contradicts 'Zero Third-Party Advertising Pixels' framing",
+  "Sales sticky bar on the privacy page",
+  "14 lines exceed 90 characters (max 91ch)"
  ]
 }

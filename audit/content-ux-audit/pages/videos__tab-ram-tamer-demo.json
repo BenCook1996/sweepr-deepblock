@@ -2,7 +2,7 @@
  "slug": "videos__tab-ram-tamer-demo",
  "url": "/videos/tab-ram-tamer-demo",
  "file": "website/videos/tab-ram-tamer-demo.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "Fake VideoObject (line 52) and a 'recorded' transcript (line 157) for an unrecorded clip. The only number (41,924K) is the extension's own footprint, not the saving; 'eat gigabytes' (line 159) is unbacked. The mechanism claims are true in code (background.js:2549 skips active, pinned, audible tabs; neverSnoozeSites), which makes the missing proof more of a waste.",
  "pillarGrades": {
   "A": "F",
@@ -460,5 +460,22 @@
    "impact": "Low",
    "fix": "Tribunal first (CL-notes-SOT)."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:19 UTC",
+   "actionId": "P0-11",
+   "from": "F",
+   "to": "D",
+   "why": "Fake schema and 'recorded' transcript removed; the unbacked 'eat gigabytes' line and held title/meta remain, so D."
+  }
+ ],
+ "resolved": [
+  "VideoObject JSON-LD describes a video that does not exist",
+  "Mental Model (h2 half)",
+  "Tab & RAM Tamer is 'Included in Pro' (benchmarks.html:123) but this page never says it stops after the 7-day trial without Pro.",
+  "Page is noindex and held from the sitemap, which is correct for now. Do not lift the gate for /videos/* on ~24 Dec unless every VideoObject points at a real file.",
+  "4 text lines run past 90 characters (max 91ch). Main <p> elements carry max-w-prose, so the long lines are in the full-width rows (breadcrumb/footer link rows)."
  ]
 }

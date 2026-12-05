@@ -2,7 +2,7 @@
  "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
  "url": "/solutions/anime-streaming-portals-stop-malvertising-popunders",
  "file": "website/solutions/anime-streaming-portals-stop-malvertising-popunders.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Every named mechanism checks out (rules #34-36, #68, #78, #219, #278 and cryptominers #101-118 exist; POPUNDER_TAB_URL_REGEX at background.js:2296), and the pop-under explanation is genuinely useful, but it is written for developers (FKGL 14.3), promises 'Permanently', and uses mock-ups as proof. [Verifier: lowered from C because its slide-4 figure (website/solutions/anime-streaming-portals-stop-malvertising-popunders.html:256) claims AI-slop filtering that v1.4.1 does not ship; the six B6/B7 pages with the identical figure (curseforge, fextralife, mangadex, nexus-mods, quora, threads) are D, so a C here was inconsistent]",
  "pillarGrades": {
   "A": "C",
@@ -697,5 +697,34 @@
    "impact": "High",
    "fix": "Remove lines 251-257 (<figure> with slide-4-scam-shop-search.png and its \"AI slop\" caption)."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:02 UTC",
+   "actionId": "P0-7",
+   "from": "D",
+   "to": "C",
+   "why": "Verifier lowered C to D only for the slide-4 AI-slop figure, now deleted; FKGL 14.3 and mock-up proof remain."
+  }
+ ],
+ "resolved": [
+  "False feature claim: the slide-4 figure says the product filters AI slop",
+  "Cognitive Bias: 'Verified' h2 over store mock-ups",
+  "Swap Test fail: screenshot section h2",
+  "Swap Test fail: hero intro",
+  "Hype adjective: answer box h2",
+  "Feature-not-outcome: answer box paragraph",
+  "Feature-not-outcome: closing CTA paragraph",
+  "Signup/Checkout: closing CTA does not say what happens on day 8",
+  "aiTells: closing CTA \"Run Clean, Light Manifest V3 Filtering\"",
+  "aiTells: closing CTA \"36,019 static rules spec dump\"",
+  "aiTells: closing CTA \"14-Day Money-Back Guarantee (mobile sticky line)\"",
+  "Body lines up to 91ch (12 lines over 90ch) in the answer box and section prose",
+  "5 text elements under 12px (11px pills/eyebrows)",
+  "eyebrow pill",
+  "'v1.4.x Architecture' pill",
+  "'Verified Research' pill",
+  "Remove decorative pills and lift 11px text"
  ]
 }

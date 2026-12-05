@@ -1,0 +1,12 @@
+{
+ "id": "P0-18",
+ "status": "partial",
+ "completedAt": "2026-12-05 04:39 UTC",
+ "statusNote": "The /order exit-intent and 90 s inactivity intro modal is switched off behind ENABLE_INTRO_MODAL=false (no timer, no listeners, no exit intent). activateDiscountOffer no longer moves buyers to Monthly or rewrites the banner as a 'Special Introductory Offer'; ?offer=intro links select Monthly with the £1.99 first month directly, and order_plan_switched now carries source:'tab'.",
+ "ownerStep": "One billing cycle after deploy, delete the dark #discountModal markup, its CSS, the timer/exit-intent functions, showDiscountModal/closeDiscountModal, the flag and the modal lines in updateOrderUI (keep activateDiscountOffer or update T5-04.3). On deploy day add a dated GA4/CRM annotation: 'order_plan_switched now carries source=tab; intro modal disabled', same day as the P0-1 TR-86 annotation.",
+ "review": "1 round; critic approved after re-running all tests and a 9-scenario Chromium check (modal never shows, annual stays annual, ?offer=intro and ?plan=monthly still apply the intro, source=tab fires).",
+ "commits": ["eaa6729"],
+ "regrades": [
+  {"slug": "order", "to": "F", "why": "The modal dark pattern and silent plan switch are gone, but Locked-In vs 'Prices may change' wording, contrast fails, checkout GA4 and other open issues keep it credibility-harming.", "resolved": ["Modal interrupts checkout after 90 s idle or when the cursor leaves the window", "Exit-intent and 90 s inactivity modal presents the standard £1.99 intro as a 'Special Introductory Offer'", "activateDiscountOffer silently switches the buyer to Monthly", "Plan switch modal creates chargeback and refund risk", "Delete the exit-intent/inactivity modal"]}
+ ]
+}

@@ -1,0 +1,53 @@
+{
+  "_readme": [
+    "P1-35 demo clips. Film each clip in its own Chrome with only Sweepr DeepBlock v1.4.1 on, with your own voice. Never publish a clip you did not record.",
+    "Per clip, put 3 files (4 with the optional WebM) in website/media/: <slug>.mp4 (H.264 + AAC, faststart), <slug>-poster.jpg (a real frame from the clip, 16:9), <slug>.vtt (English captions of what you actually said). Optional: <slug>.webm.",
+    "Encode: ffmpeg -i raw.mov -c:v libx264 -crf 28 -preset slow -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k website/media/<slug>.mp4",
+    "Poster: ffmpeg -ss 00:00:40 -i website/media/<slug>.mp4 -frames:v 1 -q:v 3 website/media/<slug>-poster.jpg",
+    "Then replace \"recorded\": null with {\"date\":\"YYYY-MM-DD\",\"uploadDate\":\"YYYY-MM-DDTHH:MM:SS+00:00\",\"browser\":\"Chrome\",\"browserVersion\":\"<chrome://version>\",\"os\":\"Windows 11\",\"durationSeconds\":<whole seconds>,\"width\":1920,\"height\":1080}.",
+    "Run: node scripts/insert-demo-videos.mjs --check, then node scripts/insert-demo-videos.mjs, then node scripts/video-launch-gate.mjs.",
+    "Launch day (after the Prune-Before-Launch Gate): node scripts/video-launch-gate.mjs --base-url https://sweeprdeepblock.com must pass before any /videos URL goes in the sitemap."
+  ],
+  "clips": [
+    {
+      "slug": "test-lab-8-of-8-walkthrough",
+      "file": "website/videos/test-lab-8-of-8-walkthrough.html",
+      "faq": "website/faq/sweepr-deepblock-vs-ublock-origin-lite.html",
+      "faqLinkText": "Watch the demo: all 8 Test Lab checks, blocker off and on",
+      "shotList": "0:00 /tools/test-lab in Chrome with all blockers off, chrome://version visible for 2 s. 0:08 Run; hold on each of the 8 result rows long enough to read the name (TEST 1 to TEST 8 as in tools/test-lab.html). 0:25 Final score on screen. 0:30 Enable Sweepr DeepBlock v1.4.1, reload, run again with a visible on-screen stopwatch (to back or drop 'under 30 seconds'). 0:50 Final score. Keep any failing check in shot and say why.",
+      "recorded": null
+    },
+    {
+      "slug": "block-youtube-ads-chrome-mv3",
+      "file": "website/videos/block-youtube-ads-chrome-mv3.html",
+      "faq": "website/faq/does-sweepr-deepblock-work-on-youtube.html",
+      "faqLinkText": "Watch the demo: one YouTube video with Sweepr DeepBlock off, then on",
+      "shotList": "0:00 chrome://extensions with only Sweepr DeepBlock enabled and 'Version 1.4.1' readable. 0:06 chrome://version, zoom on the version line (replace the unverified 'Chrome v144' in the intro with whatever is on screen). 0:10 Sweepr DeepBlock toggled off, open a named YouTube video, record the pre-roll ('Ad 1 of 2' label visible) with system clock in shot. 0:25 Toggle on, hard reload, DevTools Network filtered to doubleclick|pagead|googleads, show rows failing with ERR_BLOCKED_BY_CLIENT. 0:40 Play from 0:00, no pre-roll. 0:50 Scrub to the mid-roll marker seen in the off run, no mid-roll. 1:00 Open the popup and show the blocked count. If an ad gets through on the day, keep it in and say so.",
+      "recorded": null
+    },
+    {
+      "slug": "auto-reject-cookie-banners",
+      "file": "website/videos/auto-reject-cookie-banners.html",
+      "faq": "website/faq/how-auto-reject-cookie-popups-works.html",
+      "faqLinkText": "Watch the demo: Reject All on 3 cookie pop-ups, then the scroll lock goes",
+      "shotList": "0:00 extension off, load a site running Didomi; banner up; DevTools Elements shows <html class=\"didomi-popup-open\">; try to scroll, page does not move. 0:15 Repeat on a OneTrust site (onetrust-pc-dark-filter) and a Quantcast site (qc-cmp2-showing-ui). 0:30 Extension on, reload each: banner gone, class gone in Elements, scroll works. 0:50 Application > Cookies for one site: show the consent cookie set to reject. 1:00 Popup shows cookie count. Name the three sites on screen with the date.",
+      "recorded": null
+    },
+    {
+      "slug": "tab-ram-tamer-demo",
+      "file": "website/videos/tab-ram-tamer-demo.html",
+      "faq": "website/faq/what-is-total-tab-and-ram-tamer.html",
+      "faqLinkText": "Watch the demo: 30 idle tabs in Chrome's Task Manager, before and after 10 minutes",
+      "shotList": "0:00 fresh Chrome profile with only Sweepr DeepBlock v1.4.1, 30 named tabs (list them on the page), 1 pinned, 1 playing audio. 0:08 Shift+Esc Task Manager sorted by Memory footprint; read the total. 0:20 Time-lapse to 10:00 idle (AUTO_RAM_IDLE_MS, background.js:32). 0:35 chrome://discards showing idle tabs as discarded; pinned and audio tabs not. 0:45 Task Manager again; read the new total. 0:55 Click a slept tab, it reloads. Put both totals and the difference on the page with date, OS and RAM.",
+      "recorded": null
+    },
+    {
+      "slug": "total-adblock-cancel-comparison",
+      "file": "website/videos/total-adblock-cancel-comparison.html",
+      "faq": "website/faq/how-to-cancel-sweepr-deepblock.html",
+      "faqLinkText": "Watch the demo: cancelling Total Adblock, then Sweepr DeepBlock",
+      "shotList": "0:00 Total Adblock account page with plan and renewal price visible (blur email). 0:10 to 0:45 each cancel step with an on-screen counter 'Step 1 of N'; show every retention offer. 0:45 final confirmation screen. 0:50 sweeprdeepblock.com/login, email code entry. 1:00 Cancel button, one click, confirmation state. 1:10 Cancellation email in inbox with timestamp.",
+      "recorded": null
+    }
+  ]
+}

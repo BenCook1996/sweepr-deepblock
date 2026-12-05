@@ -2,7 +2,7 @@
  "slug": "terms",
  "url": "/terms",
  "file": "website/terms.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "FKGL 18.74 (harness: 699 words, 20 sentences) with 90-word bullets, generic EULA boilerplate, an em-dash, 'we/us' voice that clashes with the site's 'I', a false claim that Safari on macOS and iOS is covered, and a '391 ABP cosmetic/video filters' figure that is not in the canonical facts. Missing standard consumer clauses (trader address, price changes, ending the contract, changes to terms).",
  "pillarGrades": {
   "A": "D",
@@ -397,5 +397,31 @@
    "impact": "Med",
    "fix": "'The short version' box; section ids."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 08:22 UTC",
+   "actionId": "P1-31",
+   "from": "D",
+   "to": "C",
+   "why": "The D drivers (FKGL 18.74, 90-word bullets, EULA boilerplate, em-dash, we/us voice, false Safari claim, 391 figure) are all gone. It stays C, not B, because there is still no trader postal address and the price-change, suspension and terms-change clauses are held for owner sign-off."
+  }
+ ],
+ "resolved": [
+  "Terms say Safari on macOS and iOS is covered; Safari is in App Store review, not live",
+  "Unsupported '391 ABP cosmetic/video filters' figure",
+  "Sales sticky bar on terms page",
+  "Use Plain, Everyday Language",
+  "Write for Scannability",
+  "Keep Voice Consistent, Adapt Tone to Context",
+  "Cognitive Load",
+  "Jakob's Law",
+  "Chunking",
+  "Title and meta description use 'SWEEPR Deepblock' while the site brand is 'Sweepr DeepBlock'",
+  "Section headings have no id anchors, so the refund page cannot deep-link to clause 3",
+  "Feature and rule-count list inside the licence grant (terms.html:206-207): marketing copy that will drift from the pricing page.",
+  "'zero Year-2 renewal-shock markups' and 'engineered' (terms.html:218, 225): sales language in a contract.",
+  "12 lines over 90 characters"
  ]
 }

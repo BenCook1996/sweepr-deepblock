@@ -658,5 +658,28 @@
    "impact": "High",
    "fix": "1) Delete website/vs/pie-adblock.html:297 and the steps[3] entry at website/vs/pie-adblock.html:317; renumber to 5 steps. 2) At website/vs/pie-adblock.html:352 apply aiTells final vs__pie-adblock-AT15 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [],
+ "resolved": [
+  "AI Search Slop Cleansed demo step",
+  "vs__pie-adblock-AT15: 'Run 8/8 Adblock Test Lab' Next Steps card",
+  "Safari listed as live",
+  "vs__pie-adblock-AT1",
+  "vs__pie-adblock-AT4",
+  "Unsourced named-individual claims",
+  "Out-of-date rewards claims",
+  "Page claims or implies no browsing data leaves the browser, but the site tags every /vs/ reader into a retargeting audience",
+  "Registry conflict CRM-event-retargeting_audience_hit (TR-73)",
+  "Visibility of System Status (alt, aria-live, aria-pressed)",
+  "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+  "vs__pie-adblock-AT9",
+  "vs__pie-adblock-AT10",
+  "vs__pie-adblock-AT11",
+  "vs__pie-adblock-AT13",
+  "og:image from hashed generic pool",
+  "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")",
+  "Lead paragraph and explainer text run past 90 characters per line",
+  "Small text: badges and card labels at 11px"
  ]
 }

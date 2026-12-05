@@ -1,0 +1,30 @@
+{
+ "id": "P0-14",
+ "status": "done",
+ "completedAt": "2026-12-05 04:01 UTC",
+ "statusNote": "The home hero line under the trial CTA and the pricing intro now say 'On day 8 blocking pauses until you add a key', with the £1.99 then £4.99 terms and the 14-day refund. The pricing #compare table has a new 'Day 8 Without a Key' column that reads 'Paused' on every row, and the Pro section intro says ads, cookie banners and trackers come back after 7 days. All copy is the critic-approved finals (home-AT8, pricing-AT2, pricing-AT6). Titles, h1s and A/B paywall hooks are unchanged.",
+ "ownerStep": null,
+ "review": "1 round; critic approved with no blocking issues, confirmed the copy matches the approved finals, and showed against a HEAD baseline that the /order tap-target e2e failure was already there (the /vs LongTask check is flaky and passed on both).",
+ "commits": ["2a7c643"],
+ "regrades": [
+  {
+   "slug": "home",
+   "to": "C",
+   "why": "The day-8 gate is now stated before install, but the CTA below the 390px fold, repeated bands, footer and GA4 wording issues remain.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Day-8 gate not disclosed before install",
+    "Hero does not say what happens on day 8, so the first gate surprises users"
+   ]
+  },
+  {
+   "slug": "pricing",
+   "to": "D",
+   "why": "The day-8 pause is now disclosed in the intro and the comparison table, but the unnamed competitor anchor, unbacked 'Most Popular', '[Just Updated]' and the unconfirmed price-lock line remain.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Free vs Pro gap invisible: table implies the trial column simply ends"
+   ]
+  }
+ ]
+}

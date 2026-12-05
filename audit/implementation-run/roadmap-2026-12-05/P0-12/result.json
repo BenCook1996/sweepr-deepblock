@@ -1,0 +1,26 @@
+{
+ "id": "P0-12",
+ "status": "partial",
+ "completedAt": "2026-12-05 04:00 UTC",
+ "statusNote": "Every page that said Safari was live now says Sweepr DeepBlock is live on Chrome, Edge, Brave, Opera and Firefox (desktop and Android), with Safari in App Store review. This covers 18 files: ios-app, the setup hub and guides, the vs pages, benchmarks, terms, the cookie guide, the 1337x body tokens, README and the Mac Safari download button. The Safari FAQ now links to the support form with a 'Safari notify' subject filled in.",
+ "ownerStep": "Decide whether to remove iOS and Safari from the JSON-LD operatingSystem on the protected 1337x page (TR-119 only covers body text), and check the new browser list wording in terms.html.",
+ "review": "2 review rounds; the critic caught a leftover 'Safari Web Extension & macOS Setup' label on the download button for Mac Safari visitors, which was fixed in round 2.",
+ "commits": ["dbcd1c4"],
+ "regrades": [
+  {"slug": "setup", "to": "D", "why": "The F came from the hub saying 'Yes' to Safari/iOS four times and naming forks as officially supported. Both are fixed. The 'Keep renewals flat' pricing contradiction, the Suite checkout and 17 flat links remain, so D (the same level as the Firefox guide, which has the same pricing issue).", "resolved": ["Safari/iOS presented as available on a page users rely on for compatibility.", "Mobile Visitor to Desktop Install journey: an iPhone visitor is told Safari \"ships\", taps \"Install Now\" and lands on /download?ios=coming-soon."]},
+  {"slug": "ios-app", "to": "F", "why": "Safari copy fixed, but the direct googletagmanager.com load and missing h1 still drive the F.", "resolved": ["Fix Safari status copy"]},
+  {"slug": "vs", "to": "D", "why": "Safari claims fixed; the Total Adblock price conflict and uBOL card overpromise remain.", "resolved": ["Safari listed as live twice"]},
+  {"slug": "vs__pie-adblock", "to": "D", "why": "Safari fixed; the unsourced claims about a named individual remain.", "resolved": ["Safari listed as live"]},
+  {"slug": "vs__brave-shields", "to": "C", "why": "Safari fixed; other issues hold it at C.", "resolved": ["Safari (macOS & iOS) listed as a supported browser; canonical fact: Safari is in App Store review, not live"]},
+  {"slug": "vs__ghostery-privacy-ad-blocker", "to": "C", "why": "Safari fixed; the 'zero browsing history logged' row and other issues remain.", "resolved": ["Safari listed as live in my column"]},
+  {"slug": "vs__windscribe-robert-adblock", "to": "C", "why": "Safari fixed; the server-side contradiction and SSAI overclaim remain.", "resolved": ["Safari listed as live"]},
+  {"slug": "setup__mozilla-firefox-desktop-android", "to": "D", "why": "iOS Safari advice fixed; FKGL 13, the MV3 claim and the pricing contradiction remain.", "resolved": ["iPhone visitors are told to use a Safari extension that is not live, then hit /download?ios=coming-soon via the sticky button."]},
+  {"slug": "setup__orion-browser-macos-ios", "to": "D", "why": "Safari claim fixed; the unproven WebKit test claim and mobile CTA issues remain.", "resolved": ["Remove false Safari availability"]},
+  {"slug": "setup__zen-browser-privacy-tabs", "to": "C", "why": "Safari removed from step 4; other issues hold C.", "resolved": ["Step 4 lists Safari as a licence target; Safari is in App Store review."]},
+  {"slug": "benchmarks", "to": "D", "why": "Safari contradiction fixed; no runtime measurements, so it stays D.", "resolved": ["Safari claimed live in the lede and methodology, \"in review\" at the bottom of the same page"]},
+  {"slug": "terms", "to": "D", "why": "Safari coverage claim fixed; FKGL 18.74 and boilerplate remain.", "resolved": ["Terms say Safari on macOS and iOS is covered; Safari is in App Store review, not live"]},
+  {"slug": "guides__how-to-automatically-reject-cookie-banners-uk", "to": "D", "why": "Safari line fixed; FKGL 13.71 and the 70-word answer remain.", "resolved": ["Cross-page fact conflict: Safari listed as shipping."]},
+  {"slug": "faq__is-safari-supported-yet", "to": "C", "why": "The ios-app contradiction is gone and a notify path was added, but the iPhone sticky bar, thin content and held FAQPage schema remain.", "resolved": ["Remove the 'Safari Available Now' contradiction", "Give Safari readers a working next step"]},
+  {"slug": "solutions__1337x-torrent-indexer-block-video-ads", "to": "F", "why": "Body Safari and '150+' tokens fixed; JSON-LD still lists iOS/Safari and v1.4.0, the C++ DNR claim and other false facts remain.", "resolved": ["Safari and iOS presented as available (body text)"]}
+ ]
+}

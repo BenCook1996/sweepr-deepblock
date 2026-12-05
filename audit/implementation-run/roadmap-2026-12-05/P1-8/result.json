@@ -1,0 +1,21 @@
+{
+ "id": "P1-8",
+ "status": "done",
+ "completedAt": "2026-12-05 08:33 UTC",
+ "statusNote": "On the homepage the glue status card is hidden below 640px and the device pill moves under the CTA row below 768px, so the h1 and Add-to-browser button sit in the first screen (CTA 603-651px at 390x844 and 360x740, above the sticky bar). Tablet and desktop hero layout is pixel-identical to before; title, h1 and SVO unchanged.",
+ "ownerStep": null,
+ "review": "2 rounds; round 1 caught that moving the pill for every breakpoint dropped it below the desktop fold, fixed with a separate md+ pill; round 2 re-measured 360/390/700/768/1024/1440, confirmed no duplicate ids and one pill in the accessibility tree at every width.",
+ "commits": ["58e088e"],
+ "regrades": [
+  {
+   "slug": "home",
+   "to": "C",
+   "why": "Mobile fold issue fixed; Choice Overload, tap targets, trial repetition, desktop h1 wrap and pending demo captures keep the C.",
+   "resolved": [
+    "Front-Load Information",
+    "Hero CTA is below the fold; first screen is the glue card, badge, h1 and bullets",
+    "Get the CTA above the mobile fold"
+   ]
+  }
+ ]
+}

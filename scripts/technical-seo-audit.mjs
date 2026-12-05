@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { checkVideoLaunchGate } from './video-launch-gate.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = path.resolve(__dirname, '..');
@@ -331,7 +332,7 @@ for (const filePath of htmlFiles) {
       .replace(/discontinued[^.<]*[.<]/gi, '')
       .replace(/does\s+not\s+(?:include|ship|offer)[^.<]*[.<]/gi, '');
     if (
-      /\b(?:Fake\s+Online\s+Shop|fakeShopAlerts|AI\s+Slop\s+(?:Search\s+)?(?:Cleanser|Filter|Purifier)|hideSearchSpam|Recipe[^<]{0,40}Clutter\s+Stripper|processRecipeAndNewsClutter|DoH\s+DNS\s+proxy)\b/i.test(
+      /\b(?:Fake\s+Online\s+Shop|fakeShopAlerts|AI\s+Slop\s+(?:Search\s+)?(?:Cleanser|Filter|Purifier)|AI\s+Search\s+Slop\s+Cleansed|filters\s+AI\s+spam|filtering\s+AI\s+slop|AI\s+slop\s+and\s+sponsored\s+malvertising|AI\s+Slop\s*&(?:amp;)?\s*Scam\s+Shield|hideSearchSpam|Recipe[^<]{0,40}Clutter\s+Stripper|processRecipeAndNewsClutter|DoH\s+DNS\s+proxy)\b/i.test(
         strippedForClaimCheck
       ) ||
       /\.mobileconfig/i.test(strippedForClaimCheck)
@@ -602,6 +603,11 @@ if (fs.existsSync(sitemapPath)) {
         });
       }
     }
+  }
+  // TR-63/TR-64 (P1-35): no /videos URL in a sitemap or IndexNow queue, and no VideoObject, without a real video file.
+  const videoGate = checkVideoLaunchGate({ root: ROOT_DIR });
+  for (const msg of videoGate.problems) {
+    results.htmlIssues.push({ file: 'website/videos', type: 'video_launch_gate', msg });
   }
   let stagedHeldCount = 0;
   for (const filePath of htmlFiles) {
@@ -991,7 +997,7 @@ if (fs.existsSync(navJsPath)) {
 const funnelChecks = [
   { file: 'index.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'heroLiveScannerCard', 'interactiveDemo'] },
   { file: 'order.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'begin_checkout', 'order_payment_error', "'purchase'"] },
-  { file: 'download.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'extension_install_started'] },
+  { file: 'download.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'addToBrowserBtn'] },
   { file: 'tools/test-lab.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'test_lab_benchmark_completed'] },
   { file: 'pricing.html', required: ['/metrics/js?id=G-01MNBQSL9K', 'view_item_list'] }
 ];
@@ -1009,6 +1015,14 @@ for (const fc of funnelChecks) {
       }
     }
   }
+}
+const downloadHtmlPath = path.join(WEBSITE_DIR, 'download.html');
+if (fs.existsSync(downloadHtmlPath) && /sweeprTrackEvent\(\s*['"]extension_install_started/.test(fs.readFileSync(downloadHtmlPath, 'utf8'))) {
+  results.htmlIssues.push({
+    file: 'download.html',
+    type: 'duplicate_install_event',
+    msg: 'download.html must not fire extension_install_started; nav.js sends the single click event (TR-12)'
+  });
 }
 
 console.log('\n=== AUDIT SUMMARY ===');

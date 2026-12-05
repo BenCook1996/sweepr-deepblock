@@ -1,0 +1,149 @@
+{
+ "id": "P1-32",
+ "status": "partial",
+ "completedAt": "2026-12-05 06:24 UTC",
+ "statusNote": "On home and 9 /vs pages the demo's cookie and RAM steps now show matching store graphics labelled as such, each step sets honest alt text, the counter is aria-live and buttons carry aria-pressed, and the step copy says what v1.4.1 does (YouTube ads muted and skipped). The home features band has new first-person h2, subhead and card copy, and the per-card 'Included in Pro' badges are gone.",
+ "ownerStep": "Capture real v1.4.1 screenshots (1280x800, PNG + WebP) for demo step 2 (YouTube ad muted then skipped), step 3 (UK site cookie banner rejected, popup counter) and step 6 (address bar before/after stripping ?utm_source&fbclid), swap them into all 10 steps arrays and update the alts; on ship day annotate GA4/CRM dashboards that demo_step_completed step_title (home) and step_name (/vs) strings changed (step_index and demo_version unchanged).",
+ "review": "1 round; critic approved with no blocking issues, verified alts against each image and copy against v1.4.1 code, and noted slide-1 still shows '0 Ads' (covered by the owner capture step).",
+ "commits": [
+  "ada56f9"
+ ],
+ "regrades": [
+  {
+   "slug": "home",
+   "to": "C",
+   "why": "Features band and demo copy fixed and steps 3 and RAM now match their images, but step 2 and step 6 images still need real captures and the mobile-fold CTA and trial repetition issues remain.",
+   "resolved": [
+    "Mental Model (demo step 3 showed DevTools image; partly, step 6 pending capture)",
+    "Per-card 'Included in Pro' badges",
+    "Keep Voice Consistent (features band)",
+    "home-AT1",
+    "home-AT2",
+    "home-AT3",
+    "home-AT4",
+    "home-AT10",
+    "home-AT11",
+    "home-AT13",
+    "home-AT14"
+   ]
+  },
+  {
+   "slug": "vs",
+   "to": "D",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs-AT9",
+    "vs-AT10",
+    "vs-AT11",
+    "vs-AT13"
+   ]
+  },
+  {
+   "slug": "vs__adblock-plus",
+   "to": "C",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs__adblock-plus-AT9",
+    "vs__adblock-plus-AT10",
+    "vs__adblock-plus-AT11",
+    "vs__adblock-plus-AT13"
+   ]
+  },
+  {
+   "slug": "vs__adguard-extension",
+   "to": "C",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs__adguard-extension-AT8",
+    "vs__adguard-extension-AT9",
+    "vs__adguard-extension-AT10",
+    "vs__adguard-extension-AT12"
+   ]
+  },
+  {
+   "slug": "vs__brave-shields",
+   "to": "C",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs__brave-shields-AT8",
+    "vs__brave-shields-AT9",
+    "vs__brave-shields-AT10",
+    "vs__brave-shields-AT12"
+   ]
+  },
+  {
+   "slug": "vs__ghostery-privacy-ad-blocker",
+   "to": "C",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs__ghostery-privacy-ad-blocker-AT7",
+    "vs__ghostery-privacy-ad-blocker-AT8",
+    "vs__ghostery-privacy-ad-blocker-AT9",
+    "vs__ghostery-privacy-ad-blocker-AT11"
+   ]
+  },
+  {
+   "slug": "vs__pie-adblock",
+   "to": "D",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs__pie-adblock-AT9",
+    "vs__pie-adblock-AT10",
+    "vs__pie-adblock-AT11",
+    "vs__pie-adblock-AT13"
+   ]
+  },
+  {
+   "slug": "vs__total-adblock",
+   "to": "D",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs__total-adblock-AT8",
+    "vs__total-adblock-AT10",
+    "vs__total-adblock-AT11",
+    "vs__total-adblock-AT12",
+    "vs__total-adblock-AT14"
+   ]
+  },
+  {
+   "slug": "vs__ublock-origin-lite",
+   "to": "C",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs__ublock-origin-lite-AT6",
+    "vs__ublock-origin-lite-AT7",
+    "vs__ublock-origin-lite-AT8",
+    "vs__ublock-origin-lite-AT10"
+   ]
+  },
+  {
+   "slug": "vs__windscribe-robert-adblock",
+   "to": "C",
+   "why": "Demo now has matching images for cookies and RAM, honest per-step alts and a11y state, but the links step still reuses the DevTools image and the page's other open issues keep its grade.",
+   "resolved": [
+    "Visibility of System Status (alt, aria-live, aria-pressed)",
+    "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+    "vs__windscribe-robert-adblock-AT8",
+    "vs__windscribe-robert-adblock-AT9",
+    "vs__windscribe-robert-adblock-AT10",
+    "vs__windscribe-robert-adblock-AT12"
+   ]
+  }
+ ]
+}

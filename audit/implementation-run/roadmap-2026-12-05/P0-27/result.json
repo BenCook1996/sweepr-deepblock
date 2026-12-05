@@ -1,0 +1,17 @@
+{
+ "id": "P0-27",
+ "status": "done",
+ "completedAt": "2026-12-05 04:44 UTC",
+ "statusNote": "Corrected page-level facts across 15 files: v1.4.0 to v1.4.1 (token-only on protected winners), tracking-parameter counts now 229 on the Meta, X and Threads pages, pricing OTA wording, the 391 figure removed from terms, the fr CNIL reference, glossary SSAI/fingerprint/pricing copy, the solutions hub h1 (TR-57), one Floorp Firefox base version, and the false FAQ answer in both visible text and JSON-LD.",
+ "ownerStep": null,
+ "review": "2 rounds; critic caught a missed '18 other parameters' leftover on the Threads solutions page, fixed with the approved AT4 copy.",
+ "commits": ["909d4a7"],
+ "regrades": [
+  {"slug": "solutions__threads-web-feed-stop-malvertising-popunders", "to": "D", "why": "Parameter count contradiction fixed; FKGL, redundancy and microcopy issues keep the grade.", "resolved": ["Contradicts itself on a canonical fact: '18 other parameters' vs '229'"]},
+  {"slug": "guides__how-to-stop-facebook-meta-pixel-tracking", "to": "C", "why": "Wrong parameter count fixed; other open issues keep the grade.", "resolved": ["Wrong tracking-parameter count (18 vs 229)"]},
+  {"slug": "guides__how-to-block-sponsored-posts-and-crypto-bots-on-x-twitter", "to": "C", "why": "Wrong parameter count fixed; other open issues keep the grade.", "resolved": ["Wrong tracking-parameter count (14 vs 229)"]},
+  {"slug": "terms", "to": "D", "why": "391 figure removed (TR-145); FKGL and missing clauses keep the grade.", "resolved": ["Unsupported '391 ABP cosmetic/video filters' figure"]},
+  {"slug": "pricing", "to": "D", "why": "OTA wording corrected; other open issues keep the grade.", "resolved": ["'100 live daily updates' misstates OTA rules"]},
+  {"slug": "setup__floorp-browser-firefox-fork", "to": "D", "why": "Single Firefox base-version rule; other open issues keep the grade.", "resolved": ["Conflicting Firefox base-version requirement"]}
+ ]
+}

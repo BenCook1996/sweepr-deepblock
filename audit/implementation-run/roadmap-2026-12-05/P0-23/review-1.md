@@ -1,0 +1,30 @@
+# P0-23 review 1
+
+Verdict: CHANGES REQUESTED (4 issues). The copy side is fine: subtitle and the 4 meta strings no longer promise a control that does not exist; title, h1, robots, canonical, `?install=1`, login form (TR-83) and P0-3's cancel logic are untouched; no em-dashes or hype; the status region pattern is accessible; DOM-built mailto (no innerHTML). The return_url uses `resolveTrustedOrigin` (allowlist, not Host), same-origin and rate limits are in place, and nothing sensitive is logged. The problems are in who can open a billing session and for which Stripe customer.
+
+Tests I ran: `node --check server.js` pass; both inline login scripts compile; JSON-LD parses; grep for "update payment methods" / "update billing in 1 click" = 0; no other page promises billing updates; `node --test` 3 suites: 46 tests, 45 pass, 1 fail (E20, Windows-only, ignored).
+
+## Issues
+
+1. **A license key alone is enough to open the payer's Stripe Billing Portal (auth).**
+   `resolveAccountFromSessionOrCredentials` accepts (a) any `sweepr_session` cookie, or (b) `{ key }` alone (key-only branch, `candidateKey`), or (c) email + key. Session cookies are also minted by key-only routes: `/api/portal-lookup` (~line 6780, `signSessionCookie(record.id, ...)` after a key match) and `/api/device-link/redeem` / `approve` (~7366, ~7562). So in practice the only proof needed is the license key. License keys are shared by design (5 devices, family members, pasted into extensions). Today a key holder can cancel renewal; with this endpoint they can also open the account owner's Stripe portal: see the payer's name, billing address, email, card last 4 and invoice history, and replace the card. Because `flow_data` sets no `after_completion`, Stripe drops the user on the full portal home after the card form, so whatever the owner's portal configuration allows (cancel, plan change, address edit) is also exposed.
+   Fix:
+   - In `/api/verify-otp` only (the `signSessionCookie(verifiedData.account_id, email)` call ~line 6634), add an `amr: 'otp'` claim (extend `signSessionCookie(accountId, email, extra = {})` to merge `extra` into the payload; other callers unchanged).
+   - In `/api/portal/billing-session`, do not use body `lookup`/`key` at all. Require `const sess = verifySessionCookie(req); sess && sess.amr === 'otp'`, then resolve the account from `sess.sub` / `sess.email` (see issue 3 for statuses). Otherwise return 401 `{ error: 'email_code_required', message: 'To change your card, sign in with the code I email you.' }`.
+   - Add `after_completion: { type: 'redirect', redirect: { return_url: `${resolveTrustedOrigin(req)}/login` } }` inside `flow_data` so the session ends on /login after the card form, not the portal home.
+   - Client: stop sending `key` (and `lookup`) to this endpoint (send `{}`); on `email_code_required` show that message in `#billingStatus` (plain, no mailto needed).
+   - Add a test (e.g. in `tests/security-20-pentest.test.mjs` style, or a small node script) proving a same-origin POST with only `{ key: <valid key> }` and no OTP session returns 401.
+
+2. **The email fallback can open the card page for the wrong Stripe customer.**
+   When the local account has no `stripe_customer_id`/`stripe_subscription_id` (every account rebuilt from the CRM via `crm.portalLookup`/`crm.verifyKey` in the resolver has neither), the route calls `GET customers?email=<acc.email>&limit=1` and takes the newest match. Checkout (`~line 5015`) creates a new Stripe customer on many attempts, and the checkout email is not verified, so one email can map to several customers: abandoned checkouts, an old lapsed customer, or a different buyer who typed the same email. Result: the user "updates" a card on a customer with no live subscription (renewal still fails, silently), or sees another person's customer. Fix: drop the bare email lookup. Anchor on the licence the caller owns, the same way `/api/portal-lookup` already does (`s.metadata.license_key === key`): e.g. `stripeRequest('GET', 'subscriptions/search', { query: `metadata['license_key']:'${acc.licenseKey}'` })` (licenseKey is `HIGH_ENTROPY_LICENSE_KEY_RE`-validated, so safe to interpolate; validate before use), keep only subscriptions with status `active`, `trialing`, `past_due` or `unpaid`, and if `metadata.email` is set require it to equal `acc.email`; take that subscription's `customer`. If none, return `no_billing_account`. Keep the existing `stripe_customer_id` / `stripe_subscription_id` paths first.
+
+3. **Customers whose renewal already failed cannot use the button.**
+   The resolver returns an account only when `status` is `active` or `trialing` (both the session branch and the credential branches). The subscription webhook (`~line 5468`) sets local status to the Stripe status, so after a failed renewal the account is `past_due` (then `unpaid`). Those are exactly the people the action targets (lifecycle finding: "involuntary churn risk when cards expire"), and they get 401 "Please sign in again". Fix: resolve the account for this route directly from the OTP session (issue 1) and allow `active`, `trialing`, `past_due`, `unpaid`; still evict expired trials with `evictExpiredTrialAccountIfNeeded`. Do not widen the shared resolver for other routes.
+
+4. **Copy/UX follow-on for 401.** `openBillingPortal` maps every non-`no_billing_account` error to "I could not open the card page. Email support...". After issue 1, a 401 must show the sign-in-with-code message instead, otherwise a user who signed in by key is sent to support for something they can fix themselves. Keep FKGL low, first person, no em-dashes.
+
+## Not issues (checked)
+- Cross-origin and CSRF: `isSameOriginWriteRequest` + `SameSite=Lax` cookie; extension origins not allowed. OK.
+- Open redirect: server only returns `https://` URLs from Stripe; client re-checks `https://`. OK.
+- Logging: status/code only, no email or customer id. OK.
+- Owner step text in plan.md stays valid; after the fix also ask the owner to turn off "customer information update" and invoice history in the portal configuration if they do not want them shown.

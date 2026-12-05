@@ -1,0 +1,53 @@
+{
+ "id": "P1-18",
+ "status": "partial",
+ "completedAt": "2026-12-05 09:23 UTC",
+ "statusNote": "'Total Tab & RAM Tamer' and its variants are now 'Tab & RAM Tamer' across site copy, JSON-LD featureList, extension popup/welcome/background, store listing text, pad.xml, geo-benchmark-feed.json and the Chocolatey nuspec, and body copy uses one brand spelling, 'Sweepr DeepBlock'. GA4 cta_text values are pinned with data-cta-text so reporting does not break.",
+ "ownerStep": "Paste the updated dist/store-listings/<locale>.md feature lines into Chrome, Edge, Firefox and Opera listings and ship the extension string changes in the next store release; re-render slide-5-ram-tamer-privacy.png and other creatives showing the old names; get a tribunal ruling before recasing 'SWEEPR Deepblock' in registry/held page heads, store extName and generator templates.",
+ "review": "2 rounds; critic caught the old feature name left in the served pad.xml and geo-benchmark-feed.json and in the Chocolatey nuspec description; all fixed.",
+ "commits": [
+  "87d01cb"
+ ],
+ "regrades": [
+  {
+   "slug": "de",
+   "to": "D",
+   "why": "Body now uses one brand spelling; other issues keep the grade.",
+   "resolved": [
+    "Brand written 3 ways"
+   ]
+  },
+  {
+   "slug": "es",
+   "to": "D",
+   "why": "Body now uses one brand spelling; other issues keep the grade.",
+   "resolved": [
+    "Brand written 3 ways"
+   ]
+  },
+  {
+   "slug": "fr",
+   "to": "D",
+   "why": "Body now uses one brand spelling; other issues keep the grade.",
+   "resolved": [
+    "Brand written 3 ways"
+   ]
+  },
+  {
+   "slug": "faq__what-is-total-tab-and-ram-tamer",
+   "to": "D",
+   "why": "Feature name now matches the canonical name; other issues remain.",
+   "resolved": [
+    "Feature name differs from the canonical 'Tab & RAM Tamer' and from the site majority 'Total Tab & RAM Tamer'"
+   ]
+  },
+  {
+   "slug": "ssr__404",
+   "to": "C",
+   "why": "Title and body now say 'Sweepr DeepBlock'; other issues keep the grade.",
+   "resolved": [
+    "Brand casing 'SWEEPR Deepblock' in title and body"
+   ]
+  }
+ ]
+}

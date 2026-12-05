@@ -1,0 +1,25 @@
+{
+ "id": "P1-6",
+ "status": "done",
+ "completedAt": "2026-12-05 05:57 UTC",
+ "statusNote": "The /order card button now reads 'Pay £X today' with a 'Then £Y/<cadence> from <date>. Cancel any time.' line under it, built from the live intro-aware, localised price (e.g. 'Pay £1.99 today / Then £4.99/month'; returning emails switch to £4.99). Stripe card_declined, insufficient_funds, expired_card and incorrect_cvc now show plain messages ending 'You have not been charged.', order_payment_error gains an error_code param, the Name On Card field is gone, and the AT17-AT20 processing/error copy is applied.",
+ "ownerStep": null,
+ "review": "1 round, approved; critic verified 30 plan x currency cases (GBP/USD/EUR/CAD/JPY/CHF), returning-email and intro-unavailable fallbacks, wallet labels, and that removing the name field leaves Stripe billing_details, create-subscription and lead capture working. Optional owner checks: Stripe test cards 4000000000009995/0069/0127/0002 and a GA4/CRM annotation for error_message/error_code and the removed field.",
+ "commits": ["bcf15ca"],
+ "regrades": [
+  {
+   "slug": "order",
+   "to": "F",
+   "why": "Pay label, renewal line and plain card errors fixed, but the fake software box, 'Included Free' stacking, shouting SSL/'100% RISK-FREE' badges, hand-drawn wallet logos, clipped h1, contrast fails and choice overload remain.",
+   "resolved": [
+    "Prioritize Action-Oriented Labels",
+    "Provide Helpful Microcopy at Friction Points (raw Stripe errors)",
+    "order-AT13",
+    "order-AT17",
+    "order-AT18",
+    "order-AT19",
+    "order-AT20"
+   ]
+  }
+ ]
+}

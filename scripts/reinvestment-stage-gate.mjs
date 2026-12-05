@@ -235,9 +235,7 @@ const report = {
   stageGates,
   allGatesPassed,
   cpauAdGroupRanking: rankedByCpau,
-  retargetingAudiencesConfigured: [
-    'TestLab_Runners_NoPurchase',
-    'Order_Page_Abandoners',
+  audienceSegmentsConfigured: [
     'Competitor_VS_Readers'
   ],
   reinvestmentLadder

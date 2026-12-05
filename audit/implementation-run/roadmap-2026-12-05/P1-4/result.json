@@ -1,0 +1,17 @@
+{
+ "id": "P1-4",
+ "status": "partial",
+ "completedAt": "2026-12-05 08:05 UTC",
+ "statusNote": "/api/create-subscription now refuses a second plan (409 existing_plan, sent to /login?switch=<plan>) when the email's local paid account has a live Stripe subscription; brand-new buyers are never looked up or blocked. /order handles this at all 4 checkout call sites, /login shows a switch hint, switch-plan upgrades point to /login instead of /order, and the popup reroutes paid users only (all TR-16 order URLs byte-identical), shows the Suite cross-sell only after 30 paid days and holds A3/A4 until trial day 5. The /order '/login' terms link is now a 48px tap target (e2e T2-20 passes) with the wording unchanged.",
+ "ownerStep": "1) In the Stripe Customer Portal, turn on plan switching and list only the Pro monthly, 6-month and annual prices (no Complete Suite price). 2) Do Suite upgrades for existing payers by hand in Stripe (update price and set metadata.plan = suite_annual). 3) Ship the popup changes in the next extension store release.",
+ "review": "1 round; critic checked every new-buyer path (no lookup without a locally paid account, fail-safe only for locally paid accounts when Stripe errors), the TR-16 literals, the terms wording and the earlier /order and popup actions, and found no issues.",
+ "commits": ["22efd11"],
+ "regrades": [
+  {
+   "slug": "ext__popup",
+   "to": "D",
+   "why": "Suite cross-sell now only reaches paid users after 30 paid days, but small text and dismiss targets, 'threats spotted' counting and A3 copy issues remain.",
+   "resolved": ["Fogg Behavior Model", "Cross-sell and annual step-up shown before or during the first paid month"]
+  }
+ ]
+}

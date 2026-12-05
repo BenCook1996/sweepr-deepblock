@@ -1,0 +1,394 @@
+{
+ "id": "P2-2",
+ "status": "partial",
+ "completedAt": "2026-12-05 11:09 UTC",
+ "statusNote": "Removed 186 decorative pills on 36 /solutions pages and the hub, the /order software box, laptop mock, blur orbs and modal gradients, and the body, suite card and pricing card gradients. style.css now turns off all backdrop blur. Measured blur went from 3.72 to 0 elements per page and gradients from 3.88 to 2.76 (only primary buttons remain). Browser support is kept as one plain line on the 25 pages where the pill was the only place it was named.",
+ "ownerStep": "After the ~24 Dec Prune-Before-Launch Gate and a 14-day GSC CTR baseline (TR-127/128/131/133), delete the same 5 pill lines on the protected fandom-game-wikis-reduce-browser-ram-usage, geeksforgeeks-dev-portals-block-video-ads and investing-tradingview-charts-filter-ai-slop-and-scams pages, adding 'Works in Chrome, Edge, Brave, Opera and Firefox.' where the setup section does not name all five.",
+ "review": "Approved in round 1: critic confirmed the browser line is accurate, needed on all 25 pages (Edge/Opera absent elsewhere on 17), and not duplicated; mutation-tested T1-06 still rejects invented rule/CMP counts; 4-width re-measure showed 0 overflow and unchanged home/pricing/order checkout boxes.",
+ "commits": [
+  "29d5bf4"
+ ],
+ "regrades": [
+  {
+   "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__automotive-car-classifieds-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__bilibili-anime-video-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__crunchyroll-anime-streams-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__dailymotion-vimeo-embeds-block-video-ads",
+   "to": "C",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__dex-token-screeners-block-video-ads",
+   "to": "C",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__espn-sports-streaming-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__f1-motorsport-news-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__github-copilot-dev-portals-block-video-ads",
+   "to": "C",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__imdb-movie-database-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'SWEEPR Deepblock v1.4.1' pill on CTA"
+   ]
+  },
+  {
+   "slug": "solutions__linkedin-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "eyebrow pill",
+    "'v1.4.x Architecture' pill",
+    "'Verified Research' pill",
+    "Remove decorative pills and lift 11px text"
+   ]
+  },
+  {
+   "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__manga-comic-readers-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__mangadex-web-reader-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__online-chess-gaming-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__rumble-video-streams-block-video-ads",
+   "to": "C",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__soundcloud-audio-player-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__student-study-hubs-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+   "to": "C",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__threads-web-feed-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__tumblr-blog-feeds-block-video-ads",
+   "to": "C",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__uk-news-websites-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__webtoon-manhwa-readers-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "solutions__x-twitter-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Decorative pills, body gradient and nav blur removed; the larger content and proof issues remain, so the grade holds.",
+   "resolved": [
+    "'v1.4.1 Architecture' pill",
+    "'Verified Research' badge"
+   ]
+  },
+  {
+   "slug": "order",
+   "to": "F",
+   "why": "Fake software box, laptop mock, modal blur and gradients removed; the consent and checkout issues remain, so it stays F.",
+   "resolved": [
+    "Fake software box (376-389) and laptop mock with 'Boost Browser Speed Now' (845-891)",
+    "Blur orbs in modal (773-774)"
+   ]
+  },
+  {
+   "slug": "ai-info",
+   "to": "C",
+   "why": "The nav blur was the last part of this issue; the other open issues keep it at C.",
+   "resolved": [
+    "Glass card and blurred nav on a plain data page"
+   ]
+  }
+ ]
+}

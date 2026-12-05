@@ -1,0 +1,37 @@
+{
+ "id": "P1-21",
+ "status": "partial",
+ "completedAt": "2026-12-05 06:53 UTC",
+ "statusNote": "The support forms on /support and in the extension now show a 'Sent with your message' list before you send, then attach the browser and version, the OS, and the extension version, plan, trial end and site access (extension only) to the end of the ticket message. The server cleans every value again and removes anything shaped like a licence key or pairing token. Error codes now show plain sentences, and queued tickets say 'Message saved.'. The privacy policy lists exactly what each form sends.",
+ "ownerStep": "Send one test ticket from /support and one from the extension welcome page, and check that each message in the CRM ends with the 'Sent with this message' block. When the CRM /api/support/contact schema accepts browser/os/extension_version/plan_state, move them to top-level keys and drop the block.",
+ "review": "2 rounds. The critic caught an untrue privacy promise (the Activation placeholder asked people to paste their key), a key-redaction bypass by separator variants plus unredacted ptk_ tokens, missing privacy detail and date, and a mismatched 'Plan' label. All 4 are fixed.",
+ "commits": [
+  "f88e4f0"
+ ],
+ "regrades": [
+  {
+   "slug": "support",
+   "to": "C",
+   "why": "Ticket context and plain error copy are fixed, but the hero/h1 front-loading, the /login redundancy, Fitts's targets, the 'Hannah Carter' placeholder and the GA4 consent issues remain.",
+   "resolved": [
+    "Tesler's Law",
+    "Provide Helpful Microcopy at Friction Points",
+    "Visibility of System Status",
+    "support-AT5",
+    "support-AT6",
+    "support-AT7",
+    "support-AT10"
+   ]
+  },
+  {
+   "slug": "ext__welcome",
+   "to": "D",
+   "why": "The support form now attaches context and has plain error copy. The D comes from the h1, tiles, default tab and trial copy, which other actions cover.",
+   "resolved": [
+    "Tesler's Law",
+    "ext__welcome-AT8",
+    "ext__welcome-AT9"
+   ]
+  }
+ ]
+}

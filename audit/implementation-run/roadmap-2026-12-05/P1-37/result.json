@@ -1,0 +1,34 @@
+{
+ "id": "P1-37",
+ "status": "partial",
+ "completedAt": "2026-12-05 05:11 UTC",
+ "statusNote": "Install and browser start no longer call Google identity; they only restore a paid key the user backed up to browser sync, and the 'Find my paid plan with my Google email' button now works during the install trial so a paid licence replaces the trial key. The welcome h1, metric tiles and trial copy are rewritten in plain words, the popup permission banner and Google button gain a reason and a data note, popup text is at least 12px (the popup scrolls instead of clipping), and the dead sr-compat nodes are gone.",
+ "ownerStep": "In a fresh Chrome profile, confirm no Google consent or chrome-auto-activate call at install or restart and that the button still activates a paid account (also during the trial); then rebuild and ship. After this lane and P0-5 merge, update the Google-check row and bullet in website/privacy.html and the Chrome Web Store privacy answer. Optional: re-translate the 8 non-English uiGrantPermissions strings.",
+ "review": "3 rounds; critic caught the Google button being blocked for trial users (first by the alreadyActive check, then by the trial key backed up to browser sync), the popup clipping its footer at Chrome's 600px cap, and a regression test that hid the trial case; all fixed and the test now fails without the fix.",
+ "commits": [
+  "17c8935"
+ ],
+ "regrades": [
+  {
+   "slug": "ext__welcome",
+   "to": "D",
+   "why": "Hero, tiles, trial-banner copy and the Google data note are fixed, but jargon in the expired-trial copy and the 'ptk_' placeholder, the Buy-tab default, missing setup progress, context-free support payload, 'we'll reply' voice and the Railway support fallback remain.",
+   "resolved": [
+    "Front-Load Information",
+    "Focus on User Outcomes, Not Features",
+    "Google identity check wording gives no data statement"
+   ]
+  },
+  {
+   "slug": "ext__popup",
+   "to": "D",
+   "why": "Friction-point microcopy, dead markup, small text and the install-time Google check are fixed, but jargon ('OTA Delta', 'MV3', 'CMP'), emoji upsells, four stacked promo slots, 'threats spotted' totals, trial cross-sell timing and 'PRO' in place of switch states remain.",
+   "resolved": [
+    "Provide Helpful Microcopy at Friction Points",
+    "Eliminate Redundancy",
+    "Fitts's Law",
+    "Google identity auto-check runs at install without a click; the popup button implies it only happens on request"
+   ]
+  }
+ ]
+}

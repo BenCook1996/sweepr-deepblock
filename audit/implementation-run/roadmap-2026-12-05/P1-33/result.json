@@ -1,0 +1,53 @@
+{
+ "id": "P1-33",
+ "status": "done",
+ "completedAt": "2026-12-05 06:30 UTC",
+ "statusNote": "The /setup hub now has the TR-52 h1 and a detected-browser banner that shows the right store button and guide (Play for Firefox on Android, no button on iOS/Safari, hidden for bots). Kiwi lists Google Play for Firefox before AMO. Ungoogled Chromium and Linux Chromium link the ZIP file directly, show its SHA-256 from a new fixed-path, cached server route that is not counted as a download, and point to /releases for updates.",
+ "ownerStep": null,
+ "review": "1 round, approved; critic probed the SHA-256 route for traversal (query, ../, %2e%2e all fixed or 404), confirmed hash parity with the served ZIP, no download telemetry, and that P1-12/13/14/15 work on these pages is intact; 3 non-blocking notes only.",
+ "commits": [
+  "436fe6d"
+ ],
+ "regrades": [
+  {
+   "slug": "setup",
+   "to": "D",
+   "why": "Banner and h1 fix the first-screen findings, but the Safari/iOS FAQ, jargon lead, Verified badge and redundant directories block remain.",
+   "resolved": [
+    "Mental Model",
+    "Front-Load Information",
+    "Detected-browser banner with the right store button"
+   ]
+  },
+  {
+   "slug": "setup__kiwi-browser-android",
+   "to": "C",
+   "why": "Button order fixed; FKGL 11.8, unbacked verified claims and closing link farms remain.",
+   "resolved": [
+    "Front-Load Information",
+    "Fix button order for phone readers"
+   ]
+  },
+  {
+   "slug": "setup__ungoogled-chromium-mv3",
+   "to": "C",
+   "why": "ZIP button, checksum and update path fixed; FKGL 12.5 and 'Zero Google Telemetry' remain.",
+   "resolved": [
+    "Prioritize Action-Oriented Labels",
+    "Information Scent",
+    "Point the ZIP button at the ZIP and add a SHA-256",
+    "Manual updates with no way to hear about a new version"
+   ]
+  },
+  {
+   "slug": "setup__chromium-linux-ubuntu",
+   "to": "C",
+   "why": "Direct ZIP, checksum and update warning fixed; absolute sandbox/CPU claims and FKGL 11.3 remain.",
+   "resolved": [
+    "Information Scent",
+    "Direct ZIP link with checksum and update warning",
+    "Provide Helpful Microcopy at Friction Points"
+   ]
+  }
+ ]
+}

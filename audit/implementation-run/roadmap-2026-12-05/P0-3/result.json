@@ -1,0 +1,13 @@
+{
+ "id": "P0-3",
+ "status": "partial",
+ "completedAt": "2026-12-05 02:57 UTC",
+ "statusNote": "/api/portal/cancel no longer swallows Stripe errors. It returns 502 stripe_cancel_failed (or cancel_not_confirmed) and marks auto-renew off only after Stripe or the CRM confirms. The success response now carries currentPeriodEnd. The /login portal shows a screen-reader-announced status line under the cancel button: on success it gives the end date, and on failure it gives a support mailto.",
+ "ownerStep": "In sweepr_crm, send a cancel confirmation email on the cancellation_scheduled event stating the period end date. After deploy, check in Stripe test mode that the green line shows the right date and that cancelling an already-deleted subscription shows the red line.",
+ "review": "2 rounds; the critic caught a live region that was hidden until filled (so screen readers might not announce it) and wrong 'paid period' copy for no-card trials. Both were fixed.",
+ "commits": ["526beeb"],
+ "regrades": [
+  {"slug": "login", "to": "D", "why": "Cancel now fails loudly, but the false 'update payment methods' promise, no renewal date/price before cancel, silent device-removal failures and no refund route remain.", "resolved": ["Visibility of System Status", "Cancel may silently fail at Stripe and still show 'Auto-Renewal Cancelled', leading to surprise renewal charges", "Provide Helpful Microcopy at Friction Points (cancel half)"]},
+  {"slug": "faq__how-to-cancel-sweepr-deepblock", "to": "C", "why": "Server now keeps the one-click promise, but the wrong sign-in step, missing cancel traps and the sales ending remain.", "resolved": ["Visibility of System Status", "Possible silent cancel failure (Stripe error swallowed)"]}
+ ]
+}

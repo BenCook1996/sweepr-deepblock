@@ -738,7 +738,7 @@ function renderSiteReportPage(pub, idx, allPubs) {
     ${renderCtaBanner({
       badge: `${PRODUCT_FACTS.name} v${MANIFEST_VERSION}`,
       heading: `Browse ${pub.domain} Without Ad-Tech Clutter`,
-      subtext: `${STATIC_RULE_COUNT} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, URL tracking parameter stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
+      subtext: `${STATIC_RULE_COUNT} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, URL tracking parameter stripping, and Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
       primaryLabel: 'Start 7-Day Free Trial',
       primaryHref: '/download?install=1',
       secondaryLabel: 'Compare Pro Plans',
@@ -948,7 +948,7 @@ const campaign1Content = `
   ${renderCtaBanner({
     badge: `${PRODUCT_FACTS.name} v${MANIFEST_VERSION}`,
     heading: 'Block Ad-Tech Bloat Across All Listed Categories',
-    subtext: `${STATIC_RULE_COUNT} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, URL tracker stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
+    subtext: `${STATIC_RULE_COUNT} static Manifest V3 declarativeNetRequest rules, automated GDPR cookie rejection, URL tracker stripping, and Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
     primaryLabel: 'Start 7-Day Free Trial',
     primaryHref: '/download?install=1',
     secondaryLabel: 'Open Browser RAM Calculator',
@@ -1026,7 +1026,7 @@ const campaign3Content = `
       <div class="space-y-2 text-xs text-gray-700 bg-slate-50 p-4 rounded-2xl border border-slate-200">
         <div class="font-bold text-gray-900">Why Switchers Choose ${PRODUCT_FACTS.name} Pro (v${escapeHtml(MANIFEST_VERSION)}):</div>
         <div>&#10003; <strong>£1.99 First-Month Intro</strong> or <strong>£29.99/yr Fixed Annual Rate (£2.50/mo eq., ${PRODUCT_FACTS.devicesIncluded} Devices)</strong></div>
-        <div>&#10003; <strong>£89.99/yr Complete Security Suite</strong> (Deepblock Pro + RAM Tamer + Sweepr VPN + Sweepr Cleaner, ${PRODUCT_FACTS.devicesIncluded} Devices)</div>
+        <div>&#10003; <strong>£89.99/yr Complete Security Suite</strong> (Deepblock Pro + Tab &amp; RAM Tamer + Sweepr VPN + Sweepr Cleaner, ${PRODUCT_FACTS.devicesIncluded} Devices)</div>
         <div>&#10003; <strong>Zero "Acceptable Ads" Whitelists</strong> — we never take money from ad networks</div>
         <div>&#10003; <strong>1-Click Online Cancellation</strong> in your Customer Portal + 14-Day Refund Guarantee</div>
       </div>

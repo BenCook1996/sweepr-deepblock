@@ -518,8 +518,7 @@ describe('Tier 2 — Boundary & Corner Cases (>=5 per feature)', () => {
           return {
             count: document.getElementById('ramTabCountVal')?.textContent?.trim() || '',
             unprot: document.getElementById('ramUnprotectedVal')?.textContent?.trim() || '',
-            saved: document.getElementById('ramSavedVal')?.textContent?.trim() || '',
-            auctions: document.getElementById('ramAuctionsVal')?.textContent?.trim() || ''
+            saved: document.getElementById('ramSavedVal')?.textContent?.trim() || ''
           };
         })()`);
         assert.equal(out.count, `${tabs} Tabs`);
@@ -527,19 +526,15 @@ describe('Tier 2 — Boundary & Corner Cases (>=5 per feature)', () => {
 
         const unprotMatch = out.unprot.match(/([\d.]+)\s*GB/i);
         const savedMatch = out.saved.match(/([\d.]+)\s*GB/i);
-        const rtbMatch = out.auctions.match(/([\d,.\s]+)\s*RTB/i);
         assert.ok(unprotMatch, `Unparseable unprotected RAM: "${out.unprot}"`);
         assert.ok(savedMatch, `Unparseable saved RAM: "${out.saved}"`);
-        assert.ok(rtbMatch, `Unparseable RTB calls: "${out.auctions}"`);
 
         const unprotGb = Number(unprotMatch[1]);
         const savedGb = Number(savedMatch[1]);
-        const rtb = Number(rtbMatch[1].replace(/[^\d]/g, ''));
         assert.ok(Number.isFinite(unprotGb) && unprotGb > 0, `Expected unprotGb > 0, got ${unprotGb}`);
         assert.ok(Number.isFinite(savedGb) && savedGb > 0 && savedGb < unprotGb, `Expected 0 < savedGb (${savedGb}) < unprotGb (${unprotGb})`);
-        assert.ok(Number.isFinite(rtb) && rtb > 0, `Expected rtb > 0, got ${rtb}`);
 
-        results.push({ tabs: Number(tabs), unprotGb, savedGb, rtb });
+        results.push({ tabs: Number(tabs), unprotGb, savedGb });
       }
 
       for (let i = 1; i < results.length; i += 1) {
@@ -547,7 +542,6 @@ describe('Tier 2 — Boundary & Corner Cases (>=5 per feature)', () => {
         const curr = results[i];
         assert.ok(curr.unprotGb > prev.unprotGb, `unprotGb must increase strictly (${prev.tabs}->${curr.tabs}): ${prev.unprotGb} vs ${curr.unprotGb}`);
         assert.ok(curr.savedGb > prev.savedGb, `savedGb must increase strictly (${prev.tabs}->${curr.tabs}): ${prev.savedGb} vs ${curr.savedGb}`);
-        assert.ok(curr.rtb > prev.rtb, `rtb must increase strictly (${prev.tabs}->${curr.tabs}): ${prev.rtb} vs ${curr.rtb}`);
       }
     });
 
@@ -568,11 +562,16 @@ describe('Tier 2 — Boundary & Corner Cases (>=5 per feature)', () => {
       assert.match(apkHtml, /COMPANION\s+APP/i);
     });
 
-    test('T2-P0-7.5: /download ?platform=android returns APK binary while ?platform=ios returns HTML roadmap cleanly', async () => {
-      const androidRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=android`);
+    test('T2-P0-7.5: /download ?platform=apk returns APK binary; ?platform=android and ?platform=ios return HTML', async () => {
+      const androidRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=apk`);
       await androidRes.body?.cancel().catch(() => {});
       assert.equal(androidRes.status, 200);
       assert.equal(androidRes.headers.get('content-type'), 'application/vnd.android.package-archive');
+
+      const androidPageRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=android`);
+      await androidPageRes.body?.cancel().catch(() => {});
+      assert.equal(androidPageRes.status, 200);
+      assert.match(androidPageRes.headers.get('content-type') || '', /^text\/html/i);
 
       const iosRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=ios`);
       assert.equal(iosRes.status, 200);

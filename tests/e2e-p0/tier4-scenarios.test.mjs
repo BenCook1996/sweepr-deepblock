@@ -167,7 +167,6 @@ describe('Tier 4 — Real-World Chrome CDP & HTTP End-User Scenarios', () => {
           tabVal: document.getElementById('ramTabCountVal')?.textContent?.trim() || '',
           unprot: document.getElementById('ramUnprotectedVal')?.textContent?.trim() || '',
           saved: document.getElementById('ramSavedVal')?.textContent?.trim() || '',
-          auctions: document.getElementById('ramAuctionsVal')?.textContent?.trim() || '',
           ctaHref: cta ? cta.getAttribute('href') : null,
           ctaText: cta ? cta.textContent.trim() : null
         };
@@ -176,16 +175,14 @@ describe('Tier 4 — Real-World Chrome CDP & HTTP End-User Scenarios', () => {
       assert.doesNotMatch(JSON.stringify(res), /NaN|undefined/i);
       const unprotGb = Number((res.unprot.match(/([\d.]+)\s*GB/i) || [])[1]);
       const savedGb = Number((res.saved.match(/([\d.]+)\s*GB/i) || [])[1]);
-      const rtb = Number(((res.auctions.match(/([\d,.\s]+)\s*RTB/i) || [])[1] || '').replace(/[^\d]/g, ''));
       assert.ok(Number.isFinite(unprotGb) && unprotGb > 0, `Invalid unprotGb from "${res.unprot}"`);
       assert.ok(Number.isFinite(savedGb) && savedGb > 0 && savedGb < unprotGb, `Invalid savedGb (${savedGb}) vs unprotGb (${unprotGb})`);
-      assert.ok(Number.isFinite(rtb) && rtb > 0, `Invalid RTB calls from "${res.auctions}"`);
-      return { ...res, unprotGb, savedGb, rtb };
+      return { ...res, unprotGb, savedGb };
     };
 
     const low = await runCalc('5', '125');
     const mid = await runCalc('60', '210');
-    assert.ok(mid.unprotGb > low.unprotGb && mid.savedGb > low.savedGb && mid.rtb > low.rtb, '60 tabs must exceed 5 tabs across all metrics');
+    assert.ok(mid.unprotGb > low.unprotGb && mid.savedGb > low.savedGb, '60 tabs must exceed 5 tabs on both memory figures');
     assert.ok(mid.ctaHref && /plan=annual\b/i.test(mid.ctaHref), 'Missing /order?plan=annual CTA');
 
     const { page: orderPage, audit: orderAudit } = await browserMgr.navigateAndAuditSafe(`${srv.baseUrl}${mid.ctaHref}`, srv.baseUrl);
@@ -226,7 +223,7 @@ describe('Tier 4 — Real-World Chrome CDP & HTTP End-User Scenarios', () => {
     assert.equal(ffRes.status, 302);
     assert.match(ffRes.headers.get('location') || '', /addons\.mozilla\.org/i);
 
-    const androidRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=android`, {
+    const androidRes = await fetchWithRetry(`${srv.baseUrl}/download?platform=apk`, {
       redirect: 'manual',
       headers: { 'User-Agent': 'Mozilla/5.0 (Linux; Android 14; Pixel 8) AppleWebKit/537.36 Mobile Safari/537.36' }
     });

@@ -331,5 +331,14 @@
    "impact": "Low",
    "fix": "style.css: main p.max-w-prose { max-width: 34rem; }. Pill at website/faq/is-safari-supported-yet.html:134: 'Last checked 3 Dec 2026 by Benjamin Cook'."
   }
+ ],
+ "baselineGrade": "C",
+ "gradeHistory": [],
+ "resolved": [
+  "Remove the 'Safari Available Now' contradiction",
+  "Give Safari readers a working next step",
+  "One paragraph line exceeds 90 characters despite max-w-prose",
+  "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+  "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
  ]
 }

@@ -689,6 +689,7 @@ test('E16: /download serves 200 text/html with Vary: Accept-Encoding to bots and
     ['/download?install=1', DESKTOP_GOOGLEBOT],
     ['/download', ANDROID_CHROME],
     ['/download?install=1', ANDROID_CHROME],
+    ['/download?platform=android', ANDROID_CHROME],
     ['/download?platform=ios', IOS_SAFARI]
   ];
 
@@ -706,7 +707,7 @@ test('E16: /download serves 200 text/html with Vary: Accept-Encoding to bots and
       if (method === 'GET') {
         const body = await res.text();
         assert.ok(!body.startsWith('PK'), `${reqPath} body must not be binary APK/ZIP`);
-        assert.ok(/<html/i.test(body) && body.includes('SWEEPR Deepblock'), `${reqPath} body must be download.html`);
+        assert.ok(/<html/i.test(body) && /Sweepr DeepBlock|SWEEPR Deepblock/.test(body) && body.includes('id="addToBrowserBtn"'), `${reqPath} body must be download.html`);
       }
     }
   }
@@ -723,8 +724,7 @@ test('E17: /download explicit binary and desktop ?install=1 redirects work for n
   for (const [reqPath, method] of [
     ['/download?platform=android&direct=1', 'GET'],
     ['/download?platform=android&direct=1', 'HEAD'],
-    ['/download?platform=apk', 'GET'],
-    ['/download?platform=android', 'GET']
+    ['/download?platform=apk', 'GET']
   ]) {
     const res = await fetch(`${baseUrl}${reqPath}`, {
       method,
@@ -875,6 +875,7 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
       if (s === 'a#downloadBtn') return el.tagName === 'A' && el.id === 'downloadBtn';
       if (s === 'a#mobileStickyDownloadBtn') return el.tagName === 'A' && el.id === 'mobileStickyDownloadBtn';
       if (s === 'a[href^="/download"]') return el.tagName === 'A' && String(el.getAttribute('href') || '').startsWith('/download');
+      if (s === '[data-cta-browser-label]') return el.getAttribute('data-cta-browser-label') !== null;
       return false;
     }
 
@@ -963,11 +964,11 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
   for (const botUa of [SMARTPHONE_GOOGLEBOT, DESKTOP_GOOGLEBOT]) {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: botUa, extraScripts: [navJs] });
     assert.equal(byId.get('downloadBtn').getAttribute('href'), '/download?install=1', `Bot UA must keep #downloadBtn href`);
-    assert.equal(byId.get('osDownloadText').textContent, 'Start 7-Day Free Pro Trial', `Bot UA must keep #osDownloadText`);
+    assert.equal(byId.get('osDownloadText').textContent, 'Add to your browser', `Bot UA must keep #osDownloadText`);
     assert.match(byId.get('heroDeviceBadgeText').textContent, /Chrome, Edge, Firefox,.*Brave & Opera/);
     assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), '/download?install=1');
-    const navAddToBrowser = anchors.find((a) => !a.id && a.textContent.trim() === 'Add to Browser');
-    assert.ok(navAddToBrowser, 'Nav Add to Browser link must exist');
+    const navAddToBrowser = anchors.find((a) => !a.id && a.textContent.trim() === 'Add to your browser');
+    assert.ok(navAddToBrowser, 'Nav Add to your browser link must exist');
     assert.equal(navAddToBrowser.getAttribute('href'), '/download?install=1', 'Nav /download?install=1 link must remain unmutated for bots');
     const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
     assert.ok(footerBenchmarks, 'Footer MV3 Benchmarks link must exist');
@@ -976,16 +977,34 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
 
   {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: ANDROID_CHROME, extraScripts: [navJs] });
-    assert.equal(byId.get('downloadBtn').getAttribute('href'), '/download?platform=android&direct=1');
-    assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), '/download?platform=android&direct=1');
+    assert.equal(byId.get('downloadBtn').getAttribute('href'), '/download?platform=android');
+    assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), '/download?platform=android');
+    assert.equal(byId.get('osDownloadText').textContent, 'Install on Firefox for Android');
     const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
     assert.equal(footerBenchmarks.getAttribute('href'), '/benchmarks', 'Footer /benchmarks link must remain unmutated on mobile');
   }
 
   {
+    const FIREFOX_ANDROID = 'Mozilla/5.0 (Android 14; Mobile; rv:132.0) Gecko/132.0 Firefox/132.0';
+    const AMO_URL = 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/';
+    const { byId } = runPageScripts(indexHtml, { userAgent: FIREFOX_ANDROID, extraScripts: [navJs] });
+    assert.equal(byId.get('downloadBtn').getAttribute('href'), AMO_URL, 'Firefox Android hero CTA must open Mozilla Add-ons');
+    assert.equal(byId.get('mobileStickyDownloadBtn').getAttribute('href'), AMO_URL, 'Firefox Android sticky CTA must open Mozilla Add-ons');
+    const dlSticky = runPageScripts('<a href="/download?install=1" id="mobileStickyDownloadBtn"><span data-cta-browser-label>Add to your browser</span></a>', {
+      userAgent: FIREFOX_ANDROID,
+      pathname: '/download',
+      extraScripts: [navJs]
+    });
+    assert.equal(dlSticky.byId.get('mobileStickyDownloadBtn').getAttribute('href'), AMO_URL, 'Firefox Android sticky on /download must open Mozilla Add-ons, not the .apk');
+    assert.ok(!indexHtml.includes('direct=1'), 'Home must not link to the direct .apk route');
+    assert.ok(!navJs.includes('direct=1'), 'nav.js must not rewrite CTAs to the direct .apk route');
+    assert.ok(!indexHtml.includes('Install for Firefox on Android'), 'Home must not carry the conflicting CTA label');
+  }
+
+  {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: DESKTOP_CHROME, extraScripts: [navJs] });
     assert.ok(byId.get('downloadBtn').getAttribute('href').startsWith('https://chromewebstore.google.com/'));
-    assert.equal(byId.get('osDownloadText').textContent, 'Start 7-Day Chrome Trial');
+    assert.equal(byId.get('osDownloadText').textContent, 'Add to Chrome');
     const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
     assert.equal(footerBenchmarks.getAttribute('href'), '/benchmarks');
   }
@@ -993,7 +1012,7 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
   {
     const { anchors, byId } = runPageScripts(indexHtml, { userAgent: DESKTOP_FIREFOX, extraScripts: [navJs] });
     assert.equal(byId.get('downloadBtn').getAttribute('href'), 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/');
-    assert.equal(byId.get('osDownloadText').textContent, 'Add to Firefox (7-Day Pro Trial)');
+    assert.equal(byId.get('osDownloadText').textContent, 'Add to Firefox');
     const footerBenchmarks = anchors.find((a) => !a.id && a.textContent.trim() === 'MV3 Benchmarks');
     assert.equal(footerBenchmarks.getAttribute('href'), '/benchmarks');
   }
@@ -1004,10 +1023,48 @@ test('E18: index.html inline scripts + nav.js preserve /download?install=1 and f
     assert.ok(!botDl.byId.get('downloadSubtitle').innerHTML.includes('.apk'), 'Bot /download must not render Android .apk copy');
 
     const botIosDl = runPageScripts(downloadHtml, { userAgent: SMARTPHONE_GOOGLEBOT, pathname: '/download', search: '?platform=ios' });
-    assert.equal(botIosDl.byId.get('addToBrowserBtn').getAttribute('href'), '/pricing');
+    assert.equal(botIosDl.byId.get('addToBrowserBtn').getAttribute('href'), 'https://sweeprdeepblock.com/download?install=1', 'iOS /download button must carry the desktop install link, never /pricing');
+    assert.equal(botIosDl.byId.get('addToBrowserBtn').getAttribute('data-action'), 'copy-desktop-link');
+    assert.equal(botIosDl.byId.get('addToBrowserBtnLabel').textContent, 'Copy desktop install link');
+    assert.ok(!downloadHtml.includes("downloadHref: '/pricing'"), 'download.html must not send iPhone visitors to /pricing');
+    assert.ok(!/<input[^>]+type=["']email["']/i.test(downloadHtml), 'TR-25/TR-80: no email capture on /download');
+
+    const IOS_SAFARI_UA = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+    const iosDl = runPageScripts(downloadHtml, { userAgent: IOS_SAFARI_UA, pathname: '/download' });
+    assert.equal(iosDl.byId.get('addToBrowserBtnLabel').textContent, 'Copy desktop install link');
+    assert.equal(iosDl.byId.get('downloadSubtitle').textContent, 'Safari for iPhone: in App Store review. Sweepr DeepBlock runs in desktop Chrome, Edge, Brave, Opera and Firefox.');
+    const iosSticky = runPageScripts('<a href="/download?install=1" id="mobileStickyDownloadBtn"><span data-cta-browser-label>Add to your browser</span></a>', { userAgent: IOS_SAFARI_UA, pathname: '/download', extraScripts: [navJs] });
+    assert.equal(iosSticky.byId.get('mobileStickyDownloadBtn').getAttribute('href'), '#install', 'iPhone sticky on /download must not reload the same page');
+    const iosHome = runPageScripts(indexHtml, { userAgent: IOS_SAFARI_UA, extraScripts: [navJs] });
+    assert.equal(iosHome.byId.get('downloadBtn').getAttribute('href'), '/download?platform=ios', 'TR-80: home iPhone hero keeps /download?platform=ios');
+    assert.equal(iosHome.byId.get('osDownloadText').textContent, 'iPhone: see install options');
 
     const androidDl = runPageScripts(downloadHtml, { userAgent: ANDROID_CHROME, pathname: '/download' });
     assert.equal(androidDl.byId.get('addToBrowserBtn').getAttribute('href'), 'https://addons.mozilla.org/firefox/addon/sweepr-deepblock/');
+  }
+
+  {
+    // P1-9 (CX10): one install CTA label site-wide, filled by browser detection.
+    const DESKTOP_EDGE = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36 Edg/131.0.0.0';
+    const FIREFOX_ANDROID = 'Mozilla/5.0 (Android 14; Mobile; rv:132.0) Gecko/132.0 Firefox/132.0';
+    const IOS_SAFARI = 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1';
+    const DESKTOP_SAFARI = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.5 Safari/605.1.15';
+    const fixture = '<a href="/download?install=1" data-cta-browser-label>Add to your browser</a>';
+    const labelFor = (ua) => runPageScripts(fixture, { userAgent: ua, pathname: '/vs', extraScripts: [navJs] }).anchors[0].textContent;
+    assert.equal(labelFor(DESKTOP_EDGE), 'Add to Edge');
+    assert.equal(labelFor(DESKTOP_CHROME), 'Add to Chrome');
+    assert.equal(labelFor(DESKTOP_FIREFOX), 'Add to Firefox');
+    assert.equal(labelFor(FIREFOX_ANDROID), 'Add to Firefox');
+    assert.equal(labelFor(IOS_SAFARI), 'See install options');
+    assert.equal(labelFor(ANDROID_CHROME), 'See install options');
+    assert.equal(labelFor(DESKTOP_SAFARI), 'See install options', 'Desktop Safari cannot add the extension yet, so it must not be told "Add to your browser"');
+    assert.equal(labelFor(DESKTOP_GOOGLEBOT), 'Add to your browser');
+    assert.equal(labelFor(SMARTPHONE_GOOGLEBOT), 'Add to your browser');
+    for (const [name, src] of [['index.html', indexHtml], ['nav.js', navJs]]) {
+      assert.ok(!src.includes('Install Now'), `${name} must not carry "Install Now"`);
+      assert.ok(!src.includes('Download Extension</span>'), `${name} must not carry the "Download Extension" drawer label`);
+      assert.ok(!src.includes('<span>Add to Browser</span>'), `${name} must not carry the old "Add to Browser" nav label`);
+    }
   }
 });
 

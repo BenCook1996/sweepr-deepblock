@@ -1,0 +1,18 @@
+{
+ "id": "P0-17",
+ "status": "done",
+ "completedAt": "2026-12-05 04:21 UTC",
+ "statusNote": "The /order ticker now shows the canonical '36,019 blocking rules + 100 update rules' with no 'Verified Live' or 'C++'. 'C++ DNR' is gone from the 1337x winner (closed-list edits; title, h1 and meta opening kept) and the Chrome MV3 setup page. The Suite is described as 3 apps (DeepBlock Pro, Sweepr VPN, Sweepr Cleaner) on order, pricing, home, the deals meta, the investing CTA and the enrich-pillars generator, and the unbroken-down £164.97 strikethrough is removed.",
+ "ownerStep": "Optional follow-up outside this action's targets: remove the Suite StrikethroughPrice 164.97 from the home JSON-LD (log it in the registry first), and drop 'Save 45%' from the server.js suite label and the /deals body h2.",
+ "review": "1 round; critic approved, re-ran all tests and confirmed protected 1337x and investing pages keep slug, title, h1, canonical and keyword counts.",
+ "commits": ["d163eda"],
+ "regrades": [
+  {"slug": "order", "to": "F", "why": "Ticker and suite count fixed, but pre-ticked consent boxes, the silent plan-switching modal and other dark patterns remain.", "resolved": ["Ticker must show 36,019 not 38,231+", "Fix the rule-count ticker"]},
+  {"slug": "home", "to": "C", "why": "Suite card now accurate; other content and pricing issues keep the grade.", "resolved": ["Suite card says 'All 4 apps' but the canonical suite is 3 products (Pro + VPN + Cleaner)", "Strikethrough '£164.97/yr standalone' has no breakdown of VPN and Cleaner prices", "Correct suite app count"]},
+  {"slug": "pricing", "to": "D", "why": "Suite strikethrough and '4 apps' removed; day-8 disclosure, competitor anchor and 'Most Popular' issues remain.", "resolved": ["Suite strikethrough £164.97 has no breakdown"]},
+  {"slug": "deals", "to": "D", "why": "Meta no longer says '4 apps'; body 'Save 45%' and other held-page issues remain.", "resolved": ["Fix the '4 apps' vs 3 products contradiction"]},
+  {"slug": "setup__google-chrome-manifest-v3", "to": "C", "why": "C++ DNR phrasing replaced; other issues keep the grade.", "resolved": ["Replace \"36,019 static C++ DNR rules\" with an accurate plain line"]},
+  {"slug": "solutions__1337x-torrent-indexer-block-video-ads", "to": "F", "why": "'native C++ DNR' and '4 apps' removed, but the unsourced benchmark table, '62%' RAM claim, v1.4.0 and other issues remain (partial fix of the cited issues).", "resolved": []},
+  {"slug": "solutions__investing-tradingview-charts-filter-ai-slop-and-scams", "to": "F", "why": "'4 apps' removed from the CTA; unshipped AI-slop claims and '6 Pro protection modules' remain (partial fix).", "resolved": []}
+ ]
+}

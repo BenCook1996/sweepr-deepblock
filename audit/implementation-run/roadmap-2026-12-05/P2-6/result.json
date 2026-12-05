@@ -1,0 +1,77 @@
+{
+ "id": "P2-6",
+ "status": "done",
+ "completedAt": "2026-12-05 07:09 UTC",
+ "statusNote": "Under 640px every comparison table on the 9 /vs pages now shows each row as a CSS grid card: bold feature title, then each value with its column label (our label in green on rival pages). No sideways scroll at 320, 360 or 390px, and the desktop table is pixel-identical.",
+ "ownerStep": null,
+ "review": "1 round, approved; critic re-measured 320/360/390/639/640/1280px and confirmed Chrome keeps table/row/cell roles with labels in cell names, but could not test iOS Safari VoiceOver here (worth a spot check after deploy).",
+ "commits": [
+  "16d2ee3"
+ ],
+ "regrades": [
+  {
+   "slug": "vs",
+   "to": "D",
+   "why": "Matrix now stacks into cards on mobile, but the page's content and claim issues keep it at D.",
+   "resolved": [
+    "4-column matrix scrolls sideways inside its card at 390px"
+   ]
+  },
+  {
+   "slug": "vs__adblock-plus",
+   "to": "C",
+   "why": "Table stacks into labelled cards under 640px; unsourced prices, 11px badges and other copy issues remain, so the grade holds.",
+   "resolved": [
+    "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")"
+   ]
+  },
+  {
+   "slug": "vs__adguard-extension",
+   "to": "C",
+   "why": "Table stacks into labelled cards under 640px; unsourced prices, 11px badges and other copy issues remain, so the grade holds.",
+   "resolved": [
+    "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")"
+   ]
+  },
+  {
+   "slug": "vs__brave-shields",
+   "to": "C",
+   "why": "Table stacks into labelled cards under 640px; unsourced prices, 11px badges and other copy issues remain, so the grade holds.",
+   "resolved": [
+    "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")"
+   ]
+  },
+  {
+   "slug": "vs__ghostery-privacy-ad-blocker",
+   "to": "C",
+   "why": "Table stacks into labelled cards under 640px; unsourced prices, 11px badges and other copy issues remain, so the grade holds.",
+   "resolved": [
+    "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")"
+   ]
+  },
+  {
+   "slug": "vs__windscribe-robert-adblock",
+   "to": "C",
+   "why": "Table stacks into labelled cards under 640px; unsourced prices, 11px badges and other copy issues remain, so the grade holds.",
+   "resolved": [
+    "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")"
+   ]
+  },
+  {
+   "slug": "vs__pie-adblock",
+   "to": "D",
+   "why": "Table stacks into labelled cards under 640px; unsourced prices, 11px badges and other copy issues remain, so the grade holds.",
+   "resolved": [
+    "Three- or four-column comparison table scrolls sideways inside its card; column headers wrap to 3 lines (\"SWEEPR DEEPBLOCK V1.4.1\")"
+   ]
+  },
+  {
+   "slug": "vs__total-adblock",
+   "to": "D",
+   "why": "Table no longer cramped on mobile; the 44px jump links and the page's claim issues remain, so the grade holds.",
+   "resolved": [
+    "Comparison table header \"SWEEPR DEEPBLOCK V1.4.1\" wraps to 3 lines; cells cramped at 390px"
+   ]
+  }
+ ]
+}

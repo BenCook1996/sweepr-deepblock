@@ -18,12 +18,9 @@
 
   /* Holographic Pearl Semantic Tokens */
   --bg: #ffffff;
-  --bg-gradient: radial-gradient(circle at 10% 20%, rgba(220, 255, 230, 0.45) 0%, rgba(255, 255, 255, 1) 42%),
-                 radial-gradient(circle at 90% 80%, rgba(236, 253, 245, 0.55) 0%, rgba(255, 255, 255, 1) 42%);
   --panel: rgba(250, 250, 250, 0.72);
   --panel-2: rgba(245, 245, 245, 0.85);
   --surface-card: #ffffff;
-  --surface-dark-suite: linear-gradient(155deg, var(--obsidian-900) 0%, var(--obsidian-800) 55%, var(--obsidian-950) 100%);
   --border: rgba(0, 0, 0, 0.05);
   --border-subtle: var(--slate-200);
   --border-dark-suite: rgba(52, 211, 153, 0.28);
@@ -62,20 +59,12 @@ body {
   font-family: "Segoe UI Variable", "Segoe UI", -apple-system, BlinkMacSystemFont, "Inter", Ubuntu, sans-serif;
   color: var(--text);
   background: var(--bg);
-  background-image: var(--bg-gradient);
-  background-attachment: scroll;
   -webkit-font-smoothing: antialiased;
   margin: 0;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
   overflow-x: hidden;
-}
-
-@media (min-width: 768px) {
-  body {
-    background-attachment: fixed;
-  }
 }
 
 /* Prevent iOS Safari automatic viewport zoom when tapping inputs on mobile */
@@ -92,9 +81,7 @@ body {
 }
 
 .glass-nav {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  background: #ffffff;
   border-bottom: 1px solid var(--border);
   position: fixed;
   top: 0;
@@ -334,9 +321,9 @@ button.btn-ghost:hover:not(:disabled),
   align-items: center;
   justify-content: center;
   border-radius: 9999px;
-  background-color: #059669;
+  background-color: #047857;
   color: #ffffff;
-  border: 1px solid #047857;
+  border: 1px solid #065f46;
   line-height: 1.2;
 }
 
@@ -386,7 +373,7 @@ button.btn-go:disabled,
   transform: translateX(-50%) translateY(4px);
   background: #0f172a;
   color: #f8fafc;
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   padding: 5px 9px;
   border-radius: 8px;
@@ -416,7 +403,7 @@ button.btn-go:disabled,
   background: rgba(255, 255, 255, 0.14);
   border: 1px solid rgba(255, 255, 255, 0.24);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 10px;
+  font-size: 12px;
   font-weight: 800;
   color: #a7f3d0;
   line-height: 1.25;
@@ -424,9 +411,7 @@ button.btn-go:disabled,
 
 /* Dark Mode 70/60 Desaturated Emerald Obsidian Surface (@Memorisely [7yyvEEwXcko], [k5drflvjnNs]) */
 .suite-obsidian-card {
-  background:
-    radial-gradient(120% 90% at 12% 10%, rgba(16, 185, 129, 0.22) 0%, rgba(6, 78, 59, 0.1) 48%, transparent 100%),
-    linear-gradient(155deg, #071712 0%, #0b241c 55%, #06130e 100%) !important;
+  background: #071712 !important;
   border: 1px solid rgba(52, 211, 153, 0.28) !important;
   box-shadow: 0 22px 48px -12px rgba(6, 78, 59, 0.28) !important;
 }
@@ -483,7 +468,7 @@ button.btn-go:disabled,
 
 /* P1-2 Ergonomics: Body copy sizing, line-height, line-width, and tap targets */
 main p, main li, main p[class], main li[class] {
-  max-width: 72ch;
+  max-width: 68ch;
 }
 
 main p, main li,
@@ -496,5 +481,68 @@ main li[class]:not(.text-lg):not(.sm\:text-lg):not(.md\:text-lg):not(.text-xl) {
 footer a, nav[aria-label="Breadcrumb"] a {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   min-height: 48px;
+  min-width: 24px;
+}
+
+/* P1-20 (TR-27): support, cancel, refund and legal pages hide the mobile install bar.
+   Applied by body.support-intent only; the sticky markup itself is unchanged. */
+body.support-intent #mobileStickyDownloadBtn { display: none !important; }
+body.support-intent div:has(> #mobileStickyDownloadBtn) { display: none !important; }
+@media (max-width: 767px) {
+  body.support-intent > footer { padding-bottom: 2rem; }
+}
+
+/* P2-1 (Fitts's Law, WCAG 2.2 SC 2.5.8): tap targets and small text.
+   Vertical padding on an inline link grows its tap area to about 26px but does not
+   change the line box, so running text does not move. :where() keeps specificity at 0,
+   so any Tailwind padding, display or size class on the element still wins.
+   Links that are flex, block or grid (cards, buttons, 44px rows) are left alone. */
+:where(main) :where(a[href]:not(.btn, [class*="flex"], [class*="block"], [class*="grid"])) {
+  padding-block: max(2px, calc((26px - 1.25em) / 2));
+}
+:where(main) :where(summary) {
+  padding-block: 0.25rem;
+}
+:where(main) :where(input[type="range"]) {
+  min-height: 24px;
+}
+:where(main) :where(input[type="radio"], input[type="checkbox"]) {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* P2-1: no text under 12px. These arbitrary Tailwind sizes are used on about 1,900
+   badges, pills and labels across 140 pages and generators; style.css loads after
+   sweepr-tailwind.min.css, so equal specificity wins. */
+.text-\[9px\],
+.text-\[10px\],
+.text-\[11px\],
+.text-\[11\.5px\],
+.sm\:text-\[11px\] {
+  font-size: 12px;
+}
+
+/* P2-1: at 12px the P1-14 desktop-only subline ("LibreWolf runs on desktop only") no longer
+   fits beside the copy button at 320-360px. Let it wrap to two lines instead of cutting off
+   the browser name; the bar keeps its height because the 48px button sets it. */
+#copyInstallLinkHint {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.25;
+}
+
+/* P2-2 (Occam's Razor, Selective Attention): no decorative blur. The nav, its menus and the
+   mobile sticky bar are plain white. The Tailwind blur utilities stay in the markup of ~280
+   pages and the nav.js/holographic-shell templates, so switch them off here. */
+.backdrop-blur,
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
 }

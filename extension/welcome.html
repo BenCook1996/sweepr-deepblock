@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="color-scheme" content="light">
-  <title>SWEEPR Deepblock — Welcome &amp; Activation</title>
+  <title>Sweepr DeepBlock | Welcome and Activation</title>
   <style>
     :root {
       color-scheme: light;
@@ -215,10 +215,11 @@
       background: #ecfdf5;
       color: var(--emerald-700);
       border: 1px solid #a7f3d0;
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       padding: 5px 12px;
-      border-radius: 999px;
+      border-radius: 12px;
+      line-height: 1.4;
     }
 
     .badge::before {
@@ -274,7 +275,7 @@
       border-radius: var(--radius-seg-outer);
       border: 1px solid var(--slate-200);
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 4px;
       margin-bottom: 24px;
     }
@@ -294,6 +295,8 @@
       align-items: center;
       justify-content: center;
       gap: 8px;
+      text-align: center;
+      line-height: 1.25;
       transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
     }
 
@@ -325,6 +328,117 @@
 
     .tab-panel.hidden {
       display: none !important;
+    }
+
+    /* P0-20: setup checklist */
+    .setup-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .setup-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+    .setup-count {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--emerald-700);
+      white-space: nowrap;
+    }
+    .setup-list {
+      list-style: none;
+      margin: 0 0 16px;
+      padding: 0;
+      display: grid;
+      gap: 10px;
+    }
+    .setup-step {
+      display: grid;
+      grid-template-columns: 24px 1fr;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--slate-200);
+      border-radius: 12px;
+      background: #ffffff;
+    }
+    .setup-step.done {
+      border-color: #a7f3d0;
+      background: #f0fdf4;
+    }
+    .setup-tick {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--slate-400);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+    }
+    .setup-step.done .setup-tick {
+      background: var(--emerald-600);
+      border-color: var(--emerald-600);
+    }
+    .setup-step-title {
+      margin: 0 0 4px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate-900);
+    }
+    .setup-step-text {
+      margin: 0 0 8px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--slate-700);
+    }
+    .setup-step-status {
+      margin: 0;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--slate-500);
+    }
+    .setup-step.done .setup-step-status {
+      color: var(--emerald-700);
+    }
+    .setup-step-btn {
+      display: inline-flex;
+      align-items: center;
+      min-height: 36px;
+      margin-bottom: 8px;
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: none;
+      background: var(--emerald-600);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 700;
+      font-family: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .setup-step-btn:focus-visible {
+      outline: none;
+      box-shadow: var(--focus-ring);
+    }
+    .setup-step.done .setup-step-btn {
+      display: none;
+    }
+    .setup-foot {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--slate-700);
+    }
+    .setup-foot a {
+      color: var(--emerald-700);
+      font-weight: 600;
     }
 
     /* License Key Input with Integrated Paste Action */
@@ -673,6 +787,40 @@
       box-shadow: var(--focus-ring);
     }
 
+    .support-context {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .support-context-summary {
+      cursor: pointer;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      font-weight: 600;
+    }
+
+    .support-context-note {
+      margin: 4px 0 8px;
+    }
+
+    .support-context-list {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 4px 12px;
+      margin: 0;
+    }
+
+    .support-context-list dt {
+      font-weight: 600;
+    }
+
+    .support-context-list dd {
+      margin: 0;
+      overflow-wrap: anywhere;
+    }
+
     .support-topic-chips {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -738,7 +886,7 @@
 <body>
   <div class="container">
     <main class="v31-shell">
-      <section class="obsidian-stage" aria-label="SWEEPR Deepblock Overview">
+      <section class="obsidian-stage" aria-label="Sweepr DeepBlock overview">
         <div>
           <div class="brand-row">
             <div class="brand-logo">
@@ -748,11 +896,11 @@
                 <path d="M23.5 32.5L29.5 38.5L42.5 23.5" stroke="#ffffff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </div>
-            <div class="brand-name">SWEEPR <span>Deepblock</span></div>
+            <div class="brand-name">Sweepr <span>DeepBlock</span></div>
           </div>
 
-          <h1 class="obsidian-title">
-            Complete Browser Privacy &amp; Speed
+          <h1 class="obsidian-title" id="welcomeTitle">
+            Sweepr DeepBlock is on and blocking with 36,019 rules
           </h1>
           <p class="obsidian-sub">
             One Pro key for Chrome, Edge, Firefox &amp; Opera. Safari is in App Store review.
@@ -760,20 +908,20 @@
 
           <div class="metrics-grid">
             <div class="metric-card">
-              <div class="metric-val">Auto</div>
-              <div class="metric-lbl">Cookie banner reject</div>
+              <div class="metric-val">36,019</div>
+              <div class="metric-lbl">blocking rules</div>
             </div>
             <div class="metric-card">
-              <div class="metric-val">MV3</div>
-              <div class="metric-lbl">YouTube &amp; pre-roll ads</div>
+              <div class="metric-val">160</div>
+              <div class="metric-lbl">cookie banner types rejected</div>
             </div>
             <div class="metric-card">
-              <div class="metric-val">5 Devices</div>
-              <div class="metric-lbl">Desktop &amp; mobile QR</div>
+              <div class="metric-val">229</div>
+              <div class="metric-lbl">tracking tags stripped from links</div>
             </div>
             <div class="metric-card">
-              <div class="metric-val">14-Day</div>
-              <div class="metric-lbl">Money-back guarantee</div>
+              <div class="metric-val">5</div>
+              <div class="metric-lbl">devices per licence</div>
             </div>
           </div>
         </div>
@@ -787,7 +935,7 @@
       <section class="daylight-stage" aria-label="License Activation">
         <div>
           <div class="status-badge-row">
-            <div class="badge" id="welcomeStatusBadge">Extension installed — activate Pro</div>
+            <div class="badge" id="welcomeStatusBadge">Installed. Add your licence key to turn on Pro.</div>
           </div>
 
           <div id="welcomeTrialBanner" class="trial-banner" style="display:none;" role="status">
@@ -796,8 +944,8 @@
           </div>
 
           <div id="welcomeHostPermBanner" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:10px 12px;border-radius:10px;background:#fffbeb;border:1px solid #f59e0b;color:#92400e;font-size:12px;font-weight:700;">
-            <span>Site access permission is required to block ads &amp; cookie pop-ups automatically on websites.</span>
-            <button type="button" id="welcomeGrantPermBtn" data-i18n="uiGrantPermissions" style="background:#d97706;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;">Grant Site Access</button>
+            <span>Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit.</span>
+            <button type="button" id="welcomeGrantPermBtn" style="background:#d97706;color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:800;cursor:pointer;white-space:nowrap;flex-shrink:0;">Allow on all sites</button>
           </div>
 
           <div id="welcomeChromeAutoBanner" style="display:none;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;padding:10px 12px;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;font-size:12px;font-weight:600;line-height:1.45;">
@@ -805,18 +953,62 @@
             <a id="welcomeChromeAutoPortalLink" href="https://sweeprdeepblock.com/login?utm_source=extension&amp;utm_medium=welcome_auto" target="_blank" rel="noopener" style="display:none;background:#d97706;color:#fff;border-radius:8px;padding:7px 12px;font-size:11.5px;font-weight:700;text-decoration:none;white-space:nowrap;flex-shrink:0;">Manage Devices</a>
           </div>
 
-          <div class="seg-bar" id="welcomeSegBar" role="tablist">
-            <button type="button" id="welcomeTabKey" class="seg-btn" role="tab">
-              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
-              <span data-i18n="uiHaveKey">Have a Pro License Key?</span>
+          <div class="seg-bar" id="welcomeSegBar" role="tablist" aria-label="Welcome options">
+            <button type="button" id="welcomeTabSetup" class="seg-btn active" role="tab" aria-selected="true" aria-controls="welcomePanelSetup">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+              <span>Set up</span>
             </button>
-            <button type="button" id="welcomeTabBuy" class="seg-btn active" role="tab">
+            <button type="button" id="welcomeTabBuy" class="seg-btn" role="tab" aria-selected="false" aria-controls="welcomePanelBuy">
               <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
-              <span>Get Pro License</span>
+              <span>Get Pro</span>
+            </button>
+            <button type="button" id="welcomeTabKey" class="seg-btn" role="tab" aria-selected="false" aria-controls="welcomePanelKey">
+              <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>
+              <span>Already paid?</span>
             </button>
           </div>
 
-          <div id="welcomePanelKey" class="tab-panel hidden">
+          <div id="welcomePanelSetup" class="tab-panel" role="tabpanel" aria-labelledby="welcomeTabSetup">
+            <div class="setup-head">
+              <h2 class="setup-title">Finish setting up</h2>
+              <span id="welcomeSetupCount" class="setup-count" role="status" aria-live="polite">0 of 3 done</span>
+            </div>
+            <ol class="setup-list">
+              <li id="welcomeStepAccess" class="setup-step">
+                <span class="setup-tick" aria-hidden="true"></span>
+                <div>
+                  <h3 class="setup-step-title">Allow site access</h3>
+                  <p class="setup-step-text">Sweepr DeepBlock needs access to websites to block ads and cookie banners. It never sends me the pages you visit.</p>
+                  <button type="button" id="welcomeStepAccessBtn" class="setup-step-btn">Allow on all sites</button>
+                  <p id="welcomeStepAccessStatus" class="setup-step-status">Not done yet</p>
+                </div>
+              </li>
+              <li id="welcomeStepPin" class="setup-step">
+                <span class="setup-tick" aria-hidden="true"></span>
+                <div>
+                  <h3 class="setup-step-title">Pin the icon</h3>
+                  <p class="setup-step-text">Click the puzzle piece at the top right of your browser. Then click the pin next to Sweepr DeepBlock.</p>
+                  <button type="button" id="welcomeStepPinManualBtn" class="setup-step-btn" style="display:none;">I have pinned it</button>
+                  <p id="welcomeStepPinStatus" class="setup-step-status">Not done yet</p>
+                </div>
+              </li>
+              <li id="welcomeStepSee" class="setup-step">
+                <span class="setup-tick" aria-hidden="true"></span>
+                <div>
+                  <h3 class="setup-step-title">Open YouTube to see it work</h3>
+                  <p class="setup-step-text">Play any video. This step ticks when the first ad or cookie banner is caught.</p>
+                  <a id="welcomeStepSeeBtn" class="setup-step-btn" href="https://www.youtube.com/" target="_blank" rel="noopener">Open youtube.com</a>
+                  <p id="welcomeStepSeeStatus" class="setup-step-status">Not done yet</p>
+                </div>
+              </li>
+            </ol>
+            <p class="setup-foot">
+              One quick question for me: what nearly stopped you installing?
+              <a id="welcomeSiteSurveyLink" href="https://sweeprdeepblock.com/welcome?utm_source=extension&amp;utm_medium=welcome_tab#welcomeFrictionForm" target="_blank" rel="noopener">Answer on sweeprdeepblock.com/welcome</a>
+            </p>
+          </div>
+
+          <div id="welcomePanelKey" class="tab-panel hidden" role="tabpanel" aria-labelledby="welcomeTabKey">
             <div class="field-header">
               <label for="welcomeLicenseInput" class="field-label">
                 License key or pairing code
@@ -846,8 +1038,9 @@
             </button>
 
             <button type="button" id="welcomeChromeAutoVerifyBtn" style="display:none;margin-top:10px;width:100%;min-height:40px;padding:10px 16px;border-radius:10px;border:1px solid #cbd5e1;background:#f8fafc;color:#0f172a;font-size:13px;font-weight:600;font-family:inherit;cursor:pointer;align-items:center;justify-content:center;gap:8px;">
-              <span>Verify Pro with Chrome Google account</span>
+              <span>Find my paid plan with my Google email</span>
             </button>
+            <p id="welcomeChromeAutoVerifyNote" style="display:none;margin:6px 0 0;font-size:12px;line-height:1.45;color:#475569;text-align:center;">Runs only when you press it. My licence server gets your Google email to look up your plan.</p>
 
             <div class="inline-link-row">
               <span>Need a license key?</span>
@@ -862,9 +1055,9 @@
             </div>
           </div>
 
-          <div id="welcomePanelBuy" class="tab-panel">
+          <div id="welcomePanelBuy" class="tab-panel hidden" role="tabpanel" aria-labelledby="welcomeTabBuy">
             <div class="order-card">
-              <h2 id="welcomeBuyTitle" class="order-card-title">Unlock SWEEPR Deepblock Pro</h2>
+              <h2 id="welcomeBuyTitle" class="order-card-title">Unlock Sweepr DeepBlock Pro</h2>
               <p id="welcomeBuyDesc" class="order-card-desc">
                 Block YouTube and web ads, auto-reject cookie banners, strip URL trackers, and hibernate background tabs across up to 5 devices.
               </p>
@@ -910,7 +1103,7 @@
     <details class="support-drawer">
       <summary class="support-summary">
         <span>Need help or found a stubborn ad?</span>
-        <span class="support-summary-hint">Message SWEEPR Support &#9662;</span>
+        <span class="support-summary-hint">Message Sweepr DeepBlock support &#9662;</span>
       </summary>
       <div class="support-body">
         <p class="support-sub">Send a message directly to me (Benjamin Cook, UK solo developer).</p>
@@ -934,13 +1127,18 @@
           </div>
         </div>
         <div class="support-field" style="margin-bottom: 12px;">
-          <label for="welcomeSupportMessage" class="support-label">Diagnostic details</label>
-          <textarea id="welcomeSupportMessage" class="support-input" rows="3" autocomplete="off" style="resize: vertical;" placeholder="Include website URL or steps to reproduce..."></textarea>
+          <label for="welcomeSupportMessage" class="support-label">What happened?</label>
+          <textarea id="welcomeSupportMessage" class="support-input" rows="3" autocomplete="off" style="resize: vertical;" placeholder="Which site, and what did you see?"></textarea>
         </div>
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
-          <button type="button" id="welcomeSupportSendBtn" class="support-btn">Send Message to Support</button>
-          <span id="welcomeSupportFeedback" style="font-size: 12.5px; font-weight: 600; display: none;"></span>
+          <button type="button" id="welcomeSupportSendBtn" class="support-btn">Send my message</button>
+          <span id="welcomeSupportFeedback" role="status" aria-live="polite" style="font-size: 12.5px; font-weight: 600; display: none;"></span>
         </div>
+        <details class="support-context">
+          <summary class="support-context-summary">Sent with your message: browser, operating system, extension version, plan and site access</summary>
+          <p class="support-context-note">This saves me asking. It never includes your licence key or the pages you visit.</p>
+          <dl id="welcomeSupportContext" class="support-context-list"></dl>
+        </details>
       </div>
     </details>
   </div>

@@ -1,0 +1,13 @@
+{
+ "id": "P1-23",
+ "status": "blocked",
+ "completedAt": "2026-12-05 05:20 UTC",
+ "statusNote": "/benchmarks now calls its table a 'Rule inventory' and has a 'Measured results: not published yet' section, with plain first-person copy, a table caption and a privacy row that matches the policy. The RAM calculator drops 'Live', removes the made-up ad-calls tile and labels both figures as estimates with the fixed guesses stated in the card. The CSV/JSON exports are unchanged (TR-5), and the harness can now run 50 tabs and a per-site off/on table with page load times.",
+ "ownerStep": "On a real machine with Chrome, same day, run `node scripts/ram-benchmark-harness.mjs --tabs=50 --runs=3 --settle=40` and `node scripts/ram-benchmark-harness.mjs --per-site --runs=3 --settle=25` (ideally with --urls pointing to 50 distinct news and video sites, as the page promises), check no 'Incomplete' warning, commit data/benchmarks; then a follow-up fills /benchmarks section 2, appends measured fields to the exports per TR-5 and replaces the calculator constants.",
+ "review": "1 round; critic confirmed no invented figures, byte-identical CSV/JSON exports against a HEAD baseline, and every calculator figure labelled as an estimate; noted the 50-tab promise needs a 50-site URL list for the owner run.",
+ "commits": ["2e3f6ba"],
+ "regrades": [
+  {"slug": "benchmarks", "to": "D", "why": "Relabelled honestly as a rule inventory with an explicit not-yet-measured section, but still no measured data, 8/8 Test Lab in the exports and the 390px table overflow.", "resolved": ["Information Scent: 'Benchmarks' with no measured benchmark (relabelled; data still pending)", "benchmarks-AT1", "benchmarks-AT2", "benchmarks-AT3", "benchmarks-AT5", "benchmarks-AT6", "benchmarks-AT7", "benchmarks-AT8", "benchmarks-AT9", "Keep Voice Consistent", "Use Plain, Everyday Language", "Native DNR Evaluation Stage row", "Tables lack <caption> and th scope (inventory table)"]},
+  {"slug": "tools__browser-ram-calculator", "to": "D", "why": "'Live' and the invented ad-calls tile are gone and figures are labelled estimates in the card, but the constants are still uncalibrated and the trial-skipping CTA, mobile sticky bar and slider issues remain.", "resolved": ["TR-151 h1 'Live'", "tools__browser-ram-calculator-AT1", "tools__browser-ram-calculator-AT2", "tools__browser-ram-calculator-AT3", "tools__browser-ram-calculator-AT4", "tools__browser-ram-calculator-AT7", "Provide Helpful Microcopy at Friction Points", "Use Plain, Everyday Language", "Visibility of System Status"]}
+ ]
+}

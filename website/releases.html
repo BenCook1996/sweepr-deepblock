@@ -4,7 +4,7 @@
   <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]</title>
+  <title>Sweepr DeepBlock Changelog: v1.4.1 and Earlier</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="128x128" href="/icon-128.png">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
@@ -21,18 +21,18 @@
   <meta property="og:site_name" content="Sweepr DeepBlock">
   <meta property="og:locale" content="en_GB">
   <meta property="og:url" content="https://sweeprdeepblock.com/releases">
-  <meta property="og:title" content="Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]">
+  <meta property="og:title" content="Sweepr DeepBlock Changelog: v1.4.1 and Earlier">
   <meta property="og:description" content="Read version history and Manifest V3 updates for Sweepr DeepBlock v1.4.1 and earlier builds.">
   <meta property="og:image" content="https://sweeprdeepblock.com/og/releases.png">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://sweeprdeepblock.com/releases">
-  <meta name="twitter:title" content="Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]">
+  <meta name="twitter:title" content="Sweepr DeepBlock Changelog: v1.4.1 and Earlier">
   <meta name="twitter:description" content="Read version history and Manifest V3 updates for Sweepr DeepBlock v1.4.1 and earlier builds.">
   <meta name="twitter:image" content="https://sweeprdeepblock.com/og/releases.png">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]","item":"https://sweeprdeepblock.com/releases"}]},{"@type":"WebPage","name":"Sweepr DeepBlock Changelog &amp; Release Notes [Just Updated]","url":"https://sweeprdeepblock.com/releases","description":"Read version history and Manifest V3 updates for Sweepr DeepBlock v1.4.1 and earlier builds.","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/"}}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://sweeprdeepblock.com/"},{"@type":"ListItem","position":2,"name":"Sweepr DeepBlock Changelog: v1.4.1 and Earlier","item":"https://sweeprdeepblock.com/releases"}]},{"@type":"WebPage","name":"Sweepr DeepBlock Changelog: v1.4.1 and Earlier","url":"https://sweeprdeepblock.com/releases","description":"Read version history and Manifest V3 updates for Sweepr DeepBlock v1.4.1 and earlier builds.","dateModified":"2026-12-03","author":{"@type":"Person","name":"Benjamin Cook","url":"https://sweeprdeepblock.com/"}}]}</script>
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <link rel="stylesheet" href="/style.css?v=20261122">
-  <script src="/nav.js?v=20261122" defer></script>
+  <link rel="stylesheet" href="/style.css?v=20261205">
+  <script src="/nav.js?v=20261205" defer></script>
   <script src="/i18n.js" defer></script>
   <script type="speculationrules">
     {
@@ -53,13 +53,20 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -90,7 +97,7 @@
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
         <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
       </a>
-      <div class="hidden md:flex items-center gap-2">
+      <div class="hidden lg:block"><div class="flex items-center gap-2">
         <a href="/#features" class="btn btn-ghost text-sm">Features</a>
         <a href="/pricing" class="btn btn-ghost text-sm">Pricing</a>
         <div class="relative inline-block text-left" id="navDropdownContainer">
@@ -110,14 +117,14 @@
               <a href="/tools/test-lab" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg></div>
                 <div class="flex-1 min-w-0">
-                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">8/8 Live Adblock Test Lab</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Free Tool</span></div>
+                  <div class="flex items-center justify-between gap-1 mb-0.5"><span class="text-sm font-bold text-gray-900">Adblock Test</span><span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Free Tool</span></div>
                   <p class="text-xs text-gray-500 leading-snug">Test your active blocker in 30 seconds.</p>
                 </div>
               </a>
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
     </div>
     <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
       <div class="relative inline-block text-left" id="langDropdownContainer">
@@ -137,21 +144,21 @@
       </div>
       <a rel="nofollow" href="/login" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 min-h-[48px] min-w-[48px]">Login</a>
       <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
-        <span>Add to Browser</span>
+        <span data-cta-browser-label>Add to your browser</span>
         <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
         <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
   </nav>
-  <div id="mobileNavDrawer" class="hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
+  <div id="mobileNavDrawer" class="hidden lg:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
     <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
       <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
-      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span data-cta-browser-label>Add to your browser</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Adblock Test</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
@@ -165,32 +172,36 @@
       <div class="badge px-3 py-1 text-xs font-bold">Release History &middot; Maintained by Benjamin Cook</div>
       <h1 class="text-3xl sm:text-5xl font-black text-gray-900">Sweepr DeepBlock Release Notes</h1>
       <p class="text-gray-700 leading-relaxed">Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.</p>
+      <p class="text-sm text-gray-600 leading-relaxed">I date each version by the day its Windows installer went out, from its winget listing. A browser store can take a few more days to approve the same version. Rule counts come from each version's store package.</p>
     </header>
     <div class="space-y-5">
       <section class="glass-card bg-white border border-emerald-200 rounded-2xl p-6 space-y-2">
-        <h2 class="text-xl font-extrabold text-gray-900">v1.4.1 (Latest Stable Release)</h2>
+        <h2 id="v1-4-1" class="text-xl font-extrabold text-gray-900">v1.4.1 (latest) <span class="text-base font-semibold text-gray-600">&middot; <time datetime="2026-12-03">3 Dec 2026</time></span></h2>
         <p class="text-gray-700 leading-relaxed">Built and maintained by Benjamin Cook. Works on Chrome, Edge, Firefox, Brave, Opera, Windows, and Android. Safari is in App Store review.</p>
         <ul class="list-disc pl-5 space-y-1 text-gray-700">
-          <li>Fixed Aylo and MGP stiefmutter video ads so streams play cleanly with no ad overlays.</li>
-          <li>Updated live OTA filter rules (delta v1.1.44640) plus 36,019 static MV3 rules and 160 cookie Reject All tools.</li>
+          <li>Fixed video ads on two adult video networks that got past the old rules.</li>
+          <li>Pushed over-the-air rule update v1.1.44640 (1.4.0 had v1.1.37622). Built-in rules unchanged at 36,019.</li>
           <li>Synced v1.4.1 across all browser store ZIPs, Windows setup EXE, and Android APK builds.</li>
         </ul>
       </section>
       <section class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-2">
-        <h2 class="text-xl font-extrabold text-gray-900">v1.4.0</h2>
+        <h2 id="v1-4-0" class="text-xl font-extrabold text-gray-900">v1.4.0 <span class="text-base font-semibold text-gray-600">&middot; <time datetime="2026-12-01">1 Dec 2026</time></span></h2>
         <p class="text-gray-700 leading-relaxed">Shipped across Chrome, Edge, Firefox, Brave, and Opera. Apple Safari build submitted for App Store review.</p>
         <ul class="list-disc pl-5 space-y-1 text-gray-700">
-          <li>Expanded to 36,019 static Manifest V3 rules and 100 live OTA rules.</li>
+          <li>Built-in rules went from 283 in 3 sets to 36,019 in 5 sets, plus up to 100 over-the-air rules.</li>
+          <li>New rule sets: EasyPrivacy trackers (12,000 rules) and EU regional filters (4,000). The ads and trackers set grew from 264 to 20,000 rules.</li>
           <li>Added 160 cookie banner Reject All handlers with automatic scroll unlock.</li>
           <li>Strips 229 tracking parameters from links before requests leave your browser.</li>
-          <li>Included Total Tab &amp; RAM Tamer across 5 browser devices.</li>
+          <li>Included Tab &amp; RAM Tamer across 5 browser devices.</li>
         </ul>
       </section>
       <section class="glass-card bg-white border border-gray-200 rounded-2xl p-6 space-y-2">
-        <h2 class="text-xl font-extrabold text-gray-900">v1.3.0 &amp; Earlier</h2>
+        <h2 id="v1-3-1" class="text-xl font-extrabold text-gray-900">v1.3.1 and earlier</h2>
         <ul class="list-disc pl-5 space-y-1 text-gray-700">
+          <li>v1.3.1, <time datetime="2026-11-24">24 Nov 2026</time>: built-in rules went from 253 to 283. New sets: link tracker cleaning (1 rule) and cryptominers and heavy scripts (18 rules).</li>
+          <li>v1.3.0, <time datetime="2026-11-19">19 Nov 2026</time>: 253 built-in rules in 1 set.</li>
           <li>Launched free 7-day no-card Pro trial on fresh extension installs.</li>
-          <li>Published live <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">8/8 Adblock Test Lab</a> and <a href="/benchmarks" class="text-emerald-700 underline font-semibold">Chrome Task Manager benchmarks</a>.</li>
+          <li>Published live <a href="/tools/test-lab" class="text-emerald-700 underline font-semibold">Adblock Test</a> and <a href="/benchmarks" class="text-emerald-700 underline font-semibold">Chrome Task Manager benchmarks</a>.</li>
         </ul>
       </section>
     </div>
@@ -211,7 +222,7 @@
           <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
           <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
           <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
-          <a href="/tools/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
+          <a href="/tools/test-lab" class="hover:text-emerald-700">Adblock Test</a>
           <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
           <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>
           <a href="/ai-info" class="hover:text-emerald-700">Product Facts &amp; AI Info</a>

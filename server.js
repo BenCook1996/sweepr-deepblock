@@ -6,6 +6,7 @@ const crypto = require('crypto');
 const net = require('net');
 const zlib = require('zlib');
 const { SweeprCrmClient } = require('./sweepr-client.js');
+const { buildFactSheet, renderFactSheetMarkdown } = require('./scripts/lib/fact-sheet.cjs');
 
 const envPath = path.join(__dirname, '.env');
 if (fs.existsSync(envPath) && typeof process.loadEnvFile === 'function') {
@@ -164,6 +165,72 @@ function getClientIp(req) {
   return String(req.socket?.remoteAddress || '127.0.0.1').replace(/^::ffff:/, '');
 }
 
+// Analytics privacy (TR-97): Google only ever gets a /24 (IPv4) or /48 (IPv6) prefix,
+// and page URLs keep only the funnel params plan, ref, src, install and utm_*.
+function truncateIpForAnalytics(ip) {
+  const raw = String(ip || '').trim().replace(/^::ffff:(?=\d+\.\d+\.\d+\.\d+$)/i, '');
+  const kind = net.isIP(raw);
+  if (kind === 4) {
+    const p = raw.split('.');
+    return `${p[0]}.${p[1]}.${p[2]}.0`;
+  }
+  if (kind === 6) {
+    const addr = raw.split('%')[0].toLowerCase();
+    const halves = addr.split('::');
+    const head = halves[0] ? halves[0].split(':') : [];
+    const tail = halves.length > 1 && halves[1] ? halves[1].split(':') : [];
+    const tailCount = tail.reduce((n, g) => n + (g.includes('.') ? 2 : 1), 0);
+    const groups = halves.length > 1
+      ? [...head, ...Array(Math.max(0, 8 - head.length - tailCount)).fill('0'), ...tail]
+      : head;
+    const first3 = groups.slice(0, 3).map((g) => (parseInt(g, 16) || 0).toString(16));
+    while (first3.length < 3) first3.push('0');
+    return `${first3.join(':')}::`;
+  }
+  return '';
+}
+
+const ANALYTICS_URL_PARAM_ALLOW = new Set(['plan', 'ref', 'src', 'install']);
+function sanitizeAnalyticsUrl(rawUrl, maxLen = 300) {
+  const s = String(rawUrl || '').trim();
+  if (!s) return '';
+  let u;
+  try {
+    u = new URL(s, PUBLIC_URL);
+  } catch {
+    return '';
+  }
+  if (u.protocol !== 'http:' && u.protocol !== 'https:') return '';
+  const kept = new URLSearchParams();
+  for (const [k, v] of u.searchParams) {
+    const lk = k.toLowerCase();
+    if (ANALYTICS_URL_PARAM_ALLOW.has(lk) || /^utm_[a-z0-9_]+$/.test(lk)) kept.append(k, v);
+  }
+  u.search = kept.toString();
+  u.hash = '';
+  u.username = '';
+  u.password = '';
+  return u.toString().slice(0, maxLen);
+}
+
+// Cleans dl/dr and removes any client-sent _uip in a GA4 param set. Returns true if changed.
+function scrubAnalyticsParams(params, maxLen) {
+  let changed = false;
+  for (const key of ['dl', 'dr']) {
+    if (!params.has(key)) continue;
+    const before = params.get(key);
+    const clean = sanitizeAnalyticsUrl(before, maxLen);
+    if (clean) params.set(key, clean);
+    else params.delete(key);
+    if (clean !== before) changed = true;
+  }
+  if (params.has('_uip')) {
+    params.delete('_uip');
+    changed = true;
+  }
+  return changed;
+}
+
 const rateLimitBuckets = new Map();
 function checkRateLimit(req, bucketName, maxRequests = 30, windowMs = 60000, scopeByIp = true) {
   const ip = getClientIp(req);
@@ -235,6 +302,28 @@ const STRIPE_COUPON = (process.env.STRIPE_COUPON || 'sweepr_intro_gbp_300').trim
 
 const BOT_UA_RE =
   /googlebot|bingbot|gptbot|o(?:a)i-searchbot|chatgpt-user|claudebot|claude-searchbot|claude-user|claude-web|anthropic-ai|perplexitybot|perplexity-user|applebot|applebot-extended|duckduckbot|duckassistbot|yandexbot|baiduspider|cohere-ai|facebookexternalhit|twitterbot|linkedinbot|meta-externalagent|meta-externalfetch|bytespider|amazonbot|diffbot|google-inspectiontool|deepseek-ai|mistralai|qwenbot|semrushbot|ahrefsbot|google-extended|vertex-ai|youbot|brave-web-crawler|kagi-crawler|xai|grok|exabot|petalbot|dotbot|rogerbot|blexbot|turnitinbot|ccbot|timpibot|seekr|feedfetcher-google|archive\.org_bot|screaming frog|siteaudit|chrome-lighthouse|lighthouse|pagespeed|headlesschrome|playwright|puppeteer/i;
+
+// TR-26: Global Privacy Control opt-out is built but stays off until the owner sets HONOR_GPC=1
+// (after 14 days of [gpc-count] data). Off: GPC browsers are treated like any other visitor.
+const HONOR_GPC = /^(1|true|yes|on)$/i.test(String(process.env.HONOR_GPC || '').trim());
+// /privacy shows this paragraph in place of its HONOR_GPC-off version (li[data-gpc-copy="off"]) when the flag is on.
+const PRIVACY_GPC_ON_COPY = '<li id="global-privacy-control"><strong>Global Privacy Control:</strong> If your browser sends the Global Privacy Control signal (some browsers, such as Brave, send it by default), this site loads no Google Analytics code, shows no analytics bar and sends nothing to Google. My server still notes which page you viewed or button you clicked, for my own stats. It does not keep an ID for this. I also count how many requests carry the signal. I keep only the daily total, nothing about you.</li>';
+
+// TR-26: daily totals of requests that carry Sec-GPC: 1. No IDs, IPs or paths are kept. Remove after the 14-day count.
+const gpcCounts = { day: '', metrics: 0, pages: 0 };
+function countGpcRequest(kind) {
+  const day = new Date().toISOString().slice(0, 10);
+  if (gpcCounts.day !== day) {
+    if (gpcCounts.day) console.log(`[gpc-count] ${gpcCounts.day} metrics=${gpcCounts.metrics} pages=${gpcCounts.pages}`);
+    gpcCounts.day = day;
+    gpcCounts.metrics = 0;
+    gpcCounts.pages = 0;
+  }
+  gpcCounts[kind] += 1;
+}
+setInterval(() => {
+  if (gpcCounts.day) console.log(`[gpc-count] ${gpcCounts.day} so-far metrics=${gpcCounts.metrics} pages=${gpcCounts.pages}`);
+}, 3600000).unref();
 
 // ============================================================================
 // Multi-Currency Geo-Pricing Engine (50% Annual Savings & .99 Charm Pricing)
@@ -476,7 +565,7 @@ async function getStripeProductId() {
   }
   const created = await stripeRequest('POST', 'products', {
     name: 'SWEEPR Deepblock Pro',
-    description: 'SWEEPR Deepblock Pro — Ad & Video Shield, Cookie Auto-Closer, URL Tracker Stripper & Total Tab & RAM Tamer'
+    description: 'SWEEPR Deepblock Pro: Ad & Video Shield, Cookie Auto-Closer, URL Tracker Stripper and Tab & RAM Tamer'
   });
   cachedMainProductId = created.id;
   return created.id;
@@ -493,7 +582,7 @@ async function getStripeRamTamerProductId() {
       return match.id;
     }
     const created = await stripeRequest('POST', 'products', {
-      name: 'Total Tab & RAM Tamer — Browser Speed & Memory Optimizer',
+      name: 'Tab & RAM Tamer: Browser Speed & Memory Optimizer',
       description: 'Automatic background tab hibernation, memory leak guard & browser crash tab recovery add-on'
     });
     cachedRamTamerProductId = created.id;
@@ -525,8 +614,19 @@ async function getOrCreateIntroCoupon(currency, discountAmount) {
     });
     cachedIntroCoupons.set(couponId, created.id);
     return created.id;
-  } catch {
-    return STRIPE_COUPON;
+  } catch (createErr) {
+    // Another request may have created the coupon a moment ago: look it up once more.
+    try {
+      const retry = await stripeRequest('GET', `coupons/${encodeURIComponent(couponId)}`);
+      if (retry && retry.id) {
+        cachedIntroCoupons.set(couponId, retry.id);
+        return retry.id;
+      }
+    } catch {}
+    // STRIPE_COUPON is a fixed GBP amount_off coupon. Never attach it to another currency (TR-92).
+    if (normCurr === 'gbp' && STRIPE_COUPON && STRIPE_COUPON !== couponId) return STRIPE_COUPON;
+    console.error(`[intro-coupon] could not get or create ${couponId}: ${createErr && createErr.message ? createErr.message : createErr}`);
+    return '';
   }
 }
 
@@ -706,6 +806,96 @@ async function requestSweeprCrm(pathAndQuery, { method = 'GET', body, extraHeade
   }
 }
 
+// Audit P1-21 (TR-143): the support forms attach browser, OS, extension version and plan so the
+// first reply is not a question. The CRM /api/support/contact schema is not yet confirmed to
+// accept new fields, so (per TR-143) they travel as a plain block at the end of `message` and the
+// ticket payload keeps its existing keys. Values are sanitised here, whatever the client sent:
+// single line, safe characters only, capped at 80 chars, and any licence-key-shaped text removed.
+const SUPPORT_CONTEXT_FIELDS = [
+  ['browser', 'Browser'],
+  ['os', 'OS'],
+  ['extension_version', 'Extension version'],
+  ['plan_state', 'Plan'],
+  ['site_access', 'Site access']
+];
+
+function cleanSupportContextValue(value) {
+  if (typeof value !== 'string') return '';
+  return value
+    .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+    .replace(/[^\w .,:()\/+\-\[\]]+/g, ' ')
+    .replace(/SWEEPR[\s_-]*[A-Z0-9]{2,8}(?:[\s_-]*[A-Z0-9]{4}){3}/gi, '[key removed]')
+    .replace(/SWEEPR-[A-Z0-9-]{4,}/gi, '[key removed]')
+    .replace(/ptk_[A-Za-z0-9_-]{6,}/gi, '[key removed]')
+    .replace(/\s+/g, ' ')
+    .trim()
+    .slice(0, 80)
+    .trim();
+}
+
+function buildSupportContextBlock(data) {
+  const lines = [];
+  for (const [key, label] of SUPPORT_CONTEXT_FIELDS) {
+    const value = cleanSupportContextValue(data && data[key]);
+    if (!value) continue;
+    if (key === 'os' && value === 'browser_extension') continue; // old extension builds send this placeholder
+    lines.push(`${label}: ${value}`);
+  }
+  return lines.length ? `\n\n--- Sent with this message ---\n${lines.join('\n')}` : '';
+}
+
+// Audit P1-3: shared by /api/support and the portal refund request. Sends the ticket to the CRM, or
+// queues it in the support DLQ when the CRM is down. Returns { status, body } for sendJson.
+async function submitSupportTicket(ticketPayload) {
+  const crmRes = await requestSweeprCrm('/api/support/contact', {
+    method: 'POST',
+    body: ticketPayload
+  });
+  const fallbackTicketNo = 'DB-' + crypto.randomInt(100000, 999999);
+  if (crmRes.ok) {
+    return {
+      status: 200,
+      body: {
+        ok: true,
+        ticket_number: crmRes.data?.ticket_number || crmRes.data?.id || fallbackTicketNo,
+        ...(crmRes.data && typeof crmRes.data === 'object' ? crmRes.data : {})
+      }
+    };
+  }
+  try {
+    let existingQueue = [];
+    if (fs.existsSync(SUPPORT_DLQ_FILE)) {
+      try {
+        const parsed = JSON.parse(fs.readFileSync(SUPPORT_DLQ_FILE, 'utf8'));
+        if (Array.isArray(parsed)) existingQueue = parsed;
+      } catch {}
+    }
+    existingQueue.push({
+      ticket_number: fallbackTicketNo,
+      queuedAt: new Date().toISOString(),
+      crmStatus: crmRes.status || 0,
+      payload: ticketPayload
+    });
+    fs.mkdirSync(path.dirname(SUPPORT_DLQ_FILE), { recursive: true });
+    const tmpDlq = `${SUPPORT_DLQ_FILE}.tmp`;
+    fs.writeFileSync(tmpDlq, JSON.stringify(existingQueue, null, 2), 'utf8');
+    fs.renameSync(tmpDlq, SUPPORT_DLQ_FILE);
+    return {
+      status: 202,
+      body: { ok: true, queued: true, ticket_number: fallbackTicketNo, message: 'Support request queued for delivery.' }
+    };
+  } catch {
+    return {
+      status: 503,
+      body: {
+        ok: false,
+        error: 'support_unavailable',
+        message: 'Support ticketing is temporarily unavailable. Please try again shortly.'
+      }
+    };
+  }
+}
+
 async function syncSubscriptionWithSweeprCrm(acc, { amountCents, currency = 'gbp', ref, notes, canceledAt, cancelReason, skipInvoice } = {}) {
   if (!acc || !acc.email) return acc;
   const syncPayload = {
@@ -835,6 +1025,14 @@ function markWebhookEventProcessed(eventId) {
 
 const MAX_DEVICES_PER_LICENSE = 5; // 1 primary device + 4 additional devices per paid subscription
 const MAX_REFERRAL_BONUS_DAYS = 180; // Cap referral bonus Pro days per code / license (6 x 30 days)
+// Test Lab blocking checks (P1-24): /tools/test-lab fetches these ad and tracker servers
+// (no-cors, no cookies) to see if the visitor's blocker stops them. Only that page allows them.
+const TEST_LAB_PROBE_ORIGINS = [
+  'https://pagead2.googlesyndication.com',
+  'https://securepubads.g.doubleclick.net',
+  'https://sb.scorecardresearch.com',
+  'https://static.hotjar.com'
+];
 const HIGH_ENTROPY_LICENSE_KEY_RE = /^SWEEPR-(?!TRIAL-)[A-Z0-9]{2,8}-[A-Z0-9]{4}-[A-Z0-9]{4}-[A-Z0-9]{4}$/i;
 const REFERRALS_FILE = path.join(DATA_DIR, 'referrals.json');
 const TRIALS_FILE = path.join(DATA_DIR, 'trials.json');
@@ -846,6 +1044,13 @@ try {
   const parsedMf = JSON.parse(fs.readFileSync(path.join(__dirname, 'extension', 'manifest.json'), 'utf8'));
   if (parsedMf && parsedMf.version) BUNDLED_MANIFEST_VERSION = String(parsedMf.version).trim();
 } catch {}
+
+// One source for the /ai-info fact sheet: the markdown below and website/ai-info.html (scripts/build-ai-info.mjs) both use it (TR-2, P1-26).
+const FACT_SHEET = buildFactSheet({
+  gbp: PRICING_BY_CURRENCY.gbp,
+  maxDevices: MAX_DEVICES_PER_LICENSE,
+  version: BUNDLED_MANIFEST_VERSION
+});
 
 function loadReferralsStore() {
   let store = { codes: {}, redemptions: [], trials: {}, licenseBonuses: {} };
@@ -1211,7 +1416,7 @@ function generateQrSvg(text, options = {}) {
       }
     }
   }
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="SWEEPR Deepblock QR Pairing Code"><rect width="${size}" height="${size}" fill="${lightColor}" rx="1.5"/><path d="${pathData}" fill="${darkColor}"/></svg>`;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${size} ${size}" shape-rendering="crispEdges" role="img" aria-label="Sweepr DeepBlock QR pairing code"><rect width="${size}" height="${size}" fill="${lightColor}" rx="1.5"/><path d="${pathData}" fill="${darkColor}"/></svg>`;
 }
 
 const qrPairingTokens = new Map();
@@ -1250,6 +1455,312 @@ async function getCachedActiveStripeSubs() {
       return stripeActiveSubsCache.data;
     });
   return stripeActiveSubsCache.inflight;
+}
+
+// Audit P1-1: when a renewal payment fails (Stripe status past_due), Pro stays on for 7 days
+// while Stripe retries the card. The grace is anchored on the failed renewal, never on "now".
+const PAYMENT_GRACE_MS = 7 * 24 * 60 * 60 * 1000;
+const PAST_DUE_GRACE_CACHE_TTL_MS = 10 * 60 * 1000;
+const pastDueGraceCache = new Map(); // UPPER licence key -> { anchorMs, checkedAt }
+
+function toEpochMs(value) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0) return 0;
+  return n < 1e12 ? n * 1000 : n;
+}
+
+function findLocalAccountByLicenseKey(key) {
+  const upperKey = String(key || '').trim().toUpperCase();
+  if (!upperKey) return null;
+  for (const acc of accountsById.values()) {
+    if (acc && String(acc.licenseKey || '').toUpperCase() === upperKey) return acc;
+  }
+  return null;
+}
+
+function clearPaymentIssue(acc) {
+  if (!acc) return;
+  acc.paymentIssue = false;
+  acc.paymentIssueSince = 0;
+  if (acc.licenseKey) pastDueGraceCache.delete(String(acc.licenseKey).toUpperCase());
+}
+
+// The grace is anchored on the oldest unpaid (open) invoice of the past_due subscription, so it
+// ends 7 days after the first failed payment however many billing periods Stripe opens after it.
+// current_period_start is only used when Stripe lists no open invoice. Throws on any lookup error
+// so the caller fails closed.
+async function getPastDueAnchorFromStripe(sub) {
+  if (!sub || sub.status !== 'past_due') return 0;
+  const subId = String(sub.id || '').trim();
+  if (!subId) throw new Error('past_due subscription has no id');
+  const res = await stripeRequest(
+    'GET',
+    'invoices',
+    { subscription: subId, status: 'open', limit: 100 },
+    { timeoutMs: 4000, maxRetries: 0 }
+  );
+  if (!res || !Array.isArray(res.data)) throw new Error('invoice list unavailable');
+  let oldestMs = 0;
+  for (const inv of res.data) {
+    const createdMs = toEpochMs(inv && inv.created);
+    if (createdMs && (!oldestMs || createdMs < oldestMs)) oldestMs = createdMs;
+  }
+  return oldestMs || toEpochMs(sub.current_period_start);
+}
+
+function rememberPastDueAnchor(upperKey, anchorMs) {
+  if (!upperKey) return;
+  if (pastDueGraceCache.size >= 2000) {
+    const firstKey = pastDueGraceCache.keys().next().value;
+    if (firstKey) pastDueGraceCache.delete(firstKey);
+  }
+  pastDueGraceCache.set(upperKey, { anchorMs, checkedAt: Date.now() });
+}
+
+async function getPastDueGrace(key, acc, { liveSub = null, crmGraceUntil = 0 } = {}) {
+  const fromCrm = toEpochMs(crmGraceUntil);
+  if (fromCrm) return { graceUntil: fromCrm, inGrace: Date.now() < fromCrm };
+  const upperKey = String(key || '').trim().toUpperCase();
+  let anchorMs = toEpochMs(acc && acc.paymentIssueSince);
+  if (!anchorMs && upperKey) {
+    const cached = pastDueGraceCache.get(upperKey);
+    if (cached && cached.anchorMs && Date.now() - cached.checkedAt < PAST_DUE_GRACE_CACHE_TTL_MS) {
+      anchorMs = cached.anchorMs;
+    }
+  }
+  if (!anchorMs && liveSub && liveSub.status === 'past_due') {
+    try {
+      anchorMs = await getPastDueAnchorFromStripe(liveSub);
+    } catch {
+      return null; // fail closed: no anchor we can trust
+    }
+    rememberPastDueAnchor(upperKey, anchorMs);
+  }
+  if (!anchorMs && HIGH_ENTROPY_LICENSE_KEY_RE.test(upperKey)) {
+    const cached = pastDueGraceCache.get(upperKey);
+    if (cached && Date.now() - cached.checkedAt < PAST_DUE_GRACE_CACHE_TTL_MS) {
+      anchorMs = cached.anchorMs;
+    } else if (STRIPE_SECRET_KEY) {
+      try {
+        let sub = null;
+        if (acc && acc.stripe_subscription_id) {
+          sub = await stripeRequest(
+            'GET',
+            `subscriptions/${encodeURIComponent(acc.stripe_subscription_id)}`,
+            undefined,
+            { timeoutMs: 4000, maxRetries: 0 }
+          );
+        }
+        if (!sub || sub.status !== 'past_due') {
+          const found = await stripeRequest(
+            'GET',
+            'subscriptions/search',
+            { query: `metadata['license_key']:'${upperKey}'`, limit: 20 },
+            { timeoutMs: 4000, maxRetries: 0 }
+          );
+          const subs = Array.isArray(found?.data) ? found.data : [];
+          sub =
+            subs.find(
+              (s) => String(s?.metadata?.license_key || '').trim().toUpperCase() === upperKey && s?.status === 'past_due'
+            ) || null;
+        }
+        anchorMs = await getPastDueAnchorFromStripe(sub);
+      } catch {
+        return null; // fail closed: a Stripe or invoice lookup error never grants grace
+      }
+      rememberPastDueAnchor(upperKey, anchorMs);
+    }
+  }
+  if (!anchorMs) return null;
+  if (acc && !acc.paymentIssueSince) {
+    acc.paymentIssueSince = anchorMs;
+    acc.paymentIssue = true;
+  }
+  const graceUntil = anchorMs + PAYMENT_GRACE_MS;
+  return { graceUntil, inGrace: Date.now() < graceUntil };
+}
+
+// Audit P1-3: the portal shows the plan, the next charge date and amount, and a refund request for
+// orders under 14 days. Every fact comes from Stripe; on any Stripe error the summary is null and
+// the portal shows less. Nothing is guessed.
+const PORTAL_REFUND_WINDOW_SEC = 14 * 24 * 60 * 60;
+const PORTAL_PLAN_LABELS = Object.freeze({
+  monthly: 'Monthly plan',
+  six_month: '6-month plan',
+  annual: 'Annual plan',
+  suite_annual: 'Complete Suite plan'
+});
+const PORTAL_SUBSCRIPTION_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid']);
+const PORTAL_STRIPE_OPTS = Object.freeze({ timeoutMs: 4000, maxRetries: 0 });
+
+function formatPortalAmount(amountMinor, currency) {
+  const n = Number(amountMinor);
+  if (!Number.isFinite(n) || n < 0) return null;
+  const cur = String(currency || '').toLowerCase();
+  const cfg = ownProp(PRICING_BY_CURRENCY, cur);
+  if (cfg) return formatAmount(n, cfg);
+  if (!/^[a-z]{3}$/.test(cur)) return null;
+  return `${(n / 100).toFixed(2)} ${cur.toUpperCase()}`;
+}
+
+// Plan from what Stripe actually bills (interval), so a plan switched in the Stripe portal shows
+// correctly even though subscription metadata.plan still holds the original plan.
+function portalPlanFromStripeSub(sub, fallbackPlan) {
+  const item = sub?.items?.data?.[0];
+  const rec = item?.price?.recurring || item?.plan || null;
+  const interval = String(rec?.interval || '');
+  const count = Number(rec?.interval_count || 1);
+  const metaPlan = String(sub?.metadata?.plan || fallbackPlan || '').toLowerCase();
+  if (interval === 'year' && count === 1) return metaPlan === 'suite_annual' ? 'suite_annual' : 'annual';
+  if (interval === 'month' && count === 6) return 'six_month';
+  if (interval === 'month' && count === 1) return 'monthly';
+  return Object.hasOwn(PORTAL_PLAN_LABELS, metaPlan) ? metaPlan : null;
+}
+
+function portalStripeCustomerOf(obj) {
+  const id = typeof obj?.customer === 'string' ? obj.customer : String(obj?.customer?.id || '');
+  return /^cus_[A-Za-z0-9]+$/.test(id) ? id : '';
+}
+
+// This account's Stripe subscription, with latest_invoice expanded. Same anchors as
+// /api/portal/billing-session (audit P0-23): the stored subscription id, else the stored customer
+// id, else the subscription that carries this account's licence key (and, when set, its email).
+// Never a bare email search. When a customer id is stored, the subscription must belong to it.
+// Throws on Stripe errors.
+async function findPortalStripeSubscription(acc) {
+  if (!acc || !STRIPE_SECRET_KEY) return null;
+  const SUB_ID_RE = /^sub_[A-Za-z0-9]+$/;
+  const storedCustomer = /^cus_[A-Za-z0-9]+$/.test(String(acc.stripe_customer_id || '')) ? String(acc.stripe_customer_id) : '';
+  const accKey = String(acc.licenseKey || '').trim().toUpperCase();
+  const accEmail = String(acc.email || '').trim().toLowerCase();
+  let subId = SUB_ID_RE.test(String(acc.stripe_subscription_id || '')) ? String(acc.stripe_subscription_id) : '';
+  if (!subId && storedCustomer) {
+    const list = await stripeRequest(
+      'GET',
+      'subscriptions',
+      { customer: storedCustomer, status: 'all', limit: 20 },
+      PORTAL_STRIPE_OPTS
+    );
+    const subs = Array.isArray(list?.data) ? list.data : [];
+    const match = subs.find((s) => {
+      if (!PORTAL_SUBSCRIPTION_STATUSES.has(String(s?.status || ''))) return false;
+      if (portalStripeCustomerOf(s) !== storedCustomer) return false;
+      const metaKey = String(s?.metadata?.license_key || '').trim().toUpperCase();
+      if (metaKey && accKey && metaKey !== accKey) return false;
+      return SUB_ID_RE.test(String(s?.id || ''));
+    });
+    if (match) subId = String(match.id);
+  }
+  if (!subId) {
+    if (!HIGH_ENTROPY_LICENSE_KEY_RE.test(accKey)) return null;
+    const found = await stripeRequest(
+      'GET',
+      'subscriptions/search',
+      { query: `metadata['license_key']:'${accKey}'`, limit: 20 },
+      PORTAL_STRIPE_OPTS
+    );
+    const subs = Array.isArray(found?.data) ? found.data : [];
+    const match = subs.find((s) => {
+      if (String(s?.metadata?.license_key || '').trim().toUpperCase() !== accKey) return false;
+      if (!PORTAL_SUBSCRIPTION_STATUSES.has(String(s?.status || ''))) return false;
+      const metaEmail = String(s?.metadata?.email || '').trim().toLowerCase();
+      if (metaEmail && metaEmail !== accEmail) return false;
+      if (storedCustomer && portalStripeCustomerOf(s) !== storedCustomer) return false;
+      return SUB_ID_RE.test(String(s?.id || ''));
+    });
+    if (!match) return null;
+    subId = String(match.id);
+  }
+  const sub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(subId)}`, { expand: ['latest_invoice'] }, PORTAL_STRIPE_OPTS);
+  if (!sub || sub.id !== subId) return null;
+  if (storedCustomer && portalStripeCustomerOf(sub) !== storedCustomer) return null;
+  return sub;
+}
+
+async function buildPortalBillingSummary(acc) {
+  try {
+    const sub = await findPortalStripeSubscription(acc);
+    const status = String(sub?.status || '');
+    if (!sub || !PORTAL_SUBSCRIPTION_STATUSES.has(status)) return null;
+    const plan = portalPlanFromStripeSub(sub, acc?.plan);
+    const periodEnd = Number(sub.current_period_end || sub.items?.data?.[0]?.current_period_end || 0);
+    const cancelAtPeriodEnd = Boolean(sub.cancel_at_period_end);
+    let currency = String(sub.currency || '').toLowerCase();
+    let nextAmountMinor = null;
+    if (!cancelAtPeriodEnd) {
+      try {
+        const upcoming = await stripeRequest('GET', 'invoices/upcoming', { subscription: sub.id }, PORTAL_STRIPE_OPTS);
+        const due = Number(upcoming?.amount_due);
+        if (upcoming && Number.isFinite(due) && due >= 0) {
+          nextAmountMinor = due;
+          if (upcoming.currency) currency = String(upcoming.currency).toLowerCase();
+        }
+      } catch {}
+      const hasDiscount = Boolean(sub.discount) || (Array.isArray(sub.discounts) && sub.discounts.length > 0);
+      if (nextAmountMinor === null && !hasDiscount) {
+        const items = Array.isArray(sub.items?.data) ? sub.items.data : [];
+        const total = items.reduce((sum, it) => sum + Number(it?.price?.unit_amount ?? NaN) * Number(it?.quantity || 1), 0);
+        if (items.length > 0 && Number.isFinite(total) && total >= 0) nextAmountMinor = total;
+      }
+    }
+    const inv = sub.latest_invoice && typeof sub.latest_invoice === 'object' ? sub.latest_invoice : null;
+    const paidAt = Number(inv?.status_transitions?.paid_at || 0);
+    const latestOrder =
+      inv && inv.status === 'paid' && Number(inv.amount_paid) > 0 && paidAt > 0
+        ? {
+            id: String(inv.number || inv.id || ''),
+            invoiceId: String(inv.id || ''),
+            amountFormatted: formatPortalAmount(inv.amount_paid, inv.currency || currency),
+            paidAt
+          }
+        : null;
+    const refundUntil = latestOrder ? latestOrder.paidAt + PORTAL_REFUND_WINDOW_SEC : null;
+    return {
+      plan,
+      planLabel: plan ? PORTAL_PLAN_LABELS[plan] : 'Pro plan',
+      status,
+      currentPeriodEnd: Number.isFinite(periodEnd) && periodEnd > 0 ? periodEnd : null,
+      cancelAtPeriodEnd,
+      currency: currency || null,
+      nextAmountMinor,
+      nextAmountFormatted: nextAmountMinor === null ? null : formatPortalAmount(nextAmountMinor, currency),
+      latestOrder,
+      refundEligible: Boolean(latestOrder && latestOrder.invoiceId && Math.floor(Date.now() / 1000) < refundUntil),
+      refundUntil,
+      canSwitchPlan: status === 'active' && !cancelAtPeriodEnd && plan !== null && plan !== 'suite_annual'
+    };
+  } catch (err) {
+    console.error('[portal/billing-summary] Stripe lookup failed:', err?.status || '', err?.code || err?.message || 'unknown');
+    return null;
+  }
+}
+
+// Shared by /api/portal/billing-session, /api/portal/refund-request and /api/portal/resume. Only a
+// session proven by the emailed 6-digit code (amr: 'otp', audit P0-23) counts; a licence key never
+// does, and lookup/key/email fields in the request body are never read.
+async function resolveOtpSessionAccount(req) {
+  const sess = verifySessionCookie(req);
+  if (!sess || sess.amr !== 'otp' || !sess.sub) return null;
+  const sessEmail = String(sess.email || '').trim().toLowerCase();
+  let acc = accountsById.get(sess.sub) || (sessEmail ? accountsByEmail.get(sessEmail) : null) || null;
+  if (acc && sessEmail && String(acc.email || '').trim().toLowerCase() !== sessEmail) acc = null;
+  if (!acc && isValidEmail(sessEmail) && !String(sess.sub).startsWith('trial_')) {
+    try {
+      const crmLookup = await crm.portalLookup(sessEmail, '', getClientIp(req));
+      if (crmLookup && crmLookup.ok && crmLookup.data?.ok) {
+        const d = crmLookup.data;
+        acc = upsertLocalAccount({
+          email: sessEmail,
+          plan: d.plan || 'annual',
+          ramTamerAddon: true,
+          status: d.status || 'active',
+          ...(d.licenseKey || d.license_key ? { licenseKey: String(d.licenseKey || d.license_key) } : {})
+        });
+      }
+    } catch {}
+  }
+  if (acc && evictExpiredTrialAccountIfNeeded(acc)) acc = null;
+  return acc;
 }
 
 function timingSafeStringMatch(a, b) {
@@ -1935,11 +2446,12 @@ initDeepblockBlockedSitesRegistry();
 
 const revokedSessionJtis = new Map();
 
-function signSessionCookie(accountId, email) {
+function signSessionCookie(accountId, email, extra = {}) {
   const nowSec = Math.floor(Date.now() / 1000);
   const exp = nowSec + 86400 * 30;
   const jti = crypto.randomBytes(8).toString('hex');
-  const payload = Buffer.from(JSON.stringify({ sub: accountId, email, iat: nowSec, exp, jti })).toString('base64url');
+  const extraClaims = extra && typeof extra === 'object' && !Array.isArray(extra) ? extra : {};
+  const payload = Buffer.from(JSON.stringify({ ...extraClaims, sub: accountId, email, iat: nowSec, exp, jti })).toString('base64url');
   const sig = crypto.createHmac('sha256', SESSION_SECRET).update(payload).digest('base64url');
   return `${payload}.${sig}`;
 }
@@ -2008,7 +2520,10 @@ const MIME_TYPES = {
   '.mobileconfig': 'application/x-apple-aspen-config',
   '.xpi': 'application/x-xpinstall',
   '.apk': 'application/vnd.android.package-archive',
-  '.idsig': 'application/octet-stream'
+  '.idsig': 'application/octet-stream',
+  '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
+  '.vtt': 'text/vtt; charset=utf-8'
 };
 
 const CLEAN_ROUTES = {
@@ -2076,6 +2591,7 @@ const CLEAN_ROUTES = {
   '/guides': path.join('guides', 'index.html'),
   '/vs/total-adblock': path.join('vs', 'total-adblock.html')
 };
+let zipSha256Cache = null; // P1-33: { key: 'size:mtimeMs', hex }
 
 const EXPLICIT_CONSOLIDATION_REDIRECTS = new Map([
   ['/test-lab', '/tools/test-lab'],
@@ -2624,30 +3140,30 @@ function sendNotFoundPage(req, res) {
   <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Page Not Found (404) — SWEEPR Deepblock</title>
+  <title>Page not found | Sweepr DeepBlock</title>
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <link rel="stylesheet" href="/style.css?v=20261122">
+  <link rel="stylesheet" href="/style.css?v=20261205">
 </head>
 <body class="text-gray-800 min-h-screen flex flex-col">
   <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between">
     <div class="flex items-center gap-2 md:gap-8 min-w-0">
       <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
-        <span class="font-extrabold text-sm sm:text-xl tracking-tight text-gray-900 truncate">SWEEPR <span class="text-emerald-600">Deepblock</span></span>
+        <span class="font-extrabold text-sm sm:text-xl tracking-tight text-gray-900 truncate">Sweepr <span class="text-emerald-600">DeepBlock</span></span>
       </a>
     </div>
     <div class="flex gap-1.5 sm:gap-2 items-center shrink-0">
       <a href="/pricing" class="btn btn-ghost text-xs sm:text-sm !px-2.5 sm:!px-4 !h-9 sm:!h-11">Pricing</a>
-      <a href="/download?install=1" class="hidden md:inline-flex btn btn-go text-xs sm:text-sm">Add to Browser</a>
+      <a href="/download?install=1" class="hidden md:inline-flex btn btn-go text-xs sm:text-sm">Add to your browser</a>
     </div>
   </nav>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-2xl mx-auto flex items-center justify-center">
     <div class="glass-card bg-white border border-gray-200 rounded-2xl p-8 sm:p-10 text-center space-y-5 shadow-lg w-full">
       <div class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-800 border border-amber-200">HTTP 404 • Page Not Found</div>
       <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">We couldn't find that page</h1>
-      <p class="text-sm sm:text-base text-gray-600 leading-relaxed">The route you requested does not exist or has moved. Return to the SWEEPR Deepblock homepage or run our live browser adblock test.</p>
+      <p class="text-sm sm:text-base text-gray-600 leading-relaxed">The route you requested does not exist or has moved. Return to the Sweepr DeepBlock homepage or run our live browser adblock test.</p>
       <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
         <a href="/" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Back to Homepage →</a>
         <a href="/tools/test-lab" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 no-underline">Open Live Test Lab</a>
@@ -2670,6 +3186,41 @@ function sendNotFoundPage(req, res) {
   return res.end(req?.method === 'HEAD' ? undefined : html);
 }
 
+// P1-30 / TR-137: 410 body only. Headers, status and the retired path list are unchanged.
+// Links allowed by TR-137: /, /download and /support only. No canonical, no JSON-LD, no index robots.
+const GONE_410_HTML = `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta name="color-scheme" content="light">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page removed | Sweepr DeepBlock</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
+  <link rel="stylesheet" href="/style.css?v=20261205">
+</head>
+<body class="text-gray-800 min-h-screen flex flex-col">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between" aria-label="Main">
+    <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
+      <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
+      <span class="font-extrabold text-sm sm:text-xl tracking-tight text-gray-900 truncate">Sweepr <span class="text-emerald-600">DeepBlock</span></span>
+    </a>
+  </nav>
+  <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-2xl mx-auto flex items-center justify-center">
+    <div class="glass-card bg-white border border-gray-200 rounded-2xl p-8 sm:p-10 text-center space-y-5 shadow-lg w-full">
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">I removed this page</h1>
+      <p class="text-sm sm:text-base text-gray-600 leading-relaxed">It was cut while I cleaned up the site. What you wanted is probably here:</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+        <a href="/" class="btn btn-go px-5 py-2.5 rounded-xl font-bold text-sm no-underline">Home</a>
+        <a href="/download" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 no-underline">Download</a>
+        <a href="/support" class="btn px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-bold text-sm border border-emerald-200 no-underline">Support</a>
+      </div>
+    </div>
+  </main>
+</body>
+</html>`;
+
 function sendGonePage(req, res) {
   res.writeHead(410, {
     'Content-Type': 'text/html; charset=utf-8',
@@ -2682,7 +3233,7 @@ function sendGonePage(req, res) {
   return res.end(
     req?.method === 'HEAD'
       ? undefined
-      : '<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><title>410 Gone | Sweepr DeepBlock</title></head><body><h1>410 Gone</h1><p>This page has been permanently removed. Visit <a href="/">Sweepr DeepBlock</a>.</p></body></html>'
+      : GONE_410_HTML
   );
 }
 
@@ -2769,6 +3320,7 @@ function serveStaticOptimized(req, res, fullPath) {
     const isInstallerBinary = ['.exe', '.zip', '.command', '.xpi', '.mobileconfig', '.apk'].includes(ext);
     const isStaticAsset = ['.svg', '.png', '.webp', '.jpg', '.jpeg', '.ico', '.css', '.js', '.woff2', '.woff', '.ttf', '.webmanifest'].includes(ext);
     const isSeoMetaFile = ['.xml', '.txt'].includes(ext);
+    const isVideoMedia = ext === '.mp4' || ext === '.webm';
 
     let cachedSeo = null;
     let isConsolidatedNoIndex = false;
@@ -2779,6 +3331,9 @@ function serveStaticOptimized(req, res, fullPath) {
     const rawClarityId = String(process.env.CLARITY_PROJECT_ID || '').trim();
     const clarityId = /^[a-zA-Z0-9_-]{4,32}$/.test(rawClarityId) ? rawClarityId : '';
     const shouldInjectClarity = isHtml && !isSensitiveAuthOrCheckout && fileNameLower !== 'ios-app.html' && Boolean(clarityId);
+    // HONOR_GPC=1 tells the inline GA4 block and nav.js to honour Global Privacy Control (TR-26).
+    const shouldInjectGpcFlag = isHtml && HONOR_GPC;
+    const shouldTransformHtml = shouldInjectClarity || shouldInjectGpcFlag;
 
     if (isHtml) {
       const relFromWebsite = path.relative(path.resolve(WEBSITE_DIR), fullPath).replace(/\\/g, '/');
@@ -2815,8 +3370,8 @@ function serveStaticOptimized(req, res, fullPath) {
     }
 
     // ETag & 304 Not Modified conditional cache verification
-    const etag = shouldInjectClarity
-      ? `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}-cl:${clarityId.slice(0, 8)}"`
+    const etag = shouldTransformHtml
+      ? `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}${shouldInjectClarity ? `-cl:${clarityId.slice(0, 8)}` : ''}${shouldInjectGpcFlag ? '-gpc' : ''}"`
       : `W/"${stats.size.toString(16)}-${Math.floor(stats.mtimeMs).toString(16)}"`;
     const lastModified = stats.mtime.toUTCString();
 
@@ -2854,6 +3409,9 @@ function serveStaticOptimized(req, res, fullPath) {
         : 'public, max-age=86400, stale-while-revalidate=604800';
     } else if (isSeoMetaFile) {
       cacheControl = 'public, max-age=3600, stale-while-revalidate=86400';
+    } else if (isVideoMedia || ext === '.vtt') {
+      // Not immutable: a re-recorded clip may keep its file name (P1-35).
+      cacheControl = 'public, max-age=86400, stale-while-revalidate=604800';
     } else if (isStaticAsset) {
       cacheControl = 'public, max-age=31536000, immutable';
     }
@@ -2873,6 +3431,12 @@ function serveStaticOptimized(req, res, fullPath) {
         ? "default-src 'self'; script-src 'self' 'unsafe-inline' https://js.stripe.com https://pay.google.com https://www.googletagmanager.com https://www.clarity.ms https://scripts.clarity.ms; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://api.stripe.com https://www.google-analytics.com https://region1.google-analytics.com https://analytics.google.com https://stats.g.doubleclick.net https://*.clarity.ms https://api.country.is https://get.geojs.io; frame-src 'self' https://js.stripe.com https://hooks.stripe.com https://pay.google.com; frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
         : "frame-ancestors 'self'; base-uri 'self'; object-src 'none'"
     };
+    if (isHtml && !isSensitiveAuthOrCheckout && selfPath === '/tools/test-lab') {
+      headers['Content-Security-Policy'] = headers['Content-Security-Policy'].replace(
+        "connect-src 'self'",
+        `connect-src 'self' ${TEST_LAB_PROBE_ORIGINS.join(' ')}`
+      );
+    }
 
     if (isStaticAsset) {
       headers['Timing-Allow-Origin'] = '*';
@@ -2937,6 +3501,58 @@ function serveStaticOptimized(req, res, fullPath) {
       }
     }
 
+    // HTTP Range (206) for self-hosted demo clips (P1-35). Safari will not play an MP4 without it.
+    // Only a single "bytes=start-end" / "bytes=start-" / "bytes=-suffix" range is accepted; anything
+    // else that is sent as a Range header (other units, multiple ranges, junk, out of range) gets 416.
+    // fullPath has already passed the traversal, dotfile and realpath checks before this function runs.
+    if (isVideoMedia) {
+      headers['Accept-Ranges'] = 'bytes';
+      const hasRange = Object.prototype.hasOwnProperty.call(req.headers, 'range');
+      if (hasRange) {
+        const rangeHeader = String(req.headers.range || '').trim();
+        const m = /^bytes=(\d{0,15})-(\d{0,15})$/.exec(rangeHeader);
+        let start = NaN;
+        let end = NaN;
+        if (m && (m[1] !== '' || m[2] !== '')) {
+          if (m[1] === '') {
+            const suffix = Number(m[2]);
+            if (suffix > 0) {
+              start = Math.max(0, stats.size - suffix);
+              end = stats.size - 1;
+            }
+          } else {
+            start = Number(m[1]);
+            end = m[2] === '' ? stats.size - 1 : Math.min(Number(m[2]), stats.size - 1);
+            if (m[2] !== '' && Number(m[2]) < start) end = NaN;
+          }
+        }
+        if (
+          !Number.isSafeInteger(start) ||
+          !Number.isSafeInteger(end) ||
+          start < 0 ||
+          start > end ||
+          start >= stats.size
+        ) {
+          res.writeHead(416, {
+            'Content-Range': `bytes */${stats.size}`,
+            'Content-Length': '0',
+            'Accept-Ranges': 'bytes',
+            'X-Content-Type-Options': 'nosniff'
+          });
+          return res.end();
+        }
+        headers['Content-Range'] = `bytes ${start}-${end}/${stats.size}`;
+        headers['Content-Length'] = String(end - start + 1);
+        res.writeHead(206, headers);
+        if (req.method === 'HEAD') return res.end();
+        const rangeStream = fs.createReadStream(fullPath, { start, end });
+        req.on('close', () => { rangeStream.destroy(); });
+        rangeStream.on('error', () => { if (!res.headersSent) res.writeHead(500); res.end(); });
+        return rangeStream.pipe(res);
+      }
+      headers['Content-Length'] = String(stats.size);
+    }
+
     if (req.method === 'HEAD') {
       res.writeHead(200, headers);
       return res.end();
@@ -2944,16 +3560,32 @@ function serveStaticOptimized(req, res, fullPath) {
 
     // Native Brotli / Gzip / Deflate Compression for text & vector assets
     const acceptEncoding = String(req.headers['accept-encoding'] || '');
-    if (shouldInjectClarity) {
+    if (shouldTransformHtml) {
       return fs.readFile(fullPath, 'utf8', (readErr, rawHtml) => {
         if (readErr) {
           if (!res.headersSent) res.writeHead(500);
           return res.end();
         }
-        const claritySnippet = `<script>if(!/^\\/(order|login|checkout)/.test(location.pathname)){window.addEventListener('load',function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});},{once:true});}</script>`;
-        const htmlWithClarity = /<\/head>/i.test(rawHtml)
-          ? rawHtml.replace(/<\/head>/i, `${claritySnippet}</head>`)
-          : rawHtml + claritySnippet;
+        const clarityGpcCheck = HONOR_GPC ? '&&navigator.globalPrivacyControl!==true' : '';
+        const claritySnippet = `<script>if(!/^\\/(order|login|checkout)/.test(location.pathname)${clarityGpcCheck}&&(function(){try{return localStorage.getItem('sweepr_consent')==='granted'}catch(e){return false}})()){window.addEventListener('load',function(){(function(c,l,a,r,i,t,y){c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);})(window,document,"clarity","script",${JSON.stringify(clarityId)});},{once:true});}</script>`;
+        let htmlWithClarity = rawHtml;
+        if (shouldInjectGpcFlag) {
+          // Must run before the inline GA4 block in <head>.
+          const gpcFlagScript = '<script>window.__sweeprHonorGpc=true;</script>';
+          htmlWithClarity = /<head(\s[^>]*)?>/i.test(htmlWithClarity)
+            ? htmlWithClarity.replace(/<head(\s[^>]*)?>/i, (m) => m + gpcFlagScript)
+            : gpcFlagScript + htmlWithClarity;
+          // /privacy: swap the HONOR_GPC-off GPC paragraph for the on version.
+          htmlWithClarity = htmlWithClarity.replace(
+            /<li id="global-privacy-control" data-gpc-copy="off">[\s\S]*?<\/li>/,
+            () => PRIVACY_GPC_ON_COPY
+          );
+        }
+        if (shouldInjectClarity) {
+          htmlWithClarity = /<\/head>/i.test(htmlWithClarity)
+            ? htmlWithClarity.replace(/<\/head>/i, `${claritySnippet}</head>`)
+            : htmlWithClarity + claritySnippet;
+        }
         let outBuf = Buffer.from(htmlWithClarity, 'utf8');
         headers['Vary'] = headers['Vary'] ? (headers['Vary'].includes('Accept-Encoding') ? headers['Vary'] : headers['Vary'] + ', Accept-Encoding') : 'Accept-Encoding';
         if (/\bbr\b/i.test(acceptEncoding) && typeof zlib.brotliCompressSync === 'function') {
@@ -3065,29 +3697,75 @@ async function readBody(req, maxBytes = MAX_BODY_BYTES) {
   }
 }
 
-function renderCheckoutSuccessPage(acc, isCancelled = false) {
-  if (isCancelled) {
-    return `<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="robots" content="noindex, nofollow">
-  <title>Checkout Cancelled — SWEEPR Deepblock</title>
-  <link rel="icon" type="image/svg+xml" href="/logo.svg">
-  <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-</head>
-<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-6 font-sans">
-  <div class="max-w-md w-full bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center space-y-4 shadow-2xl">
-    <h1 class="text-2xl font-black">Checkout Cancelled</h1>
-    <p class="text-sm text-slate-400">No charge was made to your account. You can return to the order page anytime.</p>
-    <a href="/order" class="inline-block w-full py-3 px-6 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm">Return to Order Page</a>
-  </div>
-</body>
-</html>`;
-  }
+// TR-139: purchase value is what Stripe actually charged on the first invoice (minor units).
+function getInvoiceAmountPaidMinor(sub) {
+  const inv = sub && sub.latest_invoice && typeof sub.latest_invoice === 'object' ? sub.latest_invoice : null;
+  if (!inv) return null;
+  const paid = Number(inv.amount_paid);
+  return Number.isFinite(paid) && paid >= 0 ? Math.round(paid) : null;
+}
 
+function minorToMajorAmount(minor, currency) {
+  const cfg = PRICING_BY_CURRENCY[String(currency || 'gbp').toLowerCase()];
+  return cfg && cfg.zeroDecimal ? Math.round(minor) : Number((minor / 100).toFixed(2));
+}
+
+// P1-5: Suite app links on the success page. Links show only when the owner sets a real https URL in env;
+// with no env value the link is left out (never a guessed URL).
+function httpsUrlOrNull(value) {
+  const v = String(value || '').trim();
+  return /^https:\/\/[a-z0-9.-]+(\/[^\s"'<>]*)?$/i.test(v) ? v : null;
+}
+const SUITE_VPN_URL = httpsUrlOrNull(process.env.SUITE_VPN_DOWNLOAD_URL);
+const SUITE_CLEANER_URL = httpsUrlOrNull(process.env.SUITE_CLEANER_DOWNLOAD_URL);
+const PLACEHOLDER_ACCOUNT_EMAIL = 'customer@sweeprdeepblock.com';
+
+// P1-5: receipt facts for the success page, read from the verified Stripe subscription (never invented).
+function buildSuccessBillingFacts(sub) {
+  if (!sub || typeof sub !== 'object') return null;
+  const items = Array.isArray(sub.items && sub.items.data) ? sub.items.data : [];
+  let renewalMinor = items.length ? 0 : null;
+  for (const it of items) {
+    const unit = Number(it && it.price && it.price.unit_amount);
+    const qty = Number.isFinite(Number(it && it.quantity)) && Number(it.quantity) > 0 ? Number(it.quantity) : 1;
+    if (!Number.isFinite(unit) || unit < 0) { renewalMinor = null; break; }
+    renewalMinor += unit * qty;
+  }
+  const recurring = (items[0] && items[0].price && items[0].price.recurring) || {};
+  const periodEnd = Number(sub.current_period_end);
+  return {
+    renewalMinor,
+    currency: String((items[0] && items[0].price && items[0].price.currency) || sub.currency || '').toUpperCase(),
+    interval: String(recurring.interval || ''),
+    intervalCount: Number(recurring.interval_count) > 0 ? Number(recurring.interval_count) : 1,
+    renewsAtSec: Number.isFinite(periodEnd) && periodEnd > 0 ? periodEnd : null,
+    cancelAtPeriodEnd: sub.cancel_at_period_end === true
+  };
+}
+
+function formatReceiptAmount(minor, currency) {
+  const cfg = ownProp(PRICING_BY_CURRENCY, String(currency || '').toLowerCase());
+  if (cfg) return formatAmount(minor, cfg);
+  return `${(Number(minor) / 100).toFixed(2)} ${String(currency || '').toUpperCase()}`.trim();
+}
+
+function formatReceiptDate(sec) {
+  try {
+    return new Date(sec * 1000).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/London' });
+  } catch {
+    return '';
+  }
+}
+
+function describeRenewalInterval(interval, count) {
+  if (interval === 'year') return count > 1 ? `every ${count} years` : 'a year';
+  if (interval === 'month') return count > 1 ? `every ${count} months` : 'a month';
+  return '';
+}
+
+function renderCheckoutSuccessPage(acc, paidInvoice = null, billing = null) {
   const rawKey = HIGH_ENTROPY_LICENSE_KEY_RE.test(String(acc?.licenseKey || '')) ? String(acc.licenseKey).trim().toUpperCase() : '';
-  const licenseKey = escapeHtml(rawKey || 'Check your confirmation email for your SWEEPR-DB key');
+  const licenseKey = escapeHtml(rawKey);
   const email = escapeHtml(acc?.email || '');
   const planLabel = escapeHtml(
     acc?.plan === 'suite_annual'
@@ -3098,10 +3776,9 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
       ? '6-Month Plan'
       : 'Monthly Plan'
   );
-  const purchaseCurrency = String(acc?.currency || 'GBP').trim().toUpperCase() || 'GBP';
-  const hasRamTamer = true;
+  const purchaseCurrency = String(paidInvoice?.currency || acc?.currency || 'GBP').trim().toUpperCase() || 'GBP';
   const localizedPurchasePricing = buildLocalizedPricing(null, purchaseCurrency);
-  const purchaseMinorAmount =
+  const listMinorAmount =
     acc?.plan === 'suite_annual'
       ? localizedPurchasePricing.suiteAnnualAmount
       : acc?.plan === 'annual'
@@ -3109,29 +3786,100 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
       : acc?.plan === 'six_month'
       ? localizedPurchasePricing.sixMonthAmount
       : localizedPurchasePricing.introMonthlyAmount;
+  // TR-139: prefer the amount Stripe charged (latest_invoice.amount_paid); the plan price is only a fallback
+  // for page loads that did not re-fetch the subscription.
+  const purchaseMinorAmount = Number.isFinite(paidInvoice?.amountPaidMinor) ? paidInvoice.amountPaidMinor : listMinorAmount;
   const purchaseValue = Number(
     (purchaseMinorAmount / localizedPurchasePricing.divisor).toFixed(localizedPurchasePricing.zeroDecimal ? 0 : 2)
   );
   const txId = escapeHtml(acc?.stripe_subscription_id || acc?.id || `ord_${Date.now()}`);
+  // P1-5: receipt facts (Peak-End Rule). Only facts Stripe returned; per-plan fallback otherwise.
+  const realEmail = acc?.email && String(acc.email).toLowerCase() !== PLACEHOLDER_ACCOUNT_EMAIL ? email : '';
+  const receiptLines = [];
+  if (paidInvoice && Number.isFinite(paidInvoice.amountPaidMinor) && paidInvoice.amountPaidMinor > 0) {
+    receiptLines.push(`You paid ${escapeHtml(formatReceiptAmount(paidInvoice.amountPaidMinor, paidInvoice.currency || purchaseCurrency))} today for the ${planLabel}.`);
+  }
+  const renewDate = billing && billing.renewsAtSec ? formatReceiptDate(billing.renewsAtSec) : '';
+  const renewEvery = billing ? describeRenewalInterval(billing.interval, billing.intervalCount) : '';
+  if (billing && billing.cancelAtPeriodEnd && renewDate) {
+    receiptLines.push(`Auto-renew is off. Your plan ends on ${escapeHtml(renewDate)}.`);
+  } else if (billing && renewDate && renewEvery && Number.isFinite(billing.renewalMinor)) {
+    receiptLines.push(`Your plan renews on ${escapeHtml(renewDate)} at ${escapeHtml(formatReceiptAmount(billing.renewalMinor, billing.currency || purchaseCurrency))} ${renewEvery}.`);
+  } else {
+    const p = localizedPurchasePricing;
+    receiptLines.push(escapeHtml(
+      acc?.plan === 'suite_annual'
+        ? `Renews at ${p.suiteAnnualFormatted} a year.`
+        : acc?.plan === 'annual'
+        ? `Renews at ${p.annualFormatted} a year.`
+        : acc?.plan === 'six_month'
+        ? `Renews at ${p.sixMonthFormatted} every 6 months.`
+        : `Renews at ${p.monthlyFormatted} a month from month 2.`
+    ));
+  }
+  if (!(billing && billing.cancelAtPeriodEnd)) {
+    receiptLines.push('Turn off auto-renew any time at <a href="/login" class="text-emerald-700 underline">your account page</a>.');
+  }
+  receiptLines.push('Changed your mind? Email <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-700 underline">support@sweeprdeepblock.com</a> within 14 days for a full refund.');
+  const receiptHtml = `<div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-3 text-left">
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Your receipt</h2>
+        ${receiptLines.map((line) => `<p class="text-sm text-gray-700">${line}</p>`).join('\n        ')}
+      </div>`;
+  // P1-5: Suite fulfilment. App links appear only when SUITE_VPN_DOWNLOAD_URL / SUITE_CLEANER_DOWNLOAD_URL are set.
+  const suiteLinks = [
+    SUITE_VPN_URL ? `<a href="${escapeHtml(SUITE_VPN_URL)}" target="_blank" rel="noopener" class="btn no-underline">Get Sweepr VPN</a>` : '',
+    SUITE_CLEANER_URL ? `<a href="${escapeHtml(SUITE_CLEANER_URL)}" target="_blank" rel="noopener" class="btn no-underline">Get Sweepr Cleaner</a>` : ''
+  ].filter(Boolean);
+  const suiteEmailText = realEmail ? ` (${realEmail})` : ' you used here';
+  const suiteHtml = acc?.plan === 'suite_annual'
+    ? `<div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-left space-y-2">
+      <h2 class="text-[11px] font-bold uppercase tracking-wider text-emerald-800">Your other 2 Suite apps</h2>
+      <p class="text-sm text-gray-700">Your Suite includes Sweepr VPN and Sweepr Cleaner. Sign in to each app with the same email${suiteEmailText}.</p>${suiteLinks.length ? `
+      <div class="flex flex-wrap gap-2 pt-1">
+        ${suiteLinks.join('\n        ')}
+      </div>` : ''}
+    </div>`
+    : '';
 
   return `<!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
+  <meta name="color-scheme" content="light">
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>You're Activated 🎉 — SWEEPR Deepblock Pro</title>
+  <title>Payment received | Sweepr DeepBlock Pro</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
-  <script async src="/metrics/js?id=G-01MNBQSL9K"></script>
+  <link rel="stylesheet" href="/style.css?v=20261205">
+  <style>
+    #licenseKeyText { overflow-wrap: anywhere; }
+    #sweeprAutoUnlockedPill { color: #065f46 !important; background: #ecfdf5 !important; border-color: #a7f3d0 !important; }
+  </style>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprHonorGpc = ${HONOR_GPC ? 'true' : 'false'};
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
+    if (!window.__sweeprGpc) {
+      (function(){
+        var s = document.createElement('script');
+        s.async = true;
+        s.src = '/metrics/js?id=G-01MNBQSL9K';
+        document.head.appendChild(s);
+      })();
+    }
     try {
       const txKey = 'sweepr_ga4_purchased_' + ${JSON.stringify(txId)};
       if (!sessionStorage.getItem(txKey)) {
@@ -3166,56 +3914,56 @@ function renderCheckoutSuccessPage(acc, isCancelled = false) {
     } catch (e) {}
   </script>
 </head>
-<body class="bg-[#0b1120] text-white min-h-screen flex items-center justify-center p-6 font-sans antialiased">
-  <div class="max-w-xl w-full bg-[#131c31] border border-emerald-500/30 rounded-3xl p-8 sm:p-10 shadow-2xl space-y-6 text-center">
-    <div class="w-16 h-16 mx-auto rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-3xl">
-      🎉
-    </div>
-    <div>
-      <span class="inline-block px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider bg-emerald-500/20 text-emerald-300 border border-emerald-500/30 mb-3">
-        Pro License Active • ${planLabel}
-      </span>
-      <h1 class="text-3xl sm:text-4xl font-black tracking-tight">You're Activated!</h1>
-      <p class="text-sm text-slate-300 mt-2">
-        Thank you for purchasing <strong>SWEEPR Deepblock Pro</strong>${email ? ` (${email})` : ''}. Your instant activation key is ready below.
-      </p>
-    </div>
+<body class="text-gray-800 min-h-screen flex flex-col">
+  <nav class="glass-nav px-3 sm:px-4 md:px-6 py-3 sm:py-3.5 md:py-4 flex items-center justify-between">
+    <a href="/" class="flex items-center gap-2 sm:gap-3 text-inherit no-underline min-w-0">
+      <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
+      <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
+    </a>
+  </nav>
+  <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-xl mx-auto">
+    <div class="bg-white border border-gray-200 rounded-2xl p-6 sm:p-10 shadow-lg space-y-6 text-center">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 mb-3">Pro License Active • ${planLabel}</span>
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-900 tracking-tight">${rawKey ? 'Payment received. Here is your key.' : 'Payment received.'}</h1>
+        <p class="text-sm sm:text-base text-gray-600 mt-2 leading-relaxed">
+          ${rawKey ? `Your key is below.${realEmail ? ` I have also sent it to ${realEmail}.` : ''}` : 'Thank you for your order.'}
+        </p>
+      </div>
 
-    <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-5 space-y-3 text-left">
-      <div class="flex items-center justify-between border-b border-slate-800 pb-3">
-        <div>
-          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Your Extension License Key</div>
-          <div id="licenseKeyText" class="font-mono text-xl sm:text-2xl font-black text-emerald-400 tracking-wider mt-0.5">${licenseKey}</div>
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-5 space-y-3 text-left">
+        ${rawKey ? `<div class="flex items-center justify-between gap-3 border-b border-gray-200 pb-3">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Your Extension License Key</div>
+            <div id="licenseKeyText" class="font-mono text-xl sm:text-2xl font-black text-emerald-700 tracking-wider mt-0.5">${licenseKey}</div>
+          </div>
+          <button type="button" aria-live="polite" onclick="(async (btn) => { try { await navigator.clipboard.writeText(document.getElementById('licenseKeyText').textContent.trim()); btn.textContent = 'Copied'; } catch (e) { btn.textContent = 'Select and copy the key above'; } })(this)" class="btn shrink-0">Copy Key</button>
+        </div>` : `<p class="text-sm text-gray-700 border-b border-gray-200 pb-3">Your key is on its way to your email. If it is not there in a few minutes, email <a href="mailto:support@sweeprdeepblock.com" class="text-emerald-700 underline">support@sweeprdeepblock.com</a>.</p>`}
+        <div class="text-sm text-gray-600 space-y-1 pt-2">
+          <div class="font-bold text-gray-900 mb-1">Your plan covers 5 devices and includes:</div>
+          <div>✓ YouTube &amp; Banner Ad Blocker + Element Zapper</div>
+          <div>✓ Auto Cookie Pop-Up Closer &amp; URL Tracker Stripper</div>
+          <div>✓ Tab &amp; RAM Tamer</div>
         </div>
-        <button onclick="navigator.clipboard.writeText(document.getElementById('licenseKeyText').textContent.trim()); this.textContent='Copied ✓';" class="px-3.5 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-300 text-xs font-bold cursor-pointer">
-          Copy Key
-        </button>
       </div>
-      <div class="text-xs text-slate-400 space-y-1 pt-2 border-t border-slate-800/80">
-        <div class="font-bold text-slate-200 mb-1">Unlocked on your account (Up to 5 Devices — Desktop or Mobile):</div>
-        <div>✓ YouTube &amp; Banner Ad Blocker + Element Zapper</div>
-        <div>✓ Auto Cookie Pop-Up Closer &amp; URL Tracker Stripper</div>
-        ${hasRamTamer ? '<div class="text-emerald-400 font-semibold">✓ Total Tab &amp; RAM Tamer Included</div>' : ''}
-      </div>
-    </div>
 
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-      <a href="/download?install=1" class="py-3.5 px-5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-white font-black text-sm shadow-lg no-underline">
-        Install Browser Extension
-      </a>
-      <a href="/login" class="py-3.5 px-5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-bold text-sm border border-slate-700 no-underline">
-        Open Customer Portal
-      </a>
-    </div>
+      ${receiptHtml}
+      ${suiteHtml}
 
-    <div class="bg-slate-900/80 border border-sky-500/30 rounded-2xl p-4 text-left space-y-2 mt-4">
-      <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Verify Your Protection</div>
-      <p class="text-xs text-slate-300">Pin the Sweepr DeepBlock shield in your toolbar and run the 8-check live benchmark in your browser.</p>
-      <div class="flex flex-wrap gap-2 pt-1">
-        <a href="/tools/test-lab" class="px-3 py-1.5 rounded-lg bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold no-underline">Run 8/8 Test Lab &rarr;</a>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
+        <a href="/download?install=1" class="btn btn-go w-full no-underline">Install the extension</a>
+        <a href="/login" class="btn w-full no-underline">Open Customer Portal</a>
+      </div>
+
+      <div class="bg-gray-50 border border-gray-200 rounded-2xl p-4 text-left space-y-2">
+        <h2 class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Verify Your Protection</h2>
+        <p class="text-sm text-gray-700">Pin the shield icon, then run my test to see it working.</p>
+        <div class="flex flex-wrap gap-2 pt-1">
+          <a href="/tools/test-lab" class="btn no-underline">Run the Adblock Test &rarr;</a>
+        </div>
       </div>
     </div>
-  </div>
+  </main>
 </body>
 </html>`;
 }
@@ -3309,29 +4057,60 @@ const server = http.createServer(async (req, res) => {
       }
     }
 
-    // Shareable Interactive Diagnostic Scorecard (/test-lab/results/:slug)
+    // Shared Test Lab result (/test-lab/results/:slug). No results are stored, so this
+    // page only repeats what the link says. It never invents a grade or score (P0-25, TR-141).
     if ((req.method === 'GET' || req.method === 'HEAD') && /^\/test-lab\/results\/[a-z0-9-]+$/i.test(pathname)) {
-      const slug = pathname.split('/').pop() || 'grade-a-score-100';
+      const slug = pathname.split('/').pop() || '';
       const gradeMatch = /grade-([a-f])/i.exec(slug);
       const scoreMatch = /score-(\d{1,3})/i.exec(slug);
-      const grade = gradeMatch ? gradeMatch[1].toUpperCase() : 'A';
-      const score = scoreMatch ? Math.min(100, Math.max(0, parseInt(scoreMatch[1], 10))) : 100;
-      const adsVec = Math.min(100, Math.max(0, parseInt(parsedUrl.searchParams.get('ads') || String(score), 10) || score));
-      const dnsVec = Math.min(100, Math.max(0, parseInt(parsedUrl.searchParams.get('dns') || String(score), 10) || score));
-      const fpVec = Math.min(100, Math.max(0, parseInt(parsedUrl.searchParams.get('fp') || String(score), 10) || score));
-      const badgeColor = score >= 90 ? '#10b981' : score >= 70 ? '#f59e0b' : '#f43f5e';
-      const shareHtml = `<!DOCTYPE html>
-<html lang="en">
+      const rawRef = String(parsedUrl.searchParams.get('ref') || '').trim();
+      const safeRef = /^[A-Za-z0-9_-]{1,32}$/.test(rawRef) ? rawRef : '';
+      const runTestHref = safeRef ? `/tools/test-lab?ref=${encodeURIComponent(safeRef)}` : '/tools/test-lab';
+      const rawScore = scoreMatch ? parseInt(scoreMatch[1], 10) : NaN;
+      const passed = Number.isFinite(rawScore) ? Math.round((rawScore * 8) / 100) : NaN;
+      // The Test Lab score is always Math.round(passed / 8 * 100), so any other number is not a real result.
+      const isCompleteResult =
+        Boolean(gradeMatch) &&
+        Number.isFinite(rawScore) &&
+        rawScore >= 0 &&
+        rawScore <= 100 &&
+        passed >= 0 &&
+        passed <= 8 &&
+        Math.round((passed / 8) * 100) === rawScore;
+      if (!isCompleteResult) {
+        const incompleteHtml = `<!DOCTYPE html>
+<html lang="en-GB">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Browser Protection Score: ${score}/100 (Grade ${grade}) — SWEEPR Deepblock Test Lab</title>
-  <meta name="description" content="Verified browser protection diagnostic score: ${score}/100 (Grade ${grade}). Test your own browser against ad scripts, cookie walls, and tracking beacons in 10 seconds.">
+  <title>This result link is incomplete | Sweepr DeepBlock</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
+</head>
+<body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-6 font-sans antialiased">
+  <main class="max-w-xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center shadow-2xl space-y-6">
+    <h1 class="text-2xl sm:text-3xl font-black">This result link is incomplete.</h1>
+    <p class="text-slate-300 text-sm leading-relaxed">It does not say how many checks passed, so there is no result to show. The test takes a few seconds on your own browser.</p>
+    <a href="${runTestHref}" class="inline-block py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm no-underline">Run the test yourself →</a>
+  </main>
+</body>
+</html>`;
+        return sendHtml(res, 404, incompleteHtml);
+      }
+      const shareTitle = `My adblock test result: ${passed} of 8 checks | Sweepr DeepBlock`;
+      const shareHtml = `<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${shareTitle}</title>
+  <meta name="description" content="A shared Sweepr DeepBlock adblock test result: ${passed} of 8 checks. Run the test on your own browser.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="canonical" href="https://sweeprdeepblock.com/tools/test-lab">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Browser Protection Score: ${score}/100 (Grade ${grade}) — SWEEPR Deepblock">
-  <meta property="og:description" content="Can your browser pass the 8-vector MV3 ad, tracker, cookie wall, and fingerprint diagnostic? Run the free 10-second test.">
+  <meta property="og:title" content="${shareTitle}">
+  <meta property="og:description" content="Run the same 8 checks on your browser. It takes a few seconds.">
   <meta property="og:url" content="${PUBLIC_URL}${pathname}">
   <meta property="og:image" content="${PUBLIC_URL}/og-image.png">
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
@@ -3340,36 +4119,21 @@ const server = http.createServer(async (req, res) => {
 <body class="bg-slate-950 text-white min-h-screen flex items-center justify-center p-6 font-sans antialiased">
   <main class="max-w-xl w-full bg-slate-900 border border-slate-800 rounded-3xl p-8 text-center shadow-2xl space-y-6">
     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 text-xs font-extrabold uppercase tracking-wider">
-      SWEEPR Deepblock 2026 MV3 Scorecard
+      Adblock test result
     </div>
-    <div class="w-28 h-28 mx-auto rounded-3xl flex flex-col items-center justify-center border-2" style="border-color:${badgeColor};background:rgba(15,23,42,0.8)">
-      <span class="text-4xl font-black" style="color:${badgeColor}">${grade}</span>
-      <span class="text-xs font-bold text-slate-300">${score}/100</span>
-    </div>
-    <h1 class="text-2xl sm:text-3xl font-black">Browser Protection Score: ${score}/100</h1>
+    <h1 class="text-2xl sm:text-3xl font-black">${passed} of 8 checks passed</h1>
     <p class="text-slate-300 text-sm leading-relaxed">
-      This browser was audited against live MV3 ad-injection vectors, GDPR cookie consent locks, and URL tracker beacons.
+      Shared result from the Sweepr DeepBlock adblock test. Its 8 checks test if a blocker stops 4 ad and tracker servers, and if a page can tell it is on. None look for Sweepr DeepBlock itself.
     </p>
-    <div class="bg-slate-950/80 border border-slate-800 rounded-2xl p-4 text-left space-y-3 text-xs">
-      <div>
-        <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Ad &amp; Video Script Defense</span><span class="text-emerald-400">${adsVec}%</span></div>
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-emerald-500" style="width:${adsVec}%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between font-bold text-slate-300 mb-1"><span>Cookie Banner Auto-Rejector</span><span class="text-sky-400">${dnsVec}%</span></div>
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-sky-400" style="width:${dnsVec}%"></div></div>
-      </div>
-      <div>
-        <div class="flex justify-between font-bold text-slate-300 mb-1"><span>URL Tracker Parameter Stripper</span><span class="text-purple-400">${fpVec}%</span></div>
-        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden"><div class="h-full bg-purple-400" style="width:${fpVec}%"></div></div>
-      </div>
-    </div>
+    <p class="text-slate-400 text-xs leading-relaxed">
+      I do not store results, so this page shows what the link says. Run the test to see your own.
+    </p>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-      <a href="/tools/test-lab" class="py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm no-underline">
-        Run Your Own Free Test →
+      <a href="${runTestHref}" class="py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black text-sm no-underline">
+        Run your own free test →
       </a>
       <a href="/download" class="py-3.5 px-5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-sm border border-slate-700 no-underline">
-        Get SWEEPR Deepblock
+        Get Sweepr DeepBlock
       </a>
     </div>
   </main>
@@ -3449,6 +4213,11 @@ const server = http.createServer(async (req, res) => {
     res.once('finish', () => {
       reportToSweeprCrm('/api/crm/seo/bot-hit?project=deepblock', { user_agent: ua, path: pathname, status: res.statusCode || 200 });
     });
+  }
+
+  if (String(req.headers['sec-gpc'] || '').trim() === '1' && !BOT_UA_RE.test(ua)) {
+    if (pathname.startsWith('/metrics')) countGpcRequest('metrics');
+    else if (req.method === 'GET' && String(req.headers.accept || '').includes('text/html')) countGpcRequest('pages');
   }
 
   // Capture Affiliate / Partner ?ref= or ?aff= into a 90-day sweepr_ref cookie and report click to Central CRM
@@ -3623,7 +4392,7 @@ function getCachedDynamicDelta() {
       force_update: forceUpdate,
       notes:
         process.env.LATEST_EXTENSION_NOTES ||
-        'Updated YouTube & anti-adblock stealth rules, faster cookie consent rejection, and RAM Tamer improvements.',
+        'Updated YouTube & anti-adblock stealth rules, faster cookie consent rejection, and Tab & RAM Tamer improvements.',
       url: `${PUBLIC_URL}/download`,
       store_update_url: `${PUBLIC_URL}/download`,
       pub_date: new Date().toISOString()
@@ -3675,7 +4444,6 @@ function getCachedDynamicDelta() {
   // ============================================================================
   function buildLocalizedPaywallVariants(pricing) {
     const p = pricing || buildLocalizedPricing('GB');
-    const renewalAnchor = p.country === 'GB' ? '£99/yr' : 'Year-2';
     return {
       control_value_stack: {
         id: 'control_value_stack',
@@ -3683,7 +4451,7 @@ function getCachedDynamicDelta() {
         experiment: 'paywall_value_framing_v2',
         badge: '5-DEVICE PRO + ECOSYSTEM SUITE',
         headline: `Ad, Cookie & RAM Protection — Save 50% (${p.annualMonthlyEqFormatted}/mo eq.)`,
-        subheadline: `Protect 5 devices with Deepblock Pro (${p.annualFormatted}/yr, Tab & RAM Tamer included) — or unlock the full Sweepr Pro Ecosystem Suite (Deepblock + VPN + Cleaner across 5 devices) for ${p.suiteAnnualFormatted}/yr.`,
+        subheadline: `Protect 5 devices with Sweepr DeepBlock Pro (${p.annualFormatted}/yr, Tab & RAM Tamer included), or unlock the full Sweepr Pro Ecosystem Suite (Sweepr DeepBlock + VPN + Cleaner across 5 devices) for ${p.suiteAnnualFormatted}/yr.`,
         ctaLabel: `Unlock 5-Device Pro (${p.annualFormatted}/yr) →`,
         defaultPlan: 'annual'
       },
@@ -3692,7 +4460,7 @@ function getCachedDynamicDelta() {
         legacyAlias: 'variant_b_risk_free_14d',
         experiment: 'paywall_value_framing_v2',
         badge: 'ZERO RENEWAL TRAPS • 14-DAY GUARANTEE',
-        headline: `No ${renewalAnchor} Renewal Shock. Locked-In ${p.annualFormatted}/yr Rate + 1-Click Cancel`,
+        headline: `No Year-2 Renewal Shock. Locked-In ${p.annualFormatted}/yr Rate + 1-Click Cancel`,
         subheadline: `Escape surprise Year-2 price hikes. Transparent ${p.annualFormatted}/yr Pro rate, zero Acceptable Ads whitelists, and instant 1-click self-serve refund guarantee.`,
         ctaLabel: `Start Risk-Free Pro (${p.annualMonthlyEqFormatted}/mo eq.) →`,
         defaultPlan: 'annual'
@@ -3703,7 +4471,7 @@ function getCachedDynamicDelta() {
         experiment: 'paywall_value_framing_v2',
         badge: 'SAVE 45% • COMPLETE ECOSYSTEM SUITE',
         headline: 'Tame Heavy Tabs + Block Video Ads & Trackers Across 5 Devices',
-        subheadline: `Deepblock Pro includes Total Tab & RAM Tamer across 5 devices (${p.annualFormatted}/yr), or bundle Sweepr VPN Pro + Desktop Cleaner Pro across 5 devices for ${p.suiteAnnualFormatted}/yr.`,
+        subheadline: `Sweepr DeepBlock Pro includes Tab & RAM Tamer across 5 devices (${p.annualFormatted}/yr), or bundle Sweepr VPN Pro + Desktop Cleaner Pro across 5 devices for ${p.suiteAnnualFormatted}/yr.`,
         ctaLabel: `Get Complete Security Suite (${p.suiteAnnualFormatted}/yr) →`,
         defaultPlan: 'suite_annual'
       }
@@ -4105,11 +4873,11 @@ function getCachedDynamicDelta() {
         ok: true,
         zeroEmailMode: true,
         code,
-        rewardRule: 'Give a 14-Day Deepblock Pro Trial (includes Tab & RAM Tamer across 5 devices), Get +30 Days added to your Pro license when redeemed.',
+        rewardRule: 'Give a 14-Day Sweepr DeepBlock Pro Trial (includes Tab & RAM Tamer across 5 devices), Get +30 Days added to your Pro license when redeemed.',
         shareUrls: {
           downloadInvite: `https://sweeprdeepblock.com/download?ref=${code}`,
           testLabChallenge: `https://sweeprdeepblock.com/tools/test-lab?ref=${code}`,
-          svgBadgeUrl: `https://sweeprdeepblock.com/api/test-lab/share-card.svg?score=100&blocked=8&ref=${code}`
+          svgBadgeUrl: `https://sweeprdeepblock.com/api/test-lab/share-card.svg?ref=${code}`
         },
         stats: {
           code: store.codes[code].code,
@@ -4492,11 +5260,17 @@ function getCachedDynamicDelta() {
   }
 
   if (req.method === 'GET' && pathname === '/api/test-lab/share-card.svg') {
-    const score = Math.max(0, Math.min(100, Number(parsedUrl.searchParams.get('score') || 100)));
-    const blocked = Math.max(0, Math.min(8, Number(parsedUrl.searchParams.get('blocked') || 8)));
+    const scoreParam = parsedUrl.searchParams.get('score');
+    const blockedParam = parsedUrl.searchParams.get('blocked');
+    const hasResult =
+      scoreParam !== null && scoreParam !== '' && Number.isFinite(Number(scoreParam)) &&
+      blockedParam !== null && blockedParam !== '' && Number.isFinite(Number(blockedParam));
+    const score = hasResult ? Math.round(Math.max(0, Math.min(100, Number(scoreParam)))) : null;
+    const blocked = hasResult ? Math.round(Math.max(0, Math.min(8, Number(blockedParam)))) : null;
     const hasRamParam = parsedUrl.searchParams.has('ram');
     const ram = hasRamParam ? Math.max(10, Math.min(4000, Number(parsedUrl.searchParams.get('ram') || 0))) : 0;
-    const ref = String(parsedUrl.searchParams.get('ref') || 'verified').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 18);
+    const ref = String(parsedUrl.searchParams.get('ref') || '').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 18);
+    const cardTestUrl = ref ? `sweeprdeepblock.com/tools/test-lab?ref=${ref}` : 'sweeprdeepblock.com/tools/test-lab';
     const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
@@ -4507,13 +5281,13 @@ function getCachedDynamicDelta() {
   </defs>
   <rect width="1200" height="630" fill="url(#bg)"/>
   <rect x="44" y="44" width="1112" height="542" rx="28" fill="#0f172a" stroke="#10b981" stroke-width="2" stroke-opacity="0.45"/>
-  <text x="88" y="115" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="2">SWEEPR DEEPBLOCK v${BUNDLED_MANIFEST_VERSION} • VERIFIED MV3 TEST LAB</text>
-  <text x="88" y="195" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="900">Browser Protection Score: ${score}/100</text>
-  <text x="88" y="250" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">${blocked}/8 Ad &amp; Tracker Vectors Blocked • MV3 DNR Engine • Cookie &amp; URL Stripper</text>
+  <text x="88" y="115" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" letter-spacing="2">SWEEPR DEEPBLOCK v${BUNDLED_MANIFEST_VERSION} • ADBLOCK TEST LAB</text>
+  <text x="88" y="195" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="54" font-weight="900">${hasResult ? `Adblock test: ${blocked} of 8 checks passed` : 'Free adblock test: 8 checks'}</text>
+  <text x="88" y="250" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="26" font-weight="500">${hasResult ? `Test score ${score}/100. 4 blocking and 4 stealth checks.` : 'Run it on your browser to see your result.'}</text>
   <g transform="translate(88, 305)">
     <rect width="310" height="140" rx="18" fill="#1e293b" stroke="#334155"/>
-    <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">MV3 EVASION CHECKS</text>
-    <text x="28" y="108" fill="#34d399" font-family="monospace" font-size="44" font-weight="900">${blocked}/8 PASS</text>
+    <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">CHECKS PASSED</text>
+    <text x="28" y="108" fill="#34d399" font-family="monospace" font-size="44" font-weight="900">${hasResult ? `${blocked}/8` : '-/8'}</text>
   </g>
   <g transform="translate(428, 305)">
     <rect width="310" height="140" rx="18" fill="#1e293b" stroke="#334155"/>
@@ -4525,7 +5299,7 @@ function getCachedDynamicDelta() {
     <text x="28" y="52" fill="#94a3b8" font-family="system-ui, sans-serif" font-size="18" font-weight="700">DEVICE COVERAGE</text>
     <text x="28" y="108" fill="#a78bfa" font-family="monospace" font-size="44" font-weight="900">${MAX_DEVICES_PER_LICENSE} DEVICES</text>
   </g>
-  <text x="88" y="525" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Test your browser in 5 seconds: sweeprdeepblock.com/tools/test-lab?ref=${ref}</text>
+  <text x="88" y="525" fill="#e2e8f0" font-family="system-ui, sans-serif" font-size="24" font-weight="700">Test your browser: ${cardTestUrl}</text>
 </svg>`;
     res.writeHead(200, {
       'Content-Type': 'image/svg+xml; charset=utf-8',
@@ -4803,8 +5577,8 @@ function getCachedDynamicDelta() {
         ram_tamer: {
           id: 'ram_tamer',
           includedInPro: true,
-          name: 'Total Tab & RAM Tamer — Included Free in Pro',
-          label: 'Total Tab & RAM Tamer (Included)',
+          name: 'Tab & RAM Tamer: Included Free in Pro',
+          label: 'Tab & RAM Tamer (Included)',
           annualPence: 0,
           annualAmountPence: 0,
           annualFormatted: formatAmount(0, localizedPricing),
@@ -4838,6 +5612,7 @@ function getCachedDynamicDelta() {
       return sendJson(res, 400, { error: 'invalid_email' });
     }
     const safeName = typeof body?.name === 'string' ? body.name.trim().slice(0, 120) : '';
+    const marketingOptIn = body.marketingOptIn === true;
     const localizedPricing = resolvePricingForRequest(req, parsedUrl, body || {});
     const acc = upsertLocalAccount({
       email,
@@ -4850,7 +5625,9 @@ function getCachedDynamicDelta() {
       email,
       name: safeName || undefined,
       country: localizedPricing.country,
-      source: 'order_page'
+      source: 'order_page',
+      purpose: 'checkout_reminder',
+      marketing_opt_in: marketingOptIn
     });
     return sendJson(res, 200, {
       ok: true,
@@ -4929,10 +5706,46 @@ function getCachedDynamicDelta() {
     const applyDiscount = Boolean(body.applyDiscount || body.discountApplied) && plan === 'monthly';
     const winbackTier = String(body.winbackTier || body.winback || '').trim().toLowerCase();
     const includeRamTamer = true;
+    const marketingOptIn = body.marketingOptIn === true;
 
     const localizedPricing = resolvePricingForRequest(req, parsedUrl, body);
     const existingAcc = accountsByEmail.get(email);
     const wasAlreadyActive = Boolean(existingAcc && (existingAcc.status === 'active' || existingAcc.status === 'trialing'));
+    // Audit P1-4: an email that already pays must not start a second subscription. Send it to
+    // /login to switch plan instead. Local status says paid; Stripe confirms a live subscription.
+    // No live subscription in Stripe (none, canceled, deleted) lets checkout go on. Any other
+    // Stripe error blocks, so a Stripe outage can never cause a double charge. Runs before the
+    // intro check and before anything is written. An email with no paid local account (a new
+    // buyer) never reaches the Stripe lookup, so it is never blocked here.
+    const hasPaidStatusLocally = Boolean(
+      existingAcc && ['active', 'trialing', 'past_due'].includes(String(existingAcc.status || ''))
+    );
+    if (hasPaidStatusLocally) {
+      let liveSub = null;
+      let lookupFailed = false;
+      try {
+        liveSub = await findPortalStripeSubscription(existingAcc);
+      } catch (err) {
+        if (!(err && (err.status === 404 || err.code === 'resource_missing'))) {
+          lookupFailed = true;
+          console.error('[create-subscription] existing plan check failed:', err?.status || '', err?.code || err?.message || 'unknown');
+        }
+      }
+      if (lookupFailed || (liveSub && PORTAL_SUBSCRIPTION_STATUSES.has(String(liveSub.status || '')))) {
+        return sendJson(
+          res,
+          409,
+          {
+            ok: false,
+            code: 'existing_plan',
+            error: 'This email already has a plan. Sign in to change it, so you do not pay twice.',
+            redirect: `/login?switch=${plan}`
+          },
+          {},
+          req
+        );
+      }
+    }
     const canonicalEmail = canonicalizeEmailForDiscount(email);
     const eligibleForIntroDiscount =
       applyDiscount &&
@@ -4940,6 +5753,13 @@ function getCachedDynamicDelta() {
       !existingAcc?.introDiscountUsed &&
       !usedIntroDiscountEmails.has(email) &&
       !usedIntroDiscountEmails.has(canonicalEmail);
+    if (applyDiscount && !eligibleForIntroDiscount) {
+      // Returning customer: do not silently charge the full price after the page showed the intro price (TR-95).
+      return sendJson(res, 409, {
+        error: `You have used the ${localizedPricing.introMonthlyFormatted} intro month before, so today is ${localizedPricing.monthlyFormatted}.`,
+        introNotEligible: true
+      });
+    }
     const acc = upsertLocalAccount({
       email,
       name,
@@ -4949,6 +5769,8 @@ function getCachedDynamicDelta() {
       ramTamerAddon: true,
       status: 'pending'
     });
+    acc.marketing_opt_in = marketingOptIn;
+    if (marketingOptIn) acc.marketing_opt_in_at = new Date().toISOString();
     const rawCookieHeader = String(req.headers.cookie || '');
     const cookieRefMatch = rawCookieHeader.match(/(?:^|;\s*)sweepr_ref=([^;]+)/);
     let cookieRef = '';
@@ -4975,7 +5797,7 @@ function getCachedDynamicDelta() {
       category: 'funnel',
       account_id: acc.id,
       os: 'web',
-      properties: { plan, ramTamerAddon: includeRamTamer, paymentMethod, ...(refCode ? { ref: refCode } : {}) }
+      properties: { plan, ramTamerAddon: includeRamTamer, paymentMethod, marketing_opt_in: marketingOptIn, ...(refCode ? { ref: refCode } : {}) }
     });
 
     try {
@@ -4987,6 +5809,7 @@ function getCachedDynamicDelta() {
         plan,
         ram_tamer: includeRamTamer ? 'true' : 'false',
         addons: includeRamTamer ? 'ram_tamer' : '',
+        marketing_opt_in: marketingOptIn ? 'true' : 'false',
         ...(winbackTier ? { winback_tier: winbackTier } : {}),
         country: localizedPricing.country,
         ...(refCode ? { ref: refCode } : {})
@@ -5060,6 +5883,13 @@ function getCachedDynamicDelta() {
         !isAnnual && !isSixMonth && eligibleForIntroDiscount
           ? await getOrCreateIntroCoupon(localizedPricing.currency, localizedPricing.introSavingsAmount)
           : '';
+      if (!isAnnual && !isSixMonth && eligibleForIntroDiscount && !introCouponId) {
+        console.error(`[create-subscription] intro coupon unavailable for ${localizedPricing.currency}; no charge made`);
+        return sendJson(res, 409, {
+          error: `I could not add the ${localizedPricing.introMonthlyFormatted} first month just now, so today is ${localizedPricing.monthlyFormatted}. Pay that now, or try again in a few minutes for ${localizedPricing.introMonthlyFormatted}.`,
+          introUnavailable: true
+        });
+      }
 
       const hostOrigin = resolveTrustedOrigin(req);
 
@@ -5315,16 +6145,18 @@ function getCachedDynamicDelta() {
         (sum, it) => sum + (it.price?.unit_amount || 0) * (it.quantity || 1),
         0
       );
+      const amountPaidMinor = getInvoiceAmountPaidMinor(sub);
+      const chargedMinorAmount = amountPaidMinor !== null ? amountPaidMinor : totalAmount || 5999;
 
       if (sub.metadata?.ref) acc.ref = sub.metadata.ref;
       await syncSubscriptionWithSweeprCrm(acc, {
-        amountCents: totalAmount || 5999,
+        amountCents: chargedMinorAmount,
         currency: sub.currency || 'gbp',
         ref: sub.metadata?.ref || acc.ref,
         notes: `Stripe Live Subscription ${sub.id} (${acc.licenseKey})`
       });
 
-      const conversionValue = Number(((totalAmount || 5999) / 100).toFixed(2));
+      const conversionValue = minorToMajorAmount(chargedMinorAmount, sub.currency || 'gbp');
       const conversionCurrency = String(sub.currency || 'gbp').toUpperCase();
       const contentIds = [`deepblock_${acc.plan || 'annual'}`];
 
@@ -5487,6 +6319,7 @@ function getCachedDynamicDelta() {
               status: subStatus
             });
             syncedAcc.cancelAtPeriodEnd = cancelAtPeriodEnd;
+            if (subStatus === 'active') clearPaymentIssue(syncedAcc);
             await syncPayPalCustomerEmail(obj, syncedAcc);
             if (obj.metadata?.ref) syncedAcc.ref = obj.metadata.ref;
             await syncSubscriptionWithSweeprCrm(syncedAcc, {
@@ -5578,6 +6411,34 @@ function getCachedDynamicDelta() {
             syncedViaApi = true;
           }
         }
+      } else if (
+        event.type === 'invoice.payment_failed' ||
+        event.type === 'invoice.paid' ||
+        event.type === 'invoice.payment_succeeded'
+      ) {
+        // Audit P1-1: a failed renewal marks the account 'payment_issue' and starts the 7-day grace
+        // (Pro stays on while Stripe Smart Retries run). A paid invoice clears it. syncedViaApi stays
+        // false, so the raw event is still forwarded to the CRM below for its own emails.
+        const invSubId = typeof obj.subscription === 'string' ? obj.subscription : obj.subscription?.id;
+        const invCustId = typeof obj.customer === 'string' ? obj.customer : obj.customer?.id;
+        const invEmail = String(obj.customer_email || '').trim().toLowerCase();
+        const invAcc =
+          (invSubId && accountsBySubscriptionId.get(invSubId)) ||
+          (invEmail && accountsByEmail.get(invEmail)) ||
+          (invCustId ? Array.from(accountsById.values()).find((a) => a.stripe_customer_id === invCustId) : null) ||
+          null;
+        if (invAcc) {
+          if (event.type === 'invoice.payment_failed') {
+            if (obj.billing_reason !== 'subscription_create') {
+              if (!invAcc.paymentIssueSince) {
+                invAcc.paymentIssueSince = (Number(obj.created) || Math.floor(Date.now() / 1000)) * 1000;
+              }
+              invAcc.paymentIssue = true;
+            }
+          } else {
+            clearPaymentIssue(invAcc);
+          }
+        }
       } else if (event.type === 'charge.refunded' || event.type === 'charge.dispute.created') {
         const isDispute = event.type === 'charge.dispute.created';
         const custId = typeof obj.customer === 'string' ? obj.customer : obj.customer?.id;
@@ -5662,7 +6523,7 @@ function getCachedDynamicDelta() {
     return sendJson(res, 200, { received: true });
   }
 
-  // Checkout Success & Cancel Pages
+  // Checkout Success Page
   if (req.method === 'GET' && pathname === '/checkout/success') {
     if (!checkRateLimit(req, 'checkout_success', 30, 60000)) {
       return sendErrorResponse(res, 429, '429 Too Many Requests');
@@ -5688,6 +6549,8 @@ function getCachedDynamicDelta() {
     }
 
     let acc = (accountId ? accountsById.get(accountId) : null) || null;
+    let paidInvoice = null;
+    let billing = null;
     if (subscriptionId && STRIPE_SECRET_KEY) {
       try {
         const sub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(subscriptionId)}`, {
@@ -5702,6 +6565,14 @@ function getCachedDynamicDelta() {
           res.writeHead(302, { Location: '/login?error=verify_required' });
           return res.end();
         }
+        const amountPaidMinor = getInvoiceAmountPaidMinor(sub);
+        if (amountPaidMinor !== null) {
+          paidInvoice = {
+            amountPaidMinor,
+            currency: String(sub.latest_invoice.currency || sub.currency || '').toUpperCase()
+          };
+        }
+        billing = buildSuccessBillingFacts(sub);
         acc = upsertLocalAccount({
           email: acc?.email || sub.metadata?.email || 'customer@sweeprdeepblock.com',
           country: sub.metadata?.country || acc?.country || 'GB',
@@ -5714,6 +6585,7 @@ function getCachedDynamicDelta() {
         await syncPayPalCustomerEmail(sub, acc);
         if (sub.metadata?.ref) acc.ref = sub.metadata.ref;
         await syncSubscriptionWithSweeprCrm(acc, {
+          amountCents: paidInvoice ? paidInvoice.amountPaidMinor : undefined,
           currency: sub.currency || acc?.currency || 'gbp',
           ref: sub.metadata?.ref || acc.ref,
           notes: `Checkout Success Verified ${sub.id} (${acc.licenseKey})`
@@ -5730,11 +6602,7 @@ function getCachedDynamicDelta() {
       return res.end();
     }
 
-    return sendHtml(res, 200, renderCheckoutSuccessPage(acc, false));
-  }
-
-  if (req.method === 'GET' && pathname === '/checkout/cancel') {
-    return sendHtml(res, 200, renderCheckoutSuccessPage(null, true));
+    return sendHtml(res, 200, renderCheckoutSuccessPage(acc, paidInvoice, billing));
   }
 
   // API 3a: Multi-Project Device Licensing Bridge (/v1/license/activate & /v1/license/refresh -> Central SWEEPR CRM)
@@ -5937,6 +6805,19 @@ function getCachedDynamicDelta() {
     if (isJwsToken && crm.publicKeySpki) {
       const offline = crm.verifyLicenseTokenOffline(key, deviceId || undefined);
       if (offline.valid && offline.claims) {
+        // Audit P1-1: a past_due token only stays valid inside its signed grace window (fail closed).
+        if (String(offline.claims.status || '') === 'past_due') {
+          const tokenGraceUntilMs = Number(offline.claims.grace_until) * 1000;
+          if (!(tokenGraceUntilMs > Date.now())) {
+            return sendJson(res, 403, {
+              valid: false,
+              status: 'past_due',
+              error: 'subscription_inactive',
+              paymentIssue: true,
+              ...(tokenGraceUntilMs > 0 ? { graceUntil: tokenGraceUntilMs } : {})
+            });
+          }
+        }
         const planName = offline.claims.plan || 'annual';
         return sendJson(
           res,
@@ -5948,7 +6829,10 @@ function getCachedDynamicDelta() {
             plan: planName,
             ramTamerAddon: true,
             entitlements: buildDeepblockEntitlements(true, planName === 'suite_annual'),
-            status: offline.claims.status || 'active'
+            status: offline.claims.status || 'active',
+            ...(String(offline.claims.status || '') === 'past_due' && Number(offline.claims.grace_until) > 0
+              ? { paymentIssue: true, graceUntil: Number(offline.claims.grace_until) * 1000 }
+              : {})
           })
         );
       }
@@ -6107,12 +6991,22 @@ function getCachedDynamicDelta() {
         message: crmVerify.data.message || 'Device limit reached for this license key.'
       });
     }
-    if (crmVerify.ok && crmVerify.data && typeof crmVerify.data.valid === 'boolean') {
+    const crmSaysPastDue = String(crmVerify.data?.status || '').toLowerCase() === 'past_due';
+    if ((crmVerify.ok || (crmVerify.status === 403 && crmSaysPastDue)) && crmVerify.data && typeof crmVerify.data.valid === 'boolean') {
       const crmStatus = String(crmVerify.data.status || 'active').toLowerCase();
-      if (crmVerify.data.valid && (crmStatus === 'active' || crmStatus === 'trialing')) {
+      // Audit P1-1: a failed renewal (past_due) keeps Pro for 7 days while Stripe retries the card.
+      const pastDueGrace =
+        crmStatus === 'past_due'
+          ? await getPastDueGrace(key, licenses.get(key) || findLocalAccountByLicenseKey(key), {
+              crmGraceUntil: crmVerify.data.grace_until ?? crmVerify.data.graceUntil
+            })
+          : null;
+      const inPaymentGrace = Boolean(pastDueGrace && pastDueGrace.inGrace);
+      if ((crmVerify.data.valid && (crmStatus === 'active' || crmStatus === 'trialing')) || inPaymentGrace) {
         const addonsList = Array.isArray(crmVerify.data.addons) ? crmVerify.data.addons : [];
         const rawLocalRec = licenses.get(key) || licenses.get(key.toUpperCase()) || null;
         const localRec = rawLocalRec && !evictExpiredTrialAccountIfNeeded(rawLocalRec) ? rawLocalRec : null;
+        if (!inPaymentGrace) clearPaymentIssue(localRec);
         if (localRec) {
           const seatCheck = registerLocalDeviceForAccount(localRec, deviceId, { deviceName, platform });
           if (!seatCheck.ok) {
@@ -6141,6 +7035,7 @@ function getCachedDynamicDelta() {
             addons: addonsList.includes('ram_tamer') ? addonsList : [...addonsList, 'ram_tamer'],
             entitlements: buildDeepblockEntitlements(true, resolvedPlan === 'suite_annual'),
             status: crmStatus,
+            ...(inPaymentGrace ? { paymentIssue: true, graceUntil: pastDueGrace.graceUntil } : {}),
             cancelAtPeriodEnd: Boolean(crmVerify.data.cancelAtPeriodEnd || crmVerify.data.cancel_at_period_end),
             expiresAt: crmVerify.data.expiresAt || localRec?.expiresAt,
             token: crmVerify.data.token,
@@ -6151,7 +7046,12 @@ function getCachedDynamicDelta() {
         );
       }
       if (crmStatus === 'canceled' || crmStatus === 'expired' || crmStatus === 'unpaid' || crmStatus === 'past_due') {
-        return sendJson(res, 403, { valid: false, status: crmStatus, error: 'subscription_inactive' });
+        return sendJson(res, 403, {
+          valid: false,
+          status: crmStatus,
+          error: 'subscription_inactive',
+          ...(crmStatus === 'past_due' && pastDueGrace ? { paymentIssue: true, graceUntil: pastDueGrace.graceUntil } : {})
+        });
       }
     }
 
@@ -6159,6 +7059,12 @@ function getCachedDynamicDelta() {
     if (record && evictExpiredTrialAccountIfNeeded(record)) {
       expiredHydratedTrial = record;
       record = null;
+    }
+    // Audit P1-1: a paid account whose renewal failed is dropped from the active licence map; find it
+    // so the 7-day grace still applies.
+    if (!record && !referralTrialRec && !trialRec && isHighEntropyKey) {
+      const pastDueAcc = findLocalAccountByLicenseKey(key);
+      if (pastDueAcc && pastDueAcc.status === 'past_due') record = pastDueAcc;
     }
 
     const negExpiresAt = negativeLicenseCache.get(key.toUpperCase());
@@ -6204,18 +7110,24 @@ function getCachedDynamicDelta() {
       }
 
       // If tied to a Stripe subscription, verify live that the subscription is still active/paid
+      let pastDueLiveSub = null;
       if (record.stripe_subscription_id && STRIPE_SECRET_KEY) {
         try {
           const liveSub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(record.stripe_subscription_id)}`);
-          if (liveSub.status !== 'active' && liveSub.status !== 'trialing') {
+          if (liveSub.status === 'past_due') {
+            record.status = 'past_due';
+            pastDueLiveSub = liveSub;
+          } else if (liveSub.status !== 'active' && liveSub.status !== 'trialing') {
             record.status = liveSub.status || 'canceled';
             return sendJson(res, 403, {
               valid: false,
               status: record.status,
               error: 'subscription_inactive'
             });
+          } else {
+            record.status = 'active';
+            clearPaymentIssue(record);
           }
-          record.status = 'active';
         } catch {}
       }
 
@@ -6251,7 +7163,10 @@ function getCachedDynamicDelta() {
         });
       }
 
-      if (record.status === 'active' || record.status === 'trialing') {
+      const localPastDueGrace =
+        record.status === 'past_due' ? await getPastDueGrace(key, record, { liveSub: pastDueLiveSub }) : null;
+      const localInPaymentGrace = Boolean(localPastDueGrace && localPastDueGrace.inGrace);
+      if (record.status === 'active' || record.status === 'trialing' || localInPaymentGrace) {
         const seatCheck = registerLocalDeviceForAccount(record, deviceId, { deviceName, platform });
         if (!seatCheck.ok) {
           return sendJson(res, 403, {
@@ -6275,6 +7190,7 @@ function getCachedDynamicDelta() {
             ramTamerAddon: true,
             entitlements: buildDeepblockEntitlements(true, record.plan === 'suite_annual'),
             status: record.status,
+            ...(localInPaymentGrace ? { paymentIssue: true, graceUntil: localPastDueGrace.graceUntil } : {}),
             ...(record.expiresAt ? { expiresAt: record.expiresAt } : {}),
             devices_used: record.devices.size,
             devices_max: MAX_DEVICES_PER_LICENSE,
@@ -6282,7 +7198,12 @@ function getCachedDynamicDelta() {
           }, record.referralBonusDaysApplied || 0)
         );
       }
-      return sendJson(res, 403, { valid: false, status: record.status, error: 'subscription_inactive' });
+      return sendJson(res, 403, {
+        valid: false,
+        status: record.status,
+        error: 'subscription_inactive',
+        ...(localPastDueGrace ? { paymentIssue: true, graceUntil: localPastDueGrace.graceUntil } : {})
+      });
     }
 
     if (expiredHydratedTrial) {
@@ -6487,15 +7408,22 @@ function getCachedDynamicDelta() {
       }
     } catch {}
 
-    if (!crmOtpSent && (!isSignedUp || crmReachable)) {
-      return sendJson(res, 404, {
+    // TR-83: the same status and text whether or not this email has an account, so the form cannot
+    // be used to find out who is a customer. otpSent here means "request accepted", not "mail sent".
+    // Only a CRM outage differs, and that says nothing about the email.
+    if (!crmOtpSent && !crmReachable) {
+      return sendJson(res, 503, {
         ok: false,
         otpSent: false,
-        error: 'No account found for this email address. Please sign up first or check your email.'
+        error: 'I could not send a code just now. Please try again in a few minutes.'
       });
     }
 
-    return sendJson(res, 200, { ok: true, otpSent: true });
+    return sendJson(res, 200, {
+      ok: true,
+      otpSent: true,
+      message: 'If this email has a paid plan, I have sent it a 6-digit code. Check your inbox and spam folder.'
+    });
   }
 
   // API 3b-1: Customer Portal 6-Digit Login Code / OTP Verification
@@ -6631,13 +7559,24 @@ function getCachedDynamicDelta() {
       });
     }
 
-    const sessionToken = signSessionCookie(verifiedData.account_id, email);
+    // Audit P0-23: mark sessions proven by the 6-digit emailed code (amr: 'otp'). Sessions from a
+    // licence key (here or on other routes) carry no amr and cannot open the billing portal.
+    const sessionToken = signSessionCookie(
+      verifiedData.account_id,
+      email,
+      /^\d{6}$/.test(code) ? { amr: 'otp' } : {}
+    );
+    // Audit P1-3: plan, next charge date and amount, and refund eligibility, read from Stripe. Only for
+    // the emailed-code sign-in, the same proof the card, refund, resume and switch actions need.
+    const billing = /^\d{6}$/.test(code) && localAcc ? await buildPortalBillingSummary(localAcc) : null;
     const isHttps = PUBLIC_URL.startsWith('https://') || req.headers['x-forwarded-proto'] === 'https';
     return sendJson(
       res,
       200,
       {
         ...verifiedData,
+        ...(billing ? { cancelAtPeriodEnd: billing.cancelAtPeriodEnd } : {}),
+        billing,
         devices_used: localAcc && localAcc.devices instanceof Set ? localAcc.devices.size : 0,
         devices_max: MAX_DEVICES_PER_LICENSE,
         devices: localAcc ? listAccountDevices(localAcc) : [],
@@ -6848,24 +7787,49 @@ function getCachedDynamicDelta() {
       return sendJson(res, 401, { ok: false, error: 'invalid_credentials' });
     }
 
+    // Only report a cancel as done once Stripe (or the CRM) confirms it. A swallowed
+    // Stripe error used to return ok:true while the card kept renewing (audit P0-3).
+    const cancelFailedMessage =
+      'Cancel did not go through. Email support@sweeprdeepblock.com and I will cancel it for you by hand.';
+    let stripeConfirmed = false;
+    let currentPeriodEnd = null;
     if (record && record.stripe_subscription_id && STRIPE_SECRET_KEY) {
+      let updatedSub = null;
       try {
-        await stripeRequest('POST', `subscriptions/${encodeURIComponent(record.stripe_subscription_id)}`, {
+        updatedSub = await stripeRequest('POST', `subscriptions/${encodeURIComponent(record.stripe_subscription_id)}`, {
           cancel_at_period_end: 'true'
         });
-      } catch {}
-    }
-    if (record) {
+      } catch (err) {
+        console.error('[portal/cancel] Stripe cancel failed:', err?.status || '', err?.code || err?.message || 'unknown');
+      }
+      if (!updatedSub || updatedSub.cancel_at_period_end !== true) {
+        return sendJson(res, 502, { ok: false, error: 'stripe_cancel_failed', message: cancelFailedMessage });
+      }
+      stripeConfirmed = true;
       record.cancelAtPeriodEnd = true;
+      const periodEndSec = Number(updatedSub.current_period_end || updatedSub.items?.data?.[0]?.current_period_end || 0);
+      if (Number.isFinite(periodEndSec) && periodEndSec > 0) currentPeriodEnd = periodEndSec;
     }
 
     const cancelReason = typeof body?.reason === 'string' ? body.reason.trim().slice(0, 500) : '';
     const crmCancel = await crm.portalCancel(effectiveLookup, false, lookupKey, getClientIp(req), cancelReason);
     if (crmCancel.ok && crmCancel.data && crmCancel.data.ok) {
+      if (record) record.cancelAtPeriodEnd = true;
       return sendJson(res, 200, {
         ok: true,
         cancelAtPeriodEnd: true,
-        status: crmCancel.data.status || record?.status || 'active'
+        status: crmCancel.data.status || record?.status || 'active',
+        ...(currentPeriodEnd ? { currentPeriodEnd } : {})
+      });
+    }
+
+    if (stripeConfirmed) {
+      // Stripe is the billing source of truth; the subscription.updated webhook syncs the CRM.
+      return sendJson(res, 200, {
+        ok: true,
+        cancelAtPeriodEnd: true,
+        status: record.status,
+        ...(currentPeriodEnd ? { currentPeriodEnd } : {})
       });
     }
 
@@ -6873,7 +7837,286 @@ function getCachedDynamicDelta() {
       return sendJson(res, 404, { ok: false, error: 'subscription_not_found' });
     }
 
-    return sendJson(res, 200, { ok: true, cancelAtPeriodEnd: true, status: record.status });
+    if (record.status === 'trialing') {
+      // No-card trial with no Stripe subscription: nothing is billed, so nothing can renew.
+      record.cancelAtPeriodEnd = true;
+      return sendJson(res, 200, { ok: true, cancelAtPeriodEnd: true, status: record.status });
+    }
+
+    // An active paid record with no Stripe subscription, and the CRM did not confirm: nothing was cancelled.
+    return sendJson(res, 502, { ok: false, error: 'cancel_not_confirmed', message: cancelFailedMessage });
+  }
+
+  // Audit P0-23: open a Stripe Billing Portal session so a verified customer can update their card.
+  // Needs a saved Customer Portal configuration in the Stripe Dashboard; any Stripe error fails safe
+  // with a support message instead of a broken link.
+  if (req.method === 'POST' && pathname === '/api/portal/billing-session') {
+    if (!isSameOriginWriteRequest(req)) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'portal_billing_session', 10, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    if (!body || typeof body !== 'object' || Array.isArray(body)) {
+      return sendJson(res, 400, { ok: false, error: 'invalid_body' }, {}, req);
+    }
+    const billingFailedMessage =
+      'I could not open the card page. Email support@sweeprdeepblock.com and I will help you change your card.';
+    const noCardMessage =
+      'I could not find a card on this plan. If you pay for Sweepr DeepBlock, email support@sweeprdeepblock.com and I will help.';
+    const emailCodeMessage = 'To change your card, sign in with the code I email you.';
+    const wantsSwitch = body.flow === 'switch_plan';
+    const switchFailedMessage =
+      'I could not open the plan page. Email support@sweeprdeepblock.com and I will switch your plan for you.';
+    const codeRequiredMessage = wantsSwitch ? 'To switch plan, sign in with the code I email you.' : emailCodeMessage;
+    // Only a session proven by the emailed 6-digit code may open the card page. A licence key alone
+    // (shared across devices and family) is never enough, so body lookup/key fields are ignored here,
+    // and the lookup/key resolver used by other routes is deliberately not used (audit P1-3 shares
+    // this OTP-only resolver with the refund and resume routes).
+    const acc = await resolveOtpSessionAccount(req);
+    if (!acc) {
+      return sendJson(res, 401, { ok: false, error: 'email_code_required', message: codeRequiredMessage }, {}, req);
+    }
+    // past_due and unpaid are the customers whose renewal already failed: they need this most.
+    const BILLABLE_STATUSES = new Set(['active', 'trialing', 'past_due', 'unpaid']);
+    if (!BILLABLE_STATUSES.has(String(acc.status || ''))) {
+      return sendJson(res, 404, { ok: false, error: 'no_billing_account', message: noCardMessage }, {}, req);
+    }
+    if (!STRIPE_SECRET_KEY) {
+      return sendJson(res, 503, { ok: false, error: 'billing_unavailable', message: billingFailedMessage }, {}, req);
+    }
+    const CUSTOMER_ID_RE = /^cus_[A-Za-z0-9]+$/;
+    const customerOf = (obj) => {
+      const id = typeof obj?.customer === 'string' ? obj.customer : String(obj?.customer?.id || '');
+      return CUSTOMER_ID_RE.test(id) ? id : '';
+    };
+    // Audit P1-3: 'Switch plan' opens Stripe's own plan-change page, so Stripe changes the price and
+    // prorates. /api/portal/switch-plan is not used here: it changes the plan locally without billing.
+    // The subscription is found with the same anchors as the card flow (never a bare email search).
+    if (wantsSwitch) {
+      let switchSub = null;
+      try {
+        switchSub = await findPortalStripeSubscription(acc);
+      } catch (err) {
+        console.error('[portal/billing-session] Stripe plan lookup failed:', err?.status || '', err?.code || err?.message || 'unknown');
+      }
+      const switchCustomer = switchSub ? customerOf(switchSub) : '';
+      if (
+        !switchSub ||
+        !switchCustomer ||
+        String(switchSub.status || '') !== 'active' ||
+        switchSub.cancel_at_period_end ||
+        portalPlanFromStripeSub(switchSub, acc.plan) === 'suite_annual'
+      ) {
+        return sendJson(res, 404, { ok: false, error: 'switch_unavailable', message: switchFailedMessage }, {}, req);
+      }
+      let switchSession = null;
+      try {
+        switchSession = await stripeRequest('POST', 'billing_portal/sessions', {
+          customer: switchCustomer,
+          return_url: `${resolveTrustedOrigin(req)}/login`,
+          flow_data: {
+            type: 'subscription_update',
+            subscription_update: { subscription: switchSub.id },
+            after_completion: { type: 'redirect', redirect: { return_url: `${resolveTrustedOrigin(req)}/login?switched=1` } }
+          }
+        });
+      } catch (err) {
+        console.error('[portal/billing-session] Stripe plan switch session failed:', err?.status || '', err?.code || err?.message || 'unknown');
+      }
+      const switchUrl = String(switchSession?.url || '');
+      if (!/^https:\/\/[^\s]+$/.test(switchUrl)) {
+        return sendJson(res, 502, { ok: false, error: 'switch_session_failed', message: switchFailedMessage }, {}, req);
+      }
+      return sendJson(res, 200, { ok: true, url: switchUrl }, {}, req);
+    }
+    let customerId = CUSTOMER_ID_RE.test(String(acc.stripe_customer_id || '')) ? String(acc.stripe_customer_id) : '';
+    try {
+      if (!customerId && acc.stripe_subscription_id) {
+        const sub = await stripeRequest('GET', `subscriptions/${encodeURIComponent(acc.stripe_subscription_id)}`);
+        customerId = customerOf(sub);
+      }
+      // No stored ids (for example an account rebuilt from the CRM): anchor on the licence this
+      // account owns, never on a bare email search (one email can map to several Stripe customers).
+      const accKey = String(acc.licenseKey || '').trim().toUpperCase();
+      if (!customerId && HIGH_ENTROPY_LICENSE_KEY_RE.test(accKey)) {
+        const accEmail = String(acc.email || '').trim().toLowerCase();
+        const found = await stripeRequest('GET', 'subscriptions/search', {
+          query: `metadata['license_key']:'${accKey}'`,
+          limit: 20
+        });
+        const subs = Array.isArray(found?.data) ? found.data : [];
+        const match = subs.find((s) => {
+          if (String(s?.metadata?.license_key || '').trim().toUpperCase() !== accKey) return false;
+          if (!BILLABLE_STATUSES.has(String(s?.status || ''))) return false;
+          const metaEmail = String(s?.metadata?.email || '').trim().toLowerCase();
+          if (metaEmail && metaEmail !== accEmail) return false;
+          return Boolean(customerOf(s));
+        });
+        if (match) customerId = customerOf(match);
+      }
+    } catch (err) {
+      console.error('[portal/billing-session] Stripe customer lookup failed:', err?.status || '', err?.code || err?.message || 'unknown');
+    }
+    if (!customerId) {
+      return sendJson(res, 404, { ok: false, error: 'no_billing_account', message: noCardMessage }, {}, req);
+    }
+    let portalSession = null;
+    try {
+      portalSession = await stripeRequest('POST', 'billing_portal/sessions', {
+        customer: customerId,
+        return_url: `${resolveTrustedOrigin(req)}/login`,
+        flow_data: {
+          type: 'payment_method_update',
+          after_completion: { type: 'redirect', redirect: { return_url: `${resolveTrustedOrigin(req)}/login` } }
+        }
+      });
+    } catch (err) {
+      console.error('[portal/billing-session] Stripe portal session failed:', err?.status || '', err?.code || err?.message || 'unknown');
+    }
+    const portalUrl = String(portalSession?.url || '');
+    if (!/^https:\/\/[^\s]+$/.test(portalUrl)) {
+      return sendJson(res, 502, { ok: false, error: 'billing_session_failed', message: billingFailedMessage }, {}, req);
+    }
+    return sendJson(res, 200, { ok: true, url: portalUrl }, {}, req);
+  }
+
+  // Audit P1-3: 'Request refund' opens a billing ticket with the order ID. Only for an emailed-code
+  // session and a paid order under 14 days old. The refund itself stays my decision, made by hand.
+  // Lookup/key/email fields in the body are never read: the account comes from the OTP session only.
+  if (req.method === 'POST' && pathname === '/api/portal/refund-request') {
+    if (!isSameOriginWriteRequest(req)) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'portal_refund_request', 5, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    const refundFailedMessage =
+      'I could not send your request. Email support@sweeprdeepblock.com with your order number and I will help.';
+    const acc = await resolveOtpSessionAccount(req);
+    if (!acc) {
+      return sendJson(
+        res,
+        401,
+        { ok: false, error: 'email_code_required', message: 'To ask for a refund, sign in with the code I email you.' },
+        {},
+        req
+      );
+    }
+    const accEmail = String(acc.email || '').trim().toLowerCase();
+    if (!checkRateLimit(req, `portal_refund_email:${accEmail}`, 3, 86400000, false)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded', message: refundFailedMessage }, {}, req);
+    }
+    const summary = await buildPortalBillingSummary(acc);
+    const order = summary?.latestOrder || null;
+    if (!order || !order.invoiceId) {
+      return sendJson(res, 404, { ok: false, error: 'no_recent_order', message: refundFailedMessage }, {}, req);
+    }
+    if (!summary.refundEligible) {
+      return sendJson(
+        res,
+        403,
+        {
+          ok: false,
+          error: 'refund_window_closed',
+          message: 'This order is more than 14 days old, so I cannot refund it from here. Email support@sweeprdeepblock.com if something went wrong.'
+        },
+        {},
+        req
+      );
+    }
+    const requested = Array.isArray(acc.refundRequestedInvoiceIds) ? acc.refundRequestedInvoiceIds : [];
+    if (requested.includes(order.invoiceId)) {
+      return sendJson(res, 200, { ok: true, alreadyRequested: true, orderId: order.id }, {}, req);
+    }
+    const ticketResult = await submitSupportTicket({
+      project_id: 'deepblock',
+      email: accEmail,
+      name: typeof acc.name === 'string' ? acc.name.slice(0, 120) : '',
+      subject: `Refund request: order ${order.id}`.slice(0, 200),
+      message: [
+        'Refund request from the customer portal (/login).',
+        `Order: ${order.id}`,
+        `Stripe invoice: ${order.invoiceId}`,
+        `Paid: ${order.amountFormatted || 'amount not shown'} on ${new Date(order.paidAt * 1000).toISOString().slice(0, 10)}`,
+        `Plan: ${summary.planLabel}`,
+        `Account: ${acc.crm_account_id || acc.id || 'unknown'}`
+      ].join('\n'),
+      category: 'billing',
+      os: 'web_portal'
+    });
+    if (!ticketResult.body || ticketResult.body.ok !== true) {
+      return sendJson(res, 503, { ok: false, error: 'refund_request_failed', message: refundFailedMessage }, {}, req);
+    }
+    acc.refundRequestedInvoiceIds = [...requested, order.invoiceId].slice(-20);
+    return sendJson(
+      res,
+      200,
+      { ok: true, orderId: order.id, ticket_number: ticketResult.body.ticket_number || null },
+      {},
+      req
+    );
+  }
+
+  // Audit P1-3: 'Resume auto-renew' undoes a scheduled cancel. Turning billing back on needs an
+  // emailed-code session (a shared licence key is not enough), and only Stripe's answer counts.
+  // Lookup/key/email fields in the body are never read: the account comes from the OTP session only.
+  if (req.method === 'POST' && pathname === '/api/portal/resume') {
+    if (!isSameOriginWriteRequest(req)) {
+      return sendJson(res, 403, { ok: false, error: 'cross_origin_forbidden' }, {}, req);
+    }
+    if (!checkRateLimit(req, 'portal_resume', 10, 60000)) {
+      return sendJson(res, 429, { ok: false, error: 'rate_limit_exceeded' }, {}, req);
+    }
+    const body = await readBody(req);
+    if (body && body.__tooLarge) return sendJson(res, 413, { ok: false, error: 'payload_too_large' }, {}, req);
+    const resumeFailedMessage =
+      'I could not turn renewal back on. Email support@sweeprdeepblock.com and I will do it for you.';
+    const acc = await resolveOtpSessionAccount(req);
+    if (!acc) {
+      return sendJson(
+        res,
+        401,
+        { ok: false, error: 'email_code_required', message: 'To turn renewal back on, sign in with the code I email you.' },
+        {},
+        req
+      );
+    }
+    if (!STRIPE_SECRET_KEY) {
+      return sendJson(res, 503, { ok: false, error: 'billing_unavailable', message: resumeFailedMessage }, {}, req);
+    }
+    let sub = null;
+    try {
+      sub = await findPortalStripeSubscription(acc);
+    } catch (err) {
+      console.error('[portal/resume] Stripe lookup failed:', err?.status || '', err?.code || err?.message || 'unknown');
+    }
+    if (!sub || !['active', 'trialing', 'past_due'].includes(String(sub.status || ''))) {
+      return sendJson(res, 404, { ok: false, error: 'resume_unavailable', message: resumeFailedMessage }, {}, req);
+    }
+    if (sub.cancel_at_period_end) {
+      let updated = null;
+      try {
+        updated = await stripeRequest('POST', `subscriptions/${encodeURIComponent(sub.id)}`, {
+          cancel_at_period_end: 'false'
+        });
+      } catch (err) {
+        console.error('[portal/resume] Stripe resume failed:', err?.status || '', err?.code || err?.message || 'unknown');
+      }
+      if (!updated || updated.cancel_at_period_end !== false) {
+        return sendJson(res, 502, { ok: false, error: 'stripe_resume_failed', message: resumeFailedMessage }, {}, req);
+      }
+    }
+    acc.cancelAtPeriodEnd = false;
+    // The customer.subscription.updated webhook reports 'cancellation_reactivated'; this sync only
+    // clears a CRM-side cancel flag and never creates an invoice.
+    syncSubscriptionWithSweeprCrm(acc, { skipInvoice: true, notes: 'Renewal resumed in the customer portal' }).catch(() => {});
+    const billing = await buildPortalBillingSummary(acc);
+    return sendJson(res, 200, { ok: true, cancelAtPeriodEnd: false, billing }, {}, req);
   }
 
   // Automation A4 + Phase 3 Step 3.3: In-Portal & In-Extension 1-Click Plan Switch & Escalating D30/D60/D90 Win-Back (Zero Emails)
@@ -6982,7 +8225,8 @@ function getCachedDynamicDelta() {
             error: 'billing_upgrade_required',
             currentPlan,
             targetPlan,
-            checkoutUrl: `/order?plan=${encodeURIComponent(targetPlan)}`,
+            // Audit P1-4: /order would start a second subscription; send upgrades to the portal switch.
+            checkoutUrl: `/login?switch=${encodeURIComponent(targetPlan)}`,
             message: 'Upgrading to a higher-tier plan requires verified Stripe billing checkout.'
           },
           {},
@@ -7001,12 +8245,12 @@ function getCachedDynamicDelta() {
     }).catch(() => {});
     const confirmMsg =
       targetPlan === 'suite_annual'
-        ? `Upgraded to Sweepr Complete Security Suite (${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr: Deepblock Pro + Sweepr VPN + Sweepr Cleaner)`
+        ? `Upgraded to Sweepr Complete Security Suite (${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr: Sweepr DeepBlock Pro + Sweepr VPN + Sweepr Cleaner)`
         : targetPlan === 'six_month'
-        ? `Switched to 6-Month Plan (${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, Total Tab & RAM Tamer included)`
+        ? `Switched to 6-Month Plan (${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, Tab & RAM Tamer included)`
         : targetPlan === 'monthly'
-        ? `Switched to Monthly Plan (${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, Total Tab & RAM Tamer included)`
-        : `Switched to Annual Plan (${formatGbp(GBP_PLAN_PRICES.annual)}/yr, Total Tab & RAM Tamer included)`;
+        ? `Switched to Monthly Plan (${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, Tab & RAM Tamer included)`
+        : `Switched to Annual Plan (${formatGbp(GBP_PLAN_PRICES.annual)}/yr, Tab & RAM Tamer included)`;
     return sendJson(res, 200, {
       ok: true,
       plan: acc.plan,
@@ -7500,7 +8744,7 @@ function getCachedDynamicDelta() {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="robots" content="noindex, nofollow">
-  <title>Link Device via QR — SWEEPR Deepblock Pro</title>
+  <title>Link a device by QR | Sweepr DeepBlock Pro</title>
   <link rel="icon" type="image/svg+xml" href="/logo.svg">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=20261122">
 </head>
@@ -7509,7 +8753,7 @@ function getCachedDynamicDelta() {
     <div class="flex items-center gap-3">
       <div class="w-11 h-11 rounded-2xl bg-emerald-500/15 border border-emerald-500/40 flex items-center justify-center text-xl">🛡️</div>
       <div>
-        <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">SWEEPR Deepblock Pro</div>
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-400">Sweepr DeepBlock Pro</div>
         <h1 class="text-xl font-black tracking-tight">${mode === 'approve' ? 'Approve Browser via QR' : 'Link Device to Pro'}</h1>
       </div>
     </div>
@@ -7547,7 +8791,7 @@ function getCachedDynamicDelta() {
         ? `
       <div id="redeemContainer" class="space-y-4">
         <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl p-4 text-sm text-slate-300">
-          Tap below to link this device to your <strong>SWEEPR Deepblock Pro</strong> subscription (up to 5 devices total).
+          Tap below to link this device to your <strong>Sweepr DeepBlock Pro</strong> subscription (up to 5 devices total).
         </div>
         <div id="redeemStatus" class="hidden text-xs font-bold rounded-xl p-3"></div>
         <button id="redeemBtn" type="button" class="w-full py-3.5 px-5 rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-slate-950 font-black text-sm shadow-lg cursor-pointer">
@@ -7562,7 +8806,7 @@ function getCachedDynamicDelta() {
         </div>
       </div>
       `
-        : `<div class="text-sm text-slate-400">Scan a valid SWEEPR Deepblock QR code from your Customer Portal or browser extension.</div>`
+        : `<div class="text-sm text-slate-400">Scan a valid Sweepr DeepBlock QR code from your Customer Portal or browser extension.</div>`
     }
   </div>
   <script>
@@ -7725,77 +8969,18 @@ function getCachedDynamicDelta() {
     if (!data || !isValidEmail(String(data.email || '').trim()) || !data.subject || !data.message) {
       return sendJson(res, 400, { ok: false, error: 'email_subject_and_message_required' }, {}, req);
     }
+    const supportContextBlock = buildSupportContextBlock(data);
     const ticketPayload = {
       project_id: 'deepblock',
       email: String(data.email).trim().toLowerCase(),
       name: typeof data.name === 'string' ? data.name.trim().slice(0, 120) : '',
       subject: String(data.subject).slice(0, 200),
-      message: String(data.message).slice(0, 4000),
+      message: String(data.message).slice(0, 4000 - supportContextBlock.length) + supportContextBlock,
       category: typeof data.category === 'string' ? data.category.slice(0, 64) : 'general',
-      os: typeof data.os === 'string' ? data.os.slice(0, 64) : 'browser_extension'
+      os: cleanSupportContextValue(data.os).slice(0, 64) || 'browser_extension'
     };
-    const crmRes = await requestSweeprCrm('/api/support/contact', {
-      method: 'POST',
-      body: ticketPayload
-    });
-    const fallbackTicketNo = 'DB-' + crypto.randomInt(100000, 999999);
-    if (crmRes.ok) {
-      return sendJson(
-        res,
-        200,
-        {
-          ok: true,
-          ticket_number: crmRes.data?.ticket_number || crmRes.data?.id || fallbackTicketNo,
-          ...(crmRes.data && typeof crmRes.data === 'object' ? crmRes.data : {})
-        },
-        {},
-        req
-      );
-    }
-
-    try {
-      let existingQueue = [];
-      if (fs.existsSync(SUPPORT_DLQ_FILE)) {
-        try {
-          const parsed = JSON.parse(fs.readFileSync(SUPPORT_DLQ_FILE, 'utf8'));
-          if (Array.isArray(parsed)) existingQueue = parsed;
-        } catch {}
-      }
-      existingQueue.push({
-        ticket_number: fallbackTicketNo,
-        queuedAt: new Date().toISOString(),
-        crmStatus: crmRes.status || 0,
-        payload: ticketPayload
-      });
-      fs.mkdirSync(path.dirname(SUPPORT_DLQ_FILE), { recursive: true });
-      const tmpDlq = `${SUPPORT_DLQ_FILE}.tmp`;
-      fs.writeFileSync(tmpDlq, JSON.stringify(existingQueue, null, 2), 'utf8');
-      fs.renameSync(tmpDlq, SUPPORT_DLQ_FILE);
-      return sendJson(
-        res,
-        202,
-        {
-          ok: true,
-          queued: true,
-          ticket_number: fallbackTicketNo,
-          message: 'Support request queued for delivery.'
-        },
-        {},
-        req
-      );
-    } catch {
-      return sendJson(
-        res,
-        503,
-        {
-          ok: false,
-          error: 'support_unavailable',
-          message: 'Support ticketing is temporarily unavailable. Please try again shortly.'
-        },
-        {},
-        req
-      );
-    }
+    const ticketResult = await submitSupportTicket(ticketPayload);
+    return sendJson(res, ticketResult.status, ticketResult.body, {}, req);
   }
 
   function extractClientTelemetryMeta(req, props = {}, osFallback = '') {
@@ -8214,7 +9399,7 @@ function getCachedDynamicDelta() {
   }
 
   // Single-pass canonical URL & consolidation normalizer (prevents 2-hop/3-hop chains, /<dir>/index duplicates, and SWEEPR case bypasses)
-  const STATIC_ASSET_EXT_RE = /\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?|ttf|eot|xml|txt|json|webmanifest|exe|apk|command|zip|xpi|mobileconfig|idsig|nupkg)$/i;
+  const STATIC_ASSET_EXT_RE = /\.(?:css|js|svg|png|jpe?g|webp|ico|woff2?|ttf|eot|xml|txt|json|webmanifest|exe|apk|command|zip|xpi|mobileconfig|idsig|nupkg|mp4|webm|vtt)$/i;
   if (
     (req.method === 'GET' || req.method === 'HEAD') &&
     !parsedUrl.pathname.startsWith('/api/') &&
@@ -8273,7 +9458,7 @@ function getCachedDynamicDelta() {
       return res.end();
     }
   }
-  // First-Party GA4 Script & Measurement Proxy (/metrics/js, /metrics/g/collect, /metrics/collect, /metrics/_/, /api/analytics/event)
+  // First-Party GA4 Script & Measurement Proxy (/metrics/js, /metrics/g/collect, /metrics/collect, /metrics/_/, /api/analytics/event). Google gets a /24 or /48 IP prefix and allowlisted URL params only (TR-97).
   if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/metrics/js') {
     const tagId = (parsedUrl.searchParams.get('id') || 'G-01MNBQSL9K').replace(/[^A-Za-z0-9_-]/g, '');
     try {
@@ -8312,20 +9497,31 @@ function getCachedDynamicDelta() {
   ) {
     try {
       const ua = String(req.headers['user-agent'] || '');
-      if (!BOT_UA_RE.test(ua)) {
+      if (!BOT_UA_RE.test(ua) && !(HONOR_GPC && String(req.headers['sec-gpc'] || '').trim() === '1')) {
         const rawPost = req.method === 'POST' ? await readRawBody(req, 64 * 1024).catch(() => '') : '';
-        const clientIp = getClientIp(req);
+        const anonIp = truncateIpForAnalytics(getClientIp(req));
         const qs = new URLSearchParams(parsedUrl.search || '');
-        if (clientIp && !qs.has('_uip')) qs.set('_uip', clientIp);
+        scrubAnalyticsParams(qs, 1000);
+        if (anonIp) qs.set('_uip', anonIp);
+        const cleanPost = rawPost
+          ? String(rawPost)
+              .split('\n')
+              .map((line) => {
+                if (!line) return line;
+                const lp = new URLSearchParams(line);
+                return scrubAnalyticsParams(lp, 1000) ? lp.toString() : line;
+              })
+              .join('\n')
+          : '';
         const targetUrl = `https://region1.google-analytics.com/g/collect?${qs.toString()}`;
         fetch(targetUrl, {
           method: req.method,
           headers: {
             'User-Agent': ua || 'Mozilla/5.0',
             'Content-Type': req.headers['content-type'] || 'text/plain;charset=UTF-8',
-            'X-Forwarded-For': clientIp
+            ...(anonIp ? { 'X-Forwarded-For': anonIp } : {})
           },
-          body: req.method === 'POST' && rawPost ? rawPost : undefined,
+          body: req.method === 'POST' && cleanPost ? cleanPost : undefined,
           signal: AbortSignal.timeout(3000)
         }).catch(() => {});
       }
@@ -8372,7 +9568,10 @@ function getCachedDynamicDelta() {
     if (!eventName) return sendJson(res, 400, { ok: false });
     const params = body.params && typeof body.params === 'object' ? body.params : {};
     const clientIp = getClientIp(req);
+    const anonIp = truncateIpForAnalytics(clientIp);
     const ua = String(req.headers['user-agent'] || 'Mozilla/5.0');
+    const gpcSignal = HONOR_GPC && (String(req.headers['sec-gpc'] || '').trim() === '1' || body.gpc === true);
+    const gaConsented = body.consent === 'granted' && !gpcSignal;
     const gaCookieMatch = String(req.headers.cookie || '').match(/(?:^|;\s*)_ga=GA\d+\.\d+\.(\d+\.\d+)/);
     const cid = String(
       body.clientId ||
@@ -8384,11 +9583,14 @@ function getCachedDynamicDelta() {
       tid: 'G-01MNBQSL9K',
       cid,
       en: eventName,
-      dl: String(body.url || `${PUBLIC_URL}${body.path || '/'}`).slice(0, 300),
-      dt: String(body.title || 'SWEEPR Deepblock').slice(0, 120),
-      _uip: clientIp
+      dl: sanitizeAnalyticsUrl(body.url || `${PUBLIC_URL}${body.path || '/'}`, 300) || `${PUBLIC_URL}/`,
+      dt: String(body.title || 'SWEEPR Deepblock').slice(0, 120)
     });
-    if (body.referrer) gaQs.set('dr', String(body.referrer).slice(0, 300));
+    if (anonIp) gaQs.set('_uip', anonIp);
+    if (body.referrer) {
+      const cleanRef = sanitizeAnalyticsUrl(body.referrer, 300);
+      if (cleanRef) gaQs.set('dr', cleanRef);
+    }
     for (const [k, v] of Object.entries(params)) {
       const cleanKey = String(k).replace(/[^a-zA-Z0-9_]/g, '').slice(0, 32);
       if (!cleanKey || v === undefined || v === null) continue;
@@ -8399,11 +9601,13 @@ function getCachedDynamicDelta() {
       }
     }
     if (!BOT_UA_RE.test(ua)) {
-      fetch(`https://region1.google-analytics.com/g/collect?${gaQs.toString()}`, {
-        method: 'POST',
-        headers: { 'User-Agent': ua, 'X-Forwarded-For': clientIp },
-        signal: AbortSignal.timeout(3000)
-      }).catch(() => {});
+      if (gaConsented) {
+        fetch(`https://region1.google-analytics.com/g/collect?${gaQs.toString()}`, {
+          method: 'POST',
+          headers: { 'User-Agent': ua, ...(anonIp ? { 'X-Forwarded-For': anonIp } : {}) },
+          signal: AbortSignal.timeout(3000)
+        }).catch(() => {});
+      }
 
       reportToSweeprCrm('/v1/telemetry/event', {
         event_name: `ga4_${eventName}`,
@@ -8437,6 +9641,39 @@ function getCachedDynamicDelta() {
     }).catch(() => {});
   };
 
+  // P1-33: live SHA-256 of the offline ZIP, hashed from the file actually served (it is rebuilt by
+  // build-store-packages and the OTA git-deployer, so a hash typed into HTML would go stale).
+  // Sits before the download telemetry block so a checksum fetch is never counted as a download.
+  // Only ever hashes this one fixed path: no part of the request picks the file.
+  if ((req.method === 'GET' || req.method === 'HEAD') && pathname === '/download/sweepr-deepblock-extension.zip.sha256') {
+    const zipPath = path.join(WEBSITE_DIR, 'sweepr-deepblock-extension.zip');
+    return fs.stat(zipPath, (statErr, st) => {
+      if (statErr || !st.isFile()) return sendNotFoundPage(req, res);
+      const sendSha = (hex) => {
+        const body = `${hex}  sweepr-deepblock-extension.zip\n`;
+        res.writeHead(200, {
+          'Content-Type': 'text/plain; charset=utf-8',
+          'Cache-Control': 'no-cache',
+          'X-Robots-Tag': 'noindex, nofollow',
+          'X-Content-Type-Options': 'nosniff',
+          'Content-Length': String(Buffer.byteLength(body, 'utf8'))
+        });
+        return res.end(req.method === 'HEAD' ? undefined : body);
+      };
+      const key = `${st.size}:${st.mtimeMs}`;
+      if (zipSha256Cache && zipSha256Cache.key === key) return sendSha(zipSha256Cache.hex);
+      const hash = crypto.createHash('sha256');
+      fs.createReadStream(zipPath)
+        .on('error', () => { if (!res.headersSent) sendNotFoundPage(req, res); })
+        .on('data', (chunk) => hash.update(chunk))
+        .on('end', () => {
+          const hex = hash.digest('hex');
+          zipSha256Cache = { key, hex };
+          sendSha(hex);
+        });
+    });
+  }
+
   // Resolve target file for static assets and programmatic SEO landing pages
   if (req.method === 'GET' && pathname.startsWith('/download/') && !BOT_UA_RE.test(String(req.headers['user-agent'] || ''))) {
     const dlOs = pathname.endsWith('.exe')
@@ -8459,38 +9696,23 @@ function getCachedDynamicDelta() {
   ) {
     const mdBody =
       pathname === '/ai-info'
-        ? [
-            '# Sweepr DeepBlock Brand Fact Sheet & Specs',
-            '',
-            'Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.',
-            '',
-            '## Verified Product and Entity Facts',
-            `- **Developer & Legal Entity:** Benjamin Cook (UK sole trader, trading as Sweepr DeepBlock, support@sweeprdeepblock.com)`,
-            `- **Current Version:** v${BUNDLED_MANIFEST_VERSION} (Manifest V3)`,
-            '- **Static & Live Rules:** 36,019 static rules across 5 rulesets + 100 live OTA rules',
-            '- **Cookie Pop-Up Handling:** Auto-clicks Reject All across 160 CMP frameworks with scroll restoration',
-            '- **URL Tracker Stripping:** Strips 229 tracking query parameters at the network layer',
-            '- **Tab Memory Management:** Total Tab and RAM Tamer sleeps idle tabs after 10 minutes via tabs.discard',
-            `- **Trial & Pricing:** 7-day no-card full Pro trial; ${formatGbp(GBP_PLAN_PRICES.introMonthly)} first month then ${formatGbp(GBP_PLAN_PRICES.monthly)}/mo, ${formatGbp(GBP_PLAN_PRICES.sixMonth)}/6 mo, ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat, or ${formatGbp(GBP_PLAN_PRICES.suiteAnnual)}/yr Complete Suite across ${MAX_DEVICES_PER_LICENSE} devices`,
-            '- **Refunds & Cancellation:** 14-day full refund handled in 1 business day; 1-click cancel in /login',
-            '- **Supported Browsers:** Live on Chrome, Microsoft Edge, Brave, Opera, and Firefox (Desktop & Android). Apple Safari is in App Store review.',
-            '- **Verification Links:** [8/8 Test Lab](https://sweeprdeepblock.com/tools/test-lab) | [Benchmarks](https://sweeprdeepblock.com/benchmarks)',
-            ''
-          ].join('\n')
+        ? renderFactSheetMarkdown(FACT_SHEET)
         : [
             `# Sweepr DeepBlock v${BUNDLED_MANIFEST_VERSION} Benchmarks & Manifest V3 Architecture`,
             '',
             'Sweepr DeepBlock blocks YouTube and web ads, rejects cookie pop-ups, strips link trackers, and sleeps idle browser tabs.',
             '',
-            '## Verified Benchmarks (v1.4.1)',
+            '## Rule inventory (v1.4.1)',
             '| Metric | Value | Scope |',
             '| --- | --- | --- |',
             '| Static DNR Rules | 36,019 (5 rulesets) | EasyList ads/trackers, EasyPrivacy, Regional DE/FR/ES, Cryptominers, Query Transform |',
             '| Live OTA Rules | 100 | Synced via /api/filters/delta |',
             '| Cookie Auto-Reject | 160 CMP frameworks | Automated Reject All + scroll restoration |',
             '| URL Tracker Stripping | 229 parameters | utm_*, fbclid, gclid, msclkid, ttclid |',
-            '| Anti-Detection Test Lab | 8/8 checks passed | https://sweeprdeepblock.com/tools/test-lab |',
             `| Pricing & Devices | ${formatGbp(GBP_PLAN_PRICES.annual)}/yr flat (${MAX_DEVICES_PER_LICENSE} devices) | 7-day no-card Pro trial, 14-day refund |`,
+            '',
+            '## Measured results',
+            'Not published yet. Measured memory (MB), requests blocked and page load time (ms) per site, extension off and on, will be added with the date and Chrome version.',
             '',
             '## Machine-Readable Exports',
             '- CSV Export: https://sweeprdeepblock.com/api/benchmarks.csv',
@@ -8576,8 +9798,10 @@ function getCachedDynamicDelta() {
       !reqPlat &&
       /chrome\/|chromium\//i.test(uaLower) &&
       !/edg\/|firefox\/|fxios\//i.test(uaLower);
+    // ?platform=android shows the download page (Firefox for Android steps; download.html handles it).
+    // The .apk is only sent for ?platform=apk, ?direct=1 on Android, or /download/SWEEPRDeepblock.apk.
     const wantsAndroidBinary =
-      !isBot && (reqPlat === 'android' || reqPlat === 'apk' || (isDirect && isAndroidReq));
+      !isBot && (reqPlat === 'apk' || (isDirect && isAndroidReq));
     const isGetOrHead = req.method === 'GET' || req.method === 'HEAD';
 
     if (isGetOrHead && !isBot && (reqStore === 'firefox' || (isAutoInstall && isFirefoxBrowser))) {

@@ -6,9 +6,13 @@ import { fileURLToPath } from 'node:url';
 
 const CACHE = path.dirname(fileURLToPath(import.meta.url));
 const OUT = path.join(CACHE, '..', 'sweepr-audit-report.html');
-const COMMIT = '9cff722';
-const BRANCH = 'audit-regrade-2026-12-04';
-const AUDIT_DATE = '4 Dec 2026';
+const COMMIT = '94b25a4';
+const BRANCH = 'roadmap-impl';
+const AUDIT_DATE = '5 Dec 2026';
+const BASE_COMMIT = '9cff722';
+const BASE_BRANCH = 'audit-regrade-2026-12-04';
+const BASE_DATE = '4 Dec 2026';
+const IMPL = fs.existsSync(path.join(CACHE, 'implementation.json')) ? JSON.parse(fs.readFileSync(path.join(CACHE, 'implementation.json'), 'utf8')) : null;
 
 const rd = (n) => JSON.parse(fs.readFileSync(path.join(CACHE, n), 'utf8'));
 const summary = rd('summary.json');
@@ -43,6 +47,7 @@ const pages = manifest.pages.map((mp) => {
     uxLawIssues: p.uxLawIssues.filter((x) => x.status !== 'Pass'), responsive: p.responsive,
     privacyPricing: p.privacyPricing, lifecycle: p.lifecycle, technicalSeo: p.technicalSeo,
     deleteList: p.deleteList, registryConflicts: p.registryConflicts, actions: p.actions,
+    baselineGrade: p.baselineGrade || p.grade, gradeHistory: p.gradeHistory || [], resolved: p.resolved || [],
   };
 });
 if (pages.length !== 142) throw new Error('expected 142 pages, got ' + pages.length);
@@ -50,7 +55,7 @@ if (pages.length !== 142) throw new Error('expected 142 pages, got ' + pages.len
 const digestLines = digest.split('\n').filter((l) => /^(#|- )/.test(l));
 
 const data = {
-  meta: { commit: COMMIT, branch: BRANCH, date: AUDIT_DATE, counts: manifest.counts, notInRepo: manifest.notInRepo, notPages: manifest.notPages },
+  meta: { commit: COMMIT, branch: BRANCH, date: AUDIT_DATE, baseCommit: BASE_COMMIT, baseBranch: BASE_BRANCH, baseDate: BASE_DATE, counts: manifest.counts, notInRepo: manifest.notInRepo, notPages: manifest.notPages },
   rubric, summary, scorecards, actions, consistency, journeys, tribunal,
   verification: {
     checked: verification.checked, evidenceSpotChecks: verification.evidenceSpotChecks, evidenceCorrected: verification.evidenceCorrected,
@@ -58,7 +63,7 @@ const data = {
     vagueFixesRewritten: verification.vagueFixesRewritten, verdict: verification.verdict,
   },
   registry: { protectedWinners: registry.protectedWinners, held: registry.pruneGateHeldRoutes, changelog: registry.changelog.length, seo: registry.seo.length, crm: registry.crmHooks.length },
-  digest: digestLines, pages,
+  digest: digestLines, pages, impl: IMPL,
 };
 const json = JSON.stringify(data).replace(/<\//g, '<\\/').replace(/<!--/g, '<\\!--');
 
@@ -66,6 +71,7 @@ const CSS = `
 :root{--fg:#1f2328;--muted:#57606a;--line:#d0d7de;--bg:#fff;--soft:#f6f8fa;--accent:#1d4ed8;--accent-soft:#e8eefc;
 --gA:#15803d;--gB:#0f766e;--gC:#fcd34d;--gCfg:#422006;--gD:#c2410c;--gF:#b91c1c}
 *{box-sizing:border-box}
+.stp{display:inline-block;padding:1px 8px;border-radius:999px;font-size:.8rem;font-weight:700;border:1px solid}.stp-done{background:#dcfce7;color:#14532d;border-color:#86efac}.stp-blocked{background:#fef3c7;color:#713f12;border-color:#fcd34d}.stp-partial{background:#e0f2fe;color:#0c4a6e;border-color:#7dd3fc}.stp-in_progress{background:#ede9fe;color:#3b0764;border-color:#c4b5fd}.stp-todo{background:#f6f8fa;color:#57606a;border-color:#d0d7de}.progress{height:10px;background:#eef1f4;border-radius:999px;overflow:hidden;display:flex}.progress span{display:block;height:100%}.impl-note{border-left:3px solid #86efac;background:#f0fdf4;padding:8px 12px;margin:8px 0;border-radius:4px;font-size:.92rem}
 html{scroll-behavior:auto;-webkit-text-size-adjust:100%}
 body{overflow-wrap:break-word;margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--fg);background:var(--bg)}
 a{color:var(--accent)} a:hover{text-decoration-thickness:2px}
@@ -198,7 +204,22 @@ function client() {
   const S = D.summary, M = S.metrics;
 
   // ---------- Header / method ----------
-  $('#hdr').innerHTML = `Audit of the repository at commit <span class="mono">${esc(D.meta.commit)}</span> on branch <span class="mono">${esc(D.meta.branch)}</span>, ${esc(D.meta.date)}; rendered at 1440/768/390 on a local server.`;
+  $('#hdr').innerHTML = `Audit of the repository at commit <span class="mono">${esc(D.meta.baseCommit)}</span> on branch <span class="mono">${esc(D.meta.baseBranch)}</span>, ${esc(D.meta.baseDate)}, rendered at 1440/768/390 on a local server. Re-graded after the roadmap run at commit <span class="mono">${esc(D.meta.commit)}</span> on branch <span class="mono">${esc(D.meta.branch)}</span>, ${esc(D.meta.date)} (not deployed; no re-render).`;
+
+  const STL = { done: 'Done', blocked: 'Blocked (owner step)', partial: 'Partly done', in_progress: 'In progress', todo: 'Not started' };
+  const STP = (st) => `<span class="stp stp-${esc(st || 'todo')}">${esc(STL[st || 'todo'] || st)}</span>`;
+  function implPanel() {
+    const I = D.impl; if (!I) return '';
+    const c = { done: 0, blocked: 0, partial: 0, in_progress: 0, todo: 0 };
+    D.actions.forEach((a) => { c[a.status || 'todo'] = (c[a.status || 'todo'] || 0) + 1; });
+    const n = D.actions.length, w = (k) => (100 * c[k] / n).toFixed(2) + '%';
+    const b = I.baseline || {};
+    return `<div class="card soft" id="impl-panel" style="margin:16px 0"><h3 style="margin-top:0">Implementation progress (roadmap run started ${esc(I.startedAt || '')})</h3>
+    <div class="progress" role="img" aria-label="${c.done} done, ${c.partial} partly done, ${c.blocked} blocked, ${c.in_progress} in progress, ${c.todo} not started of ${n}"><span style="width:${w('done')};background:#16a34a"></span><span style="width:${w('partial')};background:#38bdf8"></span><span style="width:${w('blocked')};background:#f59e0b"></span><span style="width:${w('in_progress')};background:#a78bfa"></span></div>
+    <p class="small" style="margin:8px 0">${STP('done')} ${c.done} &nbsp; ${STP('partial')} ${c.partial} &nbsp; ${STP('blocked')} ${c.blocked} &nbsp; ${STP('in_progress')} ${c.in_progress} &nbsp; ${STP('todo')} ${c.todo} &nbsp;of ${n} actions. Last updated ${esc(I.updatedAt || '')}.</p>
+    ${b.overallGrade ? `<p class="small" style="margin:0">4 Dec baseline: overall ${G(b.overallGrade)}, pages ${['A','B','C','D','F'].map((g) => `${g} ${fmt((b.gradeDistribution || {})[g] || 0)}`).join(', ')} (mean ${esc(b.meanPageGpa)}). Current: overall ${G(S.overallGrade)}, pages ${['A','B','C','D','F'].map((g) => `${g} ${fmt((S.gradeDistribution || {})[g] || 0)}`).join(', ')} (mean ${esc(M.meanPageGpa)}). Pages re-graded so far: ${fmt(D.pages.filter((p) => p.gradeHistory.length).length)}.</p>` : ''}
+    ${I.note ? `<p class="small" style="margin:6px 0 0">${esc(I.note)}</p>` : ''}</div>`;
+  }
 
   // ---------- 1. Executive ----------
   const rubricHtml = `<dl class="rubric">${D.rubric.map((r) => `<dt>${G(r.g)} ${esc(r.name)}</dt><dd>${esc(r.def)}</dd>`).join('')}</dl>`;
@@ -213,10 +234,17 @@ function client() {
   ];
   const gd = S.gradeDistribution;
   $('#exec-body').innerHTML = `
-  <div class="hero">${GL(S.overallGrade, 'xl')}<div class="txt"><p class="lbl">Overall site grade</p><p>${esc(S.overallRationale)}</p>
-  <div class="dist"><span class="lbl">Page grades</span>${['A', 'B', 'C', 'D', 'F'].map((g) => `${G(g)} <span>${fmt(gd[g] || 0)}</span>`).join(' ')}<span class="muted small">mean ${esc(M.meanPageGpa)} on A=4..F=0</span></div></div></div>
+  <div class="hero">${GL(S.overallGrade, 'xl')}<div class="txt"><p class="lbl">Overall site grade${S.baseline ? ` <span class="small muted" style="text-transform:none;letter-spacing:0">(${esc(S.baseline.date)} baseline: ${esc(S.baseline.overallGrade)})</span>` : ''}</p><p>${esc(S.overallRationale)}</p>
+  <div class="dist"><span class="lbl">Page grades</span>${['A', 'B', 'C', 'D', 'F'].map((g) => `${G(g)} <span>${fmt(gd[g] || 0)}</span>`).join(' ')}<span class="muted small">mean ${esc(M.meanPageGpa)} on A=4..F=0</span></div>${S.baseline ? `<details><summary class="small">${esc(S.baseline.date)} baseline overall grade ${esc(S.baseline.overallGrade)}: original rationale</summary><p class="small">${esc(S.baseline.overallRationale)}</p></details>` : ''}</div></div>
+  ${implPanel()}
+  ${S.baseline ? `<h3>Baseline vs current grades</h3><div class="tbl"><table id="bvc" style="min-width:0;width:100%"><caption class="small muted" style="text-align:left;caption-side:top">Baseline ${esc(S.baseline.date)} at ${esc(S.baseline.commit)}; current ${esc((S.history || []).slice(-1)[0]?.date || '')} at ${esc(D.meta.commit)}. Blocked and owner-pending actions count as open.</caption><thead><tr><th scope="col">Measure</th><th scope="col">Baseline</th><th scope="col">Current</th></tr></thead><tbody>
+    <tr><th scope="row">Overall site grade</th><td>${G(S.baseline.overallGrade)}</td><td>${G(S.overallGrade)}</td></tr>
+    ${S.pillars.map((p) => `<tr><th scope="row" style="white-space:normal">Pillar ${esc(p.id)}<br><span class="small muted" style="font-weight:400">${esc(p.name)}</span></th><td>${G(p.baselineGrade || p.grade)}</td><td>${G(p.grade)}</td></tr>`).join('')}
+    <tr><th scope="row" style="white-space:normal">Page grades (A / B / C / D / F)</th><td class="mono" style="white-space:normal">${['A','B','C','D','F'].map((g) => fmt(S.baseline.gradeDistribution[g] || 0)).join(' / ')}</td><td class="mono" style="white-space:normal">${['A','B','C','D','F'].map((g) => fmt(gd[g] || 0)).join(' / ')}</td></tr>
+    <tr><th scope="row" style="white-space:normal">Mean page grade (A=4..F=0)</th><td>${esc(S.baseline.meanPageGpa)}</td><td>${esc(M.meanPageGpa)}</td></tr>
+  </tbody></table></div>` : ''}
   <h3>Pillar grades</h3>
-  <div class="pillars">${S.pillars.map((p) => `<a class="pillar" href="#pillar-${esc(p.id)}" style="text-decoration:none;color:inherit">${GL(p.grade, 'lg')}<span class="n"><strong>Pillar ${esc(p.id)}</strong><br>${esc(p.name)}</span></a>`).join('')}</div>
+  <div class="pillars">${S.pillars.map((p) => `<a class="pillar" href="#pillar-${esc(p.id)}" style="text-decoration:none;color:inherit">${GL(p.grade, 'lg')}<span class="n"><strong>Pillar ${esc(p.id)}</strong>${p.baselineGrade ? ` <span class="small muted">(was ${esc(p.baselineGrade)})</span>` : ''}<br>${esc(p.name)}</span></a>`).join('')}</div>
   <div class="grid g2"><div class="card soft"><h3 style="margin-top:0">Grading rubric (strict)</h3>${rubricHtml}</div>
   <div><h3 style="margin-top:0">Summary metrics</h3><div class="grid g3">${metrics.map((m) => `<div class="card metric"><div class="v">${m[1]}</div><div class="l">${esc(m[0])}</div><div class="x">${esc(m[2])}</div></div>`).join('')}</div></div></div>
   <h3>Top 5 highest-impact fixes</h3>
@@ -243,7 +271,7 @@ function client() {
   // ---------- 2. Pillars & scorecards ----------
   $('#pillars-body').innerHTML = S.pillars.map((p) => `<div class="card" id="pillar-${esc(p.id)}" style="margin-bottom:12px;scroll-margin-top:60px">
     <div style="display:flex;gap:12px;align-items:center">${GL(p.grade, 'lg')}<h3 style="margin:0">Pillar ${esc(p.id)}: ${esc(p.name)}</h3></div>
-    <p style="margin-top:10px">${esc(p.rationale)}</p><p class="small muted">Mean page score ${esc(M.pillarMeans[p.id])} (A=4..F=0)</p>
+    <p style="margin-top:10px">${esc(p.rationale)}</p>${p.baselineRationale ? `<details><summary class="small">${esc(S.baseline.date)} baseline grade ${esc(p.baselineGrade)}: original rationale</summary><p class="small">${esc(p.baselineRationale)}</p></details>` : ''}<p class="small muted">Mean per-page pillar score ${esc(M.pillarMeans[p.id])} (A=4..F=0)${M.pillarMeansBasis ? '; ' + esc(M.pillarMeansBasis) : ''}</p>
     <h4>Systemic patterns</h4><ul>${p.systemicPatterns.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
 
   function scorecard(rootId, rows, key) {
@@ -327,7 +355,7 @@ function client() {
   <span class="noprint" style="display:flex;gap:8px"><button class="btn" id="ex-open" type="button">Expand shown</button><button class="btn" id="ex-close" type="button">Collapse all</button></span></div>
   <p class="count" id="ex-count" aria-live="polite"></p><div id="ex-list"></div>`;
   $('#ex-list').innerHTML = D.pages.map((p, i) => `<article class="pcard" id="page-${esc(p.slug)}" data-i="${i}"><h3><button class="toggle" type="button" aria-expanded="false" aria-controls="pb-${i}">
-    ${G(p.grade)}<span class="meta"><span class="u">${esc(p.url)}</span> <span class="tag">${esc(p.group)}</span> <span class="tag">${esc(p.kind)}</span><br><span class="f">${esc(p.file)}</span><div class="sm">${esc(p.summary)}</div></span>
+    ${G(p.grade)}${p.gradeHistory.length ? `<span class="small muted" style="margin:0 6px">was ${esc(p.baselineGrade)}</span>` : ''}<span class="meta"><span class="u">${esc(p.url)}</span> <span class="tag">${esc(p.group)}</span> <span class="tag">${esc(p.kind)}</span><br><span class="f">${esc(p.file)}</span><div class="sm">${esc(p.summary)}</div></span>
     <span class="chev" aria-hidden="true">Show</span></button></h3><div class="pbody" id="pb-${i}" hidden></div></article>`).join('');
 
   const sec = (title, items, fn) => items && items.length ? `<h4>${esc(title)} (${items.length})</h4>${items.map(fn).join('')}` : '';
@@ -342,6 +370,7 @@ function client() {
     }).join('');
     const pr = (x, k) => `<div class="issue"><strong>${esc(x[k])}</strong> ${ST(x.status)}<div class="ev">${esc(x.evidence)}</div><div><span class="lbl">Fix</span>${esc(x.fix)}</div></div>`;
     return `<p style="margin-top:12px"><span class="lbl">Page grade</span>${G(p.grade)} ${esc(p.gradeRationale)}</p>
+    ${p.gradeHistory.length ? `<div class="impl-note"><strong>Implementation updates</strong>${p.gradeHistory.map((h) => `<div>${esc(h.date)} ${esc(h.actionId)}: ${G(h.from)}→${G(h.to)} ${esc(h.why)}</div>`).join('')}${p.resolved.length ? `<div class="small">Resolved: ${p.resolved.map(esc).join('; ')}</div>` : ''}</div>` : ''}
     <p class="dist small"><span class="lbl">Pillars</span>${Object.entries(p.pillarGrades).map(([k, g]) => `<span style="white-space:nowrap;margin-right:8px">${esc(k)} ${G(g)}</span>`).join('')}</p>
     ${p.title ? `<p class="kv small"><span class="lbl">Title</span>${esc(p.title)}</p>` : ''}
     ${p.aiTells.length ? `<h4>AI tells and Swap Test failures: Before -> Final iterated rewrite (${p.aiTells.length})</h4>${tells}` : ''}
@@ -391,18 +420,20 @@ function client() {
   <label>Priority<select id="rm-p">${opts(['P0', 'P1', 'P2'], 'All priorities')}</select></label>
   <label>Pillar<select id="rm-pl"><option value="">All pillars</option>${S.pillars.map((p) => `<option value="${esc(p.id)}">${esc(p.id)}: ${esc(p.name)}</option>`).join('')}</select></label>
   <label>Effort<select id="rm-e">${opts(lvl, 'Any effort')}</select></label>
-  <label>Impact<select id="rm-i">${opts(lvl, 'Any impact')}</select></label></div>
+  <label>Impact<select id="rm-i">${opts(lvl, 'Any impact')}</select></label>
+  <label>Status<select id="rm-s"><option value="">Any status</option>${Object.keys(STL).map((k) => `<option value="${k}">${esc(STL[k])}</option>`).join('')}</select></label></div>
   <p class="count" id="rm-count" aria-live="polite"></p>
   ${['P0', 'P1', 'P2'].map((pr) => `<div class="rm-grp" data-p="${pr}"><h3>${PRI(pr)} ${pr === 'P0' ? 'Critical / quick wins: fix immediately' : pr === 'P1' ? 'High impact: next sprint' : 'Polish and long-term'}</h3>
-  ${A.filter((a) => a.priority === pr).map((a) => `<article class="act" id="act-${esc(a.id)}" data-p="${esc(a.priority)}" data-pl="${esc(a.pillar)}" data-e="${esc(a.effort)}" data-i="${esc(a.impact)}">
-    <div class="head"><strong class="mono">${esc(a.id)}</strong>${PRI(a.priority)}<span class="tag">Pillar ${esc(a.pillar)}: ${esc(pillarName[a.pillar] || '')}</span><span class="tag">Effort ${esc(a.effort)}</span><span class="tag">Impact ${esc(a.impact)}</span><span class="tag">${fmt(a.sourcePages)} source page${a.sourcePages === 1 ? '' : 's'}</span></div>
+  ${A.filter((a) => a.priority === pr).map((a) => `<article class="act" id="act-${esc(a.id)}" data-p="${esc(a.priority)}" data-pl="${esc(a.pillar)}" data-e="${esc(a.effort)}" data-i="${esc(a.impact)}" data-s="${esc(a.status || 'todo')}">
+    <div class="head"><strong class="mono">${esc(a.id)}</strong>${PRI(a.priority)}${STP(a.status)}<span class="tag">Pillar ${esc(a.pillar)}: ${esc(pillarName[a.pillar] || '')}</span><span class="tag">Effort ${esc(a.effort)}</span><span class="tag">Impact ${esc(a.impact)}</span><span class="tag">${fmt(a.sourcePages)} source page${a.sourcePages === 1 ? '' : 's'}</span></div>
     <h4>${esc(a.title)}</h4>
     <p class="kv"><span class="lbl">Targets</span><span class="mono">${a.targets.map(esc).join(', ')}</span></p>
     ${a.principle ? `<p class="kv"><span class="lbl">Principle / law</span>${esc(a.principle)}</p>` : ''}
     <p class="kv"><span class="lbl">Exact fix</span>${esc(a.fix)}</p>
-    ${a.guardrails ? `<p class="kv"><span class="lbl">Tribunal guardrails</span>${esc(a.guardrails).replace(/\bTR-(\d+)\b/g, (m) => TL(m))}</p>` : ''}</article>`).join('')}</div>`).join('')}`;
+    ${a.guardrails ? `<p class="kv"><span class="lbl">Tribunal guardrails</span>${esc(a.guardrails).replace(/\bTR-(\d+)\b/g, (m) => TL(m))}</p>` : ''}
+    ${a.status && a.status !== 'todo' ? `<div class="impl-note"><strong>Implementation${a.completedAt ? ' (' + esc(a.completedAt) + ')' : ''}:</strong> ${esc(a.statusNote || '')}${a.ownerStep ? `<div><span class="lbl">Owner step</span>${esc(a.ownerStep)}</div>` : ''}${a.review ? `<div><span class="lbl">Review</span>${esc(a.review)}</div>` : ''}${a.commits && a.commits.length ? `<div class="small mono">Commits: ${a.commits.map(esc).join(', ')}</div>` : ''}${a.regraded && a.regraded.length ? `<div class="small">Pages re-graded: ${a.regraded.map((r) => `${PL(r.slug)} ${esc(r.from)}→${esc(r.to)}`).join(', ')}</div>` : ''}</div>` : ''}</article>`).join('')}</div>`).join('')}`;
   function applyRm() {
-    const f = { p: $('#rm-p').value, pl: $('#rm-pl').value, e: $('#rm-e').value, i: $('#rm-i').value };
+    const f = { p: $('#rm-p').value, pl: $('#rm-pl').value, e: $('#rm-e').value, i: $('#rm-i').value, s: $('#rm-s').value };
     let n = 0;
     document.querySelectorAll('#road-body .act').forEach((el) => {
       const ok = Object.keys(f).every((k) => !f[k] || el.dataset[k] === f[k]);
@@ -411,7 +442,7 @@ function client() {
     document.querySelectorAll('#road-body .rm-grp').forEach((g) => g.classList.toggle('hide', !g.querySelector('.act:not(.hide)')));
     $('#rm-count').textContent = `Showing ${n} of ${A.length} actions.`;
   }
-  ['#rm-p', '#rm-pl', '#rm-e', '#rm-i'].forEach((s) => $(s).addEventListener('change', applyRm)); applyRm();
+  ['#rm-p', '#rm-pl', '#rm-e', '#rm-i', '#rm-s'].forEach((s) => $(s).addEventListener('change', applyRm)); applyRm();
 
   // ---------- Method ----------
   const V = D.verification;
@@ -453,7 +484,7 @@ const html = `<!DOCTYPE html>
 <body>
 <header class="top"><div class="wrap">
 <h1>sweeprdeepblock.com: content, design and UI/UX audit</h1>
-<p class="sub" id="hdr">Audit of the repository at commit ${COMMIT} on branch ${BRANCH}, ${AUDIT_DATE}; rendered at 1440/768/390 on a local server.</p>
+<p class="sub" id="hdr">Audit of the repository at commit ${BASE_COMMIT} on branch ${BASE_BRANCH}, ${BASE_DATE}; re-graded at commit ${COMMIT} on branch ${BRANCH}, ${AUDIT_DATE}.</p>
 </div></header>
 <nav class="sect" aria-label="Report sections"><ul>
 <li><a href="#exec">1. Executive dashboard</a></li>

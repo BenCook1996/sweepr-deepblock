@@ -2,7 +2,7 @@
  "slug": "faq__what-is-total-tab-and-ram-tamer",
  "url": "/faq/what-is-total-tab-and-ram-tamer",
  "file": "website/faq/what-is-total-tab-and-ram-tamer.html",
- "grade": "F",
+ "grade": "D",
  "gradeRationale": "The page promises a safety behaviour the code does not have: \"sites with typed forms stay open\" (line 142) and \"without losing form text\" (meta, line 15) are not implemented; hibernateInactiveTabs only skips active, pinned, audible and Keep-Site-Awake tabs (extension/background.js:2549-2556), and auto-sleep is on by default in the trial (background.js:992). A user who trusts this answer can lose typed text. It also gives the Windows shortcut only and ends on an unbacked \"cool and fast\" outcome.",
  "pillarGrades": {
   "A": "D",
@@ -401,5 +401,23 @@
    "impact": "Low",
    "fix": "style.css: main p.max-w-prose { max-width: 34rem; }. Pill at website/faq/what-is-total-tab-and-ram-tamer.html:134: 'Last checked 3 Dec 2026 by Benjamin Cook'."
   }
+ ],
+ "baselineGrade": "F",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 04:14 UTC",
+   "actionId": "P0-26",
+   "from": "F",
+   "to": "D",
+   "why": "The F driver (false form-safety promise) is gone and the Mac shortcut is added; the unbacked 'cool and fast' line, FAQPage schema and generic next step remain, which fit D."
+  }
+ ],
+ "resolved": [
+  "Provide Helpful Microcopy at Friction Points",
+  "Drop 'without losing form text' (TR-21)",
+  "Feature name differs from the canonical 'Tab & RAM Tamer' and from the site majority 'Total Tab & RAM Tamer'",
+  "One paragraph line exceeds 90 characters despite max-w-prose",
+  "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+  "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
  ]
 }

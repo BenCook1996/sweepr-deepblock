@@ -701,5 +701,28 @@
    "impact": "High",
    "fix": "1) Delete website/vs/total-adblock.html:252 and the steps[3] entry at website/vs/total-adblock.html:272; renumber to 5 steps. 2) At website/vs/total-adblock.html:325 apply aiTells final vs__total-adblock-AT16 (\"Run the 8-check Test Lab &rarr;\" with the body \"Checks 1 and 7 need Sweepr DeepBlock installed. For a neutral test, try d3ward toolz.\"); href unchanged. Both edits touch CL-P1-3 components (6-step demo, next-step cards): tribunal first."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [],
+ "resolved": [
+  "AI Search Slop Cleansed demo step",
+  "vs__total-adblock-AT16: 'Run 8/8 Adblock Test Lab' Next Steps card",
+  "Source, date and unify the Total Adblock price",
+  "Cognitive Bias: unsourced year-2 price anchor",
+  "AT2",
+  "AT4",
+  "Retargeting segment fires on this page",
+  "Registry conflict CRM-event-retargeting_audience_hit (TR-73)",
+  "Visibility of System Status (alt, aria-live, aria-pressed)",
+  "Information Scent (partly: Cookies step image fixed, Links step pending capture)",
+  "vs__total-adblock-AT8",
+  "vs__total-adblock-AT10",
+  "vs__total-adblock-AT11",
+  "vs__total-adblock-AT12",
+  "vs__total-adblock-AT14",
+  "og:image is a generic marquee promo, not the comparison",
+  "Comparison table header \"SWEEPR DEEPBLOCK V1.4.1\" wraps to 3 lines; cells cramped at 390px",
+  "Jump links are 16px tall tap targets",
+  "Screenshot images served larger than displayed"
  ]
 }

@@ -25,6 +25,8 @@ export {
 
 export const SITE_ORIGIN = 'https://sweeprdeepblock.com';
 export const ASSET_VERSION = '20261122';
+export const STYLE_CSS_VERSION = '20261205';
+export const NAV_JS_VERSION = '20261205';
 
 export const PRODUCT_FACTS = Object.freeze({
   name: 'SWEEPR Deepblock',
@@ -212,7 +214,7 @@ export function buildJsonLd({
       downloadUrl: `${SITE_ORIGIN}/download`,
       operatingSystem: PRODUCT_FACTS.operatingSystem,
       applicationCategory: 'SecurityApplication',
-      featureList: `${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} static Manifest V3 declarativeNetRequest rules across 5 rulesets, GDPR cookie consent auto-rejection across ${PRODUCT_FACTS.cmpFrameworks} CMP frameworks, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL tracking stripping, Element Zapper, Anti-Adblock stealth, Total Tab & RAM Tamer, and no-card 7-day full Pro trial`,
+      featureList: `${PRODUCT_FACTS.staticDnrRules.toLocaleString('en-US')} static Manifest V3 declarativeNetRequest rules across 5 rulesets, GDPR cookie consent auto-rejection across ${PRODUCT_FACTS.cmpFrameworks} CMP frameworks, ${PRODUCT_FACTS.trackerParamsStripped}-parameter URL tracking stripping, Element Zapper, Anti-Adblock stealth, Tab & RAM Tamer, and no-card 7-day full Pro trial`,
       author: {
         '@type': 'Person',
         '@id': `${SITE_ORIGIN}/#person`,
@@ -422,19 +424,26 @@ ${hreflangLinks}  <meta property="og:type" content="${safeOgType}">
   <meta name="twitter:description" content="${safeDesc}">
   <meta name="twitter:image" content="${safeOgImage}">
   <link rel="stylesheet" href="/sweepr-tailwind.min.css?v=${escapeHtml(assetVersion)}">
-  <link rel="stylesheet" href="/style.css?v=${escapeHtml(assetVersion)}">
-  <script src="/nav.js?v=${escapeHtml(assetVersion)}" defer></script>
+  <link rel="stylesheet" href="/style.css?v=${STYLE_CSS_VERSION}">
+  <script src="/nav.js?v=${escapeHtml(NAV_JS_VERSION)}" defer></script>
   <script src="/i18n.js" defer></script>
 ${speculationScript}${jsonLdBlock}  <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
+    window.__sweeprGpc = window.__sweeprHonorGpc === true && navigator.globalPrivacyControl === true;
+    window.__sweeprGaInit = true;
+    (function(){
+      var ok = false;
+      try { ok = !window.__sweeprGpc && localStorage.getItem('sweepr_consent') === 'granted'; } catch (e) {}
+      gtag('consent', 'default', { ad_storage: 'denied', ad_user_data: 'denied', ad_personalization: 'denied', analytics_storage: ok ? 'granted' : 'denied' });
+    })();
     gtag('js', new Date());
     gtag('config', 'G-01MNBQSL9K', {
       transport_url: window.location.origin + '/metrics',
       first_party_collection: true
     });
     (function(){
-      if (window.__sweeprMetricsScheduled) return;
+      if (window.__sweeprGpc || window.__sweeprMetricsScheduled) return;
       window.__sweeprMetricsScheduled = true;
       var loaded = false;
       function loadMetrics() {
@@ -492,7 +501,7 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
         <div class="logo-box !w-8 !h-8 sm:!w-10 sm:!h-10" aria-hidden="true"></div>
         <span class="font-extrabold text-[13px] sm:text-xl tracking-tight text-gray-900 whitespace-nowrap">Sweepr <span class="text-emerald-700">DeepBlock</span></span>
       </a>
-      <div class="hidden md:flex items-center gap-2">
+      <div class="hidden lg:block"><div class="flex items-center gap-2">
         <a href="${featuresHref}" class="btn btn-ghost text-sm">Features</a>
         ${pricingLink}
         <div class="relative inline-block text-left" id="navDropdownContainer">
@@ -518,7 +527,9 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
                   <p class="text-xs text-gray-500 leading-snug">See how SWEEPR Deepblock compares on YouTube ads, automatic cookie pop-up closing, URL tracker stripping, and honest pricing.</p>
                 </div>
               </a>
-              <a href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
+              <a data-cta-text="Total Tab &amp; RAM Tamer
+                    Included in Pro
+  " href="/pricing" class="flex items-start gap-3 p-3 rounded-xl hover:bg-emerald-50/70 border border-transparent hover:border-emerald-200/60 transition-all text-inherit no-underline group">
                 <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 group-hover:scale-105 transition-transform">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
@@ -526,7 +537,7 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
                 </div>
                 <div class="flex-1 min-w-0">
                   <div class="flex items-center justify-between gap-1 mb-0.5">
-                    <span class="text-sm font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">Total Tab &amp; RAM Tamer</span>
+                    <span class="text-sm font-bold text-gray-900 group-hover:text-emerald-700 transition-colors">Tab &amp; RAM Tamer</span>
                     <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full">Included in Pro</span>
                   </div>
                   <p class="text-xs text-gray-500 leading-snug">Automatically hibernates inactive background tabs to reduce browser memory usage.</p>
@@ -535,7 +546,7 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
             </div>
           </div>
         </div>
-      </div>
+      </div></div>
     </div>
 
     <div class="flex gap-1.5 sm:gap-2 md:gap-3 items-center shrink-0">
@@ -558,21 +569,21 @@ export function renderNav({ currentPath = '/', lang = 'en' } = {}) {
       </div>
       ${loginLink}
       <a href="/download?install=1" class="hidden md:inline-flex btn btn-go gap-2">
-        <span>Add to Browser</span>
+        <span data-cta-browser-label>Add to your browser</span>
         <svg class="arrow-icon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
       </a>
-      <button type="button" id="mobileMenuBtn" class="md:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
+      <button type="button" id="mobileMenuBtn" class="lg:hidden inline-flex items-center justify-center w-12 h-12 rounded-xl border border-gray-200/80 bg-white text-gray-700 hover:text-emerald-600 hover:border-emerald-300 transition-colors cursor-pointer shrink-0" aria-label="Toggle navigation menu" aria-expanded="false">
         <svg id="mobileMenuIconOpen" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M4 6h16M4 12h16M4 18h16"/></svg>
         <svg id="mobileMenuIconClose" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M6 18L18 6M6 6l12 12"/></svg>
       </button>
     </div>
   </nav>
-  <div id="mobileNavDrawer" class="hidden md:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
+  <div id="mobileNavDrawer" class="hidden lg:hidden fixed top-[72px] left-0 right-0 z-[9999] bg-white border-b border-gray-200 shadow-2xl p-4 space-y-2 max-h-[calc(100vh_-_72px)] overflow-y-auto">
     <div class="grid grid-cols-1 gap-1 text-sm font-semibold text-gray-800">
       <a href="/pricing" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Pricing &amp; Plans</span><span class="text-xs text-emerald-700">Save 50%</span></a>
-      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Download Extension</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/download" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span data-cta-browser-label>Add to your browser</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/vs/total-adblock" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Vs Total Adblock</span><span class="text-xs text-gray-400">&rarr;</span></a>
-      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Live Adblock Test Lab</span><span class="text-xs text-gray-400">&rarr;</span></a>
+      <a href="/tools/test-lab" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Adblock Test</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/benchmarks" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Benchmarks</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a href="/support" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Support</span><span class="text-xs text-gray-400">&rarr;</span></a>
       <a rel="nofollow" href="/login" class="mobile-nav-link flex items-center justify-between px-3.5 min-h-[48px] rounded-xl hover:bg-emerald-50 hover:text-emerald-700 transition-colors no-underline text-gray-800"><span>Customer Login</span><span class="text-xs text-gray-400">&rarr;</span></a>
@@ -696,7 +707,7 @@ export function renderCallout({ title = '', bodyHtml = '', tone = 'emerald' } = 
 export function renderCtaBanner({
   badge = `SWEEPR Deepblock v${PRODUCT_FACTS.version}`,
   heading = 'Block Ads, Cookie Pop-Ups & Trackers in Seconds',
-  subtext = `${PRODUCT_FACTS.staticDnrRules} static Manifest V3 declarativeNetRequest rules, automated cookie banner rejection, URL tracker stripping, and Total Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
+  subtext = `${PRODUCT_FACTS.staticDnrRules} static Manifest V3 declarativeNetRequest rules, automated cookie banner rejection, URL tracker stripping, and Tab & RAM Tamer across ${PRODUCT_FACTS.devicesIncluded} devices.`,
   primaryLabel = 'Start 7-Day Free Trial',
   primaryHref = '/download?install=1',
   secondaryLabel = 'Compare Pro Plans',
@@ -757,10 +768,10 @@ export function renderFooter({ currentPath = '/', lang = 'en', includeMobileStic
   <div class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-lg border-t border-gray-200/90 px-4 py-2.5 flex items-center justify-between gap-3 md:hidden shadow-2xl" style="padding-bottom: max(0.625rem, env(safe-area-inset-bottom));">
     <div class="min-w-0">
       <div class="text-xs font-extrabold text-gray-900 truncate">Sweepr DeepBlock</div>
-      <div class="text-[11px] font-semibold text-emerald-700 truncate">14-Day Money-Back Guarantee</div>
+      <div class="text-[11px] font-semibold text-emerald-700 leading-tight">Free 7-day trial, no card</div>
     </div>
     <a href="/download?install=1" id="mobileStickyDownloadBtn" class="btn btn-go !h-11 min-h-[44px] !px-4 !rounded-xl text-xs gap-1.5 shrink-0">
-      <span>Install Now</span>
+      <span data-cta-browser-label>Add to your browser</span>
       <svg class="arrow-icon w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
     </a>
   </div>`
@@ -789,7 +800,7 @@ export function renderFooter({ currentPath = '/', lang = 'en', includeMobileStic
           <a href="/setup/brave-macos-apple-silicon" class="hover:text-emerald-700">Brave Mac Setup</a>
           <a href="/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026" class="hover:text-emerald-700">Block YouTube Ads</a>
           <a href="/guides/how-to-automatically-reject-cookie-banners-uk" class="hover:text-emerald-700">Auto-Reject Cookie Pop-Ups</a>
-          <a href="/tools/test-lab" class="hover:text-emerald-700">8/8 Adblock Test Lab</a>
+          <a href="/tools/test-lab" class="hover:text-emerald-700">Adblock Test</a>
           <a href="/tools/browser-ram-calculator" class="hover:text-emerald-700">RAM Calculator</a>
           <a href="/benchmarks" class="hover:text-emerald-700">MV3 Benchmarks</a>
           <a href="/ai-info" class="hover:text-emerald-700">Product Facts &amp; AI Info</a>${privacyFooterLink}

@@ -1,0 +1,400 @@
+{
+ "id": "P1-16",
+ "status": "done",
+ "completedAt": "2026-12-05 05:05 UTC",
+ "statusNote": "36 /solutions pages now open with a plain-language hero and answer box, with rule IDs and file names moved under a 'How it works' disclosure (a visible block on Crunchyroll). The rule-count CTA paragraph is replaced with the 7-day trial and price facts. The 4 protected winners and the hub are unchanged.",
+ "ownerStep": null,
+ "review": "1 round. The critic rebuilt all 36 files from changes.json after a stash collision and found an exact match with no stray server.js changes. No issues were raised.",
+ "commits": [
+  "c1326c2"
+ ],
+ "regrades": [
+  {
+   "slug": "solutions__anilist-myanimelist-tracker-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Feature-not-outcome: hero intro",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__anime-streaming-portals-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero intro",
+    "Hype adjective: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__automotive-car-classifieds-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero intro",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__bilibili-anime-video-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: answer box h2",
+    "Swap Test fail: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__bing-copilot-search-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Filler: hero intro",
+    "Hype adjective: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__coinmarketcap-crypto-prices-stop-malvertising-popunders",
+   "to": "C",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero intro",
+    "Hype adjective: answer box h2",
+    "Swap Test fail: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__crunchyroll-anime-streams-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Filler: hero intro",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__curseforge-gaming-mods-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Feature-not-outcome: hero intro",
+    "Hype adjective: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__dailymotion-vimeo-embeds-block-video-ads",
+   "to": "C",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Hedged/neutral: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__dex-token-screeners-block-video-ads",
+   "to": "C",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__espn-sports-streaming-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__f1-motorsport-news-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero intro",
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__fextralife-game-wikis-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__github-copilot-dev-portals-block-video-ads",
+   "to": "C",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__imdb-movie-database-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Feature-not-outcome: hero intro",
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__linkedin-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Filler: hero intro",
+    "AI cliche: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__lyrics-and-chords-tabs-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__manga-comic-readers-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__mangadex-web-reader-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Filler: hero lead paragraph",
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__nexus-mods-community-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__online-chess-gaming-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__quora-digest-answers-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__roblox-web-community-filter-ai-slop-and-scams",
+   "to": "F",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__rumble-video-streams-block-video-ads",
+   "to": "C",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__smart-tv-web-browsers-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Filler: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__soundcloud-audio-player-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__student-study-hubs-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__substack-newsletter-blogs-auto-reject-cookie-popups",
+   "to": "C",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__tech-gadget-review-blogs-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__threads-web-feed-stop-malvertising-popunders",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__tiktok-web-reels-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__tradingview-charts-web-reduce-browser-ram-usage",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__tumblr-blog-feeds-block-video-ads",
+   "to": "C",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__uk-news-websites-auto-reject-cookie-popups",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__webtoon-manhwa-readers-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Filler: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  },
+  {
+   "slug": "solutions__x-twitter-feed-ads-block-video-ads",
+   "to": "D",
+   "why": "Hero, answer box and CTA copy fixed; other page issues remain, so the grade holds.",
+   "resolved": [
+    "Swap Test fail: hero lead paragraph",
+    "Swap Test fail: answer box h2",
+    "Feature-not-outcome: answer box paragraph",
+    "Feature-not-outcome: closing CTA paragraph"
+   ]
+  }
+ ]
+}

@@ -12,6 +12,7 @@ const TRIAL_START_ENDPOINTS = [
   'https://sweepr-crm-production.up.railway.app/v1/trial/start?project=deepblock'
 ];
 const TRIAL_DURATION_MS = 7 * 24 * 60 * 60 * 1000;
+const TRIAL_WARNING_WINDOW_MS = 24 * 60 * 60 * 1000;
 const REFERRAL_TRIAL_DURATION_MS = 14 * 24 * 60 * 60 * 1000;
 const MAX_REFERRAL_BONUS_DAYS = 180;
 const BONUS_DAY_MS = 24 * 60 * 60 * 1000;
@@ -868,7 +869,39 @@ function scheduleTrialExpiryAlarm(trialExpiresAt) {
     try {
       chrome.alarms.create('trialExpiryCheck', { when: expMs });
     } catch (e) {}
+    try {
+      // P1-2: warn in the last 24 hours (badge 'D1' + popup card). Chrome needs >= 30s ahead.
+      const warnAt = Math.max(expMs - TRIAL_WARNING_WINDOW_MS, Date.now() + 30000);
+      if (warnAt < expMs) chrome.alarms.create('trialEndingSoon', { when: warnAt });
+    } catch (e) {}
   }
+}
+
+function isInTrialFinalDay(store) {
+  const st = store || {};
+  if (!st.proActive) return false;
+  const status = String(st.subscriptionStatus || '').toLowerCase();
+  const plan = String(st.plan || '').toLowerCase();
+  const isTrial = status === 'trialing' || plan === 'trial_7d' || plan === 'referral_trial_14d';
+  const msLeft = Number(st.trialExpiresAt || 0) - Date.now();
+  return isTrial && msLeft > 0 && msLeft <= TRIAL_WARNING_WINDOW_MS;
+}
+
+async function syncActionCountBadgeOption(passedSettings) {
+  try {
+    if (
+      !chrome.declarativeNetRequest ||
+      typeof chrome.declarativeNetRequest.setExtensionActionOptions !== 'function'
+    ) {
+      return;
+    }
+    const store = await chrome.storage.local.get(['settings', 'proActive', 'subscriptionStatus', 'plan', 'trialExpiresAt']);
+    const settings = passedSettings || (store && store.settings) || DEFAULT_STATE.settings;
+    const showCount = settings.silentMode === false && !isInTrialFinalDay(store);
+    await chrome.declarativeNetRequest
+      .setExtensionActionOptions({ displayActionCountAsBadgeText: showCount })
+      .catch(() => {});
+  } catch (e) {}
 }
 
 async function registerTrialWithServer(deviceId, localStartedAt, localExpiresAt) {
@@ -988,9 +1021,9 @@ async function startAutomatic7DayTrial(existingStore = {}) {
     adBlocking: true,
     cookieAutoClose: true,
     trackerProtection: true,
-    silentMode: true,
+    silentMode: false,
     autoRamTamer: tabsDiscardSupported,
-    cloudTabSyncEnabled: true
+    cloudTabSyncEnabled: false
   };
   const entitlements = buildFullProEntitlementsList();
 
@@ -1031,14 +1064,7 @@ async function startAutomatic7DayTrial(existingStore = {}) {
   }
 
   await syncExtensionProtectionRules(true, true);
-  if (
-    chrome.declarativeNetRequest &&
-    typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-  ) {
-    chrome.declarativeNetRequest
-      .setExtensionActionOptions({ displayActionCountAsBadgeText: false })
-      .catch(() => {});
-  }
+  await syncActionCountBadgeOption(trialSettings);
   await updateActionBadge(undefined, trialSettings);
 
   // Opportunistically register trial with server for 5-device portability without blocking offline installs
@@ -1069,7 +1095,8 @@ async function preserveOfflineGraceSession() {
     'trialStartedAt',
     'trialExpiresAt',
     'licenseExpiresAt',
-    'bonusProDaysEarned'
+    'bonusProDaysEarned',
+    'paymentGraceUntil'
   ]);
   if (isLocalTrialExpired(stored)) {
     return null;
@@ -1077,6 +1104,10 @@ async function preserveOfflineGraceSession() {
   const storedKey = String(stored.licenseKey || '').trim();
   const storedPlan = String(stored.plan || '').toLowerCase();
   const storedStatus = String(stored.subscriptionStatus || '').toLowerCase();
+  // Audit P1-1: a failed renewal whose 7-day grace has ended never keeps Pro on offline.
+  if (storedStatus === 'past_due' && Number(stored.paymentGraceUntil || 0) <= Date.now()) {
+    return null;
+  }
   if (isLocalTrialKey(storedKey)) {
     if (storedStatus !== 'trialing' || storedPlan !== 'trial_7d' || !isValidStoredTrial7d(stored)) {
       return null;
@@ -1220,12 +1251,9 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
         cookieAutoClose: true,
         trackerProtection: true,
         adBlocking: true,
-        silentMode: true,
+        silentMode: false,
         autoRamTamer: tabsDiscardSupported,
-        cloudTabSyncEnabled:
-          priorState && priorState.subscriptionStatus === 'trial_expired'
-            ? true
-            : Boolean(priorSettings.cloudTabSyncEnabled)
+        cloudTabSyncEnabled: Boolean(priorSettings.cloudTabSyncEnabled)
       };
 
   verifiedSession.proActive = true;
@@ -1262,6 +1290,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
       licenseToken: (data && (data.token || data.license_token)) || '',
       crmAccountId: (data && data.account_id) || '',
       subscriptionStatus: subStatus,
+      paymentGraceUntil: subStatus === 'past_due' ? Number((data && data.graceUntil) || 0) : 0,
       plan: planName,
       licenseExpiresAt: (data && data.expiresAt) || CHROME_AUTO_ACTIVATE_DEFAULT_EXPIRES,
       trialExpiresAt: verifiedSession.trialExpiresAt,
@@ -1280,6 +1309,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
 
   if (!isTrialPlan && chrome.alarms && typeof chrome.alarms.clear === 'function') {
     Promise.resolve(chrome.alarms.clear('trialExpiryCheck')).catch(() => {});
+    Promise.resolve(chrome.alarms.clear('trialEndingSoon')).catch(() => {});
   } else if (verifiedSession.trialExpiresAt > Date.now()) {
     scheduleTrialExpiryAlarm(verifiedSession.trialExpiresAt);
   }
@@ -1300,14 +1330,7 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
     nextSettings.trackerProtection !== false
   );
   syncRemoteFilterDelta().catch(() => {});
-  if (
-    chrome.declarativeNetRequest &&
-    typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-  ) {
-    chrome.declarativeNetRequest
-      .setExtensionActionOptions({ displayActionCountAsBadgeText: nextSettings.silentMode === false })
-      .catch(() => {});
-  }
+  await syncActionCountBadgeOption(nextSettings);
   await updateActionBadge(undefined, nextSettings);
   return {
     ok: true,
@@ -1326,10 +1349,26 @@ async function applyVerifiedLicenseActivation(data, fallbackKey = '') {
 
 let chromeAutoActivateInFlight = null;
 
-async function restoreLicenseFromChromeSync() {
+function isTrialOnlyEntitlement(state) {
+  if (!state) return false;
+  const plan = String(state.plan || '').toLowerCase();
+  const status = String(state.subscriptionStatus || '').toLowerCase();
+  return (
+    isLocalTrialKey(state.licenseKey) ||
+    plan === 'trial_7d' ||
+    plan === 'referral_trial_14d' ||
+    status === 'trialing'
+  );
+}
+
+async function restoreLicenseFromChromeSync(options = {}) {
+  const allowOverTrial = Boolean(options && options.allowOverTrial);
   try {
-    const localState = await chrome.storage.local.get(['proActive', 'licenseKey']);
-    if (localState && localState.proActive && localState.licenseKey) {
+    const localState = await chrome.storage.local.get(['proActive', 'licenseKey', 'plan', 'subscriptionStatus']);
+    if (
+      localState && localState.proActive && localState.licenseKey &&
+      !(allowOverTrial && isTrialOnlyEntitlement(localState))
+    ) {
       return { ok: true, valid: true, alreadyActive: true };
     }
     if (typeof chrome === 'undefined' || !chrome.storage || !chrome.storage.sync) {
@@ -1340,8 +1379,20 @@ async function restoreLicenseFromChromeSync() {
     if (!backupKey || !isValidLicenseCredential(backupKey)) {
       return { ok: false, reason: 'no_sync_backup' };
     }
+    // On a button press during a trial, a backed-up trial key is not a paid plan to restore:
+    // fall through so the Google check can find the paid licence.
+    if (
+      allowOverTrial &&
+      (backupKey === String(localState?.licenseKey || '').trim() ||
+        isTrialOnlyEntitlement({ licenseKey: backupKey, plan: syncRes?.sweeprLicenseBackup?.plan }))
+    ) {
+      return { ok: false, reason: 'sync_backup_is_trial' };
+    }
     const verified = await verifyLicenseWithServer(backupKey);
     if (verified && verified.ok && verified.valid) {
+      if (allowOverTrial && isTrialOnlyEntitlement({ plan: verified.plan, subscriptionStatus: verified.status })) {
+        return { ok: false, reason: 'sync_backup_is_trial' };
+      }
       return { ...verified, restoredFromSync: true };
     }
     return { ok: false, reason: verified?.status || 'sync_backup_invalid' };
@@ -1411,12 +1462,18 @@ async function attemptChromeProfileAutoActivation(options = {}) {
   }
 
   const runAttempt = (async () => {
-    const localState = await chrome.storage.local.get(['proActive', 'licenseKey']);
-    if ((verifiedSession.proActive && verifiedSession.licenseKey) || (localState && localState.proActive && localState.licenseKey)) {
+    const localState = await chrome.storage.local.get(['proActive', 'licenseKey', 'plan', 'subscriptionStatus']);
+    // P1-37: a user on the install trial who presses the Google button may own a paid plan.
+    // Do not treat the trial as "already active" on a user click; go on and let a paid licence replace it.
+    const sessionOnTrial = isTrialOnlyEntitlement(verifiedSession);
+    const localOnTrial = isTrialOnlyEntitlement(localState);
+    const sessionActive = verifiedSession.proActive && verifiedSession.licenseKey && !(interactive && sessionOnTrial);
+    const localActive = localState && localState.proActive && localState.licenseKey && !(interactive && localOnTrial);
+    if (sessionActive || localActive) {
       return { ok: true, valid: true, alreadyActive: true };
     }
 
-    const syncRestored = await restoreLicenseFromChromeSync();
+    const syncRestored = await restoreLicenseFromChromeSync({ allowOverTrial: interactive });
     if (syncRestored && syncRestored.ok && syncRestored.valid) {
       return syncRestored;
     }
@@ -1540,7 +1597,7 @@ async function attemptChromeProfileAutoActivation(options = {}) {
           ok: false,
           valid: false,
           reason: errReason,
-          error: data?.message || 'No active paid SWEEPR DeepBlock subscription matches this Chrome Google account.'
+          error: data?.message || 'No active paid Sweepr DeepBlock subscription matches this Chrome Google account.'
         };
       } catch (e) {
         lastNetworkError = true;
@@ -1615,7 +1672,9 @@ async function verifyLicenseWithServer(rawKey, options = {}) {
 
           if (res.ok && data && data.valid === true) {
             const subStatus = String(data.status || 'active').toLowerCase();
-            if (subStatus === 'active' || subStatus === 'trialing') {
+            // Audit P1-1: a failed renewal keeps Pro on until the server's graceUntil.
+            const inPaymentGrace = subStatus === 'past_due' && Number(data.graceUntil || 0) > Date.now();
+            if (subStatus === 'active' || subStatus === 'trialing' || inPaymentGrace) {
               return await applyVerifiedLicenseActivation(data, key);
             }
           }
@@ -1643,6 +1702,7 @@ async function verifyLicenseWithServer(rawKey, options = {}) {
                 statusReason === 'canceled' ||
                 statusReason === 'expired' ||
                 statusReason === 'trial_expired' ||
+                statusReason === 'past_due' ||
                 statusReason === 'unpaid');
             if (isExplicitlyInactive) {
               if (revokeOnInvalid || !verifiedSession.proActive || verifiedSession.licenseKey === key) {
@@ -1655,6 +1715,8 @@ async function verifyLicenseWithServer(rawKey, options = {}) {
                 error:
                   statusReason === 'trial_expired'
                     ? 'Your 7-day Pro trial has expired. Please upgrade to restore Pro features.'
+                    : statusReason === 'past_due'
+                    ? 'Your last payment failed, so Pro is paused. Update your card at sweeprdeepblock.com/login to turn it back on.'
                     : 'Your Pro subscription is no longer active. Please renew to unlock Pro features.'
               };
             }
@@ -1729,6 +1791,7 @@ async function revokeProState(reason = 'inactive', options = {}) {
         ? (existing?.previousLicenseKey || '')
         : (existing?.previousLicenseKey || existing?.licenseKey || ''),
       subscriptionStatus: reasonStr,
+      ...(reasonStr === 'past_due' ? {} : { paymentGraceUntil: 0 }),
       churnedAt: existing?.churnedAt || Date.now(),
       licenseVerifiedAt: Date.now(),
       ...(options.resetTrialWindow
@@ -1757,6 +1820,7 @@ async function revokeProState(reason = 'inactive', options = {}) {
   if (typeof chrome !== 'undefined' && chrome.alarms && typeof chrome.alarms.clear === 'function') {
     Promise.resolve(chrome.alarms.clear('ramTamerCheck')).catch(() => {});
     Promise.resolve(chrome.alarms.clear('trialExpiryCheck')).catch(() => {});
+    Promise.resolve(chrome.alarms.clear('trialEndingSoon')).catch(() => {});
   }
   await syncExtensionProtectionRules(false, false);
   await updateActionBadge();
@@ -1920,11 +1984,13 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
       'licenseExpiresAt',
       'bonusProDaysEarned',
       'trialSyncedWithServer',
-      'entitlements'
+      'entitlements',
+      'paymentGraceUntil'
     ]);
     const key = String(store.licenseKey || '').trim();
     const subStatus = String(store.subscriptionStatus || '').toLowerCase();
     const planName = String(store.plan || '').toLowerCase();
+    const paymentGraceLapsed = subStatus === 'past_due' && Number(store.paymentGraceUntil || 0) <= Date.now();
 
     // Immediate trial expiry check (beats cache TTL and offline grace)
     if (isLocalTrialExpired(store)) {
@@ -2007,7 +2073,7 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
 
     const verifiedAt = Number(store.licenseVerifiedAt || 0);
     const ageMs = Date.now() - verifiedAt;
-    if (!force && verifiedSession.coldChecked && verifiedAt > 0 && ageMs >= 0 && ageMs < VERIFIED_SESSION_CACHE_TTL_MS) {
+    if (!force && !paymentGraceLapsed && verifiedSession.coldChecked && verifiedAt > 0 && ageMs >= 0 && ageMs < VERIFIED_SESSION_CACHE_TTL_MS) {
       verifiedSession.proActive = true;
       verifiedSession.ramTamerActive = true;
       verifiedSession.licenseKey = key;
@@ -2036,7 +2102,8 @@ async function enforceStoredSubscriptionIntegrity(options = {}) {
         !clockRolledBack &&
         graceElapsed >= -60000 &&
         graceElapsed <= OFFLINE_GRACE_MS &&
-        !isLocalTrialExpired(store);
+        !isLocalTrialExpired(store) &&
+        !paymentGraceLapsed;
       if (!withinOfflineGrace || !store.proActive || !key) {
         await revokeProState(clockRolledBack ? 'clock_tampered' : 'offline_grace_expired', { preserveLicenseKey: true });
         return { proActive: false, ramTamerActive: false };
@@ -2122,7 +2189,7 @@ function registerContextMenus() {
     });
     chrome.contextMenus.create({
       id: 'sweepr-toggle-site',
-      title: 'Pause / Resume SWEEPR Deepblock on this site',
+      title: 'Pause / Resume Sweepr DeepBlock on this site',
       contexts: ['page', 'action']
     });
     chrome.contextMenus.create({
@@ -2169,7 +2236,9 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   await hydrateTabActivityMap();
   const authSession = await enforceStoredSubscriptionIntegrity();
   if (!authSession || !authSession.proActive) {
-    const autoRes = await attemptChromeProfileAutoActivation({ interactive: false });
+    // P1-37: no Google identity call at install. Only restore a paid key the user backed up to browser sync;
+    // the Google check runs only when the user presses "Find my paid plan with my Google email".
+    const autoRes = await restoreLicenseFromChromeSync();
     const latestOnInstall = await chrome.storage.local.get(['trialStartedAt', 'subscriptionStatus', 'proActive']);
     if (
       details &&
@@ -2184,15 +2253,7 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   }
   const refreshedState = await chrome.storage.local.get(['stats', 'settings']);
   await updateActionBadge(refreshedState.stats || merged.stats, refreshedState.settings || merged.settings);
-  if (
-    chrome.declarativeNetRequest &&
-    typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-  ) {
-    const latestSettings = (refreshedState && refreshedState.settings) || merged.settings;
-    chrome.declarativeNetRequest
-      .setExtensionActionOptions({ displayActionCountAsBadgeText: latestSettings?.silentMode === false })
-      .catch(() => {});
-  }
+  await syncActionCountBadgeOption((refreshedState && refreshedState.settings) || merged.settings);
   registerContextMenus();
   setTimeout(() => { syncRemoteFilterDelta(); }, 2500);
   try {
@@ -2204,7 +2265,9 @@ chrome.runtime.onInstalled.addListener(async (details) => {
   const hostPermOk = await checkHostPermissionsAndProtection();
   if (details.reason === 'install') {
     if (chrome.tabs && typeof chrome.tabs.create === 'function') {
-      chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html'), active: false });
+      // CRM-welcome (TR-17): open onboarding in front on first install only. The trial already started above
+      // from the install itself; the welcome page never calls /api/trial/start.
+      chrome.tabs.create({ url: chrome.runtime.getURL('welcome.html'), active: details.reason === 'install' });
     }
     chrome.alarms.create('activationRescueCheck', { delayInMinutes: 1440 });
   }
@@ -2237,27 +2300,23 @@ chrome.runtime.onStartup.addListener(async () => {
   await hydrateTabActivityMap();
   const authSession = await enforceStoredSubscriptionIntegrity();
   if (!authSession || !authSession.proActive) {
-    await attemptChromeProfileAutoActivation({ interactive: false });
+    // P1-37: no Google identity call at browser start; sync-backup restore only.
+    await restoreLicenseFromChromeSync();
   }
   const st = await chrome.storage.local.get(['settings']);
-  if (
-    chrome.declarativeNetRequest &&
-    typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-  ) {
-    chrome.declarativeNetRequest
-      .setExtensionActionOptions({ displayActionCountAsBadgeText: Boolean(st?.settings && st.settings.silentMode === false) })
-      .catch(() => {});
-  }
+  await syncActionCountBadgeOption(st && st.settings);
+  await updateActionBadge();
   setTimeout(() => { syncRemoteFilterDelta(); }, 2500);
 });
 
 // Dynamic Per-Tab Toolbar Action Badge:
 // - Shows "OFF" (slate #64748b) when the active tab's domain is in pausedSites
-// - Otherwise stays completely empty in 100% Silent Mode, or shows counter in Visual Mode
+// - Shows "D1" (amber #b45309) in the last 24 hours of a trial (P1-2)
+// - Otherwise stays empty in Silent Mode, or shows counter in Visual Mode
 async function updateActionBadge(passedStats, passedSettings) {
   try {
     const [stored, tabs] = await Promise.all([
-      chrome.storage.local.get(['stats', 'settings', 'pausedSites', 'proActive', 'hostPermissionsGranted', 'activationRescueBadge']),
+      chrome.storage.local.get(['stats', 'settings', 'pausedSites', 'proActive', 'hostPermissionsGranted', 'activationRescueBadge', 'subscriptionStatus', 'plan', 'trialExpiresAt']),
       chrome.tabs.query({ active: true, currentWindow: true })
     ]);
     const stats = passedStats || (stored && stored.stats) || DEFAULT_STATE.stats;
@@ -2280,6 +2339,12 @@ async function updateActionBadge(passedStats, passedSettings) {
           return;
         }
       } catch (e) {}
+    }
+
+    if (isInTrialFinalDay(stored)) {
+      chrome.action.setBadgeText({ text: 'D1' });
+      chrome.action.setBadgeBackgroundColor({ color: '#b45309' });
+      return;
     }
 
     const silentMode = settings.silentMode !== false;
@@ -2632,6 +2697,11 @@ chrome.alarms.onAlarm.addListener(async (alarm) => {
     await enforceStoredSubscriptionIntegrity({ force: true });
     return;
   }
+  if (alarm.name === 'trialEndingSoon') {
+    await updateActionBadge();
+    await syncActionCountBadgeOption();
+    return;
+  }
   if (alarm.name === 'licenseVerifyCheck') {
     await advanceMonotonicClockWatermark();
     await enforceStoredSubscriptionIntegrity({ force: true });
@@ -2789,7 +2859,8 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
           'previousLicenseKey',
           'churnedAt',
           'abVariantOverride',
-          'deviceId'
+          'deviceId',
+          'paymentGraceUntil'
         ]),
         getRamSpeedometerMetrics(),
         chrome.tabs.query({ active: true, currentWindow: true })
@@ -2878,7 +2949,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
         sendResponse({
           ok: false,
           requiresPro: true,
-          error: 'Active paid Pro subscription required for Browser Speed & Tab Hibernation.'
+          error: 'Tab & RAM Tamer needs an active paid Pro plan.'
         });
         return;
       }
@@ -2985,14 +3056,7 @@ chrome.runtime.onMessage.addListener((msg, sender, sendResponse) => {
       }
       if (key === 'silentMode') {
         await updateActionBadge(res.stats || DEFAULT_STATE.stats, current);
-        if (
-          chrome.declarativeNetRequest &&
-          typeof chrome.declarativeNetRequest.setExtensionActionOptions === 'function'
-        ) {
-          chrome.declarativeNetRequest
-            .setExtensionActionOptions({ displayActionCountAsBadgeText: !current.silentMode })
-            .catch(() => {});
-        }
+        await syncActionCountBadgeOption(current);
       }
       if (key === 'cloudTabSyncEnabled') {
         syncSessionsToChromeSync(res.cloudTabSessions || [], Boolean(current.cloudTabSyncEnabled));

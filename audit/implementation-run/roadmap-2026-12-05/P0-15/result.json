@@ -1,0 +1,21 @@
+{
+ "id": "P0-15",
+ "status": "done",
+ "completedAt": "2026-12-05 04:13 UTC",
+ "statusNote": "Android phone visitors who tap 'Install on Firefox for Android' (hero or sticky 'Install Now') now land on /download with the Firefox for Android steps, or on Mozilla Add-ons when already in Firefox; /download?platform=android now serves the download page instead of the .apk. The two duplicate inline CTA scripts on the home page are gone, so nav.js is the only CTA rewrite, and the conflicting 'Install for Firefox on Android' label is removed.",
+ "ownerStep": "On deploy, purge the Cloudflare cache for /nav.js*, / and /download?platform=android*, then on an Android phone check Chrome opens /download with Firefox for Android steps (no file download) and Firefox for Android opens addons.mozilla.org from the hero and sticky bar.",
+ "review": "1 round; critic approved after checking the 8 updated tests kept APK coverage via ?platform=apk and confirming by curl the Android rows masked by pre-existing Vary failures.",
+ "commits": [
+  "310541f"
+ ],
+ "regrades": [
+  {
+   "slug": "home",
+   "to": "C",
+   "why": "CTA rewrite consolidated into nav.js with one Android label, but the iPhone loop, no mobile fallback, hero below the fold and swap-test copy remain.",
+   "resolved": [
+    "Two near-identical inline UA/mobile scripts plus nav.js do the same CTA rewrite three times, with conflicting labels ('Install for Firefox on Android' vs 'Install on Firefox for Android')"
+   ]
+  }
+ ]
+}

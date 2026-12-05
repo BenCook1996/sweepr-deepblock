@@ -216,7 +216,7 @@ export function runLiveProofEnrichment(customLimit = null, _customForce = false)
         )
         .replace(
           /£9\.99\/mo or save 50% on the <strong>£59\.99\/yr Annual Plan — £4\.99\/mo<\/strong>/g,
-          '£1.99 1st mo or save 50% on the <strong>£29.99/yr Annual Plan — £2.50/mo</strong>, or bundle all 4 apps in the <strong>£89.99/yr Complete Security Suite</strong>'
+          '£1.99 1st mo or save 50% on the <strong>£29.99/yr Annual Plan — £2.50/mo</strong>, or get the <strong>£89.99/yr Complete Suite</strong> with DeepBlock Pro, Sweepr VPN and Sweepr Cleaner'
         );
 
       // Strip legacy dark slop sections (#deepblock-live-rule-proof, #deepblock-ctr-intent-enrichment, #deepblock-ctr-enrichment, dark #gsc-exact-query-enrichment)

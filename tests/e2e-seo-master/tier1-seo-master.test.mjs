@@ -314,13 +314,17 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     const navJs = readRepoText('website/nav.js');
     assert.doesNotMatch(navJs, /data-ab-paywall-subheadline/, 'nav.js must not overwrite order.html GBP subheadline');
     assert.doesNotMatch(navJs, /—\s*Free|Add to Firefox \(Free\)/i, 'nav.js CTAs must use 7-Day trial wording');
-    assert.match(navJs, /7-Day/i);
+    // P1-9 (CX10): install CTAs share one detected label; the 7-day trial line sits in the sub-label, not the button.
+    assert.match(navJs, /'Add to ' \+ ctaBrowserName/);
+    assert.match(readRepoText('website/index.html'), /Free 7-day trial, no card/, 'Sticky sub-label must keep the 7-day trial wording');
 
     const orderHtml = readRepoText('website/order.html');
     assert.match(orderHtml, /<html[^>]*\blang=["']en-GB["']/i);
     assert.doesNotMatch(orderHtml, /1,482|319\s+tracker|1\.8\s*GB\s*Saved/i);
-    assert.match(orderHtml, /36,019/);
-    assert.match(orderHtml, /160/);
+    // P2-2: the laptop mock that showed "Rules: 36,019" was decoration and is gone. Any rule count
+    // that comes back on /order must still be the real one.
+    for (const m of orderHtml.matchAll(/Rules:\s*(?:<[^>]+>)?\s*([\d,]+)/gi)) assert.equal(m[1], '36,019');
+    for (const m of orderHtml.matchAll(/CMPs:\s*(?:<[^>]+>)?\s*([\d,]+)/gi)) assert.equal(m[1], '160');
     assert.match(orderHtml, /5\s*Devices/i);
 
     const padXml = readRepoText('website/pad.xml');
@@ -578,7 +582,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     }
   });
 
-  test('T1-11 (P1-3): Real-Time Glue Card, 6-step clickable demo & Next-Step 3-card grid', { skip: modeSkipReason(['http', 'cdp']) }, async () => {
+  test('T1-11 (P1-3): Real-Time Glue Card, 5-step clickable demo & Next-Step 3-card grid', { skip: modeSkipReason(['http', 'cdp']) }, async () => {
     if (shouldRunMode('http') && httpTarget) {
       for (const r of ['/', '/download', '/pricing', '/setup/google-chrome-manifest-v3', '/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026']) {
         const res = await httpRequest(httpTarget.baseUrl, r);
@@ -606,7 +610,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
 
       const stepCheck = await page.evaluate(`(async () => {
         const btns = Array.from(document.querySelectorAll('.demo-step-btn'));
-        if (btns.length !== 6) return { ok: false, count: btns.length };
+        if (btns.length !== 5) return { ok: false, count: btns.length };
         const counters = [];
         for (let i = 0; i < btns.length; i += 1) {
           btns[i].click();
@@ -622,8 +626,8 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
           imgSrc: img?.getAttribute('src') || ''
         };
       })()`);
-      assert.equal(stepCheck.ok, true, `Expected 6 demo steps, got ${stepCheck.count}`);
-      assert.deepEqual(stepCheck.counters, ['Step 1 of 6', 'Step 2 of 6', 'Step 3 of 6', 'Step 4 of 6', 'Step 5 of 6', 'Step 6 of 6']);
+      assert.equal(stepCheck.ok, true, `Expected 5 demo steps, got ${stepCheck.count}`);
+      assert.deepEqual(stepCheck.counters, ['Step 1 of 5', 'Step 2 of 5', 'Step 3 of 5', 'Step 4 of 5', 'Step 5 of 5']);
     }
   });
 
@@ -653,16 +657,25 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     }
 
     const pricingHtml = readRepoText('website/pricing.html');
-    assert.match(extractTitle(pricingHtml), /\[Just Updated\]/);
+    assert.doesNotMatch(extractTitle(pricingHtml), /\[Just Updated\]/, 'pricing <title> must not carry [Just Updated] (TR-96)');
+    assert.match(extractTitle(pricingHtml), /Sweepr DeepBlock Pricing & 7-Day Trial Plans/, 'pricing title keyword kept (TR-96)');
     assert.doesNotMatch(extractTitle(pricingHtml), /£|\$/);
     assert.doesNotMatch(pricingHtml, /<div\b[^>]*\bonclick=/i, 'pricing.html must have 0 <div onclick>');
 
     const downloadHtml = readRepoText('website/download.html');
-    assert.match(extractTitle(downloadHtml), /\[Just Updated\]/);
+    assert.doesNotMatch(extractTitle(downloadHtml), /\[Just Updated\]/, 'download <title> must not carry [Just Updated] (TR-14)');
+    assert.match(extractTitle(downloadHtml), /Download Sweepr DeepBlock Extension v1\.4\.1/, 'download title keyword kept (TR-14)');
     assert.doesNotMatch(extractMainHtml(downloadHtml) || '', /<details\b/i, 'download.html <main> must have 0 <details>');
 
     for (const vsRel of ['website/vs/total-adblock.html', 'website/vs/ublock-origin-lite.html']) {
       assert.match(extractTitle(readRepoText(vsRel)), /\[Just Updated\]/, `${vsRel} <title> must include [Just Updated]`);
+    }
+
+    // TR-70: every /vs page points at its own versioned 1200x630 table card in website/og/.
+    for (const vsSlug of ['index', 'adblock-plus', 'adguard-extension', 'brave-shields', 'ghostery-privacy-ad-blocker', 'pie-adblock', 'total-adblock', 'ublock-origin-lite', 'windscribe-robert-adblock']) {
+      const vsOg = extractOgImage(readRepoText(`website/vs/${vsSlug}.html`)) || '';
+      assert.match(vsOg, /\/og\/vs(-[a-z0-9-]+)?\.v\d+\.png$/, `website/vs/${vsSlug}.html og:image must be a versioned /og/vs card (TR-70)`);
+      assert.ok(fs.existsSync(path.join(ROOT, 'website', 'og', path.basename(vsOg))), `website/og/${path.basename(vsOg)} must exist`);
     }
 
     const orderHtml = readRepoText('website/order.html');
@@ -819,7 +832,7 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
     }
   });
 
-  test('T1-16 (P2-2): /videos/* Watch Page scaffolding (VideoObject JSON-LD + transcript, 0 AI avatars)', { skip: modeSkipReason(['disk', 'http']) }, async () => {
+  test('T1-16 (P2-2 + P0-11): /videos/* watch pages: no fake VideoObject, honest script status', { skip: modeSkipReason(['disk', 'http']) }, async () => {
     const videoFiles = repoFileExists('website/videos')
       ? fs.readdirSync(path.join(WEBSITE_DIR, 'videos')).filter((f) => f.endsWith('.html'))
       : [];
@@ -829,11 +842,18 @@ describe('Tier 1 — Master SEO Roadmap Feature Coverage (P0-1..P4-4 + :4173 Das
       const html = readRepoText(`website/videos/${vf}`);
       const blocks = extractJsonLd(html);
       const flat = blocks.flatMap((b) => (Array.isArray(b['@graph']) ? b['@graph'] : [b]));
-      const vo = flat.find((item) => item?.['@type'] === 'VideoObject');
-      assert.ok(vo, `website/videos/${vf} must contain VideoObject JSON-LD`);
-      assert.ok(vo.name && vo.description && vo.thumbnailUrl && vo.uploadDate);
-      assert.match(html, /transcript/i, `website/videos/${vf} must include transcript section`);
+      // TR-63/TR-64: no VideoObject until a real media file exists; if one is re-added, contentUrl must be a video file.
+      for (const vo of flat.filter((item) => item?.['@type'] === 'VideoObject')) {
+        assert.match(String(vo.contentUrl || ''), /\.(mp4|webm|m4v|mov)(\?.*)?$/i, `website/videos/${vf} VideoObject contentUrl must point at a real video file`);
+      }
+      assert.doesNotMatch(html, /pending human upload|recorded by Benjamin Cook|Verbatim Transcript/i, `website/videos/${vf} must not claim an unrecorded clip was recorded`);
+      assert.match(html, /script/i, `website/videos/${vf} must include the script section`);
     }
+    assert.doesNotMatch(readRepoText('website/guides/how-to-block-youtube-ads-chrome-manifest-v3-2026.html'), /href="\/videos\//, 'YouTube MV3 guide must not link to an unrecorded /videos page');
+    // TR-63 (P1-35): every VideoObject needs a real file, and no /videos URL goes in a sitemap or IndexNow without one.
+    const { checkVideoLaunchGate } = await import('../../scripts/video-launch-gate.mjs');
+    const gate = checkVideoLaunchGate({ root: path.resolve(WEBSITE_DIR, '..') });
+    assert.deepEqual(gate.problems, [], `video launch gate (TR-63): ${gate.problems.join('; ')}`);
 
     if (shouldRunMode('http') && httpTarget) {
       const firstSlug = videoFiles[0] === 'index.html' ? '/videos' : `/videos/${videoFiles[0].replace(/\.html$/, '')}`;

@@ -66,7 +66,7 @@ const I18N_CHROME = {
       ['Opera Desktop', 'Chromium 116+', 'Opera Add-ons', 'Natives MV3-Paket ohne Telemetrie, Cryptominer-Schutz & 10-Min.-Tab-Ruhezustand (chrome.tabs.discard)']
     ],
     plansTitle: 'Transparente EUR-Preise, 5-Geräte-Schutz & 14-Tage-Garantie',
-    plansLead: `Jeder Pro-Tarif schützt bis zu 5 Desktop- oder Mobilbrowser gleichzeitig (inklusive Total Tab & RAM Tamer, ${TRACKER_PARAMS}-Parameter URL-Stripper und 7 Tage Offline-Kulanzzeit) mit 1-Klick-Kündigung und 14-tägiger Geld-zurück-Garantie.`,
+    plansLead: `Jeder Pro-Tarif schützt bis zu 5 Desktop- oder Mobilbrowser gleichzeitig (inklusive Tab & RAM Tamer, ${TRACKER_PARAMS}-Parameter URL-Stripper und 7 Tage Offline-Kulanzzeit) mit 1-Klick-Kündigung und 14-tägiger Geld-zurück-Garantie.`,
     plansCards: [
       { name: 'Jahrestarif (-51% vs. Monat)', price: '€34,99/Jahr', eq: '€2,92/Monat äquiv. · Flache Verlängerung', href: '/order?plan=annual', cta: 'Jahrestarif wählen' },
       { name: '6-Monats-Tarif', price: '€22,99 / 6 Mon.', eq: '€3,83/Monat äquiv. · 5 Geräte', href: '/order?plan=six_month', cta: '6-Monats-Tarif wählen' },
@@ -93,13 +93,13 @@ const I18N_CHROME = {
     matrixSubtitle: 'Toutes les règles réseau, refus de cookies et suppressions de traceurs URL s’exécutent localement sans jamais enregistrer votre historique.',
     matrixCols: ['Navigateur / Plateforme', 'Moteur Minimum', 'Canal Officiel', `Capacités v${VERSION}`],
     matrixRows: [
-      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES_FMT} règles DNR C++ statiques (5 listes : EasyList, EasyPrivacy, EU, 18 mineurs, 1 nettoyage URL), 100 règles OTA, bouclier YouTube, 160 CMPs, RAM Tamer`],
+      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES_FMT} règles DNR C++ statiques (5 listes : EasyList, EasyPrivacy, EU, 18 mineurs, 1 nettoyage URL), 100 règles OTA, bouclier YouTube, 160 CMPs, Tab & RAM Tamer`],
       ['Microsoft Edge', 'Edge 116+ (MV3)', 'Edge Add-ons', `Parité MV3 complète, suppression de ${TRACKER_PARAMS} paramètres URL, Element Zapper, synchro 5 appareils`],
       ['Mozilla Firefox (Bureau & Android)', 'Gecko 128.0+', 'Mozilla Add-ons (AMO)', 'Extension XPI signée sur bureau & Android ; bloque pubs vidéo, Didomi/Quantcast & mineurs'],
       ['Opera Desktop', 'Chromium 116+', 'Opera Add-ons', 'Package MV3 natif zéro télémétrie, blocage cryptomineurs & mise en veille à 10 min (chrome.tabs.discard)']
     ],
     plansTitle: 'Tarifs EUR Transparents, 5 Appareils & Garantie 14 Jours',
-    plansLead: `Chaque licence Pro protège jusqu’à 5 navigateurs simultanément (avec Total Tab & RAM Tamer, nettoyeur de ${TRACKER_PARAMS} paramètres URL et grâce hors-ligne de 7 jours), annulation en 1 clic et remboursement intégral sous 14 jours.`,
+    plansLead: `Chaque licence Pro protège jusqu’à 5 navigateurs simultanément (avec Tab & RAM Tamer, nettoyeur de ${TRACKER_PARAMS} paramètres URL et grâce hors-ligne de 7 jours), annulation en 1 clic et remboursement intégral sous 14 jours.`,
     plansCards: [
       { name: 'Offre Annuelle (-51% vs mensuel)', price: '34,99 €/an', eq: '2,92 €/mois éq. · Renouvellement fixe', href: '/order?plan=annual', cta: 'Choisir l’offre annuelle' },
       { name: 'Offre 6 Mois', price: '22,99 € / 6 mois', eq: '3,83 €/mois éq. · 5 appareils', href: '/order?plan=six_month', cta: 'Choisir 6 mois' },
@@ -126,13 +126,13 @@ const I18N_CHROME = {
     matrixSubtitle: 'Todas las reglas de red, rechazos de cookies y limpieza de parámetros URL se ejecutan localmente sin registrar tu historial.',
     matrixCols: ['Navegador / Plataforma', 'Motor Mínimo', 'Canal Oficial', `Capacidades v${VERSION}`],
     matrixRows: [
-      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES_FMT} reglas DNR C++ estáticas (5 listas: EasyList, EasyPrivacy, EU, 18 mineros, 1 limpiador URL), 100 reglas OTA, escudo YouTube, 160 CMPs, RAM Tamer`],
+      ['Google Chrome & Brave', 'Chromium 116+', 'Chrome Web Store', `${STATIC_RULES_FMT} reglas DNR C++ estáticas (5 listas: EasyList, EasyPrivacy, EU, 18 mineros, 1 limpiador URL), 100 reglas OTA, escudo YouTube, 160 CMPs, Tab & RAM Tamer`],
       ['Microsoft Edge', 'Edge 116+ (MV3)', 'Edge Add-ons', `Paridad MV3 completa, limpieza de ${TRACKER_PARAMS} parámetros URL, Element Zapper, 5 dispositivos`],
       ['Mozilla Firefox (Escritorio y Android)', 'Gecko 128.0+', 'Mozilla Add-ons (AMO)', 'Extensión XPI firmada para PC y Android; bloquea vídeo-anuncios, Didomi/OneTrust y mineros'],
       ['Opera Desktop', 'Chromium 116+', 'Opera Add-ons', 'Paquete MV3 nativo sin telemetría, bloqueo criptominero e hibernación a los 10 min (chrome.tabs.discard)']
     ],
     plansTitle: 'Precios Transparentes en EUR, 5 Dispositivos y Garantía de 14 Días',
-    plansLead: `Cada licencia Pro protege hasta 5 navegadores a la vez (incluye Total Tab & RAM Tamer, limpiador de ${TRACKER_PARAMS} parámetros URL y 7 días de margen sin conexión), con cancelación en 1 clic y garantía de devolución de 14 días.`,
+    plansLead: `Cada licencia Pro protege hasta 5 navegadores a la vez (incluye Tab & RAM Tamer, limpiador de ${TRACKER_PARAMS} parámetros URL y 7 días de margen sin conexión), con cancelación en 1 clic y garantía de devolución de 14 días.`,
     plansCards: [
       { name: 'Plan Anual (-51% vs mensual)', price: '34,99 €/año', eq: '2,92 €/mes equiv. · Renovación plana', href: '/order?plan=annual', cta: 'Elegir Plan Anual' },
       { name: 'Plan 6 Meses', price: '22,99 € / 6 meses', eq: '3,83 €/mes equiv. · 5 dispositivos', href: '/order?plan=six_month', cta: 'Elegir 6 Meses' },
@@ -383,7 +383,7 @@ fs.writeFileSync(
     lead: `Deutsche Nachrichtenseiten und Portale laden komplexe Header-Bidding-Skripte sowie Usercentrics- oder Sourcepoint-Einwilligungsdialoge. ${PRODUCT_FACTS.name} v${VERSION} lehnt nicht-essenzielle Cookies nach TDDDG § 25 automatisch ab, blockiert ${STATIC_RULES_FMT} statische Ad-/Tracker-Muster im C++-Netzwerklayer und schützt bis zu ${PRODUCT_FACTS.devicesIncluded} Geräte.`,
     guideLink: '/tools/test-lab',
     guideLabel: 'Live Test Lab starten →',
-    ctaInstall: 'Kostenlos installieren',
+    ctaInstall: '7 Tage kostenlos testen',
     ctaPro: 'Deepblock Pro freischalten',
     regulatoryTitle: 'TDDDG § 25 & DACH-Medienarchitektur: Warum reine CSS-Blocker scheitern',
     regulatoryLead: 'Im deutschen Web-Ökosystem kombinieren Verlage und Portale Einwilligungsabfragen nach <strong>TDDDG § 25</strong> und den Leitlinien der Datenschutzkonferenz (DSK) mit geschlossenen Shadow-DOM-Containern von Usercentrics oder Edge-gerouteten Sourcepoint-Dialogen.',
@@ -493,13 +493,13 @@ fs.writeFileSync(
     description: 'Bloquez les pubs, traqueurs et refusez les bandeaux cookies Didomi et Quantcast conformément à la CNIL sans figer le défilement.',
     badge: `SWEEPR Deepblock v${VERSION} · Moteur Manifest V3 pour la France`,
     h1: 'Bloquez les pubs et refusez les bandeaux cookies Didomi automatiquement',
-    lead: `Les éditeurs français s’appuient massivement sur les bandeaux Didomi et Quantcast ainsi que sur des enchères publicitaires multipartenaires. ${PRODUCT_FACTS.name} v${VERSION} automatise le refus conforme à l’Article 82 de la CNIL, applique ${STATIC_RULES_FMT} règles statiques C++ et protège jusqu’à ${PRODUCT_FACTS.devicesIncluded} appareils.`,
+    lead: `Sweepr DeepBlock refuse les cookies à votre place : « Continuer sans accepter » sur Didomi, « Tout refuser » sur Quantcast, puis il débloque la page. Il bloque la pub avec ${String(STATIC_RULES).replace(/\B(?=(\d{3})+(?!\d))/g, '&#8239;')} règles intégrées. Une licence couvre ${PRODUCT_FACTS.devicesIncluded} appareils.`,
     guideLink: '/tools/test-lab',
     guideLabel: 'Lancer le Test Lab →',
-    ctaInstall: 'Installer gratuitement',
+    ctaInstall: 'Essai gratuit de 7 jours',
     ctaPro: 'Débloquer Deepblock Pro',
-    regulatoryTitle: 'Conformité CNIL Article 82 & Maîtrise de l’écosystème Didomi / Quantcast',
-    regulatoryLead: 'Les recommandations de la <strong>CNIL (Article 82)</strong> exigent une option « Continuer sans accepter » équivalente à l’acceptation. Sans automatisation du refus réel, les scripts publicitaires continuent de charger et les fenêtres modales figent le défilement.',
+    regulatoryTitle: 'Comment Sweepr DeepBlock refuse les cookies Didomi et Quantcast',
+    regulatoryLead: 'Selon la <strong>CNIL</strong>, qui contrôle l’article 82 de la loi Informatique et Libertés, refuser les cookies doit être aussi simple que les accepter. Sans automatisation du refus réel, les scripts publicitaires continuent de charger et les fenêtres modales figent le défilement.',
     regulatoryCards: [
       {
         tag: 'Filtrage C++ DNR',
@@ -517,7 +517,7 @@ fs.writeFileSync(
         body: 'Tout le filtrage reste local sur votre appareil. Mettez un site en pause instantanément avec <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">Alt+Shift+S</code> ou ouvrez le tableau de bord avec <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">Alt+Shift+D</code>.'
       },
       {
-        tag: 'Total Tab & RAM Tamer',
+        tag: 'Tab & RAM Tamer',
         title: 'Mise en veille intelligente après 10 minutes',
         body: 'Les onglets inactifs depuis 10 minutes sont libérés via <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">chrome.tabs.discard</code> (onglets actifs, épinglés, audio et liste blanche protégés). Raccourci manuel : <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">Alt+Shift+Z</code>.'
       }
@@ -541,7 +541,7 @@ fs.writeFileSync(
         a: `Une seule clé couvre jusqu’à ${PRODUCT_FACTS.devicesIncluded} navigateurs simultanément (Chrome, Edge, Firefox Desktop &amp; Android, Brave, Opera).`
       },
       {
-        q: 'Le nettoyeur d’URL et Total Tab & RAM Tamer sont-ils inclus ?',
+        q: 'Le nettoyeur d’URL et Tab & RAM Tamer sont-ils inclus ?',
         a: `Oui. Le retrait de ${TRACKER_PARAMS} paramètres de suivi d’URL et la mise en veille des onglets après 10 minutes d’inactivité sont inclus sans surcoût.`
       }
     ]
@@ -609,7 +609,7 @@ fs.writeFileSync(
     lead: `Los portales de noticias y medios digitales cargan múltiples subastas publicitarias y avisos TCF v2.2 (Didomi, OneTrust, Sourcepoint y Quantcast). ${PRODUCT_FACTS.name} v${VERSION} automatiza el rechazo no esencial conforme a los criterios de la AEPD, aplica ${STATIC_RULES_FMT} reglas estáticas C++ y protege hasta ${PRODUCT_FACTS.devicesIncluded} dispositivos.`,
     guideLink: '/tools/test-lab',
     guideLabel: 'Ejecutar Test Lab →',
-    ctaInstall: 'Instalar gratis',
+    ctaInstall: 'Prueba gratis 7 días',
     ctaPro: 'Activar Deepblock Pro',
     regulatoryTitle: 'Guía AEPD, Estándar TCF v2.2 y Eliminación de Bloqueos de Desplazamiento',
     regulatoryLead: 'La guía de la <strong>AEPD</strong> exige un rechazo tan accesible como la aceptación, pero muchos portales siguen aplicando bloqueos <code class="px-1 py-0.5 rounded bg-slate-100 text-emerald-800 font-mono text-xs">overflow: hidden</code> sobre el documento si un bloqueador solo oculta el banner con CSS.',
@@ -630,7 +630,7 @@ fs.writeFileSync(
         body: 'Todo el filtrado ocurre en tu navegador. Pulsa <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">Alt+Shift+S</code> para pausar un dominio al instante o <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">Alt+Shift+D</code> para abrir el panel.'
       },
       {
-        tag: 'Total Tab & RAM Tamer',
+        tag: 'Tab & RAM Tamer',
         title: 'Hibernación inteligente a los 10 minutos',
         body: 'Libera memoria de pestañas inactivas mediante <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">chrome.tabs.discard</code> protegiendo pestañas activas, fijadas, con audio o en tu lista de exclusión. Atajo manual: <code class="px-1 py-0.5 rounded bg-slate-200 text-emerald-900 font-mono text-xs">Alt+Shift+Z</code>.'
       }

@@ -1,0 +1,23 @@
+{
+ "id": "P2-7",
+ "status": "done",
+ "completedAt": "2026-12-05 06:26 UTC",
+ "statusNote": "/order now shows a wallet only once its official button has rendered (Google's own Google Pay button, Stripe's Payment Request Button for Apple Pay), with PayPal always shown; every hand-drawn Google, Apple, PayPal, Stripe, Revolut and Amazon mark and the Google Pay crop CSS are gone. Plan tabs are a 2x2 grid on mobile with live localised prices on each label, the order summary starts open below lg, and Revolut Pay and Amazon Pay sit under a 'More ways to pay' disclosure.",
+ "ownerStep": "Before deploy, in Stripe test mode on real devices: Safari on iPhone/Mac (Apple Pay button appears and completes), Chrome with a saved card (Google Pay button appears and completes), and a browser with no wallet (only PayPal shows, no empty boxes). Optional: add official Revolut Pay and Amazon Pay logos from their brand kits.",
+ "review": "1 round, approved; critic traced card, PayPal, Google Pay, Apple Pay, Revolut Pay and Amazon Pay paths with stubbed Google/Stripe (slots hide when not ready or mount throws), confirmed P0-1/P0-2/P0-18/P0-31/P1-6 behaviour, and checked tab prices in USD/EUR/JPY/CHF/NZD; noted 4 non-blocking nits (stale Monthly tab after email edit on another plan, pre-existing T5-04.3 £ leak on the Suite savings row).",
+ "commits": ["3e6c45d"],
+ "regrades": [
+  {
+   "slug": "order",
+   "to": "F",
+   "why": "Hand-drawn wallet logos, priceless plan tabs and the 4-row mobile tab stack are fixed, but the fake software box, 'Included Free' stacking, shouting SSL/'100% RISK-FREE' badges, clipped h1, contrast fails and 4-tab choice overload remain.",
+   "resolved": [
+    "Law of Similarity",
+    "Working Memory",
+    "responsive mobile: plan tabs 2x2",
+    "order-AT10",
+    "order-AT21"
+   ]
+  }
+ ]
+}

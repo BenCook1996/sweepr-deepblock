@@ -2,7 +2,7 @@
  "slug": "faq__how-229-url-tracker-stripping-works",
  "url": "/faq/how-229-url-tracker-stripping-works",
  "file": "website/faq/how-229-url-tracker-stripping-works.html",
- "grade": "D",
+ "grade": "C",
  "gradeRationale": "Mechanism and numbers check out against extension/rules/tracker_params.json (229 removeParams, main_frame/sub_frame), which is real proof of work. But \"without breaking carts or login links\" is asserted, not explained; the list is not published; and the rule silently exempts the maker's own sites (excludedRequestDomains sweeprdeepblock.com, sweeprcleaner.com, sweeprvpn.com), which a privacy page must disclose. [Verifier: lowered from C because it omits the same undisclosed self-exemption (excludedRequestDomains sweeprdeepblock.com, sweeprcleaner.com, sweeprvpn.com in extension/rules/tracker_params.json) that holds /guides/strip-utm-fbclid-gclid-tracking-links at D; on a privacy explainer that omission is trust-eroding]",
  "pillarGrades": {
   "A": "C",
@@ -328,5 +328,22 @@
    "impact": "Low",
    "fix": "style.css: main p.max-w-prose { max-width: 34rem; }. Pill at website/faq/how-229-url-tracker-stripping-works.html:134: 'Last checked 3 Dec 2026 by Benjamin Cook'."
   }
+ ],
+ "baselineGrade": "D",
+ "gradeHistory": [
+  {
+   "date": "2026-12-05 03:19 UTC",
+   "actionId": "P0-29",
+   "from": "D",
+   "to": "C",
+   "why": "The verifier lowered this page from C to D only for the undisclosed own-site exemption, which is now disclosed on the page and in its schema; the unexplained cart/login claim and unpublished list keep it at C."
+  }
+ ],
+ "resolved": [
+  "Undisclosed exemption: tags are not stripped on the maker's own domains",
+  "Disclose or drop the own-domain exemption",
+  "One paragraph line exceeds 90 characters despite max-w-prose",
+  "Breadcrumb 'FAQ' link is 23px wide, under the 24px WCAG 2.5.8 minimum",
+  "FAQPage JSON-LD on a held page contradicts the logged site-wide removal"
  ]
 }

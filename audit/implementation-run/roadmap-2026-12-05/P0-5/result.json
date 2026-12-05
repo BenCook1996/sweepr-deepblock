@@ -1,0 +1,19 @@
+{
+ "id": "P0-5",
+ "status": "partial",
+ "completedAt": "2026-12-05 03:15 UTC",
+ "statusNote": "privacy.html now has a full 'What leaves your browser' table (when, where, retention) covering GA4, Microsoft Clarity if switched on, extension pings, licence and Google account checks, tab-list sync, order-page email capture, sign-in, referral codes and support, plus lawful basis, transfers and ICO route. False 'zero data' claims were removed from home, the browsing-history FAQ, glossary, reddit, ai-info, tools and download. Tab-session sync is now opt-in (off by default) in the extension, with a test that sync stays empty while off.",
+ "ownerStep": "Confirm whether CLARITY_PROJECT_ID is set in Railway production (if not and never will be, approve removing the Clarity injection and its privacy row together); set the GA4 data retention period and put the exact figure in the privacy table; ship the opt-in sync build to every store (Safari included), then remove the 'Version 1.4.1 turns this on during the trial...' sentence from privacy row 7, the FAQ table and the FAQ JSON-LD.",
+ "review": "2 rounds; critic caught undisclosed Microsoft Clarity, contradictory sync copy, missing order-page lead, sign-in and referral flows, understated licence/Google-check destinations, incomplete ping lists, generator dropping the privacy link, and no negative test for sync-off; all fixed.",
+ "commits": ["bea4db0"],
+ "regrades": [
+  {"slug": "privacy", "to": "D", "why": "All causes of the F (false cookieless/no-ID claims, compliance badge, no lawful basis/ICO/transfers/retention) are fixed; GA4 before consent, the install-time Google check and some jargon remain.", "resolved": ["'Cookieless' claim is false: gtag.js is proxied from googletagmanager.com and sets _ga cookies; the server reads them", "Country.is and GeoJS are listed but no code calls them", "Meta description claims 'zero browsing logs uploaded, and full GDPR, UK DPA 2018, and CCPA compliance'"]},
+  {"slug": "faq__does-sweepr-deepblock-track-browsing-history", "to": "D", "why": "False absolutes and the London claim are gone and a what-leaves table was added; thin content, FAQPage schema and the 7-CTA grid remain.", "resolved": ["'Stores zero web history' is false for the extension", "Privacy policy says pings contain no 'personal IDs' while each ping carries a persistent random device_id", "'Built ... in London' is an unverified location claim"]},
+  {"slug": "home", "to": "C", "why": "One privacy claim fixed; other issues unchanged.", "resolved": ["'Zero browsing data collected' sits next to a GA4 tag proxied through /metrics so it works even in Brave and strict blockers"]},
+  {"slug": "glossary", "to": "D", "why": "GA4 now disclosed; other issues unchanged.", "resolved": ["\"All filtering runs on your device\" sits on a page that sends GA4 events through a first-party /metrics proxy."]},
+  {"slug": "reddit", "to": "C", "why": "GA4 now disclosed; other issues unchanged.", "resolved": ["The privacy answer leaves out GA4 on the site"]},
+  {"slug": "ai-info", "to": "D", "why": "Privacy row now complete; other issues unchanged.", "resolved": ["The privacy row leaves out the analytics this page itself runs", "'Zero browsing logs uploaded' is true, but the extension does send funnel telemetry"]},
+  {"slug": "tools", "to": "D", "why": "False 'zero history logged' claim replaced; retargeting audience naming remains.", "resolved": []},
+  {"slug": "download", "to": "D", "why": "Three privacy claims fixed; Quick Links overload and other issues remain.", "resolved": ["'Zero telemetry' claim for Opera is false: the extension posts funnel events with a device_id to /api/telemetry", "'Nothing leaves your browser' is false for license checks and telemetry", "identity.email permission (reads the signed-in browser account email) is not disclosed"]}
+ ]
+}

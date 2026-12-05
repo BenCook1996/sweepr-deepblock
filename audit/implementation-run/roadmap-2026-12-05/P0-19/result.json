@@ -1,0 +1,24 @@
+{
+ "id": "P0-19",
+ "status": "done",
+ "completedAt": "2026-12-05 04:46 UTC",
+ "statusNote": "/ios-app no longer runs its own inline GA block; it loads the shared first-party nav.js (same ID G-01MNBQSL9K, /metrics transport, Yes/No analytics bar), so the page has no third-party host. Pinch zoom is back, Safari copy now says it is waiting for App Store approval, a network error no longer shows PRO ACTIVE without a past check, and the Android companion lines match P1-36.",
+ "ownerStep": "On deploy day add a dated GA4 annotation (/ios-app moved from its inline gtag block to nav.js; same ID and /metrics transport; GA now loads on first interaction or idle and the page shows the analytics bar). After deploy, re-run the render crawl for /ios-app and confirm thirdPartyHosts is empty. Deploy alongside the rebuilt APK from P1-36, since the new Android lines say the companion app does not activate Pro.",
+ "review": "1 round; critic approved after checking nav.js parity, the served page and the Android companion lines against P1-36; noted the APK-rebuild timing and the pre-existing on-page Android activation form.",
+ "commits": ["ecd8ace"],
+ "regrades": [
+  {
+   "slug": "ios-app",
+   "to": "F",
+   "why": "Still no h1, app-shell mental model problems, no site header/footer, drawer/orb clutter, contrast and small text, licence key in a GET query and desktop .zip links on mobile.",
+   "resolved": [
+    "Privacy and pricing: direct googletagmanager tag",
+    "Responsive mobile: pinch-zoom disabled",
+    "ios-app-AT1",
+    "ios-app-AT2",
+    "ios-app-AT3",
+    "Visibility of System Status: false PRO ACTIVE on network error (partial: 'Ready' badge remains)"
+   ]
+  }
+ ]
+}
