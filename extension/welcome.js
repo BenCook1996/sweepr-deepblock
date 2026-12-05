@@ -760,6 +760,127 @@ document.addEventListener('DOMContentLoaded', () => {
   const supportSendBtn = document.getElementById('welcomeSupportSendBtn');
   const supportFeedback = document.getElementById('welcomeSupportFeedback');
 
+  // Audit P1-21 (TR-143): browser, OS, extension version, plan and site access go with each ticket
+  // so the first reply is not a question. Shown read-only in "Sent with your message". Never reads
+  // or sends the licence key; server.js sanitises every value again.
+  function detectSupportBrowserOs() {
+    let browser = '';
+    let os = '';
+    try {
+      const ua = String(navigator.userAgent || '');
+      const brands = Array.isArray(navigator.userAgentData && navigator.userAgentData.brands)
+        ? navigator.userAgentData.brands.map((b) => String(b.brand || '').toLowerCase()).join(' ')
+        : '';
+      let m;
+      if ((m = ua.match(/Edg\/(\d+)/))) browser = `Edge ${m[1]}`;
+      else if ((m = ua.match(/OPR\/(\d+)/))) browser = `Opera ${m[1]}`;
+      else if ((m = ua.match(/Vivaldi\/(\d+)/))) browser = `Vivaldi ${m[1]}`;
+      else if ((m = ua.match(/Firefox\/(\d+)/))) browser = `Firefox ${m[1]}`;
+      else if ((m = ua.match(/Chrome\/(\d+)/))) browser = `${navigator.brave || brands.includes('brave') ? 'Brave' : 'Chrome'} ${m[1]}`;
+      const plat = String((navigator.userAgentData && navigator.userAgentData.platform) || ua).toLowerCase();
+      if (plat.includes('android')) os = 'Android';
+      else if (plat.includes('cros') || plat.includes('chrome os')) os = 'ChromeOS';
+      else if (plat.includes('win')) os = 'Windows';
+      else if (plat.includes('mac')) os = 'macOS';
+      else if (plat.includes('linux') || plat.includes('x11')) os = 'Linux';
+    } catch (e) {}
+    return { browser, os };
+  }
+
+  function formatSupportDate(v) {
+    const ms = parseEpochMs(v);
+    if (!ms) return '';
+    try {
+      return new Date(ms).toISOString().slice(0, 10);
+    } catch (e) {
+      return '';
+    }
+  }
+
+  async function collectSupportContext() {
+    const { browser, os } = detectSupportBrowserOs();
+    const ctx = { browser, os, extension_version: '', plan_state: '', site_access: '' };
+    try {
+      ctx.extension_version = String(chrome.runtime.getManifest().version || '');
+    } catch (e) {}
+    try {
+      if (hasChromeStorage) {
+        const st = await new Promise((resolve) => {
+          chrome.storage.local.get(['plan', 'subscriptionStatus', 'trialExpiresAt', 'proActive'], (s) => resolve(s || {}));
+        });
+        const status = String(st.subscriptionStatus || (st.proActive ? 'active' : 'free')).slice(0, 24);
+        const plan = st.plan ? String(st.plan).slice(0, 24) : '';
+        const trialEnd = formatSupportDate(st.trialExpiresAt);
+        ctx.plan_state = [status, plan && plan !== status ? plan : '', trialEnd ? `trial ends ${trialEnd}` : '']
+          .filter(Boolean)
+          .join(', ');
+      }
+    } catch (e) {}
+    try {
+      if (typeof chrome !== 'undefined' && chrome.permissions && typeof chrome.permissions.contains === 'function') {
+        const granted = await new Promise((resolve) => {
+          chrome.permissions.contains({ origins: ['<all_urls>'] }, (g) => resolve(Boolean(g)));
+        });
+        ctx.site_access = granted ? 'all sites' : 'not granted';
+      }
+    } catch (e) {}
+    return ctx;
+  }
+
+  // Same format and cleaning as server.js buildSupportContextBlock, used only for the direct CRM
+  // fallback (which skips server.js).
+  function cleanSupportContextValue(value) {
+    if (typeof value !== 'string') return '';
+    return value
+      .replace(/[\u0000-\u001f\u007f]+/g, ' ')
+      .replace(/[^\w .,:()\/+\-\[\]]+/g, ' ')
+      .replace(/SWEEPR[\s_-]*[A-Z0-9]{2,8}(?:[\s_-]*[A-Z0-9]{4}){3}/gi, '[key removed]')
+      .replace(/SWEEPR-[A-Z0-9-]{4,}/gi, '[key removed]')
+      .replace(/ptk_[A-Za-z0-9_-]{6,}/gi, '[key removed]')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 80)
+      .trim();
+  }
+
+  function buildSupportContextBlock(ctx) {
+    const rows = [
+      ['Browser', ctx.browser],
+      ['OS', ctx.os],
+      ['Extension version', ctx.extension_version],
+      ['Plan', ctx.plan_state],
+      ['Site access', ctx.site_access]
+    ]
+      .map((r) => [r[0], cleanSupportContextValue(r[1])])
+      .filter((r) => r[1]);
+    return rows.length ? `\n\n--- Sent with this message ---\n${rows.map((r) => `${r[0]}: ${r[1]}`).join('\n')}` : '';
+  }
+
+  const supportContextListEl = document.getElementById('welcomeSupportContext');
+  async function renderSupportContext() {
+    const ctx = await collectSupportContext();
+    if (supportContextListEl) {
+      supportContextListEl.textContent = '';
+      [
+        ['Browser', ctx.browser],
+        ['Operating system', ctx.os],
+        ['Extension version', ctx.extension_version],
+        ['Plan', ctx.plan_state],
+        ['Site access', ctx.site_access]
+      ].forEach(([label, value]) => {
+        if (!value) return;
+        const dt = document.createElement('dt');
+        dt.textContent = label;
+        const dd = document.createElement('dd');
+        dd.textContent = value;
+        supportContextListEl.appendChild(dt);
+        supportContextListEl.appendChild(dd);
+      });
+    }
+    return ctx;
+  }
+  renderSupportContext();
+
   const SUPPORT_TOPIC_CONFIG = {
     'Ad Blocking Report': {
       category: 'ad_report',
@@ -767,7 +888,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'License Key Activation': {
       category: 'activation_key',
-      placeholder: 'Include your checkout email or SWEEPR-DB-... license key...'
+      placeholder: 'Add your checkout email. Please do not paste your licence key.'
     },
     'Billing or Refund Request': {
       category: 'billing_refund',
@@ -775,7 +896,7 @@ document.addEventListener('DOMContentLoaded', () => {
     },
     'General Question': {
       category: 'general',
-      placeholder: 'Include website URL or details so our team can help...'
+      placeholder: 'Which site, and what did you see?'
     }
   };
   let selectedSupportCategory = 'general';
@@ -822,19 +943,19 @@ document.addEventListener('DOMContentLoaded', () => {
   if (supportSendBtn && supportEmailEl && supportMessageEl && supportFeedback) {
     supportSendBtn.addEventListener('click', async () => {
       const email = (supportEmailEl.value || '').trim().toLowerCase();
-      const subject = ((supportSubjectEl && supportSubjectEl.value) || 'SWEEPR Deepblock Extension Support').trim();
+      const subject = ((supportSubjectEl && supportSubjectEl.value) || 'Sweepr DeepBlock extension support').trim();
       const message = (supportMessageEl.value || '').trim();
       if (!email || !email.includes('@')) {
         supportFeedback.style.display = 'inline';
         supportFeedback.style.color = '#ef4444';
-        supportFeedback.textContent = 'Please enter a valid email address so we can reply.';
+        supportFeedback.textContent = 'Add your email so I can reply.';
         supportEmailEl.focus();
         return;
       }
       if (!message) {
         supportFeedback.style.display = 'inline';
         supportFeedback.style.color = '#ef4444';
-        supportFeedback.textContent = 'Please enter a message before sending.';
+        supportFeedback.textContent = 'Write what happened, then press Send again.';
         supportMessageEl.focus();
         return;
       }
@@ -842,15 +963,30 @@ document.addEventListener('DOMContentLoaded', () => {
       supportSendBtn.textContent = 'Sending...';
       supportFeedback.style.display = 'inline';
       supportFeedback.style.color = '#6b7280';
-      supportFeedback.textContent = 'Sending to SWEEPR Support...';
+      supportFeedback.textContent = 'Sending...';
 
+      const ctx = await renderSupportContext();
       const payload = {
         project_id: 'deepblock',
         email,
         subject,
         message,
         category: selectedSupportCategory,
-        os: 'browser_extension'
+        os: ctx.os || 'browser_extension',
+        browser: ctx.browser,
+        extension_version: ctx.extension_version,
+        plan_state: ctx.plan_state,
+        site_access: ctx.site_access
+      };
+      // The direct CRM fallback skips server.js, so it gets the same block in `message` and only
+      // the keys the CRM already accepts (TR-143).
+      const crmFallbackPayload = {
+        project_id: 'deepblock',
+        email,
+        subject,
+        message: message.slice(0, 4000) + buildSupportContextBlock(ctx),
+        category: selectedSupportCategory,
+        os: ctx.os || 'browser_extension'
       };
       const supportUrls = [
         'https://sweeprdeepblock.com/api/support',
@@ -863,7 +999,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const r = await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json', 'x-sweepr-project': 'deepblock' },
-            body: JSON.stringify(payload)
+            body: JSON.stringify(url.includes('/api/support/contact') ? crmFallbackPayload : payload)
           });
           const d = await r.json().catch(() => ({}));
           if (r.ok && d && (d.ok || d.ticket_number || d.ticket_id || d.id)) {
@@ -875,7 +1011,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       supportSendBtn.disabled = false;
-      supportSendBtn.textContent = 'Send Message to Support';
+      supportSendBtn.textContent = 'Send my message';
       if (sentOk) {
         supportMessageEl.value = '';
         if (supportSubjectEl) supportSubjectEl.value = '';
@@ -888,10 +1024,10 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         supportFeedback.style.color = '#10b981';
         supportFeedback.textContent =
-          `✓ Sent to SWEEPR Support${ticketId ? ` (Ticket #${ticketId})` : ''} — we'll reply by email.`;
+          `Sent.${ticketId ? ` Ticket ${ticketId}.` : ''} I will reply by email within 24 hours.`;
       } else {
         supportFeedback.style.color = '#ef4444';
-        supportFeedback.textContent = 'Could not reach support server — please check your internet connection.';
+        supportFeedback.textContent = 'Your message did not send. Check your connection and press Send again, or email support@sweeprdeepblock.com.';
       }
     });
   }

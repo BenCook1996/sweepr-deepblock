@@ -498,3 +498,11 @@ footer a, nav[aria-label="Breadcrumb"] a {
   align-items: center;
   min-height: 48px;
 }
+
+/* P1-20 (TR-27): support, cancel, refund and legal pages hide the mobile install bar.
+   Applied by body.support-intent only; the sticky markup itself is unchanged. */
+body.support-intent #mobileStickyDownloadBtn { display: none !important; }
+body.support-intent div:has(> #mobileStickyDownloadBtn) { display: none !important; }
+@media (max-width: 767px) {
+  body.support-intent > footer { padding-bottom: 2rem; }
+}
