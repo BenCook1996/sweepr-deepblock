@@ -172,7 +172,7 @@
 
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">Why is Chrome freezing and using so much RAM, and how do I reduce browser tab memory?</h2>
-      <div><p class="leading-relaxed">Each Chrome tab runs in its own renderer process, and ad-heavy pages load dozens of OpenRTB header-bidding scripts, auto-playing video embeds, and tracking timers before you even scroll. SWEEPR Deepblock v1.4.1 blocks those heavy third-party scripts via <strong>36,019 static DNR rules</strong> before they allocate memory, and its <strong>Auto-Hibernate Idle Tabs</strong> engine (<code>autoRamTamer</code>, manual trigger <code>Alt+Shift+Z</code>) calls native <code>chrome.tabs.discard()</code> on inactive tabs after 10 minutes while preserving pinned, active, audible, and allowlisted tabs.</p></div>
+      <div><p class="leading-relaxed">Each Chrome tab runs in its own renderer process, and ad-heavy pages load dozens of OpenRTB header-bidding scripts, auto-playing video embeds, and tracking timers before you even scroll. SWEEPR Deepblock v1.4.1 blocks those heavy third-party scripts via <strong>36,019 static DNR rules</strong> before they allocate memory, and its <strong>Auto-Hibernate Idle Tabs</strong> engine (<code>autoRamTamer</code>, manual trigger <code>Alt+Shift+Z</code>, or <code>Control+Shift+Z</code> on Mac) calls native <code>chrome.tabs.discard()</code> on inactive tabs after 10 minutes while preserving pinned, active, audible, and allowlisted tabs.</p></div>
     </div>
 
 <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
@@ -193,7 +193,7 @@
         <li><strong>1. Inspect with Browser Task Manager (<code>Shift + Esc</code>):</strong> Press <code>Shift + Esc</code> inside Chrome, Edge, or Brave to sort processes by <em>Memory footprint</em> and <em>CPU</em>. You will immediately spot whether a single media tab, the GPU Process, or another extension is leaking memory.</li>
         <li><strong>2. Check GPU Process leaks:</strong> If the browser <em>GPU Process</em> exceeds 1 GB and tabs stutter, toggle <strong>Use graphics acceleration when available</strong> in browser system settings and relaunch.</li>
         <li><strong>3. Stop ad auctions pre-execution:</strong> SWEEPR's <code>20,000</code> ad/tracker rules + <code>18</code> cryptominer rules in Manifest V3 block DoubleClick, Prebid, Taboola, Outbrain, and IMA SDK requests at the network layer so their JavaScript heaps never initialize.</li>
-        <li><strong>4. Hibernate idle background tabs:</strong> When <strong>Auto-Hibernate Idle Tabs</strong> (<code>autoRamTamer</code>) is enabled in <em>Settings &amp; Tabs &gt; Engines</em>, a <code>chrome.alarms</code> check runs every <strong>5 minutes</strong> and discards tabs idle for <strong>10+ minutes</strong> via <code>chrome.tabs.discard()</code>. Active, pinned, audible (music/calls), and <code>neverSnoozeSites</code> tabs are never discarded. Press <strong><code>Alt+Shift+Z</code></strong> (or click <em>Boost Browser Speed Now</em>) to snooze idle tabs immediately.</li>
+        <li><strong>4. Hibernate idle background tabs:</strong> When <strong>Auto-Hibernate Idle Tabs</strong> (<code>autoRamTamer</code>) is enabled in <em>Settings &amp; Tabs &gt; Engines</em>, a <code>chrome.alarms</code> check runs every <strong>5 minutes</strong> and discards tabs idle for <strong>10+ minutes</strong> via <code>chrome.tabs.discard()</code>. Active, pinned, audible (music/calls), and <code>neverSnoozeSites</code> tabs are never discarded. Press <strong><code>Alt+Shift+Z</code></strong> (<code>Control+Shift+Z</code> on Mac) or click <em>Boost Browser Speed Now</em> to snooze idle tabs at once.</li>
       </ul></div>
     </section>
 
@@ -206,7 +206,7 @@
           </thead>
           <tbody class="divide-y divide-gray-200">
             <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Chrome Built-in Memory Saver</td><td class="px-4 py-3.5 text-gray-700">Moderate / Balanced / Maximum native Chromium heuristic</td><td class="px-4 py-3.5 text-gray-700">Zero extension overhead; less granular per-site allowlist</td></tr>
-          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">SWEEPR Auto-Hibernate Idle Tabs (v1.4.1)</td><td class="px-4 py-3.5 text-gray-700">5-min alarm check, 10-min idle threshold via chrome.tabs.discard()</td><td class="px-4 py-3.5 text-gray-700">Skips active, pinned, audible &amp; neverSnoozeSites; plus Alt+Shift+Z</td></tr>
+          <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">SWEEPR Auto-Hibernate Idle Tabs (v1.4.1)</td><td class="px-4 py-3.5 text-gray-700">5-min alarm check, 10-min idle threshold via chrome.tabs.discard()</td><td class="px-4 py-3.5 text-gray-700">Skips active, pinned, audible &amp; neverSnoozeSites; plus Alt+Shift+Z (Control+Shift+Z on Mac)</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">36,019 Static DNR Rules (Pre-Allocation)</td><td class="px-4 py-3.5 text-gray-700">Blocks ads, Prebid RTB &amp; 18 cryptominers before JS runs</td><td class="px-4 py-3.5 text-gray-700">Prevents memory bloat on active tabs without discarding them</td></tr>
           <tr class="hover:bg-emerald-50/30 transition-colors"><td class="px-4 py-3.5 font-semibold text-gray-900">Sync Saved Tab Sessions (Optional)</td><td class="px-4 py-3.5 text-gray-700">Saves up to 5 local / 2 synced sanitized tab snapshots</td><td class="px-4 py-3.5 text-gray-700">Recovers tab sets after crashes without keeping processes alive</td></tr>
           </tbody>
@@ -229,7 +229,7 @@
       <ol class="list-decimal pl-5 space-y-3 text-sm text-gray-700 leading-relaxed">
     <li><strong class="text-gray-900">Audit leaking processes first:</strong> Press <strong><code>Shift + Esc</code></strong> to verify whether memory bloat comes from open media/wiki tabs, a leaking extension, or the GPU process.</li>
     <li><strong class="text-gray-900">Enable Auto-Hibernate Idle Tabs:</strong> Open SWEEPR Deepblock &gt; <strong>Settings &amp; Tabs &gt; Engines</strong> and enable <strong>Auto-Hibernate Idle Tabs</strong> alongside <strong>Video &amp; Page Ad Blocking</strong>.</li>
-    <li><strong class="text-gray-900">Protect key workspaces &amp; use Alt+Shift+Z:</strong> Add trading dashboards or webmail to <strong>Never Snooze</strong> (<code>neverSnoozeSites</code>), then press <strong><code>Alt+Shift+Z</code></strong> anytime to discard idle background tabs on demand.</li>
+    <li><strong class="text-gray-900">Protect key workspaces &amp; use Alt+Shift+Z:</strong> Add trading dashboards or webmail to <strong>Never Snooze</strong> (<code>neverSnoozeSites</code>), then press <strong><code>Alt+Shift+Z</code></strong> (<code>Control+Shift+Z</code> on Mac) anytime to discard idle background tabs on demand.</li>
   </ol>
     </section>
 
@@ -241,7 +241,7 @@
       <div class="space-y-4">
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">How does Chrome&#39;s built-in Memory Saver compare to SWEEPR&#39;s Tab &amp; RAM Tamer (Alt+Shift+Z)?</h3>
-      <p class="text-sm text-gray-700 leading-relaxed">Chrome's native Memory Saver (Moderate vs Maximum) uses Chromium's internal idle heuristic and works well on its own, though it offers limited quick manual control. SWEEPR pairs pre-load ad/tracker blocking (<code>36,019</code> static DNR rules) with a deterministic 10-minute idle threshold, one-click <code>Alt+Shift+Z</code> manual snooze, and explicit <code>neverSnoozeSites</code> exclusions.</p>
+      <p class="text-sm text-gray-700 leading-relaxed">Chrome's native Memory Saver (Moderate vs Maximum) uses Chromium's internal idle heuristic and works well on its own, though it offers limited quick manual control. SWEEPR pairs pre-load ad/tracker blocking (<code>36,019</code> static DNR rules) with a deterministic 10-minute idle threshold, one-key <code>Alt+Shift+Z</code> manual snooze (<code>Control+Shift+Z</code> on Mac), and explicit <code>neverSnoozeSites</code> exclusions.</p>
     </div>
     <div class="p-4 rounded-xl bg-slate-50 border border-slate-200 space-y-1.5">
       <h3 class="text-base font-bold text-gray-900">Will Auto-Hibernate Idle Tabs close my pinned tabs, YouTube Music, or unsaved forms?</h3>
