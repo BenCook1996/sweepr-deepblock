@@ -2038,3 +2038,21 @@ Pages: welcome
 **Judge:** Verified nothing links to /welcome; linking keeps the only day-0 friction event that a 301 would remove.
 
 **Guardrails:** Link /welcome from the extension welcome.html (opened at background.js:2207); do not 301. Keep noindex and welcome_friction_survey. Verify a fresh install shows a link to /welcome.
+
+## TR-162 — CL-P1-5 / CL-notes-SOT (en-au, en-ca, en-ie, en-nz, faq__is-sweepr-deepblock-free) — **Approve**
+Pages: en-au, en-ca, en-ie, en-nz, faq__is-sweepr-deepblock-free
+
+**Proposed:** Change these descriptions (meta, og and twitter on all five pages, plus the JSON-LD WebPage description on the four en-* pages):
+- en-au: "...across Australia with flat AUD pricing (A$54.99/yr or A$2.99 first month) across 5 devices." -> "...across Australia with AUD pricing (A$54.99/yr, same at renewal, or A$2.99 first month) across 5 devices."
+- en-ca: "...in Canada with flat CAD pricing (CA$49.99/yr or CA$2.99 first month) across 5 devices." -> "...in Canada with CAD pricing (CA$49.99/yr, same at renewal, or CA$2.99 first month) across 5 devices."
+- en-ie: "...in Ireland with flat EUR pricing (€34.99/yr or €1.99 first month) across 5 devices." -> "...in Ireland with EUR pricing (€34.99/yr, same at renewal, or €1.99 first month) across 5 devices."
+- en-nz: "...in New Zealand with flat NZD pricing (NZ$59.99/yr or NZ$2.99 first month) across 5 devices." -> "...in New Zealand with NZD pricing (NZ$59.99/yr, same at renewal, or NZ$2.99 first month) across 5 devices."
+- faq/is-sweepr-deepblock-free: "After Day 7, pick a flat plan from £1.99 first month or £29.99/yr." -> "After Day 7, pick a plan from £1.99 first month or £29.99/yr (same price at renewal)."
+
+**Challenger:** "flat ... pricing" covered Monthly, which can change price under terms §5 (owner decision 1/2, 5 Dec 2026).
+
+**Defender** (CL-P1-5; CL-notes-SOT): Held, noindex routes with no ranking at stake; keep the slug, title, h1, canonical, robots and noindex.
+
+**Judge:** Approve. The wording now matches terms §3 and §5, and these routes are not in the sitemap.
+
+**Guardrails:** Title, h1 and noindex unchanged; JSON-LD stays valid.

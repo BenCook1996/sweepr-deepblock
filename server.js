@@ -4460,9 +4460,9 @@ function getCachedDynamicDelta() {
         id: 'renewal_transparency',
         legacyAlias: 'variant_b_risk_free_14d',
         experiment: 'paywall_value_framing_v2',
-        badge: 'ZERO RENEWAL TRAPS • 14-DAY GUARANTEE',
-        headline: `No Year-2 Renewal Shock. Locked-In ${p.annualFormatted}/yr Rate + 1-Click Cancel`,
-        subheadline: `Escape surprise Year-2 price hikes. Transparent ${p.annualFormatted}/yr Pro rate, zero Acceptable Ads whitelists, and instant 1-click self-serve refund guarantee.`,
+        badge: 'CANCEL IN 1 CLICK • 14-DAY REFUND',
+        headline: `Pro on 5 devices for ${p.annualFormatted} a year. Cancel in 1 click`,
+        subheadline: `One key covers 5 devices. Cancel at /login in 1 click, or ask for a full refund within 14 days.`,
         ctaLabel: `Start Risk-Free Pro (${p.annualMonthlyEqFormatted}/mo eq.) →`,
         defaultPlan: 'annual'
       },
@@ -7869,9 +7869,16 @@ function getCachedDynamicDelta() {
       'I could not find a card on this plan. If you pay for Sweepr DeepBlock, email support@sweeprdeepblock.com and I will help.';
     const emailCodeMessage = 'To change your card, sign in with the code I email you.';
     const wantsSwitch = body.flow === 'switch_plan';
+    // D1 / owner decision 6: 'billing_home' opens the portal home page (invoice history, billing details), which the card deep link hides.
+    const wantsHome = body.flow === 'billing_home';
+    const homeFailedMessage = 'I could not open your billing page. Email support@sweeprdeepblock.com and I will send you your invoices.';
     const switchFailedMessage =
       'I could not open the plan page. Email support@sweeprdeepblock.com and I will switch your plan for you.';
-    const codeRequiredMessage = wantsSwitch ? 'To switch plan, sign in with the code I email you.' : emailCodeMessage;
+    const codeRequiredMessage = wantsSwitch
+      ? 'To switch plan, sign in with the code I email you.'
+      : wantsHome
+        ? 'To see your invoices, sign in with the code I email you.'
+        : emailCodeMessage;
     // Only a session proven by the emailed 6-digit code may open the card page. A licence key alone
     // (shared across devices and family) is never enough, so body lookup/key fields are ignored here,
     // and the lookup/key resolver used by other routes is deliberately not used (audit P1-3 shares
@@ -7886,7 +7893,7 @@ function getCachedDynamicDelta() {
       return sendJson(res, 404, { ok: false, error: 'no_billing_account', message: noCardMessage }, {}, req);
     }
     if (!STRIPE_SECRET_KEY) {
-      return sendJson(res, 503, { ok: false, error: 'billing_unavailable', message: billingFailedMessage }, {}, req);
+      return sendJson(res, 503, { ok: false, error: 'billing_unavailable', message: wantsHome ? homeFailedMessage : billingFailedMessage }, {}, req);
     }
     const CUSTOMER_ID_RE = /^cus_[A-Za-z0-9]+$/;
     const customerOf = (obj) => {
@@ -7966,20 +7973,23 @@ function getCachedDynamicDelta() {
     }
     let portalSession = null;
     try {
-      portalSession = await stripeRequest('POST', 'billing_portal/sessions', {
+      const portalParams = {
         customer: customerId,
-        return_url: `${resolveTrustedOrigin(req)}/login`,
-        flow_data: {
+        return_url: `${resolveTrustedOrigin(req)}/login`
+      };
+      if (!wantsHome) {
+        portalParams.flow_data = {
           type: 'payment_method_update',
           after_completion: { type: 'redirect', redirect: { return_url: `${resolveTrustedOrigin(req)}/login` } }
-        }
-      });
+        };
+      }
+      portalSession = await stripeRequest('POST', 'billing_portal/sessions', portalParams);
     } catch (err) {
       console.error('[portal/billing-session] Stripe portal session failed:', err?.status || '', err?.code || err?.message || 'unknown');
     }
     const portalUrl = String(portalSession?.url || '');
     if (!/^https:\/\/[^\s]+$/.test(portalUrl)) {
-      return sendJson(res, 502, { ok: false, error: 'billing_session_failed', message: billingFailedMessage }, {}, req);
+      return sendJson(res, 502, { ok: false, error: 'billing_session_failed', message: wantsHome ? homeFailedMessage : billingFailedMessage }, {}, req);
     }
     return sendJson(res, 200, { ok: true, url: portalUrl }, {}, req);
   }
