@@ -159,13 +159,6 @@
     </div>
   </div>
   <main class="flex-1 w-full min-w-0 pt-24 sm:pt-32 pb-16 px-4 sm:px-6 max-w-5xl mx-auto space-y-8">
-    <div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
-        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
-      </div>
-      <p class="mt-1 text-gray-700 leading-relaxed">Tested against live ad scripts, cookie pop-ups, and tab memory limits. Run the <a href="/tools/test-lab" class="font-bold text-emerald-800 underline">8-point adblock test lab</a> in 30 seconds.</p>
-    </div>
 <header class="space-y-4">
     <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-xs text-gray-500">
       <a href="/" class="text-emerald-700 hover:underline font-medium">Home</a><span aria-hidden="true" class="text-gray-400">/</span><a href="/guides" class="text-emerald-700 hover:underline font-medium">Guides</a><span aria-hidden="true" class="text-gray-400">/</span><span class="text-gray-700 font-semibold">Bypass Anti-Adblock Overlays</span>
@@ -180,6 +173,13 @@
 <div class="bg-emerald-50/70 border border-emerald-200 border-l-4 rounded-2xl p-5 text-sm text-gray-800 leading-relaxed" style="border-left-color:#059669;">
       <h2 class="text-base font-extrabold text-gray-900 mb-1.5">How do I bypass &quot;Disable your adblocker&quot; overlays without manually using Inspect Element?</h2>
       <div><p class="leading-relaxed">SWEEPR Deepblock v1.4.1 defeats client-side anti-adblock detection automatically across two layers: <code>deepstealth-main.js</code> suppresses script <code>onerror</code> probes, injects AdSense/GPT/IMA surrogate APIs, spoofs bait-div dimensions (<code>.adsbox</code>), and returns fake OK responses for ad-probe <code>fetch</code>/<code>XHR</code> checks, while <code>deepblock-content.js</code> removes Admiral/Funding Choices/BlockAdBlock modals and runs <code>unlockScrollIfFrozenByModal()</code>. For stubborn first-party overlays, right-click and use <strong>Hide distracting element on this page</strong> (Element Zapper).</p></div>
+    </div>
+
+<div id="glueStatusCard" class="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3.5 text-sm text-gray-800">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <span id="glueVerifiedText" class="font-bold text-emerald-900">Last verified 4 Dec 2026 (v1.4.1 release tests)</span>
+        <span class="rounded-full bg-emerald-700 px-2.5 py-0.5 text-xs font-bold text-white">v1.4.1 Live</span>
+      </div>
     </div>
 
 <section class="glass-card p-6 sm:p-8 bg-white border border-gray-200 rounded-2xl shadow-sm">
